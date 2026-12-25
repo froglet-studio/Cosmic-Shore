@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A black hole, a strike and snow blades** (2026-12-25), three cells:
+
+- **Event Horizon**: a black hole with a bright disc, a halo of bent light standing over it, a jet from each pole, and a star being drawn out into a thread.
+- **Strike!**: four bowling lanes on one round world, with ten pins at the end of each: before the hit, at it, after it, and the last one that will not fall.
+- **Penitentes**: snow cut into blades by the sun, in rows, all leaning toward one light, with an ice halo and false suns round it.
+
 **A bicycle race, fountains and flying barrels** (2026-12-25), three cells:
 
 - **The Peloton**: eight riderless bicycles as tall as towers on one banked road that swings right round the world, with an arch over it at each third.

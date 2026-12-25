@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Event Horizon, Strike! and Penitentes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A black hole, a strike and snow blades". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Event Horizon**: skim the disc right round, then rise through the halo and out along a jet. Is there room inside the jet?
+2. **Strike!**: follow a ball down a lane and fly through the pins in the air. Do they read as bowling pins?
+3. **Penitentes**: race down an aisle and through a window in one of the tallest blades. Is the window wide enough?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Peloton, Playing Fountains and Return to Sender (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A bicycle race, fountains and flying barrels". Never run in Unity. Toy Box, Cell Selector.
