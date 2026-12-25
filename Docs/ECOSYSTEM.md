@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A piano, some gyroscopes and rice terraces** (2026-12-25), three cells:
+
+- **Eighty-Eight**: a grand piano whose 88 keys run right round the world, with a chord held down, a hammer to every key and strings that lengthen toward the low notes.
+- **Seven Gyroscopes**: great spinning wheels, each in three rings that lean freely, with the slow loop that each axle has drawn.
+- **Rice Terraces**: six hills cut into steps of still water, each wall following one height all the way round, with rows of rice and huts on stilts.
+
 **A glasshouse, a quarry and some dice** (2026-12-25), three cells:
 
 - **The Glasshouse**: one long house of ribs and glazing bars that runs right round the world and joins up, with planted beds along the walk and four high palm houses on the way.

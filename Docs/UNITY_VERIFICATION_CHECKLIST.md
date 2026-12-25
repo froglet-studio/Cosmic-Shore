@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Eighty-Eight, Seven Gyroscopes and Rice Terraces (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A piano, some gyroscopes and rice terraces". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eighty-Eight**: skim the keys right round, then fly between the hammers and the strings. Is there room for the largest vessel?
+2. **Seven Gyroscopes**: go through all three rings of one and between the spokes. Do the rings read apart from the wheel?
+3. **Rice Terraces**: fly along one terrace between the rows of rice. Does the rice read as rice up close, and does it hold a vessel up?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Glasshouse, The Quarry and Lucky Seven (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A glasshouse, a quarry and some dice". Never run in Unity. Toy Box, Cell Selector.
