@@ -480,6 +480,7 @@ Lessons from the pictures so far:
 - **A curved skin is laid in rows, never on scattered points.** Plates on scattered points leave ragged holes and read as a
   heap of tiles. Trace lines along the pattern and lay plates down each line (The Horsefly's striped eyes).
 - **Put the event at the edge of the cut.** A dent, a bite or a break in nested layers shows only where the cut crosses it (Something Landed). Move the cause there and every rim draws it again.
+- **Make the arms of one animal uneven.** Eight equal arms read as a flower; the same eight with different lengths, girths and spacing read as something alive that is reaching (Stay for Supper).
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
