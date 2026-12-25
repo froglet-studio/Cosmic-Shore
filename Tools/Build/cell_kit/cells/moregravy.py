@@ -235,8 +235,8 @@ def ball(w, rows, size, hue, lift=0.0):
 def core(w):
     """A sprout. The leaves go over one another and the veins branch."""
     def hue(lat, q):
-        if abs((q / math.tau * 5 + 0.5 * (lat > 0)) % 1.0 * 2 - 1) > 0.80:
-            return B, 0
+        if abs((q / math.tau * 5 + 0.5 * (lat > 0)) % 1.0 * 2 - 1) > 0.80 and abs(lat) < 1.1:
+            return W.BLUE, 0
         leaf = (q / math.tau * 5 + 0.5 * (lat > 0)) % 1.0 * 2 - 1
         t = (lat + math.pi / 2) / math.pi
         if abs(lat) > 1.36:
