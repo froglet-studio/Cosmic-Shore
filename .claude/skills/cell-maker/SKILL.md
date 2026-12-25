@@ -366,6 +366,11 @@ Lessons from the pictures so far:
   keeps to its own strip. A pipe reads from outside by what grips it, and from inside by its rings: 110 u across is the least to fly.
 - **Cover a bright core that fights the subject** with a casing the subject would really have, rather than trying other cores.
 - **An even step picks one kind of site.** `(A, B)[k % 2]` in a loop that steps by 8 sows only A; use `k // 8 % 2`.
+- **A pose that holds the core reads from everywhere**: arms round it, a pouch under it, jaws either side, necks closing round it. A standing
+  animal too tall for the cell fits when its back follows the floor and its neck goes up beside the core.
+- **Stripes read when a whole row changes colour**, not single plates. Rings on the floor going out from the feet point at the subject.
+- **`volumes differ` after a fair-looking layout** usually means the thin team's prisms were dropped for overlapping: spread them out before
+  you thicken them. Struts of a truss that cross in pairs lose one of each pair, so stand every second one a little further out.
 - **`bodies.first(w, "eye", "tooth", ...)`**, called once after the subject is built and before `plots`, moves small parts to the front of the
   list, so the hide gives way to them. Parts fanned from one root (feathers, toes) still crush each other: start each a little way out.
 - **A ring of moments is a flip book.** One Throw sets twelve stages of one movement round the core, so the pilot's own flight plays it.
