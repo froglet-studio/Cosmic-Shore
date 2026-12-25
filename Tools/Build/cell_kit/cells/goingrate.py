@@ -156,7 +156,7 @@ def shelves(w):
             else:
                 w.part = "coin"                                 # and what was paid
                 for j in range(3 + k % 4):
-                    w.ring(c - UP * (112 - 24 * j) + d * 5 * math.sin(j * 2.2), UP, 34, 58, 18, 9, GOLD, fill=0.93)
+                    w.plate(c - UP * (112 - 24 * j) + d * 5 * math.sin(j * 2.2), UP, W.unit(np.cross(UP, d) + d * (j % 3 - 1)), (66, 18, 66), GOLD)
             w.part = "shelf"
             s = np.cross(UP, d)
             for z in (-1, 0, 1):

@@ -91,7 +91,7 @@ def stone(w):
             a, b = W.tangent_pair(d)
             g = math.tau * j / 4 + k
             o = a * math.cos(g) + b * math.sin(g)
-            w.plate(d * 500 + o * r * 0.52, W.unit(d + o * 0.55), o, (r * 0.95, 26, r * 0.95), JADE)
+            w.plate(d * 492 + o * r * 0.60, W.unit(d + o * 0.40), o, (r * 0.90, 18, r * 0.90), JADE)
 
 
 def sword(w):

@@ -99,7 +99,7 @@ def queue(w):
         if n % 3 == 1:                                          # people have brought sandwiches
             b = c + v * 0.32 * one + s * 0.40 * one
             w.plate(b, s, v, (0.30 * one, 0.18 * one, 0.24 * one), other)
-            limb(w, [b + v * 0.12 * one, c + v * 0.62 * tall + s * 0.20 * one], 0.035 * one, team, 0.16 * one)
+            w.rod([b + v * 0.15 * one, c + v * 0.62 * tall + s * 0.20 * one], 0.07 * one, 0.05 * one, 0.16 * one, team, normal=face, fill=0.9)
 
 
 def girl(w):
@@ -140,7 +140,7 @@ def build(w):
     for k in range(18):
         d = at((0.25, -0.25)[k % 2], math.tau * (k + 0.25) / 18)
         w.sow(d * 1085, -d, (W.WATER, W.LEDGE)[k % 2])
-    Q.first(w, "face", "hair", "hand", "head", "body", "hat", "bag", "line")
+    Q.first(w, "face", "hair", "hand", "head", "bag", "body", "hat", "line")
     room.open_starts(w)
 
 
