@@ -2671,7 +2671,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, and new lives for 74 small-world cells
+## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, and new lives for 74 small-world cells
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2686,7 +2686,20 @@ Not opened in Unity. Toy Box, Cell Selector.
 9. **Nobody Decided This**: go in past the sleeping cub, turn round and look at the coat on the walls. Do you see spots at one end, stripes in the middle and a net at the other?
 10. **Just a Sharp Scratch**: come down through the skin with the needles and follow the vessel round the core. Does she read as a mosquito from in front?
 11. **Is This Thing On**: look down on it from above, then go through the gap between the two gold bands. Is there room at speed?
-12. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
+12. **It Was the Cat**: fly at its face, go up between the hairs and round the big back legs. Does it read as a flea?
+13. **Leave It as You Found It**: go from the house to the arms along the parcels. Is it clear that something is being packed and taken away?
+14. **It Started as a Nuisance**: go in over the steps, count the coats down to the core, and come out between the gold towers.
+15. **I Was Never Here**: follow the line where the open flowers of colour turn into dots. Does it look like a wave going across a skin?
+16. **Everybody on the Left, Pull**: look straight up the middle, then fly between two pipes. Is there room past the gold hands at speed?
+17. **There Was Only One on Sunday**: come up from under it between the roots, and out through the open water.
+18. **It Must Be Round Here Somewhere**: fly out along a finger to its tip, then follow the cable home behind the core. Does it read as a hand feeling its way?
+19. **Three Short, One Long**: count the lit flowers, then fly along the edge between the lit ones and the dark ones. Is the difference clear at speed?
+20. **One Per Cent**: fly in between two of the empty shelves, then through the sieve to the crowded side. Is there room between the shelves?
+21. **There Is Not Much in It**: come in at the mouth end and go out between two blades. Is there room, and does it read as a gill?
+22. **Are You Still There**: fly in along the glass threads, past the end of each coat, to the far side. Can you follow the beats of light in the threads?
+23. **Is It Still There**: come up through the ice ferns to the hole and out to the snow. Does it read as a frosted window from the first view?
+24. **It Still Says Mum**: read the word from the front, then fly round the heart from one cell to the next and up to the needle.
+25. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
 
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
