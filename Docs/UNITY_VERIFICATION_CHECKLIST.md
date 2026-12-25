@@ -33813,6 +33813,770 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Mostly Room to Look Closer (2026-12-25, `claude/forest-cells-82`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bellpepper,tomato,romanesco}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mostly Room: in where the side has been cut, up between the ribs, round the core, and under the chandelier.
+- [ ] Strictly Speaking: in at any one of the five rooms, between the hanging seeds, and round the core.
+- [ ] Look Closer: in at the open side, down the streets between the spires, round the core, and out over the tallest.
+
+## 🔴 Three forests, Mind Your Head, Miss to Nothing Plain About It (2026-12-25, `claude/forest-cells-81`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{cannonballflower,beetroot,vanilla}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mind Your Head, Miss: in at the side, under the curl of the hood, through the fringe, and round the core.
+- [ ] It Gets on Everything: in along the slices, through any gap, round the core, and out by the leaves at the top.
+- [ ] Nothing Plain About It: in along the petals, down the trumpet, round the core, and out past the hanging beans.
+
+## 🔴 Three forests, Please Hang Up Your Hat to Ask for the Agouti (2026-12-25, `claude/forest-cells-80`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jadevine,radishrose,brazilnut}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Please Hang Up Your Hat: up from underneath, between the tiers of hooks, round the core, and out along the rope.
+- [ ] Somebody Is Having People Round: in over the red petals, down past the white ones, round the core, and out through the leaves underneath.
+- [ ] Ask for the Agouti: in at the gnawed door, between the nuts, round the core, and out again past the one who opened it.
+
+## 🔴 Three forests, It Was Not There Yesterday to It Will Not Look Up (2026-12-25, `claude/forest-cells-79`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{asparagus,kiwifruit,hellebore}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was Not There Yesterday: in where the big scales have parted, round the core, and up out of the very tip.
+- [ ] The Other Half Is Yours: in between the rays, over the ring of seeds, round the core, and out through the fur.
+- [ ] It Will Not Look Up: in low over the snow, up into the bowl, through the ring of little horns, and round the core.
+
+## 🔴 Three forests, It Leaves a Note to Not Allowed on the Train (2026-12-25, `claude/forest-cells-78`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spiderlily,ackee,durian}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Leaves a Note: in under the stamens, over the ribbons, round the core, and down the bare stalk to the new leaves.
+- [ ] Wait Until It Yawns: in between two of the red halves, over the cushions, round the core, and out past the ones still asleep.
+- [ ] Not Allowed on the Train: in at the open seam, between the pillows, round the core, and out through the spikes.
+
+## 🔴 Three forests, She Has Never Written Back to It Forgot to Put It Inside (2026-12-25, `claude/forest-cells-77`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{beeorchid,devilsclaw,cashew}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] She Has Never Written Back: in under the hood, over the collar, round the core, and down the furry side.
+- [ ] Mind Your Ankles: in between the horns, down through the split, round the core, and out at the back with the seeds.
+- [ ] It Forgot to Put It Inside: in where the parrot has been, round the core, out at the side, and all the way round the curl of the nut.
+
+## 🔴 Three forests, Counting to Twenty to The Wrong Way Across (2026-12-25, `claude/forest-cells-76`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flytrap,honeysuckle,starfruit}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Counting to Twenty: in between the teeth, past the six hairs, round the core, and out at the end of the hinge.
+- [ ] Mostly After Dark: in at any trumpet, over the lip that is let down, along the tube to the core, and out by another.
+- [ ] The Wrong Way Across: in at the face of the star, down one of its five valleys, round the core, and up from slice to slice.
+
+## 🔴 Three forests, It Depends on the Soil to He Was Told Any Flower Would Do (2026-12-25, `claude/forest-cells-75`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hydrangeas,cauliflower,edelweiss}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Depends on the Soil: in where the flowers have been cut, along the thin stalks, round the core, and out by the other colour.
+- [ ] It Has Been to College: in where the front has been cut away, up under the lumps, round the core, and out along a leaf.
+- [ ] He Was Told Any Flower Would Do: in along one of the points, over the small round heads, round the core, and out over the drop.
+
+## 🔴 Three forests, It Has Thought About You to Everybody Knows How This Ends (2026-12-25, `claude/forest-cells-74`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pansyface,dragonfruit,bananaskin}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Thought About You: in along the whiskers, over the lip, round the core, and out behind the eyebrows.
+- [ ] No Dragons Were Used: in over the cut edge, through the dots, round the core, and out between the flames.
+- [ ] Everybody Knows How This Ends: in under one of the arms, up the inside of it, round the core, and look for the shoe.
+
+## 🔴 Three forests, Nobody Will Sit Next to You to Three of Everything (2026-12-25, `claude/forest-cells-73`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{garlicbulb,chillipod,trillium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Will Sit Next to You: in through the torn paper, between two of the cloves, round the core, and up the neck.
+- [ ] It Said Mild: in at the slit, along the rows of seeds, round the core, and out over the thin end.
+- [ ] Three of Everything: in between two petals, down past the three pairs of stamens, round the core, and out under a leaf.
+
+## 🔴 Two forests, Not Ripe Until You Have Been Told Off and They Do Not Travel (2026-12-25, `claude/forest-cells-72`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gooseberry,mangosteen}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Not Ripe Until You Have Been Told Off: in between the veins, along a row of pips, round the core, and out by the hat.
+- [ ] They Do Not Travel: in under the lid, between two of the pieces, round the core, and out over the wall.
+
+## 🔴 Three forests, It Was Only Standing There to The Sermon Is Short (2026-12-25, `claude/forest-cells-71`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{nettlesting,puffball,jackpulpit}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was Only Standing There: in through the glass, round the core, up inside the needle as far as you can go, and out between the bars.
+- [ ] Seven Million Million: in through the split, down past the core into the brown dark, round it, and up with the smoke.
+- [ ] The Sermon Is Short: in under the roof, down inside the stripes, round the core, and out where the two edges do not quite meet.
+
+## 🔴 Three forests, Second Prize to It Did Not Come from the Sea (2026-12-25, `claude/forest-cells-70`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dahlia,heliconia,loofah}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Second Prize: in over the pointed tips, down row by row as the petals go, round the core, and look for the card on the moss.
+- [ ] It Has Been Called a Lobster: in over the edge of the biggest claw, along the water, round the core, out at the point, and up from claw to claw.
+- [ ] It Did Not Come from the Sea: in through the net where the skin has come away, along a corridor, round the core, and out at the open end with the seeds.
+
+## 🔴 Three forests, Nobody Is Flying This to It Knows Where the Water Is (2026-12-25, `claude/forest-cells-69`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{maplekey,lilyvalley,witchhazel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Is Flying This: in at the front where the two seeds meet, round the core, out along one great wing by the ribs, and off the tip.
+- [ ] It Does Not Ring: up from the moss in under the bell, between the turned back points, round the core, and away up the stem from bell to bell.
+- [ ] It Knows Where the Water Is: in down the twist of any ribbon, round the core in the knot, and back out along another.
+
+## 🔴 Three forests, Overdue for a Haircut to The More You Pick (2026-12-25, `claude/forest-cells-68`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{clematis,strawberry,sweetpea}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Overdue for a Haircut: down the middle of the whorl, round the core with the feathers, and let them throw you out.
+- [ ] The Slug Was Right: in through the bite, round the core in the white part, up under the green collar, and out past the seeds.
+- [ ] The More You Pick: in between the two wings, round the core, over the little boat underneath, up the great sail behind it and off the top.
+
+## 🔴 Three forests, Went Off Quietly to The Alchemists Tried It (2026-12-25, `claude/forest-cells-67`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{allium,teasel,ladymantle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Went Off Quietly: in between the stars, down among the spokes, round the core, and out through the other side.
+- [ ] Do Not Pat: in between the spikes, through the side the goldfinches have opened, round the core, and up out of the top.
+- [ ] The Alchemists Tried It: in over the pleats, under the drop, round the core, and out along the bright beads on the edge.
+
+## 🔴 Three forests, Came In on the Tide to Not Until the Fire (2026-12-25, `claude/forest-cells-66`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{coconut,hibiscus,protea}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Came In on the Tide: in over the hairy edge, down the white, round the core, and up the green shoot.
+- [ ] Behind the Left Ear: in along the brush, between the yellow beads, down the dark throat, round the core, and out over one great petal.
+- [ ] Not Until the Fire: in over the silk points, down inside the crown, right round the core, and out between two spears of it.
+
+## 🔴 Three forests, All in One Piece to Slept in Its Clothes (2026-12-25, `claude/forest-cells-65`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{orangepeel,peanut,poppyflower}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] All in One Piece: down through the middle of the curl, round the bottom where the peel still holds, in where three pieces have gone, round the core, and out.
+- [ ] It Planted Itself: in where the shell has cracked, round the core, along through the narrow part to the other nut, and back.
+- [ ] Slept in Its Clothes: in over the silk, through the ring of dark stamens, round the core, and out where two petals do not quite meet.
+
+## 🔴 Three forests, All Facing the Same Way to One Sheet of Paper (2026-12-25, `claude/forest-cells-64`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{daffodil,strelitzia,arumlily}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] All Facing the Same Way: in past the frill, down the trumpet, round the core, and out between the six white petals.
+- [ ] Not Actually a Bird: along the beak, round the head, and up through the crest.
+- [ ] One Sheet of Paper: in over the low side, round the core as the sheet goes round, up the high back, and off the tip.
+
+## 🔴 Three forests, Weather Permitting to Keep Very Still (2026-12-25, `claude/forest-cells-63`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mosscapsule,cyclamen,lilypad}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Weather Permitting: in between two teeth, round the core, down inside the jar, and out.
+- [ ] Wound Up: up between two petals, round the core, over the top, and down through the middle of a spring.
+- [ ] Keep Very Still: in over the rim, round the core, down through the notch, and back under the ribs looking up.
+
+## 🔴 Three forests, Far Too Early to Nobody Said They Went Together (2026-12-25, `claude/forest-cells-62`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{magnolia,cotton,spindle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Far Too Early: in over the open petals, round the core, up between the three tall ones, and away over the branch.
+- [ ] Not a Cloud: in between two soft ones, round the core, behind them past the sharp case, and out.
+- [ ] Nobody Said They Went Together: in under a lobe, past a seed, round the core, up into the roof, and out the other side.
+
+## 🔴 Three forests, One for the Basket to Do Not Lick (2026-12-25, `claude/forest-cells-61`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{raspberry,irisflower,monkshood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] One for the Basket: in at the open end, round the core, along the white lining, and out over the beads.
+- [ ] Follow the Yellow Carpet: in along a carpet, under the roof, round the core, up inside the three tall petals, and down another carpet.
+- [ ] Do Not Lick: in under the hood, round the core, up to the two hooks at the top, and out past the cheeks.
+
+## 🔴 Three forests, Just a Little on Top to Five Doves (2026-12-25, `claude/forest-cells-60`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{nutmeg,snapdragon,columbine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Just a Little on Top: in where it has split, along the inside of the skin, round the core between the laces, and out by the other half.
+- [ ] Say Ah: in over the soft yellow doorstep, round the core, back down the throat, and out quickly.
+- [ ] Five Doves: in between two wings, round the core, up one long neck, and out quietly.
+
+## 🔴 Three forests, An Acquired Taste to Smells Like December (2026-12-25, `claude/forest-cells-59`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rafflesia,bleedingheart,staranise}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] An Acquired Taste: in low over the five lobes, over the rim, round the core, and down among the spikes.
+- [ ] On Its Sleeve: in at the front, round the core, up under the two shoulders, and out at the bottom past the white drop.
+- [ ] Smells Like December: in along a boat, over the seed, round the core, and out along another.
+
+## 🔴 Three forests, Hats Off to Seen From Below (2026-12-25, `claude/forest-cells-58`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gumflower,rambutan,fuchsia}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hats Off: in under the lid, round the core, down inside the cup, and out between the threads.
+- [ ] Softer Than It Looks: in over the torn edge, round the core, down along the inside of the skin, and out through the hair.
+- [ ] Seen From Below: up from the moss between the threads, in under the skirt, round the core, and out by the wings.
+
+## 🔴 Three forests, Fine Until Thursday to Nobody Knows How They Decide (2026-12-25, `claude/forest-cells-57`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pinecone,cocoapod,beechmast}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Fine Until Thursday: in on the side where a squirrel has been at it, round the core, up behind the scales, and out at the tip.
+- [ ] Before It Was Chocolate: in over the edge of the husk, round the core between the beans, and down to the point at the bottom.
+- [ ] Nobody Knows How They Decide: in between two of the four doors, round the core, and out past the bristles.
+
+## 🔴 Three forests, Nobody Is Watching to He Took the Map (2026-12-25, `claude/forest-cells-56`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kettle,piggybank,helicopter}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Is Watching: in where the side has rusted through, round the core, up under the lifting lid, and along the spout.
+- [ ] Every Penny of It: in where the side has gone, round the core, under the slot in the back, and out again past the coins.
+- [ ] He Took the Map: in at the open door, round the core, up by the mast between the blades, and down the tail through the struts.
+
+## 🔴 Three forests, It Still Goes Off to Let Itself Out (2026-12-25, `claude/forest-cells-55`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{alarmclock,gumball,padlock}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Still Goes Off: in past the hands, round the core, out through the open back, and up between the bells.
+- [ ] One Each: in between the bands of the globe, round the core, and down out of the slide.
+- [ ] Let Itself Out: in at the keyhole, round the core, and out by the hole in the top where the bar has sprung.
+
+## 🔴 Three forests, It Has Only Gone Out to They Had Enough Drums (2026-12-25, `claude/forest-cells-54`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{diverhelmet,thimble,tambourine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Only Gone Out: in at the open front window, round the core, up past the little top window, and out along the air pipe.
+- [ ] Nearly Mended: in at the open end, round the core, out where the tip has worn through, then along the thread.
+- [ ] They Had Enough Drums: in through the hoop, round the core, along between the jingles, and out by the ribbons.
+
+## 🔴 Three forests, A Bit Further Away to Nobody Said When (2026-12-25, `claude/forest-cells-53`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{saxophone,rollerskate,cannon}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] A Bit Further Away: down the neck, in along the keys, round the bow at the bottom, and up out of the bell past the core.
+- [ ] The Other One Went On: in over the tongue, round the core, down to the toes, and out between the laces, or underneath by the wheels.
+- [ ] Nobody Said When: in at the muzzle past the core, down the barrel, and out at the touch hole.
+
+## 🔴 Three forests, Ready for About an Hour to Got It (2026-12-25, `claude/forest-cells-52`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{avocado,trafficlight,ballglove}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Ready for About an Hour: in over the edge where the spoon has been, round the stone, down behind it, and out at the narrow end.
+- [ ] Wait for the Green: in under the hood, round the core, up behind the red, and out by the open door at the back.
+- [ ] Got It: in over the thumb, through the webbing, round the core, and out between the fingers.
+
+## 🔴 Three forests, The Bit They Leave Out to It Had Two When I Left (2026-12-25, `claude/forest-cells-51`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{doughnut,tincan,unicycle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Bit They Leave Out: in through the hole, round the core, and out where a bite has gone, over the crumbs.
+- [ ] After You: in under the lid, round the core, down among the juice, and out where the side has been trodden in.
+- [ ] It Had Two When I Left: in between the spokes, round the core, up the fork, and out over the saddle.
+
+## 🔴 Three forests, Extra Everything to Never Seen One Before (2026-12-25, `claude/forest-cells-50`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burger,suitcase,pineapple}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Extra Everything: in between the two halves, round the core, under the corner of the cheese, and out where the bite has been taken.
+- [ ] Did You Pack This Yourself: in over the clasps, round the core, up behind the pocket in the lid, and out by the handle.
+- [ ] Never Seen One Before: in where the slice has been cut, round the core, up inside to where the leaves begin, and out between two of the prickles.
+
+## 🔴 Three forests, Put That Back to The Evening Edition (2026-12-25, `claude/forest-cells-49`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{stoneidol,toaster,paperboat}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Put That Back: in under one elbow, round the core, up past the teeth, and out by the hole in the ear.
+- [ ] Nearly Done: in between the two slices, round the core, and out where a corner has been bitten off.
+- [ ] The Evening Edition: in over the bows, round the core, under the fold with the headline on it, and out along the crossword.
+
+## 🔴 Three forests, The Short Way Round to Highly Commended (2026-12-25, `claude/forest-cells-48`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{longship,dominoes,trophy}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Short Way Round: in over the shields, round the core, under the sail, and out along the neck of the dragon.
+- [ ] Nobody Breathe: in between the two turns of the track, round the core, and up along the line to where it has got to.
+- [ ] Highly Commended: in through the dent, up round the core, over the brim, and out through one of the handles.
+
+## 🔴 Three forests, Who Left That On to Back in Five Minutes (2026-12-25, `claude/forest-cells-47`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lightbulb,whistle,saucer}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Who Left That On: in through the broken pane, round the core, up between the two wires that hold it, and out by the neck.
+- [ ] Play On: in at the mouthpiece, along the slot, round the core, and out through the side.
+- [ ] Back in Five Minutes: up the ramp, round the core, out between the ribs of the dome, and once round the rim along the lights.
+
+## 🔴 Three forests, Hold This a Minute to Walking the Dog (2026-12-25, `claude/forest-cells-46`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{icecream,horseshoe,yoyo}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hold This a Minute: in where the bite has gone, up round the core, and out under the sauce between two of the runs.
+- [ ] The Right Way Up: in between the ends of the shoe, round the core, and out over the bottom half of the door.
+- [ ] Walking the Dog: in through the gap between the halves, round the core, and out through one of the stars.
+
+## 🔴 Three forests, Something for Every Occasion to It Was Like That Already (2026-12-25, `claude/forest-cells-45`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pocketknife,ringbox,catapult}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Something for Every Occasion: in between the saw and the big blade, round the core, through the ring on the corkscrew, and out under the scissors.
+- [ ] She Is Thinking About It: in between two of the claws, round the core, and down through the band.
+- [ ] It Was Like That Already: in over the pouch, round the core, along the rubber and out between the prongs.
+
+## 🔴 Three forests, Out to Make a Wish (2026-12-25, `claude/forest-cells-44`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shuttlecock,boiledegg,forestcake}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Out: down between two feathers, round the core, and out through the torn side of the cork.
+- [ ] Four Minutes Exactly: in over the broken edge, round the core, and out where the shell has been tapped too hard.
+- [ ] Make a Wish: in where the slice has gone, round the core, and up through the hole in the icing among the candles.
+
+## 🔴 Three forests, Somebody Ought to See to It to Nobody Asked (2026-12-25, `claude/forest-cells-43`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{drippingtap,spectacles,bagpipes}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Somebody Ought to See to It: down past the handle, round the core, and out of the bucket where a stave has gone.
+- [ ] Somebody You Nearly Know: in through the glass that has gone, round the core, and out under an ear.
+- [ ] Nobody Asked: in where the seam has gone, round the core, and up the big drone to the top.
+
+## 🔴 Three forests, In Case It Comes Back to No Fish in Here (2026-12-25, `claude/forest-cells-42`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{landlight,tinrobot,gnome}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] In Case It Comes Back: in through the empty bull's eye, round the core, and out over the rail.
+- [ ] Nearly Finished Looking: in by the little door, round the core, and out through the grille in the back.
+- [ ] No Fish in Here: round the core, under the rod and up the line, and out over the boots.
+
+## 🔴 Three forests, Surprise to Free Cheese (2026-12-25, `claude/forest-cells-41`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jackinbox,nutcracker,mousetrap}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Surprise: down inside the spring, round the core, out between two coils, and up to look it in the face.
+- [ ] Not a Nut: in over the bottom teeth, round the core, and out past the hinge of the jaw.
+- [ ] Free Cheese: in under the bar, round the core, over the spring, and out past the cheese.
+
+## 🔴 Three forests, Steady As She Goes to One More Seam (2026-12-25, `claude/forest-cells-40`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shipwheel,crystalball,sewingmachine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Steady As She Goes: in between two spokes, round the core, and out by the handle with the rope round it.
+- [ ] A Tall Dark Wood: in where the glass has gone, round the core among the tops of the little trees, and out between two claws.
+- [ ] One More Seam: under the arm, round the core, out past the needle, and along the stitches on the ground.
+
+## 🔴 Three forests, You Said You Would Come Back to Ten to Two (2026-12-25, `claude/forest-cells-39`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{teddy,birchigloo,wristwatch}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Said You Would Come Back: in between the paws, round the core against its chest, and up past the chin.
+- [ ] Mind Your Head: along the tunnel, round the core under the dome, and out where a block has slipped.
+- [ ] Ten to Two: in between the hands, round the core inside the strap, and out past the buckle.
+
+## 🔴 Three forests, X Marks the Spot to Do Not Disturb (2026-12-25, `claude/forest-cells-38`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rootchest,concertina,lionfoot}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] X Marks the Spot: in under the lid between two roots, round the core, and out where a plank has rotted.
+- [ ] One More for the Road: in through the fretwork at one end, round the core inside the pleats, and out by the other hand.
+- [ ] Do Not Disturb: down through the steam, round the core under the bubbles, and out at the plug hole.
+
+## 🔴 Three forests, Normal Service to Here Be Dragons (2026-12-25, `claude/forest-cells-37`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldtelly,stillbeeping,schoolglobe}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Normal Service: in through the screen, round the core among the valves, and out by the slots at the back.
+- [ ] Still Beeping: down the furrow from the broken trees, in at the split, round the core, then along the longest whisker.
+- [ ] Here Be Dragons: in through any ocean, round the core and out by another, then along the dragon.
+
+## 🔴 Three forests, No Obligation to Back by Dark (2026-12-25, `claude/forest-cells-36`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{woodenhorse,onewish,rucksack}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] No Obligation: up the ladder and in at the hatch, round the core past the ribs, out where the planks have sprung, then up the neck.
+- [ ] One Wish Left: in under the lid, once round the core, out by the spout, then up through the smoke.
+- [ ] Back by Dark: in under the flap, down round the core along the lining, and out where the seam has gone.
+
+## 🔴 Three forests, Hold the Line to Everyone Has a Go (2026-12-25, `claude/forest-cells-35`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{phonebox,birdie,swordstone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hold the Line: in through a window with nothing left in it, along the flex round the core, and out at any other.
+- [ ] Watch the Birdie: in at the lens, round the core down the pleats of the bellows, then out at the back under the cloth.
+- [ ] Everyone Has a Go: down the blade from the pommel, behind it over the lip of the stone, and round the core.
+
+## 🔴 Three forests, Just One Bite to Let Down Your Hair (2026-12-25, `claude/forest-cells-34`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{apple,cauldron,longbraid}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Just One Bite: in through the bite, past the marks of the teeth, round the core, then up the stalk to look back down.
+- [ ] Stir Until It Looks Back: in over the rim between the bubbles, round the core under the surface, out by the crack in the iron, then through the fire.
+- [ ] Let Down Your Hair: up the braid from the thorns and in over the sill, round the core past four windows, then down through the hole in the floor.
+
+## 🔴 Three forests, Mind the Oven to It Fits (2026-12-25, `claude/forest-cells-33`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gingerbread,redcloak,slipper}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mind the Oven: in at the door, round behind the core and out through the bite in the end wall, then over the roof and round the chimney.
+- [ ] Keep to the Path: in under the hood, round behind the core, down through the cloak and out by the hem, then between the trees.
+- [ ] It Fits: in over the heel, round the core and out where the toe has chipped, then under the arch and up the steps.
+
+## 🔴 Three forests, Finders Keepers to The Drummer Went Home (2026-12-25, `claude/forest-cells-32`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lostcrown,sundial,drum}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Finders Keepers: in between two of the arches, round under the velvet and up past the orb, then along the rim between the lilies.
+- [ ] Only the Sunny Hours: along the hour band beside its numbers, between the hoops, and out along the arrow over the hedges.
+- [ ] The Drummer Went Home: in where the skin has burst, round the core and out at the open end, then along the cords.
+
+## 🔴 Three forests, Once a Year to The Soft Landing (2026-12-25, `claude/forest-cells-31`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{templebell,pram,parachute}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Once a Year: in low beneath the rim, up round the core and out where the bronze has cracked, then along the log that strikes it.
+- [ ] The Perambulator: in over the quilt, round behind the core under the pleats, out by the missing board and through a wheel.
+- [ ] The Soft Landing: in between two cords, up round the core into the silk, and out by the vent or a torn panel.
+
+## 🔴 Four forests, The Snowman to Nine Reeds (2026-12-25, `claude/forest-cells-30`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{snowman,moongate,armchair,ninereeds}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Snowman: in where he has thawed, round the core and out by his shoulder, then up past the scarf.
+- [ ] The Moon Gate: round the core and through the gate, through a window on either side, then along the tiles.
+- [ ] Whose Chair It Was: over the arm, round behind the core, out where the stuffing comes through the back, then under among the springs.
+- [ ] Nine Reeds: up the longest pipe, down the shortest, then ride a ribbon of breath above them.
+
+## 🔴 Three forests, The Straw Hat to Home by Twelve (2026-12-25, `claude/forest-cells-29`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{strawhat,roundhole,coach}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Straw Hat: in low under the brim, up into the crown, round the core and out by the nibbled hole.
+- [ ] The Round Hole: in at the round front door, behind the core and out by the board that hangs loose.
+- [ ] Home by Twelve: in at the open door, round behind the core, out by the far window and down through a wheel.
+
+## 🔴 Four forests, The Lamp in the Wood to The Gown (2026-12-25, `claude/forest-cells-28`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lamppost,wheelbarrow,coveredwagon,ballgown}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Lamp in the Wood: in by the open pane, round the core and out by the chimney. The open pane does not block the way.
+- [ ] The Wheelbarrow: in past the wheel, up over the side through the daisies, round the core and out between the handles.
+- [ ] This Will Do: in at the back between the flaps, round the core, out over the driver's board and back through the spokes.
+- [ ] The Gown: in where the skirts part at the front, round inside, and out under the hem.
+
+## 🔴 Four forests, The Wishing Well to Root Over Rock (2026-12-25, `claude/forest-cells-27`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wishingwell,tyreswing,treetop,rootrock}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Wishing Well: in past the bucket, down round the core to the pennies, out by a gap in the stones and up through the roots.
+- [ ] The Tyre Swing: round the inside of the tyre from the open rim, then through the hole and out over the water.
+- [ ] The Treetop: in under the hood, down between the core and the quilt, and out by the foot.
+- [ ] Root Over Rock: between the roots, up the lean of the trunk and through the clouds of leaf.
+
+## 🔴 Three forests, The Moon in the Oak to The Sleigh (2026-12-25, `claude/forest-cells-26`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{moonoak,windchimes,sleigh}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Moon in the Oak: in by a crater, round the inside of the moon and out at a horn. No bough blocks a crater.
+- [ ] Wind Chimes: down one pipe, under the core, round the sail and up another. A vessel fits inside a pipe.
+- [ ] The Sleigh: over the side, round the core, out past the lantern, then along a runner to its curl.
+
+## 🔴 Four forests, The Helmet to The Picnic (2026-12-25, `claude/forest-cells-25`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{helmet,laststop,harp,picnic}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Helmet: in under the chin, round the core, and out by the eyes. The sword stands clear of the way.
+- [ ] The Last Stop: in by the smokebox door, down the boiler, out through the cab, then back between the driving wheels.
+- [ ] The Harp: between two strings, round the core, and up to the neck. No string crosses the core.
+- [ ] The Picnic: up over the rim beside the ants, in under the handle and round the core.
+
+## 🔴 Four forests, The Old Car to The Arbour (2026-12-25, `claude/forest-cells-24`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldcar,stavechurch,belltent,arbour}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Car: in by the open door, round the core, out through the windscreen, then underneath between the wheels.
+- [ ] The Stave House: in by the carved door between the posts, round the core, and out under the eaves.
+- [ ] Lights On: in between the flaps, round the lamp, and out along the ropes. No fir stands in the way of the door.
+- [ ] The Arbour: once round the walk under the grapes, then out between two posts into the court.
+
+## 🔴 Four forests, The Watering Can to The Gramophone (2026-12-25, `claude/forest-cells-23`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wateringcan,mitten,spinningwheel,gramophone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Watering Can: in at the top under the handle, round the core, out by the hole in the back, and under the rain from the rose.
+- [ ] The Lost Mitten: up through the cuff, round the core, out along the thumb. The firs and stars of the knitting read from outside.
+- [ ] The Spinning Wheel: through the spokes one after another, along the cord to the bobbin, and up to the distaff.
+- [ ] The Gramophone: in past the petals, round the core in the throat, and down over the record.
+
+## 🔴 Four forests, The Scarecrow to The Windfall (2026-12-25, `claude/forest-cells-22`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{scarecrow,snowdrop,canoe,windfall}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Scarecrow: in between the lapels, down past the core, out under the hem. Then along a sleeve and out at the cuff.
+- [ ] The Snowdrop: up from the drift, in between two petals, and round the core inside the bell.
+- [ ] The Canoe: the length of it inside, under the thwarts, over the side, and back underneath among the lily stems.
+- [ ] The Windfall: in by the grub's road, round the rooms with the pips, out by the bite.
+
+## 🔴 Four forests, The Old Boot to The Hut That Walks (2026-12-25, `claude/forest-cells-21`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldboot,skep,earofcorn,walkinghut}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Boot: in by the hole in the toe, along under the laces, past the windows, out at the top through the hawthorn.
+- [ ] The Skep: in by the bees' door, up between the combs, out by the hole in the side.
+- [ ] The Ear of Corn: in by a pecked gap, round the core inside the cob, and out by another.
+- [ ] The Hut That Walks: in by the round window at the back, over the rafters, out by the door, and down between the legs.
+
+## 🔴 Seven forests, The Cello to Daughters (2026-12-25, `claude/forest-cells-20`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{cello,nestingdolls,longhollow,cuckoo,gift,opencage,daughters}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seven builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Cuckoo Clock: in by the middle of the dial, round behind the wheels, up between the bellows, out by the cuckoo's door.
+- [ ] The Gift: up the ladder through the hatch, round the core inside the horse, and out by a gap between the planks.
+- [ ] The Open Cage: in by the open door, round the swing, and out between two bars.
+- [ ] Daughters: in by the tall scar, up the hollow of the burnt trunk, over the edge and down between the young trees.
+- [ ] The Cello: in by a sound hole, past the post, out along the strings. The Long Hollow: once round, inside, from roots to break.
+
+## 🔴 Seven forests, The Grown Ship to Lantern Night (2026-12-25, `claude/forest-cells-19`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{grownship,maypole,tumbleweeds,greenman,walnut,belljars,lanternnight}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seven builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Grown Ship: in between the ribs on the open side, along the hold under the core, and up past a mast.
+- [ ] The Green Man: in at the mouth, round behind the eyes, out through the back of the head.
+- [ ] The Walnut: in at the crack, round the street between shell and kernel, and through the split past the thin wall.
+- [ ] Bell Jars: into a jar by its open pane, and round the broken one. Lantern Night: up through a round lantern past the flame.
+- [ ] Maypole: in under the ribbons to the pole. Tumbleweeds: into one of those against the fence.
+
+## 🔴 Eight forests, The Gall Wood to The Herbarium (2026-12-25, `claude/forest-cells-18`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gallwood,seventeen,insidefig,milkweed,beaverworks,climbers,chollabones,herbarium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Beaver Works: along the lake to the lodge, in by a low door, and up into the dry room. Then over the dam.
+- [ ] Cholla Bones: the whole length of a fallen one, inside it. The Herbarium: from page to page through the four eaten holes.
+- [ ] Inside a Fig: out through the ring of scales. Seventeen Years: in by the split down the back of an empty suit.
+- [ ] The Climbers: under the leaves at the ants' height, then down along the road. Milkweed: into an open pod.
+- [ ] The Gall Wood: into an oak apple by its door.
+- [ ] In a voyage: The Climbers and Milkweed are over 11,000 prisms, so thinned there. Check that they still read.
+
+## 🔴 Fifteen forests, Monkey Puzzles to the Struck Oak, and eighteen repaired (2026-12-25, `claude/forest-cells-17`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeypuzzle,bottlegourds,reedbed,craneflowers,bladderworts,theflinch,cannonballs}.py`
+and `{morningglories,screwpines,forestkept,takeover,keys,snowghosts,jericho,struckoak}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Bottle Gourds: in by a round door and up into the neck. Bladderworts: past the whiskers into a sprung trap and out again.
+- [ ] The Reed Bed: once round the channel, and into a nest. Look for the odd egg.
+- [ ] What the Forest Kept: in through the torn tail, up the cabin past the trunk, and then find the other wing.
+- [ ] The Struck Oak: up the wound inside the trunk. Snow Ghosts: in under a hem to the tree. Roses of Jericho: into a closed fist.
+- [ ] Morning Glories: from the night side to the morning side, in at a star and out at a throat. The Takeover: from the clean side in.
+- [ ] Screw Pines: round a screw from legs to crown. Sycamore Keys: down one spiral track to its key.
+- [ ] The Flinch: from the shut side over the edge to the open side.
+- [ ] Monkey Puzzles: up a young tree tier by tier. Crane Flowers: down an open beak. Cannonball Trees: into a burst ball on the ground.
+- [ ] Repaired, and worth one look each: Acorn Granary (woodpeckers have wings), Mistletoe (berries), Under the Lilies (cross walls
+      under the pads), The Coppice (woven hurdles), Conkers (the pale patch), Teasels (ponds at the joints), Amber (wings in the resin),
+      Root and Ruin (roofs and steps), Hogweed (seeds on the cages), Wisteria Walk (petals on the road), Air Plants, Cloud Pruned, Cobra
+      Lilies, Espaliers, Drowned Cypress, Hedge Maze, Artichokes, Titan Arums.
+- [ ] In a voyage: The Flinch, Cannonball Trees, Morning Glories, The Takeover, Roses of Jericho. Over 11,000 prisms, so thinned there. Check that they still read.
+
+## 🔴 Eight forests, The Night Before to the Holloway (2026-12-24, `claude/forest-cells-16`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{baubles,pipevines,loveinamist,cabbages,strawberries,fritillaries,teasels,holloway}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Night Before: into a globe by its window, and into an opened parcel. Dutchman's Pipes: in at the heart, out at the back.
+- [ ] The Holloway: once round the lane at speed, and out by a field gate. Chequered Bells: up into a bell between its tongues.
+- [ ] The Cabbage Patch: between two leaves to the heart. Strawberry Bed: into an eaten berry.
+- [ ] Love in a Mist: through the threads and in between two ribs. Teasels: round the comb inside its crown.
+- [ ] In a voyage: The Night Before, Strawberry Bed. Over 11,000 prisms, so thinned there. Check that they still read.
+
 ## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{rainbowgums,titanarums,corkoaks,artichokes,rookery,sargasso,banksias,crookedwood}.py`.
