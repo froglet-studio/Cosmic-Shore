@@ -181,11 +181,11 @@ SHOTS = {
     "under": {"pos": (-X * 420 - Y * 760 + Z * 260).tolist(), "target": (Y * 500).tolist(), "fov": 108},
 }
 FLORA = [
-    {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Reed", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "Radiolarian", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
+    {"species": "Papyrus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Reed", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cattail", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Frogspawn", "element": "Mass", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Heron", "Time"), ("Heron", "Charge"), ("Koi", "Time"), ("TreeFrog", "Mass"), ("Krill", "Space"))]
+    ("Heron", "Space"), ("Koi", "Charge"), ("WaterStrider", "Time"), ("Dragonfly", "Mass"))]
 HIVES = []

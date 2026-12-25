@@ -139,11 +139,11 @@ SHOTS = {
     "side": {"pos": (X * 1130 - Y * 160).tolist(), "target": (Y * 120).tolist(), "fov": 106},
 }
 FLORA = [
-    {"species": "Saxifrage", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "ReindeerLichen", "element": "Space", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "CottonGrass", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "Snowflake", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.4},
+    {"species": "Saxifrage", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "ReindeerLichen", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "CottonGrass", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Snowflake", "element": "Time", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wolf", "Time"), ("Wolf", "Mass"), ("Hare", "Space"), ("BarnOwl", "Charge"))]
+    ("MuskOx", "Charge"), ("Wolf", "Space"), ("Hare", "Mass"), ("Skua", "Time"))]
 HIVES = []

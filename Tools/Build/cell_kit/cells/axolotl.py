@@ -158,10 +158,11 @@ SHOTS = {
     "above": {"pos": at(330, 1040, 330).tolist(), "target": at(0, 0, 40).tolist(), "fov": 108},
 }
 FLORA = [
-    {"species": "Clover", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.3},
-    {"species": "Thistledown", "element": "Mass", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "WaterHyacinth", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Horsetail", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Lotus", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Frogspawn", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Firefish", "Mass"), ("Tadpole", "Time"), ("Firefish", "Space"), ("Tadpole", "Charge"))]
+    ("Axolotl", "Mass"), ("Daphne", "Time"), ("Polliwog", "Space"), ("Crayfish", "Charge"))]
 HIVES = []

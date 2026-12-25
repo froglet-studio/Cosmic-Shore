@@ -242,11 +242,11 @@ SHOTS = {
     "blanket": {"pos": at(-420, -500, 900).tolist(), "target": at(120, -560, 0).tolist(), "fov": 96},
 }
 FLORA = [
-    {"species": "Clover", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "PampasGrass", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Thistledown", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Welwitschia", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "PricklyPear", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Palm", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "SpiralAloe", "element": "Time", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Gazelle", "Time"), ("Beetle", "Mass"), ("Swallow", "Space"), ("Beetle", "Charge"))]
+    ("Camel", "Charge"), ("Jerboa", "Space"), ("Scarab", "Mass"), ("Sidewinder", "Time"))]
 HIVES = []

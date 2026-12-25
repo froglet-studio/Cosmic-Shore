@@ -160,11 +160,11 @@ SHOTS = {
     "road": {"pos": (-Z * 940 + Y * 560 + X * 200).tolist(), "target": (-Z * 300 - Y * 300).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "Clover", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Horsetail", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
+    {"species": "Gunnera", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Morel", "element": "Charge", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Ladybird", "Charge"), ("Beetle", "Mass"), ("TreeFrog", "Space"), ("Isopod", "Time"))]
+    ("VelvetWorm", "Mass"), ("TreeFrog", "Time"), ("Ladybird", "Space"), ("Isopod", "Charge"))]
 HIVES = []

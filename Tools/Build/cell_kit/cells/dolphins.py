@@ -176,11 +176,11 @@ SHOTS = {
     "landing": {"pos": at(860, -380, 520).tolist(), "target": at(-60, 200, -60).tolist(), "fov": 104},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Clover", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Thistledown", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Elkhorn", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "SeaFan", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "MermaidCup", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Firefish", "Time"), ("Tadpole", "Mass"), ("Swallow", "Space"), ("Tadpole", "Charge"))]
+    ("Flyingfish", "Mass"), ("Minnow", "Time"), ("Tern", "Space"), ("Turtle", "Charge"))]
 HIVES = []

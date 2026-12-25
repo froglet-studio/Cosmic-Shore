@@ -14542,6 +14542,8 @@ And three that are not quite what they look like:
 
 They ask for a creature that passes for a plant until it moves, for a herd whose bands run together so that a hunter can only pick out one that is alone, and for a creature made of what others say of it, which takes on a plate or a horn each time somebody new sees it.
 
+Forty-three of these animal cells were first stocked with the same few beetles, swallows and clover, even on the sea bed. Each now holds what its animal lives among, eats or fears, with small living ones of its own kind where the game has them: hippos under the hippo, ants round the ant, flying fish by the dolphins.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

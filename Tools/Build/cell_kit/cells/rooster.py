@@ -190,11 +190,11 @@ SHOTS = {
     "front": {"pos": at(260, 60, 1130).tolist(), "target": at(0, 160, 0).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "Clover", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Thistledown", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Sunflower", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Maize", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Barley", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Blowball", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swallow", "Time"), ("Swallow", "Space"), ("Beetle", "Mass"), ("Ladybird", "Charge"))]
+    ("Swallow", "Mass"), ("Ladybird", "Time"), ("Mouse", "Space"), ("Bee", "Charge"))]
 HIVES = []

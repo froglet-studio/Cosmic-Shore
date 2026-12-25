@@ -165,11 +165,11 @@ SHOTS = {
     "shoal": {"pos": at(500, 500, -900).tolist(), "target": at(0, 260, 0).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Clover", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Thistledown", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Anemone", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "TubeSponge", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swallow", "Time"), ("Firefish", "Charge"), ("Penguin", "Mass"), ("Tadpole", "Space"))]
+    ("Seal", "Space"), ("Puffin", "Charge"), ("Firefish", "Time"), ("Squid", "Mass"))]
 HIVES = []
