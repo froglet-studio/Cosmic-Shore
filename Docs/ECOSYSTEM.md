@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Embroidery hoops, nesting dolls and a sushi belt round the world** (2026-12-25), three cells:
+
+- **Unpick It and Start Again**: six embroidery hoops as wide as fields round a patchwork cushion, every stitch a little cross: a heart, a house, a bird, a flower, a boat and a cat left unfinished, with a needle on its thread, cotton reels, scissors and pins.
+- **There Is Always One More Inside**: nine wooden dolls in a ring from biggest to smallest, three of them twisted open with a smaller one inside, half of a giant one at either end of the world, and the painter's brushes and pots.
+- **That One Has Been Round Twice**: a conveyor belt winding right round the world with small plates of sushi on it, customers on tall stools beside it, paper lanterns, and four giant pieces held up in chopsticks, two of them rolls you can fly through.
+
 **A crossword to fly through, a wormhole and a drive-in cinema** (2026-12-25), three cells:
 
 - **Four Down, Five Letters**: forty-six real words crossing in three directions through a lattice of open cubes, over a round crossword grid, with pencils and rubbers left lying about.

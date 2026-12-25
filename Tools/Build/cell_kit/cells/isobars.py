@@ -158,7 +158,7 @@ def winds(w):
         # and the word for it, H or L, standing at the top or at the bottom
         w.part = "letter"
         R = height(pressure(c)[0]) + (66 if not low else 30)
-        x, y = a, b
+        x, y = np.cross(c, b), b                                 # right, for somebody looking down at it: an L has a right way round
         z = 1.35
         bars = [((-26, 0), (0, 1), 84), ((26, 0), (0, 1), 84), ((0, 0), (1, 0), 32)] if not low else [((-20, 0), (0, 1), 84), ((8, -34), (1, 0), 38)]
         for (px, py), (ux, uy), L in bars:

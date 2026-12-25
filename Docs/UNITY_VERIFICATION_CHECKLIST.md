@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Unpick It and Start Again, There Is Always One More Inside and That One Has Been Round Twice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Embroidery hoops, nesting dolls and a sushi belt round the world". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Unpick It and Start Again**: fly up to the house until you can see single stitches, then follow the thread at the unfinished cat through the cloth. Can you still see the pictures from right across the cell?
+2. **There Is Always One More Inside**: fly in at the waist of the biggest doll, once round the one inside, and out under the hat. Is there room at full speed, and do the faces read as faces?
+3. **That One Has Been Round Twice**: ride just above the belt all the way round, then go through the middle of a giant roll. Can you tell the kinds of sushi apart as they pass?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Four Down, Five Letters, Both Clocks Are Right and Nobody Is Watching the Film (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A crossword to fly through, a wormhole and a drive-in cinema". Never run in Unity. Toy Box, Cell Selector.
