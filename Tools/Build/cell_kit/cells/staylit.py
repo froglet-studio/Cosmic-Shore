@@ -98,9 +98,9 @@ def cut(d, more=0.0):
 
 SHAPES = (SMILE, [(-0.58, 0.14), (-0.16, 0.14), (-0.30, 0.52)], [(0.58, 0.14), (0.16, 0.14), (0.30, 0.52)], [(-0.10, -0.12), (0.10, -0.12), (0.0, 0.06)], STAR, MOON)
 LID = 0.46
-LIGHTS = choose(6, 0.90, lambda d: d @ AXIS < 0.9, 300)
+LIGHTS = choose(6, 0.80, lambda d: d @ AXIS < 0.9 and angle(d, FACE) > 0.95, 300)   # nothing stands in front of the face
 SPOONS = choose(2, 1.6, lambda d: rest(d, 0.60, LIGHTS), 900)
-HANGS = choose(13, 0.46, lambda d: not cut(d, 0.10) and angle(d, AXIS) > 0.25 and rest(d, 0.32, LIGHTS) and rest(d, 0.40, SPOONS), 1500)
+HANGS = choose(13, 0.46, lambda d: not cut(d, 0.10) and angle(d, FACE) > 0.85 and angle(d, AXIS) > 0.25 and rest(d, 0.32, LIGHTS) and rest(d, 0.40, SPOONS), 1500)
 
 
 def build(w):
@@ -172,10 +172,10 @@ def front(d, f, r, back, aim, across=60.0):
 
 
 SHOTS = {
-    "whole": eye(_y * 800 + FACE * 40 + AXIS * 160, FACE * 1060 - _y * 130 - AXIS * 40, AXIS, 88),
+    "whole": eye(W.unit(FACE + _y * 1.25 + AXIS * 0.12) * 860, FACE * 1080 - _y * 60 - AXIS * 60, AXIS, 92),
     "spoon": front(SPOONS[0], 0.2, 790, 440, 720, 0),
-    "candle": front(LIGHTS[1], 1.2, 780, 430, 700, 0),
-    "seeds": front(HANGS[0], 2.9, 800, 420, 800, 0),
+    "candle": front(LIGHTS[3], 0.65, 780, 430, 700, 0),
+    "seeds": front(HANGS[0], 3.0, 800, 420, 800, 0),
     "star": eye(CARVED[4][0] * 520, CARVED[4][0] * 1110, AXIS, 88),
     "lid": eye(AXIS * 520, AXIS * 1110, _x, 96),
 }
