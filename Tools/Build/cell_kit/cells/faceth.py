@@ -29,8 +29,8 @@ STEP = 104                                                                   # f
 WIND = math.radians(20)                                                      # and how far each is turned from the last
 
 # A four, in the seven bars of a calculator: (x, y, lies flat, is on)
-BARS = ((0, 352, 1, 0), (-201, 176, 0, 1), (201, 176, 0, 1), (0, 0, 1, 1), (-201, -176, 0, 0), (201, -176, 0, 1), (0, -352, 1, 0))
-BACK = -850
+BARS = ((0, 270, 1, 0), (-150, 135, 0, 1), (150, 135, 0, 1), (0, 0, 1, 1), (-150, -135, 0, 0), (150, -135, 0, 1), (0, -270, 1, 0))
+BACK = -800
 
 
 def lit(x, y):
@@ -39,8 +39,8 @@ def lit(x, y):
     for bx, by, flat, on in BARS:
         if on:
             dx, dy = abs(x - bx), abs(y - by)
-            far = math.hypot(max(0, dx - (123 if flat else 20)), max(0, dy - (20 if flat else 123)))
-            best = max(best, 1 - far / 85)
+            far = math.hypot(max(0, dx - (95 if flat else 20)), max(0, dy - (20 if flat else 95)))
+            best = max(best, 1 - far / 75)
     return max(0.0, best)
 
 
@@ -87,17 +87,17 @@ def glass(w):
         a, b = (X, UP) if flat else (UP, X)
         n = 5
         for i in range(n):
-            q = c + a * (i - (n - 1) / 2) * 60
-            wide = 54 if 0 < i < n - 1 else 32
+            q = c + a * (i - (n - 1) / 2) * 46
+            wide = 44 if 0 < i < n - 1 else 27
             if on:
                 w.part = "bar"
-                w.plate(q, Z, a, (wide, 15, 55), TURN[2])
+                w.plate(q, Z, a, (wide, 15, 42), TURN[2])
             for s in (-1, 1):
                 w.part = "frame"
-                w.plate(q + b * s * (wide / 2 + 13), Z, a, (9, 22, 54), W.BLUE)
+                w.plate(q + b * s * (wide / 2 + 13), Z, a, (9, 22, 41), W.BLUE)
         for s in (-1, 1):
             w.part = "frame"
-            w.plate(c + a * s * 160, Z, b, (9, 22, 42), W.BLUE)
+            w.plate(c + a * s * 124, Z, b, (9, 22, 36), W.BLUE)
 
 
 def build(w):
