@@ -106,6 +106,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   outside and a tunnel from inside, for the same prisms. Its suckers are rings on the side that faces the core, where the pilot is.
 - **A moment, not a place** (Stand Back, 2026-12-25): popcorn drawn as four balls round a gold middle reads at any size, so the same shape fills the
   pan, the air and the floor. Leave some seeds unpopped among them: they carry the third colour and say what is about to happen.
+- **Colour by which way it faces** (And Again From the Top, 2026-12-25): eleven folds with one flank edged violet and the other cyan. The same room is
+  violet flown up and cyan flown down, for no more prisms, and the pilot always knows which way they are going.
+- **Animals want to be half as big again** (Who Shut the Gate): drawn to the scale of the room they were lost in it. A small wrapper that draws the
+  same thing `k` times the size about its feet (`Big`) fixes that without touching the drawing. Pale wool sank into the wall, so it has a colour.
 - **Glass is two rims** (Five More Minutes): a glass tiled all the way up hid the teeth inside it. A solid foot and two hoops read as a glass and
   show what is in it.
 - **Soft is many thin rods, leaning one way** (Windows Up): 25 courses of 11 rods, each tipped half a turn off straight out, read as a spinning

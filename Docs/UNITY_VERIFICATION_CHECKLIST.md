@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 And Again From the Top and Who Shut the Gate (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **And Again From the Top** (inside an accordion): fly from one end to the other and back. Do the folds change from violet to cyan with the way you fly? Find the one reed that is bent. Is there room to turn inside a fold?
+2. **Who Shut the Gate** (a barn): find the cow on the hay, the pig in the trough and the hens on the rafters. Does the tractor read, and does the open gate draw you out?
+
 ## 🔴 Stand Back and Five More Minutes (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
