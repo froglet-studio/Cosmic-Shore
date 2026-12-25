@@ -13,7 +13,7 @@ import room
 
 KEY = "lilypad"
 SEED = 2357
-NAME = "Room for One"
+NAME = "Keep Very Still"
 DESCRIPTION = "Somebody always puts the baby on it. There is a photograph, there is one in every botanical garden, and the baby is never pleased. It holds, too. It is a leaf as thin as a leaf, and underneath are ribs like the roof of a railway station, and that is no accident, because somebody looked at this and went home and drew the roof. Fly in over the rim, round the core, then down through the notch where the rain runs out, and look up. That is the best part. Mind the spikes. They are for the fish."
 ORIGIN = {
     "maker": "a slow brown river that comes up into the trees once a year",

@@ -33377,7 +33377,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
-## 🔴 Three forests, Weather Permitting to Room for One (2026-12-25, `claude/forest-cells-63`, NOT RUN IN EDITOR)
+## 🔴 Three forests, Weather Permitting to Keep Very Still (2026-12-25, `claude/forest-cells-63`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{mosscapsule,cyclamen,lilypad}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
@@ -33386,7 +33386,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
       outside the membrane.
 - [ ] Weather Permitting: in between two teeth, round the core, down inside the jar, and out.
 - [ ] Wound Up: up between two petals, round the core, over the top, and down through the middle of a spring.
-- [ ] Room for One: in over the rim, round the core, down through the notch, and back under the ribs looking up.
+- [ ] Keep Very Still: in over the rim, round the core, down through the notch, and back under the ribs looking up.
 
 ## 🔴 Three forests, Far Too Early to Nobody Said They Went Together (2026-12-25, `claude/forest-cells-62`, NOT RUN IN EDITOR)
 

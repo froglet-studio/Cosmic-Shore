@@ -10,30 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: Room for One StarMoss Space Flora Config Data
+  m_Name: Keep Very Still Haircap Time Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: c01dfe8f4f1b539d78ade4f74e2a4bbb, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 768c6ff994df53c60dcbe57132a926d5, type: 3}
   SpawnProbability: 1
-  InitialSpawnCount: 2
+  InitialSpawnCount: 5
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
-  PopulationSize: 1
-  MaxLivePopulation: 3
-  GrowthPerOffspring: 29
+  PopulationSize: 2
+  MaxLivePopulation: 7
+  GrowthPerOffspring: 52
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
   OffspringSpread: 60
-  PreferredSites: 1
-  Element: 3
+  PreferredSites: 8
+  Element: 4
   Variant:
     Enabled: 1
-    PlantScale: 0.4
-    HeartWorldScale: 1.833
-    LeafSize: {x: 1.2, y: 1.2, z: 1.2}
-    GrowPeriod: 1.8
+    PlantScale: 0.5
+    HeartWorldScale: 2.834
+    LeafSize: {x: 2.2, y: 2.2, z: 1.4}
+    GrowPeriod: 0.45
     ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 84
+    MaxTotalSpawnedObjects: 150
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []

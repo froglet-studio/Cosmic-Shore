@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: Room for One Cell Spawn Profile
+  m_Name: Keep Very Still Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,8 +19,8 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: f22e740eb314c640e5f02003522a9175, type: 2}
-  - {fileID: 11400000, guid: 51eae8c05fc18e39fc71587f466ee573, type: 2}
+  - {fileID: 11400000, guid: af1df98eb85e84bfd9e365e515fa53bc, type: 2}
+  - {fileID: 11400000, guid: f75dc566d7365701788d9a2de959fee5, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1
