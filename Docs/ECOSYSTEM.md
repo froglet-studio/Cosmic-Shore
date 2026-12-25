@@ -14187,6 +14187,13 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**Sand, rain, a tune and a fair** (2026-12-24), four cells:
+
+- **Hourglasses**: six hourglasses, each a different way through its hour, with a pit in the sand above and a dune growing below.
+- **Rainy Day**: twenty umbrellas in the rain. Every thread of rain stops at whatever canopy is under it, so each keeps a dry room.
+- **Music Box**: three pinned drums turning against their combs, rings spreading from the notes just played, and three dancers.
+- **Night at the Fair**: four big wheels whose cabins hang level, and four helter-skelters with a slide wound round each.
+
 **Dragons, pinball, tea and snow** (2026-12-24), four cells:
 
 - **Dragon Festival**: seven hollow pagodas, and a paper dragon that winds between them all and can be flown from the inside.
@@ -14393,6 +14400,14 @@ And three whose subject is bent round the core as a shell, so it is seen from in
 - **What She Remembers**: an old elephant with the core before her brow. Her face and ears are a shell round the back and sides of the cell.
 
 What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
+
+And three more:
+
+- **The Crown**: a stag carries the core in his antlers, velvet hanging off them in strips and webs strung between the tines.
+- **Into the Wind**: a lion looks at you round the core. His face is a shell behind it and his mane blows out to the walls.
+- **The Lamp**: an anglerfish uses the core for her light. Her open mouth is a bowl round it, with teeth as long as towers.
+
+What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.

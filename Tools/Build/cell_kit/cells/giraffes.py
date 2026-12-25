@@ -168,6 +168,7 @@ def build(w):
     rng = np.random.default_rng(SEED + 1)
     necks = [giraffe(w, m, rng) for m in (0, 1)]
     savanna(w, necks)
+    B.first(w, "eye", "horn", "ear", "nostril", "tail")
     B.plots(w, W.BED, 9, air=(430, 480))
     B.plots(w, W.CLIMB, 9, air=(430, 500))
     B.plots(w, W.BASKET, 5, air=(560, 1040))

@@ -66,7 +66,7 @@ def mole(w):
     for m in (-1, 1):
         w.part = "eye"                                   # hardly there at all
         p, o = HEAD.at(0.30, m * 0.85, 14), HEAD.out(0.30, m * 0.85)
-        w.ring(p + o * 4, o, 17, 26, 15, 6, W.BLUE, face="axis")
+        w.ring(p + o * 4, o, 21, 22, 15, 6, W.BLUE, face="axis")
         w.part = "whisker"
         for k in range(7):
             a = HEAD.at(0.10 + 0.03 * (k % 3), m * (0.75 + 0.25 * k), 6)
@@ -171,6 +171,7 @@ def build(w):
     star(w)
     mole(w)
     earth(w)
+    B.first(w, "eye", "digit", "bead")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1040))

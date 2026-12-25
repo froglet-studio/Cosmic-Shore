@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
+
+Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Last Train**: in at the back of a carriage and out at the front, then on through the tunnel. Is there room for a big vessel, and does a train read as a train from across the hall?
+2. **Narrows** (terraces outside the canyon), **Boxwork** (rims round the outer blades), **Paper Nest** (litter on the core), **Glow-worm Grotto** (the whole roof): these pieces are new to the game. Does anything get in the way of a start?
+3. **House Lights**: along the front of a balcony, round the painted moon, between the rings of a chandelier, and out through a curtain. Does the hall feel like one great room, and is the scenery easy to dodge at speed?
+4. **Big Cheese**: down through a hole in a wheel, then the long tunnel from side to side. Is there room for a big vessel, and do the mice read as mice?
+
 ## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1822,6 +1831,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 The Crown, Into the Wind and The Lamp (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Crown**: thread the tines on one side from the face up to the top. Are the webs seen in time to dodge them?
+2. **Into the Wind**: fly out along a lock of the mane. From in front, is it a lion before you are told so?
+3. **The Lamp**: in between two teeth, round the inside of the mouth and out. Is there room between the teeth and the core?
 
 ## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
 
@@ -2151,6 +2168,16 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sand, rain, a tune and a fair". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hourglasses**: in through the ribs of the glass, then skim the dune below the neck.
+2. **Rainy Day**: duck under a canopy. Is it clear from below that the rain has stopped there?
+3. **Music Box**: fly through a drum from end to end. Do the open middles of its wheels let the vessel out?
+4. **Night at the Fair**: fly round a big wheel between its rims, then ride a slide to the ground.
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
@@ -2388,6 +2415,16 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: The Avenue's roof, Old Workings' vein, and parts put back in seven more cells (Garrett, 2026-12-24)
+
+Drawn from the real assets, never run in Unity. Toy Box, Cell Selector.
+
+1. **The Avenue**: one road runs under gold trees, the other under ruby ones. Race the gold road to a crossing. Does the jade roof close overhead, and can you still climb out through it? Frame rate under it.
+2. **Old Workings**: follow the jade vein along the wall of a gallery. Do the posts keep clear of your wings?
+3. **Mills and Tulips**, **The Clay Army**: jade towers with gold sails; one colour to each trench of soldiers. Does each read from across the cell?
+4. **Mangrove Creek**: the crowns hold nearly twice the leaves. Is there still a way through under them?
+5. **Skylands, Pitcher, Curtains, Fiddleheads, Somersault, Radiolaria**: rivers, healed rims, ice needles, hearts, stings and wheels are whole again. Does anything now stand in a lane you used to fly?
 
 ## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
 

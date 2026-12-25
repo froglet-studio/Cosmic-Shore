@@ -43,7 +43,7 @@ def stand(i):
 def mill(w, i):
     d, f, s, size = stand(i)
     H = 286 * size
-    team, second = W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3]
+    team, second, cloth = W.TEAMS                                # jade towers, ruby caps and galleries, gold sails
     m = 8
     w.part = "tower"
     rows = 8
@@ -93,7 +93,7 @@ def mill(w, i):
             x0, x1 = 0.17 + 0.83 * c / cells, 0.17 + 0.83 * (c + 1) / cells
             wide = 50 * size
             face = W.unit(f + q * (0.34 - 0.22 * x0))
-            w.plate(hub + o * L * (x0 + x1) / 2 + q * (wide / 2 + 6), face, o, (wide * 0.94, 5, L * (x1 - x0) * 0.90), team if c % 2 else second)
+            w.plate(hub + o * L * (x0 + x1) / 2 + q * (wide / 2 + 6), face, o, (wide * 0.94, 5, L * (x1 - x0) * 0.90), cloth)
         w.rod([hub + o * L * 0.17 + q * (wide + 11), hub + o * L + q * (wide + 11)], 4, 4, 62, W.BLUE)
     for sg in (-1, 1):                                           # the tail that turns the cap
         w.rod([top - f * 30 * size + s * sg * 26 * size, d * (452 + H * 0.36) - f * 128 * size], 6, 6, 60, W.BLUE)
@@ -123,7 +123,7 @@ def fields(w):
                 continue
             w.part = "row"                                       # a ridge of blooms: two sides leaning together
             side = np.cross(d, along)
-            team = W.TEAMS[block % 3]
+            team = W.TEAMS[1 + block % 2]
             for sg in (-1, 1):
                 w.plate(d * 452 + side * sg * 8, W.unit(d + side * sg * 0.9), along, (21, 5, 44), team)
 
@@ -143,7 +143,7 @@ def tulips(w):
         if not room.free(c + d * R, R * 1.9, 6) or not room.free(d * (470 + tall / 2), 24, 4):
             continue
         u, v = W.tangent_pair(d)
-        team = W.TEAMS[laid % 3]
+        team = W.TEAMS[1 + laid % 2]
         w.part = "tulip"
         w.rod([d * 452, d * (452 + tall / 2) + u * 7, c], 7, 7, 46, W.BLUE)
         for s in (-1, 1):                                        # two long leaves
@@ -151,7 +151,7 @@ def tulips(w):
             q = np.cross(d, o)
             for a, b in (((8, 10), (30, tall * 0.36)), ((31, tall * 0.38), (40, tall * 0.68))):
                 p0, p1 = d * (452 + a[1]) + o * a[0], d * (452 + b[1]) + o * b[0]
-                w.plate((p0 + p1) / 2, np.cross(q, p1 - p0), p1 - p0, (19 if a[0] == 8 else 12, 5, np.linalg.norm(p1 - p0) * 0.95), W.TEAMS[(laid + 1) % 3])
+                w.plate((p0 + p1) / 2, np.cross(q, p1 - p0), p1 - p0, (19 if a[0] == 8 else 12, 5, np.linalg.norm(p1 - p0) * 0.95), W.JADE)
         for k in range(6):
             g = math.tau * k / 6
             o = u * math.cos(g) + v * math.sin(g)
@@ -188,7 +188,7 @@ def geese(w):
                 up = W.unit(c)
                 go = W.unit(f - up * (f @ up))
                 x = np.cross(up, go)
-                team = W.TEAMS[i % 3]
+                team = W.JADE
                 w.plate(c, up, go, (13, 11, 38), W.BLUE)
                 w.plate(c + go * 36 + up * 3, up, go, (5, 5, 32), W.BLUE)
                 w.plate(c + go * 57 + up * 4, up, go, (8, 8, 11), team)

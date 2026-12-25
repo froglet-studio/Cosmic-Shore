@@ -61,10 +61,10 @@ def swan(w):
         p, n = head.at(0.27, m * 1.12, 7), head.out(0.27, m * 1.12)
         w.ring(p, n, 15, 12, 10, 7, W.BLUE, face="axis")
         w.part = "tail"
-    for k in range(9):                                   # the short tail, spread
-        a = (k - 4) * 0.17
+    for k in range(7):                                   # the short tail, spread, every other feather a step higher
+        a = (k - 3) * 0.24
         g = W.unit(-Z * math.cos(a) + X * math.sin(a) + Y * 0.42)
-        feather(w, [HULL.at(0.05, 0) + g * 200 * t + Y * 30 * t * t for t in np.linspace(0, 1, 5)], 34, lambda p: Y, DOWN, 40)
+        feather(w, [HULL.at(0.05, 0) + g * 260 * t + Y * (30 * t * t + 17 * (k % 2)) for t in np.linspace(0.22, 1, 6)], 34, lambda p: Y, DOWN, 40)
 
 
 def feather(w, P, wide, face, team, step, split=True):
@@ -183,6 +183,7 @@ def build(w):
             g = W.unit(g + rng.normal(size=3) * 0.8)
             q = W.tangent_pair(g)[0]
             feather(w, [p + g * 130 * (t - 0.5) + q * 30 * (t - 0.5) ** 2 for t in np.linspace(0, 1, 6)], 21, lambda c: q, W.TEAMS[int(rng.integers(1, 3))], 27)
+    B.first(w, "eye", "tail")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.LEDGE, 6, parts=("covert", "quill"))
     B.plots(w, W.BASKET, 9, air=(640, 1050))

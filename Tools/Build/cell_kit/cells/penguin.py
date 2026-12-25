@@ -169,6 +169,7 @@ def snow(w, rng):
 def build(w):
     penguin(w)
     colony(w)
+    B.first(w, "eye", "foot", "tail")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 8, air=(520, 1000))

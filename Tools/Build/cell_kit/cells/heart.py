@@ -70,7 +70,7 @@ def pipes(w):
     for k, s in enumerate((0.36, 0.42, 0.48)):               # three branches off the top of the arch
         c, z, o, b = body.frame(s)
         Q = [c + o * 80, c + o * 130 + b * 20 * (k - 1), c + o * 190 + b * 60 * (k - 1)]
-        tube(w, lambda t, Q=B.bezier(Q, 30): Q[min(29, int(t * 29))], 33, "branch", 4, k, pane=30)
+        tube(w, B.path(Q, 30), 33, "branch", 4, k, pane=30)
         if k != 1:
             w.sow(c + o * 60 + b * 105, b, W.LEDGE)
     p = W.unit(UP * 0.72 + _V * -0.62)
@@ -202,6 +202,7 @@ def build(w):
     vessels(w)
     ground(w)
     blood(w)
+    B.first(w, "branch", "cord")
     B.plots(w, W.LEDGE, 8, parts=("outer strand",))
     B.plots(w, W.BASKET, 9, parts=("aorta", "trunk"))
     B.plots(w, W.WATER, 9, air=(700, 1090))

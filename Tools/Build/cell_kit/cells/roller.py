@@ -193,6 +193,7 @@ def build(w):
     legs(w)
     ball(w)
     stars(w)
+    B.first(w, "tooth", "feeler")
     B.plots(w, W.LEDGE, 9, parts=("case", "shield"))
     B.plots(w, W.BASKET, 9, air=(580, 780))
     B.plots(w, W.WATER, 9, air=(600, 1080))
