@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A proposal in the sky, a marching band and whack-a-mole** (2026-12-25), three cells:
+
+- **With a C**: A proposal written in smoke round the whole sky, in letters as tall as a church, and the answer coming along underneath it from a second aeroplane. Everybody on the core is looking up and pointing.
+- **All out of Step but Gerald**: A marching band that goes all the way round the inside of a hoop, with drums, horns, slides and great curled basses. Everybody has the same knee up except for one, in his own colour.
+- **Always the Other One**: A fairground game round the whole core, with moles up through the holes and six mallets coming down where a mole was. There is a room under the board, where the moles stand on their springs.
+
 **A robot assembly line, a fire and three ski jumps** (2026-12-25), three cells:
 
 - **It Is Making Another One**: Twenty robot arms along a belt that runs round the inside of a hoop. The work grows from station to station, from a plate to a claw, and turns out to be another robot arm. The finished ones stand about on the core.

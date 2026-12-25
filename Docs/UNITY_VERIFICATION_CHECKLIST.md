@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 With a C, All out of Step but Gerald, and Always the Other One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A proposal in the sky, a marching band and whack-a-mole". Never run in Unity. Toy Box, Cell Selector.
+
+1. **With a C**: Follow the writing round, through the loops of the letters, and read it from the core.
+2. **All out of Step but Gerald**: Go along between the ranks, under the flags, and find him.
+3. **Always the Other One**: Drop through an empty hole and come up by another one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Making Another One, It Was Only Toast, and Still Going (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A robot assembly line, a fire and three ski jumps". Never run in Unity. Toy Box, Cell Selector.
