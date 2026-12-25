@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 No Strings and At Ease (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **No Strings** (a puppet cupboard): fly between a puppet and its strings, across a little stage under the curtain, and out by a keyhole. Can the strings be seen in time to miss them, or do they feel unfair?
+2. **At Ease** (an armoury): fly in at a suit's neck and out at a sleeve, through a ring of candles, and out by an archer's cross. Is there room inside a suit for a wing? Do the spear points read as dangerous?
+
 ## 🔴 Under the Bonnet and Wet Paint (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

@@ -94,3 +94,19 @@ def tube(w, pts, wide, deep, across, colour, course=42, pane=44, thick=11):
             f = float(np.interp(L[-1] * (i + 0.5 * (j % 2)) / m, L, ph))
             o = W.unit(x * math.cos(f) / A + y * math.sin(f) / B)
             w.plate(c + x * A * math.cos(f) + y * B * math.sin(f), o, go, (L[-1] / m * 0.92, thick, s[-1] / n * 0.93), colour(t, f))
+
+
+def local(d, m, go):
+    """Where a direction falls on the flat sheet that touches the ball at m: x to the side, y along go. None behind it."""
+    z = float(d @ m)
+    return (float(d @ np.cross(m, go)) / z, float(d @ go) / z) if z > 0.4 else None
+
+
+def rim(m, go, inside, reach=0.5, count=120):
+    """Directions round the edge of an opening cut at m. `inside(x, y)` says what is hole; every edge must be seen from the middle."""
+    side, out = np.cross(m, go), []
+    for a in np.linspace(0, math.tau, count + 1)[:-1]:
+        o = go * math.sin(a) + side * math.cos(a)
+        r = next((r for r in np.linspace(0.005, reach, 300) if not inside(r * math.cos(a), r * math.sin(a))), reach)
+        out.append(W.unit(m + o * r))
+    return out
