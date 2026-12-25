@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do What the Buzzard Does, How Is the Weather Up There, and Noses Pinched, and Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hang gliders, stilt walkers and swimmers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do What the Buzzard Does**: Join a wheel at the bottom and climb round it from wing to wing to the buzzard.
+2. **How Is the Weather Up There**: Fly between a pair of striped trousers, then up inside the skirt, which is only hoops.
+3. **Noses Pinched, and Smile**: Follow a leap from one pool to another, then hang above the star and look straight down.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Left a Bit, Left a Bit, There Went the Champion, and Four Backs and One Voice (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A paper donkey, sumo and a boat race". Never run in Unity. Toy Box, Cell Selector.

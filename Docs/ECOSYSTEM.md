@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hang gliders, stilt walkers and swimmers** (2026-12-25), three cells:
+
+- **Do What the Buzzard Does**: Hang gliders wheel upward in four warm columns of air over patchwork farms, each under its own cloud with a buzzard at the top. One has landed on the target, one is in a tree, and three are running off the hills.
+- **How Is the Weather Up There**: Six stilt walkers over a small town: a top hat, a hooped skirt, butterfly wings, a ruff with three clubs in the air, an umbrella with its own rain, and a beak. The houses come up to their knees and the crowd looks up.
+- **Noses Pinched, and Smile**: Six round pools with synchronised swimmers making a different pattern in each, and lines of them leaping from one pool to the next.
+
 **A paper donkey, sumo and a boat race** (2026-12-25), three cells:
 
 - **Left a Bit, Left a Bit**: A fringed paper donkey as big as a world, hung by a rope, with the core and a coat of wrapped sweets inside it. Its side is torn open, toffees pour out, and children in paper hats jump for them round one in a blindfold with a stick.
