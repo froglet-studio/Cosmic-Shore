@@ -55,12 +55,46 @@ namespace CosmicShore.Gameplay
                     return new Field(D, H, W, K, Voxel, Area, occ, Spine, SpineRadius);
                 }
 
-                /// <summary>Its recipe: the lab's defaults overlaid with its own learned numbers.</summary>
-                public Settings NewSettings()
+                /// <summary>Its recipe for a swarm of <paramref name="bodies"/>: the lab's defaults overlaid with its own learned
+                /// numbers, then with any learned for swarms at least that large (a name "at10:slots" holds from 10 bodies on;
+                /// the thin-spined forms, tuned on 10-16 bodies, 2026-12-25). 0 bodies: the plain recipe.</summary>
+                public Settings NewSettings(int bodies = 0)
                 {
                     var s = new Settings();
-                    for (int i = 0; i < SettingNames.Length; i++) s.Set(SettingNames[i], SettingValues[i]);
+                    for (int i = 0; i < SettingNames.Length; i++)
+                        if (SettingNames[i].IndexOf(':') < 0) s.Set(SettingNames[i], SettingValues[i]);
+                    int best = 0;
+                    for (int i = 0; i < SettingNames.Length; i++)
+                        if (AtLeast(SettingNames[i], out int least, out _) && least <= bodies && least > best) best = least;
+                    if (best > 0)
+                        for (int i = 0; i < SettingNames.Length; i++)
+                            if (AtLeast(SettingNames[i], out int least, out string key) && least == best) s.Set(key, SettingValues[i]);
                     return s;
+                }
+
+                /// <summary>True when some recipe of it (plain or for a swarm size) sends members on spine patrol: its field
+                /// then needs its thin parts (<see cref="Field.BuildParts"/>).</summary>
+                public bool UsesPatrol
+                {
+                    get
+                    {
+                        for (int i = 0; i < SettingNames.Length; i++)
+                        {
+                            string key = AtLeast(SettingNames[i], out _, out string k) ? k : SettingNames[i];
+                            if (key == "slots" && SettingValues[i] > 0f) return true;
+                        }
+                        return false;
+                    }
+                }
+
+                static bool AtLeast(string name, out int least, out string key)
+                {
+                    least = 0; key = name;
+                    int c = name.IndexOf(':');
+                    if (c < 3 || !name.StartsWith("at", StringComparison.Ordinal)) return false;
+                    if (!int.TryParse(name.Substring(2, c - 2), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out least) || least <= 0) return false;
+                    key = name.Substring(c + 1);
+                    return true;
                 }
             }
 
@@ -118,6 +152,13 @@ namespace CosmicShore.Gameplay
             /// Roll x its turn cap a step, so its thinnest axis follows the field's surface normal at level RLev (or its
             /// own level + Sl when RLev is negative). Drawing only: 0 leaves every place and heading exactly as before.</summary>
             public float Roll = 0f, RLev = -1f;
+            /// <summary>Spine patrol (school.js "THIN-PART ANCHORS", 2026-12-25, thin-spined Big swarms of 10-16 bodies): the
+            /// round(Slots x N) members picked by SPick (1: the thinnest bodies; 0: the most elongated) each hold one thin part
+            /// of the colony (<see cref="Field.Parts"/>), pulled to its axis (SPull) and drifting along it (SPat x its speed),
+            /// the segment shifted SRoot of its half length toward the body and inset SInset of the member's own half length
+            /// at each end. 0 Slots leaves every member exactly as before.</summary>
+            public float Slots = 0f, SPull = 0.15f, SPat = 0.4f, SInset = 0.6f, SRoot = 0f;
+            public int SPick = 0;
             public int Style = 1, Cycle = 240;
 
             /// <summary>The lab's "balanced" recipe (stage 2, plain pull seed 2; the ecology page's recipe.json).</summary>
@@ -141,6 +182,8 @@ namespace CosmicShore.Gameplay
                     case "sl": Sl = v; return true; case "pa0": Pa0 = v; return true; case "tilt": Tilt = v; return true;
                     case "wc": Wc = v; return true; case "eps": Eps = v; return true; case "mmin": MMin = v; return true;
                     case "roll": Roll = v; return true; case "rlev": RLev = v; return true;
+                    case "slots": Slots = v; return true; case "spull": SPull = v; return true; case "spat": SPat = v; return true;
+                    case "sinset": SInset = v; return true; case "sroot": SRoot = v; return true; case "spick": SPick = (int)v; return true;
                     case "mmax": MMax = v; return true; case "style": Style = (int)v; return true; case "cycle": Cycle = (int)v; return true;
                 }
                 return false;
@@ -169,6 +212,17 @@ namespace CosmicShore.Gameplay
             readonly float[][] _spine;      // [phase][stations x 3] (station places along the body, sorted by x)
             readonly float _spineRadius;
             public bool Built { get; private set; }
+
+            /// <summary>One thin part of the colony at one phase: connected solid voxels whose level-2 blur stays under
+            /// 80/255, at least 60 of them; its centroid, main axis (unit) and half length (sqrt(3 x variance along it)).</summary>
+            public struct Part
+            {
+                public float Cx, Cy, Cz, Ax, Ay, Az, L;
+                public int N;
+            }
+
+            /// <summary>[phase][part], largest first; null until <see cref="BuildParts"/> (only a patrolling recipe needs them).</summary>
+            public Part[][] Parts;
 
             public Field(int d, int h, int w, int k, float unitsPerVoxel, float area, byte[][] occupancy, float[][] spine, float spineRadius)
             {
@@ -211,6 +265,71 @@ namespace CosmicShore.Gameplay
                 _max = new byte[Sig.Length][][];
                 for (int l = 0; l < Sig.Length; l++) _max[l] = new byte[K][];
                 Built = true;
+            }
+
+            /// <summary>The thin parts of every phase (school.js makeField, opt.parts). After <see cref="Build"/>; off the main thread.</summary>
+            public void BuildParts()
+            {
+                if (Parts != null) return;
+                if (!Built) throw new InvalidOperationException("build the field before its parts");
+                var parts = new Part[K][];
+                var lab = new int[N];
+                var stack = new System.Collections.Generic.List<int>();
+                var pts = new System.Collections.Generic.List<int>();
+                var found = new System.Collections.Generic.List<Part>();
+                for (int k = 0; k < K; k++)
+                {
+                    var o = _occ[k]; var L = Lev[2][k];
+                    for (int i = 0; i < N; i++) lab[i] = -1;
+                    found.Clear();
+                    int id = 0;
+                    for (int i = 0; i < N; i++)
+                    {
+                        if (o[i] == 0 || L[i] >= 80 || lab[i] >= 0) continue;
+                        stack.Clear(); pts.Clear(); stack.Add(i); lab[i] = id;
+                        while (stack.Count > 0)
+                        {
+                            int c = stack[^1]; stack.RemoveAt(stack.Count - 1); pts.Add(c);
+                            int x = c % W, y = (c / W) % Hh, z = c / (W * Hh);
+                            for (int d = 0; d < 6; d++)
+                            {
+                                int X = x + (d == 0 ? 1 : d == 1 ? -1 : 0), Y = y + (d == 2 ? 1 : d == 3 ? -1 : 0), Z = z + (d == 4 ? 1 : d == 5 ? -1 : 0);
+                                if (X < 0 || Y < 0 || Z < 0 || X >= W || Y >= Hh || Z >= D) continue;
+                                int j = (Z * Hh + Y) * W + X;
+                                if (o[j] != 0 && L[j] < 80 && lab[j] < 0) { lab[j] = id; stack.Add(j); }
+                            }
+                        }
+                        id++;
+                        if (pts.Count < 60) continue;
+                        double cx = 0, cy = 0, cz = 0;
+                        foreach (int c in pts) { cx += c % W; cy += (c / W) % Hh; cz += c / (W * Hh); }
+                        cx /= pts.Count; cy /= pts.Count; cz /= pts.Count;
+                        double c0 = 0, c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0;
+                        foreach (int c in pts)
+                        {
+                            double a = c % W - cx, b = (c / W) % Hh - cy, e = c / (W * Hh) - cz;
+                            c0 += a * a; c1 += b * b; c2 += e * e; c3 += a * b; c4 += a * e; c5 += b * e;
+                        }
+                        double v0 = 0.6, v1 = 0.5, v2 = 0.62;
+                        for (int it = 0; it < 30; it++)
+                        {
+                            double w0 = c0 * v0 + c3 * v1 + c4 * v2, w1 = c3 * v0 + c1 * v1 + c5 * v2, w2 = c4 * v0 + c5 * v1 + c2 * v2;
+                            double l = Math.Sqrt(w0 * w0 + w1 * w1 + w2 * w2); if (l == 0) l = 1;
+                            v0 = w0 / l; v1 = w1 / l; v2 = w2 / l;
+                        }
+                        double l1 = (v0 * (c0 * v0 + c3 * v1 + c4 * v2) + v1 * (c3 * v0 + c1 * v1 + c5 * v2) + v2 * (c4 * v0 + c5 * v1 + c2 * v2)) / pts.Count;
+                        found.Add(new Part { Cx = (float)cx, Cy = (float)cy, Cz = (float)cz, Ax = (float)v0, Ay = (float)v1, Az = (float)v2,
+                                             L = (float)Math.Sqrt(3 * l1), N = pts.Count });
+                    }
+                    // largest first; equal sizes keep the order they were found in (JS sort is stable)
+                    var arr = found.ToArray();
+                    var order = new int[arr.Length];
+                    for (int i = 0; i < order.Length; i++) order[i] = i;
+                    StableSort(order, (p, q) => arr[q].N.CompareTo(arr[p].N));
+                    parts[k] = new Part[arr.Length];
+                    for (int i = 0; i < order.Length; i++) parts[k][i] = arr[order[i]];
+                }
+                Parts = parts;
             }
 
             void Tube(byte[] occ, float[] st, float r)
@@ -301,6 +420,17 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>An insertion sort of indices (stable, as JS's Array.prototype.sort is): few items, so plain is fine.</summary>
+        static void StableSort(int[] a, Comparison<int> cmp)
+        {
+            for (int i = 1; i < a.Length; i++)
+            {
+                int v = a[i], j = i - 1;
+                while (j >= 0 && cmp(a[j], v) > 0) { a[j + 1] = a[j]; j--; }
+                a[j + 1] = v;
+            }
+        }
+
         /// <summary>Separable Gaussian blur of a D x H x W grid (school.js blur3): x, then y, then z. Returns tmp.</summary>
         public static float[] Blur3(float[] src, int D, int H, int W, float sig, float[] tmp, float[] dst)
         {
@@ -343,6 +473,9 @@ namespace CosmicShore.Gameplay
         public readonly bool[] ThinUp;
         readonly float[] _hl, _hw, _rr, _lam, _vcap, _tcap, _acap, _ux, _uy, _uz, _bulk;
         readonly byte[] _far;
+        /// <summary>The thin part each member patrols (-1: none) and where that part was last seen; its drift direction.</summary>
+        readonly int[] _slot;
+        readonly float[] _anc, _pdir;
         int _t;
 
         // vacancy: a coarse grid (cells of two voxels) of the shape minus the members' own bulk
@@ -399,6 +532,22 @@ namespace CosmicShore.Gameplay
                     _tc[k] = a; _tcSum[k] = s;
                 }
             }
+            // spine patrol: the round(Slots x N) members picked by SPick each hold one thin part, largest part first
+            _slot = new int[n]; _anc = new float[n * 3]; _pdir = new float[n];
+            for (int i = 0; i < n; i++) { _slot[i] = -1; _pdir[i] = 1f; }
+            if (P.Slots > 0 && F.Parts != null && F.Parts[0].Length > 0)
+            {
+                int ns = Math.Min(F.Parts[0].Length, (int)MathF.Floor(P.Slots * n + 0.5f));
+                var ord = new int[n];
+                for (int i = 0; i < n; i++) ord[i] = i;
+                if (P.SPick == 1) StableSort(ord, (a, b) => Math.Sign(_hw[a] - _hw[b]));
+                else StableSort(ord, (a, b) => Math.Sign(_hl[b] / _hw[b] - _hl[a] / _hw[a]));
+                for (int q = 0; q < ns; q++)
+                {
+                    int i = ord[q]; var pt = F.Parts[0][q];
+                    _slot[i] = q; _anc[i * 3] = pt.Cx; _anc[i * 3 + 1] = pt.Cy; _anc[i * 3 + 2] = pt.Cz;
+                }
+            }
             float sb = 0;
             for (int i = 0; i < n; i++) { _bulk[i] = _hl[i] * _hw[i] * _hw[i]; sb += _bulk[i]; }
             for (int i = 0; i < n; i++) _bulk[i] /= sb;
@@ -409,6 +558,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The colony's swim phase now (0..K).</summary>
         public float Phase => (_t % P.Cycle) / (float)P.Cycle * F.K;
+
+        /// <summary>The thin part member i patrols, or -1.</summary>
+        public int Patrol(int i) => _slot[i];
 
         /// <summary>True when member i was beyond its own field on the last step (homing on the coarsest one).</summary>
         public bool Far(int i) => _far[i] != 0;
@@ -493,6 +645,37 @@ namespace CosmicShore.Gameplay
             rx = rx2; ry = ry2; rz = rz2;
         }
 
+        /// <summary>school.js "THIN-PART ANCHORS": member i follows its part to the nearest part of this phase, is pulled to
+        /// the part's axis segment and drifts along it, turning back at the ends. Replaces its steering this step.</summary>
+        void Patrolling(int i, float ph, float x, float y, float z, ref float dx, ref float dy, ref float dz)
+        {
+            var PS = F.Parts[(int)MathF.Floor(ph + 0.5f) % F.K];
+            int best = -1; float bd = 1e9f;
+            for (int p = 0; p < PS.Length; p++)
+            {
+                float ex = PS[p].Cx - _anc[i * 3], ey = PS[p].Cy - _anc[i * 3 + 1], ez = PS[p].Cz - _anc[i * 3 + 2], d = ex * ex + ey * ey + ez * ez;
+                if (d < bd) { bd = d; best = p; }
+            }
+            if (best < 0) return;
+            var pt = PS[best];
+            _anc[i * 3] = pt.Cx; _anc[i * 3 + 1] = pt.Cy; _anc[i * 3 + 2] = pt.Cz;
+            float ax = pt.Ax, ay = pt.Ay, az = pt.Az, ox = 0, oy = 0, oz = 0;
+            if (P.SRoot > 0)
+            {
+                float sgn = (F.Cx - pt.Cx) * ax + (F.Cy - pt.Cy) * ay + (F.Cz - pt.Cz) * az > 0 ? 1 : -1, sh = P.SRoot * pt.L * sgn;
+                ox = ax * sh; oy = ay * sh; oz = az * sh;
+            }
+            float cx0 = pt.Cx + ox, cy0 = pt.Cy + oy, cz0 = pt.Cz + oz, rx = x - cx0, ry = y - cy0, rz = z - cz0, pr = rx * ax + ry * ay + rz * az;
+            float lr = Math.Max(0, pt.L * (1 - P.SRoot) - _hl[i] * P.SInset);
+            float sg = _pdir[i];
+            if (pr > lr) sg = -1; else if (pr < -lr) sg = 1;
+            _pdir[i] = sg;
+            float c = Math.Max(-lr, Math.Min(lr, pr));
+            float qx = cx0 + ax * c - x, qy = cy0 + ay * c - y, qz = cz0 + az * c - z;
+            float ql = MathF.Sqrt(qx * qx + qy * qy + qz * qz), pull = Math.Min(_vcap[i], ql * P.SPull) / (ql > 0 ? ql : 1);
+            dx = qx * pull + ax * sg * _vcap[i] * P.SPat; dy = qy * pull + ay * sg * _vcap[i] * P.SPat; dz = qz * pull + az * sg * _vcap[i] * P.SPat;
+        }
+
         /// <summary>One step of the swarm (school.js makeSchool's step).</summary>
         public void Step()
         {
@@ -540,6 +723,7 @@ namespace CosmicShore.Gameplay
                     float on = Math.Min(1, _a[0] / 0.1f) * Math.Min(1, q / 0.004f), cv = P.Circ * _vcap[i] * on;
                     dx = nx + tx * cv; dy = ny + ty * cv; dz = nz + tz * cv;
                 }
+                if (_slot[i] >= 0) Patrolling(i, ph, x, y, z, ref dx, ref dy, ref dz);
                 // room: bodies keep room by size (long along their heading), and the smaller gives way
                 float rx = 0, ry = 0, rz = 0, mvx = 0, mvy = 0, mvz = 0, mw = 0;
                 for (int j = 0; j < n; j++)
@@ -559,7 +743,7 @@ namespace CosmicShore.Gameplay
                 if (em > ecap) { rx *= ecap / em; ry *= ecap / em; rz *= ecap / em; }
                 dx += rx; dy += ry; dz += rz;
                 if (mw > 0) { dx += P.Visc * (mvx / mw - dx); dy += P.Visc * (mvy / mw - dy); dz += P.Visc * (mvz / mw - dz); }
-                if (P.Vac > 0)
+                if (P.Vac > 0 && _slot[i] < 0)
                 {
                     VacGrad(x, y, z);
                     float q = MathF.Sqrt(_vg0 * _vg0 + _vg1 * _vg1 + _vg2 * _vg2);

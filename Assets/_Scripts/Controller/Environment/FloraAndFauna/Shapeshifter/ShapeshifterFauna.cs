@@ -112,6 +112,13 @@ namespace CosmicShore.Gameplay
                  "fewer cannot draw the animal they mimic, so a smaller crowd waits until more have gathered. 0 = no floor.")]
         [SerializeField, Min(0)] int leastBigSwarm = 6;
 
+        [Tooltip("DRAFT, off by default (thin-spined swarm study, round 3; Garrett's call): the fewest bodies a swarm may " +
+                 "be to become one of the spiky colonies below. With 10 or more (smaller) bodies their spines and fins read: " +
+                 "held-out loss 7-21% lower and 50-60% more spine covered than with 6-10. 0 = off (the Big floor alone).")]
+        [SerializeField, Min(0)] int leastSpikySwarm;
+        [Tooltip("The colonies the spiky floor applies to, by colony key.")]
+        [SerializeField] string[] spikyColonies = { "lionfish", "mantis_shrimp", "seadragon" };
+
         [Tooltip("DRAFT, off by default (transitions study rec 2, not yet approved): when a swarm merges into a colony and " +
                  "brings more prisms than the colony's form seats, the extras stay in the cell as a skeleton (ordinary cell " +
                  "mass: grazed, shot, recycled; Docs/ECOSYSTEM.md 26.2) instead of imploding into nothing.")]
@@ -1074,6 +1081,21 @@ namespace CosmicShore.Gameplay
             return born;
         }
 
+        int[] _spikyFloors;
+        int _spikyFloorsFor = -1;
+
+        /// <summary>Per colony index, the spiky floor (<see cref="leastSpikySwarm"/>) or 0; null while it is off.</summary>
+        int[] SpikyFloors()
+        {
+            if (leastSpikySwarm <= 0 || spikyColonies is not { Length: > 0 }) return null;
+            if (_spikyFloors != null && _spikyFloorsFor == leastSpikySwarm) return _spikyFloors;
+            _spikyFloors = new int[_lib.Colonies.Length];
+            for (int ci = 0; ci < _lib.Colonies.Length; ci++)
+                if (System.Array.IndexOf(spikyColonies, _lib.Colonies[ci].Key) >= 0) _spikyFloors[ci] = leastSpikySwarm;
+            _spikyFloorsFor = leastSpikySwarm;
+            return _spikyFloors;
+        }
+
         // ── Converge, then merge into a colony (Garrett, 2026-12-13, decision sheet items 5 and 12) ─────────────────
         // "lets have merger require the larger form as a subset of the swarm. and splits only form into what they can as
         // well"; "we can have swarms converge before merging ... so the form they converge to has a connection to the
@@ -1082,7 +1104,6 @@ namespace CosmicShore.Gameplay
         // form they converge to: the nearest of them who between them hold that recipe swim together for
         // convergeSeconds, then merge into it. A used heart passes into the colony (decision 3B); a heart the recipe had
         // no room for is freed as an active crystal (Fauna.Die); every prism implodes into the new body.
-
         bool TryConverge()
         {
             var recipes = shapes.Recipes;
@@ -1166,7 +1187,7 @@ namespace CosmicShore.Gameplay
                 s_pr[i] = o.PrismCount;
                 s_mint[i] = o._minted.ToArray();
             }
-            var route = recipes.Choose(n, s_tok, s_pr, s_mint, s_taken, out colony, out crystals, colonyTiers, leastBigSwarm);
+            var route = recipes.Choose(n, s_tok, s_pr, s_mint, s_taken, out colony, out crystals, colonyTiers, leastBigSwarm, SpikyFloors());
             return route != ShapeshifterRecipes.Route.None && s_taken.Count > 0;
         }
 

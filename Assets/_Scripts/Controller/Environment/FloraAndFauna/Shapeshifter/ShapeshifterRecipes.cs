@@ -210,6 +210,10 @@ namespace CosmicShore.Gameplay
         readonly List<int> _try = new(), _best = new();
         readonly HashSet<int> _in = new();
 
+        static bool TooFew(int colony, int tier, int bodies, int leastBigBodies, int[] leastBodiesOf) =>
+            (tier == 1 && bodies < leastBigBodies)
+            || (leastBodiesOf != null && colony < leastBodiesOf.Length && bodies < leastBodiesOf[colony]);
+
         /// <summary>
         /// The colony a CROWD becomes, and who of it (Garrett, 2026-12-18, "yes" to recommendation 4 of the
         /// transitions study: the crowd picks the form whose prisms fit best; his rule the same day: "if the prism
@@ -228,9 +232,11 @@ namespace CosmicShore.Gameplay
         /// model's merge (Tools/Build/fauna_kit/shapeshifter/transitions/choose_reference.py; harness bar B25).
         /// <paramref name="leastBigBodies"/>: a Big colony is no choice for fewer bodies than this (Garrett, 2026-12-18:
         /// "Wait for about 6 bodies" - two or three bodies cannot draw the animal they mimic); 0 = no floor, the model's.
+        /// <paramref name="leastBodiesOf"/>: per colony index, a floor of its own that also binds when larger (null = none):
+        /// the spiky Big forms whose spines only read with 10 or more smaller bodies (thin-spined swarm study, round 3).
         /// </summary>
         public Route Choose(int count, int[] token, int[] prisms, int[][] minted, List<int> taken, out int colony, out int crystals,
-                            int tierMask = 7, int leastBigBodies = 0)
+                            int tierMask = 7, int leastBigBodies = 0, int[] leastBodiesOf = null)
         {
             colony = -1;
             crystals = 0;
@@ -258,7 +264,7 @@ namespace CosmicShore.Gameplay
                     if (!Subset(need, _have)) continue;
                     int target = _prisms[ci][c - col.HurtTo];
                     int took = SpendAndRecruit(count, token, prisms, minted, need, target, _try);
-                    if (col.Tier == 1 && _try.Count < leastBigBodies) continue;
+                    if (TooFew(ci, col.Tier, _try.Count, leastBigBodies, leastBodiesOf)) continue;
                     double cost = Math.Abs(target - took);
                     if (route == Route.None || cost < bestCost || (cost == bestCost && c > crystals))
                     {
@@ -274,7 +280,7 @@ namespace CosmicShore.Gameplay
                 for (int c = col.Lo; c <= col.Hi; c++)
                 {
                     int target = _prisms[ci][c - col.HurtTo];
-                    if (!Prefix(count, prisms, target, _try) || (col.Tier == 1 && _try.Count < leastBigBodies)) continue;
+                    if (!Prefix(count, prisms, target, _try) || TooFew(ci, col.Tier, _try.Count, leastBigBodies, leastBodiesOf)) continue;
                     double cost = Math.Abs(n - c) * ((double)target / c);
                     if (route == Route.None || cost < bestCost)
                     {
