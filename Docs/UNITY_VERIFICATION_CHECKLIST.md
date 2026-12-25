@@ -1754,11 +1754,12 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 The Band Room (2026-12-25)
+## 🔴 The Band Room and Lost Property (2026-12-25)
 
-Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **The Band Room**: fly into a guitar by its round hole and out at the back, through a drum, and between the strings of a harp. Are the strings far enough apart for a wing? Do the trumpets under the roof read as trumpets?
+2. **Lost Property**: fly through both sides of a pair of spectacles, and into an alarm clock past its hands. Do the bicycles read from across the room, or do their spokes turn to clutter?
 
 ## 🔴 Three caves: First Batch, Behind the Coats, The Secret Dock; Kaleidoscope's lost ribbon (2026-12-25)
 
