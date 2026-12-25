@@ -192,6 +192,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Eyes on a neutral face** vanish in the game when they are neutral too: give the ring a team colour (the genie's are gold).
 - **Tell a well-known story from the other side** (She Only Said Hello, All the Better, 2026-12-25): the gorgon is lonely and the wolf is out of its depth. The
   people come first and everybody knows the place already, so the first picture needs no explaining.
+- **Arms change an outline more than anything** (Could Somebody Do My Nose, 2026-12-25). Two thick arms from the core up to the roof turn a ball into a
+  giant, and give the player two arches to fly through.
+- **Paint an open mouth on the core coat** (It Is Catching). A ring round a mouth of the face's own colour is only a circle. Colour the core inside the ring
+  another team, and add a tongue and four teeth, and it is wide open.
+- **A hole in the roof is a stage** (Every Ninety Minutes, He Never Asked for Any of It). Rows of small heads round the rim, looking down, tell the player
+  that somebody is waiting. Start the player low, looking a little up.
+- **A small ball needs its face set well out.** Its shell is about fifteen deep, so plates for eyes and mouth go eighteen or more outside the radius, or
+  they clip and are taken away without a word.
 - **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
   the whole cave hangs. Give the sleepers one colour and her another.
 - **Give the cave its own people** (Another Ninety Years, 2026-12-25). A stalactite and a stalagmite with a face and two arms each make a limestone

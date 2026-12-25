@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Could Somebody Do My Nose, Take Us to Your Leader, It Is Catching, He Came Up Here for the Quiet, He Never Asked for Any of It, Every Ninety Minutes, It Is My Turn with the Eye and Nine Hundred Years Overdue (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could Somebody Do My Nose** (Atlas underneath everything): fly through both arms. Does the feather duster reach his nose?
+2. **Take Us to Your Leader** (a flying saucer): does the core read as a cow? Find the hatch below her with the light on.
+3. **It Is Catching** (a cave of yawns): follow the yawns round the wall. Is the cat the only one with its mouth covered?
+4. **He Came Up Here for the Quiet** (a hermit): find the brass band, the queue and the man who sells mugs.
+5. **He Never Asked for Any of It** (inside a volcano): look up at the faces round the rim. Do the goats read as goats?
+6. **Every Ninety Minutes** (under a geyser): fly up past the spout to the benches. Is there room between the rows?
+7. **It Is My Turn with the Eye** (three old sisters): does the core read as one great eye? Find the young man on tiptoe.
+8. **Nine Hundred Years Overdue** (a library): follow the bill from her hand right round the room. How is the frame rate with all the books in view?
+
 ## 🔴 That Will Be the Applause, Can We Keep Her, Has Anybody Tried Turning It, It Is Definitely a Seed, Please Disregard, Tell Him I Am Out, By Now You Will All Have Jet Packs and He Had Only Ever Done Rats (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
