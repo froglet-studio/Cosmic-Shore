@@ -194,6 +194,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
   the whole cave hangs. Give the sleepers one colour and her another.
+- **A pattern on the wall must line up from row to row** (It Is Meant to Sound Like That, 2026-12-25). Give every row a whole number of plates to each
+  repeat, and colour by row and column. Colouring by angle leaves every stripe with a torn edge.
+- **Lettering on the outside of a glass wall** is seen back to front from inside, and people see at once where they are (It Was Only Strawberry).
+- **Glass** is a wall of thin neutral plates in straight columns with every fifth column left out, under a sky with some colour in it.
 - **The same face ten times is a room** (That One Moved, 2026-12-25). Draw one mosaic, stretch it, squash it, turn one upside down, and change
   one thing in one of them. Players find the odd one by themselves.
 - **A curved frame of plates wants even steps along its rim**, not even steps of angle: a squarish oval comes apart at its corners otherwise.

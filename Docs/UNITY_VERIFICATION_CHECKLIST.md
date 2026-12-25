@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Is Meant to Sound Like That, Everybody Is Under Arrest, Halfway Through a Buttercup and It Was Only Strawberry (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Meant to Sound Like That** (inside some bagpipes): fly up and out by each of the three big pipes. Is the checked wall too busy to steer by?
+2. **Everybody Is Under Arrest** (a smugglers' cave): fly in at the cave mouth, over the boat and round the ledges. Can you see the beards?
+3. **Halfway Through a Buttercup** (a mammoth in an ice cave): fly between the crystals, then along the trunk to the flower. Do the crystals look like ice?
+4. **It Was Only Strawberry** (a wasp in a jam jar): fly out by one of the holes in the lid. Can you see that the wall is glass?
+
 ## 🔴 The Oracle Is Unwell, Whose Turn Is It to Sing, There Is Somebody in Here and That One Moved (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
