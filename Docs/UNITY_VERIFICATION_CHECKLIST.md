@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Was Only Ever a Bit of Grit, Nobody Let the Cat In, He Is Very Good, Isn't He, Ninety-Eight, Ninety-Nine, Just Once, a Brown One, Of Course You Are, Dear, There Is a Good Seam of E and I Will Be the One in the Scarf (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Only Ever a Bit of Grit** (cave pearls): fly low over the nests. Do the pearls read as round and loose?
+2. **Nobody Let the Cat In** (dominoes): follow the line from the door to the bell. Is there room beside it? Find the cat.
+3. **He Is Very Good, Isn't He** (a mime): does the glass box read? Fly through a pane, then look at the roses on the lid.
+4. **Ninety-Eight, Ninety-Nine** (hide and seek): find the giraffe, the elephant, the crocodile, the bear, the ostrich, and the one who is the same as the wall.
+5. **Just Once, a Brown One** (the goose that lays gold): does the core read as a goose? Look up at the finger and thumb. Find the boy.
+6. **Of Course You Are, Dear** (a fox among rabbits): do the cardboard ears read as cardboard? Find the smallest rabbit.
+7. **There Is a Good Seam of E** (a mine for letters): do the letters read the right way round? Find the Z that will not lie down.
+8. **I Will Be the One in the Scarf** (an invisible man): do the cup, the book and the slippers read as going about by themselves?
+
 ## 🔴 Sorry About the Cat, It Is the Very Latest Thing, She Comes Out When It Is Fine, Nobody Cut These, You Only Let Go for a Second, And One for the Pot, Small, but It Is All Paid For and One of Them Is the Broom Cupboard (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

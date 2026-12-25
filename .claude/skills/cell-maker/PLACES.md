@@ -203,6 +203,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   with needles of its own, made it a tree of stone. Keep all of it out of the first 30 degrees round the way in.
 - **A spiral wound round the line of sight frames the core** (Small, but It Is All Paid For, 2026-12-25). A winding stair about the upright axis was hidden by the core
   and read as scraps on both sides. The same stair wound about the way in is a snail shell at a glance, with the snail in the middle of it.
+- **A row of thin things stood on a spiral is a wheel of spokes** (Nobody Let the Cat In, 2026-12-25). A hundred and fifty dominoes, each standing on the wall and pointing in,
+  make rings of colour round the core. Change the team every second one, so that the line is counted and not smeared.
+- **Do not stand the prop in front of the actor.** Draw the first sight line from the way in to each figure and keep it clear; put what the figure
+  is looking at to one side of it.
+- **Letters are cheap and read from anywhere, but left and right are swapped here.** On a face that looks along n, a line of writing runs along `cross(n, up)`, not
+  `cross(up, n)`; draw an E and an N first and look (There Is a Good Seam of E). Give the sides of a letter another colour, and it is a solid thing.
 - **One thing at five sizes, crowded, with gaps that shrink with the size** (One of Them Is the Broom Cupboard, You Only Let Go for a Second). Seat the
   biggest first, then fill between them. A hundred doors or balloons made this way need no figure at all.
 - **Do not paint small things in the core's own team.** The core's coat holds so much of that colour that everything else in it is thinned to a
