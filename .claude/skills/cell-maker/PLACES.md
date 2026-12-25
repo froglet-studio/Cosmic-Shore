@@ -70,6 +70,23 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
 
+## Made things and machines
+
+Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026-12-25, all seen in the real game.
+
+- **Work it out from the law that makes it**, and it reads at once: magnet lines walked step by step along a field, a flower drawn by two
+  toothed wheels, a skate ramp that is a quarter of a circle. Drawn by eye, the same things look like tangles.
+- **Bigger and fewer.** Eighteen bicycles were a knot of tubes; eight, a third larger and spaced out, were bicycles. Two cabins to a cable
+  span hid the mountain, one showed both.
+- **Give the line to fly the shape of the thing's own work**: down a half pipe, along a cable, in at a snake's jaws, round a disc with the flow.
+- **Show it at several moments.** Four bowling lanes before, at and after the hit tell more than four alike.
+- **One colour to a machine, a second for its trim.** Colour that changes from tile to tile hides the outline.
+- A head or a face in tiles: a half pipe for each jaw and a ring for an eye. Flat boards set at angles read as splinters.
+- Crossing strands need height between them: let a line climb about 19 units each time it goes round.
+- Panels round a waist or a bend overlap and are trimmed. Make them 0.86 to 0.90 of the gap wide and long, and check `cell.py lost`.
+- All three teams need volume. A two-colour subject fails `write`; put the third colour where the two meet.
+- When the picture of the whole is blocked by something near the camera, turn the camera before you change the cell.
+
 ## The core, the wall, the air and the sky
 
 Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,

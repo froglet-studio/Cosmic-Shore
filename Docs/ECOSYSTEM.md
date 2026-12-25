@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A board game, a cable car and a parachute drop** (2026-12-25), three cells:
+
+- **Snakes and Ladders**: a chequered board round the whole world, with eight arching ladders and four hollow snakes that can be entered at the jaws.
+- **Cable Cars**: one cable from peak to peak round the world, open cabins on it going both ways, a station on every summit and a chair lift lower down.
+- **The Drop**: ten parachutes with their crates over a patchwork of ploughed fields, and a display team of four winding ropes of smoke.
+
 **Magnets, drawing wheels and a skate park** (2026-12-25), three cells:
 
 - **Opposites Attract**: five bar magnets round a core that is a magnet too, with iron filings along the lines of pull between them, walked step by step from north to south.

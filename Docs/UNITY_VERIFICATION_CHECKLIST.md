@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Snakes and Ladders, Cable Cars and The Drop (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A board game, a cable car and a parachute drop". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Snakes and Ladders**: fly in at a snake's jaws and down to the tail. Is the tail wide enough to leave by?
+2. **Cable Cars**: fly through a cabin, then through a station along the cable. Is there room beside the cable?
+3. **The Drop**: dive through the crown of a canopy and out between the cords. Are the cords easy to see?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Opposites Attract, Drawing Wheels and Drop In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Magnets, drawing wheels and a skate park". Never run in Unity. Toy Box, Cell Selector.
