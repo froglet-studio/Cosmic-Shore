@@ -63,6 +63,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Find the pictures by search, not by hand:** `python3 Tools/Build/cell_kit/views.py <key> <LIST> [height back aim]` tries 24 bearings
   round each thing in the list and counts the prisms in the way. Cameras turned by guess had something in front of them in half of the first
   pictures of Packed for Ever.
+- **Turn the thing to its clear view, not only the camera** (Nobody Looking, 2026-12-25): once `views.py` names an open bearing,
+  give a thing with a face that same bearing. A brown animal goes orange: a violet bear sank into the blue wall in the game.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.

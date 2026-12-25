@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nobody Looking and The Bottom Drawer (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Looking** (a toy chest): fly through a letter block, down the spring of a jack in a box, and out by a heart in the wall. Do the letters read on the blocks? Is there room between them for a wing?
+2. **The Bottom Drawer** (a desk): fly along the inside of a pencil, through a magnifying glass, and into a globe by one sea and out by another. Are the seas wide enough? Are the points of the drawing pins easy to see before you reach them?
+
 ## 🔴 Bath Night and Nearly Gold (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
