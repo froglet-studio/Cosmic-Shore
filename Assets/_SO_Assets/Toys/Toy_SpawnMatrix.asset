@@ -2894,6 +2894,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 96f970b1fed79e9a55a6488ee6d020d8, type: 2}
     - {fileID: 11400000, guid: 983256f621f2db1157274fe393031799, type: 2}
     - {fileID: 11400000, guid: 7d242c956fc3be8a2960c0492f68e0a5, type: 2}
+  - Name: Nigella
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9c01b99a122d068e09613a45568bfc99, type: 2}
+    - {fileID: 11400000, guid: 44264c5eaba5180f1ec81c22dc429c5c, type: 2}
+    - {fileID: 11400000, guid: 1e9060f99a1e58f75fefcb0e596fb363, type: 2}
+    - {fileID: 11400000, guid: 9322139201f85ff1fadabd8bcb9f933c, type: 2}
+  - Name: OakSprig
+    ElementConfigs:
+    - {fileID: 11400000, guid: 817be7d7734d1f7ae9a97e19b70f4039, type: 2}
+    - {fileID: 11400000, guid: 6adc60ee78f4f1442bf161503faf775f, type: 2}
+    - {fileID: 11400000, guid: 3d1237a9b3e0ba7b608ca9ab944ed750, type: 2}
+    - {fileID: 11400000, guid: b7a27c0b56d80e52cfe5d8266a013945, type: 2}
+  - Name: Milkweed
+    ElementConfigs:
+    - {fileID: 11400000, guid: c7205a3152c934b408132d8db016b3f8, type: 2}
+    - {fileID: 11400000, guid: 01e69903e9079644ff1e966659818054, type: 2}
+    - {fileID: 11400000, guid: b82fdbc5366413b4da6e7033061f36a2, type: 2}
+    - {fileID: 11400000, guid: 460fb84563d4b8330151bebee004221b, type: 2}
+  - Name: BottleGourd
+    ElementConfigs:
+    - {fileID: 11400000, guid: c3c7053257b10ae7807fcc965c4fd006, type: 2}
+    - {fileID: 11400000, guid: cca0bf5e2cda77825f558851b59f4f64, type: 2}
+    - {fileID: 11400000, guid: c33680318447f34c1d6449f48c071e0f, type: 2}
+    - {fileID: 11400000, guid: 3815c1b7065d7f7564bd2551ff42e027, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3891,6 +3915,14 @@ MonoBehaviour:
     Description: "It holds its hand out flat, as if checking for rain. Each element is its own plant."
   - Species: TurksCap
     Description: "It has taken its hat off to you, five times, and got it stuck. Each element is its own plant."
+  - Species: Nigella
+    Description: "It keeps the mist to itself and lets the horns do the talking. Each element is its own plant."
+  - Species: OakSprig
+    Description: "Any one of these could have been a forest. They are thinking it over. Each element is its own plant."
+  - Species: Milkweed
+    Description: "Three have left already. The rest are waiting to hear back from them. Each element is its own plant."
+  - Species: BottleGourd
+    Description: "It has spent all summer making three bottles and has nothing to put in them. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

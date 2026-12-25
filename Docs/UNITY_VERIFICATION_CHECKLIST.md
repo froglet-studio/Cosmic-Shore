@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants grown for what they carry: Nigella, OakSprig, Milkweed, BottleGourd (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Nigella**: do the balloons read as round and closed, and do the forked threads stay clear of them?
+2. **OakSprig**: do the three acorns hang clear of the bough and of the crystal, and do the leaves read as lobed?
+3. **Milkweed**: can you see into the open side of the pods, and do the parachutes read as leaving?
+4. **BottleGourd**: does the arch hold together from the ground to its far end, about 160 units, while it grows?
+
 ## 🔴 Plants known by how they hold themselves: QuiverTree, SpiderPlant, Maidenhair, TurksCap (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
