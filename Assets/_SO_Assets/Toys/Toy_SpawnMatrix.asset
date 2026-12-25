@@ -2414,6 +2414,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20295ff763ffd563fe58ca59eb9d6a1b, type: 2}
     - {fileID: 11400000, guid: e4b46367eceb98bf51199bb093d6b0c1, type: 2}
     - {fileID: 11400000, guid: 1f79fb59e5e2fe883f076a73e0fea5f2, type: 2}
+  - Name: Cedar
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3736157727dd6cdef5276357b2a7cbf8, type: 2}
+    - {fileID: 11400000, guid: 4c64f07280a4b56f78120b64074551be, type: 2}
+    - {fileID: 11400000, guid: 2ed7ddf78cfc9a3a9443f513efbbf8e2, type: 2}
+    - {fileID: 11400000, guid: a6de83752c23ae475b7a6f113ee6d08e, type: 2}
+  - Name: SausageTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: 36dd8d751d53385330695f9e942d0143, type: 2}
+    - {fileID: 11400000, guid: 65f0e1606602191a1a913335c4f0014c, type: 2}
+    - {fileID: 11400000, guid: 53d1c6ab8f5ea39e89e5fe6c7d5b2192, type: 2}
+    - {fileID: 11400000, guid: cc7d6167ef0d341f2aae096470a7908a, type: 2}
+  - Name: Spruce
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8fe5470534c9f91a481a3b8f91890ed7, type: 2}
+    - {fileID: 11400000, guid: fa180b239a9d05dad6213b0bd23e7566, type: 2}
+    - {fileID: 11400000, guid: b950d6979989a0b060383ecedb674f75, type: 2}
+    - {fileID: 11400000, guid: e901d623bf20b8327eb0e37fdeaf5319, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3251,6 +3269,12 @@ MonoBehaviour:
     Description: "A palm on a tent of stilts. They say it walks. Look away and look back. Each element is its own plant."
   - Species: Hogweed
     Description: "An umbrella made of umbrellas, twice as tall as it needs to be. Don't touch the sap. Each element is its own plant."
+  - Species: Cedar
+    Description: "A tree in shelves, each one dead level, as if somebody had plans for them. Fly between. Each element is its own plant."
+  - Species: SausageTree
+    Description: "A tree hung with sausages. They are not sausages. Mind your canopy all the same. Each element is its own plant."
+  - Species: Spruce
+    Description: "A straight spire in seven drooping skirts, dressed for snow that hasn't come. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -2044,6 +2044,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Three trees by their outline: Cedar, SausageTree, Spruce (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Cedar**: is there room to fly between two shelves?
+2. **SausageTree**: do the sausages hang clear of the trunk, and is there a way in between the roots to the crystal?
+3. **Spruce**: do the seven skirts read as separate tiers from across a cell?
+
 ## 🔴 Two giants: StiltPalm, Hogweed (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
