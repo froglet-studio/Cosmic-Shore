@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -146,6 +147,8 @@ def build(w):
         for z in range(3):
             b = T.ground(d, T.round_about(d, z * math.tau / 3 + i * 1.1 + 3), 206, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, bark=W.TEAMS[1], drop=W.TEAMS[2], run=W.TEAMS[2], pool=W.TEAMS[2], bough=W.TEAMS[0], needle=W.TEAMS[0], body=W.TEAMS[0], leg=W.TEAMS[0], wing=W.TEAMS[0])
 
 
 D0 = T.spread(N, 659, jitter=0.35)[4]
