@@ -194,6 +194,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Arms change an outline more than anything** (Could Somebody Do My Nose, 2026-12-25). Two thick arms from the core up to the roof turn a ball into a
   giant, and give the player two arches to fly through.
+- **A picture on the wall is a mosaic, and it reads from anywhere** (We Preferred the Rabbit, Up a Bit, No, Left a Bit, 2026-12-25). Seven to twelve
+  letters across at 44 to 52 units each, one team, `on_wall` at 1080. A shadow, a signature or a child's drawing costs forty prisms.
+- **Keep the front clear of long things.** A ribbon, a thread or a rope that goes right round the room will cross the player's first view of the face.
+  Start it at one side of the front, take it round the back, and stop it at the other side.
+- **Find the scarce team before you thin the others.** The team with the least prisms sets the size for all three, so a wall strap or the back of the
+  core's coat in that team brings back more of the face than any other change.
 - **Paint an open mouth on the core coat** (It Is Catching). A ring round a mouth of the face's own colour is only a circle. Colour the core inside the ring
   another team, and add a tongue and four teeth, and it is wide open.
 - **A hole in the roof is a stage** (Every Ninety Minutes, He Never Asked for Any of It). Rows of small heads round the rim, looking down, tell the player

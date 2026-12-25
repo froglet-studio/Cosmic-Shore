@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 You Are About to Be Opened, Up a Bit, No, Left a Bit, It Will Be Lovely When It Is Finished, We Preferred the Rabbit, A Size Nine, by the Morning, He Never Lets Me Finish, The Cow Was an Accident and They Have Been Round Nine Times (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Are About to Be Opened** (a fortune cookie): do the two thumbs at the crack read as thumbs? Follow the paper right round.
+2. **Up a Bit, No, Left a Bit** (a plaster cast): find the needle, the ruler and the fork, and all the drawings on the wall.
+3. **It Will Be Lovely When It Is Finished** (a giant sloth's burrow): does the core read as a sloth? Find the neighbour with the tea.
+4. **We Preferred the Rabbit** (a cave of shadows): do the rabbit, the dog and the swan read from the start?
+5. **A Size Nine, by the Morning** (inside a shoe): follow the red thread from elf to elf. Do the lace holes read?
+6. **He Never Lets Me Finish** (a ventriloquist's suitcase): does the core read as a dummy, with a jaw on a hinge?
+7. **The Cow Was an Accident** (inside the moon): find the shutter, the rope, the dog and the cow in the chair.
+8. **They Have Been Round Nine Times** (a tunnel of love): fly round the canal with the boats. Are the swans clear?
+
 ## 🔴 Could Somebody Do My Nose, Take Us to Your Leader, It Is Catching, He Came Up Here for the Quiet, He Never Asked for Any of It, Every Ninety Minutes, It Is My Turn with the Eye and Nine Hundred Years Overdue (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
