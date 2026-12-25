@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -99,7 +100,7 @@ def tree(w, d, k, s, dom):
         c = T.ground(d, o, 212 * s + 12 * math.sin(j * 3.1), 1)
         for i in range(3):
             g = T.round_about(W.unit(c), i * math.tau / 3 + j)
-            w.plate(c + g * 13, W.unit(c), g, (27, 10, 22), T.after(dom, 2))
+            w.plate(c + g * 15.5 + W.unit(c) * 4, W.unit(c), g, (26, 9, 17), T.after(dom, 2))
     for j in range(4):
         b = T.ground(d, T.round_about(d, a0 + 3.0 + j * 0.62), 196 * s, 2)
         w.sow(b, b, W.BED)
@@ -109,6 +110,8 @@ def tree(w, d, k, s, dom):
 def build(w):
     for k, d in enumerate(TREES):
         tree(w, d, k, SIZE[k], DOMS[k])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, cloud=W.TEAMS[0], trunk=W.TEAMS[1], bough=W.TEAMS[1], root=W.TEAMS[2], stone=W.TEAMS[2], twig=W.TEAMS[2])
 
 
 D0 = TREES[2]

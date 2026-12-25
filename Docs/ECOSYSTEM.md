@@ -14187,6 +14187,18 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**Missing parts put back** (2026-12-24), eight cells. Where two prisms clip, the later one gives way, so a small part laid after the mass it stands on can
+vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
+ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
+
+**A station, a town, a harbour and a camp** (2026-12-24), four cells:
+
+- **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.
+- **Canal Town**: three canals that run right round the ball, each lined with houses in a colour of its own, with arched bridges and boats.
+- **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
+- **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
+
+
 **Sand, rain, a tune and a fair** (2026-12-24), four cells:
 
 - **Hourglasses**: six hourglasses, each a different way through its hour, with a pit in the sand above and a dune growing below.
@@ -14374,7 +14386,7 @@ Three more, each keeping the core in its own way:
 
 What they ask of the game: creatures that play, parents that brood their young, and plants that lean away from whatever passes over them.
 
-And three more:
+And five more:
 
 - **The Acorn**: a squirrel sits up on an oak bough with the core for its acorn, cup and all, and its tail goes up behind as big as the rest of it.
 - **Held Breath**: a pufferfish has blown itself up round the core. It is a round hollow room with spines outside, and the way in is the mouth.
@@ -14383,7 +14395,7 @@ And three more:
 What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
 what brushes against it.
 
-And three more:
+And five more:
 
 - **Two Long Necks**: two giraffes have wound their necks round the core and each other, and their heads meet at the top.
 - **Hatching**: a crocodile comes out of its egg, still wound round the core inside. The rest of the clutch lies round about in the nest.
@@ -14401,13 +14413,144 @@ And three whose subject is bent round the core as a shell, so it is seen from in
 
 What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
 
-And three more:
+And five more:
 
 - **The Crown**: a stag carries the core in his antlers, velvet hanging off them in strips and webs strung between the tines.
 - **Into the Wind**: a lion looks at you round the core. His face is a shell behind it and his mane blows out to the walls.
 - **The Lamp**: an anglerfish uses the core for her light. Her open mouth is a bowl round it, with teeth as long as towers.
 
 What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
+
+And eleven more:
+
+- **The Shade**: a heron holds its wings over the core like an umbrella and waits for the fish that come into the dark.
+- **Standing Together**: eight musk oxen in a ring on the core, horns out and calves in the middle.
+- **The Skirt**: a Spanish dancer, a sea slug whose ruffled skirt sweeps nearly the whole way round.
+- **Both Horns**: a ram meets the core head on. Each horn is a road that winds in on itself, with an eye in the middle of it.
+- **The Rival**: a fighting fish flares at its own reflection, and the core lies between the two of them.
+- **Crossed Tusks**: six narwhals stand upright round the core and cross their tusks over it.
+- **Twelve Moments**: a zoetrope. One galloping horse is drawn twelve times in a ring, so flying along beside it makes it run. A bird beats its wings above it and a hare runs the other way below.
+- **No Hurry**: a snail with the core inside its shell, and its silver road behind it.
+- **The Old Quarrel**: a sperm whale with its jaw open round the core, and the giant squid wound round its head.
+- **Cat's Cradle**: two hands hold one loop of string, with the core caught in the figure.
+- **The Old King**: the skeleton of a tyrant dinosaur, still standing, with the core inside its ribs.
+
+What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, a pod that meets, does one thing together and leaves, a trail that remembers how a creature moved, a road a creature lays and a vessel can ride, a struggle neither side is winning, one string under tension through the whole cell, and bones that small creatures will not go near.
+
+And five more:
+
+- **Long Grass**: a tiger stalks over the top of the core, and the grass on the wall is combed over the way it went.
+- **First Light**: a cockerel crows on a rail with the core coming up behind it, and its tail goes over the world in one fountain.
+- **Keep It Up**: a sea lion balances the core on its nose, with rings going out over the water under it.
+- **A Good Mouthful**: a pelican has the core in its pouch, and the last of the water is running out over the edge.
+- **Held**: an orangutan sits in its nest with the core in its arms.
+
+What the five ask for that the game does not have: a hunter that comes on only while nobody is looking, a cell that is dark until something in it calls, a creature that plays with a loose crystal and never eats it, one that scoops a crystal up and drops it when startled, and one that takes up a core that is being fought over and is slow to put it down.
+
+And three more:
+
+- **The Answer**: a wolf howls beside the core as if it were the moon. The call goes over the world in rings, and three more wolves answer from the far ridges.
+- **Fifty Times Its Weight**: an ant has picked up the core and is carrying it home, with a line of leaf carriers behind it round the wall.
+- **Bill to Bill**: two flamingos stand face to face, and their necks make a heart round the core.
+
+They ask for a call that carries across a cell and turns others of a kind towards it, for a core that can be carried, very slowly, and for a courtship: two of a kind that mirror each other and hold still in a shape while it lasts.
+
+And three that hold on to it:
+
+- **Low Tide**: a crab holds the core up between its claws, on a beach it has covered in rays of rolled sand.
+- **Feet First**: an eagle has the core in its talons and its wings thrown open to stop, over a ring of peaks.
+- **The Hammock**: a sloth hangs from a bough by its claws, with the core asleep on its belly.
+
+They ask for a grazer that leaves a pattern of rolled leavings round its hole, for a hunter that circles high out by the wall and falls the whole height of the cell for one chance, and for a creature that grips one bough and carries a core in its lap while others feed in its fur.
+
+And three at their own business:
+
+- **Mad in March**: two hares are up on their hind legs, boxing over the core, with fur flying and three more watching from the edge of the wheat.
+- **By Feel**: a raccoon arches over the core and washes it in a stream with both hands, its ringed tail out behind.
+- **Second Breakfast**: a panda sits in a bamboo grove with the core in its lap and a cane across its mouth.
+
+They ask for a bout, where two of a kind trade blows over a core and part with nobody eaten, for a creature that carries what it finds to water and turns it over before it eats, so that there is time to take it back, and for a sitter that eats one grove at the speed it grows.
+
+And three that carry it or clear it:
+
+- **Nearly Time**: a kiwi walks through ferns with the core for its egg, drawn open on both sides so that you can fly in and round it.
+- **The Last Straw**: a camel kneels in rippled sand with the core roped between its humps, over a woven blanket.
+- **Clean Over**: a dolphin, her calf and a third one leap the core, from the splash they came out of to the water ahead.
+
+They ask for a bearer whose young grow inside it where everyone can see, for a carrier that kneels to be loaded with a core and then gets up and walks, and for play: a creature that has eaten enough and goes over the core for no reason, with others copying it.
+
+And three about looking after something:
+
+- **Special Delivery**: a stork flies in over the roofs of a sleeping town with the core in a cloth sling, knotted in its bill.
+- **Open Wide**: five blind chicks stretch up out of a woven nest with their mouths open at the core.
+- **Somebody's Coming**: six meerkats stand round the core with their backs to it, each watching a different way, over the burrows they came out of.
+
+They ask for a bringer that carries something small and new right across a cell and sets it down where there is room, for a brood that cannot move and that a parent must bring crystals to before it fledges, and for a sentry whose alarm sends its whole group down their holes at once.
+
+And three about what a creature wants the core for:
+
+- **Anything Blue**: a bowerbird has built its avenue of sticks round the core, the bluest thing it has ever found, and laid out the rest of its collection in front.
+- **Leave Some**: a giant anteater curls once round the core with its tongue wound three times about it, and the ants run along the tongue the wrong way.
+- **All Bluff**: a frilled lizard has opened its mouth round the core and put up its frill. From behind you can see how small it is.
+
+They ask for a collector that carries home loose things of one colour and builds round the best of them, for a grazer that takes a little from each colony and comes back when it has mended, and for a bluffer that can look three times its size for a few seconds.
+
+And two that close themselves round the core:
+
+- **Not at Home**: a hedgehog has rolled itself up round the core, with its nose tucked over it, its paws showing below and dead leaves stuck on its spines.
+- **Inside Out**: a vampire squid is pulling its cloak over its own head with the core inside. Eight arms hold the web open like the ribs of an umbrella, lit at the hem and the tips.
+
+They ask for a creature that can close, soft and grazing when open and all spines when something comes near, and for a creature of the poorest water that hunts nothing, lives on what drifts down, and hides by turning its lining outward.
+
+And three about what a creature can do that no other can:
+
+- **It Can Do You**: a lyrebird has put up its tail on its mound, and the core hangs in the middle of the lyre, with a veil of thread-thin feathers behind it.
+- **Never Grew Up**: an axolotl curls right round the core with its tail over the top, its six feathered gills up and a smile, because its face is that shape.
+- **Look Into My Eyes**: a cuttlefish holds the core still in eight banded arms while the stripes run down its back.
+
+They ask for a mimic that takes on the movements of whichever kind it last met, for a creature that mends, so that a prism shot off it grows back, and for a hunter that sends bands of colour down its own prisms and holds still whatever is facing it.
+
+And three that hold on, to a meal, to a place in the line, or to themselves:
+
+- **It Can Wait**: a starfish has all five arms round the core and hundreds of small feet on it, and is waiting for it to open. The mussels below are next.
+- **Room for One More**: seven geese in a V behind the core, bellies to the pilot, over an estuary, with one place left empty.
+- **Hold That Thought**: a small armoured lizard has curled into a ring round the core and has its own tail in its teeth.
+
+They ask for a patient hunter that climbs on to something shut and is still there when it opens, for a skein in which each flyer is quicker for the one ahead and a stranger can take the empty place, and for a creature that makes a closed ring of armour of itself and opens again when it is left alone.
+
+And three known by one feature, the eyes, the bill and the tusks:
+
+- **Up All Night**: a tarsier has the core in its long fingers and is looking at it with both enormous eyes, in a stand of bamboo.
+- **Already Too Late**: a kingfisher is coming straight down on the core as the first rings go out across the water, and the fish below have all turned away at once.
+- **Long in the Tooth**: an old walrus has come up behind the core and hung its tusks down in front, one on each side.
+
+They ask for a night hunter that sees far when the cell is dark and never touches the ground, for a diver that waits outside its prey's world and comes through the surface of it at one point, and for a heavy creature that hooks its longest prisms into something solid and pulls the rest of itself after.
+
+And three known by their mouths:
+
+- **That Is Not a Yawn**: a hippopotamus has opened its mouth as far as it goes, with the core on its tongue, and the others are watching from the water.
+- **Mouth Full**: a puffin is standing at the door of its burrow with the core in its bill, so it cannot tell you about it.
+- **Mostly Plankton**: a whale shark has gone nearly all the way round the core, with its followers under its chin.
+
+They ask for a creature that warns, plainly and from a long way off, before it attacks, for a carrier that takes what it finds home in its bill and can be made to drop it, and for a gentle giant that lives on motes and never on prisms, which small creatures shelter under and a pilot can ride.
+
+And three that are not quite what they look like:
+
+- **Only Weed**: some weed has drifted round the core, and one end of it has an eye. It is a leafy sea dragon.
+- **Where One Stops**: two zebras are resting with their necks crossed over the core, so that each can watch the other's back.
+- **Drawn from a Letter**: a rhinoceros as drawn by somebody who had only read about one, riveted together, with a spare horn, on ground made of pen strokes.
+
+They ask for a creature that passes for a plant until it moves, for a herd whose bands run together so that a hunter can only pick out one that is alone, and for a creature made of what others say of it, which takes on a plate or a horn each time somebody new sees it.
+
+Forty-three of these animal cells were first stocked with the same few beetles, swallows and clover, even on the sea bed. Each now holds what its animal lives among, eats or fears, with small living ones of its own kind where the game has them: hippos under the hippo, ants round the ant, flying fish by the dolphins.
+
+And three that are telling you something:
+
+- **That Is Not Its Face**: a stingray going up past the core with its pale side to the pilot, smiling. The eyes are its nostrils. The real ones are on the other side.
+- **Room Service**: a hornbill has walled herself up in a hollow tree to sit on the core, and all that shows of her is the end of her bill. He has brought a fig.
+- **You Were Told Twice**: a spotted skunk standing on its hands with its tail up and the core against its chest, which is the last of its three warnings.
+
+They ask for a creature with two sides, one that its prey sees and trusts and one that is watching, for a pair where one shuts itself in and the other does nothing but feed it, and for a creature with three warnings, each plainer than the last, before the thing it is warning about.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.

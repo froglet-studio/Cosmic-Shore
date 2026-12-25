@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import land
 import world as W
 
 KEY = "circuit"
@@ -42,13 +43,16 @@ def square(side, i, j):
     return d, a, np.cross(d, a)
 
 
+BOARD, CHIP, COPPER = W.TEAMS                                     # one colour to a material
+
+
 def chip(w, side, i, j, hi, hj, k):
     """A dark lid over an open room on legs, with a frame of light round the lid and its mark in one corner."""
     U = 446 * math.pi / 2 / 12
     d, a, b = square(side, i, j)
     X, Y = hi * U * 1.12, hj * U * 1.12
     base, h, thick = d * 456, 66, 34
-    team, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+    team, trim = CHIP, W.BLUE
     big = X > 90
     w.part = "chip"
     for z, inset in ((h, 1.0), (h + thick, 0.92)):
@@ -80,7 +84,7 @@ def chip(w, side, i, j, hi, hj, k):
             for q in range(4):
                 x, y = (p - 1.5) * X * 0.16, (q - 1.5) * Y * 0.16
                 tall = 16 + 26 * ((p * 7 + q * 5 + k) % 4) / 3
-                w.plate(base + d * (h + 8 + tall / 2) + a * x + b * y, a, d, (Y * 0.11, X * 0.10, tall), W.TEAMS[(p + q) % 3] if (p + q) % 2 else W.BLUE)
+                w.plate(base + d * (h + 8 + tall / 2) + a * x + b * y, a, d, (Y * 0.11, X * 0.10, tall), COPPER if (p + q) % 2 else W.BLUE)
     w.sow(base + d * (h + thick + 8) + a * X * 0.7 + b * Y * 0.7, d, W.LEDGE)
     w.sow(base + d * (h + thick + 8) - a * X * 0.7 - b * Y * 0.7, d, W.BED)
 
@@ -89,7 +93,7 @@ def can(w, side, i, j, k):
     """A capacitor: a tall can, one pale stripe down it, open at the top through a cross-cut lid."""
     d, a, b = square(side, i, j)
     H, R = (300, 250, 360)[k % 3], (52, 60, 46)[k % 3]
-    team = W.TEAMS[(k + 1) % 3]
+    team = BOARD
     w.part = "can"
     m, rows = 12, round(H / 58)
     for q in range(rows + 1):
@@ -107,7 +111,7 @@ def can(w, side, i, j, k):
     for g in (0, math.pi / 2):
         o = a * math.cos(g) + b * math.sin(g)
         for s in (-1, 1):
-            w.plate(d * (460 + H + 13) + o * s * R * 0.34, d, o, (9, 6, R * 0.56), W.TEAMS[(k + 2) % 3])
+            w.plate(d * (460 + H + 13) + o * s * R * 0.34, d, o, (9, 6, R * 0.56), COPPER)
     w.sow(d * (460 + H + 20) + a * R * 0.9, d, W.BASKET)
 
 
@@ -130,7 +134,7 @@ def coil(w, side, i, j, k):
         for q in range(6):
             e = math.tau * (q + 0.5) / 6
             nn = o * math.cos(e) + axis * math.sin(e)
-            w.plate(c + o * R + nn * r, nn, axis * math.cos(e) - o * math.sin(e), (14 + 3 * math.cos(e), 7, r * 1.08), W.BLUE if t % 5 == 0 else W.TEAMS[k % 3])
+            w.plate(c + o * R + nn * r, nn, axis * math.cos(e) - o * math.sin(e), (14 + 3 * math.cos(e), 7, r * 1.08), W.BLUE if t % 5 == 0 else COPPER)
     w.part = "leg"
     for s in (-1, 1):
         w.rod([d * 458 + way * s * 78, d * 520 + way * s * 74, d * 536 + way * s * 62], 13, 10, 38, W.BLUE)
@@ -162,7 +166,7 @@ def tracks(w):
             dirn = bus % 2
             lanes = int(rng.integers(3, 7))
             s0 = int(rng.integers(1, 48 - lanes))
-            team = W.TEAMS[(bus + side) % 3]
+            team = COPPER
             for l in range(lanes):
                 pos, runs, cur = s0 + l, [], []
                 for t in range(49):
@@ -213,12 +217,12 @@ def cards(w):
             for q in range(3):
                 if (p, q) == (2, 1):
                     continue
-                w.plate(d * r + a * (p - 2) * 50 + b * (q - 1) * 50, d, a, (47, 6, 47), W.TEAMS[k % 3])
+                w.plate(d * r + a * (p - 2) * 50 + b * (q - 1) * 50, d, a, (47, 6, 47), BOARD)
         for p in range(9):                                       # its edge of gold fingers
             w.plate(d * r + a * (p - 4) * 26 + b * 92, d, b, (15, 6, 28), W.BLUE)
         for p, q in ((-78, -34), (-78, 30), (76, -30), (74, 34)):
             for s in (-1, 1):
-                w.plate(d * (r + s * 20) + a * p + b * q, d, a, (40, 18, 54), W.TEAMS[(k + 1) % 3])
+                w.plate(d * (r + s * 20) + a * p + b * q, d, a, (40, 18, 54), CHIP)
         if k % 3 == 0:
             w.sow(d * (r + 32) + a * 76 - b * 30, d, W.BASKET)
     w.part = "ribbon"
@@ -238,7 +242,7 @@ def cards(w):
                 for t in np.linspace(0.18, 0.82, 17):
                     h = r + (r2 - r) * t - 150 * math.sin(math.pi * (t - 0.18) / 0.64)
                     pts.append((d * math.cos(g * t) + way * math.sin(g * t)) * h + side * (l - 3) * 11)
-                w.rod(np.array(pts), 9, 4, 48, W.TEAMS[(k + 2) % 3] if l % 2 else W.BLUE, normal=lambda c: c)
+                w.rod(np.array(pts), 9, 4, 48, COPPER if l % 2 else W.BLUE, normal=lambda c: c)
 
 
 def build(w):
@@ -252,6 +256,9 @@ def build(w):
             k += 1
     tracks(w)
     cards(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, card=W.TEAMS[2], coil=W.TEAMS[2], chip=W.TEAMS[1], can=W.TEAMS[1], track=W.TEAMS[0], ribbon=W.TEAMS[0], die=W.TEAMS[0])
+    land.first(w, "die")
 
 
 def eye(side, i, j, r, i2, j2, r2, fov=88):

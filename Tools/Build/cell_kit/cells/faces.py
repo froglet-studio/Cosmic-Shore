@@ -1,4 +1,5 @@
 """A temple cut into the living rock: eight giant faces asleep between six doorways, and a pillar at every edge between."""
+import detail
 import itertools
 import math
 
@@ -202,6 +203,7 @@ def build(w):
                 if max(d @ m for m in DOORS) > d @ c + 1e-6 or max(d @ p for p in PILLARS) > math.cos(0.26):
                     continue
                 w.plate(d * (438 + 6 * (ring % 2)), W.unit(d + 0.12 * o), W.unit(o - d * (o @ d)), (math.tau * math.sin(t) * 440 / n * 0.80, 7, 33), W.BLUE if ring % 3 == 2 else W.TEAMS[(k // 2 + ring // 3) % 3])
+    detail.paint(w, face=W.TEAMS[2], pillar=W.TEAMS[1], door=W.TEAMS[0], floor=W.TEAMS[0], lamp=W.TEAMS[2])
     for k, d in enumerate(HEADS):                              # a clear pool before every face
         for j in range(26):
             u, v = W.tangent_pair(d)

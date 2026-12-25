@@ -135,7 +135,7 @@ def bobbins(w):
         own = W.TEAMS[laid % 3]
         w.part = "bobbin"
         for end in (-1, 1):
-            w.ring(c + axis * 58 * end, axis, 42, 9, 22, 13, W.TEAMS[(laid + 1) % 3])
+            w.ring(c + axis * 58 * end, axis, 42, 9, 22, 13, W.BLUE)
         turns = 5
         pts = [c + axis * 48 * (2 * t - 1) + (u * math.cos(turns * math.tau * t) + v * math.sin(turns * math.tau * t)) * (24 + 9 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 110)]
         w.rod(pts, 15, 6, 25, lambda j, n, own=own: W.BLUE if j % 7 == 0 else own, normal=lambda q, c=c, axis=axis: (q - c) - axis * ((q - c) @ axis))
@@ -189,7 +189,7 @@ SHOTS = {
     "reed": view(2, WOVEN + SHED * 0.45, 150, 230, WOVEN, 0, 0, 86),
     "under": view(0, 0.5, 120, -120, 1.2, 0, 0, 88),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Helix", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.8},
     {"species": "Tendril", "element": "Time", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.6},

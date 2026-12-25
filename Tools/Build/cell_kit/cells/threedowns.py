@@ -157,7 +157,7 @@ SHOTS = {
     "under": look((-1, 2, 1), (90, -110, 120), (-3, 3, 0)),
     "floor": look((0, 2, 1), (110, 30, -90), (1, 1, -2), 92),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.4},

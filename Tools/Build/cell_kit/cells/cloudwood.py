@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -127,6 +128,9 @@ def build(w):
     for k, d in enumerate(TREES):
         tree(w, d, k, W.TEAMS[k % 3], w.rng)
     cloud(w)
+    pale, moss, wood = W.TEAMS
+    # the cloud is cyan with violet banks in it, and every tree one brown
+    detail.paint(w, cloud=lambda p, i: moss if math.sin(p[0] / 260) + math.sin(p[1] / 260 + 1) + math.sin(p[2] / 260 + 2) > 0.45 else pale, moss=moss, crown=moss, trunk=wood, bough=wood, root=wood)
 
 
 A = TREES[HOLES[1]]

@@ -118,7 +118,7 @@ CASKS = W.fibonacci(9) @ W.frame(AXIS, _x).T                   # standing on the
 def build(w):
     w.part = "barrel"
     for c, axis, up, R, L, ends, t in RACK:
-        barrel(w, c, axis, R, L, W.TEAMS[t], W.TEAMS[(t + 1) % 3], ends, up)
+        barrel(w, c, axis, R, L, W.TEAMS[t], W.BLUE, ends, up)
         side = np.cross(axis, up)
         for e in (-1, 1):                                      # chocks, so that nothing rolls
             for z in (-0.27, 0.27):
@@ -126,9 +126,9 @@ def build(w):
     for k, d in enumerate(CASKS):
         lie = W.unit(np.cross(AXIS + 0.1 * _x, d))
         if k % 3 == 1:                                         # standing on end, open at the top
-            barrel(w, d * 598, d, 112, 290, W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3])
+            barrel(w, d * 598, d, 112, 290, W.TEAMS[k % 3], W.BLUE)
         else:
-            barrel(w, d * 552, lie, 104, 290, W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], (k % 3 == 0, False), d)
+            barrel(w, d * 552, lie, 104, 290, W.TEAMS[k % 3], W.BLUE, (k % 3 == 0, False), d)
         if k % 3 == 0:                                         # and a tap in the end, with what it has dripped
             u = -lie
             q = d * 516 + u * 142
@@ -150,9 +150,9 @@ def build(w):
         for run in runs + [run]:
             if len(run) < 6:
                 continue
-            w.rod([c * 1062 for c in run], 46, 44, 96, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
+            w.rod([c * 1062 for c in run], 46, 44, 62, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
             for e in (-1, 1):
-                w.rod([c * 1030 + side * e * 14 for c in run], 13, 14, 88, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
+                w.rod([c * 1027 + side * e * 14 for c in run], 13, 14, 86, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
     w.part = "band"
     for lat in (1.27, 0.68, -0.68, -1.27):
         n = int(round(math.tau * math.cos(lat) * 1060 / 60))
@@ -169,7 +169,7 @@ def build(w):
             s = np.cross(AXIS, c)
             for e in (-1, 0, 1):
                 d = W.unit(c + W.unit(s) * e * 0.095)
-                bottle(w, d * 1078, -d, 330.0 - 40 * abs(e), W.TEAMS[(k + e) % 3], W.TEAMS[(k + e + 1) % 3])
+                bottle(w, d * 1078, -d, 330.0 - 40 * abs(e), W.TEAMS[(k + e) % 3], W.BLUE)
             k += 1
     w.part = "mouth"
     for m, a in MOUTHS:
@@ -180,15 +180,15 @@ def build(w):
             d = W.unit(m * math.cos(a) + (u * math.cos(f) + v * math.sin(f)) * math.sin(a))
             w.plate(d * WALL, d, np.cross(d, m), (30, 32, 43), W.BLUE)
     w.part = "rock"                                            # plain dark courses, so that what stands before them shows
-    rows = 42
+    rows = 44
     for a in range(rows):
         lat = -math.pi / 2 + math.pi * (a + 0.5) / rows
-        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 94)))
+        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 112)))
         for b in range(n):
             d = at(lat, math.tau * (b + 0.5 * (a % 2)) / n)
             if any(angle(d, m) < r + 0.05 for m, r in MOUTHS):
                 continue
-            w.plate(d * (WALL + 13), d, W.unit(np.cross(AXIS, d)), (74, 9, math.tau * math.cos(lat) * WALL / n * 0.94), W.BLUE)
+            w.plate(d * (WALL + 15), d, W.unit(np.cross(AXIS, d)), (71, 9, math.tau * math.cos(lat) * WALL / n * 0.94), W.BLUE)
     w.part = "floor"                                           # flagstones, worn in a path from cask to cask, and puddles under the taps
     for d in W.fibonacci(950):
         a = np.arccos(np.clip(CASKS @ d, -1, 1))
@@ -205,7 +205,6 @@ def build(w):
             c = at(lat, math.tau * (k + 0.03) / RIBS)
             if all(angle(c, m) > a + 0.1 for m, a in MOUTHS):
                 w.sow(c * 1030, -c, W.WATER)
-    Q.first(w, "barrel", "rib")
     Q.open_lane(w, STARTS, 100)
 
 

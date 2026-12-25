@@ -8,6 +8,8 @@ import math
 import numpy as np
 
 import detail
+import land
+import setting
 import world as W
 
 KEY = "balloons"
@@ -81,7 +83,7 @@ def balloon(w, k, d, a, b, mid, R):
     for g in range(5):
         e = math.tau * g / 5
         o = a * math.cos(e) + b * math.sin(e)
-        w.plate(mouth - d * R * 0.20 + o * R * 0.060, W.unit(o + d * 0.2), W.unit(d - o * 0.2), (R * 0.07, 6, R * 0.30), W.TEAMS[2] if g % 2 else W.TEAMS[1])
+        w.plate(mouth - d * R * 0.20 + o * R * 0.092, W.unit(o + d * 0.2), W.unit(d - o * 0.2), (R * 0.066, 5, R * 0.30), W.TEAMS[2] if g % 2 else W.TEAMS[1])
     # the basket: woven, open at the top
     w.part = "basket"
     s = R * 0.17
@@ -157,11 +159,25 @@ def quilt(w):
             w.sow(s * 456, s, (W.BED, W.WATER)[i % 4 == 1])
 
 
+def kites(w):
+    """Kites, let out from the ground on the same wind, every one with its tail behind it."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    w.part = "kite"
+    for k, p in enumerate(e.places(46, 100, 250, low=640)):
+        q = W.unit(p)
+        wind = W.unit(np.cross(np.array([0.2, 0.95, 0.24]), q))
+        up = W.unit(q * 0.55 - wind * 0.85)
+        size = min(96, 0.55 * float(e.clear(p)[0]))
+        setting.kite(w, p + up * size * 0.8, W.unit(np.cross(up, np.cross(q, up)) + 0.5 * np.cross(q, wind) * math.sin(k)), up, size, W.TEAMS[k % 3], W.BLUE if k % 2 else W.TEAMS[(k + 1) % 3], k)
+
+
 def build(w):
     for k, p in enumerate(P):
         balloon(w, k, *p)
     quilt(w)
+    kites(w)
     lines(w)
+    land.first(w, "flame")
 
 
 def by(k, x, y, z, tz, fov=86):

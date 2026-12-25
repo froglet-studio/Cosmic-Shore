@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -131,6 +132,8 @@ def build(w):
         for i in range(4):
             b = T.ground(d, T.round_about(d, i * math.tau / 4 + k + 0.4), 150, 2)
             w.sow(b, b, W.BED if i else W.WATER)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, coat=W.TEAMS[2], root=W.TEAMS[2], hoop=W.TEAMS[1], stem=W.TEAMS[1], sprout=W.TEAMS[1], **{"seed leaf": W.TEAMS[0], "true leaf": W.TEAMS[0]})
 
 
 D0 = SPOTS[4]

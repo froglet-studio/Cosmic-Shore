@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "aqueducts"
@@ -159,9 +160,13 @@ def fall(w, n, at, axis, top, cut):
     # fallen stones, lying as they dropped
     rng = np.random.default_rng(SEED + n)
     w.part = "stone"
-    for _ in range(34):
+    lying = []
+    for _ in range(90):
         t = rng.uniform(cut[0] + 0.02, cut[1] - 0.02)
-        c = at(t, rng.uniform(462, 520)) + axis * rng.normal() * 85
+        c = at(t, rng.uniform(462, 520)) + axis * rng.choice((-1, 1)) * (48 + abs(rng.normal()) * 75)
+        if any(np.linalg.norm(c - q) < 58 for q in lying):
+            continue
+        lying.append(c)
         nn = W.unit(rng.normal(size=3))
         w.plate(c, nn, W.tangent_pair(nn)[0], (rng.uniform(22, 44), 14, rng.uniform(34, 62)), W.TEAMS[LINES[n][3]])
 
@@ -192,6 +197,9 @@ def build(w):
     for n in range(3):
         line(w, n)
     fields(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, pier=W.TEAMS[1], wall=W.TEAMS[1], field=W.TEAMS[1], arch=W.TEAMS[2], course=W.TEAMS[2], channel=W.TEAMS[0], stone=W.TEAMS[0], fall=W.TEAMS[0])
+    land.first(w, "stone")
 
 
 def eye(n, t, r, x, t2, r2, x2=0.0, fov=88):

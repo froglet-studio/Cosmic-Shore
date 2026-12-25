@@ -7,6 +7,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 
 KEY = "castle"
@@ -91,9 +93,14 @@ def wall(w, pole, lat, l0, l1, foot, top, team, trim, gate):
         for q in range(rows):
             z = foot + (top - foot) * (q + 0.5) / rows
             L = (1 - 2 * f0) * g * z / n
-            if gate and abs(f - 0.5) * g * z < 48 and z < foot + 100:
-                continue
             w.part = "wall"
+            c = abs(f - 0.5) * g * z
+            if gate and c - L * 0.6 < 63 and z < foot + 122:               # cut back to the gate's own frame
+                a, b = max(63.0, c - L * 0.47), c + L * 0.47
+                if z < foot + 122 and b - a > 9:
+                    for s in (-1, 1):
+                        w.plate(on(0.5 + math.copysign((a + b) / 2, f - 0.5) / (g * z)) * z + x * s * 13, x, along, ((top - foot) / rows * 0.94, 8, b - a), team)
+                continue
             brick = 0.25 if q % 2 else -0.25
             for s in (-1, 1):
                 w.plate(d * z + x * s * 13 + along * brick * 8, x, along, ((top - foot) / rows * 0.94, 8, L * 0.94), team)
@@ -112,10 +119,10 @@ def wall(w, pole, lat, l0, l1, foot, top, team, trim, gate):
             for e0, e1 in ((0, 0.45), (0.45, 0.9), (0.9, 1.32)):
                 q0 = d * (foot + 48 + 62 * math.sin(e0)) + along * s * (78 * math.cos(e0) - 22)
                 q1 = d * (foot + 48 + 62 * math.sin(e1)) + along * s * (78 * math.cos(e1) - 22)
-                w.plate((q0 + q1) / 2, W.unit(np.cross(x, q1 - q0)), q1 - q0, (44, 9, np.linalg.norm(q1 - q0) * 0.92), trim)
-            w.plate(d * (foot + 23) + along * s * 56, along, d, (44, 9, 46), trim)
+                w.plate((q0 + q1) / 2, W.unit(np.cross(x, q1 - q0)), q1 - q0, (58, 10, np.linalg.norm(q1 - q0) * 0.84), trim)
+            w.plate(d * (foot + 22) + along * s * 56, along, d, (58, 10, 44), trim)
         for t in range(-2, 3):                                   # the teeth of the raised portcullis
-            w.plate(d * (foot + 92 - 3 * abs(t)) + along * t * 14, x, d, (5, 5, 26), W.BLUE)
+            w.plate(d * (foot + 80 - 7 * abs(t)) + along * t * 14, x, d, (5, 5, 26), W.BLUE)
         w.sow(d * foot + x * 60 + along * 74, d, W.WATER)
 
 
@@ -209,6 +216,9 @@ def build(w):
                 wall(w, pole, lat, l0, l1, foot, top, team, trim, k % 3 == r % 3)
                 n += 1
     yards(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, tower=W.TEAMS[0], wall=W.TEAMS[1], keep=W.TEAMS[1], yard=W.TEAMS[2], roof=W.TEAMS[2], gate=W.TEAMS[2], walk=W.TEAMS[2], teeth=W.TEAMS[2], bridge=W.TEAMS[2], flag=W.TEAMS[2])
+    land.first(w, "gate")
 
 
 def eye(pole, lat, lon, r, lat2, lon2, r2, fov=88):

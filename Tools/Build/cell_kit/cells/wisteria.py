@@ -136,8 +136,8 @@ def build(w):
                     w.plate(rib(0.14 + 0.18 * j) + f * 24, W.unit(o + h * m * 0.3), f, (20, 4, 46 - 3 * j), tint(s) if j % 3 else W.BLUE)
         w.part = "petal"                                          # what has dropped lies in a road on the core, right under it
         foot = W.unit(c)
-        for i in range(9):
-            q = T.ground(foot, T.round_about(foot, i * W.GOLDEN + k), 16 + 30 * math.sqrt(i), 4)
+        for i in range(5):                                        # five abreast, so one row never lies on the next
+            q = T.ground(foot, side * (1 if i > 2 else -1), abs(i - 2) * 38 + 7 * math.sin(k * 2.1 + i), 5 + 2 * (i % 2))
             f = T.round_about(foot, i * 1.9 + k)
             w.plate(q, W.unit(foot + f * 0.28), T.round_about(foot, i * 0.8 + k), (17, 2.4, 21), tint(s + 500) if i % 5 else W.BLUE)
         w.part = "blossom"

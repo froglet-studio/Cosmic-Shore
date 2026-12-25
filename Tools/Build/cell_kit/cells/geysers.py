@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "geysers"
@@ -72,8 +73,8 @@ def geyser(w, k, d):
         if np.linalg.norm(p) < 1155:
             w.plate(p, o, W.unit(d + 0.4 * o), (15, 12, 26), other)
     w.part = "rim"
-    for j in range(5):                                           # terraces round the throat
-        R, z = 40 + 25 * j, 34 - 7 * j
+    for j in range(4):                                           # terraces round the throat, which the jet fills
+        R, z = 74 + 27 * j, 34 - 9 * j
         m = round(math.tau * R / 40)
         for i in range(m):
             e = math.tau * (i + 0.5 * (j % 2)) / m
@@ -81,8 +82,9 @@ def geyser(w, k, d):
             rr = R * (1 + 0.10 * math.sin(4 * e + k))
             c = W.unit(d * 446 + o * rr)
             x = np.cross(d, o)
-            w.plate(c * (446 + z), W.unit(o + d * 0.35), x, (18, 7, math.tau * rr / m * 0.93), W.TEAMS[2])
-            w.plate(c * (446 + z + 5) - o * 11, d, x, (18, 4, math.tau * rr / m * 0.80), W.BLUE)
+            w.plate(c * (446 + z), W.unit(o + d * 0.35), x, (13, 7, math.tau * (rr - 5) / m * 0.90), W.TEAMS[2])
+            if j:
+                w.plate(c * (446 + z + 3) - o * 14, d, x, (10, 4, math.tau * (rr - 19) / m * 0.86), W.BLUE)
     w.sow(W.unit(d * 446 + a * 176) * 454, d, W.BED)
     w.sow(W.unit(d * 446 - b * 176) * 454, d, W.LEDGE)
     if H > 500:
@@ -140,6 +142,9 @@ def build(w):
     for k, d in enumerate(POOLS):
         pool(w, k, d)
     crust(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, jet=W.TEAMS[0], pool=W.TEAMS[1], drop=W.TEAMS[1], rim=W.TEAMS[2], crust=W.TEAMS[2], steam=W.TEAMS[2])
+    land.first(w, "jet", "rim", "pool")
 
 
 def by(d, x, y, z, tz, fov=86):
