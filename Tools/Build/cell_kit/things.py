@@ -226,6 +226,33 @@ class Big:
         self.w.ring(self.at(c), axis, radius * self.k, long * self.k, thick * self.k, count, *more, **kw)
 
 
+def mosaic(w, place, rows, px, paint, thick=14, fill=0.92):
+    """A picture from rows of letters, a plate to a letter, which is the surest way to a face with a pattern or a thing seen from the
+    side. place(x, y) gives (middle, normal, up) for x to the right and y up, in units; paint = {letter: team}, others are left out."""
+    wide = max(len(r) for r in rows)
+    for a, row in enumerate(rows):
+        for b, v in enumerate(row):
+            if v in paint:
+                c, n, up = place((b - (wide - 1) / 2) * px, ((len(rows) - 1) / 2 - a) * px)
+                w.plate(c, n, up, (px * fill, thick, px * fill), paint[v])
+
+
+def on_wall(d, r, up, round_=0.0, reach=150.0):
+    """A `place` for mosaic: wrapped round the inside of a ball of radius r, about the direction d, the right way round from the middle.
+    `round_` brings its middle that far forward and turns the plates to suit, so that a face is a face and not a picture of one."""
+    d = W.unit(d)
+    v = W.unit(up - d * float(up @ d))
+    s = np.cross(v, d)                                          # right, because Unity is left-handed
+
+    def place(x, y):
+        o = d * math.cos(y / r) + v * math.sin(y / r)
+        o = o * math.cos(x / r) + s * math.sin(x / r)
+        t = min(1.0, math.hypot(x, y) / reach)
+        n = W.unit(o - (s * x + v * y) * 2 * round_ / reach ** 2 * (t < 1))
+        return o * (r - round_ * (1 - t * t)), n, W.unit(v - n * float(v @ n))
+    return place
+
+
 def eye(at, to, up=None, fov=84):
     """One entry of SHOTS."""
     out = {"pos": np.asarray(at, float).tolist(), "target": np.asarray(to, float).tolist(), "fov": fov}

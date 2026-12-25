@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 That One's a Horse, Two of Everything, Please Use the Bell and Everything Falls Through (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **That One's a Horse** (a cave of shadows): from the core, can you tell what every shadow is? Then find the way out, up the stairs, and the one who took it.
+2. **Two of Everything** (an ark): fly round the gallery once. Can you name all fourteen pairs, and get out by the door past the pair that is late?
+3. **Please Use the Bell** (a door lock): fly along the key, under the pins, and out by the keyhole. Do the five pins end level, and can you read the notice?
+4. **Everything Falls Through** (under a pier): fly up through one of the holes in the boards among the feet, and back down through another. Is the hole wide enough?
+
 ## 🔴 Fish from the Kitchen Floor, B Seventeen, Better With, or Better Without and One of Us Is Awake (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

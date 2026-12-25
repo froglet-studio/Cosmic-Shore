@@ -171,6 +171,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   both times. Seven columns by eight rows of plates on a slight curve read at once. A ball is right for a face with no pattern (the dormouse, the toad).
 - **A lid between two weathers**: a flat roof at 640 with the sky above it makes a room and a landscape in one cell, joined by one stalk through one hole.
 - **Unity is left-handed**: seen from the core, right is `np.cross(UP, d)` for a thing out at `d`. Letters laid the other way come out mirrored.
+- **A lit patch is a wall of one colour with a ragged edge** (That One's a Horse, 2026-12-25): paint the wall itself, orange where the fire reaches and
+  violet where something is in the way, and leave the rest plain blue. It reads from everywhere and needs no light in the engine.
+- **`things.mosaic` and `things.on_wall`** lay a picture from rows of letters on the wall, on the core or in the air, the right way round. `round_` brings
+  its middle forward, so that fourteen pairs of faces (Two of Everything) are faces and not posters. Nine letters by eight is enough for any animal.
+- **A core with a face goes under the thing that is happening** (Please Use the Bell): the key passes over his head, so one picture has the whole story.
+  Put the words he has written on the wall beside the face, not behind it, where the core hides them.
+- **Keep the first sight line clear before anything else** (Everything Falls Through): two piles in the middle of the front turned a good pier into a thicket.
+  Moving four piles to the corners was the whole repair. A ball in wedges shows them only when its pole is turned to the first camera.
 - **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
   knots, 46 shorter than the gap, loses none.
 - **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.
