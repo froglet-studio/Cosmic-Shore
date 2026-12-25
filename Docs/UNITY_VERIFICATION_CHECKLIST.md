@@ -2436,6 +2436,18 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Two Wheels, Where Light Lands and Something Sweet, and a clearer Station and Cobra Lilies (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Two Wheels**: corkscrew round the rim of a wheel, then dive down the throat between the hammers. Does your vessel fit through?
+2. **Two Wheels**: fly inside the thread the animal holds, all the way round. Do you see the joints coming?
+3. **Where Light Lands**: go in at a cone's foot, through the round room and out along the rings. Is the tunnel wide enough at speed?
+4. **Where Light Lands**: weave between the pale rods. Is there room, or do you clip them?
+5. **Something Sweet**: dive in at the door between the bristles. Can you tell it is the way in? Then leave through a gap in the leaves.
+6. **Something Sweet**: race inside the rope under the bud. Do the pale sleeves pass at a good beat?
+7. **The Station** and **Cobra Lilies**: does each wing, module and lily read as one thing?
+
 ## 🔴 Cell kit: Preened, Mind the Gap and Hold On, and a clearer Loom and Endgame (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -51,10 +52,10 @@ def lily(w, d, o, H, R, dom, tongue, k):
             w.plate(c + v * R, v, np.cross(v, np.cross(g, v)) if r % 2 else np.cross(d, g), ((b1 - b0) * R * 0.90, 6, math.tau * R * math.sin(bm) / m * 0.90) if not r % 2 else (math.tau * R * math.sin(bm) / m * 0.90, 6, (b1 - b0) * R * 0.90), dom)
     x, y = W.tangent_pair(door)                                 # a rolled lip round the mouth
     w.part = "lip"
-    for i in range(18):
-        a = i * math.tau / 18
+    for i in range(15):                                         # fifteen long tiles, to stay under the count a voyage lays whole
+        a = i * math.tau / 15
         g = x * math.cos(a) + y * math.sin(a)
-        w.plate(c + door * R * 0.75 + g * R * 0.64, g, np.cross(door, g), (15, 12, R * 0.64 * math.tau / 18 * 0.92), tongue)
+        w.plate(c + door * R * 0.75 + g * R * 0.64, g, np.cross(door, g), (15, 12, R * 0.64 * math.tau / 15 * 0.92), tongue)
     w.part = "tongue"                                           # and the forked tongue, a ramp up from the ground's side
     root = c + door * R * 0.80 + (W.unit(o - d * 0.1)) * R * 0.50
     for q in (-1, 1):
@@ -109,6 +110,7 @@ def build(w):
             r = 13 * math.sqrt(z + 0.4)
             g = T.round_about(c, z * 2.39996)
             w.plate(T.ground(c, g, r, 32 - 0.40 * r), W.unit(c + g * r * 0.016), g, (14, 9, 14), dom)
+    land.first(w, "lip")
 
 
 D0 = T.spread(N, 677, jitter=0.35)[4]

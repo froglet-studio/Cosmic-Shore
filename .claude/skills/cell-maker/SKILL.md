@@ -337,6 +337,14 @@ Lessons from the pictures so far:
   larger ones, one colour each, all facing one way.
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
+- **Two flat faces turned to the main camera beat any amount of body.** Two Wheels, a rotifer, was a tangle while its wheels faced up; turned to
+  face the way in, like two flowers, the whole animal read at once. Find the subject's round, flat part and point it at the first shot.
+- **When the subject has three kinds, give each kind a team and everything else goes pale.** Where Light Lands: three kinds of cone in three
+  colours among pale rods. It is the clearest use of three teams so far, and the pale ones make the colours look brighter.
+- **A tunnel made of stacked rings** (disc plates flat across the way, each course turned half a plate) is the best tunnel the kit draws: every
+  edge glows and the far end stays in sight.
+- **A gap in the shell should show the core.** Something Sweet was a closed bud until every other leaf lost nine courses at the waist.
+- **`W.resample(P, step)` takes a spacing, not a count.** Name windows, hoops and sites by course only after printing `len(P)`.
 - **Two sides are two colours, and the ground is the third.** Endgame's chessmen had gold collars on blue and purple bodies and read as jars; one
   colour to a side, the board in gold and pale, and they were chessmen from across the cell. Mind the Gap's two nerves did it from the first draft.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.

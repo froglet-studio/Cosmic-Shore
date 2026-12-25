@@ -154,7 +154,7 @@ def wings(w):
 def shuttle(w):
     """Coming in along the second ring, doors open, with its own way in at the back."""
     p, go, d, a = on(1, 5.05)
-    c = d * 1010
+    c = d * 1042
     A, B, C = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
     x = np.cross(go, d)
 
