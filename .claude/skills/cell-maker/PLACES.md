@@ -67,6 +67,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   give a thing with a face that same bearing. A brown animal goes orange: a violet bear sank into the blue wall in the game.
 - **Hang loose things the right way up** (The Odd Sock, 2026-12-25): shirts and trousers thrown in at any angle were a heap of
   coloured tubes. With the collar outwards and a third of a turn of lean at most they read as clothes. `things.tube` makes a hollow sleeve, leg or sock along a path.
+- **Draw a picture from rows of letters, and leave its sky out** (Wet Paint, 2026-12-25): a nine by seven map of plates reads at
+  once as a boat or a cat. A formula for hills and a sun with random gaps read as nothing, and the empty sky is the way through.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.

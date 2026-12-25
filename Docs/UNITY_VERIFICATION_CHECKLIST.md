@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Under the Bonnet and Wet Paint (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Under the Bonnet** (an engine): fly up through a hollow piston and out past its rings, down the middle of a valve spring, and through the gap of a spark plug. Is there room in each for a wing? Is the way between the fan's blades clear?
+2. **Wet Paint** (a painter's attic): fly through the sky of a picture, through a palette's thumb hole, and out by a window in the roof. Do the pictures read from across the room? Is the gap in each picture wide enough?
+
 ## 🔴 The Odd Sock and Sweet Tooth (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
