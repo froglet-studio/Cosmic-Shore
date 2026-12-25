@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Shoes Off, Please, You Missed a Bit, and Another Bottle Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shoes Off, Please, You Missed a Bit, and Another Bottle Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Shoes Off, Please**: Fly through the people while they are still in the air.
+2. **You Missed a Bit**: Fly down beside a rope and look for the square.
+3. **Another Bottle Top**: Fly over the edge of the beach and look up from below.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Harder, Harder, How Low Can You Go, and What Happens at the Top (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Harder, Harder, How Low Can You Go, and What Happens at the Top". Never run in Unity. Toy Box, Cell Selector.

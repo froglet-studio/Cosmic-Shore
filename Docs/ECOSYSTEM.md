@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Shoes Off, Please, You Missed a Bit, and Another Bottle Top** (2026-12-25), three cells:
+
+- **Shoes Off, Please**: The core is wearing a bouncy castle, all fat stripes and fat towers, with a party of small people bouncing on it. A very large one has just got on as well, the floor has gone down like a pudding, and everybody else has gone up. Their shoes stand in pairs along the edge, and there is another castle underneath.
+- **You Missed a Bit**: The core is a great round window that has not been cleaned for a very long time. Eight people hang down it on ropes, wiping it in big curves, and above each of them the glass is clear, except for one small square high up on the clean side.
+- **Another Bottle Top**: A beach goes out from the core like a brim, and ten people with metal detectors are digging holes in the top of it. One is holding up a bottle top. All the treasure is on the underneath, with a whole ship hanging in the sand by its keel.
+
 **Harder, Harder, How Low Can You Go, and What Happens at the Top** (2026-12-25), three cells:
 
 - **Harder, Harder**: A sheet of ice goes out from the core like a brim, with four great painted targets on it, and the core is a curling stone that nobody has the arm for. Smaller ones slide in from all round, with two people scrubbing the ice in front of each. Somebody is playing on the underneath as well.
