@@ -226,6 +226,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   - Figures the right way up with the same figure upside down in the gaps (He Was Told It Was Straight On): the widths at any height and at the same height from the top have to come to the same sum.
   - Houndstooth (With Just a Hint of Pocket): eight to a turn, dark in front and light set back. Smaller than that it turns to mud.
   - A line of people on a slope of the sheet, so many to a turn, is a spiral (Is This the Queue for the Other Queue).
+- **One short rule, and nobody in it, can carry a cave by itself** (batch of 2026-12-25). Each of these is one loop of code and looks like weeks of work:
+  - Brush strokes along a wind that turns round a few stars (He Could Only Do Skies): colour by how near the star is, not by chance.
+  - A line that visits every square once (It Has Been Everywhere, the Hilbert curve): a square at each place and a joint between two, never one long plate, or the corners go missing as clipping.
+  - Straight threads between two hoops, tied a little way round (Not One of Them Is Bent). Keep the turn under 90 degrees or they run into the core.
+  - Rooms in a world with too many neighbours (There Is Always Room at the Edge): turn each room over its own walls. The back of the cave is the middle, so put something there.
+  - Linked rings, leaning one way and then the other (It Stopped Everything but the Rain), and boxes from three slanted tiles, a team to each side (Is It Six or Is It Seven).
+  - Keep the core plain here, with a few bands on it.
 - **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
   to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
 - **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a

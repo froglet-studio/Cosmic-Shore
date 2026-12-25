@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Has Been Everywhere, The Stone Did All the Work, There Is Always Room at the Edge, More or Less What Next Door Did, Not One of Them Is Bent, Is It Six or Is It Seven, It Stopped Everything but the Rain and He Could Only Do Skies (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Been Everywhere** (one folded burrow): follow the line by its colours. Does it break anywhere it should not?
+2. **The Stone Did All the Work** (wells worn by stones): is there a big stone in the small wells and a small one in the big wells?
+3. **There Is Always Room at the Edge** (eight-sided rooms): fly out to the rim. Do the smallest rooms still read?
+4. **More or Less What Next Door Did** (a crust like a maze): does it read as one growth, on the walls and on the core?
+5. **Not One of Them Is Bent** (threads between hoops): look for the waist. Can you fly between the threads?
+6. **Is It Six or Is It Seven** (boxes): do the boxes turn inside out as you look?
+7. **It Stopped Everything but the Rain** (a mail shirt): do the rings look linked from close by? Find the rust.
+8. **He Could Only Do Skies** (a painted night sky): do the strokes hold together from close by, and from the way in?
+
 ## 🔴 Nobody Has Ever Won, He Was Told It Was Straight On, Arms Up, With Just a Hint of Pocket, He Keeps Losing Count, Slow, Slow, Quick Quick, Sorry, Is This the Queue for the Other Queue and It Was Much Bigger Than That (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
