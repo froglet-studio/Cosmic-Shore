@@ -102,6 +102,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   and its joke. The arch behind it, two courses in two colours, is what makes it read as a doorway.
 - **Hang a tunnel across a bare room** (Somebody Flushed It, 2026-12-25): three broken pipes at half size 98, 830 units out, cut the bare views from 48 to
   27 in a hundred and gave the room a run to fly. Leave out two rings in seven so nobody is shut in.
+- **Make the long thing hollow** (Nobody Told the Parrot, 2026-12-25): an arm built of rings from half size 93 down to 15 is a creature from
+  outside and a tunnel from inside, for the same prisms. Its suckers are rings on the side that faces the core, where the pilot is.
+- **Soft is many thin rods, leaning one way** (Windows Up): 25 courses of 11 rods, each tipped half a turn off straight out, read as a spinning
+  brush. Colour them in stripes that wind round it, never at random.
 - **Nothing on the floor** (Which Way Is Up): a room with everything let go of has no ground line at all. Put things at four heights, turn each its own
   way, and make them half as big again as they would be on a table.
 - **Hoops say how long a room is** (Nobody Sneeze): seven slim ribs round one axis turn a ball into the inside of a body. Thick ribs took most of the

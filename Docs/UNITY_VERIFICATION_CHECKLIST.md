@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Windows Up and Nobody Told the Parrot (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Windows Up** (a car wash): fly between the big brushes and along the strips of cloth. Do the brushes read as soft, and is there room between them at speed? Does the car read, with a head in the back?
+2. **Nobody Told the Parrot** (a pirate gun deck): fly in at a port that has an arm in it and down the inside of the arm. Is there room until it curls? Then find the parrot and the sleeper in the hammock.
+
 ## 🔴 Somebody Flushed It and Which Way Is Up (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
