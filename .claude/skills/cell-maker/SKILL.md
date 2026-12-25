@@ -476,6 +476,7 @@ Lessons from the pictures so far:
 - **One great shape with an outline of its own, on a dark sky behind a thin wall, needs very few prisms.** Someone Stirred the Sea has under 5,000 and reads from every side.
   A busy wall (Ripples) nearly lost it; Veins with the Abyss sky gave it back.
 - **Fur reads when it bends in waves.** Every oar leans by one sine of where it stands, so the coat shows bands from far off (Ten Thousand Oars). Oars all at one angle look like spines.
+- **A rope shows its strands only while it is loose.** Ten threads wound tight are a log. Begin wide and let them close along the way (Pulled, Not Pushed), and never run it across the view of the core.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
