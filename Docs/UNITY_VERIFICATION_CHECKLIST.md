@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, The Short Way Round to Highly Commended (2026-12-25, `claude/forest-cells-48`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{longship,dominoes,trophy}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Short Way Round: in over the shields, round the core, under the sail, and out along the neck of the dragon.
+- [ ] Nobody Breathe: in between the two turns of the track, round the core, and up along the line to where it has got to.
+- [ ] Highly Commended: in through the dent, up round the core, over the brim, and out through one of the handles.
+
 ## 🔴 Three forests, Who Left That On to Back in Five Minutes (2026-12-25, `claude/forest-cells-47`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lightbulb,whistle,saucer}.py`.
