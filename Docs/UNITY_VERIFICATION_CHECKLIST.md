@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Nobody Will Sit Next to You to Three of Everything (2026-12-25, `claude/forest-cells-73`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{garlicbulb,chillipod,trillium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Will Sit Next to You: in through the torn paper, between two of the cloves, round the core, and up the neck.
+- [ ] It Said Mild: in at the slit, along the rows of seeds, round the core, and out over the thin end.
+- [ ] Three of Everything: in between two petals, down past the three pairs of stamens, round the core, and out under a leaf.
+
 ## 🔴 Three forests, It Would Like to Come Too to They Do Not Travel (2026-12-25, `claude/forest-cells-72`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{burdock,gooseberry,mangosteen}.py`.
