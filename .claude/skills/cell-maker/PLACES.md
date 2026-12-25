@@ -161,6 +161,16 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   eye something to fly through. Leave out the tube's inner side for a third of the way, so the core shows.
 - **Pleats need plates narrower than their spacing** (Everybody Squeeze In): with plates half as wide again as the pitch a curtain lost 237 of 476
   prisms; at nine tenths of the pitch it lost none.
+- **Give each level its own colour** (Fish from the Kitchen Floor, 2026-12-25): the same columns are orange in the air and cyan under the water, and the vaults
+  above are violet. One change of colour at one height draws a surface that needs almost no prisms of its own, and every pilot knows which level they are in.
+- **Straight rows on a flat grid** give a depth that no ring round the core can: look down an aisle, not across it. Put the first camera in an aisle.
+- **Turn a face to a gap between the columns**, not to the core, or there is nowhere to stand back and see it.
+- **Repeat a thing with a hole in it, close together** (B Seventeen): forty records on edge, 126 apart, with holes 180 wide, are a ribbed tunnel right round
+  the cell for 32 prisms a record. Rings that shrink toward the core (Better With, or Better Without) make the same thing point at something.
+- **A striped face is a map of letters** (One of Us Is Awake): a badger drawn as a ball with coloured sectors, then with stripes laid on it, was rubble
+  both times. Seven columns by eight rows of plates on a slight curve read at once. A ball is right for a face with no pattern (the dormouse, the toad).
+- **A lid between two weathers**: a flat roof at 640 with the sky above it makes a room and a landscape in one cell, joined by one stalk through one hole.
+- **Unity is left-handed**: seen from the core, right is `np.cross(UP, d)` for a thing out at `d`. Letters laid the other way come out mirrored.
 - **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
   knots, 46 shorter than the gap, loses none.
 - **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.

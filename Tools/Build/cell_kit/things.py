@@ -142,3 +142,91 @@ def polygon(points):
         t = np.clip(((np.array([x, y]) - P) * e).sum(1) / (e * e).sum(1), 0, 1)[:, None]
         return more > 0 and float(np.min(np.linalg.norm(P + e * t - (x, y), axis=1))) < more
     return hole
+
+
+def ball(w, c, r, up, colour, pane=30, thick=11, skip=None, tall=1.0):
+    """A ball in level courses, which looks sewn where a spiral of points looks smashed. `tall` stretches it along `up`; colour(o) and
+    skip(o) take the direction out from its middle."""
+    u, v = W.tangent_pair(up)
+    rows = max(4, int(round(math.pi * r * (0.5 + tall / 2) / pane)))
+    for a in range(rows):
+        la = -math.pi / 2 + math.pi * (a + 0.5) / rows
+        n = max(3, int(round(math.tau * math.cos(la) * r / pane)))
+        for b in range(n):
+            f = math.tau * (b + 0.5 * (a % 2)) / n
+            across = v * math.cos(f) - u * math.sin(f)
+            side = u * math.cos(f) + v * math.sin(f)
+            o = up * math.sin(la) + side * math.cos(la)
+            if skip and skip(o):
+                continue
+            go = side * -math.sin(la) + up * math.cos(la) * tall
+            w.plate(c + side * r * math.cos(la) + up * r * tall * math.sin(la), W.unit(np.cross(across, go)), across,
+                    (math.pi * r / rows * np.linalg.norm(go) * 0.93, thick, math.tau * math.cos(la) * r / n * 0.93), colour(o) if callable(colour) else colour)
+
+
+def limb(w, pts, r, colour, step=34, taper=None):
+    """A round arm, leg, tail or root along a bent line: short rings, so that every joint shows. `taper(t)` scales it, t in 0..1."""
+    p = W.resample(pts, step)
+    n = len(p) - 1
+    for k, (a, b) in enumerate(zip(p, p[1:])):
+        R = r * (taper((k + 0.5) / n) if taper else 1.0)
+        w.ring((a + b) / 2, W.unit(b - a), R, float(np.linalg.norm(b - a)) * 0.92, 11, max(5, int(R / 4.4)), colour(k, n) if callable(colour) else colour, fill=0.93)
+
+
+def loose(c, up, fwd):
+    """A frame to draw a thing in: p(forward, up, across), then those three directions."""
+    u = W.unit(up)
+    f = W.unit(fwd - u * float(np.asarray(fwd) @ u))
+    s = np.cross(u, f)
+    return (lambda x, y, z=0.0: np.asarray(c, float) + f * x + u * y + s * z), f, u, s
+
+
+def floor(w, axis, radius, colour, pane=66, thick=8, lift=14):
+    """The core's own coat in level courses round `axis`. colour(d) gives a team, or None for the plain ground, which lies `lift` lower."""
+    x, y = W.tangent_pair(axis)
+    rows = int(round(math.pi * radius / pane))
+    for a in range(rows):
+        la = -math.pi / 2 + math.pi * (a + 0.5) / rows
+        n = max(3, int(round(math.tau * math.cos(la) * radius / pane)))
+        for b in range(n):
+            f = math.tau * (b + 0.5 * (a % 2)) / n
+            d = axis * math.sin(la) + (x * math.cos(f) + y * math.sin(f)) * math.cos(la)
+            team = colour(d)
+            if team == -1:
+                continue
+            w.plate(d * (radius + (0 if team else -lift)), d, W.unit(np.cross(axis, d)),
+                    (math.pi * radius / rows * 0.92, 18 if team else thick, math.tau * math.cos(la) * radius / n * 0.93), team or W.BLUE)
+
+
+class Big:
+    """The same drawing, `k` times the size, about the place where it stands. Never `w = Big(w, ...)` inside a loop: each pass grows."""
+
+    def __init__(self, w, o, k):
+        self.__dict__.update(w=w, o=np.asarray(o, float), k=k)
+
+    def __setattr__(self, name, v):
+        setattr(self.w, name, v)
+
+    def __getattr__(self, name):
+        return getattr(self.w, name)
+
+    def at(self, q):
+        return self.o + (np.asarray(q, float) - self.o) * self.k
+
+    def add(self, c, R, size, *more, **kw):
+        return self.w.add(self.at(c), R, tuple(x * self.k for x in size), *more, **kw)
+
+    def plate(self, c, n, a, size, *more, **kw):
+        return self.w.plate(self.at(c), n, a, tuple(x * self.k for x in size), *more, **kw)
+
+    def rod(self, pts, wide, high, step, *more, **kw):
+        self.w.rod([self.at(q) for q in pts], wide * self.k, high * self.k, step * self.k, *more, **kw)
+
+    def ring(self, c, axis, radius, long, thick, count, *more, **kw):
+        self.w.ring(self.at(c), axis, radius * self.k, long * self.k, thick * self.k, count, *more, **kw)
+
+
+def eye(at, to, up=None, fov=84):
+    """One entry of SHOTS."""
+    out = {"pos": np.asarray(at, float).tolist(), "target": np.asarray(to, float).tolist(), "fov": fov}
+    return out if up is None else {**out, "up": np.asarray(up, float).tolist()}

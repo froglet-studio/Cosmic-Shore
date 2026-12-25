@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Fish from the Kitchen Floor, B Seventeen, Better With, or Better Without and One of Us Is Awake (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Fish from the Kitchen Floor** (a cistern): fly one aisle from end to end above the water, then dive and come back along the bottom. Can you find both stone heads?
+2. **B Seventeen** (a jukebox): fly right round the ring through the holes in the records. Is the hole wide enough, and is the mouse in the way at the gap?
+3. **Better With, or Better Without** (an optician's): fly from the letters to the eye through all five lenses. Can you read the first three lines, and the number in the dots?
+4. **One of Us Is Awake** (a winter den): find the seven sleepers, then go up beside the stalk and out through the snow. Can you get into the flower?
+
 ## 🔴 The Cat Has Nothing to Say, Thursdays, Eleven Years with a Spoon and Everybody Squeeze In (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
