@@ -28,28 +28,6 @@ def rib(name, parent, points, girth=(0.9, 0.7), step=1.8, **own):
     return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step, **own)
 
 
-def leg(name, parent, share, joints, a, wide=0.8, hook=1.8, lift=0.12, **own):
-    """An insect's limb: one closed thin outline out along `joints` (r, z) and back, with two hooks at the foot."""
-    q = K.rz(K.along(parent, share)[0])
-    line = [q] + joints
-    left, right = [], []
-    for i in range(1, len(line)):
-        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, len(line) - 1)]
-        d = math.hypot(r1 - r0, z1 - z0) or 1.0
-        w = wide * (1.0 - 0.6 * i / (len(line) - 1))
-        left.append((line[i][0] - (z1 - z0) / d * w, line[i][1] + (r1 - r0) / d * w))
-        right.append((line[i][0] + (z1 - z0) / d * w, line[i][1] - (r1 - r0) / d * w))
-    U = lambda p: K.lifted(p[0], a, p[1], lift * p[0])
-    limb = rib(name, parent["name"], [K.along(parent, share)[0]] + [U(p) for p in left + right[::-1]] + [K.along(parent, min(1.0, share + 0.05))[0]], (1.0, 0.8), 1.9, **own)
-    (r0, z0), (r1, z1) = line[-2], line[-1]
-    d = math.hypot(r1 - r0, z1 - z0)
-    ur, uz = (r1 - r0) / d, (z1 - z0) / d
-    at = min((K.along(limb, s / 100)[0] for s in range(101)), key=lambda p: math.dist(p, U(line[-1])))
-    tip = K.rz(at)
-    foot = rib(name + "Hook", name, [at, U((r1 + ur * hook - uz * 1.1, z1 + uz * hook + ur * 1.1)), U((r1 + ur * 0.4, z1 + uz * 0.4)), U((r1 + ur * hook + uz * 1.1, z1 + uz * hook - ur * 1.1))], (0.6, 0.4), 1.6, **own)
-    return [limb, foot]
-
-
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -10.0], [0, 0, -20.0], [0, 0, -LONG]], girth=(1.2, 0.9), design="core", step=2.8)
 
 FEEL = {"dir": [0, 0, 1], "amp": 2.0, "waves": 0.5, "pow": 1.6}
@@ -68,9 +46,9 @@ for k, a in enumerate(K.angles(N)):
     limbs += [neck, case]
     for j, s in enumerate((0.25, 0.50, 0.75)):          # the ribs of the case, nose to tail
         limbs.append(rib(f"Row{k}_{j}", f"Case{k}", [K.along(case, 0.02 + 0.10 * (j + 1))[0], P(8.9 * s, -21.6), P(8.8 * s, -26.0), P(6.6 * s, -31.0), P(3.4 * s, -34.6)], (0.8, 0.5), 2.2))
-    limbs += leg(f"Fore{k}", neck, 0.44, [(9.0, -10.8), (12.4, -6.0), (15.0, -4.4)], a, wide=1.2, sway=FORE)
-    limbs += leg(f"Mid{k}", case, 0.34, [(13.0, -19.4), (17.0, -19.8), (20.0, -22.4)], a, wide=1.2, sway=HIND)
-    limbs += leg(f"Hind{k}", case, 0.56, [(12.6, -27.0), (16.4, -32.4), (19.0, -37.6)], a, wide=1.2, sway=FORE)
+    limbs += K.leg(f"Fore{k}", neck, 0.44, [(9.0, -10.8), (12.4, -6.0), (15.0, -4.4)], a, wide=1.2, sway=FORE)
+    limbs += K.leg(f"Mid{k}", case, 0.34, [(13.0, -19.4), (17.0, -19.8), (20.0, -22.4)], a, wide=1.2, sway=HIND)
+    limbs += K.leg(f"Hind{k}", case, 0.56, [(12.6, -27.0), (16.4, -32.4), (19.0, -37.6)], a, wide=1.2, sway=FORE)
     prisms += K.plates(case, (0.22, 0.40, 0.58, 0.76), (0.5, 1.6, 3.2))
 membranes += [K.web("Neck0", "Neck1", 3), K.web("Case0", "Case1", 3)]
 prisms.append(K.sting(tail, -LONG - 10.4, 5.0))

@@ -1389,6 +1389,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a4d72134cb2a27e2f22b463007e51025, type: 2}
     - {fileID: 11400000, guid: cf5a47c83f7970b55aaefcd042f391b5, type: 2}
     - {fileID: 11400000, guid: e76f38def2457894eba5849123ef6c6b, type: 2}
+  - Name: StickInsect
+    ElementConfigs:
+    - {fileID: 11400000, guid: ff5a4d8003f4a35e7f1d106a16f87403, type: 2}
+    - {fileID: 11400000, guid: 2c14b1f8ed8eb817f8d695c09ad27faf, type: 2}
+    - {fileID: 11400000, guid: 23f9b2324e89305a0327fb1d926b47d8, type: 2}
+    - {fileID: 11400000, guid: b5d6afe4c3305db6943f82649a5ecced, type: 2}
+  - Name: MoleCricket
+    ElementConfigs:
+    - {fileID: 11400000, guid: 072dac1a6c8bb888d19ac39834a8ab34, type: 2}
+    - {fileID: 11400000, guid: 8693626e96608b8e044ca60b7989af40, type: 2}
+    - {fileID: 11400000, guid: 45e5925b1ff96cc6c63c0c4db04e3d26, type: 2}
+    - {fileID: 11400000, guid: c98cd4ed649fed8a5077d39a5bd8865a, type: 2}
+  - Name: Polliwog
+    ElementConfigs:
+    - {fileID: 11400000, guid: 72e50217afbec80f4e13e6e46ddcb387, type: 2}
+    - {fileID: 11400000, guid: b5a67a723d62fd50eac08837ec6580fa, type: 2}
+    - {fileID: 11400000, guid: 42c38eb30a324d4ce192f3e43e989107, type: 2}
+    - {fileID: 11400000, guid: 780cd2793347fc34ea0625dfb97edb4b, type: 2}
+  - Name: Backswimmer
+    ElementConfigs:
+    - {fileID: 11400000, guid: 74844f0ba5278afcea6aaab27cd3a29f, type: 2}
+    - {fileID: 11400000, guid: 3f42b5c28804c96ec7c6d009e744236e, type: 2}
+    - {fileID: 11400000, guid: ea24cff405929b70bf14b2e5ef5ae1ea, type: 2}
+    - {fileID: 11400000, guid: 76389d30928e8abed71c8d35389dde8e, type: 2}
+  - Name: Scutiger
+    ElementConfigs:
+    - {fileID: 11400000, guid: 619075590447b5cf65cd6036812839c8, type: 2}
+    - {fileID: 11400000, guid: 99acea0033a9071636064c10ad730389, type: 2}
+    - {fileID: 11400000, guid: 73ad1cb62de47e99a72ced59e772e11c, type: 2}
+    - {fileID: 11400000, guid: a579086608a54d97b8f1e8e0fbe45499, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2767,6 +2797,16 @@ MonoBehaviour:
     Description: "A slim beetle under two feelers twice as long as itself. It knew you were coming before you did."
   - Species: Silverfish
     Description: "Fine scaled rings running down to nothing, and three long threads behind. Turn on the light and it pours away."
+  - Species: StickInsect
+    Description: "A twig with a joint at every knot. You have been looking at it for some time."
+  - Species: MoleCricket
+    Description: "Two toothed spades on a velvet barrel. It goes through things, and it sings from the other side."
+  - Species: Polliwog
+    Description: "A round face, a leaf of a tail, and two limbs it did not have last night. It is on its way to being something else."
+  - Species: Backswimmer
+    Description: "A boat with great round lamps and one pair of long fringed oars. One pull, one glide, and it is under you."
+  - Species: Scutiger
+    Description: "A striped rod on thirty long limbs. It runs flat out or it does not move, and it stopped when you did."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

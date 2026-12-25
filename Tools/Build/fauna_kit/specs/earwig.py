@@ -28,28 +28,6 @@ def rib(name, parent, points, girth=(0.9, 0.7), step=1.8, **own):
     return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step, **own)
 
 
-def leg(name, parent, share, joints, a, wide=0.8, hook=1.8, lift=0.12, **own):
-    """An insect's limb: one closed thin outline out along `joints` (r, z) and back, with two hooks at the foot."""
-    q = K.rz(K.along(parent, share)[0])
-    line = [q] + joints
-    left, right = [], []
-    for i in range(1, len(line)):
-        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, len(line) - 1)]
-        d = math.hypot(r1 - r0, z1 - z0) or 1.0
-        w = wide * (1.0 - 0.6 * i / (len(line) - 1))
-        left.append((line[i][0] - (z1 - z0) / d * w, line[i][1] + (r1 - r0) / d * w))
-        right.append((line[i][0] + (z1 - z0) / d * w, line[i][1] - (r1 - r0) / d * w))
-    U = lambda p: K.lifted(p[0], a, p[1], lift * p[0])
-    limb = rib(name, parent["name"], [K.along(parent, share)[0]] + [U(p) for p in left + right[::-1]] + [K.along(parent, min(1.0, share + 0.05))[0]], (1.0, 0.8), 1.9, **own)
-    (r0, z0), (r1, z1) = line[-2], line[-1]
-    d = math.hypot(r1 - r0, z1 - z0)
-    ur, uz = (r1 - r0) / d, (z1 - z0) / d
-    at = min((K.along(limb, s / 100)[0] for s in range(101)), key=lambda p: math.dist(p, U(line[-1])))
-    tip = K.rz(at)
-    foot = rib(name + "Hook", name, [at, U((r1 + ur * hook - uz * 1.1, z1 + uz * hook + ur * 1.1)), U((r1 + ur * 0.4, z1 + uz * 0.4)), U((r1 + ur * hook + uz * 1.1, z1 + uz * hook - ur * 1.1))], (0.6, 0.4), 1.6, **own)
-    return [limb, foot]
-
-
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -13.0], [0, 0, -26.0], [0, 0, -LONG]], girth=(1.4, 0.9), design="core", step=2.8)
 
 NIP = {"dir": [1, 0, 0], "amp": 1.6, "waves": 0.2, "pow": 1.2}
@@ -73,9 +51,9 @@ for k, a in enumerate(K.angles(N)):
     for j in range(6):
         z, r = -20.4 - 3.0 * j, (4.6, 5.0, 5.2, 5.1, 4.7, 4.0)[j]
         limbs.append(rib(f"Band{k}_{j}", "Core", [P(0.4, z + 0.6), P(r * 0.7, z + 0.6), P(r, z - 0.3), P(r + 0.2, z - 1.6), P(r * 0.7, z - 1.4), P(0.4, z - 1.4)], (1.1, 0.9), 2.0))
-    limbs += leg(f"Fore{k}", neck, 0.52, [(8.4, -4.0), (12.0, 0.6), (15.0, 3.0)], a, sway=FORE)
-    limbs += leg(f"Mid{k}", case, 0.42, [(9.6, -12.0), (14.4, -12.6), (18.0, -15.0)], a, sway=HIND)
-    limbs += leg(f"Hind{k}", case, 0.62, [(9.6, -17.4), (13.6, -22.8), (17.2, -28.0)], a, sway=FORE)
+    limbs += K.leg(f"Fore{k}", neck, 0.52, [(8.4, -4.0), (12.0, 0.6), (15.0, 3.0)], a, sway=FORE)
+    limbs += K.leg(f"Mid{k}", case, 0.42, [(9.6, -12.0), (14.4, -12.6), (18.0, -15.0)], a, sway=HIND)
+    limbs += K.leg(f"Hind{k}", case, 0.62, [(9.6, -17.4), (13.6, -22.8), (17.2, -28.0)], a, sway=FORE)
     nip = rib(f"Nip{k}", "Core", [P(0.6, -LONG + 0.2), P(3.6, -LONG - 1.0), P(6.4, -LONG - 5.6), P(6.8, -LONG - 11.0), P(4.8, -LONG - 16.4), P(1.0, -LONG - 19.4), P(3.6, -LONG - 15.4), P(4.8, -LONG - 10.6), P(4.2, -LONG - 6.2), P(1.6, -LONG - 2.6)], (1.3, 1.0), 1.7, sway=NIP)
     tooth = rib(f"Tooth{k}", f"Nip{k}", [K.along(nip, 0.80)[0], P(2.6, -LONG - 7.4), P(3.8, -LONG - 9.0)], (1.0, 0.7), 1.4, sway=NIP)
     limbs += [nip, tooth]

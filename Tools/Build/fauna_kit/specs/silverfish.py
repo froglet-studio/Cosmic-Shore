@@ -28,28 +28,6 @@ def rib(name, parent, points, girth=(0.9, 0.7), step=1.8, **own):
     return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step, **own)
 
 
-def leg(name, parent, share, joints, a, wide=0.8, hook=1.8, lift=0.12, **own):
-    """An insect's limb: one closed thin outline out along `joints` (r, z) and back, with two hooks at the foot."""
-    q = K.rz(K.along(parent, share)[0])
-    line = [q] + joints
-    left, right = [], []
-    for i in range(1, len(line)):
-        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, len(line) - 1)]
-        d = math.hypot(r1 - r0, z1 - z0) or 1.0
-        w = wide * (1.0 - 0.6 * i / (len(line) - 1))
-        left.append((line[i][0] - (z1 - z0) / d * w, line[i][1] + (r1 - r0) / d * w))
-        right.append((line[i][0] + (z1 - z0) / d * w, line[i][1] - (r1 - r0) / d * w))
-    U = lambda p: K.lifted(p[0], a, p[1], lift * p[0])
-    limb = rib(name, parent["name"], [K.along(parent, share)[0]] + [U(p) for p in left + right[::-1]] + [K.along(parent, min(1.0, share + 0.05))[0]], (1.0, 0.8), 1.9, **own)
-    (r0, z0), (r1, z1) = line[-2], line[-1]
-    d = math.hypot(r1 - r0, z1 - z0)
-    ur, uz = (r1 - r0) / d, (z1 - z0) / d
-    at = min((K.along(limb, s / 100)[0] for s in range(101)), key=lambda p: math.dist(p, U(line[-1])))
-    tip = K.rz(at)
-    foot = rib(name + "Hook", name, [at, U((r1 + ur * hook - uz * 1.1, z1 + uz * hook + ur * 1.1)), U((r1 + ur * 0.4, z1 + uz * 0.4)), U((r1 + ur * hook + uz * 1.1, z1 + uz * hook - ur * 1.1))], (0.6, 0.4), 1.6, **own)
-    return [limb, foot]
-
-
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -12.0], [0, 0, -24.0], [0, 0, -LONG]], girth=(1.4, 0.9), design="core", step=2.8)
 
 FLOW = {"dir": [0, 1, 0], "amp": 2.0, "waves": 1.0, "pow": 1.3}
@@ -71,9 +49,9 @@ for k, a in enumerate(K.angles(N)):
             q = K.along(ring, 0.56)[0]
             limbs.append(rib(f"Hair{k}_{j}", f"Ring{k}_{j}", [q, P(r + 0.9, z - 3.6), P(r + 1.2, z - 4.8)], (0.6, 0.2), 1.8, sway=dict(FLOW, phase=0.5 * j)))
     R = lambda j: K.find(limbs, f"Ring{k}_{j}")
-    limbs += leg(f"Fore{k}", R(0), 0.44, [(10.0, -2.6), (13.0, 1.4)], a, sway=FORE)
-    limbs += leg(f"Mid{k}", R(1), 0.48, [(11.4, -8.6), (15.0, -8.6)], a, sway=HIND)
-    limbs += leg(f"Hind{k}", R(2), 0.50, [(11.2, -13.4), (14.8, -18.0)], a, sway=FORE)
+    limbs += K.leg(f"Fore{k}", R(0), 0.44, [(10.0, -2.6), (13.0, 1.4)], a, sway=FORE)
+    limbs += K.leg(f"Mid{k}", R(1), 0.48, [(11.4, -8.6), (15.0, -8.6)], a, sway=HIND)
+    limbs += K.leg(f"Hind{k}", R(2), 0.50, [(11.2, -13.4), (14.8, -18.0)], a, sway=FORE)
     lash = rib(f"Lash{k}", "Core", [P(0.6, -LONG + 0.6), P(5.0, -LONG - 5.0), P(11.0, -LONG - 11.0), P(18.0, -LONG - 15.0), P(25.0, -LONG - 16.6)], (1.0, 0.3), 1.9, sway=FLOW)
     limbs.append(lash)
     for j in (1, 3, 5, 7):
