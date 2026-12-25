@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A fruit machine, a yacht race and three buses at once** (2026-12-25), three cells:
+
+- **One More Go**: The core as the works of a fruit machine, with three great painted reels round it, a window with a line across it, a lever and a little stream of coins. It has stopped on seven, seven, cherry.
+- **It Was Flat Calm When We Left**: Nine yachts racing round the inside of a hoop of sea, three with round sails out in front, four leaning over with the crew on the side, and one that has gone right over.
+- **Then Three at Once**: Nine buses with an upstairs, nose to tail in threes round the inside of a road, with a queue at every stop. One is going back to the garage.
+
 **A proposal in the sky, a marching band and whack-a-mole** (2026-12-25), three cells:
 
 - **With a C**: A proposal written in smoke round the whole sky, in letters as tall as a church, and the answer coming along underneath it from a second aeroplane. Everybody on the core is looking up and pointing.

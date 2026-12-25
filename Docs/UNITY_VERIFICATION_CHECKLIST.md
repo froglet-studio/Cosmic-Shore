@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 One More Go, It Was Flat Calm When We Left, and Then Three at Once (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A fruit machine, a yacht race and three buses at once". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One More Go**: Slip in at the end, fly round between the reels and the core, and out past the lever.
+2. **It Was Flat Calm When We Left**: Go along between the sails, inside a round one, under a boom and round a buoy.
+3. **Then Three at Once**: Go in at the platform at the back, up the stairs and out through the front window on the top deck.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 With a C, All out of Step but Gerald, and Always the Other One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A proposal in the sky, a marching band and whack-a-mole". Never run in Unity. Toy Box, Cell Selector.
