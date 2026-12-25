@@ -14409,7 +14409,7 @@ And three more:
 
 What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
 
-And six more:
+And eleven more:
 
 - **The Shade**: a heron holds its wings over the core like an umbrella and waits for the fish that come into the dark.
 - **Standing Together**: eight musk oxen in a ring on the core, horns out and calves in the middle.
@@ -14417,8 +14417,13 @@ And six more:
 - **Both Horns**: a ram meets the core head on. Each horn is a road that winds in on itself, with an eye in the middle of it.
 - **The Rival**: a fighting fish flares at its own reflection, and the core lies between the two of them.
 - **Crossed Tusks**: six narwhals stand upright round the core and cross their tusks over it.
+- **Twelve Moments**: a zoetrope. One galloping horse is drawn twelve times in a ring, so flying along beside it makes it run. A bird beats its wings above it and a hare runs the other way below.
+- **No Hurry**: a snail with the core inside its shell, and its silver road behind it.
+- **The Old Quarrel**: a sperm whale with its jaw open round the core, and the giant squid wound round its head.
+- **Cat's Cradle**: two hands hold one loop of string, with the core caught in the figure.
+- **The Old King**: the skeleton of a tyrant dinosaur, still standing, with the core inside its ribs.
 
-What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, and a pod that meets, does one thing together and leaves.
+What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, a pod that meets, does one thing together and leaves, a trail that remembers how a creature moved, a road a creature lays and a vessel can ride, a struggle neither side is winning, one string under tension through the whole cell, and bones that small creatures will not go near.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.

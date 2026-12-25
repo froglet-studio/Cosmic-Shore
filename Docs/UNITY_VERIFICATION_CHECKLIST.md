@@ -1832,7 +1832,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
-## 🔴 The Shade, Standing Together, The Skirt, Both Horns, The Rival and Crossed Tusks (2026-12-25)
+## 🔴 The Shade, Standing Together, The Skirt, Both Horns, The Rival, Crossed Tusks, Twelve Moments, No Hurry, The Old Quarrel, Cat's Cradle and The Old King (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
 
@@ -1842,6 +1842,11 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **Both Horns**: ride one horn from the crown to its tip. Then look back from in front: do both eyes show inside the horns?
 5. **The Rival**: go through the ripples between the two fish. Is it clear that one is the other's reflection?
 6. **Crossed Tusks**: thread the star of tusks from below. Are the tusks seen in time?
+7. **Twelve Moments**: fly along outside the horses, the way they face, at a steady speed. Does the horse gallop? Which speed looks best?
+8. **No Hurry**: go in at the open side of the shell and wind out between the turns. Is there room?
+9. **The Old Quarrel**: follow one arm of the squid round the whale's head. Is it clear which animal is which?
+10. **Cat's Cradle**: go through three diamonds of the string without touching it.
+11. **The Old King**: fly the rib cage from end to end between the ribs and the core, then in at a window of the skull and out at the mouth.
 
 ## 🔴 The Crown, Into the Wind and The Lamp (2026-12-24)
 
