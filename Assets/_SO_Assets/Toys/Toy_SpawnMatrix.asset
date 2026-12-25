@@ -2774,6 +2774,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8d3029b3b240b093c2ad1bb4142b61b7, type: 2}
     - {fileID: 11400000, guid: 76b20a7a9ed4c47f16b380a3a272c1c3, type: 2}
     - {fileID: 11400000, guid: a81f5fce40986f7bbc3a3a1bba17380d, type: 2}
+  - Name: FanAloe
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7c93e53ec2bb3f0de30ed0324ecde662, type: 2}
+    - {fileID: 11400000, guid: 537bc433804b23c7347d5ad9a5291c9e, type: 2}
+    - {fileID: 11400000, guid: d54f9a1be61f60ba822f9066caa8101b, type: 2}
+    - {fileID: 11400000, guid: d0b55bb8900cf6d6f830c91f7d0d9424, type: 2}
+  - Name: TortoisePlant
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5ada009fce350c81c0321db9a3fee243, type: 2}
+    - {fileID: 11400000, guid: fa3fc0c7b33152d769cb380568dfd229, type: 2}
+    - {fileID: 11400000, guid: 1dadfe3bc4713b08e1cf3b94fb7ac62b, type: 2}
+    - {fileID: 11400000, guid: 417114099cb21eb4a1dedde07d9bebe6, type: 2}
+  - Name: GhostOrchid
+    ElementConfigs:
+    - {fileID: 11400000, guid: c27a8fe3d681b136a45b6f790713b37d, type: 2}
+    - {fileID: 11400000, guid: e73bca7e77ed42645b38d4f311f0a952, type: 2}
+    - {fileID: 11400000, guid: 1c11f22fb9abe5d7289a0e7334b6569d, type: 2}
+    - {fileID: 11400000, guid: f2744509476e8cf4838b970fed38d7d9, type: 2}
+  - Name: DutchmansPipe
+    ElementConfigs:
+    - {fileID: 11400000, guid: 292b364d75de27e71a556891e50458c0, type: 2}
+    - {fileID: 11400000, guid: e873789a243116df24f4f856a25a1ef2, type: 2}
+    - {fileID: 11400000, guid: 76f8418b9d584dd202778bc4072772ab, type: 2}
+    - {fileID: 11400000, guid: c47facff9d7a7c7b873210d8500526a7, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3731,6 +3755,14 @@ MonoBehaviour:
     Description: "No leaves, no stem, no green. A flower came out of the ground and that was all of it. The bristles are only there to make you stay a while. Each element is its own plant."
   - Species: ParachuteFlower
     Description: "An umbrella on a vase. It keeps the rain off the inside, and the inside is where you were going. Each element is its own plant."
+  - Species: FanAloe
+    Description: "Six hands, all of them saying stop. You may take it as waving. Each element is its own plant."
+  - Species: TortoisePlant
+    Description: "It sat down some time ago and grew a shell. Now and then it remembers it is a vine. Each element is its own plant."
+  - Species: GhostOrchid
+    Description: "No leaves. A few roots, and a small white frog caught halfway through a jump. It has been halfway for weeks. Each element is its own plant."
+  - Species: DutchmansPipe
+    Description: "The way in is wide and the way out is round the bend. It lets you go in the morning. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

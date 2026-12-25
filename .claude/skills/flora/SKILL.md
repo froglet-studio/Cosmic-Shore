@@ -740,6 +740,9 @@ Each of these was wrong in the first picture and right after the change named.
   prism short, start the trunk above them, and compare the printed count of the part with the count you drew.
 * **Whorls up a stem are a Christmas tree.** A waterwheel plant was drawn twice, as three stems and as one, and was a tangle and then a tree. The parachute flower that replaced it
   (vase, thin neck, umbrella on posts) read at once: look for a plant with one wide part held away from another by something thin.
+* **Mark the first prism of every separate limb.** "Prisms are out of the body's reach" means nothing ties that limb to the crystal: pass `True` as `plate`'s last argument for the first
+  prism of each root, shell plate or stem. `t` from `walk` is not zero on the first step, so count with `enumerate`.
+* **Turn one flower toward the side view.** A flat flower that faces outward is a line from the side; give one stem in the set an angle that shows its face, or the picture (and the player) sees only wires.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
