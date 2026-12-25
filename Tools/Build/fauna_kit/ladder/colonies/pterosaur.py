@@ -17,10 +17,18 @@ over, the crest blades reach twice the skull's depth, and the wingtips are drawn
 the beak. Deliberately small: the body.
 CELESTIAL NAME: the Meridian, the line the sun crosses at noon: it flies by the slow, even beat of a Time creature.
 
-WHAT WITHERS: the hips first (10 -> 9), then the wingtips, then the finger panels, then the arm panels, a pair at a
-time from the outside in (one wing a step ahead of the other between pairs); then the torso and its wing roots; the
-crest is the last thing the skull loses. At 3 it is head, crest and body with the skin of its wing roots; at 2 the
-crested head alone: a spear in front and a swept blade behind, the one thing every child draws.
+WHAT WITHERS: the hips first (10 -> 9), then the finger panels, then the arm panels, a pair at a time (one wing a step
+ahead of the other); then the crest (5 -> 4), then the torso; the wingtips and the skull go last. A wing that has lost
+panels CLOSES UP from the shoulder: the members it still has sit one after another from the root, each taking the scale
+and sweep of its place in the chain, so a wing of one member is still a long pointed blade at the shoulder, and it
+lies flat (a lone blade raised by the dihedral showed from the side as a fish's fin). The spine closes up the same way:
+with no crest the torso sits right behind the skull, and with no torso the shoulders sit SHOULDER behind the skull.
+At 5 crystals it is the crested head, the small body and two pointed wings; at 4 the beaked head on a small body
+between two flat pointed skin wings; at 3 the beaked head on two pointed wings; at 2 the head and one wing.
+(Low counts reworked 2026-12-25, round 2: the blind judges named the old 4, the crested head on two wings with no body,
+"flying fish", "swallow" and "swift": with nothing behind it, the crest's two blades read as a forked tail; it now
+joins only once the body is there to sit behind it, as at 10, where it was named. The body at 10 is unchanged,
+station for station.)
 """
 import math
 import os
@@ -37,31 +45,47 @@ L_P, R_P, TAPER = PANEL["rear"], 30.0, 0.62          # a panel's length, half-ch
 TORSO = CO.load_part("pterosaur_torso")
 ROOT_W, ROOT_F, ROOT_B = 18.0, 6.0, 66.0             # the torso's wing root: its reach, and its outer edge's front and back (parts/pterosaur_torso.py)
 SWEEP = (-8.0, 24.0, 40.0)            # degrees each wing member's bone turns back from straight out: arm, finger, tip (the wrist's kink)
+NECK = 30.0                           # how much further back the spine starts while the crest is gone (u; chosen: a short neck)
+SHOULDER = -110.0                      # where the wings' roots sit (z) while the torso is gone: the wings close up on the head (chosen)
 DIHEDRAL = 6.0                        # degrees each wing rises outward at rest (chosen: a shallow V from ahead)
+LONE_DIHEDRAL = 0.0                   # a wing of one member lies flat (chosen: from the side it is a line, not a fin)
 
-ORDER = ["skull", "crest", "torso", "armr", "arml", "fingr", "fingl", "tipr", "tipl", "hip"]     # the c-th id joins at c crystals
+ORDER = ["skull", "tipr", "tipl", "torso", "crest", "armr", "arml", "fingr", "fingl", "hip"]     # the c-th id joins at c crystals
+WING = ("arm", "fing", "tip")             # a wing's members, root to point: the members it HAS close up from the root out
 
 
-def _lift(v):
-    """A way in the flat wing plane, raised by DIHEDRAL as it goes out (either wing)."""
-    c, s = math.cos(math.radians(DIHEDRAL)), math.sin(math.radians(DIHEDRAL))
+def _lift(v, dihedral=DIHEDRAL):
+    """A way in the flat wing plane, raised by `dihedral` degrees as it goes out (either wing)."""
+    c, s = math.cos(math.radians(dihedral)), math.sin(math.radians(dihedral))
     return [v[0] * c, abs(v[0]) * s + v[1], v[2]]
 
 
-def _full():
+def _full(have=None):
+    """The stations of every member in `have` (all of them when None). A wing closes up from the root: the members it
+    still has sit one after another from the shoulder out, each at its own scale and its own sweep, so a wing that has
+    lost its arm and finger panels is still a swept point at the shoulder (the low counts keep the wing's shape)."""
+    have = set(ORDER) if have is None else set(have)
     head = {"id": "skull", "part": "pterosaur_skull", "role": "head", "p": [0.0, 0.0, 0.0], "q": CO.quat_facing((0.0, 0.0, -1.0)),
             "s": HEAD, "chain": "spine", "u": 0.0}
-    spine = CO.chain([("crest", "pterosaur_crest", "head", HEAD), ("torso", "pterosaur_torso", "body", BODY),
-                      ("hip", "pterosaur_hip", "tail", BODY)], start=(0.0, 0.0, -NAPE), name="spine")
-    out = [head] + spine
-    torso = next(st for st in spine if st["id"] == "torso")
+    items = [("crest", "pterosaur_crest", "head", HEAD), ("torso", "pterosaur_torso", "body", BODY),
+             ("hip", "pterosaur_hip", "tail", BODY)]
+    neck = 0.0 if "crest" in have else NECK                  # with no crest the torso sits NECK behind where it began
+    spine = CO.chain([it for it in items if it[0] in have], start=(0.0, 0.0, -NAPE - neck), name="spine") \
+        if any(it[0] in have for it in items) else []         # the spine closes up on the skull as members wither
+    torso = next((st for st in spine if st["id"] == "torso"), None)
+    out = [head] + spine if "skull" in have else spine
     s_arm = (ROOT_B - ROOT_F) * BODY / (2 * R_P)                  # the arm panel's front is as wide as the root's outer edge
     for sign, sd in ((1, "r"), (-1, "l")):
-        root = [sign * ROOT_W * BODY, 0.0, torso["p"][2] - 0.5 * (ROOT_F + ROOT_B) * BODY]
-        dirs = [_lift([sign * math.cos(math.radians(a)), 0.0, -math.sin(math.radians(a))]) for a in SWEEP]
-        items = [(f"arm{sd}", "pterosaur_wing", "limb", round(s_arm, 4)), (f"fing{sd}", "pterosaur_wing", "limb", round(s_arm * TAPER, 4)),
-                 (f"tip{sd}", "pterosaur_wingtip", "limb", round(s_arm * TAPER ** 2, 4))]
-        out += CO.chain(items, start=root, back=lambda i, d=dirs: d[i], side=(0.0, 0.0, 1.0), name=f"wing{sd}", first_at_start=False)
+        root = [sign * ROOT_W * BODY, 0.0, (torso["p"][2] - 0.5 * (ROOT_F + ROOT_B) * BODY) if torso else SHOULDER]
+        parts = ["pterosaur_wing", "pterosaur_wing", "pterosaur_wingtip"]
+        mine = [k for k in range(3) if f"{WING[k]}{sd}" in have]
+        if not mine:
+            continue
+        dih = LONE_DIHEDRAL if len(mine) == 1 else DIHEDRAL
+        dirs = [_lift([sign * math.cos(math.radians(a)), 0.0, -math.sin(math.radians(a))], dih) for a in SWEEP]
+        items = [(f"{WING[k]}{sd}", parts[k], "limb", round(s_arm * TAPER ** i, 4)) for i, k in enumerate(mine)]
+        out += CO.chain(items, start=root, back=lambda i, d=dirs: d[i], side=(0.0, 0.0, 1.0), name=f"wing{sd}",
+                        first_at_start=False)
     return out
 
 
@@ -95,8 +119,7 @@ COLONY = {"name": "Meridian Pterosaur", "tier": "Big", "crystals": (3, 10), "hur
 
 
 def layout(c):
-    have = set(ORDER[:c])
-    return [dict(st, p=list(st["p"]), q=list(st["q"])) for st in FULL if st["id"] in have]
+    return [dict(st, p=list(st["p"]), q=list(st["q"])) for st in _full(ORDER[:c])]
 
 
 def _axis(st):
@@ -110,13 +133,16 @@ def _ride(a, lag, tilt, hinge, r):
     return math.hypot(a, k), lag - math.atan2(k, a) / (2 * math.pi)
 
 
-def _solve():
+def _solve(sts):
     out = {}
     w = MOTION["wings"]
+    by = {st["id"]: st for st in sts}
     for sd in "rl":
         prev = None
-        for key in ("arm", "fing", "tip"):
-            x = BY_ID[key + sd]
+        for key in WING:
+            x = by.get(key + sd)
+            if x is None:
+                continue
             out_dir = [-v for v in _axis(x)]
             hinge = CO._unit(CO._cross(out_dir, (0.0, 1.0, 0.0)))
             if prev is None:
@@ -127,15 +153,16 @@ def _solve():
             out[x["id"]] = {"a": (0.0, amp, 0.0), "lag": lag, "tilt": -w["flap_rad"], "hinge": hinge}
             prev = x
     for key in ("skull", "crest", "torso", "hip"):
-        out[key] = {"a": (0.0, MOTION["body"]["heave"], 0.0), "lag": 0.5, "tilt": 0.0, "hinge": (1.0, 0.0, 0.0)}
+        if key in by:
+            out[key] = {"a": (0.0, MOTION["body"]["heave"], 0.0), "lag": 0.5, "tilt": 0.0, "hinge": (1.0, 0.0, 0.0)}
     return out
 
 
-MOVES = _solve()
+MOVES = _solve(FULL)
 
 
 def motion(c, sts):
-    return {st["id"]: MOVES[st["id"]] for st in sts if st["id"] in MOVES}
+    return _solve(sts)
 
 
 # What each crystal is made of (Garrett, 2026-12-13, item 5; ladder/recipes.py). First match wins.

@@ -13,9 +13,11 @@ fins and the clavus; only the two small paddles stand across it. Exaggerated whe
 blade reaches and a tip, so tip to tip it is about twice as tall as it is long (the real fish about 1.4 times).
 
 WHAT WITHERS: the fin tips go first, then the middle reaches, then the inner reaches, outside in, each fin a step behind
-its twin; then the paddles; then the clavus; the fins' roots are the last thing the disc loses. So at 3 crystals it is
-the disc, both fin roots and the clavus (the whole cut-off sunfish, short-finned), at 2 a disc with its two fins, and
-at 1 the disc alone, which becomes the 14-prism Mola rung body (its closest relative on the ladder).
+its twin; then the paddles; then the clavus; the fins' roots are the last thing the disc loses. While no fin reach is
+left (4 crystals and fewer) the roots stand ROOT_TALL times taller, so at 3 crystals it is the disc, two tall fins and
+the clavus (the whole cut-off sunfish), at 2 a disc with its two tall fins, and at 1 the disc alone, which becomes the
+14-prism Mola rung body (its closest relative on the ladder). The fins stand nearly upright (BEND), as a mola's do: the
+swept sickles of the first version read as a sea turtle's flippers in the 2026-12-24 naming test.
 """
 import math
 import os
@@ -27,8 +29,10 @@ import colony as CO  # noqa: E402
 S = 3.0                                   # the body's scale: disc, fin roots, clavus and paddles
 FIN = [2.66, 2.1, 1.95]                    # each fin reach's own scale, by its place: inner, middle, tip
 AT = {"finroot": -13.5, "clavus": -21.6, "pec": -7.0}     # where each body member's crystal sits behind the disc's, at scale 1
+ROOT_TALL = 1.5                           # the fin roots' scale over S while the colony has no fin reach (3 and 4 crystals): the
+                                          # two tall fins are what names a sunfish, so the roots stand in for them (chosen)
 SWEEP = math.radians(12.0)                # the fins' sweep back, as in sunfish_finroot
-BEND = [math.radians(a) for a in (13.0, 20.0, 28.0)]      # each reach's own sweep, by its place (chosen: about 8 degrees a joint)
+BEND = [math.radians(a) for a in (4.0, 8.0, 13.0)]      # each reach's own sweep, by its place (chosen: about 8 degrees a joint)
 ORDER = ["disc", "finroot", "clavus", "pec", "fa1", "fb1", "fa2", "fb2", "fa3", "fb3"]     # the c-th id joins at c crystals
 
 # How it swims (science; numbers from memory, not looked up, unless cited). The ocean sunfish beats its dorsal and
@@ -65,9 +69,11 @@ def _fin(name, sign, ids):
 def layout(c):
     have = ORDER[:c]
     out = [{"id": "disc", "part": "sunfish_disc", "role": "head", "p": [0.0, 0.0, 0.0], "q": FACE, "s": S, "chain": "spine", "u": 0.0}]
+    bare = not any(i.startswith("f") and i != "finroot" for i in have)      # no fin reach yet: the roots stand tall alone
     for mid, part, role in (("finroot", "sunfish_finroot", "body"), ("clavus", "sunfish_clavus", "tail"), ("pec", "sunfish_pec", "body")):
         if mid in have:
-            out.append({"id": mid, "part": part, "role": role, "p": [0.0, 0.0, round(AT[mid] * S, 2)], "q": FACE, "s": S,
+            s = round(S * ROOT_TALL, 4) if (mid == "finroot" and bare) else S
+            out.append({"id": mid, "part": part, "role": role, "p": [0.0, 0.0, round(AT[mid] * S, 2)], "q": FACE, "s": s,
                         "chain": "spine", "u": round(-AT[mid] / -AT["clavus"], 4)})
     for name, sign, ids in (("fin_a", 1.0, ["fa1", "fa2", "fa3"]), ("fin_b", -1.0, ["fb1", "fb2", "fb3"])):
         mine = [i for i in ids if i in have]
