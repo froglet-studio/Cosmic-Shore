@@ -487,6 +487,7 @@ Lessons from the pictures so far:
 - **When a crown is haze, draw locks and not needles.** Windbent's thousands of single needles needed a team to a tree to be seen at all. Seven flat locks to a shelf, seven shelves to a tree,
   each lock one long rod with a ragged end, took fewer prisms, let bark, needles and heath have a team each, and showed the wind at a glance.
 - **Let the hazard and the gate be the same thing at two moments.** Every open noose is a hoop to fly, and beside it the same noose has gone off round a worm's neck: the pair explains the cell with no words (One Size Fits All). Push threads off the large body with a few rounds of repel and smooth, not by hand.
+- **Rooms through rooms want one bold line through all the doors.** A chain of pierced balls was only texture until four wide ribbons wound together down the middle of it: they show the way from any room and make the inside the best picture of the cell (Home by Dark). Let the same ribbons run on out of the mouth and fork over the empty side of the world, which halved `bare`.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
