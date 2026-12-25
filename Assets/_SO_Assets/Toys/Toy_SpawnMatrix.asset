@@ -2216,6 +2216,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ab71a137261a2d9aa43700a4bb6de72d, type: 2}
     - {fileID: 11400000, guid: 1fa34355485a5eea3601ed2f44bddf80, type: 2}
     - {fileID: 11400000, guid: cafaa83a11cdccf71ac2232189229571, type: 2}
+  - Name: Amaranth
+    ElementConfigs:
+    - {fileID: 11400000, guid: b7211acd0cd72a8bc0775e78d9e259ee, type: 2}
+    - {fileID: 11400000, guid: 3fad8b5780eb716b586e0a3330f8c6d7, type: 2}
+    - {fileID: 11400000, guid: 25ad305954ab3a17ea2c5f48e959bcba, type: 2}
+    - {fileID: 11400000, guid: 062fc2d1dd30d56490132c35324f0c4e, type: 2}
+  - Name: CrownImperial
+    ElementConfigs:
+    - {fileID: 11400000, guid: 25bc1fc85bf42e42386c20a60dbddaeb, type: 2}
+    - {fileID: 11400000, guid: 35b9b812a3c013e326ee38ad11be1e1c, type: 2}
+    - {fileID: 11400000, guid: 4d1a4fa067bd8841a02deee6bde615b8, type: 2}
+    - {fileID: 11400000, guid: 917c9ab9efe678412c5dabc0f65bdfba, type: 2}
+  - Name: Strawberry
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3d3598ae9c917269b8c087d22651b3d6, type: 2}
+    - {fileID: 11400000, guid: 9d5cf27ad2266a233879c114975104d9, type: 2}
+    - {fileID: 11400000, guid: 84be822c103d0ad70fa1ed4881a3af1f, type: 2}
+    - {fileID: 11400000, guid: bdcdc71feb60866a3fb53a2250db0499, type: 2}
+  - Name: Stapelia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 30fce4c5c62a892d75e6bbaeb4aedfa1, type: 2}
+    - {fileID: 11400000, guid: ea48865a7e617531479c5b8ec42fa500, type: 2}
+    - {fileID: 11400000, guid: d175b0ee7cc0bb93aa0c205dff99ed2a, type: 2}
+    - {fileID: 11400000, guid: 76906a4a9764bcf3816f61ac02211c2d, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2987,6 +3011,14 @@ MonoBehaviour:
     Description: "A round sheaf of thin straight stems, and one whorl on each that stopped halfway up. Bees come a long way for it. Each element is its own plant."
   - Species: WaterHyacinth
     Description: "It blows up its own stalks and floats on them, and in a fortnight there are two of it. Each element is its own plant."
+  - Species: Amaranth
+    Description: "Long soft ropes that arch out of one stem and hang to the ground. The flowers on them are too small to count and last for months. Each element is its own plant."
+  - Species: CrownImperial
+    Description: "A ring of great bells hung under a tuft of leaves, at the top of a tall bare stem. It always looks at the ground. Each element is its own plant."
+  - Species: Strawberry
+    Description: "Berries bowed under their caps, leaves in threes, and a runner already on its way to somewhere else. Each element is its own plant."
+  - Species: Stapelia
+    Description: "Great flat stars lying among square toothed fingers. They look like the sea and smell like something that died in it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

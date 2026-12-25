@@ -705,6 +705,8 @@ Each of these was wrong in the first picture and right after the change named.
   sideways direction stood on edge and looked like fins with gaps. If a leaf is a row of slats in the first picture, check this before its shape.
 * **Look the name up before drawing.** Search `author_spawn_matrix_roster.py` for the plant and its other names. A second Fiddlehead was drawn, overwrote the
   first one's files and passed every check; `author_figure_flora_assets.py` now refuses a name that another tool made.
+* **A ring of bells needs air between the bells.** Sixteen bells on three stems, each as wide as its gap, closed into skirts; ten on two stems, a quarter
+  narrower and held out on longer hooks, are bells. A flat flower that lies face up is a mat from the side: turn it outward, square to the pilot's line.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 

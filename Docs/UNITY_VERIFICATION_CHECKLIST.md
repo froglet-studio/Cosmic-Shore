@@ -2044,6 +2044,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four plants of ropes, bells, runners and stars: Amaranth, CrownImperial, Strawberry, Stapelia (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/rope_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Amaranth**: do the ropes hang clear of the floor, and can a pilot fly between them and the stem?
+3. **CrownImperial**: from a hundred units, do the bells hang apart, or close into one skirt?
+4. **Strawberry**: is the berry the first thing seen, and does the runner's small plant sit on the floor?
+5. **Stapelia**: seen from in front, is each flower a five-pointed star?
+
 ## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
