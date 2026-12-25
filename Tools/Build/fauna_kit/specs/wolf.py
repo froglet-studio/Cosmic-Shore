@@ -1,124 +1,86 @@
-"""Wolf: the Pack Wolf, a celestial persistence hunter. A fanged snout ahead, pricked ears, a great brush trailing.
+"""Wolf: the Pack Wolf, a celestial persistence hunter: a broad brow, a long square muzzle, two pricked triangles, a deep ruff and a great brush.
 
-THE REAL ANIMAL: a child draws a long pointed snout with teeth, two pricked triangle ears, and a big bushy tail. It
-moves at a steady lope it can hold all day, and it hunts in a pack of five, running prey down until the prey tires.
-THE HYPERSEA'S:
-1. A child would draw: a fanged snout, pointed ears, a bushy tail.
-2. It moves: a steady, tireless lope (no burst, no glide).
-3. The vessels take hulls and wings; no hull is a snout-and-brush.
-4. No up: the SNOUT goes on the axis ahead (three jaw spars closing to a point, fangs turned inward: a jaw from every
-   side), the BRUSH on the axis behind (a feathered tail, the sting in its tip). The ears cannot go on the axis, so
-   they are three pricked tufts round the crystal, a crown of ears; three loping limbs swing between them. It keeps
-   snout, ears and brush; it loses the four legs as a quadruped (three lopers instead).
+THE REAL ANIMAL: a wide wedge of a face with two upright triangles on it, a long muzzle, a thick ruff over narrow hips, long limbs that never stop trotting, and a full brush held straight behind.
+THE HYPERSEA'S: N = 2, seen from above. The Fennec is all ears; this one is all ruff and muzzle. (Until 2026-12-24 it was a cone, three bent sticks and a feather.)
+
+PRISMS: 1 on each stride (4) + 1 on each pricked triangle (2) + 1 sting = 7, the count and sizes it always had.
+MOTION: a tireless lope, the strides crossing; the brush swings behind.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
-
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -7.0], [0, 0, -13.0], [0, 0, -18.0]], girth=(1.4, 0.6),
-               design="core")
-brush = K.grown("Brush", "Core", [[0, 0, -18.0], [0, 0, -24.0], [0, 0, -31.0], [0, 0, -37.0]], girth=(0.6, 0.15),
-                design="rachis",
-                barbs={"count": 22, "length": [3.0, 7.0], "angle": 35.0, "sides": 2, "dir": "tangent", "flutter": 0.4},
-                sway={"dir": [1, 0, 0], "amp": 2.0, "waves": 0.8})
-limbs, prisms = [], []
+N, LONG = 2, 54.0
+SWING = {"dir": [0, 1, 0], "amp": 3.4, "waves": 0.5, "pow": 1.4}
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -15.0], [0, 0, -28.0], [0, 0, -LONG]], girth=(1.6, 0.9), design="core", step=2.8)
+tail = K.grown("Pith", "Core", [[0, 0, -LONG], [0, 0, -LONG - 14.0], [0, 0, -LONG - 28.0]], girth=(0.7, 0.15), design="spar", section=2, step=3.4, sway=SWING)
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    Q = lambda r, z, a=a: K.polar(r, a + 1.0471975511965976, z)   # between the jaws: ears and lopers
-    jaw = K.grown(f"Jaw{k}", None, [P(1.9, 0.0), P(3.6, 2.5), P(3.0, 5.5), P(1.0, 8.5)], girth=(0.7, 0.2), design="spar",
-                  barbs={"count": 6, "length": [1.8, 0.8], "angle": 70.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.05})
-    ear = K.grown(f"Ear{k}", None, [Q(2.0, -1.5), Q(4.5, -2.0), Q(8.5, -4.0), Q(11.0, -8.5)], girth=(0.6, 0.12),
-                  design="spar",
-                  barbs={"count": 8, "length": [2.6, 0.4], "angle": 30.0, "sides": 2, "dir": [0, 0, -1], "flutter": 0.1})
-    loper = K.grown(f"Loper{k}", f"Ear{k}", [Q(5.5, -2.6), Q(9.0, -9.0), Q(15.0, -14.0), Q(18.0, -21.0), Q(22.0, -26.0)],
-                    girth=(0.7, 0.15), design="spar", sway={"dir": [0, 0, 1], "amp": 2.5, "waves": 0.5})
-    limbs += [jaw, ear, loper]
-    for limb, t, nm, sz in ((loper, 0.75, "LoperPlate", [0.6, 1.6, 4.0]), (ear, 0.8, "EarPlate", [0.5, 1.2, 2.5])):
-        at, axis = K.along(limb, t)
-        prisms.append({"name": f"{nm}{k}", "spindle": limb["name"], "kind": "health", "at": at, "size": sz, "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Brush", "kind": "danger", "role": "stinger", "at": [0, 0, -39.0],
-               "size": [0.6, 0.6, 5.0], "axis": [0, 0, 1]})
-
-# ---- THE FOUR ELEMENT FORMS (elements.py): the Wolf's own anatomy for each element (/fauna-maker step 6.5) ----
-# A lunge body (law L11): no limb may end with three children. Ears carry one (the loper), lopers none.
-Q60 = lambda r, z, a, da=0.0: K.polar(r, a + 1.0471975511965976 + da, z)    # between the jaws: ears and lopers
-
-
-def chase():
-    """TIME, the chase: the joy of the run. A long streamer flies from each loper's foot, flung out and back, so the
-    pack leaves three bright tracks behind every wolf."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        add.append(K.grown(f"Stream{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(28.0, -28.5, a, 0.04), Q60(35.0, -31.0, a, 0.08), Q60(42.0, -33.0, a, 0.12), Q60(48.0, -34.5, a, 0.16)],
-                           girth=(0.2, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 0.8 * k}))
-    return {"feeling": "the chase: the joy of the run. Each foot leaves a bright track behind.", "add": add}
-
-
-def fang():
-    """CHARGE, the fang: terror. Each loper's foot hooks forward into a great dewclaw, the outline becomes three
-    reaping hooks, and hackles of thorns stand out along the lopers."""
-    add, change = [], {}
-    for k, a in enumerate(K.angles(N)):
-        add.append(K.grown(f"Claw{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.5, -22.5, a), Q60(30.5, -15.5, a), Q60(30.0, -8.5, a), Q60(27.0, -3.5, a)],
-                           girth=(0.55, 0.06), design="spar", barbs=False))
-        change[f"Loper{k}"] = {"barbs": {"count": 7, "length": [2.4, 0.8], "angle": 60.0, "sides": 1, "dir": [round(v, 6) for v in Q60(1.0, 0.0, a)], "flutter": 0.1, "from": 0.15, "to": 0.9}}
-    return {"feeling": "the fang: terror. Three reaping dewclaws, hackles raised.", "add": add, "change": change}
-
-
-def elder():
-    """MASS, the elder: calm, scarred, unhurried. A collar of bone braces ear to ear round the neck, and each foot
-    spreads into a broad short paw. It does not need to run."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N)):
-        here, there = K.find(limbs, f"Ear{k}"), K.find(limbs, f"Ear{(k + 1) % N}")
-        p, q = K.along(here, 0.85)[0], K.along(there, 0.85)[0]
-        mid = [(p[c] + q[c]) / 2 * 1.08 for c in range(3)]
-        collar = K.grown(f"Collar{k}", here["name"], [p, mid, q], girth=(0.55, 0.45), design="rib", step=2.0)
-        collar["to_limb"] = there["name"]
-        add.append(collar)
-        add.append(K.grown(f"PawA{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.0, -28.0, a, -0.12), Q60(31.0, -29.5, a, -0.2)], girth=(0.6, 0.35), design="spar", step=2.0))
-        add.append(K.grown(f"PawB{k}", f"Loper{k}", [Q60(22.0, -26.0, a), Q60(27.0, -28.0, a, 0.12), Q60(31.0, -29.5, a, 0.2)], girth=(0.6, 0.35), design="spar", step=2.0))
-        webs.append({"name": f"Paw{k}", "a": f"PawA{k}", "b": f"PawB{k}", "across": 4})
-    return {"feeling": "the elder: calm, scarred, unhurried. Collared in bone, broad of paw.", "add": add, "membranes": webs}
-
-
-def phantom():
-    """SPACE, the phantom: the lone wolf. Threads hang from each ear tip and twice along each loper and drift back and
-    out, apart, like breath on a cold night; the body is the law's thinned spindle."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        for i, (limb, t, drop, out) in enumerate(((f"Ear{k}", 1.0, 18.0, 9.0), (f"Loper{k}", 0.45, 18.0, 10.0), (f"Loper{k}", 0.85, 11.0, 12.0))):
-            at = K.along(K.find(limbs, limb), t)[0]
-            r, z = K.rz(at)
-            b = __import__("math").atan2(at[1], at[0])
-            Q = lambda rr, zz, da, b=b: K.polar(rr, b + da, zz)
-            add.append(K.grown(f"Breath{k}{i}", limb, [at, Q(r + out * 0.35, z - drop * 0.35, 0.04), Q(r + out * 0.7, z - drop * 0.7, 0.08), Q(r + out, z - drop, 0.12)],
-                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.6 * i + 0.5 * k}))
-    return {"feeling": "the phantom: the lone wolf. Its breath drifts behind it, apart, into the cold.", "add": add}
+    U = lambda r, z, h=0.1, a=a: K.lifted(r, a, z, h * r)
+    face = K.grown(f"Face{k}", None, [P(0.6, -3.0), P(5.4, -6.4), P(6.6, -3.4), P(5.4, 1.4), P(2.9, 5.0), P(2.3, 11.0), P(1.7, 15.2), P(0.3, 16.4)], girth=(1.0, 0.7), design="rib", section=2, step=1.9)
+    ring = [P(3.3 - 1.5 * math.cos(th) + 0.7 * math.sin(th), -0.4 + 0.9 * math.sin(th) - 0.8 * math.cos(th)) for th in (2 * math.pi * i / 8 for i in range(9))]
+    lamp = K.grown(f"Lamp{k}", f"Face{k}", [K.along(face, 0.03)[0], P(1.2, -2.4)] + ring, girth=(0.9, 0.9), design="rib", section=2, step=0.9)    # slanted
+    nib = K.grown(f"Nib{k}", f"Face{k}", [K.along(face, 0.93)[0], P(1.5, 13.4), P(0.3, 12.0)], girth=(0.9, 0.6), design="rib", section=2, step=1.0)
+    front = K.grown(f"Prick{k}", f"Face{k}", [K.along(face, 0.46)[0], P(8.6, -1.6), P(11.4, -5.4), P(13.4, -10.4)], girth=(1.2, 0.5), design="rib", section=2, step=2.0)
+    rear = K.grown(f"Hem{k}", f"Face{k}", [K.along(face, 0.20)[0], P(7.0, -7.6), P(10.0, -9.2), P(13.4, -10.4)], girth=(0.8, 0.5), design="rib", section=2, step=2.0)
+    ruff = [P(0.6, -3.1), P(4.6, -7.4)]
+    for r, z in ((9.6, -13.6), (10.8, -19.6), (10.2, -25.6), (8.0, -31.2)):                             # the ruff: long hair in points, laid back
+        ruff += [P(r - 2.4, z + 4.4), P(r, z - 1.0), P(r - 2.6, z + 0.8)]
+    mane = K.grown(f"Ruff{k}", None, ruff + [P(0.5, -34.0)], girth=(1.0, 0.6), design="rib", section=2, step=1.6)
+    side = K.grown(f"Side{k}", f"Ruff{k}", [K.along(mane, 0.74)[0], P(4.9, -37.0), P(5.8, -47.0), P(4.4, -52.4), P(0.7, -LONG + 0.2)], girth=(0.9, 0.6), design="rib", section=2, step=2.4)
+    limbs += [face, lamp, nib, front, rear, mane, side]
+    membranes.append(K.web(front, rear, 3))
+    # each limb is one closed outline, slim to the wrist and then a broad paw with its claws
+    for tag, root, share, pts, claws, ph in (
+            ("Fore", mane, 0.50, ((14.4, -25.6), (19.4, -21.4), (20.6, -13.0), (23.6, -8.8), (24.0, -5.0), (21.4, -3.6), (19.0, -5.8), (18.0, -11.6), (16.6, -18.4), (12.6, -21.4)), ((22.0, -0.8), (24.2, -1.4), (26.0, -3.2)), 0.0),
+            ("Hind", side, 0.36, ((11.6, -43.0), (17.0, -47.6), (16.4, -56.0), (19.0, -63.0), (22.4, -66.6), (21.4, -70.6), (17.6, -70.4), (15.8, -64.4), (13.4, -56.8), (11.4, -50.4)), ((17.8, -73.6), (20.4, -74.2), (23.2, -73.0)), 2.4)):
+        swing = {"dir": [0, 0, 1], "amp": 4.4, "waves": 0.2, "phase": ph + math.pi * k}
+        base = K.along(root, share)[0]
+        stride = K.grown(f"{tag}{k}", root["name"], [base] + [U(*q) for q in pts] + [K.along(root, share + (0.05 if tag == "Fore" else 0.12))[0]], girth=(1.1, 0.8), design="rib", section=2, step=2.2, sway=swing)
+        limbs.append(stride)
+        for j, q in enumerate(claws):
+            limbs.append(K.grown(f"{tag}Claw{k}_{j}", f"{tag}{k}", [K.along(stride, (0.575, 0.53, 0.49)[j])[0], U(*q)], girth=(0.6, 0.1), design="spar", section=2, step=1.8, sway=swing))
+        prisms += K.plates(stride, (0.20,), (0.6, 1.6, 4.0))
+    prisms += K.plates(rear, (0.62,), (0.5, 1.2, 2.5))
+    brush = K.grown(f"Brush{k}", f"Side{k}", [K.along(side, 0.97)[0], P(2.6, -LONG - 4.0), P(6.4, -LONG - 12.0), P(6.0, -LONG - 20.0), P(0.6, -LONG - 29.0)], girth=(0.9, 0.5), design="rib", section=2, step=2.4, sway=SWING)
+    limbs.append(brush)
+    for j in range(2):                                                                               # the long hair of the brush
+        at, _ = K.along(brush, 0.42 + 0.24 * j)
+        r, z = math.hypot(at[0], at[1]), at[2]
+        limbs.append(K.grown(f"Tuft{k}_{j}", f"Brush{k}", [at, P(r + 1.8, z - 3.0), P(r + 1.6, z - 6.6)], girth=(0.6, 0.1), design="spar", section=2, step=2.6, sway=SWING))
+membranes += [K.web("Face0", "Face1", 3), K.web("Ruff0", "Ruff1", 4), K.web("Side0", "Side1", 3), K.web("Brush0", "Brush1", 3)]
+prisms.append({"name": "Sting", "spindle": "Pith", "kind": "danger", "role": "stinger", "at": [0, 0, -LONG - 30.0], "size": [0.6, 0.6, 5.0], "axis": [0, 0, 1]})
+SKIN = ["Hem{k}", "Ruff{k}", "Side{k}"] + [f"Tuft{{k}}_{j}" for j in range(2)]
+FORMS = {
+    "Time": K.form(limbs, N, "the chase: it has all night.", grow=[("stream", "Prick{k}", 0.96, (0.8, 0.0, -0.8), 26.0)]),
+    "Charge": K.form(limbs, N, "the fang: every hair up.", grow=[("blade", "Fore{k}", 0.96, (0.6, 0.0, 0.8), 7.0)], thorns=["Brush{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "the elder, in its winter coat.", grow=[("prop", "Hind{k}", 0.50, (1.0, 0.0, -0.2), 7.0)]),
+    "Space": K.form(limbs, N, "the one that left the pack.", grow=[("thread", "Prick{k}", 0.96, (1.0, 0.0, 0.2), 26.0)]),
+}
 
 
 SPEC = {
     "species": "Wolf",
-    "premise": "The Pack Wolf: a persistence hunter grown round its Etherion, a fanged snout ahead, a crown of ears, a "
+    "premise": "The Pack Wolf: a persistence hunter grown round its Etherion, a fanged snout ahead, two pricked triangles and a deep ruff, a "
                "great brush behind. It runs in fives and never stops: it wins by outlasting.",
     "role": "predator",
     "symmetry": N,
     "sway_hz": 0.6,
-    "lead": 9.0,
+    "lead": 17.0,
     "steering_up": "carried",
     "mouth": "front",
     "clade": {"real": "grey wolf (Canis lupus), African wild dog", "kept": ["fanged snout", "pricked ears", "bushy tail", "tireless lope"],
-              "changed": ["snout as three closing jaws", "ears and lopers three-fold round the axis"],
+              "changed": ["both faces are the same: no up", "the brush hides a sting"],
               "vessel": "no hull is a snout and brush"},
-    "spindles": [core] + limbs + [brush],
-    "membranes": [],
+    "spindles": [core] + limbs + [tail],
+    "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": chase(), "Charge": fang(), "Mass": elder(), "Space": phantom()},
-    "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "lunge", "turn_rate": 6.0, "speed_ease": 2.5,
+    "forms": FORMS,
+    "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 6.0, "speed_ease": 2.5,
                    "feel": "Tireless lope: never the fastest burst, never slows. Run the gazelle down, then lunge."},
 }

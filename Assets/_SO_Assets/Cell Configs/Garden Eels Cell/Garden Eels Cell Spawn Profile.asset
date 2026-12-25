@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Garden Eels Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 89787f4c0b4e14ea30c65844196bc7c5, type: 2}
+  - {fileID: 11400000, guid: ff4fe991331cd883f9070990726aa2ba, type: 2}
+  - {fileID: 11400000, guid: 3898b5c5e242102710c6672ea9f869b9, type: 2}
+  - {fileID: 11400000, guid: 7296b63d8213deefbf467b16bd559224, type: 2}
+  - {fileID: 11400000, guid: 77a7c4d251a98975345ef22e1cbf0b2e, type: 2}
+  - {fileID: 11400000, guid: a1942efab7f6602c95d2a9261425ecf1, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}
+  - {fileID: 11400000, guid: 72cff7c2060cedd5e30681376f48ec9e, type: 2}
+  - {fileID: 11400000, guid: ede43cd3ab5943c58c646065c1f57a1f, type: 2}
+  - {fileID: 11400000, guid: 9a7fc5ae20fe8fa8b4c29be882a3aa38, type: 2}
+  - {fileID: 11400000, guid: ad809f4e16c52ab62e63171cfbb8b676, type: 2}
+  - {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}
+  - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}

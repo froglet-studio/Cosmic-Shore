@@ -3,11 +3,13 @@
 The mantle is a woven sac with two open eyes and an open siphon, so a pilot can go in at an eye and out at the siphon.
 Each arm is a broad ribbon with two rows of suckers on the side it held the core with; the arms wind round, part, and
 end in curls at the far pole. The web between the arms' roots is still there. The hooks near the arms' tips still cut.
+Its last ink never cleared: it hangs over the core in curls. Under it are the shells of everything it ate.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from lineup import Seat, surface
 
@@ -92,7 +94,7 @@ def arm(w, k):
                 if 0.62 < t < 0.80 and (i // gap) % 3 == 0:
                     w.rod([c, c - up * (18 + b * 0.35) + a * 6], 4.5, 4.5, 30, own, W.DANGER, normal=a)
                 elif r > 3.4:
-                    w.ring(c, up, r, 4 + b * 0.07, 2.2, 6, W.BLUE, fill=0.72)
+                    w.ring(c, up, r, 4 + b * 0.07, 2.2, 6 if b > 46 else 5, W.BLUE, fill=0.72)
         if i % 9 == 4 and t < 0.75:
             w.sow(mid + up * (b * 0.24 + 7), up, W.BED)
         if i % 13 == 6 and 0.08 < t < 0.8:
@@ -174,19 +176,66 @@ def web(w):
                 skip=lambda i, j: i in (0, 6) and j > 1)
 
 
+def ink(w, room, d, go, size, dom, hand):
+    """A curl of ink: a ribbon wound into a spiral that lifts toward its eye and thins."""
+    side = np.cross(d, go)
+    w.part = "ink"
+    pts = []
+    for t in np.linspace(0, 1, 90):
+        a = hand * t * 2.1 * math.tau
+        r = size * (1 - t) ** 0.8 + 5
+        o = go * math.cos(a) + side * math.sin(a)
+        pts.append(W.unit(d * 460 + o * r) * (458 + size * 0.75 * t))
+    if room.free(pts[0], 10) and room.free(pts[-1], 12):
+        w.rod(pts, 13, 2.8, 17, dom, normal=lambda q: W.unit(q), taper=lambda t: 1.25 - 0.85 * t)
+
+
+def midden(w, d, go, size, dom):
+    """An empty clam, open at the hinge: two ribbed fans."""
+    side = np.cross(d, go)
+    w.part = "clam"
+    for m in (-1, 1):
+        up = W.unit(d * (0.75 if m > 0 else 0.12) + go * m)
+        n = np.cross(side, up)
+        for k in range(4):
+            a = (k - 1.5) * 0.42
+            o = W.unit(up * math.cos(a) + side * math.sin(a))
+            w.plate(d * 434 + o * size * 0.52, n, o, (size * 0.24, 3, size * 0.74), dom if k % 2 else W.BLUE)
+
+
+def den(w, rng):
+    room = D.Room(w)
+    swirl = D.wander(6, 1.4)
+    n = 0
+    for d in D.scatter(rng, 60, 0.42):
+        if n < 24:
+            ink(w, room, d, swirl(d), 62 + 34 * rng.random(), W.BLUE if n % 3 else W.TEAMS[n // 3 % 3], 1 if n % 2 else -1)
+            n += 1
+    room.see()
+    n = 0
+    for d in D.scatter(rng, 120, 0.17):
+        size = 26 + 22 * rng.random()
+        if n < 56 and room.free(d * 444, size * 0.6, 24):
+            midden(w, d, swirl(d), size, W.TEAMS[n % 3])
+            n += 1
+
+
 def build(w):
     for k in range(8):
         arm(w, k)
     head(w)
     web(w)
+    den(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
     "whole": {"azimuth": 34, "elevation": 14, "radius": 1050, "distance": 1.02, "centreOrigin": True, "fov": 48},
     "head": {"pos": [1240, 1080, 700], "target": [300, 800, 150], "fov": 62},
     "arms": {"pos": [900, -300, 760], "target": [300, -260, -200], "fov": 78},
+    "ink": {"pos": [430, 60, 300], "target": [40, -160, 430], "fov": 84},
     "under": {"pos": [560, -900, 520], "target": [-120, -520, -100], "fov": 78},
 }
+PARTS = {"nucleus": "Knot", "membrane": "Shoal", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.2},
     {"species": "Anemone", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

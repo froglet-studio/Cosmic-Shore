@@ -45,6 +45,8 @@ class Figure:
         self.c, self.R, self.s, self.part, self.first = [], [], [], [], []
         self.parent = self.wave = None
         self.foot = 0.0            # how far the crystal stands above the ground
+        self.faces = False         # True: the form has a front, and stands with its z level instead of turned at random
+        self.pace = 1.0            # seconds a ring, against the usual; a long thin form has many rings
 
     # ── drawing ──
     def add(self, at, R, size, part="body", root=False):
@@ -157,8 +159,9 @@ class Figure:
             if self.parent[i] >= 0:
                 self.wave[i] = self.wave[self.parent[i]] + 1
 
-    def finish(self, reach=9.0, heart=None):
-        """Flush, connected and ordered outward. `heart` clears the crystal's room first."""
+    def finish(self, reach=9.0, heart=None, foot=None):
+        """Flush, connected and ordered outward. `heart` clears the crystal's room first. `foot` is the crystal's height
+        when the form's lowest point is not where it stands (one that bends down with the ground)."""
         if heart:
             self.clear_heart(heart)
         self.settle()
@@ -172,6 +175,8 @@ class Figure:
         self.parent = np.array([back[p] if p >= 0 else -1 for p in self.parent[order]])
         self.wave = self.wave[order]
         self.foot = float(-min((np.array(self.c[i]) - np.abs(self.R[i]) @ (self.s[i] / 2))[1] for i in range(len(self.c))))
+        if foot is not None:
+            self.foot = float(foot)
         return self
 
     def problems(self):
@@ -210,14 +215,30 @@ def element(name, pos, size):
 def encode(f):
     C, R, s = f.arrays()
     q = W.quaternion(R)
-    out = [struct.pack("<IHHif", MAGIC, VERSION, 0, len(C), f.foot)]
+    out = [struct.pack("<IHHif", MAGIC, VERSION, int(f.faces), len(C), f.foot)]
     out += [struct.pack("<10f2i", *C[i], *q[i], *s[i], int(f.parent[i]), int(f.wave[i])) for i in range(len(C))]
     return b"".join(out)
 
 
 def decode(data):
-    magic, version, _r, n, foot = struct.unpack_from("<IHHif", data)
+    magic, version, flags, n, foot = struct.unpack_from("<IHHif", data)
     assert magic == MAGIC and version == VERSION and len(data) == 16 + 48 * n
     rec = np.frombuffer(data, np.dtype([("f", "<f4", 10), ("i", "<i4", 2)]), n, 16)
     return {"pos": rec["f"][:, :3].astype(float), "quat": rec["f"][:, 3:7].astype(float),
-            "size": rec["f"][:, 7:].astype(float), "parent": rec["i"][:, 0], "wave": rec["i"][:, 1], "foot": foot}
+            "size": rec["f"][:, 7:].astype(float), "parent": rec["i"][:, 0], "wave": rec["i"][:, 1], "foot": foot, "faces": bool(flags & 1)}
+
+
+def drawings():
+    """Every drawn species: {name: (drawing, one line[, the player's description])}, from each *_figures.py beside this file.
+    A new plant is a new module or a new row in one; there is no list of modules to edit, so two branches never meet in one."""
+    import glob
+    import importlib
+    import os
+    out = {}
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "*_figures.py"))):
+        module = importlib.import_module(os.path.basename(path)[:-3])
+        for name, row in module.SPECIES.items():
+            if name in out:
+                raise SystemExit(f"{os.path.basename(path)}: {name} is drawn twice")
+            out[name] = row
+    return out

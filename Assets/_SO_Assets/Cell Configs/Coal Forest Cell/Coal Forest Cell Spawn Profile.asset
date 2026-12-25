@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Coal Forest Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 41ea78e7bc67d04b5b20e8d1a11f0036, type: 2}
+  - {fileID: 11400000, guid: 6fc713020773e424639b4fc9be16091c, type: 2}
+  - {fileID: 11400000, guid: ea6aeefe5e1944a34c5488d0d25a3379, type: 2}
+  - {fileID: 11400000, guid: 78295f8772f2dd7847cadab4a82c5dd8, type: 2}
+  - {fileID: 11400000, guid: 49ea7421e1e6445adf48de11796304c8, type: 2}
+  - {fileID: 11400000, guid: 6a2a3a994b2d120d937a024e82dc3bfe, type: 2}
+  - {fileID: 11400000, guid: 5112051c2fb0f593099e0dc519ab9012, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+  - {fileID: 11400000, guid: 2c9c790b4e1de6e032e6080358b3d118, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+  - {fileID: 11400000, guid: d823da6d8feab0a5543d23f293da64b5, type: 2}
+  - {fileID: 11400000, guid: bd6e69cf5dc6f9afd4a9d074ff789405, type: 2}
+  - {fileID: 11400000, guid: dc0a40aa3e7e6e7bedea994e0e127268, type: 2}

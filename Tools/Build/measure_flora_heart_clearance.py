@@ -41,6 +41,8 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+import author_drawn_flora_assets as drawn  # noqa: E402
+import flora_figure  # noqa: E402
 import mass_armour_lib as armour  # noqa: E402
 
 LIFEFORMS = ROOT / "Assets/_SO_Assets/Lifeforms"
@@ -48,10 +50,9 @@ HARNESS = HERE / "flora_heart_harness"
 ARMOUR_CS = ROOT / "Assets/_Scripts/Utility/DataContainers/ElementalArmour.cs"
 GATED = ("PhyllotacticFlora", "BranchingFlora", "FigureFlora")
 REPORTED = ("NestedGyroidFlora",)
-SPECIES = ("Anemone", "Arbor", "Branching", "Cacti", "Conifer", "Coral", "DevilsFingers", "Diatom", "Earthstar",
-           "Fiddlehead", "Frogspawn", "Frond", "GhostBells", "GreatCap", "Lantern", "LanternCap", "LatticeCage",
-           "Lotus", "Morel", "Navicula", "Nerve", "Nested Gyroid", "Pagoda", "Peacock", "Pine", "Quill",
-           "Radiolarian", "Reed", "Rosette", "ShelfStair", "Snowflake", "Spire", "Tendril", "Thistledown", "Trumpet")
+HAND = ("Arbor", "Branching", "Cacti", "Coral", "Frond", "Lantern", "Nerve", "Nested Gyroid", "Pine",
+        "Reed", "Rosette", "Spire", "Tendril")
+SPECIES = tuple(sorted({*HAND, *drawn.SPECIES, *flora_figure.drawings()}))   # a new drawn plant is gated without a row here
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 BUDGET, SEED = 5000, 1
 

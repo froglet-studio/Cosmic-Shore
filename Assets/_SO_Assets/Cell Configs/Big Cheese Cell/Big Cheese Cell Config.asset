@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Big Cheese Cell Config
+  m_EditorClassIdentifier:
+  CellName: Big Cheese
+  Description: Somebody left the cheeses in this cave to ripen, and ripen they did. Each wheel is as big as a house and full of holes, and every hole goes somewhere. Shoot through from top to bottom, take the long tunnel from side to side, swing through the gap where a slice is gone, and wave to the mice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bb4c37d4701163a30551facdc310bfc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b943f277d01e3b2b65c5aaf3a45d7c1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15700
+    RestlessExit: 15500
+    FrenzyEnter: 27200
+    FrenzyExit: 26600
+    RestlessEnterVolume: 189797200
+    RestlessExitVolume: 189794000
+    FrenzyEnterVolume: 190222600
+    FrenzyExitVolume: 190213000

@@ -1,12 +1,14 @@
 """Six glass globes with a globe inside each, and the glass bells and broken shells that settle round the core.
 
 The globes are plants (Radiolarian, Tools/Build/author_drawn_flora_assets.py). The world is their kin and their dust:
-eight open bells of hexagon lattice on three feet each, and arcs of old shell lying over the core like a cracked cup.
+eight open bells of hexagon lattice on three feet each, and arcs of old shell lying over the core like a cracked cup. Between the arcs lies the ooze such things make:
+little helmets, spoked wheels and three-armed splints, and more of them on the way down.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "radiolaria"
@@ -90,6 +92,74 @@ def shard(w, i):
         w.sow(p * 1.02, W.unit(p), W.BED if k % 2 else W.LEDGE)
 
 
+def helmet(w, at, up, size, dom, turn, rows=4):
+    """A shell the size of a wing: a cone of rings, each wider than the last, with a spike on top."""
+    w.part = "helmet"
+    for j in range(rows):
+        t = (j + 0.4) / rows
+        n = 5 + 2 * j
+        r = size * (0.12 + 0.42 * t ** 0.8)
+        for k in range(n):
+            a = turn + (k + 0.5 * (j % 2)) * math.tau / n
+            u, v = W.tangent_pair(up)
+            o = u * math.cos(a) + v * math.sin(a)
+            w.plate(at + up * size * (0.95 - 0.92 * t) + o * r, W.unit(o + up * 0.4), W.unit(up - o * 0.4), (r * math.tau / n * 0.62, 3, size * 0.74 / rows), W.BLUE if j == rows - 1 else dom)
+    w.rod([at + up * size * 0.98, at + up * size * 1.5], 3.6, 3.6, size * 0.26, W.BLUE, taper=lambda t: 1.2 - 0.7 * t)
+
+
+def wheel(w, at, up, size, dom, turn):
+    """A spoked disc: a hub, eight spokes and a rim."""
+    u, v = W.tangent_pair(up)
+    w.part = "wheel"
+    for k in range(8):
+        a = turn + k * math.tau / 8
+        o = u * math.cos(a) + v * math.sin(a)
+        w.rod([at + o * size * 0.2, at + o * size * 0.84], 4, 3.4, size * 0.62, dom, normal=up)
+        w.plate(at + o * size * 0.96, up, np.cross(up, o), (size * 0.17, 3.4, size * 0.60), W.BLUE)
+    w.ring(at + up * 4.5, up, size * 0.5, size * 0.12, 3, 8, dom, face="axis")     # it lies on the spokes
+
+
+def splint(w, at, up, size, dom, turn):
+    """Three arms, each forked at the end."""
+    u, v = W.tangent_pair(up)
+    w.part = "splint"
+    for k in range(3):
+        a = turn + k * math.tau / 3
+        o = u * math.cos(a) + v * math.sin(a)
+        s = np.cross(up, o)
+        w.rod([at + o * size * 0.06, at + o * size * 0.62], 5, 4, size * 0.28, dom, normal=up)
+        for m in (-1, 1):
+            w.rod([at + o * size * 0.66 + s * m * 3, at + o * size * 1.02 + s * m * size * 0.24 + up * size * 0.1], 3.8, 3.2, size * 0.4, W.BLUE, normal=up)
+
+
+def ooze(w, rng):
+    room = D.Room(w)
+    drift = D.wander(2, 1.8)
+    for k, d in enumerate(D.scatter(rng, 300, 0.104, tries=12000)):
+        size = 20 + 24 * rng.random() ** 1.5
+        if not room.free(d * 440, size * 0.72, 26):
+            continue
+        t = int(3 * (0.5 + 0.499 * drift(d)[0]))
+        tip = W.unit(d + drift(d) * rng.uniform(0, 0.55))
+        if k % 3 == 0:
+            helmet(w, d * (433 + size * 0.2), tip, size * 1.3, W.TEAMS[t], k)
+        elif k % 3 == 1:
+            wheel(w, d * (434 + size * 0.3), W.unit(d + 0.32 * drift(d)), size, W.TEAMS[t], k)
+        else:
+            splint(w, d * 434, d, size * 1.25, W.TEAMS[t], k)
+    room.see()
+    n = 0
+    for _ in range(1200):
+        d = W.unit(rng.normal(size=3))
+        size = 18 + 26 * rng.random() ** 1.8
+        p = d * rng.uniform(520, 1120)
+        if n < 72 and room.free(p, size * 1.1 + 12):
+            up = W.unit(d + 0.7 * rng.normal(size=3))
+            (helmet, wheel, splint)[n % 3](w, p, up, size * 1.2, W.TEAMS[n // 3 % 3], n)
+            room.see()
+            n += 1
+
+
 def build(w):
     for i, d in enumerate(CORNERS):
         w.sow(d * 800, W.unit(d + 0.3 * CORNERS[(i + 1) % 6]), W.WATER)
@@ -98,6 +168,7 @@ def build(w):
         bell(w, d, i)
     for i in range(3):
         shard(w, i)
+    ooze(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
@@ -106,8 +177,9 @@ SHOTS = {
     "inside": {"pos": [860, 150, 170], "target": [780, -30, -40], "fov": 88},
     "bell": {"pos": [330, 560, 720], "target": [560, 500, 470], "fov": 76},
 }
+PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Abyss"}
 FLORA = [
-    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4},
+    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4, "pace": 0.5},
     {"species": "Thistledown", "element": "Charge", "count": 6, "cap": 6, "sites": W.CLIMB, "scale": 0.9},
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 1.8},
     {"species": "StarMoss", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},

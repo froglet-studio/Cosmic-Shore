@@ -1,12 +1,14 @@
 """A diatom arrangement: glass shells laid out by kind and size round the core, the way Victorian mounters set them on a slide.
 
 Discs and boats are plants (Diatom and Navicula, Tools/Build/author_drawn_flora_assets.py). The world lays the kinds that
-are colonies: triangles of lace, stars, zigzag ribbons of boxes, and three long filaments of barrels to fly through.
+are colonies: triangles of lace, stars, zigzag ribbons of boxes, and three long filaments of barrels to fly through. The core is the slide itself, set with
+rosettes of the smallest shells, ring outside ring, every one the same all the way round.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "diatoms"
@@ -101,6 +103,73 @@ def filament(w, path, n, R, dom, other):
                         dom if (k // 2) % 2 == 0 else other)
 
 
+def rosette(w, room, d, i, reach):
+    """One figure of the slide: a wheel, boats that point at it, triangles between their tips, and needles outside, out to `reach`."""
+    u, v = W.tangent_pair(d)
+    dom, other = W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3]
+    turn = i * 0.7
+
+    def place(r, a, lift=0.0):
+        o = u * math.cos(a) + v * math.sin(a)
+        q = W.unit(d * math.cos(r / 432) + o * math.sin(r / 432))
+        return q, W.unit(o - q * float(o @ q)), q * (432 + lift), room.free(q * 440, 9, 14) and r < reach
+    w.part = "slide"
+    for r, n, long, wide, c in ((9, 6, 11, 6, W.BLUE), (25, 12, 10, 9, dom), (38, 24, 7, 7, W.BLUE)):
+        for k in range(n):
+            q, o, p, ok = place(r, turn + k * math.tau / n)
+            if ok:
+                w.plate(p, q, o, (wide, 3, long), c)
+    for k in range(12):                             # the boats: a keel and two sides that meet at both ends
+        a = turn + k * math.tau / 12
+        q, o, p, ok = place(76, a)
+        if ok:
+            s = np.cross(q, o)
+            w.plate(p, q, o, (3.4, 5, 44), W.BLUE)
+            for m in (-1, 1):
+                for e in (-1, 1):
+                    w.plate(p + o * e * 13 + s * m * 6.4, q, W.unit(o - s * m * e * 0.26), (5.4, 3, 23), other)
+        q, o, p, ok = place(113, a + math.tau / 24)  # the triangles
+        if ok:
+            s = np.cross(q, o)
+            for c in range(3):
+                g = c * math.tau / 3
+                x = o * math.cos(g) + s * math.sin(g)
+                w.plate(p + x * 6.4, q, np.cross(q, x), (6, 3, 19), dom)
+    for ring, (r, n, long, wide, c) in enumerate(((112, 12, 26, 5, W.BLUE), (146, 36, 23, 7, other), (170, 36, 12, 12, W.BLUE), (196, 48, 26, 5, dom), (222, 48, 10, 13, other), (246, 60, 24, 5, W.BLUE))):
+        for k in range(n):
+            q, o, p, ok = place(r, turn + (k + 0.5 * (ring % 2)) * math.tau / n)
+            if ok:
+                w.plate(p, q, o, (wide, 3, long), c)
+
+
+def rods(w, at, go, up, size, dom, n=7):
+    """A colony of rods that slide on each other: a raft that is always half way between a stack and a line."""
+    side = np.cross(up, go)
+    w.part = "rods"
+    for k in range(n):
+        x = k - (n - 1) / 2
+        w.plate(at + side * x * size * 0.15 + go * size * 0.28 * x * math.cos(size), up, go, (size * 0.12, 4, size * 1.1), W.BLUE if k % 3 == 0 else dom)
+
+
+def slide(w, rng):
+    room = D.Room(w)
+    centres = W.fibonacci(24)
+    for i, d in enumerate(centres):                 # each figure stops where its neighbour's begins
+        near = sorted(math.acos(min(1.0, float(d @ e))) for e in centres)[1]
+        rosette(w, room, d, i, near * 432 / 2 + 2)
+    room.see()
+    n = 0
+    for _ in range(1500):
+        d = W.unit(rng.normal(size=3))
+        size = 26 + 34 * rng.random() ** 1.6
+        p = d * rng.uniform(530, 1130)
+        if n < 190 and room.free(p, size + 12):
+            go = W.unit(rng.normal(size=3))
+            rods(w, p, go, W.unit(np.cross(go, rng.normal(size=3))), size, W.TEAMS[n % 3])
+            room.see()
+            n += 1
+
+
 def build(w):
     for i in range(6):                              # six great discs, three high and three low
         d, north, east = seat(i * math.tau / 6, 0.40 * (-1) ** i)
@@ -136,6 +205,7 @@ def build(w):
             p = tube(q)
             up = W.unit(p)
             w.sow(p + up * 74, up, W.BED)
+    slide(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
@@ -146,6 +216,7 @@ SHOTS = {
 }
 _d, _n, _e = seat(math.pi / 6, 0)
 SHOTS["tube"].update(pos=[float(x) for x in seat(math.pi / 6 - 0.25, -0.16)[0] * 660], target=[float(x) for x in seat(math.pi / 6 + 0.35, 0.25)[0] * 520])
+PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Ring", "clumps"), "sky": "Lattice"}
 FLORA = [
     {"species": "Diatom", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 7.4},
     {"species": "Diatom", "element": "Charge", "count": 6, "cap": 6, "sites": W.BASKET, "scale": 3.4},

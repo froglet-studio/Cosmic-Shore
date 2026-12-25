@@ -372,7 +372,7 @@ entries:
       they see the universe squeezed into a sponge they cross in minutes. Nothing happens to the hydrogen; the warp
       field, where every length scales together, is how the game shows it.
     sources: [Docs/Lore/HyperSea/FACT_SHEET.md, Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/WARP_FIELD.md]
-    refs: [etherion, compression, hypersea]
+    refs: [etherion, compression, hypersea, the-tide]
     shown_in: [artifact:8bvB2BA3AoUWmkt89wwGB2]
   - id: compression
     name: How compressed the sea feels
@@ -407,7 +407,7 @@ entries:
       news crosses the galaxy only as cargo, and a courier on the HyperSea is the only thing faster than light (Garrett,
       2026-10-28). Each port knows only the news that has reached it.
     sources: [Docs/Lore/HyperSea/LORE_BIBLE.md, Docs/Lore/HyperSea/FACT_SHEET.md]
-    refs: [compression, ark, terminal]
+    refs: [compression, ark, terminal, the-tide]
   - id: the-heart
     name: The Heart
     kind: place
@@ -475,10 +475,33 @@ entries:
       Proposed one system for etherion physics (2026-11-01): Ledger (nothing made or destroyed, every strain mirrored on
       its holder), Stretch and squeeze, Downhill, Lines (no field line, no action at a distance) and Doors (acid opens,
       base shuts). Time changes rate, never direction. Mass is substance, Charge grip, Space room, Time rate. Three calls
-      open with Garrett.
+      open with Garrett. A sixth, the Tide (one sea time), was adopted 2026-12-19: see the-tide.
     sources: [Docs/Lore/HyperSea/ETHERION_LAWS.md]
-    refs: [etherion, elements, expansion]
+    refs: [etherion, elements, expansion, the-tide]
     shown_in: [artifact:GRXLicf4UnhXjQVFqWrEZr]
+  - id: the-tide
+    name: The Tide (Law VI)
+    kind: concept
+    layer: canon
+    summary: >-
+      The sea keeps one now (Garrett, 2026-12-19). An infused body's own light runs at c_e = k f c, its Space and Time
+      stretch times c (Law II's tension rows), so no vessel ever reaches its own light and none needs infinite energy.
+      That light is measured against the still water, the galactic super-organism's rest frame; without etherions,
+      physics is ordinary relativity. Every etherion effect runs forward in sea time, so faster than light never
+      reaches the past. Faster than light exists only inside a sea, and the Manta's boost stretches Space further.
+    sources: [Docs/Lore/HyperSea/THE_TIDE.md, Docs/Lore/HyperSea/ETHERION_LAWS.md, Docs/SPEED_TUNNEL.md]
+    refs: [etherion-laws, expansion, compression, light-and-news]
+    shown_in: [artifact:7qTuAkBTFTfkN5Rts8k8jU]
+    inferred: >-
+      The stretched cone (c_e = k f c) is read from the 2023 canon tension rows (Space expands; Time lowers the
+      refractive index) and the Fact Sheet's "time is not compressed"; no source said it outright before the Tide.
+    questions:
+      - q: How far does expanded sight reach before news must sail as cargo?
+        answer: >-
+          Open (the Tide's decision 3). Proposed: the sea is murky, so Charge-line sight fades within about 4 cells and
+          only laid, leaking channels go further; across the galaxy news stays cargo.
+        by: Claude, 2026-12-19
+        status: open
   - id: keel
     name: The Keel
     kind: thing

@@ -19,7 +19,9 @@ namespace CosmicShore.Player
     ///   orbit    circles the vessel slowly; with <c>timescale</c> it is the slow-motion shot of an ability firing
     ///   wide     high above and far behind: the whole race and its trails, the vessel small in the middle
     ///   front    ahead of the vessel looking back at it as it flies at the camera
+    ///   rise     a vessel's entrance: starts low and close beside its nose and swings up over it to a top shot, then stays
     ///   arena    the whole level: stands off from where its prisms are and turns slowly round them, no vessel needed
+    ///   cell     a fixed place in the cell, no vessel needed: from x,y,z towards tx,ty,tz, both measured from the cell's middle
     ///   game     the game's own camera, untouched (the default; <c>off</c> is the same)
     ///
     /// Keys (distances in world units, angles in degrees): <c>back</c>, <c>up</c>, <c>side</c> (the offset from the
@@ -29,7 +31,9 @@ namespace CosmicShore.Player
     /// starting angle), <c>hud</c> (1 keeps the HUD, which a film camera hides), <c>scale</c> (every distance at once: the
     /// defaults frame the Squirrel about a fifth of the frame wide; a hull twice its size takes scale=2, the Rhino 8),
     /// <c>fit</c> (1 takes the scale from how far behind this hull its own camera is authored to follow, so one spec frames
-    /// any vessel). For <c>arena</c>, <c>back</c> is the distance (1 fills the frame), <c>up</c> the angle above the level and
+    /// any vessel). For <c>rise</c>, <c>back</c> is how far off the top shot stands, <c>at</c> the angle round the vessel it
+    /// starts from (180 is straight ahead of the nose) and <c>over</c> the seconds of film it takes; it starts when it is
+    /// set, so set it on its first frame (<c>--do FRAME:camera rise</c>). For <c>arena</c>, <c>back</c> is the distance (1 fills the frame), <c>up</c> the angle above the level and
     /// <c>at</c> the angle round it; without <c>at</c> it stands where the level shows most of itself.
     ///
     /// The lens is the game's (Docs/SPEED_TUNNEL.md): its wide home view, where the Panini projection bends the edges of
@@ -39,13 +43,15 @@ namespace CosmicShore.Player
     /// </summary>
     public static class FilmCamera
     {
-        public enum Mode { Game, Follow, Side, Orbit, Wide, Front, Arena }
+        public enum Mode { Game, Follow, Side, Orbit, Wide, Front, Arena, Rise, Cell }
 
         public sealed class Shot
         {
             public Mode Mode = Mode.Game;
             /// <summary>1 keeps the HUD, 0 hides it; unset (-1), a film camera hides it and the game's camera keeps it.</summary>
-            public float Back, Up, Side, Fov, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f, Fit;
+            public float Back, Up, Side, Fov, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f, Fit, Over;
+            /// <summary>Cell's place and what it looks at, from the middle of the cell.</summary>
+            public Vector3 From, To;
         }
 
         /// <summary>The narrowest side-to-side view of a shot that names no <c>fov</c> (a tall frame), in degrees.</summary>
@@ -58,7 +64,7 @@ namespace CosmicShore.Player
         static float s_savedFov;
         static bool s_applied, s_placed;
         static Vector3 s_off, s_vel, s_up = Vector3.up;
-        static float s_angle, s_fit = 1f;
+        static float s_angle, s_fit = 1f, s_risen;
         static Vector3 s_centre;
         static float s_away;
         static Transform s_target;
@@ -89,7 +95,9 @@ namespace CosmicShore.Player
                 case "orbit": s.Mode = Mode.Orbit; s.Back = 7f; s.Up = 2f; s.Speed = 20f; break;
                 case "wide": s.Mode = Mode.Wide; s.Back = 20f; s.Up = 9f; s.Smooth = 0.8f; break;
                 case "front": s.Mode = Mode.Front; s.Back = -9f; s.Up = 1.5f; break;
+                case "rise": s.Mode = Mode.Rise; s.Back = 8f; s.At = 150f; s.Over = 9f; break;
                 case "arena": s.Mode = Mode.Arena; s.Back = 1.08f; s.Up = 24f; s.At = float.NaN; s.Speed = 3f; break;
+                case "cell": s.Mode = Mode.Cell; break;
                 default: return false;
             }
             if (parts.Length > 1)
@@ -109,11 +117,19 @@ namespace CosmicShore.Player
                         case "hud": s.Hud = v; break;
                         case "scale": s.Scale = Math.Max(0.05f, v); break;
                         case "fit": s.Fit = v; break;
+                        case "x": s.From.x = v; break;
+                        case "y": s.From.y = v; break;
+                        case "z": s.From.z = v; break;
+                        case "tx": s.To.x = v; break;
+                        case "ty": s.To.y = v; break;
+                        case "tz": s.To.z = v; break;
+                        case "over": s.Over = Math.Max(0.1f, v); break;
                         default: return false;
                     }
                 }
             // scale: every distance at once, so a hull twice the Squirrel's size keeps the same framing with scale=2
             s.Back *= s.Scale; s.Up *= s.Scale; s.Side *= s.Scale;
+            if (s.Mode == Mode.Cell && (s.To - s.From).sqrMagnitude < 1e-4f) return false;   // it must look somewhere
             shot = s;
             return true;
         }
@@ -125,6 +141,7 @@ namespace CosmicShore.Player
             s_placed = false;   // a new shot starts where it belongs, never glides in from the last one
             s_away = 0f;        // and measures its level again
             s_angle = shot.At;
+            s_risen = 0f;
             Console.WriteLine($"[film-camera] {spec.Trim()}");
             return true;
         }
@@ -146,6 +163,7 @@ namespace CosmicShore.Player
             var cam = Camera.main;
             if (cam == null) return;
             if (s_shot.Mode == Mode.Arena) { Arena(cam); return; }
+            if (s_shot.Mode == Mode.Cell) { InCell(cam); return; }
             var target = Target(frame);
             if (target == null) return;
 
@@ -159,6 +177,18 @@ namespace CosmicShore.Player
 
             if (!s_placed) s_fit = s_shot.Fit > 0f ? LevelFrame.FitScale(FollowDistance(target)) : 1f;
             float back = s_shot.Back * s_fit, above = s_shot.Up * s_fit, aside = s_shot.Side * s_fit;
+
+            if (s_shot.Mode == Mode.Rise)
+            {
+                // Real time, like the orbit: the move keeps its pace while the game runs in slow motion under it.
+                var (off, up) = LevelFrame.Rise(s_risen / s_shot.Over, s_shot.At, back);
+                s_risen += real;
+                s_placed = true;
+                var body = Quaternion.LookRotation(level, s_up);
+                Take(cam, at + body * off, Quaternion.LookRotation(body * -off.normalized, body * up));
+                Lens(cam);
+                return;
+            }
 
             Vector3 want;
             switch (s_shot.Mode)
@@ -184,6 +214,12 @@ namespace CosmicShore.Player
             if (dir.sqrMagnitude < 1e-4f) return;
 
             Take(cam, pos, Quaternion.LookRotation(dir.normalized, s_up));
+            Lens(cam);
+        }
+
+        /// <summary>The shot's lens, from the game's own, with the speed law's push-in.</summary>
+        static void Lens(Camera cam)
+        {
             float home = HomeFov(s_savedFov);
             float lens = VerticalFov(s_shot.Fov > 0f ? s_shot.Fov : Sideways(home, cam.aspect), cam.aspect);
             cam.fieldOfView = PushIn(lens, home, VesselSpeedTunnel.IsActive ? VesselSpeedTunnel.Effect01 : 0f, VesselSpeedTunnel.Config);
@@ -232,6 +268,19 @@ namespace CosmicShore.Player
             var from = Quaternion.Euler(s_shot.Up, s_angle, 0f) * Vector3.back;
             Take(cam, s_centre + from * (s_away * s_shot.Back), Quaternion.LookRotation(-from, Vector3.up));
             cam.fieldOfView = VerticalFov(sideways, cam.aspect);
+        }
+
+        /// <summary>A fixed place in the nearest cell to the world's middle, the one a menu or a mode plays in.</summary>
+        static void InCell(Camera cam)
+        {
+            Vector3 middle = Vector3.zero;
+            float nearest = float.PositiveInfinity;
+            foreach (var cell in CosmicShore.Gameplay.Cell.ActiveCellsSnapshot)
+                if (cell != null && cell.transform.position.sqrMagnitude < nearest) { middle = cell.transform.position; nearest = middle.sqrMagnitude; }
+            var way = (s_shot.To - s_shot.From).normalized;
+            var up = MathF.Abs(way.y) > 0.99f ? Vector3.forward : Vector3.up;
+            Take(cam, middle + s_shot.From, Quaternion.LookRotation(way, up));
+            cam.fieldOfView = VerticalFov(s_shot.Fov > 0f ? s_shot.Fov : 90f, cam.aspect);
         }
 
         /// <summary>The game's view at rest: while the speed law narrows the camera, what it narrows from.</summary>
