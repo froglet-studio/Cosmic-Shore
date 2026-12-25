@@ -114,6 +114,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   each pane turns with the cloth's own slope. Plants meant for a wall must be sown at the same radius, or they stand outside it.
 - **Draw glass as the light on it** (How Did That Get in There, 2026-12-25): bands of panes only where a shine would fall, and nothing between. The
   room is still closed to the eye, and everything in it stands against dark sky, where thin gold lines and pale things read that a blue wall eats.
+- **Give the wall a waist** (Any Minute Now, 2026-12-25): a wall need not be a ball. An hourglass pinched round the core makes two rooms out of one cell,
+  with the way between them past the core on every side. Any turned shape works if one function says how far out it is at a height.
+- **Coil a tube round the core** (Try Turning It Off First): one wire wound 46 times is a tunnel you can see out of all the way along. It needs 460 prisms.
+- **Clear the glass in front of whoever is outside** (Try Turning It Off First, Cross My Palm): leave no panes between the room and the moth, or the face.
+- **A face in closed lines a street wide** (Cross My Palm) reads from the far side of the cell; keep mist, letters and people out of the cone before it.
+- **A square room fights a round floor**: a lift with four passengers was dropped, because people who stand on the core stand at every angle to the walls.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.

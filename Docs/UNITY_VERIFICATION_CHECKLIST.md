@@ -1754,6 +1754,14 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Any Minute Now, Try Turning It Off First and Cross My Palm (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Minute Now** (a beach inside an hourglass): fly from the top room to the bottom one past the core. Is there room at the waist at speed? Can the falling sand be seen in time?
+2. **Try Turning It Off First** (inside a light bulb): fly the whole way round inside the coil. Is it wide enough? Do the moths read from the far side?
+3. **Cross My Palm** (inside a crystal ball): does her face read from every start? Fly between the stranger and the sofa.
+
 ## 🔴 How Did That Get in There and One More Swing (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
