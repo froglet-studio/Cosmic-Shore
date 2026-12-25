@@ -10,30 +10,38 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: Mended Orchid Space Flora Config Data
+  m_Name: Nine Tenths TubeWorm Mass Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: a6707a8fe57cbe57195d88197b84c11f, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 36b32a0ae7308cc2d4d69d28f57f22f6, type: 3}
   SpawnProbability: 1
   InitialSpawnCount: 4
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 2
   MaxLivePopulation: 7
-  GrowthPerOffspring: 112
+  GrowthPerOffspring: 289
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 513
-  PreferredSites: 4
-  Element: 3
+  OffspringSpread: 234
+  PreferredSites: 2
+  Element: 2
   Variant:
     Enabled: 1
-    PlantScale: 0.7
-    HeartWorldScale: 1.833
     LeafSize: {x: 0, y: 0, z: 0}
-    GrowPeriod: 9
-    ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 322
+    GrowPeriod: 6.5
+    LatticeScale: -1
+    PlantScale: 0.5
+    ShieldPeriod: 1
+    WitherRingInterval: -1
+    MaxTotalSpawnedObjects: 821
+    MaxTotalSpawnedObjectsScale: -1
+    ItemsPerGrow: -1
+    RandomItems: -1
+    MaturationSeconds: -1
+    MaxSpawnsPerFrame: -1
+    HeartWorldScale: 3.446
     PlantRadiusCellFraction: 0.6
+    PlantRadiusCellFractionMin: -1
   SpreadElements: 0
   ElementPalette: []

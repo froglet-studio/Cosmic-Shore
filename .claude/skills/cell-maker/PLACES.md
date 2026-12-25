@@ -98,6 +98,14 @@ Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026
   already laid. The gap reads as one line passing under the other.
 - **Clear the ground round the drawing.** Corn cut low inside the figure showed the rings from the cockpit; tall corn between them hid it.
 - Put the maker beside its work, not above it. Ships moved about 25 degrees off, each with one narrow beam, uncovered what they were drawing.
+- **Lay a flat face as a wall, in courses, one face at a time.** Nine Tenths' icebergs, sown evenly in all directions and then pressed on
+  to their flat faces, were a heap of loose tiles. Laid in rows on each plane, keeping a tile only where it is inside all the other planes, they were
+  cut ice, and with one colour to a face the edges drew themselves.
+- **Ask a real law for the shape.** Electron clouds, strange attractors and curves made of themselves needed no taste to look right: work the
+  rule out, resample the path or the surface evenly, and give each half of it a colour. The ground can show the same law in a second way.
+- **Give a cell of ground things one form in the air.** Stone circles, wheels and town roofs left the upper half of the sky bare until a second
+  ring of stones hung there, one wheel went round the world, a moon sat over the roofs.
+- **Look for the name in every open branch, not only in trunk.** Two threads made a gold-mended bowl called Mended on the same night.
 
 ## The core, the wall, the air and the sky
 

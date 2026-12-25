@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Icebergs, fairground wheels and a half-built town** (2026-12-25), three cells:
+
+- **Nine Tenths**: seven flat-faced icebergs floating in a broken skin of sea that hangs round the world, most of each one below it, with tunnels worn through them, two icebreakers and a scored sea bed.
+- **Once More Round**: eight fairground wheels with crossing spokes, lamps and hanging cabins over striped tents, and one great wheel round the whole world.
+- **Topping Out**: ten towers half built, bare steel above and glass below, with tower cranes, their loads and loose girders in the air.
+
 **Paths of chaos, standing stones and four dams** (2026-12-25), three cells:
 
 - **Never Twice the Same**: nine strange attractors, each one long line worked out from its own rule, over a ground that shows one answer splitting into two, four and then no pattern.
@@ -14242,7 +14248,7 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 
 **Mended pots, a frozen lake and crazy golf** (2026-12-25), three cells:
 
-- **Mended**: nine great broken pots joined again with gold seams, each with a sherd or two never found, over a mended floor and inside the last sherds of a pot as large as the world.
+- **Dearer for It**: nine great broken pots joined again with gold seams, each with a sherd or two never found, over a mended floor and inside the last sherds of a pot as large as the world.
 - **A Winter of Breaths**: the inside of a frozen lake: thirty-four stacks of flat bubbles, one for each day, climbing from the mud to the great cracks in the roof.
 - **Nine Holes**: crazy golf right round the world: loops, mills, castles, volcanoes and a pipe, with numbered flags, balls still in the air and four huge clubs.
 

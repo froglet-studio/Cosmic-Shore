@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nine Tenths, Once More Round and Topping Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Icebergs, fairground wheels and a half-built town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nine Tenths**: dive through a gap in the pack ice and through the tunnel in a berg. Is it clear which side of the sea you are on?
+2. **Once More Round**: fly through the spokes of a wheel near the hub. Is there room, and do the cabins read as cabins?
+3. **Topping Out**: fly in one side of the steel and out of the other, then round a hanging load. Are the gaps between the floors wide enough?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Never Twice the Same, The Longest Day and Hold It Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Paths of chaos, standing stones and four dams". Never run in Unity. Toy Box, Cell Selector.
@@ -2259,11 +2268,11 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Once Upon a Page**: fly in between two layers of a scene and out at the side. Is the gap wide enough?
 4. Frame rate in each with the plants grown.
 
-## 🔴 Mended, A Winter of Breaths and Nine Holes (2026-12-25)
+## 🔴 Dearer for It, A Winter of Breaths and Nine Holes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mended pots, a frozen lake and crazy golf". Never run in Unity. Toy Box, Cell Selector.
 
-1. **Mended**: fly in through a missing sherd and out by the mouth. Do the gold seams read from far off?
+1. **Dearer for It**: fly in through a missing sherd and out by the mouth. Do the gold seams read from far off?
 2. **A Winter of Breaths**: climb beside a stack, or through its rings, to a crack and follow it. Does it feel like being inside ice?
 3. **Nine Holes**: loop the loop, then go under a castle gate and between a mill's legs. Is there room in each?
 4. Frame rate in each with the plants grown.

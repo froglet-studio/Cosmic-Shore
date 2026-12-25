@@ -12,7 +12,7 @@ import world as W
 
 KEY = "kintsugi"
 SEED = 929
-NAME = "Mended"
+NAME = "Dearer for It"
 DESCRIPTION = "Great pots that were dropped once and put back together with gold. Follow the bright seams, fly in through a sherd that was never found, and out by the mouth."
 ORIGIN = {
     "maker": "shells that broke and healed, with the scar brighter than the shell",
