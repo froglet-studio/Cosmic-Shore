@@ -35,7 +35,7 @@ Of two parts that suit, take the rarer: on 2026-12-25, 129 of 325 cells had the 
 | Shattered | a shell the moment after it broke | eggs, storms, waves |
 | Rootball | a strangler's roots round a tree that is gone | forests, mangroves |
 | Cone | a pine cone, dry and open | conifers, seeds |
-| Gears | twelve toothed wheels turning one another | machines, clocks, music boxes |
+| Gears | eight toothed wheels in mesh, eight more inside, all turning | machines, clocks, music boxes |
 | PuzzleBall | ball inside ball inside ball, through round holes | castles, carved things, games |
 | Kusudama | folded paper, twelve blossoms back to back | paper, kites, festivals |
 | Turbine | blades from pole to pole round a shaft | mills, engines, wind |
@@ -43,6 +43,11 @@ Of two parts that suit, take the rarer: on 2026-12-25, 129 of 325 cells had the 
 | Flock | birds turning together round nothing | birds, open sky |
 | Scaffold | a climbing frame inside two hoops | fairgrounds, building sites, play |
 | Ribcage | the spine and ribs of something very large | bones, wrecks, whales |
+
+**Five of them move**: Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
+and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
+wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
 
 | Membrane | What it is | Moves | Good for |
 |---|---|---|---|

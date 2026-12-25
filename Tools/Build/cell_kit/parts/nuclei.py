@@ -242,21 +242,19 @@ def desertrose():
 
 
 def peel():
-    """The rind of a fruit taken off in one ribbon, and a second ribbon wound the other way inside it."""
-    out = []
-    for R, turns, share, hand in ((0.985, 7, 0.34, 1), (0.58, 4, 0.24, -1)):
+    """The rind of a fruit taken off in one ribbon, and a second ribbon wound the other way inside it, slowly winding on."""
+    def ribbon(R, turns, share, hand):
         gap = math.pi / turns                                 # polar angle between one turn and the next
 
-        def rind(s, q, R=R, turns=turns, share=share, hand=hand, gap=gap):
+        def rind(s, q):
             c = 0.06 + (math.pi - 0.12) * s
             half = gap * share / 2 * min(1, math.sin(c) * 2.4 + 0.12)
             th = min(math.pi, max(0.0, c + q * half))
             a = hand * 2 * math.pi * turns * s
             return [R * math.sin(th) * math.cos(a), R * math.cos(th), R * math.sin(th) * math.sin(a)]
-        n = 34 * turns
-        out.append(M.sheet(rind, np.linspace(0, 1, n), (-1, -0.35, 0.35, 1), lambda s, q: 0.012 if abs(q) == 1 else 0.05 * R))
-    s = M.join(*out)
-    return s if M.volume(s) > 0 else s[:, ::-1]
+        s = M.sheet(rind, np.linspace(0, 1, 34 * turns), (-1, -0.35, 0.35, 1), lambda s, q: 0.012 if abs(q) == 1 else 0.05 * R)
+        return s if M.volume(s) > 0 else s[:, ::-1]
+    return ribbon(0.985, 7, 0.34, 1), [(None, (0, 1, 0), 9, ribbon(0.58, 4, 0.24, -1))]
 
 
 def meander():
@@ -321,13 +319,14 @@ def knot():
 
 
 def armillary():
-    """Rings within rings, each hung on two pivots from the one outside it and tipped its own way."""
-    out = []
+    """Rings within rings, each hung on two pivots from the one outside it, swinging there and carrying the rest."""
+    rings, axis = [], None
     F = np.eye(3)
     r = 0.985
     for k, tip in enumerate((0.0, 1.0, 1.25, 0.9, 1.3)):
         c, s = math.cos(tip), math.sin(tip)
         F = F @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]])   # tip about the pivots it hangs from
+        out = []
         a = np.arange(48) * 2 * math.pi / 48
         circle = np.column_stack([np.cos(a), np.sin(a), 0 * a]) * r
         out.append(M.place(M.tube(circle, 0.135, 0.045, up=lambda q: q, closed=True), F))
@@ -336,11 +335,14 @@ def armillary():
             out.append(M.place(M.strut(d * (r - 0.052), d * (r - 0.012), 0.022, 0.07, up=(0, 0, 1)), F))
         F = F @ np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])   # the next hangs a quarter turn round
         inner = r - 0.155
+        rings.append((axis, out))
+        axis = F[:, 0]
         if k < 4:
             for e in (1, -1):
                 out.append(M.place(M.spike((e * (r - 0.01), 0, 0), (e * (inner - 0.03), 0, 0), 0.045, 6, shoulder=0.6), F))
         r = inner
-    return M.join(*out)
+    return M.join(*rings[0][1]), [(k - 1 if k else None, ax, rate, M.join(*ring))
+                                  for k, ((ax, ring), rate) in enumerate(zip(rings[1:], (8, -13, 19, -27)))]
 
 
 def shattered():
@@ -430,27 +432,29 @@ def facing(s):
 
 
 def gears():
-    """Twelve toothed wheels, each turning its neighbours, every opposite pair on one shaft."""
-    out = []
-    a, h = math.sin(math.radians(27)), math.cos(math.radians(27))
-    for d in M.icosphere(0)[0]:
-        F = W.frame(d)
+    """Eight toothed wheels at a cube's corners, and eight more inside them. No three wheels there touch in a ring, so each
+    can turn its three neighbours for ever; opposite wheels share a shaft and rightly turn it the same way."""
+    teeth, shafts = 18, {}
+    for d in np.array([(x, y, z) for x in (1, -1) for y in (1, -1) for z in (1, -1)]) / math.sqrt(3):
+        sense = 1 if np.prod(d) > 0 else -1
+        near = d * (1, 1, -1)                                  # a neighbour: teeth of one kind of wheel point at it, gaps of the other
+        F = W.frame(d, near - d * (near @ d))
+        wheel, a, h = [], math.sqrt(1 / 3), math.sqrt(2 / 3)
         t = np.arange(36) * 2 * math.pi / 36
-        put = lambda s, F=F, d=d: M.place(s, F, d * h)
-        rim = np.column_stack([np.cos(t), np.sin(t), 0 * t]) * a
-        out.append(put(M.tube(rim, 0.085, 0.085, up=(0, 0, 1), closed=True)))
-        for b in np.arange(15) * 2 * math.pi / 15:             # teeth
+        wheel.append(M.tube(np.column_stack([np.cos(t), np.sin(t), 0 * t]) * (a - 0.10), 0.075, 0.085, up=(0, 0, 1), closed=True))
+        for k in range(teeth):
+            b = math.pi / 2 + (k + (0.5 if sense < 0 else 0)) * 2 * math.pi / teeth
             u = np.array([math.cos(b), math.sin(b), 0])
-            out.append(put(M.strut(u * a, u * (a + 0.115), 0.095, 0.085, up=(0, 0, 1), sides=4, pinch=0.8)))
+            wheel.append(M.strut(u * (a - 0.10), u * (a + 0.035), 0.095, 0.075, up=(0, 0, 1), sides=4, pinch=0.8))
         for b in t[::12] + 0.3:                                # three bowed spokes
             u, w = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
-            out.append(put(M.tube([u * a * s + w * 0.10 * math.sin(math.pi * s) for s in (0.1, 0.4, 0.7, 0.98)], 0.045, 0.05, up=(0, 0, 1))))
-        out.append(put(M.skin([M.loop(8, r) + np.array([0, 0, z]) for r, z in ((0.06, -0.06), (0.085, -0.04), (0.085, 0.04), (0.06, 0.07))])))
-    for d in M.icosphere(0)[0]:
-        out.append(M.strut(d * 0.13, d * h, 0.032, sides=5))
+            wheel.append(M.tube([u * (a - 0.1) * s + w * 0.10 * math.sin(math.pi * s) for s in (0.1, 0.4, 0.7, 0.98)], 0.045, 0.05, up=(0, 0, 1)))
+        wheel.append(M.skin([M.loop(8, r) + np.array([0, 0, z]) for r, z in ((0.06, -0.06), (0.085, -0.04), (0.085, 0.04), (0.06, 0.07))]))
+        soup = M.place(M.join(*wheel), F, d * h)
+        axis = d * sense
+        shafts.setdefault(tuple(np.round(axis, 6)), []).extend([soup, soup * 0.46, M.strut(d * 0.1, d * h, 0.032, sides=5)])
     v, t = M.icosphere(1)
-    out.append(v[t] * 0.15)
-    return M.join(*out)
+    return v[t] * 0.13, [(None, axis, 12, M.join(*parts)) for axis, parts in shafts.items()]
 
 
 def pierced(holes, half, R, thick, points=22):
@@ -468,11 +472,12 @@ def pierced(holes, half, R, thick, points=22):
 
 
 def puzzleball():
-    """A carver's puzzle ball: ball loose inside ball inside ball, cut from one piece through round holes."""
+    """A carver's puzzle ball: ball loose inside ball inside ball, cut from one piece through round holes, still rolling."""
     v = M.icosphere(0)[0]
     q = np.linalg.qr(np.array([[1, 0.4, 0.2], [0, 1, 0.5], [0.3, 0, 1]]))[0]
-    return M.join(pierced(v, math.radians(28.5), 0.96, 0.08), pierced(v @ q, math.radians(28), 0.60, 0.07),
-                  pierced(v @ q @ q, math.radians(26), 0.28, 0.05))
+    return pierced(v, math.radians(28.5), 0.96, 0.08), [
+        (None, W.unit(np.array([1.0, 2, 0.5])), 7, pierced(v @ q, math.radians(28), 0.60, 0.07)),
+        (None, W.unit(np.array([-1.0, 0.6, 2])), -11, pierced(v @ q @ q, math.radians(26), 0.28, 0.05))]
 
 
 def kusudama():
@@ -493,22 +498,22 @@ def kusudama():
 
 
 def turbine():
-    """Blades from pole to pole, each leaning on the air of the last, round a shaft."""
-    out, n = [], 9
+    """Blades from pole to pole, each leaning on the air of the last, turning round a shaft that stands still."""
+    out, blades, n = [], [], 9
     for k in range(n):
         def blade(s, q, k=k):
             th = math.radians(16 + 148 * s)
             r = 1.0 - 0.20 * (1 - q) * math.sin(math.pi * s) ** 0.6 - 0.02
             a = 2 * math.pi * k / n + 1.5 * (s - 0.5) + 0.20 * (1 - q) / 2
             return [r * math.sin(th) * math.cos(a), r * math.cos(th), r * math.sin(th) * math.sin(a)]
-        out.append(facing(M.sheet(blade, np.linspace(0, 1, 13), (-1, 0, 1), lambda s, q: 0.012 + 0.018 * (1 - abs(q)))))
+        blades.append(facing(M.sheet(blade, np.linspace(0, 1, 13), (-1, 0, 1), lambda s, q: 0.012 + 0.018 * (1 - abs(q)))))
     t = np.arange(28) * 2 * math.pi / 28
     for y, r, w in ((0.955, 0.27, 0.05), (0.80, 0.19, 0.035), (-0.955, 0.27, 0.05), (-0.80, 0.19, 0.035)):
         out.append(M.tube(np.column_stack([r * np.cos(t), 0 * t + y, r * np.sin(t)]), w, w * 1.4, up=(0, 1, 0), closed=True))
         for b in t[::7]:
             out.append(M.strut((0, y, 0), (r * math.cos(b), y, r * math.sin(b)), 0.03, up=(0, 1, 0)))
     out.append(M.tube([(0, y, 0) for y in (-0.995, -0.4, 0, 0.4, 0.995)], 0.07, sides=6, taper=lambda s: 1.3 - 0.8 * math.sin(math.pi * s)))
-    return M.join(*out)
+    return M.join(*out), [(None, (0, 1, 0), 14, M.join(*blades))]
 
 
 def suds():
@@ -607,8 +612,18 @@ def ribcage():
     return M.join(*out)
 
 
+def rest(make):
+    """A nucleus with working parts, as it stands before anything has turned."""
+    still, moving = make()
+    return M.join(still, *(part[3] for part in moving))
+
+
+# Those with working parts. Each function returns the still body and its parts, [(the part it hangs from or None, the axis
+# through the centre, degrees a second, triangles)]: NucleusMotion turns them in the game. A part stays inside the ball.
+MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine}
+
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
-          "Chromatin": chromatin, "DesertRose": desertrose, "Peel": peel, "Meander": meander,
-          "Basalt": basalt, "Knot": knot, "Armillary": armillary, "Shattered": shattered, "Rootball": rootball, "Cone": cone,
-          "Gears": gears, "PuzzleBall": puzzleball, "Kusudama": kusudama, "Turbine": turbine, "Suds": suds, "Flock": flock,
+          "Chromatin": chromatin, "DesertRose": desertrose, "Peel": lambda: rest(peel), "Meander": meander,
+          "Basalt": basalt, "Knot": knot, "Armillary": lambda: rest(armillary), "Shattered": shattered, "Rootball": rootball, "Cone": cone,
+          "Gears": lambda: rest(gears), "PuzzleBall": lambda: rest(puzzleball), "Kusudama": kusudama, "Turbine": lambda: rest(turbine), "Suds": suds, "Flock": flock,
           "Scaffold": scaffold, "Ribcage": ribcage}

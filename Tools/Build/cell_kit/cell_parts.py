@@ -95,7 +95,7 @@ ABOUT = {
     "Plumage": "the inside of a wing, feathers lifting in the air",
     "Petal": "a cupped petal", "Feather": "a piece of down", "Minnow": "a small fish", "Drop": "a falling drop",
     "Ash": "a curl of burnt paper", "Burr": "a hooked seed",
-    "Gears": "twelve toothed wheels turning one another",
+    "Gears": "toothed wheels in mesh, turning",
     "PuzzleBall": "a ball carved loose inside a ball, through round holes",
     "Kusudama": "folded paper, twelve blossoms back to back",
     "Turbine": "blades from pole to pole round a shaft",
@@ -179,8 +179,12 @@ def nucleus(name):
     """The nucleus as a unit ball."""
     if name not in _NUCLEUS:
         s = NU.NUCLEI[name]()
-        _NUCLEUS[name] = s / np.linalg.norm(s.reshape(-1, 3), axis=1).max()
+        _NUCLEUS[name] = s / reach(s)
     return _NUCLEUS[name]
+
+
+def reach(s):
+    return np.linalg.norm(s.reshape(-1, 3), axis=1).max()
 
 
 def paint(kind):
@@ -284,6 +288,42 @@ def solid_prefab(source, name, mesh, mat, scale):
     return t
 
 
+def moving_prefab(name, parts):
+    """A nucleus whose parts turn: the still body on the root, a child for each part, and NucleusMotion to turn them."""
+    t = solid_prefab("Assets/_Prefabs/Environment/Nucleus.prefab", f"Nucleus {name}", f"Nucleus {name} Mesh", "CellPartNucleus", NUCLEUS_RADIUS)
+    head, *docs = re.split(r"(?m)^(?=--- !u!)", t)
+    ids = lambda k: {slot: n + 10 * (k + 1) for slot, n in IDS.items()}
+    children = {None: [], **{k: [] for k in range(len(parts))}}
+    for k, (hangs, _axis, _rate, _soup) in enumerate(parts):
+        children[hangs].append(ids(k)["tr"])
+
+    def family(text, k):
+        kids = "".join(f"\n  - {{fileID: {c}}}" for c in children[k]) or " []"
+        text, n = re.subn(r"m_Children: \[\]", f"m_Children:{kids}", text)
+        if n != 1:
+            raise SystemExit("Nucleus.prefab changed: no empty m_Children")
+        return text
+    out = head + family("".join(docs), None).replace(
+        f"  - component: {{fileID: {IDS['b']}}}\n", f"  - component: {{fileID: {IDS['b']}}}\n  - component: {{fileID: {IDS['b'] + 1}}}\n")
+    for k, (hangs, _axis, _rate, _soup) in enumerate(parts):
+        piece = family("".join(docs), k)
+        for slot, new in ids(k).items():
+            piece = piece.replace(str(IDS[slot]), str(new))
+        for old, new in ((f"m_Name: Nucleus {name}\n", f"m_Name: Part {k + 1}\n"), (guid(f"Nucleus {name} Mesh"), guid(f"Nucleus {name} Part {k + 1} Mesh")),
+                         ("m_LocalScale: {x: %g, y: %g, z: %g}" % ((NUCLEUS_RADIUS,) * 3), "m_LocalScale: {x: 1, y: 1, z: 1}"),
+                         ("m_Father: {fileID: 0}", f"m_Father: {{fileID: {IDS['tr'] if hangs is None else ids(hangs)['tr']}}}")):
+            if piece.count(old) != 1:
+                raise SystemExit(f"Nucleus.prefab changed: {old!r} is there {piece.count(old)} times")
+            piece = piece.replace(old, new)
+        out += piece
+    rows = "".join("  - Piece: {fileID: %d}\n    Axis: {x: %.7g, y: %.7g, z: %.7g}\n    DegreesPerSecond: %g\n" % (ids(k)["tr"], *axis, rate)
+                   for k, (_hangs, axis, rate, _soup) in enumerate(parts))
+    return out + (f"--- !u!114 &{IDS['b'] + 1}\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {{fileID: 0}}\n"
+                  f"  m_PrefabInstance: {{fileID: 0}}\n  m_PrefabAsset: {{fileID: 0}}\n  m_GameObject: {{fileID: {IDS['go']}}}\n  m_Enabled: 1\n"
+                  f"  m_EditorHideFlags: 0\n  m_Script: {{fileID: 11500000, guid: {guid('script NucleusMotion')}, type: 3}}\n  m_Name: \n"
+                  f"  m_EditorClassIdentifier: \n  parts:\n{rows}")
+
+
 SIGNATURE = (("subdivisions", 3), ("radius", 1200), ("seed", 0), ("placementJitter", 0), ("radialJitter", 0),
              ("noiseFrequency", 0), ("noiseAmplitude", 0), ("pulseSpeed", 0), ("loopDuration", LOOP), ("bakeFps", FRAMES // LOOP))
 
@@ -357,7 +397,16 @@ def emit():
         add(SKYBOXES, f"Sky {name}", ".mat", SK.material(shared, name, sky))
     for kind in PAINT:
         add(MATERIALS, f"CellPart{kind}", ".mat", material(kind))
+    for name, make in NU.MOVING.items():
+        still, parts = make()
+        size = reach(NU.NUCLEI[name]())
+        add(MESHES, f"Nucleus {name} Mesh", ".asset", mesh_asset(f"Nucleus {name} Mesh", still / size, unit=True))
+        for k, part in enumerate(parts):
+            add(MESHES, f"Nucleus {name} Part {k + 1} Mesh", ".asset", mesh_asset(f"Nucleus {name} Part {k + 1} Mesh", part[3] / size))
+        add(PREFABS, f"Nucleus {name}", ".prefab", moving_prefab(name, parts), prefab_meta)
     for name in NU.NUCLEI:
+        if name in NU.MOVING:
+            continue
         add(MESHES, f"Nucleus {name} Mesh", ".asset", mesh_asset(f"Nucleus {name} Mesh", nucleus(name), unit=True))
         add(PREFABS, f"Nucleus {name}", ".prefab", solid_prefab("Assets/_Prefabs/Environment/Nucleus.prefab", f"Nucleus {name}",
             f"Nucleus {name} Mesh", "CellPartNucleus", NUCLEUS_RADIUS), prefab_meta)

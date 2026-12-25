@@ -41,6 +41,26 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn()
+        {
+            int seen = 0;
+            foreach (var prefab in Prefabs("Nucleus"))
+            {
+                if (!prefab.TryGetComponent(out NucleusMotion _)) continue;
+                foreach (var filter in prefab.GetComponentsInChildren<MeshFilter>())
+                {
+                    if (filter.transform == prefab.transform) continue;
+                    Assert.AreEqual(Vector3.zero, filter.transform.localPosition, $"{prefab.name}: a part turns about the centre");
+                    Assert.AreEqual(Vector3.one, filter.transform.localScale, prefab.name);
+                    foreach (Vector3 v in filter.sharedMesh.vertices)
+                        Assert.LessOrEqual(v.magnitude, 1.001f, $"{prefab.name}: {filter.name} would leave the control zone as it turns");
+                }
+                seen++;
+            }
+            Assert.GreaterOrEqual(seen, 5);
+        }
+
+        [Test]
         public void EveryMembranePlaysItsBakeAtTheSharedRadius()
         {
             int seen = 0;
