@@ -57,6 +57,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Failed: jittered nets (broken blocks), fat smooth trunks, cloud laid in rows (hoops; `fibonacci` points tilted by the slope read as cloud),
   leaves that curl toward their axis (they close into buds).
 - If size and team both come from `k % 3` the teams come out uneven. Take the size from `(k // 3) % 3`.
+- One flower or fruit opened round the core is the strongest forest subject of all, better than household objects (raspberry, bleeding heart, eucalyptus flower, columbine, nutmeg). Pick a silhouette nobody else has, and put the core where the plant has its own middle: the hollow, the cup, the throat, the nut.
+- Give a hollow shell a lining in a second team at about 0.92 of its size: a pale inside with a rim of the subject's colour, and the teams' volumes balance without heavy thinning.
+- An edge rod laid on a sheet's rim loses half its pieces to overlap and turns into dots. Push it 40 units clear of the edge.
+- Turn a ring of petals so that a gap, not a petal, faces the main camera.
 
 ## Landscapes
 
