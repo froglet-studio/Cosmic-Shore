@@ -192,6 +192,7 @@ def build(w):
     face(w)
     ears(w)
     grass(w)
+    B.first(w, "eye", "lash", "hem", "tusk", "vein")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1050))

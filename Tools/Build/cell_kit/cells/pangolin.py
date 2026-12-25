@@ -251,6 +251,7 @@ def build(w):
     head(w)
     supper(w)
     breath(w)
+    B.first(w, "eye", "ear")
     room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
     B.plots(w, W.LEDGE, 6, ('scale',), apart=95)
     A = W.TEAMS[0]

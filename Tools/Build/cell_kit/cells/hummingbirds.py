@@ -76,7 +76,7 @@ def bird(w, b):
             c, z, o2, x = body.frame(0.97)
             v = W.unit(z * math.cos(a_) + x * math.sin(a_) - o2 * 0.12)
             L = 190 - 9 * k
-            P = [c + v * L * q + o2 * 20 * math.sin(2 * q) for q in np.linspace(0.08, 1, 8)]
+            P = [c + v * L * q + o2 * 20 * math.sin(2 * q) for q in np.linspace(0.24, 1, 7)]
             P = [p for p in P if np.linalg.norm(p) < 1150]
             if len(P) > 2:
                 w.rod(P, 34, 5, 27, lambda q, n, k=k: W.BLUE if q >= n - 2 else W.TEAMS[(t + k) % 3], normal=o2, taper=lambda q: 0.55 + 0.45 * q)
@@ -219,6 +219,7 @@ def build(w):
         bird(w, b)
         wake(w, b)
     pollen(w)
+    B.first(w, "eye", "tail")
     B.plots(w, W.BED, 12, ('leaf',), apart=95)
     B.plots(w, W.CLIMB, 6, ('leaf',), apart=95)
     a, b, c = W.TEAMS
