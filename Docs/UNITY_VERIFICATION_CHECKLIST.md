@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Once a Year to The Soft Landing (2026-12-25, `claude/forest-cells-31`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{templebell,pram,parachute}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Once a Year: in low beneath the rim, up round the core and out where the bronze has cracked, then along the log that strikes it.
+- [ ] The Perambulator: in over the quilt, round behind the core under the pleats, out by the missing board and through a wheel.
+- [ ] The Soft Landing: in between two cords, up round the core into the silk, and out by the vent or a torn panel.
+
 ## 🔴 Four forests, The Snowman to Nine Reeds (2026-12-25, `claude/forest-cells-30`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{snowman,moongate,armchair,ninereeds}.py`.
