@@ -148,6 +148,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A mark on the core goes in the floor itself**: patches laid on top clipped each other and came out as loose squares. Colour the floor's own panes
   inside the shape and raise them by 14, and the patch is whole.
 - **Tangled strands must lie down**: spaghetti wound over the core hid it. Flattened below the rim of the bowl, it is a nest with the core in the middle.
+- **Things stuck on the core make a clear outline** (It Started Quite Small, 2026-12-25): stand them round the core's edge as seen from the main view, turned
+  to face the pilot. The same things scattered over the core, facing up, could not be read at all.
+- **A globe is the cheapest core with a meaning** (Eyes in the Back of Her Head): colour the floor's own panes by a rule for land and sea.
+- **Writing needs something plain behind it**: chalk against the open sky was lost in the glare. On the wall, in strokes 34 wide, it reads.
+- **When one team's volume is too large, thin its edges first**: `write` refused the snowball cell until its cyan rims went from 15 thick to 11.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.

@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Was Number Sixty-Four, Nobody Mentioned the Cat, Eyes in the Back of Her Head and It Started Quite Small (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Number Sixty-Four** (a house, just after the wrecking ball): fly out through the hole past the foreman, and back in. Is there room between the flying bricks?
+2. **Nobody Mentioned the Cat** (a museum at night): thread the beams to the diamond, then follow the rope up through the dome. Can you see the beams in time?
+3. **Eyes in the Back of Her Head** (a schoolroom): fly round the globe among the paper darts. Does the core read as a globe, and Miss as facing both ways?
+4. **It Started Quite Small** (a snowball): fly round it past the moose, the skis and the man who is waving, then down to the house. Do they read at speed?
+
 ## 🔴 The Other End of It, It Was Going In, He Went the Other Way and Twice a Day and Three on Saturdays (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
