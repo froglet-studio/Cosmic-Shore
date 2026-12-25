@@ -135,6 +135,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   the middle, and the rooms are the low spaces between the floors, open to the sky all the way round.
 - **Springs are pillars you can see through**: a coil of 36 prisms from floor to roof, nipped at the waist, with thirty of them to weave between.
 - **Move the ribbon behind the people** (Nothing Up My Sleeve): a long streamer at 640 crossed in front of everything; at 790 it framed it.
+- **Put a face on the core** (A Little off the Top, 2026-12-25): two ringed eyes, brows, a nose, a mouth and ears make it a head at any distance, and hair on
+  one side only tells the whole story. The core was also the yolk (Send in the Soldiers) and the mirror ball (Holding the Coats).
+- **Hang eyes and mouths clear of the head**: a ring laid at a round head's own radius clips it and is dropped without a word. At the radius plus
+  a fifth it stays, and it throws a better outline. Put a hat's brim above the eyes, or it hides them from every pilot who flies higher.
+- **Light on a wall is a patch of coloured panes**, with a few thin dashes from the lamp to its edge. No beam needs to be solid.
+- **Two people and one thing between them** tell a story from across a room. A crowd does not.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.

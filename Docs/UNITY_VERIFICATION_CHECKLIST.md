@@ -1754,6 +1754,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 What Is Worse, It Says Newt, Send in the Soldiers, A Little off the Top, Holding the Coats and Not the Orange One (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is Worse** (inside a bitten apple): fly out through the bite and look back at the worm. Is the face outside easy to read?
+2. **It Says Newt** (inside a cauldron): find the newt from the first start. Fly down under the soup to the fire.
+3. **Send in the Soldiers** (inside a boiled egg): fly round the rim past the six soldiers. Is the yolk easy to tell from the plain core?
+4. **A Little off the Top** (a barber's shop): fly down through a barber's pole. Does the core read as a head?
+5. **Holding the Coats** (a dance hall): fly low over the lit floor between the dancers. Does the cell run smoothly, with about 5,000 prisms?
+6. **Not the Orange One** (inside a bomb): follow one wire all the way from the clock to the open hatch.
+
 ## 🔴 She Felt It and Nothing Up My Sleeve (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
