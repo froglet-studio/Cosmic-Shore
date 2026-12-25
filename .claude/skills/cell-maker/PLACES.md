@@ -152,6 +152,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   to face the pilot. The same things scattered over the core, facing up, could not be read at all.
 - **Give the core one thing that sticks out and it becomes somebody** (The Good Earring, Could You Take Your Hat Off, Nobody Touch Anything, 2026-12-25):
   ears, a brim, or horns change its outline, and that is read long before any marking on it.
+- **A small round thing seen from close by must be solid** (One More Ladle, 2026-12-25): stones made as shells of small panes looked hollow as soon as
+  panes clipped each other. Three slabs of four prisms, each turned an eighth of a turn on the one below, make a rock, lose nothing and cost 12.
+- **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
+  knots, 46 shorter than the gap, loses none.
+- **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.
+- **Stripes on the core want to be narrow**: with six panels round the beach ball only one colour showed at a time; with twelve there are always two.
 - **A picture on a wall can be pixels**: 28 by 16 panes drew a monster holding a tram, legible from across the hall. Write it as rows of letters.
 - **Inside a loop, never write `w = Big(w, c, k)`**: each pass is larger than the last. Two thirds of the shirts in the suitcase fell outside the
   cell. Keep the cell under another name. `write` named the part that was lost, which is how it was found.

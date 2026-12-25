@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Tide Is at Twenty Past, One More Ladle, Somebody Has Had the Hazelnut and Called It (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Tide Is at Twenty Past** (a sandcastle): fly in with the sea through the gate, round the beach ball, and down inside a tower. Do the towers read as turned out of a bucket?
+2. **One More Ladle** (a sauna): fly through the steam over the stones, then out past the moose. Do the stones look hot and solid?
+3. **Somebody Has Had the Hazelnut** (a box of chocolates): fly between the chocolates and up to the hand. Can you tell which one was tried and put back?
+4. **Called It** (the pocket of a pool table): start on the cloth, dive past the black into the net, and come out through a mesh. Can you read the eight? Is the mesh wide enough?
+
 ## 🔴 Could You Take Your Hat Off, Anything to Declare, Nobody Touch Anything and The Good Earring (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
