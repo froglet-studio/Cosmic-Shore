@@ -360,6 +360,10 @@ Lessons from the pictures so far:
   metal's colour. A wall that is itself a crowd (Plumage, Ripples) hides flowers the same way; Veins does not.
 - **A manufactured thing is one colour and white.** A carousel's canvas, a snow globe's base or a thread's beads in all three teams is confetti;
   in one team with pale stripes it is recognised at once, and the next ride along takes the next team.
+- **`bodies.first(w, "eye", "tooth", ...)`**, called once after the subject is built and before `plots`, moves small parts to the front of the
+  list, so the hide gives way to them. Parts fanned from one root (feathers, toes) still crush each other: start each a little way out.
+- **A ring of moments is a flip book.** One Throw sets twelve stages of one movement round the core, so the pilot's own flight plays it.
+  Give each stage the same seat and size, and change one thing.
 - **One field over the whole world gives a cell a story that can be flown**: a fright that has shut half the leaves, one bearing every fan
   stands on, one wind.
 - **`cell.py muddle` only points.** Three Downs scores worst of all and is right: a step there is one pilot's floor and another's wall, and the
