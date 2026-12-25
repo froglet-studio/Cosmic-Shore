@@ -521,7 +521,10 @@ def taken(m):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
     for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
         _ref, other, text = line.split(":", 2)
-        if other != path and text.split("=", 1)[1].strip().strip("'\"").lower() == m.NAME.lower():
+        name = text.split("=", 1)[1].strip()[1:-1]
+        if other == path and name != m.NAME and not os.environ.get("CELL_RENAME"):
+            return f"bleeding-edge has {name} under the KEY {m.KEY}: take another KEY, or set CELL_RENAME=1 if this is that cell renamed"
+        if other != path and name.lower() == m.NAME.lower():
             return f"bleeding-edge's {other} is already called {m.NAME}"
     return ""
 

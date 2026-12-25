@@ -2416,6 +2416,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Clutch (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, The Clutch.
+
+1. Spiral up a ribbed dome, then drop into a barrel whose lid is off. Can your vessel turn round inside it?
+2. Weave through the beads on threads. Are the threads easy enough to see before you hit them?
+3. Find the caterpillar. Does it read as one, halfway out of its egg?
+
 ## 🔴 Cell kit: Chalk Wheels, One Throw, and one colour to a thing in three older cells (Garrett, 2026-12-24)
 
 Not opened in Unity. Open Menu_Main, the Toy Box, the Cell Selector.
