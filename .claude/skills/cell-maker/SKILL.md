@@ -486,6 +486,7 @@ Lessons from the pictures so far:
 - **Froth is round bowls with a rim, not plates on balls.** Bubbles made of scattered plates were rubble; the same number laid as bowls (three hoops of one count, narrowing to an open foot, a pale ring at the lip) read as froth at once, and the core shines through every foot (Come a Little Closer). Straight rays standing out of them gave the best `richness` of any small-world cell: view 18, bare 3, three 53, close 9.
 - **When a crown is haze, draw locks and not needles.** Windbent's thousands of single needles needed a team to a tree to be seen at all. Seven flat locks to a shelf, seven shelves to a tree,
   each lock one long rod with a ragged end, took fewer prisms, let bark, needles and heath have a team each, and showed the wind at a glance.
+- **Let the hazard and the gate be the same thing at two moments.** Every open noose is a hoop to fly, and beside it the same noose has gone off round a worm's neck: the pair explains the cell with no words (One Size Fits All). Push threads off the large body with a few rounds of repel and smooth, not by hand.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
