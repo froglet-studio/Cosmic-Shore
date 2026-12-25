@@ -85,7 +85,7 @@ def bridge(w, k):
         L = math.tau * R / m
         for s in (-1, 1):
             w.plate(at(t, R, s * 19), d, go, (35, 7, L * 0.93), team)
-            w.plate(at(t, R - 6, s * (HALF - 1)), ax, go, (20, 6, L * 0.93), W.BLUE if i % 2 else rope)   # the edge beam the hangers hold
+            w.plate(at(t, R - 6, s * (HALF - 1)), ax, go, (20, 6, L * 0.93), rope)   # the edge beam the hangers hold
         if i % 11 == 4:
             w.sow(at(t, R + 5, 0), d, W.BED)
         if i % 13 == 6:
@@ -140,7 +140,7 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
 FLORA = [
-    {"species": "Kelp", "element": "Mass", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
+    {"species": "GiantKelp", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},
     {"species": "TubeWorm", "element": "Charge", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.8},
     {"species": "SeaPen", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
 ]

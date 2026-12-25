@@ -14188,6 +14188,13 @@ Arches.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
 <<<<<<< HEAD
+**Bridges, dishes, lights and a coat** (2026-12-25), four cells:
+
+- **Great Spans**: three suspension bridges, each closed into a ring right round the world, one road over another above a rolling sea.
+- **The Array**: twelve radio dishes that all lean toward one star, with the wave closing in on each as rings to fly down.
+- **The Ballroom**: ten lit chandeliers let down on chains, open up the middle, over an inlaid floor with dancers.
+- **Undone**: a plaid coat round the whole core with its zip half down, teeth locked behind the slider and the cloth fallen open ahead of it.
+
 **A station, a town, a harbour and a camp** (2026-12-24), four cells:
 
 - **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.

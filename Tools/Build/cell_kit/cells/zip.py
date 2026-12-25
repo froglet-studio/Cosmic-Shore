@@ -68,7 +68,7 @@ def coat(w):
                 t = START + dt * (i + 0.5)
                 lane = int((t - START) * 7.0)                    # plaid: a stripe along crossing a stripe over
                 wide, high = lane % 4 == 1, j % 5 == 2
-                team = W.TEAMS[2] if wide and high else W.TEAMS[1] if wide or high else W.TEAMS[0] if (lane + j) % 2 else W.BLUE
+                team = W.TEAMS[2] if wide and high else W.TEAMS[1] if wide or high else W.TEAMS[0]
                 if (lane % 4 == 3 and j % 5 == 4):
                     continue                                     # a dropped stitch, to look in by
                 p, n, _a = tile(w, t, x, dt, dx, 6, team)
@@ -185,7 +185,7 @@ def eye(t, b, r, t2, b2, r2, fov=86):
 
 
 SHOTS = {
-    "whole": {"azimuth": 30, "elevation": 26, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 118, "elevation": 34, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
     "slider": eye(SLIDE - 0.42, 0.16, 1010, SLIDE, 0.0, 830),
     "locked": eye(1.2, 0.05, 880, 1.8, 0.0, 800),
     "open": eye(SLIDE + 0.75, 0.0, 1060, SLIDE + 0.25, 0.0, 760, 92),

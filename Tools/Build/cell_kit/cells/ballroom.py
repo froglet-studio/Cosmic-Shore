@@ -100,28 +100,28 @@ def floor(w):
 
 
 def dancers(w):
-    """Couples going round under the lights: a skirt spun wide, a waist, and a tall partner."""
+    """Couples going round under the lights, tall as houses: a skirt spun wide, a waist, a raised arm, and a partner in another colour."""
     w.part = "dancer"
-    n = 0
     for k, c in enumerate(SPOTS):
         a, b = W.tangent_pair(c)
-        for q in range(3):
-            e = math.tau * (q + 0.21 * k) / 3
-            d = W.unit(c + 0.30 * (a * math.cos(e) + b * math.sin(e)))
+        for q in range(2):
+            e = math.tau * (q / 2 + 0.13 * k)
+            d = W.unit(c + 0.40 * (a * math.cos(e) + b * math.sin(e)))
             u, v = W.tangent_pair(d)
-            team = W.TEAMS[(k + q) % 3]
-            for j, (r, z) in enumerate(((33, 12), (24, 32), (14, 52))):
-                m = (9, 7, 5)[j]
+            team, other = W.TEAMS[(k + q + 1) % 3], W.TEAMS[(k + q + 2) % 3]
+            at = lambda x, z: d * (462 + z) + u * x
+            for j, (r, z) in enumerate(((58, 16), (46, 44), (32, 72), (18, 98))):
+                m = (12, 10, 8, 6)[j]
                 for i in range(m):
-                    o = u * math.cos(math.tau * i / m + 0.3 * j) + v * math.sin(math.tau * i / m + 0.3 * j)
-                    w.plate(d * (462 + z) + o * r, W.unit(o + 0.45 * d), d - 0.45 * o, (2 * r * math.tan(math.pi / m) * 0.90, 4, 20), team if i % 2 else W.BLUE)
-            w.plate(d * 538, u, d, (12, 10, 28), team)
-            w.plate(d * 562, u, d, (13, 13, 14), W.BLUE)
-            p = u * 52
-            w.plate(d * 492 + p, u, d, (16, 13, 56), W.TEAMS[(k + q + 1) % 3])
-            w.plate(d * 543 + p, u, d, (24, 14, 40), W.TEAMS[(k + q + 1) % 3])
-            w.plate(d * 574 + p, u, d, (14, 14, 15), W.BLUE)
-            n += 1
+                    o = u * math.cos(math.tau * i / m + 0.25 * j) + v * math.sin(math.tau * i / m + 0.25 * j)
+                    w.plate(at(0, z) + o * r, W.unit(o + 0.45 * d), d - 0.45 * o, (2 * r * math.tan(math.pi / m) * 0.90, 5, 28), W.BLUE if j == 1 else team)
+            w.plate(at(0, 130), u, d, (22, 16, 30), team)
+            w.plate(at(0, 162), u, d, (20, 20, 22), W.BLUE)
+            for z, wide, tall in ((36, 20, 66), (102, 32, 56), (149, 40, 30)):
+                w.plate(at(92, z), u, d, (wide, 20, tall), other)
+            w.plate(at(92, 180), u, d, (20, 20, 22), W.BLUE)
+            w.plate(at(46, 146) + v * 22, d, u, (8, 8, 62), other)
+            w.rod([at(8, 146) - v * 18, at(46, 176) - v * 34, at(84, 158) - v * 18], 8, 8, 40, team)
 
 
 def build(w):

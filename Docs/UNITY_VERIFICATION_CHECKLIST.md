@@ -2168,6 +2168,16 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Great Spans, The Array, The Ballroom and Undone (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Bridges, dishes, lights and a coat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Great Spans**: fly one road from tower to tower. Is there room under the cross beams at full speed?
+2. **The Array**: fly down the rings into a dish. Can a vessel turn out again between the feed and the bowl?
+3. **The Ballroom**: rise through the middle of a chandelier. Is the way up clear?
+4. **Undone**: go in by the open zip and round under the coat. Is it too dark in there to steer?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "A station, a town, a harbour and a camp". Never run in Unity. Toy Box, Cell Selector.
@@ -2177,6 +2187,7 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
 4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
 5. Frame rate in each with the plants grown.
+
 ## 🔴 Eight landscapes with their missing parts back (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
