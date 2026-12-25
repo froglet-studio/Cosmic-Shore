@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Opposites Attract, Drawing Wheels and Drop In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Magnets, drawing wheels and a skate park". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Opposites Attract**: follow a line from one magnet to another. Is there a way through the crowd of lines close to a pole?
+2. **Drawing Wheels**: ride one line from the pen for a few petals. Can it be followed at speed?
+3. **Drop In**: swing from wall to wall down the pipe, then shoot a tube. Does the largest vessel fit the tube?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Event Horizon, Strike! and Penitentes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A black hole, a strike and snow blades". Never run in Unity. Toy Box, Cell Selector.

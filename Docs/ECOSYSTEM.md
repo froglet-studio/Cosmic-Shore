@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Magnets, drawing wheels and a skate park** (2026-12-25), three cells:
+
+- **Opposites Attract**: five bar magnets round a core that is a magnet too, with iron filings along the lines of pull between them, walked step by step from north to south.
+- **Drawing Wheels**: toothed wheels that roll inside toothed rings and leave flowers in the air, each flower one unbroken line.
+- **Drop In**: one half pipe right round the world, a bowl at each end, eight tubes between them, and six skateboards in the air.
+
 **A black hole, a strike and snow blades** (2026-12-25), three cells:
 
 - **Event Horizon**: a black hole with a bright disc, a halo of bent light standing over it, a jet from each pole, and a star being drawn out into a thread.
