@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, No Obligation to Back by Dark (2026-12-25, `claude/forest-cells-36`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{woodenhorse,onewish,rucksack}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] No Obligation: up the ladder and in at the hatch, round the core past the ribs, out where the planks have sprung, then up the neck.
+- [ ] One Wish Left: in under the lid, once round the core, out by the spout, then up through the smoke.
+- [ ] Back by Dark: in under the flap, down round the core along the lining, and out where the seam has gone.
+
 ## 🔴 Three forests, Hold the Line to Everyone Has a Go (2026-12-25, `claude/forest-cells-35`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{phonebox,birdie,swordstone}.py`.
