@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Side Two Cell Config
   m_EditorClassIdentifier:
   CellName: Side Two
-  Description: A gramophone with the core for its label. The song is the wobble in the walls of the groove. Fly in at the great flowered horn, down its throat to the needle, drop into the record and race the groove from rim to middle. It has another song underneath.
+  Description: A record with the core for its label. The song is the wobble in the walls of the groove. Go in at the weight behind the post, down the hollow arm to the needle, drop into the record and ride one long groove from the rim to the middle. The other side has another song.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -28,11 +28,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 10000
-    RestlessExit: 9800
-    FrenzyEnter: 16700
-    FrenzyExit: 16100
-    RestlessEnterVolume: 37364200
-    RestlessExitVolume: 37361000
-    FrenzyEnterVolume: 37411600
-    FrenzyExitVolume: 37402000
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 26737200
+    RestlessExitVolume: 26734000
+    FrenzyEnterVolume: 26784600
+    FrenzyExitVolume: 26775000

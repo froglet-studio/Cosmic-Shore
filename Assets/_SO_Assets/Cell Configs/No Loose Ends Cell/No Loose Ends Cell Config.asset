@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
-  m_Name: One Long Line Cell Config
+  m_Name: No Loose Ends Cell Config
   m_EditorClassIdentifier:
-  CellName: One Long Line
+  CellName: No Loose Ends
   Description: A sea urchin's larva, a glass easel smaller than a grain of rice. One band of beating hairs runs up and down all eight arms and never ends. Ride it the whole way, up an arm, round the tip, down, dip and up again, or drop between the arms and thread the ladders inside.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
@@ -23,8 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: df1b1630e9e49c8cc55624715d7550cb, type: 2}
-  EnvironmentPrefab: {fileID: 5270000000000103, guid: 304ead89cdd665e2e529fc6b7d03ddbe, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c41cfdfde86ce313e1d7a422cb0f1070, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9738db80996861730fe93c9e33fc5ee, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:

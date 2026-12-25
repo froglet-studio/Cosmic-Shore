@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: One Long Line Cell Spawn Profile
+  m_Name: No Loose Ends Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,10 +19,10 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: 535e290dc85d254a8586aabeac9cca46, type: 2}
-  - {fileID: 11400000, guid: ca0a9084318bab850efa9933e28f051e, type: 2}
-  - {fileID: 11400000, guid: d5149536d3a3dc30b3beee9e00ae7564, type: 2}
-  - {fileID: 11400000, guid: 7d4fdb7be5c7e1b68ef0188bb896ac1a, type: 2}
+  - {fileID: 11400000, guid: 7e45b6ba82985ccd21cfcfe8bcfaf6a6, type: 2}
+  - {fileID: 11400000, guid: 022bd884d93b4d05069dfdc5d7e1bee2, type: 2}
+  - {fileID: 11400000, guid: 165bf2e8dde87fd88fcfb0e72d9fa005, type: 2}
+  - {fileID: 11400000, guid: bbc6ee0c17ed0cf6f6687cd58967cd11, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1

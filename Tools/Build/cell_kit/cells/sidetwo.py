@@ -1,4 +1,4 @@
-"""A gramophone, a long way into side two, with the core for the label the record turns on.
+"""A record, a long way into side two, with the core for the label it turns on and the needle down.
 
 The song is the wobble in the walls. Somebody sang into a horn, the horn shook a needle, and the needle cut one groove from the rim to the middle that
 sways as the voice did. To hear it, do the same again backwards. The other side has another song.
@@ -14,7 +14,7 @@ import world as W
 KEY = "sidetwo"
 SEED = 911
 NAME = "Side Two"
-DESCRIPTION = "A gramophone with the core for its label. The song is the wobble in the walls of the groove. Fly in at the great flowered horn, down its throat to the needle, drop into the record and race the groove from rim to middle. It has another song underneath."
+DESCRIPTION = "A record with the core for its label. The song is the wobble in the walls of the groove. Go in at the weight behind the post, down the hollow arm to the needle, drop into the record and ride one long groove from the rim to the middle. The other side has another song."
 ORIGIN = {
     "maker": "a voice, a horn to catch it, and something soft enough to take a scratch and hard enough to keep it",
     "today": "sound here comes and goes, and marks nothing",
@@ -89,9 +89,12 @@ def record(w):
             w.plate(go(at(a, 446 + 33 * q, 0)), go(UP), go(at(a + math.pi / 2, 1, 0)), (29, 26, math.tau * (446 + 33 * q) / m * 0.93), W.TEAMS[2] if q else W.TEAMS[0])
 
 
+PIVOT = ARM + 1.08
+
+
 def pipe(s):
-    """Down the middle of the horn, from the sound box (0) over the top of the core to the mouth (1)."""
-    K = np.array([at(ARM, 770, 232), at(ARM, 868, 420), at(ARM, 790, 650), at(ARM, 520, 772), at(ARM, 180, 770), at(ARM + math.pi, 150, 742), at(ARM + math.pi, 440, 770)])
+    """Down the middle of the arm, from the head (0) in a slow S over the grooves to the post outside the rim (1)."""
+    K = np.array([at(ARM, 770, 132), at(ARM + 0.10, 838, 168), at(ARM + 0.34, 800, 214), at(ARM + 0.62, 800, 232), at(ARM + 0.86, 930, 226), at(PIVOT, 1062, 214)])
     x = s * (len(K) - 1)
     i = min(int(x), len(K) - 2)
     u = x - i
@@ -100,89 +103,96 @@ def pipe(s):
 
 
 def bore(s):
-    return 62 + 66 * s ** 1.6 + 212 * s ** 7.5
+    return 58 + 10 * s
 
 
-def horn(w):
-    """A morning glory in brass: eight petals, a pale seam down every join, and a rolled rim cut in scallops."""
-    S = [0.0]
-    while S[-1] < 1:                                                     # rows of even length, however fast it flares
-        s = S[-1]
-        d = 0.002
-        slant = np.linalg.norm(pipe(min(1, s + d)) - pipe(min(1, s + d) - d)) / d
-        S.append(s + 37 / math.hypot(slant, (bore(s + d) - bore(s)) / d))
-    S = [s for s in S if s <= 1]
-    x = None
-    for i in range(len(S) - 1):
-        s = (S[i] + S[i + 1]) / 2
+def arm(w):
+    """A tube of twelve staves, wide enough to fly down, with a pale stave along the top and a collar every so often."""
+    n, m = 26, 12
+    for i in range(n):
+        s = (i + 0.5) / n
         c = pipe(s)
-        t = W.unit(pipe(min(1, s + 0.004)) - pipe(max(0, s - 0.004)))
-        x = W.unit(np.cross(at(ARM + math.pi / 2, 1, 0), t)) if x is None else W.unit(x - t * (x @ t))
-        y = np.cross(t, x)
-        r = bore(s)
-        dr = (bore(S[i + 1]) - bore(S[i]))
-        dl = np.linalg.norm(pipe(S[i + 1]) - pipe(S[i]))
-        L = math.hypot(dr, dl)
-        m = 16 * max(1, int(round(math.tau * r / 16 / 33)))
+        t = pipe((i + 1) / n) - pipe(i / n)
+        long = np.linalg.norm(t)
+        t = t / long
+        y = W.unit(UP - t * (UP @ t))
+        x = np.cross(y, t)
+        collar = i in (3, 11, 19)
         for j in range(m):
-            e = math.tau * (j + 0.5) / m
-            petal = abs(math.cos(4 * e))
-            if s > 0.965 and petal < 0.42:                               # the scallops
-                continue
-            k = r * (1 + 0.075 * petal * s ** 3)
-            d = x * math.cos(e) + y * math.sin(e)
-            p = c + d * k
-            if not 424 < np.linalg.norm(p) < 1150:
-                continue
-            seam = j % (m // 8) == 0
-            w.part = "horn"
-            w.plate(go(p), go(d * dl - t * dr), go(t * dl + d * dr), (math.tau * k / m * 0.92, 15 if seam else 10, L * 0.93), W.BLUE if seam else W.TEAMS[2])
+            e = math.tau * j / m
+            d = y * math.cos(e) + x * math.sin(e)
+            r = bore(s) + (11 if collar else 0)
+            w.part = "collar" if collar else "arm"
+            w.plate(go(c + d * r), go(d), go(t), (math.tau * r / m * 0.9, 24 if collar else 20, long * 0.93), W.BLUE if j == 0 or collar else W.TEAMS[2])
 
 
-def box(w):
-    """The sound box: a drum on edge, its thin skin still shaking, a pillar of a needle under it, and the point down in the groove."""
-    c = pipe(0.0) - UP * 8
-    f = at(ARM + math.pi / 2, 1, 0)                                      # the drum's axle
-    o = at(ARM, 1, 0)
-    for side in (1, -1):
-        for i in range(4):
-            r = 22 + 23 * i
-            m = max(6, int(math.tau * r / 25))
-            for j in range(m):
-                e = math.tau * (j + 0.5 * (i % 2)) / m
-                d = o * math.cos(e) + UP * math.sin(e)
-                if r > 40 and math.sin(e) > 0.35:                        # the way through from the horn's throat
-                    continue
-                w.part = "drum"
-                w.plate(go(c + d * r + f * side * (44 - 3 * (i % 2))), go(f * side), go(d), (math.tau * r / m * 0.9, 8, 21), W.TEAMS[0])
-    for j in range(22):
-        e = math.tau * j / 22
-        if math.sin(e) > 0.35:
-            continue
-        d = o * math.cos(e) + UP * math.sin(e)
-        w.part = "drum"
-        w.plate(go(c + d * 108), go(d), go(np.cross(d, f)), (100, 15, 28), W.TEAMS[0])
-    tip = at(ARM, 770, 18)
-    top = c - UP * 112
+def head(w):
+    """The head at the end of the arm: an open box, broad at the back and narrow at the nose, a finger lift, and the needle down in the groove."""
+    c = pipe(0.0)
+    t = W.unit(pipe(0.0) - pipe(0.03))
+    t = W.unit(t - UP * (t @ UP))
+    x = np.cross(UP, t)
+    for i in range(4):
+        half = 70 - 9 * i
+        q = c + t * (20 + 38 * i)
+        for side in (1, -1):
+            for k in range(2):
+                w.part = "head"
+                w.plate(go(q + x * side * half + UP * (22 - 40 * k)), go(x * side), go(t), (37, 14, 35), W.TEAMS[0])
+        for k in range(3):
+            w.part = "head"
+            w.plate(go(q + UP * 52 + x * half * (k - 1) * 0.62), go(UP), go(t), (half * 0.57, 14, 35), W.TEAMS[0])
     for i in range(5):
-        s = (i + 0.5) / 5
+        w.part = "lift"
+        w.plate(go(c + t * 96 + x * (84 + 21 * i) + UP * (48 + 2.6 * i * i)), go(UP - x * 0.25 * i), go(x + UP * 0.25 * i), (24, 8, 20), W.TEAMS[0])
+    tip = at(ARM, 770, 18) + t * 60
+    top = c + t * 60 - UP * 42
+    for i in range(3):
+        s = (i + 0.5) / 3
         for j in range(4):
             e = math.tau * j / 4 + math.pi / 4
-            d = o * math.cos(e) + f * math.sin(e)
+            d = x * math.cos(e) + t * math.sin(e)
             w.part = "needle"
-            w.plate(go(top + (tip - top) * s + d * (13 * (1 - s) + 3)), go(d), go(UP), (17 * (1 - s) + 4, 6, np.linalg.norm(tip - top) / 5 * 0.9), W.TEAMS[0])
+            w.plate(go(top + (tip - top) * s + d * (15 * (1 - s) + 3)), go(d), go(UP), (19 * (1 - s) + 5, 7, np.linalg.norm(tip - top) / 3 * 0.9), W.TEAMS[0])
+
+
+def post(w):
+    """What the arm swings on: a turned post beyond the rim, and the weight behind that lets the needle press no harder than a leaf."""
+    o = at(PIVOT, 1, 0)
+    f = at(PIVOT + math.pi / 2, 1, 0)
+    for i in range(9):
+        h = -210 + 42 * i
+        r = 44 + 22 * abs(math.cos(i * 0.9)) + (16 if i == 0 else 0)
+        for j in range(12):
+            e = math.tau * (j + 0.5 * (i % 2)) / 12
+            d = o * math.cos(e) + f * math.sin(e)
+            w.part = "post"
+            w.plate(go(at(PIVOT, 1096, h) + d * min(r, 52)), go(d), go(UP), (math.tau * min(r, 52) / 12 * 0.9, 14, 38), W.TEAMS[0])
+    back = at(PIVOT + 0.115, 1030, 222)
+    t = W.unit(at(PIVOT + 0.16, 1010, 222) - pipe(0.97))
+    y = W.unit(UP - t * (UP @ t))
+    x = np.cross(y, t)
+    for i in range(3):
+        for j in range(16):
+            e = math.tau * (j + 0.5 * (i % 2)) / 16
+            d = y * math.cos(e) + x * math.sin(e)
+            p = back + t * (24 + 44 * i) + d * 96
+            if np.linalg.norm(p) < 1140:
+                w.part = "weight"
+                w.plate(go(p), go(d), go(t), (34, 34, 40), W.TEAMS[2])
 
 
 def build(w):
     record(w)
-    horn(w)
-    box(w)
+    arm(w)
+    head(w)
+    post(w)
     for k in range(20):
         a = math.tau * k / 20 + 0.2
         t = (2.5 if k % 2 else 4.5) - 0.0
         face = 1 if k % 4 < 2 else -1
         w.sow(go(at(a, OUT - WIDE * (int(t) + (a * face / math.tau) % 1), face * 58)), go(UP * face), (W.BED, W.LEDGE, W.CLIMB, W.WATER)[k // 2 % 4])
-    land.first(w, "needle", "drum", "horn", "label", "crest", "thread", "wall")
+    land.first(w, "needle", "lift", "head", "collar", "arm", "weight", "post", "label", "crest", "thread", "wall")
     room.open_starts(w)
 
 
@@ -191,10 +201,10 @@ def eye(p, q, fov=92, up=UP):
 
 
 SHOTS = {
-    "whole": eye(at(ARM - 1.75, 1010, 560), at(ARM - 1.75, 0, 190), 112),
+    "whole": eye(at(ARM + 0.2, 830, 760), at(ARM + 0.75, 330, 0), 112),
     "groove": eye(at(2.3, OUT - WIDE * 2.86, 62), at(2.75, OUT - WIDE * 2.94, 30), 104),
-    "needle": eye(at(ARM - 0.42, 860, 170), at(ARM, 770, 130), 84),
-    "mouth": eye(at(ARM + math.pi, 890, 700), pipe(0.8), 100),
+    "needle": eye(at(ARM - 0.36, 900, 210), at(ARM + 0.06, 770, 110), 88),
+    "arm": eye(at(ARM + 0.25, 640, 470), at(ARM + 0.62, 860, 170), 104),
     "under": eye(at(ARM - 1.2, 940, -560), at(ARM - 1.2, 100, 0), 106),
 }
 PARTS = {"nucleus": "Meander", "membrane": "Strata", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}

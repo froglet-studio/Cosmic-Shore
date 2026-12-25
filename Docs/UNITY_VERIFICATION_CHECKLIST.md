@@ -2436,16 +2436,23 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
-## 🔴 Cell kit: Miles Downwind, No Way Back, Everything It Found and One Drop of Rain, and 32 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: No Loose Ends, Side Two and Mended (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **No Loose Ends**: ride the band of hairs up an arm, round the tip and down again, all the way round the larva. Can you hold the line at the tips?
+2. **Side Two**: go in at the weight behind the post, fly the hollow arm down to the needle, then ride the groove to the label. Is the arm wide enough?
+3. **Mended**: follow one gold seam from the foot to the rim, then slip out through the gap where the three loose pieces float. Does it read as a bowl?
+
+## 🔴 Cell kit: Miles Downwind, Everything It Found and One Drop of Rain, and 32 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
 1. **Miles Downwind**: run the groove of an antenna from the moth's brow to its tip. Is the comb open enough to fly between its teeth?
-2. **No Way Back**: spiral in between the two decks of the disc, shoot the arch, and leave up the jet. Does it read as a black hole from the start?
-3. **Everything It Found**: go in at the narrow end, fly the whole tube round the core and come out over the larva's shoulder. Is there room there?
-4. **One Drop of Rain**: run the arcade between the legs, slip into the bag through a tear, and go up through the hole at the top. Does a ship fit?
-5. **Under the Lilies, The Coppice** (reworked): do the pads and the woven hurdles look whole?
-6. **Redwoods, Kapok, Nurse Logs, Castle, Silk Trees, Hogweed, Window Leaves** and 25 more (recoloured, no form changed): can you tell bark from leaf,
+2. **Everything It Found**: go in at the narrow end, fly the whole tube round the core and come out over the larva's shoulder. Is there room there?
+3. **One Drop of Rain**: run the arcade between the legs, slip into the bag through a tear, and go up through the hole at the top. Does a ship fit?
+4. **Under the Lilies, The Coppice** (reworked): do the pads and the woven hurdles look whole?
+5. **Redwoods, Kapok, Nurse Logs, Castle, Silk Trees, Hogweed, Window Leaves** and 25 more (recoloured, no form changed): can you tell bark from leaf,
    and wall from roof, from across the cell?
 
 ## 🔴 Cell kit: Held Note, One Way Out, Two Winds, By One Candle and Light Bones, parts put back in 27 cells, and five cells coloured by what a thing is (Garrett, 2026-12-25)

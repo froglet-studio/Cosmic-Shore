@@ -11,9 +11,9 @@ import land
 import room
 import world as W
 
-KEY = "onelongline"
+KEY = "looseends"
 SEED = 907
-NAME = "One Long Line"
+NAME = "No Loose Ends"
 DESCRIPTION = "A sea urchin's larva, a glass easel smaller than a grain of rice. One band of beating hairs runs up and down all eight arms and never ends. Ride it the whole way, up an arm, round the tip, down, dip and up again, or drop between the arms and thread the ladders inside."
 ORIGIN = {
     "maker": "an egg that has weeks to drift before it can settle, and must catch its food on the way",

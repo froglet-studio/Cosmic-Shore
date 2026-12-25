@@ -23,6 +23,8 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 **First `python3 Tools/Build/cell_kit/cell.py names`** (under a minute): every cell on bleeding-edge and in the open pull requests, a line each.
 Several people make cells at once, and four were made twice in one day by looking at the trunk alone.
+Run it again each time, just before the first line of a new cell: never read a saved copy. A black hole was drawn twice within half an hour from a copy
+an hour old. The later one is dropped, unless the two can be made plainly different (a gramophone became a record player: same core, no shared shape).
 
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
@@ -381,8 +383,8 @@ Lessons from the pictures so far:
   before, 58 after, in the Cabbage Patch).
 - **`wood.sheet(w, f, us, vs, dom, skip)` lays any surface as one grid**, so nothing in it overlaps: a bract, a sail, a torn banner, a bowl. `skip` leaves out
   the windows and doors. Prefer it to scattering plates over a curve.
-- **Let the subject wear the core.** The core is the brightest thing in every cell, so ask what it could BE before asking what goes round it: a black
-  hole with its disc (No Way Back), the spores in an earthstar's bag (One Drop of Rain). Leave two or three windows so it shows.
+- **Let the subject wear the core.** The core is the brightest thing in every cell, so ask what it could BE before asking what goes round it: a record's
+  label (Side Two), the spores in an earthstar's bag (One Drop of Rain). Leave two or three windows so it shows.
 - **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,
   size and lay, so the ride through it changes every few seconds.
 - **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
