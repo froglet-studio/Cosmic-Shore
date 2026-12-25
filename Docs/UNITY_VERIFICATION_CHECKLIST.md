@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 One odd idea each: Houseleek, Moonwort, Hydnora, ParachuteFlower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Houseleek**: is the crystal easy to see down inside the rosette, and do the three chicks sit on the ground rather than in it?
+2. **Moonwort**: from across a cell, do the fans still read as separate half-moons?
+3. **Hydnora**: can a small vessel pass between the lobes to the crystal, and do the bristles feel like a warning rather than a wall?
+4. **ParachuteFlower**: can you fly between the posts, under the umbrella, without touching the fringe?
+
 ## 🔴 For a hand lens: Salvinia, Clubmoss (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
