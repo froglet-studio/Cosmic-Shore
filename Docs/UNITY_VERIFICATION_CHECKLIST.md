@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Did You Shut the Window, Mostly Gaps and Every Room Is the Middle One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A sandstorm, an asteroid belt and a four-dimensional solid". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Did You Shut the Window**: go along the foot of the wall, up over the top and down into the dim part behind. Does it read as one storm rather than as separate balls?
+2. **Mostly Gaps**: fly a whole lap down one of the lanes, then cut across through the rocks. Is there enough to pass close to?
+3. **Every Room Is the Middle One**: follow one coloured ring of rooms from door to door until it leaves through the wall. Can you tell which door comes next?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Cut Off Twice a Day, Not the One I Wanted and Somebody Left a Light On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Tidal islands, gumball machines and streetlamps". Never run in Unity. Toy Box, Cell Selector.

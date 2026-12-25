@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A sandstorm, an asteroid belt and a four-dimensional solid** (2026-12-25), three cells:
+
+- **Did You Shut the Window**: a wall of dust made of billows heaped on one another, right round the world, rolling over a village of flat roofs, bent palms, loose shutters and people running, with long lines of flying sand behind it.
+- **Mostly Gaps**: an asteroid belt in four rings with clear lanes between them, marked with broken lines, five great rocks, three of them claimed by miners and one with a small moon, and a cratered core.
+- **Every Room Is the Middle One**: the 120-cell, the regular solid of four dimensions with a hundred and twenty rooms, thrown into three dimensions so that its edges become arcs, with six of its twelve rings of rooms in team colours and a frame hung in every door between two rooms of a coloured ring.
+
 **Tidal islands, gumball machines and streetlamps** (2026-12-25), three cells:
 
 - **Cut Off Twice a Day**: nine terraced islands on wet sand with the tide out, with castles, chapels and lights on top, cobbled roads between them marked with poles, huts on stilts, rock pools and the sea coming back along its channels.
