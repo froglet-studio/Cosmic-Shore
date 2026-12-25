@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Who Was That, All Right, One More Row, and Let Go Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An avalanche, a hoop of bubble wrap and twelve trapezes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was That**: Fly round just in front of the cloud with the skiers, then up to the summit.
+2. **All Right, One More Row**: Fly low along a row of bubbles, over and under, and find the finger.
+3. **Let Go Now**: Go in between the ropes of one trapeze and out into the gap where the flyers are.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Lovely Up Here, Start Again from One, and Ten Paces from the Dead Tree (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Sun above the clouds, counting sheep and a treasure map". Never run in Unity. Toy Box, Cell Selector.

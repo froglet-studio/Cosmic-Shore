@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**An avalanche, a hoop of bubble wrap and twelve trapezes** (2026-12-25), three cells:
+
+- **Who Was That**: The core is a snowy mountain with somebody on the summit who has just sneezed. The rings of the sneeze are still going out, and all round the mountain the snow has let go and is rolling down in one great cloud, with skiers in front of it and pine trees going under.
+- **All Right, One More Row**: A hoop of bubble wrap with hundreds of bubbles facing in, each as big as a house. A finger is pressing one, a wandering trail has been popped, and some people are jumping on them. The core is the old china that came in it.
+- **Let Go Now**: Twelve trapezes hang from a great ring round the core, each drawn at every point of its swing like the spokes of a fan. People are turning over in the air between them, and the core is the safety net with two people in it.
+
 **Sun above the clouds, counting sheep and a treasure map** (2026-12-25), three cells:
 
 - **It Is Lovely Up Here**: It is raining on a small town on the core, under a complete lid of cloud, and ten tall buildings go up through it to roofs with deckchairs and parasols in the sun. One or two people have taken a boat out on the cloud, and somebody is watering the flowers over the edge.
