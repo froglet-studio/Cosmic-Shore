@@ -14447,6 +14447,13 @@ And five more:
 
 What the five ask for that the game does not have: a hunter that comes on only while nobody is looking, a cell that is dark until something in it calls, a creature that plays with a loose crystal and never eats it, one that scoops a crystal up and drops it when startled, and one that takes up a core that is being fought over and is slow to put it down.
 
+And two more:
+
+- **The Answer**: a wolf howls beside the core as if it were the moon. The call goes over the world in rings, and three more wolves answer from the far ridges.
+- **Fifty Times Its Weight**: an ant has picked up the core and is carrying it home, with a line of leaf carriers behind it round the wall.
+
+They ask for a call that carries across a cell and turns others of a kind towards it, and for a core that can be carried, very slowly.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
