@@ -437,7 +437,45 @@ named in at least one round):
   drawn. A spoonbill's spoon lies flat, and both judges named it at sure 5. Pick the relative whose sign lies in the plane.
 - **Put the skin on the outline people know.** The bison had skin only on an inner ridge, so it had a waist and "looked like an insect". The same skin moved out to the ragged
   edge of the mantle, and the ornament across the face taken away, took it from sure 3 to sure 4.
+- **A stripe is two edges with skin between, on a bare body.** The zebra's bars as closed loops over a skinned barrel tangled with the skin's own lines, and one judge saw a cow. The same
+  bars as webbed pairs, with the barrel's skin taken away, were a zebra to both (4 and 4).
+- **When the second guess is the same twice, draw that one.** A blotched fire salamander was a gecko or a Gila monster in two rounds, and both judges' second guess was a giant
+  salamander. Drawn as that (shovel face, frill, fin, no blotches) it was named by both at sure 4.
 - **Name what the judges name.** Two fresh judges called the boar a warthog, for its mane and tasselled tail. They were right, so the name changed and the body did not.
+- **One feature told the judge: keep it in every draft.** The first new Tern was named for its long bill. Shortening the bill in the next draft made it a barn swallow to both judges, and putting it
+  back made it a tern to both. Write down what each judge said "told" them, and do not touch it while you fix the rest.
+- **A long bill goes ahead of the heart only up to a quarter of the body.** For a kingfisher or a pterosaur, seat the heart INSIDE the bill and start the head behind it: the bill reads as twice as long.
+- **Rings beside a face read as a folded neck.** A kingfisher's cheek patches drawn as loops were "a heron's neck" to one judge. Fill the head as one solid shape with one small lamp in it.
+- **What cannot roll to one side rolls to both.** A chameleon's tail split into two mirrored spirals and was still named at sure 5 by both; the turret eyes and mitten feet carried it.
+- **But a crest that stands up from ONE side cannot be spread to two.** A hoopoe's fan, opened to both sides, was a ruff: six
+  judges over three drafts, and one named it; the rest said peacock, crowned pigeon and harpy eagle. Ask first whether the giveaway lies in the
+  plane you see from above. If it stands up out of that plane (a crest, a dorsal sail, a cockscomb), choose another animal.
+- **A ring beside a face is a horn; a filled disc is a lobe that hears.** The mouse's open C read as a ram's horn until a second
+  ring and a web closed it. Then both judges were at 5.
+- **Whatever hangs beside a head must be thinner than the limbs and touch the cheek**, or it is a third pair of limbs (the musk
+  ox's first horns). Taper it from the boss to a point, and let only the tip leave the face.
+- **A comb must lie in the plane you see.** Barbs with `dir: "tangent"` stand up out of a flat body and vanish from above; `dir: [0, 0, 1]` on a
+  feeler that runs sideways gave the moth and the mosquito their feathers, and both judges read them first.
+- **The crystal can be the eye.** A fish drawn from the side has one eye and the body law wants two halves alike: a ring round the crystal is both.
+- **When both judges give the same other name, take it.** A caterpillar was drawn three times and never named first. The third draft
+  (ringed body, stub feet, two thick feelers) was called a velvet worm by both judges, so it was finished as one and named by two new ones.
+- **Small hooks are one bent wire, not two.** Two hooks on each of eighteen feet as separate limbs put Mass 2,000 vertices over the bar;
+  one wire bent into a fork, and a crease on every other fold, brought it under and read better.
+- **A coat of spines is a saw-toothed wire, and its `step` must be about half a spine.** With a long step the corners are smoothed away and a
+  hedgehog is a tortoise. Three rows (hem, middle, spine line) fill the back; a bare middle reads as a shell.
+- **Pick animals people already see from above.** Earwig, weevil, longhorn beetle and silverfish were each named by both judges on the first draft
+  (4 or 5 sure of 5). The kangaroo and the ostrich, which people know from the side, were named too, but at 2 or 3. Insects are the cheapest good creatures.
+- **A bird's species is in its proportions, so change those first.** The siskin was a swallow to both judges while its tail was forked, an owl to one while
+  its head was wide and blunt, and a finch to both once the tail was straight with a small notch, the head no wider than half the body and the bill a clear cone.
+  Judge a bird among other birds (`blind.py --only siskin,barnowl,starling`): alone, any bird passes as "a bird".
+- **Before you redraw an old sketch, look its name up in `author_spawn_matrix_roster.py`.** Locust and Lurker were already two swarm fauna, so the redrawn
+  sketches became DesertLocust and Trapdoor. `sync.py run` drops the old form and fits the new one by itself; change the name in `lab_export.py` and `curation.py` too.
+- **An insect limb is one thin closed outline out and back, joined to the body at BOTH ends** (`K.leg`), with one bent
+  wire for its two hooks. Left open at the root it is a loose hair.
+- **To give a face a long part in front, put the crystal half way along that part** and move the whole body back: the weevil's drill, the ostrich's
+  neck. The lead law then costs nothing.
+- **A shapeless animal can't be drawn here.** The body law wants two halves alike, and a mirrored blob is an inkblot: neither judge could name
+  an amoeba drawn as one flowing outline with a nucleus and its meals inside. Pick single cells with an outline of their own (paramecium, rotifer).
 - **A bristled Charge form goes over the mesh bar first.** `bare` every small loop (lamps, nose, lobes, toes, scales): barbs on them are never seen and cost up to 900 vertices.
 - **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
 - **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.
