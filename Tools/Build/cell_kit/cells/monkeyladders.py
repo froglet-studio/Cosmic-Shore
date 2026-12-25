@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -128,6 +129,8 @@ def build(w):
             cable(w, coil, 11, 2, dom, j)
         else:
             ladder(w, coil, 46, 8, dom, dom, j)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[1], step=W.TEAMS[0], rim=W.TEAMS[0], cable=W.TEAMS[2], leaf=W.TEAMS[2])
 
 
 F = T.spread(N, 719, jitter=0.4)

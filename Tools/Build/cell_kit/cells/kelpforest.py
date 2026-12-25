@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -92,6 +93,8 @@ def build(w):
         o = T.round_about(d, k)
         z = 13 + 11 * ((k * 0.618) % 1)
         w.plate(d * (T.FLOOR - 7 + 1.35 * z), W.unit(d + o * 0.25), T.round_about(d, k * 1.7), (z * 1.5, z, z * 1.9), W.TEAMS[k % 3] if k % 3 else W.BLUE)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, blade=W.TEAMS[0], rope=W.TEAMS[1], stone=W.TEAMS[2], holdfast=W.TEAMS[2])
 
 
 A = PLANTS[int(np.argmin(np.abs(PLANTS @ AXIS)))]

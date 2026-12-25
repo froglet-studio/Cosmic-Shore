@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 
 KEY = "rainyday"
@@ -178,6 +179,7 @@ def build(w):
     umbrellas(w)
     ground(w)
     rain(w)
+    land.first(w, "tip")
 
 
 def under(n, out, z, tz, e=0.3, fov=96):

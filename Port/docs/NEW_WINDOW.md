@@ -6,8 +6,11 @@ engine plays one level, silent, and the window around it holds everything else. 
 `--page focus:theater|duet|reel`. The rest of the launcher stays one click away (**All pages**).
 
 Amoebius opens here (Shombith, 2026-12-22): with no page named, and for `--page play`, which is what the Froglet Hub's
-Play button sends. The classic pages still open first for another page by name, a link, `--auto`, a docs screenshot, and
-the first start on a PC (`LauncherApp.OpensNewWindow`).
+Play button sends. So does a level's or the whole game's link (`amoebius://play/MODE`, `amoebius://start`) whose game
+has to be built first, because the build is over a day old or another commit's: the view shows the build's steps and then
+the link's level, with sound (2026-12-25; a link whose game is ready still starts it with no Amoebius window). The classic
+pages still open first for another page by name, a refused link, `--auto`, a docs screenshot, and the first start on a PC
+(`LauncherApp.OpensNewWindow`).
 
 ## What the person sees
 

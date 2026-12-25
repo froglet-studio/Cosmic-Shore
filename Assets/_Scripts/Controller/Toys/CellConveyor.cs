@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
+using CosmicShore.Core;
 using CosmicShore.Game;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
@@ -381,8 +382,42 @@ namespace CosmicShore.Gameplay
             if ((arkPosition - record.Centre).sqrMagnitude > clear * clear) record.RetireQueued = true;
         }
 
+        // The world whose sky is showing and how far in the camera is, so the sky is only asked for when that changes.
+        Material _sky;
+        float _skyArrival;
+
+        /// <summary>
+        /// The sky of the world the CAMERA is in (<c>CellConfigDataSO.Sky</c>): the scene's own in the open water between
+        /// worlds and in a world that names none. A traversal cell never sets it itself (<see cref="Cell.IsSatellite"/>),
+        /// because three stand at once and only here is it known which one is being flown.
+        /// </summary>
+        void TickSky()
+        {
+            if (!_cam) _cam = Camera.main;
+            if (!_cam) return;
+
+            Vector3 eye = _cam.transform.position;
+            Material sky = null;
+            float arrival = 0f;
+            for (int i = 0; i < _cells.Count; i++)
+            {
+                var record = _cells[i];
+                if (!record.Cell || !record.Config || !record.Config.Sky) continue;
+                float into = SkyPassage.Arrival(Vector3.Distance(eye, record.Centre), record.Cell.MembraneRadius, Spacing * 0.5f);
+                if (into <= arrival) continue;
+                sky = record.Config.Sky;
+                arrival = into;
+            }
+
+            if (sky == _sky && Mathf.Approximately(arrival, _skyArrival)) return;
+            _sky = sky;
+            _skyArrival = arrival;
+            PlatformRenderApplier.ShowSkyPassage(this, sky, arrival);
+        }
+
         void Update()
         {
+            TickSky();
             if (IsDraining) return;
             for (int i = 0; i < _cells.Count; i++)
             {
@@ -898,6 +933,7 @@ namespace CosmicShore.Gameplay
                 if (record.Runtime) Destroy(record.Runtime);
             }
             _cells.Clear();
+            if (_sky && !sceneClosing) PlatformRenderApplier.ShowSkyPassage(null, null, 0f);
 
             // Anything a cancelled drain orphaned. Not a scene-unload concern (that sweeps
             // everything anyway) - it is the toybox root being torn down while the scene lives.

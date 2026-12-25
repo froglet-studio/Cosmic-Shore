@@ -30,6 +30,13 @@ namespace CosmicShore.Core
         static Material s_cellSky;
         static Object s_cellSkyOwner;
 
+        /// <summary>The sky of the world a corridor is flying into, how far in the camera is (0 to 1), the corridor that
+        /// asked, and the one material the way there is drawn with.</summary>
+        static Material s_passageSky;
+        static float s_passageArrival;
+        static Object s_passageOwner;
+        static Material s_passageDrawn;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
@@ -37,6 +44,10 @@ namespace CosmicShore.Core
             s_drawnSky = null;
             s_cellSky = null;
             s_cellSkyOwner = null;
+            s_passageSky = null;
+            s_passageArrival = 0f;
+            s_passageOwner = null;
+            s_passageDrawn = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -68,6 +79,31 @@ namespace CosmicShore.Core
             ApplySkybox();
         }
 
+        /// <summary>
+        /// Draw the sky <paramref name="arrival"/> of the way (0 to 1) from the scene's to <paramref name="sky"/>: a
+        /// voyage flying into a world (<see cref="SkyPassage"/>). Ask again only when the arrival changes. A null sky or
+        /// no arrival gives the scene's back, as does destroying <paramref name="corridor"/>. A cut outranks it, as it
+        /// does <see cref="ShowCellSky"/>.
+        /// </summary>
+        public static void ShowSkyPassage(Object corridor, Material sky, float arrival)
+        {
+            if (sky && sky != s_passageSky) WorldColorTrace.Paint(sky);
+            s_passageSky = sky;
+            s_passageArrival = sky ? Mathf.Clamp01(arrival) : 0f;
+            s_passageOwner = corridor;
+            ApplySkybox();
+        }
+
+        static Material PassageFrom(Material scene)
+        {
+            if (!s_passageOwner || !s_passageSky || s_passageArrival <= 0f) return scene;
+            if (!scene || s_passageArrival >= 1f || scene == s_passageSky) return s_passageSky;
+            if (!s_passageDrawn)
+                s_passageDrawn = new Material(scene) { name = "Sky Passage", hideFlags = HideFlags.DontSave };
+            SkyPassage.Blend(s_passageDrawn, scene, s_passageSky, s_passageArrival);
+            return s_passageDrawn;
+        }
+
         /// <summary>Draw the active scene's sky, its replacement when a cut in force has one, or the flown world's own.</summary>
         public static void ApplySkybox()
         {
@@ -82,7 +118,7 @@ namespace CosmicShore.Core
 
             var replacement = GraphicsCuts.SkyboxReplacementFor(authored);
             var own = s_cellSkyOwner ? s_cellSky : null;
-            var wanted = replacement ? replacement : own ? own : authored;
+            var wanted = replacement ? replacement : PassageFrom(own ? own : authored);
             if (wanted != current) RenderSettings.skybox = wanted;
 
             s_authoredSky = authored;

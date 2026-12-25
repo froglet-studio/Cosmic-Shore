@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -96,6 +97,8 @@ def palm(w, k):
 def build(w):
     for k in range(N):
         palm(w, k)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, blade=W.TEAMS[0], stalk=W.TEAMS[2], trunk=W.TEAMS[1], root=W.TEAMS[1], flower=W.TEAMS[1])
 
 
 D0, G0 = spot(4)
