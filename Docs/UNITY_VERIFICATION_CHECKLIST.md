@@ -2036,6 +2036,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Anthurium**: do the hearts read as hearts from the front, and does the spike stand clear of its heart?
+3. **Lavender** (the heaviest here): plant ten. Do they hold the frame rate?
+4. **WaterHyacinth**: sow it on a flat floor. Its roots hang below its foot: do they sink into the floor in a way that looks wrong?
+
 ## 🔴 Five plants of one plain shape: Tulip, DesertRose, Mistletoe, Banksia, PassionFlower (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/still_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.

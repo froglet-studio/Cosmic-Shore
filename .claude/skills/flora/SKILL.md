@@ -701,6 +701,10 @@ Each of these was wrong in the first picture and right after the change named.
   desert rose's bottle on the first drawing. Fifteen flowers at 8 units on its five arms were rubble; three at 16 units on three arms were flowers.
 * **A ball of twigs needs its last twigs countable.** Mistletoe forked three times had 72 ends and was static; forked twice, with leaves two
   thirds longer, it shows its forks, its paired leaves and its berries. Turn each fork a quarter turn from the last so the ball fills on every side.
+* **`f.plate(at, NORMAL, GO, (wide, thick, long))`: the second argument is the plate's face, not its width.** Hearts, pods and petals given the
+  sideways direction stood on edge and looked like fins with gaps. If a leaf is a row of slats in the first picture, check this before its shape.
+* **Look the name up before drawing.** Search `author_spawn_matrix_roster.py` for the plant and its other names. A second Fiddlehead was drawn, overwrote the
+  first one's files and passed every check; `author_figure_flora_assets.py` now refuses a name that another tool made.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
