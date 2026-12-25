@@ -2384,6 +2384,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6041dc672f5f1e8b93c6fc30d5e752b, type: 2}
     - {fileID: 11400000, guid: 1caa43c21f007a33d0f50a56dbbed9ca, type: 2}
     - {fileID: 11400000, guid: a6fb12a17e78d4aefd9790dc4b2a59b2, type: 2}
+  - Name: Pitaya
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8fa1c0aea3599bb018b6936435967f8b, type: 2}
+    - {fileID: 11400000, guid: 255f95741ad7bbf66e0d32ff48b36c1f, type: 2}
+    - {fileID: 11400000, guid: 7e6ec7e77441491a7b3015058d267ceb, type: 2}
+    - {fileID: 11400000, guid: 1e6fa3ccc643203c36fdbad43d66b459, type: 2}
+  - Name: SeaHolly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8d6119eb05ac5617666061e9545022b4, type: 2}
+    - {fileID: 11400000, guid: b005102705395ea340d2544b328a6ac8, type: 2}
+    - {fileID: 11400000, guid: e16028eb6e6890b62e3e3e419a1c7a8b, type: 2}
+    - {fileID: 11400000, guid: dc211962e2c5a05db2bdfd28edeb21d7, type: 2}
+  - Name: Birch
+    ElementConfigs:
+    - {fileID: 11400000, guid: 54cb47b0222c049bf9847d2bb988b39d, type: 2}
+    - {fileID: 11400000, guid: 4f90bb4916082516ad1af377e5519994, type: 2}
+    - {fileID: 11400000, guid: 446285e74dd090873b7c7f59432ede14, type: 2}
+    - {fileID: 11400000, guid: c19ed84d1f48729c3ad92b4a01e2afeb, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3211,6 +3229,12 @@ MonoBehaviour:
     Description: "A flower with a pouch for a lip and a ribbon at each side. Somebody small lost a shoe. Each element is its own plant."
   - Species: Bladderwrack
     Description: "Flat straps that fork, and fork again, held up by bubbles in pairs. Every one of them wants to be popped. Each element is its own plant."
+  - Species: Pitaya
+    Description: "A fountain of three-edged stems with fruit that looks as though it is on fire. It isn't. It tastes of almost nothing. Each element is its own plant."
+  - Species: SeaHolly
+    Description: "A spiny cone in a stiff ruff, dressed for a portrait. Do not adjust its collar. Each element is its own plant."
+  - Species: Birch
+    Description: "Slim pale trunks with dark bands, and boughs so fine that they trail. Every scar looks a little like an eye. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

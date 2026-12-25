@@ -727,6 +727,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Lay the part that names it first, or beside the rest.** `finish` drops a prism that overlaps an earlier one. Bladderwrack's bubbles, drawn on its straps after the straps,
   were all gone without a word; read the `parts` count the drawing prints. Set on the edges of the strap they stayed.
 * **Fan flat fronds wide and draw three.** Four upright fans of forked straps stood as the walls of a box; three leaning out at about 40 degrees were a seaweed.
+* **One broad blade with three points beats three narrow blades.** A sea holly's ruff of eighteen thin blades was a sunflower's blur at 845 prisms; eight broad blades, each ending in
+  three separate points, were a ruff at 559. Give a band of bark the same care: shorten the drum under it, or the band overlaps and is dropped.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.

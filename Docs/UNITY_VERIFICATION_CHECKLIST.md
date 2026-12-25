@@ -2044,6 +2044,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Three plants with an outline: Pitaya, SeaHolly, Birch (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Pitaya**: do the hanging stems clear the ground with their fruit on, and can you fly under the arch?
+2. **SeaHolly**: does each cone sit in a clear flat ruff, without the ruffs of two heads crossing?
+3. **Birch**: do the dark bands show on the trunks, and do the fine boughs hold up at a distance?
+
 ## 🔴 Four odd-habit plants: Bottlebrush, Cannonball, LadySlipper, Bladderwrack (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
