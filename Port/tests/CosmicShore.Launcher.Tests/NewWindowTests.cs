@@ -37,7 +37,12 @@ public class NewWindowTests
         Assert.False(LauncherApp.OpensNewWindow(Args(), firstRun: true));
         Assert.False(LauncherApp.OpensNewWindow(Args(shot: "a.png"), firstRun: false));
         Assert.False(LauncherApp.OpensNewWindow(Args(auto: "update"), firstRun: false));
-        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://play/Joust"), firstRun: false));
+        // a link gets here when its game has to be built first (Program.StartDirect plays the others with no window)
+        Assert.True(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://play/Joust"), firstRun: false));
+        Assert.True(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://start"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://start"), firstRun: true));
+        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://play/Joust?i=9"), firstRun: false));   // refused: PLAY says why
+        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://warm?port=5000&owner=1"), firstRun: false));
         Assert.False(LauncherApp.OpensNewWindow(Args(tour: 0), firstRun: false));
     }
 

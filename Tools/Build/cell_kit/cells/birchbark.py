@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -96,6 +97,8 @@ def build(w):
         g = T.round_about(c, k * 2.1)
         scroll(w, c * (560 + 90 * (k % 4)), W.unit(g + c * 0.35), c, 72, 190, W.TEAMS[(k + 1) % 3], k + 60)
         w.sow(c * (T.FLOOR + 2), c, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, scroll=W.TEAMS[2], loose=W.TEAMS[0], trunk=W.TEAMS[1], crown=W.TEAMS[0], ribbon=W.TEAMS[0])
 
 
 D0 = TREES[3]

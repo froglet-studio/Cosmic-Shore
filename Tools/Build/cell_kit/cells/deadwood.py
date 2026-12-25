@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -106,6 +107,8 @@ def build(w):
             lean = W.unit(b) + T.round_about(c, k * 1.3) * 0.55
             w.plate(b, lean, np.cross(lean, o), (46 - 2 * i, 9, 58), W.TEAMS[(k + i // 3) % 3] if i % 4 else W.BLUE)
         w.sow(c * (T.FLOOR + 26), c, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, bare=W.TEAMS[2], antler=W.TEAMS[2], living=W.TEAMS[0], bough=W.TEAMS[0], stone=W.TEAMS[1], root=W.TEAMS[1], **{"scale leaf": W.TEAMS[0]})
 
 
 D0 = TREES[2]

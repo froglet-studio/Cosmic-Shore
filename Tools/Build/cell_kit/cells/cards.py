@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "cards"
@@ -58,7 +59,7 @@ def house(w, i):
         n = storeys - s
         rows = 3 if s == 0 else 2 if s < 3 else 1
         h = base + FLOOR * s
-        team = W.TEAMS[(i + s) % 3]
+        team = W.TEAMS[i % 3]                                    # one pack to a house, and its floors laid face down in white
         for r in range(rows):
             y = (r - (rows - 1) / 2) * (CARD[0] + 5)
             for k in range(n):
@@ -69,13 +70,13 @@ def house(w, i):
                     card(w, d * (h + FLOOR / 2 - 4) + a * (x + sd * (CARD[1] / 2 * math.sin(LEAN) + 4)) + b * y, out, up, team, pips=1 + (k + s + r) % 4)
             for k in range(n - 1):
                 x = (k - (n - 2) / 2) * WIDE
-                card(w, d * (h + FLOOR - 4) + a * x + b * y, d, a, W.TEAMS[(i + s + 1) % 3], (CARD[0], WIDE * 0.95), 0)
+                card(w, d * (h + FLOOR - 4) + a * x + b * y, d, a, W.BLUE, (CARD[0], WIDE * 0.95), 0)
                 if s in (1, 2) and k == 0 and r == 0:
                     w.sow(d * (h + FLOOR + 1) + a * x + b * y, d, W.CLIMB if s == 1 else W.LEDGE)
     top = d * (base + FLOOR * storeys + 26)
     for k in range(4):                                           # the last card of all, on its corner: an ace
         g = math.tau * k / 4 + math.pi / 4
-        w.plate(top + (d * math.sin(g) + a * math.cos(g)) * 17, b, d, (21, 6, 21), W.TEAMS[(i + 2) % 3])
+        w.plate(top + (d * math.sin(g) + a * math.cos(g)) * 17, b, d, (21, 6, 21), W.BLUE)
     return base + FLOOR * storeys
 
 
@@ -124,7 +125,7 @@ def fans(w):
         for k in range(9):
             g = (k - 4) * 0.235
             o = u * math.cos(g) + v * math.sin(g)
-            card(w, c + o * 66 - u * 48 + n * (k - 4) * 7.5, n, o, W.TEAMS[(laid + k // 3) % 3], (58, 92), 1 if k % 2 else 0)
+            card(w, c + o * 66 - u * 48 + n * (k - 4) * 7.5, n, o, W.TEAMS[laid % 3] if k % 2 else W.BLUE, (58, 92), 1 if k % 2 else 0)
         w.sow(c - u * 60, -u, W.BASKET)
         room.see()
         laid += 1
@@ -143,10 +144,21 @@ def table(w):
             q = np.cross(d, o)
             c = W.unit(d * 460 + o * 47) * 456
             up = W.unit(c)
-            w.plate(c, W.unit(up + q * 0.30), o, (32, 5, 50), W.TEAMS[(i + k % 2) % 3])
+            w.plate(c, W.unit(up + q * 0.30), o, (32, 5, 50), (W.RUBY, W.RUBY, W.GOLD)[i % 3] if k % 2 else W.BLUE)
         w.plate(d * 456, d, u, (17, 5, 17), W.BLUE)
         if (HOUSES @ d).max() < math.cos(0.30):
             w.sow(d * 463, d, W.BED if i % 2 else W.WATER)
+
+
+def draught(w):
+    """Somebody has opened a door. What was not leaning on anything is in the air."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "loose card"
+    for k, p in enumerate(e.places(70, 80, 205)):
+        q = W.unit(p)
+        a, b = W.tangent_pair(q)
+        n = W.unit(q * math.cos(1.3 * k) + a * math.sin(1.3 * k) + 0.5 * b * math.cos(2.9 * k))
+        setting.card(w, p, n, W.unit(a * math.cos(k) + b * math.sin(k)), min(118, 0.98 * float(e.clear(p)[0])), W.TEAMS[k % 2], k // 2, 0.2 + 0.5 * ((k * 0.618) % 1))
 
 
 def build(w):
@@ -156,7 +168,8 @@ def build(w):
         far = [(abs(np.arccos(np.clip(HOUSES[i] @ HOUSES[j], -1, 1)) - 1.15), j) for j in range(len(HOUSES)) if j != i and (j, i) not in done]
         j = min(far)[1]
         done.add((i, j))
-        spring(w, i, j, roofs[i], W.TEAMS[(i + 1) % 3], W.TEAMS[(i + 2) % 3])
+        spring(w, i, j, roofs[i], W.TEAMS[i % 3], W.BLUE)
+    draught(w)
     fans(w)
     table(w)
 
@@ -173,7 +186,7 @@ SHOTS = {
     "spring": at(3, 260, -330, 900, -40, 0, 860),
     "table": at(5, 330, 230, 640, 60, 60, 480, 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.45},
     {"species": "RockJasmine", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.7},

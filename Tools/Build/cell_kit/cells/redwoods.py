@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -166,6 +167,8 @@ def build(w):
         fallen(w, TREES[i], TREES[j], W.TEAMS[k], k)
     for k, d in enumerate(TREES):
         sprouts(w, d, k)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, bark=W.TEAMS[1], bough=W.TEAMS[0], sprout=W.TEAMS[0], root=W.TEAMS[2], log=W.TEAMS[2], **{"break": W.TEAMS[2]})
 
 
 A, B = TREES[LOGS[0][0]], TREES[LOGS[0][1]]

@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -110,6 +112,9 @@ def build(w):
             else:
                 b = T.ground(d, h, 160, 2)
                 w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaf=W.TEAMS[0], trunk=W.TEAMS[1], root=W.TEAMS[1], bough=W.TEAMS[2], torch=W.TEAMS[2], tooth=W.TEAMS[2])
+    land.first(w, "pond")
 
 
 D0 = T.spread(N, 709, jitter=0.3)[3]

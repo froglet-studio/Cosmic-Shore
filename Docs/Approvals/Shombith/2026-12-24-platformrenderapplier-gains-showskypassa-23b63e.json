@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-24-platformrenderapplier-gains-showskypassa-23b63e",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T17:21:06+00:00",
+  "area": "platform render cuts",
+  "summary": "PlatformRenderApplier gains ShowSkyPassage: a voyage can blend the scene's sky into a world's. A tier or preset with the baked sky still outranks it.",
+  "why": "Each world on a voyage shows its own sky.",
+  "branch": "claude/voyage-skies",
+  "commit": "e06ab2d9b",
+  "paths": [
+    "Assets/_Scripts/System/Platform/PlatformRenderApplier.cs"
+  ]
+}

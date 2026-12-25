@@ -193,6 +193,8 @@ def build(w):
     B.plots(w, W.LEDGE, 8, parts=("hide",))
     B.plots(w, W.BASKET, 9, air=(560, 760))
     B.plots(w, W.WATER, 9, air=(850, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, hide=W.TEAMS[1], head=W.TEAMS[1], trunk=W.TEAMS[1], tail=W.TEAMS[1], ear=W.TEAMS[2], leg=W.TEAMS[2], egret=W.TEAMS[0], road=W.TEAMS[0], grass=W.TEAMS[0])
     room.open_starts(w)
 
 
