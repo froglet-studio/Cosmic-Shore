@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Open All Night, Mind the Chimneys and From the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Neon signs, rooftops and sheet music". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Open All Night**: fly through the glass of the cocktail, then look down. Do the shapes on the street read as reflections of the signs?
+2. **Mind the Chimneys**: skim the ridges, then drop into a street. Is there room between the houses at speed?
+3. **From the Top**: fly along a stave between two of its lines. Are the notes easy to steer round?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Until Midnight, Forty-Three Quintillion and And So On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Carnival masks, puzzle cubes and shapes made of themselves". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Neon signs, rooftops and sheet music** (2026-12-25), three cells:
+
+- **Open All Night**: twelve neon signs in rings of bulbs over an empty paved street, lamps on wires between them, and each sign lying broken in the wet ground below it.
+- **Mind the Chimneys**: a town of steep tiled roofs in three colours of clay by district, five church spires, attic windows, washing lines, smoke and a thin moon.
+- **From the Top**: four staves looping round the world with clefs, notes, beams and slurs strung along them, and loose great notes in the space between.
+
 **Carnival masks, puzzle cubes and shapes made of themselves** (2026-12-25), three cells:
 
 - **Until Midnight**: eight carnival masks as big as houses (moon, sun, cat, fool, two half masks with plumes, two with long beaks and hats), paper streamers and a harlequin floor.
