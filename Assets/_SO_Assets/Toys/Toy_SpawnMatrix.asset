@@ -2288,6 +2288,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b251cfaad37863a6dd7e07f70d51543e, type: 2}
     - {fileID: 11400000, guid: 1cac44eda859251499d4e77ef2205f1b, type: 2}
     - {fileID: 11400000, guid: 8be98112815b8831f022d30e201c833c, type: 2}
+  - Name: ScaleTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: f42d77d84db8046bc059b8174608caf3, type: 2}
+    - {fileID: 11400000, guid: 18923328839acbb3eba37590f899213f, type: 2}
+    - {fileID: 11400000, guid: 226171dd5d839b1deb37a880853c0ef8, type: 2}
+    - {fileID: 11400000, guid: 08c226388c872592005aa3874bb6336c, type: 2}
+  - Name: Cooksonia
+    ElementConfigs:
+    - {fileID: 11400000, guid: cad5afd31c4ecf2546c3572acb37c02a, type: 2}
+    - {fileID: 11400000, guid: 91073445410134fc15aeb3933b04ada5, type: 2}
+    - {fileID: 11400000, guid: 364a32b72f567fe236d87bf6791fd706, type: 2}
+    - {fileID: 11400000, guid: ffb4f0c99303bcaac130dda2667a5052, type: 2}
+  - Name: Dinomischus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8a557c73e5bae736716dd8e5bf3e3c51, type: 2}
+    - {fileID: 11400000, guid: 969269a55e0d5f53fdff5c39bf0242de, type: 2}
+    - {fileID: 11400000, guid: a9e4af7ccdca90bd48aaa6b3d60b66de, type: 2}
+    - {fileID: 11400000, guid: 7d454a5767f06ee964062bf8a67a416f, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3083,6 +3101,12 @@ MonoBehaviour:
     Description: "A crooked tree with crowned round fruit, one of them split and packed with seeds. How many you take is up to you. Each element is its own plant."
   - Species: BarrelCactus
     Description: "A great ribbed ball, armed on every edge, that puts all its flowers on top where only the polite can reach. Each element is its own plant."
+  - Species: ScaleTree
+    Description: "A pole tiled all over in diamonds that waits until the very top and then forks, and forks, and forks. Most of the world's coal used to be this. Each element is its own plant."
+  - Species: Cooksonia
+    Description: "Bare forks, no leaves, and a small cup on every tip. It was the first one out of the water and did not know yet what else to bring. Each element is its own plant."
+  - Species: Dinomischus
+    Description: "Goblets on long thin stems, each with a crown of blades. It may have been an animal. It stood very still about it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

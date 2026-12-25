@@ -716,6 +716,8 @@ Each of these was wrong in the first picture and right after the change named.
   opens past the ball. Give the flower its own clear air, and thin the spines before you enlarge the flower.
 * **A big body beside the crystal needs a root to it.** The drawing tool says "out of the body's reach" for every prism when nothing stands within 12 units: run a
   short `stalk` from beside the crystal to under the body.
+* **Flowers do not show on a textured barrel.** A cycadeoid (star flowers set into a trunk of leaf bases) was a brick pot with small flowers and a heap of boxes with
+  large ones. Put flowers on stems, on a crown or on a smooth surface; a tiled trunk is a pattern of its own and wants nothing on it.
 
 ## 10. Checklist for a new or reworked species
 

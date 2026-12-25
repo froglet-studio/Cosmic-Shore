@@ -2044,6 +2044,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Three ancient plants: ScaleTree, Cooksonia, Dinomischus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ScaleTree**: do the diamonds tile the pole without gaps, and is the forked crown clear of it?
+2. **Cooksonia**: from above, is each tip an open cup with a lid, and can you fly between the forks?
+3. **Dinomischus**: do the outer blades lean out and the inner ones stand, so each head reads as a goblet?
+
 ## 🔴 Four plants of wings, claws, fruit and spines: BatFlower, JadeVine, Pomegranate, BarrelCactus (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
