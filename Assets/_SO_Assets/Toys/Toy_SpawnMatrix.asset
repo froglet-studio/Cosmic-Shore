@@ -1941,6 +1941,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 670c8d2901ae9d031db86406e4fd5968, type: 2}
     - {fileID: 11400000, guid: d04464520c7e896d2a63e0f55d19d47e, type: 2}
     - {fileID: 11400000, guid: 882e8d3dae9080c7fbedf4f4ba5ebf89, type: 2}
+  - Name: BoxJelly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 97cd79693df0c7895e194907c4a316c4, type: 2}
+    - {fileID: 11400000, guid: 30a1202e7d5955ad5c9f21c0dd016e3d, type: 2}
+    - {fileID: 11400000, guid: c883118c0011d66acc03730a7230eab8, type: 2}
+    - {fileID: 11400000, guid: 701c950c7509dab7d1dc14a0ebda6be9, type: 2}
+  - Name: Porpita
+    ElementConfigs:
+    - {fileID: 11400000, guid: f07b410f5613f8b004a78aa788604ad5, type: 2}
+    - {fileID: 11400000, guid: 97a27945f09d038814aadbf112b2cf44, type: 2}
+    - {fileID: 11400000, guid: 35855dd6961fd7286df3358ab5d41785, type: 2}
+    - {fileID: 11400000, guid: fef8e6b6d711cbff7d3cbd05dda3a572, type: 2}
+  - Name: Haliclystus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1269825779662dfca9df082510bc9d3a, type: 2}
+    - {fileID: 11400000, guid: 41e99644fbb4e61cc3a4c85404221707, type: 2}
+    - {fileID: 11400000, guid: 9dc1ae036942e39c2e6e372f5cab55a3, type: 2}
+    - {fileID: 11400000, guid: a9ce22d9929ee8972354d2047e970b4d, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3677,6 +3695,12 @@ MonoBehaviour:
     Description: "A shark somebody ironed: square wings, a notch behind the head, a plain shark's tail. You flew over it twice."
   - Species: Owlfly
     Description: "Four veined wings and two long drumsticks. You thought it was a dragonfly. It gets that a lot."
+  - Species: BoxJelly
+    Description: "A glass cube with a paddle at each corner and far too much ribbon. There is an eye on every wall."
+  - Species: Porpita
+    Description: "A button the size of a room, with a fringe. Somebody's coat is open."
+  - Species: Haliclystus
+    Description: "A trumpet with eight arms and a pompom on each. Do not ask it what it is cheering for."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
