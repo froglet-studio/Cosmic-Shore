@@ -2798,6 +2798,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e873789a243116df24f4f856a25a1ef2, type: 2}
     - {fileID: 11400000, guid: 76f8418b9d584dd202778bc4072772ab, type: 2}
     - {fileID: 11400000, guid: c47facff9d7a7c7b873210d8500526a7, type: 2}
+  - Name: NestFern
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6be99a5881962e4b722b209cd4391407, type: 2}
+    - {fileID: 11400000, guid: b03fc96869b112ccafdcc74a8aa2b18e, type: 2}
+    - {fileID: 11400000, guid: 90b0afd443b718dc642032597b2e2781, type: 2}
+    - {fileID: 11400000, guid: f8147c99995e652658470c69178087ba, type: 2}
+  - Name: CandelabraTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: 12159d98927c52272d9d79af198ed9d1, type: 2}
+    - {fileID: 11400000, guid: eaa0412d15eabb18ba744276c851dd82, type: 2}
+    - {fileID: 11400000, guid: faa533d1a2c478c5b5e1987efa466cf4, type: 2}
+    - {fileID: 11400000, guid: 1467f4d03d76d1695c180e6f886df62e, type: 2}
+  - Name: HoodLily
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5fbea5c0df48dcad43e7f07879155c4f, type: 2}
+    - {fileID: 11400000, guid: 83974537489d65f669d961eef0954abe, type: 2}
+    - {fileID: 11400000, guid: 4200cdf7198d189c1866b87525d0442f, type: 2}
+    - {fileID: 11400000, guid: 1e92d3b6afc0227691effbfee07f975a, type: 2}
+  - Name: SeaGrapes
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7e3e0f13095704084d38d7f2be86f6b0, type: 2}
+    - {fileID: 11400000, guid: 61c87b5395d2f34c3f774cde4996cf68, type: 2}
+    - {fileID: 11400000, guid: 28117dcac306061ff2dfb9f761e437ff, type: 2}
+    - {fileID: 11400000, guid: 05c5f89eae8c5a041d7aeedf91928163, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3763,6 +3787,14 @@ MonoBehaviour:
     Description: "No leaves. A few roots, and a small white frog caught halfway through a jump. It has been halfway for weeks. Each element is its own plant."
   - Species: DutchmansPipe
     Description: "The way in is wide and the way out is round the bend. It lets you go in the morning. Each element is its own plant."
+  - Species: NestFern
+    Description: "It leaves the middle open and catches whatever falls. Today that is you. Each element is its own plant."
+  - Species: CandelabraTree
+    Description: "Seventeen arms, all raised, all the same height. Somebody asked who wanted to go first. Each element is its own plant."
+  - Species: HoodLily
+    Description: "There is somebody standing in it, about to say something. He has been about to since spring. Each element is its own plant."
+  - Species: SeaGrapes
+    Description: "It looks like fruit, and it is one single cell. Best not to think about that. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

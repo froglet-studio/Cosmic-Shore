@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants that hold something: NestFern, CandelabraTree, HoodLily, SeaGrapes (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NestFern**: can you drop into the vase and out again, and do the rippled edges read as ripples?
+2. **CandelabraTree**: is there room to fly down between the arms, and is the crystal easy to find among the roots?
+3. **HoodLily**: can you see the club inside the cup from the front?
+4. **SeaGrapes**: do the bunches read as round beads at a normal flying distance?
+
 ## 🔴 Known by their outline: FanAloe, TortoisePlant, GhostOrchid, DutchmansPipe (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

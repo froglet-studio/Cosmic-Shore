@@ -743,6 +743,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Mark the first prism of every separate limb.** "Prisms are out of the body's reach" means nothing ties that limb to the crystal: pass `True` as `plate`'s last argument for the first
   prism of each root, shell plate or stem. `t` from `walk` is not zero on the first step, so count with `enumerate`.
 * **Turn one flower toward the side view.** A flat flower that faces outward is a line from the side; give one stem in the set an angle that shows its face, or the picture (and the player) sees only wires.
+* **Leaves go above or away, never beside.** A hooded lily with a leaf next to each flower was a heap; one leaf on a taller stem, over the top of both flowers, was a parasol and the flowers read.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
