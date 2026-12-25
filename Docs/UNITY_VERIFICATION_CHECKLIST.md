@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, They Have Never Met to Not Allowed on the Train (2026-12-25, `claude/forest-cells-78`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spiderlily,ackee,durian}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] They Have Never Met: in under the stamens, over the ribbons, round the core, and down the bare stalk to the new leaves.
+- [ ] Wait Until It Yawns: in between two of the red halves, over the cushions, round the core, and out past the ones still asleep.
+- [ ] Not Allowed on the Train: in at the open seam, between the pillows, round the core, and out through the spikes.
+
 ## 🔴 Three forests, She Has Never Written Back to It Forgot to Put It Inside (2026-12-25, `claude/forest-cells-77`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{beeorchid,devilsclaw,cashew}.py`.
