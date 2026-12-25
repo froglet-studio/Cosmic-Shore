@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import detail
 import world as W
 
 KEY = "opera"
@@ -261,6 +262,8 @@ def build(w):
         for k in range(16):
             d = at(s * (1.12 + 0.16 * (k % 2)), math.tau * k / 16)
             w.sow(d * (WALL - 6), -d, W.WATER)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, box=W.TEAMS[2], curtain=W.TEAMS[1], seat=W.TEAMS[0], chandelier=W.TEAMS[0], scenery=W.TEAMS[0])
 
 
 def eye(at, to, up=None, fov=84):

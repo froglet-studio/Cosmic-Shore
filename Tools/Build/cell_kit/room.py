@@ -12,6 +12,7 @@ counts, and takes out only the prisms in the way. What is left looks like a few 
 percent or two of the cell, leave a gap in the design instead.
 """
 import numpy as np
+from scipy.spatial import cKDTree
 
 import arenas
 import world as W
@@ -31,13 +32,15 @@ def open_starts(w, most=0.03):
     C, R, S = np.array(w.c), np.array(w.R), np.array(w.s)
     H = S / 2 * np.where(np.array(w.kind) >= W.SHIELDED, W.SHIELD_REACH * 2 / 3, 1.0)[:, None]
     ball = np.linalg.norm(H, axis=1)
+    tree, reach = cKDTree(C), REACH + ball.max() + 0.01         # only the prisms that could matter are measured
     gone = np.zeros(len(C), bool)
     seen = {}
 
     def hit(p):
         key = tuple(np.round(p, 1))
         if key not in seen:
-            near = np.flatnonzero(((C - p) ** 2).sum(1) < (REACH + ball) ** 2)
+            near = np.array(sorted(tree.query_ball_point(p, reach)), int)
+            near = near[((C[near] - p) ** 2).sum(1) < (REACH + ball[near]) ** 2]
             seen[key] = near[_gaps(C[near], R[near], H[near], p) < REACH] if len(near) else near
         return seen[key]
 

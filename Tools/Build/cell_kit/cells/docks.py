@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "docks"
@@ -85,7 +86,7 @@ def ship(w, k):
         for j in range(3):
             for q in range(max(1, tall - (j == 1) * int(rng.integers(0, 2)))):
                 c = at(f, (j - 1) * (BW + 2), 34 + BH * q + BH / 2)
-                box(w, c, W.unit(c), go, W.TEAMS[int(rng.integers(3))])
+                box(w, c, W.unit(c), go, W.TEAMS[int(rng.integers(3)) % 2])
     w.sow(at(-0.80, 0, 232), d, W.BASKET)
     return base
 
@@ -163,7 +164,7 @@ def yard(w, k):
             g = W.unit(go - up * (go @ up))
             tall = int(rng.integers(1, 6))
             for q in range(tall):
-                box(w, up * (470 + BH * (q + 0.5)), up, g, W.TEAMS[int(rng.integers(3))])
+                box(w, up * (470 + BH * (q + 0.5)), up, g, W.TEAMS[int(rng.integers(3)) % 2])
             if i == 1 and r == 0:
                 w.sow(up * (474 + BH * tall), up, W.BASKET)
 
@@ -201,12 +202,29 @@ def ground(w):
         w.sow(W.unit(d * 460 + x * 280 + go * 190) * 462, d, W.BED)
 
 
+def harbour(w):
+    """The water they all stand in, in long rolling roads, and the gulls that live on what is dropped."""
+    e = setting.Empty(w, np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866]), 400)
+    way = lambda p: np.cross(SPOTS[1], p) + 240 * SPOTS[1] * math.sin(p @ SPOTS[0] / 260)
+    for k, L in enumerate(e.lines(17, way, 900, 135, 360)):
+        setting.swell(w, L, W.unit, W.TEAMS[0], W.BLUE, 6, 24, 300)
+    e.see()
+    for k, p in enumerate(e.places(60, 74, 165)):
+        w.part = "gull"
+        go = W.unit(way(p) + 260 * W.unit(p) * math.sin(2.4 * k))
+        setting.gull(w, p, go, W.unit(W.unit(p) + 0.5 * np.cross(go, p) / np.linalg.norm(p) * math.sin(1.7 * k)), 88 + 30 * (k % 3), W.BLUE, W.TEAMS[1])
+
+
+
 def build(w):
     for k in range(6):
         ship(w, k)
         crane(w, k)
         yard(w, k)
     ground(w)
+    harbour(w)
+    gold, iron = W.TEAMS[2], W.TEAMS[1]
+    detail.paint(w, crane=gold, boom=gold, mast=gold, cab=gold, trolley=gold, quay=gold, hull=iron, bridge=iron, bollard=iron)
 
 
 def shot(k, f, s, z, f2, s2, z2, fov=86):

@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -119,6 +120,8 @@ def build(w):
             w.part = "silt"
             for z in (-1, 0, 1):
                 w.plate(T.ground(d, o, 34 * z, 13 + 3 * (z == 0)), d, o, (15, 6, 30), W.TEAMS[(j // 2) % 3])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, silk=W.TEAMS[1], bough=W.TEAMS[2], trunk=W.TEAMS[2], hem=W.TEAMS[0], line=W.TEAMS[0], silt=W.TEAMS[0], parcel=W.TEAMS[0])
 
 
 F = T.spread(N, 619, jitter=0.4)

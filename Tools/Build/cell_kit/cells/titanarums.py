@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -121,6 +122,8 @@ def build(w):
         if kind == "leaf":
             o = T.round_about(d, i * 1.7)
             w.sow(foot + d * 200 + o * 34, o, W.LEDGE)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, vase=W.TEAMS[1], leaflet=W.TEAMS[0], stalk=W.TEAMS[0], arm=W.TEAMS[0], tower=W.TEAMS[2], berry=W.TEAMS[2], floret=W.TEAMS[2], corm=W.TEAMS[2])
 
 
 D0 = T.spread(17, 769, jitter=0.3)[2]

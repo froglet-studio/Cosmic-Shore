@@ -71,15 +71,13 @@ def packed(w, rng):
     lines = D.streams(D.wander(21, 1.5), 0.168, step=0.029, longest=64, shortest=12, seed=6)
     for i, line in enumerate(lines):
         w.part = "string"
-        hold = 0
         for k in range(len(line) - 1):
             d = line[k]
             if not room.free(d * 446, 12, 26):
                 continue
             go = W.unit(line[k + 1] - d)
             if k % 4 == 1:
-                bead(w, d, go, W.TEAMS[(i + hold) % 3], W.TEAMS[(i + hold) % 3] if k % 8 == 1 else W.BLUE)
-                hold += 1
+                bead(w, d, go, W.TEAMS[i % 3], W.TEAMS[i % 3] if k % 8 == 1 else W.BLUE)     # a thread in one colour
             elif k % 4 == 3:
                 w.part = "string"
                 w.rod([line[k - 1] * 441, line[k] * 436, line[k + 1] * 441], 5, 4, 12, W.BLUE, normal=d)
@@ -113,7 +111,7 @@ def build(w):
     ends = []
     for i in range(n):
         on = W.unit(spots[(i + 1) % n] - spots[i - 1])
-        ends.append(drum(w, spots[i], W.unit(np.cross(spots[i], on)) + 0.4 * on, W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3]))
+        ends.append(drum(w, spots[i], W.unit(np.cross(spots[i], on)) + 0.4 * on, W.TEAMS[i % 3], W.TEAMS[i % 3]))
     w.part = "link"
     for i in range(n):                          # the slack thread sags in toward the twists
         a, b = ends[i][1], ends[(i + 1) % n][0]

@@ -8,6 +8,7 @@ import math
 import numpy as np
 from scipy.spatial import SphericalVoronoi
 
+import detail
 import world as W
 import wood as T
 
@@ -59,9 +60,9 @@ CORNERS, WALLS, STANDS = plan()
 
 
 def hedge(w, a, b, dom, k):
-    """Leaves in herringbone on both faces, a level clipped top, and a few long shoots nobody has cut."""
-    n = max(2, round(np.linalg.norm(a - b) * 560 / 27))
-    rows = 7
+    """Clipped tufts in courses on both faces, a level clipped top, and a few long shoots nobody has cut."""
+    n = max(2, round(np.linalg.norm(a - b) * 560 / 38))
+    rows = 5
     for i in range(n):
         d = W.unit(a + (b - a) * (i + 0.5) / n)
         go = W.unit((b - a) - d * np.dot(b - a, d))
@@ -70,15 +71,13 @@ def hedge(w, a, b, dom, k):
             r = T.FLOOR + 4 + HIGH * (j + 0.5) / rows
             wide = np.linalg.norm(a - b) * r / n
             for m in (-1, 1):
-                if (i * 5 + j * 3 + (m > 0) + k) % 9 == 0:
+                if (i * 5 + j * 3 + (m > 0) + k) % 23 == 0:      # where something has been eating it
                     continue
                 w.part = "hedge"
-                slant = 0.62 if (i + j) % 2 else -0.62
-                out = W.unit(d + go * slant + s * m * 0.45)      # the tip stands off the hedge, so every leaf shows an edge
-                f = W.unit(s * m - out * np.dot(s * m, out))
-                w.plate(d * r + go * wide * 0.25 * (j % 2) + s * m * (14 + 3 * ((i + j) % 2)), f, out, (wide * 0.62, 3.2, HIGH / rows * 1.14), W.BLUE if (i * 3 + j * 5 + k) % 19 == 0 else dom)
+                proud = 15 + 7 * ((i + j) % 2)                   # clipped square, every other tuft standing a little out
+                w.plate(d * r + s * m * proud, s * m, d, (wide * 0.92, 3, HIGH / rows * 0.92), W.BLUE if j == 2 else dom)
         w.part = "top"
-        w.plate(d * (T.FLOOR + 14 + HIGH), d, go, (31, 6, np.linalg.norm(a - b) * (T.FLOOR + HIGH) / n * 0.9), dom)
+        w.plate(d * (T.FLOOR + 16 + HIGH), d, go, (46, 12, np.linalg.norm(a - b) * (T.FLOOR + HIGH) / n * 0.95), W.BLUE)     # clipped level: from above, these lines are the plan of the maze
         if (i + k) % 3 == 0:
             w.part = "shoot"
             h = 46 + 34 * ((i * 7 + k) % 5) / 4
@@ -101,7 +100,7 @@ def arch(w, a, b, dom):
     w.part = "arch"
     for m in (-1, 1):
         off = np.cross(d, go) * 14 * m
-        w.rod([p + off for p in pts], 13, 8, 27, dom, normal=lambda p: W.unit(p - d * (T.FLOOR + 100)))
+        w.rod([p + off for p in pts], 18, 14, 27, dom, normal=lambda p: W.unit(p - d * (T.FLOOR + 100)))
     path = W.resample(pts, 54)
     for i in range(1, len(path) - 1):
         w.add(path[i], W.frame(np.cross(d, go), path[i] - d * (T.FLOOR + 100)), (9, 6, 44), W.BLUE)
@@ -115,22 +114,22 @@ def topiary(w, d, kind, dom, k):
     w.add(d * (T.FLOOR + HIGH / 2 + 8), W.frame(d, x), (30, 30, HIGH), dom)
     if kind == 0:                                               # a corkscrew
         H = 330
-        n = 38
+        n = 74
         for i in range(n):
             t = i / n
             a = t * math.tau * 3.6 + k
             r = 62 * (1 - 0.82 * t)
             g = W.unit(np.cross(d, o(a)) + d * 0.42)
-            w.plate(d * (base + 18 + H * t) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g) + o(a) * 0.35), g, (r * 0.70 + 6, 9, 22), W.BLUE if i % 12 == 0 else dom)
-        w.rod([d * (base + (H + 26) * t) for t in np.linspace(0.8, 1, 3)], 9, 9, 38, dom)
+            w.plate(d * (base + 18 + H * t) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g) + o(a) * 0.35), g, (r * 0.95 + 6, 13, 25), W.BLUE if i % 12 == 0 else dom)
+        w.rod([d * (base + (H + 26) * t) for t in np.linspace(0, 1, 10)], 9, 9, 38, dom)
     elif kind == 1:                                             # three balls on a pole
         z = base + 8
         for r in (58, 42, 28):
             c = d * (z + r)
             for q in W.fibonacci(int(26 * (r / 42) ** 1.2)):
-                w.plate(c + q * r, q, np.cross(q, d + 0.01), (r * 0.46, 5, r * 0.46), W.BLUE if np.dot(q, d) > 0.86 else dom)
+                w.plate(c + q * r, q, np.cross(q, d + 0.01), (r * 0.50, 9, r * 0.50), W.BLUE if np.dot(q, d) > 0.86 else dom)
             z += 2 * r + 22
-        pass
+        w.rod([d * (base + (z - base) * t) for t in np.linspace(0, 1, 9)], 9, 9, 40, dom)
     else:                                                       # stacked skirts
         for j in range(6):
             r = 66 - 9.5 * j
@@ -138,7 +137,7 @@ def topiary(w, d, kind, dom, k):
             for i in range(n):
                 a = (i + 0.5 * (j % 2)) * math.tau / n
                 g = W.unit(o(a) - d * 0.55)
-                w.plate(d * (base + 50 + 46 * j) + o(a) * (r * 0.62 + 8), W.unit(d - g * np.dot(d, g)), g, (math.tau * r / n * 0.66, 5, r * 0.62), W.BLUE if (i + j) % 8 == 0 else dom)
+                w.plate(d * (base + 50 + 46 * j) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g)), g, (math.tau * r / n * 0.70, 5, r * 0.80), W.BLUE if (i + j) % 8 == 0 else dom)
         w.rod([d * (base + 320 * t) for t in np.linspace(0, 1, 9)], 9, 9, 40, dom)
 
 
@@ -160,6 +159,8 @@ def build(w):
         for i in range(2):
             b = T.ground(d, T.round_about(d, r + i * math.pi), 48, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, topiary=W.TEAMS[2], hedge=W.TEAMS[0], shoot=W.TEAMS[0], arch=W.TEAMS[1])
 
 
 R0 = ROOMS[7]
@@ -170,7 +171,7 @@ SHOTS = {
     "over": {"pos": (R0 * 860 - O0 * 120).tolist(), "target": (W.unit(R0 + O0 * 0.8) * 640).tolist(), "fov": 82},
     "spires": {"pos": (R0 * 780).tolist(), "target": (W.unit(R0 + O0 * 0.9) * 850).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Peacock", "element": "Time", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.8},

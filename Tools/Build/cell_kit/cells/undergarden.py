@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -200,6 +201,8 @@ def build(w):
             w.sow(p, -d, W.LEDGE)
     crust(w)
     pebbles(w)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, clod=W.BLUE, carrot=W.TEAMS[2], pod=W.TEAMS[2], beet=W.TEAMS[1], stone=W.TEAMS[1], peg=W.TEAMS[1], ginger=W.TEAMS[0], coat=W.TEAMS[0], top=W.TEAMS[0], clove=W.TEAMS[0], hair=W.TEAMS[0])
 
 
 def spot(k, r, a, off):

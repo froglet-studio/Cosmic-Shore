@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -105,6 +106,13 @@ def build(w):
         if k % 4 == 2:
             q = W.unit(p * T.FLOOR - side * 88)
             w.sow(q * (T.FLOOR + 250) + side * 14, W.unit(side + q * 0.3), W.CLIMB)
+    leaf, sprout, cane = W.TEAMS
+
+    def age(p, i):
+        """Groves: old canes gold, young ones violet, and the green ones between them the colour of the leaf."""
+        u = math.sin(p[0] / 330 + 1) * math.cos(p[1] / 330)
+        return cane if u > 0.20 else sprout if u < -0.14 else leaf
+    detail.paint(w, culm=age, spray=leaf, shoot=sprout)
 
 
 T0 = 0.42
@@ -116,7 +124,7 @@ SHOTS = {
     "side": {"pos": (P0 * 690 + S0 * 330).tolist(), "target": (P0 * 640).tolist(), "fov": 78},
     "above": {"pos": (P0 * 1130 - G0 * 200).tolist(), "target": (P1 * 600 + G0 * 100).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Windings", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 28, "sites": W.BED, "scale": 1.3},
     {"species": "Lotus", "element": "Time", "count": 8, "cap": 10, "sites": W.WATER, "scale": 0.9},

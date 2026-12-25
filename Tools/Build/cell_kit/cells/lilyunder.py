@@ -35,7 +35,7 @@ def pad(w, d, R, dom, wallc, k):
     w.part = "rib"
 
     def rib(r0, a0, r1, a1, deep):
-        m = max(1, int(round((r1 - r0) / 42)))
+        m = max(1, int(round((r1 - r0) / 60)))
         for z in range(m):
             t0, t1 = z / m, (z + 1) / m
             p, q = at(r0 + (r1 - r0) * t0, a0 + (a1 - a0) * t0), at(r0 + (r1 - r0) * t1, a0 + (a1 - a0) * t1)
@@ -52,31 +52,39 @@ def pad(w, d, R, dom, wallc, k):
             for z in (-1, 1):
                 rib(R * f2 + 3, a + q * g * 0.25 + 0.012 * z, R * 0.965, a + q * g * 0.25 + z * g * 0.125, deep)
     w.part = "cross"
-    fork = math.tau / n                                         # a wall from each rib to the next, wherever the ribs are at that radius
-    for r in (0.20, 0.31, 0.56, 0.67, 0.85):
-        if r < f1:
-            at_ = [i * fork for i in range(n)]
-        elif r < f2:
-            s_ = 0.02 + (fork * 0.25 - 0.02) * (r - f1) / (f2 - f1)
-            at_ = [i * fork + q * s_ for i in range(n) for q in (-1, 1)]
-        else:
-            s_ = 0.012 + (fork * 0.125 - 0.012) * (r - f2) / (0.965 - f2)
-            at_ = [i * fork + q * fork * 0.25 + z * s_ for i in range(n) for q in (-1, 1) for z in (-1, 1)]
-        for i, a in enumerate(at_):
-            b = at_[(i + 1) % len(at_)] + (math.tau if i + 1 == len(at_) else 0)
-            p, q = at(R * r, a), at(R * r, b)
-            L = np.linalg.norm(q - p) - 12
-            h = deep * (1 - 0.72 * r) * 0.5
-            if L > 9:
-                w.add((p + q) / 2 - d * (h / 2 + 5), W.frame(q - p, np.cross(q - p, d)), (h, 5, L), wallc)
+    g = math.tau / n
+    for r in (0.23, 0.47, 0.62, 0.82):               # walls from each rib to the next, wherever the ribs are by then
+        t = min(1, max(0, (r - f1) / (f2 - f1))) if r > f1 else 0
+        z = max(0, (r - f2) / (0.965 - f2))
+        off = [0.0] if r < f1 else [q * g * 0.25 * t for q in (-1, 1)] if r < f2 else [q * g * 0.25 + e * g * 0.125 * z for q in (-1, 1) for e in (-1, 1)]
+        ribs = sorted(i * g + o for i in range(n) for o in off)
+        for i, a0 in enumerate(ribs):
+            a1 = ribs[(i + 1) % len(ribs)] + (math.tau if i + 1 == len(ribs) else 0)
+            wide = (a1 - a0) * R * r - 10
+            if wide < 9:
+                continue
+            a, h = (a0 + a1) / 2, deep * (1 - 0.72 * r) * 0.55
+            c = at(R * r, a)
+            o = W.unit(at(R * r + 1, a) - at(R * r - 1, a))
+            w.plate(c - d * (h / 2 + 4), o, d, (wide, 5, h), wallc)
+    w.part = "leaf"                                            # the blade itself, closed over the ribs, with one split to its middle
+    m, ring = 5, R / 5.2
+    for q in range(m):
+        k_ = max(5, int(round(math.tau * (q + 0.5) * ring / 84)))
+        for i in range(k_):
+            a = (i + 0.5 + 0.5 * (q % 2)) * math.tau / k_
+            if q and abs((a + math.pi) % math.tau - math.pi) < 9 / ((q + 0.5) * ring):
+                continue
+            c = at((q + 0.5) * ring, a, 9)
+            w.plate(c, W.unit(c), W.unit(at((q + 1) * ring, a) - at(q * ring, a)), (math.tau * (q + 0.5) * ring / k_ * 0.93, 6, ring * 0.93), dom)
     w.part = "rim"
-    m = n * 3
+    m = n * 2
     for i in range(m):                                          # the turned up edge, with one notch to drain the rain
         a = (i + 0.5) * math.tau / m
         if i == 0:
             continue
         o = W.unit(at(R, a) - at(0, 0))
-        w.plate(at(R * 1.0, a, 6), W.unit(o - d * 0.2), np.cross(o, d), (38, 6, R * math.tau / m * 0.92), dom)
+        w.plate(at(R * 1.0, a, 10), W.unit(o - d * 0.2), np.cross(o, d), (38, 6, R * math.tau / m * 0.92), dom)
     w.part = "thorn"
     for i in range(n):
         a = i * math.tau / n
@@ -104,7 +112,7 @@ def build(w):
         # up, leaning out, and then straight into the middle of the pad
         path = W.resample([(1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * (a + f * 260 + o * 40 + s * 80 * math.sin(k)) + 3 * (1 - t) * t * t * (c - d * 280 + s * 60 * math.sin(k * 2)) + t ** 3 * c for t in np.linspace(0, 1, 60)], 32)
         w.part = "rope"
-        T.stem(w, path, lambda t: 12.5 + 5 * abs(2 * t - 1) ** 3, 5, 34, dom, thick=5, stagger=0.5, twist=2.0)
+        T.stem(w, path, lambda t: 12.5 + 5 * abs(2 * t - 1) ** 3, 5, 50, dom, thick=5, stagger=0.5, twist=2.0)
         w.part = "thorn"
         p, g, x, y = T.frames(path)
         for z in range(2, len(p) - 2):
@@ -149,7 +157,7 @@ SHOTS = {
     "ropes": {"pos": (D0 * 640 - Y0 * 60).tolist(), "target": (D0 * 780 + X0 * 500).tolist(), "fov": 94},
     "ribs": {"pos": (D0 * 960 + Y0 * 250).tolist(), "target": (D0 * 1070 - Y0 * 60).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Minnow", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "River"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Tendril", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

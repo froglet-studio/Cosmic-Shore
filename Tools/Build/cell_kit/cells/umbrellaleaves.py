@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -86,6 +87,8 @@ def crown(w, d, k, dom):
 def build(w):
     for k, d in enumerate(CROWNS):
         crown(w, d, k, DOMS[k])
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, skin=W.TEAMS[0], beam=W.TEAMS[1], stalk=W.TEAMS[2], cone=W.TEAMS[2], tooth=W.TEAMS[2])
 
 
 D0 = CROWNS[3]

@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -106,6 +107,8 @@ def build(w):
             for m in (-1, 1):
                 c = d * (T.FLOOR + 38 + 27 * z) + g * m * 42
                 T.sheet(w, lambda a, v: c + e * (v - 0.5) * 170 + g * 36 * math.sin(a) + d * 17 * math.cos(a), np.linspace(-1.3, 1.3, 4), np.linspace(0, 1, 5), dom, thick=8)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, pipe=W.TEAMS[2], cork=W.TEAMS[2], stack=W.TEAMS[2], ridge=W.TEAMS[2], bare=W.TEAMS[0], bough=W.TEAMS[1], leaf=W.TEAMS[0])
 
 
 D0 = T.spread(N, 773, jitter=0.35)[4]

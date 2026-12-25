@@ -72,8 +72,16 @@ in each, and the emptiest place still gets some.
 | Murk | lit water, deeper on one side | reefs, ponds, kelp |
 
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
-game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. Only the scene's own cell sets it, never
-a satellite (a world on a voyage's route, a preview). A tier that draws the baked sky (web, low phones) keeps the baked one.
+game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
+it itself only when it is the scene's own, never as a satellite (a preview, a world on a route). A tier that draws the baked
+sky (web, low phones) keeps the baked one.
+
+**On a voyage** (and the Arkway) the corridor shows it: `CellConveyor` knows which world the camera is in, so each world's
+sky comes up as you cross its wall and the scene's own returns in the open water between. The crossing runs from 1.15 to 0.75
+of the membrane radius (`SkyPassage`). What two skies lay alike is mixed all the way; what they lay differently goes down,
+changes in the dark and comes up as the new one. So a sky that moves one thing (Nursery's clouds) crosses more gently than
+one that moves everything (River), and a world with no sky of its own changes nothing.
+
 The kit's pictures do not draw it; look in the real game.
 
 ## Rules a part may not change

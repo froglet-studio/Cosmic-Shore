@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -113,6 +114,8 @@ def build(w):
         T.stem(w, [c * (T.FLOOR + z) for z in (10, 42, 78)], lambda t: R * (1 + 0.35 * math.exp(-4 * t)), 9, 36, dom, thick=10, stagger=0.5)
         for r in range(1, 4):
             w.ring(c * (T.FLOOR + 80), c, R * r / 3.6, 10, 7, 6 * r, dom, face="axis")
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, bell=W.TEAMS[1], lobe=W.TEAMS[1], spot=W.TEAMS[1], leaf=W.TEAMS[0], stem=W.TEAMS[2], stump=W.TEAMS[2], capsule=W.TEAMS[2], bud=W.TEAMS[2], stalk=W.TEAMS[2])
 
 
 F = T.spread(N, 743, jitter=0.4)
