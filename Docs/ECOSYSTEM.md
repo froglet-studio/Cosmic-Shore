@@ -14471,6 +14471,14 @@ And three at their own business:
 
 They ask for a bout, where two of a kind trade blows over a core and part with nobody eaten, for a creature that carries what it finds to water and turns it over before it eats, so that there is time to take it back, and for a sitter that eats one grove at the speed it grows.
 
+And three that carry it or clear it:
+
+- **Nearly Time**: a kiwi walks through ferns with the core for its egg, drawn open on both sides so that you can fly in and round it.
+- **The Last Straw**: a camel kneels in rippled sand with the core roped between its humps, over a woven blanket.
+- **Clean Over**: a dolphin, her calf and a third one leap the core, from the splash they came out of to the water ahead.
+
+They ask for a bearer whose young grow inside it where everyone can see, for a carrier that kneels to be loaded with a core and then gets up and walks, and for play: a creature that has eaten enough and goes over the core for no reason, with others copying it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

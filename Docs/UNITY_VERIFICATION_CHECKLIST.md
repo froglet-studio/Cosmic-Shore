@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nearly Time, The Last Straw and Clean Over (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nearly Time**: fly in through the kiwi's side, all the way round the egg and out the other side, then down the bill. Is there room between the egg and the bird?
+2. **The Last Straw**: fly under the ropes, along the blanket and up the neck. Do the ropes sit clear of the core, and can you tell the humps from the neck?
+3. **Clean Over**: fly the leap from the splash, along the big dolphin's back and down to the water. Do all three dolphins read, and is the sea clear of the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Mad in March, By Feel and Second Breakfast (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
