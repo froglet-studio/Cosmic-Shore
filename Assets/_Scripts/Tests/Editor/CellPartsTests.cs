@@ -1,3 +1,4 @@
+using CosmicShore.Core;
 using CosmicShore.Game;
 using CosmicShore.Gameplay;
 using NUnit.Framework;
@@ -118,6 +119,49 @@ namespace CosmicShore.Tests
                 seen++;
             }
             Assert.GreaterOrEqual(seen, 9);
+        }
+
+        [Test]
+        public void ASkyBeginsOutsideTheWallAndIsWholeInside()
+        {
+            const float radius = 3000f, far = 1e6f;
+            Assert.AreEqual(0f, SkyPassage.Arrival(radius * SkyPassage.Begins, radius, far), 1e-4f);
+            Assert.AreEqual(1f, SkyPassage.Arrival(radius * (SkyPassage.Begins - SkyPassage.Length), radius, far), 1e-4f);
+            Assert.AreEqual(1f, SkyPassage.Arrival(0f, radius, far), 1e-4f);
+            Assert.AreEqual(0f, SkyPassage.Arrival(100f, 0f, far), "a membrane not yet built has no sky");
+            // Half way between two worlds that nearly touch, neither has the sky.
+            Assert.AreEqual(0f, SkyPassage.Arrival(3050f, radius, 3050f), 1e-4f);
+        }
+
+        [Test]
+        public void ASkyPassageIsEachSkyAtItsEndsAndDarkBetween()
+        {
+            var from = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            var to = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/CellParts/Sky Nursery.mat");
+            var drawn = new Material(from);
+            // The clouds of this one are laid as the scene's are, only brighter; its stars are not.
+            var alike = new Material(from);
+            alike.SetFloat("_NebulaStrength", 1f);
+            alike.SetFloat("_StarDensity", 120f);
+            try
+            {
+                Assert.AreNotEqual(from.GetFloat("_NebulaScale"), to.GetFloat("_NebulaScale"), "this test needs a sky with clouds of its own");
+                foreach (var (arrival, sky, light) in new[] { (0f, from, 1f), (0.25f, from, 0.5f), (0.5f, to, 0f), (0.75f, to, 0.5f), (1f, to, 1f) })
+                {
+                    SkyPassage.Blend(drawn, from, to, arrival);
+                    Assert.AreEqual(sky.GetFloat("_NebulaStrength") * light, drawn.GetFloat("_NebulaStrength"), 1e-4f, $"at {arrival}");
+                    Assert.AreEqual(sky.GetFloat("_NebulaScale"), drawn.GetFloat("_NebulaScale"), 1e-4f, $"at {arrival}: a shape changes only in the dark");
+                    Assert.AreEqual(sky.GetColor("_NebulaColor1"), drawn.GetColor("_NebulaColor1"));
+                }
+                SkyPassage.Blend(drawn, from, alike, 0.5f);
+                Assert.AreEqual((from.GetFloat("_NebulaStrength") + 1f) * 0.5f, drawn.GetFloat("_NebulaStrength"), 1e-4f, "clouds laid alike never go dark");
+                Assert.AreEqual(0f, drawn.GetFloat("_StarBrightness"), 1e-4f, "stars laid differently do");
+            }
+            finally
+            {
+                Object.DestroyImmediate(drawn);
+                Object.DestroyImmediate(alike);
+            }
         }
     }
 }
