@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A river delta, a model of the planets and seven cassettes** (2026-12-25), three cells:
+
+- **Every Way It Went**: five rivers that bend as real ones do and split into fingers at the sea, with three older courses of each hung above it, one colour to an age.
+- **Give or Take a Moon**: eight planets with moons on long arms that swing out from towers of toothed wheels at both poles, over a ground marked in months.
+- **Needs a Pencil**: seven cassettes with labels, windows and toothed reels, their tape pouring out and twisting round the world from each to the next.
+
 **Soap films, impossible shapes and a vineyard** (2026-12-25), three cells:
 
 - **As Little As It Takes**: twelve films stretched on bent wires, each worked out from the real law of the smallest sheet: waists, ramps, saddles, folded petals and a maze of round rooms.

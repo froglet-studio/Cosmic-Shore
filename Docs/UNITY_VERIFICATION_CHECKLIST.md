@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Every Way It Went, Give or Take a Moon and Needs a Pencil (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A river delta, a model of the planets and seven cassettes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Way It Went**: fly down a high river, take a fork and drop to the one below. Is it clear which layer you are on?
+2. **Give or Take a Moon**: fly round a tower between the wheels, then along an arm to its planet. Does it read as one machine?
+3. **Needs a Pencil**: go in at a window, past a reel, and follow the tape to the next cassette. Is the way through the window wide enough?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 As Little As It Takes, Only From Here and A Good Year (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Soap films, impossible shapes and a vineyard". Never run in Unity. Toy Box, Cell Selector.
