@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Got the Postman, Blow on It and And Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Garden sprinklers, paper pinwheels and ribbon gymnasts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Got the Postman**: chase one jet round its spiral until it breaks up and lands, then dash through between two others. Is it easy to see where the water is going?
+2. **Blow on It**: fly at a wheel from the front, slip into the fold of one sail and come out behind. Do they look as if they are turning?
+3. **And Smile**: go down the inside of a spiral to the hand that is making it. Can you tell what each gymnast is doing from the outside?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 On Your Guard, I Was Reading That and Everybody Hide (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Fencing bouts, coloured glass lamps and a surprise party". Never run in Unity. Toy Box, Cell Selector.

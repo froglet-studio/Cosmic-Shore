@@ -7,7 +7,7 @@ import numpy as np
 import land
 import world as W
 
-KEY = "cuckoo"
+KEY = "cuckooclocks"
 SEED = 1801
 NAME = "It Goes Off Every Hour"
 DESCRIPTION = "Six cuckoo clocks as big as churches stand in a ring round the works that drive them all, each with carved leaves on its gables and stags or hares looking out from the roof. Three of the birds are out of their doors at the end of long folding arms, shouting. Fly between the chains and the hanging pine cones, time the swing of a pendulum, then go round the great wheels in the middle."

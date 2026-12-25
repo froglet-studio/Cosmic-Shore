@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Garden sprinklers, paper pinwheels and ribbon gymnasts** (2026-12-25), three cells:
+
+- **It Got the Postman**: eight sprinklers going at once on a striped lawn, their jets winding out into spirals of drops, with a postman caught in the open, letters flying, children running through on purpose, a cat flat out and one long hose joining it all up.
+- **Blow on It**: seventeen paper pinwheels on long sticks over a hill of rippled sand, with four to eight sails each, long threads of wind going past and sandcastles, buckets and spades underneath.
+- **And Smile**: six gymnasts round a striped ball, their ribbons standing in the air as spirals, a snake, loops and a figure of eight, with hoops, balls and clubs thrown up between them and judges holding up cards.
+
 **Fencing bouts, coloured glass lamps and a surprise party** (2026-12-25), three cells:
 
 - **On Your Guard**: six fencing bouts on long strips hung round a mask as big as a world, every blade leaving a fan of where it has just been, with referees, lamps that light on a hit and wires running back to their reels.
