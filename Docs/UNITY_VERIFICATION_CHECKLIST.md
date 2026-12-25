@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Back by Tuesday, Wish You Were Here, and Turn, and Keep Turning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A moon base, postage stamps and glassblowers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back by Tuesday**: Slip into the biggest dome between the ribs, go round the trees, then fly out toward home.
+2. **Wish You Were Here**: Fly in front of the ship stamp, read the price and the postmark (neither should be mirrored), then go round behind it.
+3. **Turn, and Keep Turning**: Go in at the open end of the big bottle and turn round inside, then look into a furnace mouth.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Got the Postman, Blow on It and And Smile (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Garden sprinklers, paper pinwheels and ribbon gymnasts". Never run in Unity. Toy Box, Cell Selector.

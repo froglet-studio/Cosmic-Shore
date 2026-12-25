@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A moon base, postage stamps and glassblowers** (2026-12-25), three cells:
+
+- **Back by Tuesday**: A small grey moon with ringed craters, four ribbed glass domes with gardens inside and tunnels between them, a lander on gold legs, two rovers with their tracks, people crossing in long bounds, and home hanging in the sky.
+- **Wish You Were Here**: Nine postage stamps as wide as fields, each a picture in squares with a price, a toothed edge and a postmark, over a globe with letters going round it.
+- **Turn, and Keep Turning**: A round brick furnace with fire in eight mouths, and six glassblowers with a lump, a bubble, a bottle, a vase, a dish and a swan on their pipes. Finished goblets and jugs hang all round.
+
 **Garden sprinklers, paper pinwheels and ribbon gymnasts** (2026-12-25), three cells:
 
 - **It Got the Postman**: eight sprinklers going at once on a striped lawn, their jets winding out into spirals of drops, with a postman caught in the open, letters flying, children running through on purpose, a cat flat out and one long hose joining it all up.
