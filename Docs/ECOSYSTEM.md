@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A wind tunnel, a lift to orbit and a sports day** (2026-12-25), three cells:
+
+- **Hold On to Your Hat**: one wind tunnel right round the world with three fans, three honeycombs and threads of smoke that part round a racing car, a cyclist and somebody with an umbrella, and tangle behind them.
+- **Ground Floor to Orbit**: six cables from six harbour towns up to a station that goes all the way round the world, with lift cars, halfway houses, sun panels and ships at every stop.
+- **It's the Taking Part**: a school sports day with a track round the world, hurdles, sacks, eggs and spoons, a sprint finish, two tugs of war, a high jump, a podium, flying wellington boots, bunting and balloons.
+
 **An airport, walls of loudspeakers and a ghost train** (2026-12-25), three cells:
 
 - **Eleventh for Take-Off**: a round terminal with six piers and airliners at every gate, three runways with planes landing, leaving and queueing on the taxiway, patchwork fields, clouds, and a stack of twelve late arrivals circling under the world.

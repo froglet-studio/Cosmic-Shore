@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hold On to Your Hat, Ground Floor to Orbit and It's the Taking Part (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A wind tunnel, a lift to orbit and a sports day". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold On to Your Hat**: go in where the hoops thin out, fly with the smoke past the car and on through the next fan. Is there room between the fan's blades?
+2. **Ground Floor to Orbit**: climb one cable from the quay to the ring, then run the ring between the panels to the next stop. Does it feel like a long way up?
+3. **It's the Taking Part**: run a whole lap of the track under the bunting. Can you tell each race from the next?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Eleventh for Take-Off, Can You Hear Me at the Back and Keep Your Arms Inside (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "An airport, walls of loudspeakers and a ghost train". Never run in Unity. Toy Box, Cell Selector.
