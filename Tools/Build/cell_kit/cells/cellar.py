@@ -152,7 +152,7 @@ def build(w):
                 continue
             w.rod([c * 1062 for c in run], 46, 44, 62, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
             for e in (-1, 1):
-                w.rod([c * 1040 + side * e * 14 for c in run], 13, 14, 52, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
+                w.rod([c * 1027 + side * e * 14 for c in run], 13, 14, 86, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
     w.part = "band"
     for lat in (1.27, 0.68, -0.68, -1.27):
         n = int(round(math.tau * math.cos(lat) * 1060 / 60))
@@ -183,7 +183,7 @@ def build(w):
     rows = 44
     for a in range(rows):
         lat = -math.pi / 2 + math.pi * (a + 0.5) / rows
-        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 84)))
+        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 112)))
         for b in range(n):
             d = at(lat, math.tau * (b + 0.5 * (a % 2)) / n)
             if any(angle(d, m) < r + 0.05 for m, r in MOUTHS):
