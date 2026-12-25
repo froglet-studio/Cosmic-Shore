@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -127,6 +128,8 @@ def build(w):
                 w.plate(T.ground(d, o, 62 - 15 * j, 11 + 12 * j), W.unit(d + o * (0.7 - 0.6 * j)), np.cross(d, o), (17, 9, 27 - 6 * j), W.TEAMS[k % 3])
         b = T.ground(d, T.round_about(d, k), 112, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, needle=W.TEAMS[0], lip=W.TEAMS[2], scale=W.TEAMS[2], sheath=W.TEAMS[1], nest=W.TEAMS[1], core=W.TEAMS[1])
 
 
 D0 = CONES[1]

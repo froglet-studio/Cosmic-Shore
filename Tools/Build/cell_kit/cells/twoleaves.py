@@ -107,7 +107,7 @@ O0 = T.round_about(D0, 2 * 1.37)
 S0 = np.cross(D0, O0)
 SHOTS = {
     "whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48},
-    "cup": {"pos": (D0 * 700 + S0 * 300).tolist(), "target": (D0 * 500).tolist(), "fov": 90},
+    "cup": {"pos": (D0 * 760 - S0 * 270).tolist(), "target": (D0 * 500).tolist(), "fov": 90},
     "loops": {"pos": (W.unit(D0 + O0 * 0.95) * 560).tolist(), "target": (W.unit(D0 + O0 * 0.35) * 530).tolist(), "fov": 94},
     "over": {"pos": (W.unit(D0 + O0 * 0.7) * 1090).tolist(), "target": (W.unit(D0 + O0 * 0.4) * 440).tolist(), "fov": 86},
 }

@@ -35,7 +35,7 @@ def column(w, d, dom, accent, turn):
         a = turn + k * math.tau / n + 0.0
         flute = 1.0 if k % 2 else 0.88
         pts = [d * (426 + (TOP - 426) * t) + pole(a + 0.35 * t) * radius(t) * flute for t in np.linspace(0, 1, 16)]
-        w.rod(pts, 15, 5, 19, accent if k % 6 == 0 else dom, normal=lambda p, d=d: W.unit(p - d * float(np.dot(p, d))),
+        w.rod(pts, 15, 3, 19, accent if k % 6 == 0 else dom, normal=lambda p, d=d: W.unit(p - d * float(np.dot(p, d))),
               taper=lambda t: 0.95 + 0.35 * abs(2 * t - 1) ** 2)
         if k % 6 == 3:
             w.sow(pts[-3] + pole(a + 0.3) * 12, W.unit(pole(a + 0.3) + d * 0.4), W.CLIMB)
@@ -45,7 +45,7 @@ def column(w, d, dom, accent, turn):
     for ring, (r, m) in enumerate(((86, 26), (66, 20), (48, 14))):
         for k in range(m):
             o = pole(turn + (k + ring * 0.5) * math.tau / m)
-            w.plate(d * (TOP + 2 - ring * 9) + o * r, W.unit(d - o * 0.45), W.unit(o + d * 0.45), (math.tau * r / m * 0.66, 3, 15),
+            w.plate(d * (TOP + 2 - ring * 9) + o * r, W.unit(d - o * 0.45), W.unit(o + d * 0.45), (math.tau * r / m * 0.66, 2, 15),
                     accent if ring == 1 else dom)
 
 
@@ -125,13 +125,13 @@ def crust(w, rng):
     room = D.Room(w)
     stars = D.scatter(rng, 14, 0.42, ok=lambda d: max(d @ c for c in CORNERS) < 0.90 and room.free(d * 470, 34, 40))
     for k, d in enumerate(stars):
-        star(w, d, W.TEAMS[k % 3], k * 1.7, 66 + 22 * (k % 3))
+        star(w, d, W.TEAMS[1], k * 1.7, 66 + 22 * (k % 3))
     room.see()
     patch = D.wander(4, 2.2)
     for n, d in enumerate(D.scatter(rng, 330, 0.080, tries=9000)):
         r = 13 + 22 * rng.random() ** 1.7 + 6 * (patch(d)[0] > 0.2)
         if room.free(d * 444, r * 0.9, r + 16):
-            barnacle(w, d, r, W.TEAMS[int(3 * (0.5 + 0.499 * patch(d)[1]))], n, r > 22 and n % 2 == 0)
+            barnacle(w, d, r, W.TEAMS[0], n, r > 22 and n % 2 == 0)
     room.see()
     n = 0
     for _ in range(500):
@@ -139,24 +139,23 @@ def crust(w, rng):
         size = 14 + 20 * rng.random()
         p = d * rng.uniform(560, 1120)
         if n < 64 and room.free(p, size + 22):
-            ephyra(w, p, W.unit(d * 0.4 + rng.normal(size=3) * 0.6), size, W.TEAMS[n % 3])
+            ephyra(w, p, W.unit(d * 0.4 + rng.normal(size=3) * 0.6), size, W.TEAMS[1])
             room.see()
             n += 1
 
 
 def build(w):
     for i, d in enumerate(CORNERS):
-        # two anemones to a team, and the pair on one long diagonal neutral, so the teams hold the same
-        team = (W.BLUE, 0, 1, 2, 0, 1, 2, W.BLUE)[i]
-        body = W.BLUE if i in (0, 7) else W.TEAMS[team]
-        column(w, d, body, W.BLUE if body != W.BLUE else W.GOLD if i else W.RUBY, i * 0.7)
+        # every anemone gold, so that they read as one kind of animal against the rest of the reef
+        body = W.TEAMS[2]
+        column(w, d, body, W.BLUE, i * 0.7)
         w.sow(d * (TOP - 6), d, W.WATER)
         w.sow(d * (TOP + 10), d, W.BASKET)
     k = 0
     for i in range(8):
         for j in range(i + 1, 8):
             if np.dot(CORNERS[i], CORNERS[j]) > 0.3:
-                ridge(w, CORNERS[i], CORNERS[j], W.TEAMS[k % 3])
+                ridge(w, CORNERS[i], CORNERS[j], W.TEAMS[0])
                 k += 1
     crust(w, np.random.default_rng(SEED))
 
@@ -168,7 +167,7 @@ SHOTS = {
     "rock": {"pos": [150, 520, 330], "target": [330, 330, -140], "fov": 84},
     "reef": {"pos": [120, 330, 720], "target": [430, 250, 330], "fov": 80},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Minnow", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Anemone", "element": "Space", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.0, "pace": 0.5},
     {"species": "Anemone", "element": "Charge", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 3.6},

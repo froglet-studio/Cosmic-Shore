@@ -189,6 +189,8 @@ def build(w):
             o = u * math.cos(a) + v * math.sin(a)
             w.plate(d * 435 + o * 8, o, d + o * 0.45, (7, 3.5, 26), W.BLUE if g % 3 else W.TEAMS[g // 3 % 3])
     torn(w)
+    head_, legs_, thread_ = W.TEAMS
+    D.paint(w, face=head_, edge=head_, tail=legs_, plate=legs_, leg=legs_, gate=legs_, thread=thread_, ladder=thread_)
 
 
 def torn(w):

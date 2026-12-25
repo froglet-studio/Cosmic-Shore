@@ -8,121 +8,102 @@ import math
 import numpy as np
 
 import land
+import wood
 import world as W
 
 KEY = "mobiles"
 SEED = 359
 NAME = "Hanging Balance"
-DESCRIPTION = "Great painted leaves hang on wires, every arm in balance with the one below it. Slip between the leaves, and under the arches of the sculptures that stand beneath them."
+DESCRIPTION = "Eight cascades of painted leaves hang on wires, each arm in balance with all that hangs below it. Spiral up inside one from leaf to leaf, then duck under the arches of the sculptures that stand beneath."
 ORIGIN = {
     "maker": "spiders that hang one leaf from another and move each thread until nothing turns",
     "today": "a spider's thread is a wall in a web and carries no weight (ECOSYSTEM 41.3.3)",
     "needs": "a thread with a load on it, and a spider that feels which way it leans",
 }
-HOOKS = W.fibonacci(12)
-#        half length, half width of each leaf, from the lowest arm up
-LEAVES = [((104, 62), (84, 50)), ((120, 72),), ((136, 82),), ((156, 96),)]
+TURN = W.frame([0.34, 0.90, 0.27], [0.86, -0.38, 0.33])
+HOOKS = [TURN @ W.unit([x, y, z]) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+FEET = [TURN @ np.array(v, float) for v in ([1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1])]
+PAINT = [W.TEAMS[k] for k in (0, 1, 2, 0, 1, 2, 1, 2)]           # one colour to a mobile
+SIZES = [(205 * 0.865 ** k, 104 * 0.875 ** k) for k in range(9)]  # half length and half width of each leaf, from the top down
+SWING = 0.62                                                    # how far each arm has swung on from the one above
 
 
-def leaf(w, c, along, up, size, team):
-    """One flat leaf: whole across its middle, drawn to a point at both ends, lying almost level."""
+def leaf(w, stem, along, up, size, team):
+    """One leaf cut from sheet: a point at either end, a pale rim, and its midrib a little lower than its edges."""
     L, B = size
     side = np.cross(up, along)
+
+    def at(u, v):
+        half = B * math.sin(math.pi * min(1.0, 0.03 + 0.94 * u)) ** 0.72 * (1.18 - 0.36 * u)
+        return stem + along * (2 * L * u) + side * half * v + up * (0.13 * B * v * v + 0.10 * L * math.sin(math.pi * u))
+    n = max(7, round(2 * L / 30))
+    m = 6 if B > 80 else 5 if B > 60 else 4 if B > 40 else 3
     w.part = "leaf"
-    n = max(7, round(2 * L / 26))
-    for k in range(n):
-        x0, x1 = -L + 2 * L * k / n, -L + 2 * L * (k + 1) / n
-        x = (x0 + x1) / 2
-        half = B * (1 - abs(x / L) ** 2.1) ** 0.8 * (1.0 + 0.22 * x / L)
-        cup = 7 * (x / L) ** 2
-        m = 4 if half > 66 else 3 if half > 44 else 2 if half > 22 else 1
-        for j in range(m):
-            y = (j - (m - 1) / 2) * 2 * half / m
-            w.plate(c + along * x + side * y + up * cup, W.unit(up - along * 0.16 * x / L), along, (2 * half / m * 0.96, 6, (x1 - x0) * 0.97), team)
+    wood.sheet(w, at, np.linspace(0, 1, n + 1), np.linspace(-0.92, 0.92, m + 1), team)
+    w.part = "rim"
+    for s in (-1, 1):
+        edge = [at(u, s) for u in np.linspace(0.0, 1.0, 15)]
+        w.rod([p + side * s * 11 + along * 9 * (2 * q / 14 - 1) for q, p in enumerate(edge)], 8, 8, 34, W.BLUE, normal=up)
 
 
 def hang(w, i):
+    """A cascade: every arm carries one leaf on its long end and all the rest on its short one."""
     d = HOOKS[i]
     u, v = W.tangent_pair(d)
-    rng = np.random.default_rng(SEED + i)
-    turn = rng.uniform(0, math.tau)
-    tall = len(LEAVES)
-    # weights from the bottom, so each arm can be cut where it balances
-    area = [[a * b for a, b in row] for row in LEAVES]
-    below = [0.0] * tall
-    for k in range(1, tall):
-        below[k] = below[k - 1] + sum(area[k - 1])
-    top = 1105.0
-    at = d * top
-    drop = 56.0
-    paint = [W.TEAMS[(i + k) % 3] for k in range(tall)]
+    turn = 1.7 * i
+    hand = 1 if i % 2 else -1
+    load = [a * b for a, b in SIZES]
+    hub = d * 965.0                                              # low enough that the longest arm clears the wall
     w.part = "wire"
-    w.rod([d * 1146, d * (top - drop)], 4, 4, 50, W.BLUE)
-    hub = d * (top - drop)
-    for k in range(tall - 1, -1, -1):
-        g = turn + (tall - 1 - k) * 2.05                         # each arm has swung on from the one above
+    w.rod([d * 1150, hub], 6, 6, 34, W.BLUE)
+    for k in range(len(SIZES) - 1):
+        g = turn + hand * SWING * k
         a = u * math.cos(g) + v * math.sin(g)
-        long = 235 + 26 * k                                      # the whole arm
-        mine = area[k][0]
-        other = below[k] if k else area[0][1]
-        out = long * other / (mine + other)                      # to the leaf
-        back = long - out
-        out, back = max(out, 74.0 + LEAVES[k][0][0] * 0.15), max(back, 34.0)
-        bow = 15
+        long = 300 * 0.885 ** k
+        mine, rest = load[k], sum(load[k + 1:])
+        out, back = long * rest / (mine + rest), long * mine / (mine + rest)    # where the two ends pull evenly
         w.part = "arm"
-        pts = [hub + a * x - d * bow * (x / out if x > 0 else -x / back) ** 2 for x in np.linspace(-back, out, 7)]
-        w.rod(pts, 9, 9, 48, W.BLUE)
-        leaf(w, pts[-1] + a * LEAVES[k][0][0] * 0.92 - d * 5, a, W.unit(d + 0.18 * np.cross(d, a) * (1 if k % 2 else -1)), LEAVES[k][0], paint[k])
-        if k == 0:
-            leaf(w, pts[0] - a * LEAVES[0][1][0] * 0.92 - d * 5, -a, d, LEAVES[0][1], W.TEAMS[(i + 2) % 3])
-        else:
-            w.part = "wire"
-            low = pts[0] - d * (62 + 8 * k)
-            w.rod([pts[0], low], 4, 4, 40, W.BLUE)
-            hub = low
+        pts = [hub + a * x - d * 26 * 0.9 ** k * (x / out if x > 0 else -x / back) ** 2 for x in np.linspace(-back, out, 9)]
+        w.rod(pts, 9, 9, 40, W.BLUE)
+        leaf(w, pts[-1] + a * 4, a, W.unit(d + 0.34 * hand * np.cross(d, a)), SIZES[k], PAINT[i])
+        if k == len(SIZES) - 2:
+            leaf(w, pts[0] - a * 4, -a, d, SIZES[k + 1], PAINT[i])
+            break
+        w.part = "wire"
+        low = pts[0] - d * 60 * 0.95 ** k
+        w.rod([pts[0], low], 5, 5, 24, W.BLUE)
+        hub = low
     w.sow(d * 1090 + u * 40, -d, W.BASKET)
 
 
 def feet():
-    """Where the standing ones go: the gaps under the hanging ones."""
-    V = W.fibonacci(400)
-    out = []
-    near = (V @ HOOKS.T).max(1)
-    while len(out) < 9:
-        k = int(np.argmin(near))
-        out.append(V[k])
-        near = np.maximum(near, V @ V[k])
-    return out
+    return FEET
 
 
 def stabile(w, i, d):
-    """Four fins that leave the ground apart, lean together, and go on past each other to a point."""
+    """Curved fins that leave the ground apart, lean together and pass one another, cut from one sheet and edged in white."""
     u, v = W.tangent_pair(d)
-    base = 0.8 * i
     fins = 3 + i % 2
-    size = (1.35, 1.05, 1.6)[i % 3]
-    w.part = "fin"
-    team = W.TEAMS[i % 3]
+    size = (1.45, 1.15)[i // 2 % 2]
+    team = PAINT[(i // 2 + 1) % 3]
     for f in range(fins):
-        g = base + math.tau * f / fins
+        g = 0.8 * i + math.tau * f / fins
         o = u * math.cos(g) + v * math.sin(g)
         q = np.cross(d, o)
-        n = 12
-        for k in range(n):
-            t0, t1 = k / n, (k + 1) / n
-            t = (t0 + t1) / 2
 
-            def mid(t):
-                return d * (452 + 262 * size * t ** 0.92) + o * size * (128 * (1 - t) ** 1.9 - 34 * t ** 2 + 16)
-            p0, p1 = mid(t0), mid(t1)
-            run = p1 - p0
-            wide = size * (20 + 74 * math.sin(math.pi * min(1, 0.16 + 0.80 * t)) ** 1.4) * (1.0 - 0.55 * t)
-            out = np.cross(q, run)
-            m = 3 if wide > 84 else 2 if wide > 44 else 1
-            for j in range(m):
-                y = (j - (m - 1) / 2) * wide / m
-                w.plate((p0 + p1) / 2 + W.unit(out) * y, q, run, (wide / m * 0.97, 8, np.linalg.norm(run) * 0.98), team if (f + i) % fins else W.TEAMS[(i + 1) % 3])
-        w.sow(d * 455 + o * size * 178, d, (W.BED, W.LEDGE, W.CLIMB)[f % 3])
+        def mid(t):
+            return d * (452 + 262 * size * t ** 0.92) + o * size * (150 * (1 - t) ** 1.9 - 40 * t * t + 18) + q * 38 * size * t * t
+
+        def at(t, y):
+            go = W.unit(mid(min(1, t + 0.01)) - mid(max(0, t - 0.01)))
+            wide = size * (16 + 82 * math.sin(math.pi * min(1, 0.14 + 0.82 * t)) ** 1.3) * (1.0 - 0.52 * t)
+            return mid(t) + W.unit(np.cross(q, go)) * wide * y / 2
+        w.part = "fin"
+        wood.sheet(w, at, np.linspace(0, 1, round(11 * size) + 1), np.linspace(-0.88, 0.88, 5), team)
+        w.part = "edge"
+        for s in (-1, 1):
+            w.rod([at(t, s) + (at(t, s) - mid(t)) * 11 / np.linalg.norm(at(t, s) - mid(t)) for t in np.linspace(0, 0.97, 17)], 10, 10, 36, W.BLUE, normal=q)
+        w.sow(d * 455 + o * size * 200, d, (W.BED, W.LEDGE, W.CLIMB)[f % 3])
 
 
 def ground(w, spots):
@@ -137,7 +118,7 @@ def ground(w, spots):
                 continue
             C, G, L = land.even(run, max(3, round(land.span(run) * 445 / 46)))
             for k, (c, g, l) in enumerate(zip(C, G, L)):
-                w.plate(c * 445, c, g, (25, 5, l * 445 * 0.94), (W.TEAMS[1], W.TEAMS[1], W.BLUE, W.TEAMS[0], W.TEAMS[0], W.BLUE, W.TEAMS[2], W.TEAMS[2], W.BLUE)[j])
+                w.plate(c * 445, c, g, (25, 5, l * 445 * 0.94), PAINT[(int(np.argmax(np.array(spots) @ c)) // 2 + 1) % 3] if j % 3 else W.BLUE)
                 if (k * 3 + j) % 29 == 0:
                     w.sow(c * 453, c, W.WATER)
 
@@ -158,14 +139,14 @@ def by(d, x, y, r, tx, ty, tr, fov=84):
 
 SHOTS = {
     "whole": {"azimuth": 30, "elevation": 26, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
-    "mobile": by(HOOKS[4], 420, 120, 760, 0, 0, 860),
-    "leaves": by(HOOKS[6], 90, 150, 700, -40, -40, 1000, 92),
+    "mobile": by(HOOKS[4], 430, 250, 800, 0, 0, 900, 82),
+    "leaves": by(HOOKS[6], 60, 90, 610, 0, 0, 1000, 92),
     "stabile": by(feet()[2], 230, 210, 520, 0, 0, 620, 88),
-    "under": by(feet()[0], 20, 10, 500, 260, 160, 760, 98),
+    "under": by(HOOKS[0], 70, 40, 480, 0, 0, 1000, 96),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
 FLORA = [
-    {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},
+    {"species": "Marram", "element": "Time", "count": 5, "cap": 6, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},
     {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 7, "sites": W.BASKET, "scale": 0.4},

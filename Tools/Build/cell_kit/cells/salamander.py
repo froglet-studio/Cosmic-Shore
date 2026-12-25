@@ -75,9 +75,9 @@ def salamander(w):
             skin(w, lb, 7, 38, 16, lambda s_, f, i, q: ("leg", SPOT if i in (2, 3) else HIDE))
             for j in range(4):
                 v = W.unit(P[2] - P[1])
-                q_ = W.unit(v + np.cross(up, v) * (j - 1.5) * 0.42 + g * 0.1)
+                q_ = W.unit(v + np.cross(up, v) * (j - 1.5) * 0.6 + g * 0.1)
                 w.part = "toe"
-                w.rod([hold(P[2] + q_ * e, 480, 1130) for e in (54, 86, 116)], 23, 20, 30, HIDE, normal=up)
+                w.rod([hold(P[2] + q_ * e, 480, 1130) for e in (66, 98, 130)], 19, 18, 30, HIDE, normal=up)
 
 
 def flame(w, foot, h, wide, lean, seed, dom):

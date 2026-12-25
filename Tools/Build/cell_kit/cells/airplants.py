@@ -71,7 +71,7 @@ def plant(w, c, axis, size, dom, k, leaves=16):
     w.part = "heel"
     for i in range(6):
         o = x * math.cos(i * math.tau / 6) + y * math.sin(i * math.tau / 6)
-        w.plate(c - axis * 13 + o * 9, W.unit(o - axis * 0.8), W.unit(axis + o * 0.8), (11, 5, 20), W.BLUE)
+        w.plate(c - axis * 13 + o * 18, W.unit(o - axis * 0.8), W.unit(axis + o * 0.8), (11, 5, 20), W.BLUE)
 
 
 def build(w):
