@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Left a Bit, Left a Bit, There Went the Champion, and Four Backs and One Voice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A paper donkey, sumo and a boat race". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Left a Bit, Left a Bit**: Come up the stream of sweets, go in by the hole and fly round between the sweets and the paper.
+2. **There Went the Champion**: Fly in under a roof between two tassels, pass between the wrestlers, then go out through the flying cushions.
+3. **Four Backs and One Voice**: Skim up a lane beside a boat, go under a bridge, then look down on the race from the middle.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Back by Tuesday, Wish You Were Here, and Turn, and Keep Turning (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A moon base, postage stamps and glassblowers". Never run in Unity. Toy Box, Cell Selector.

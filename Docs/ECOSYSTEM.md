@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A paper donkey, sumo and a boat race** (2026-12-25), three cells:
+
+- **Left a Bit, Left a Bit**: A fringed paper donkey as big as a world, hung by a rope, with the core and a coat of wrapped sweets inside it. Its side is torn open, toffees pour out, and children in paper hats jump for them round one in a blindfold with a stick.
+- **There Went the Champion**: Six sumo rings on clay blocks round the core, each under a hanging roof with four tassels, with two big wrestlers and a referee. Two of the bouts have just been lost, and the crowd has thrown its cushions.
+- **Four Backs and One Voice**: A river round the inside of a great hoop, with six long boats racing on it, four rowers and a cox to each, rings on the water where the oars came out, two bridges, and a crowd on the green in the middle.
+
 **A moon base, postage stamps and glassblowers** (2026-12-25), three cells:
 
 - **Back by Tuesday**: A small grey moon with ringed craters, four ribbed glass domes with gardens inside and tunnels between them, a lander on gold legs, two rovers with their tracks, people crossing in long bounds, and home hanging in the sky.
