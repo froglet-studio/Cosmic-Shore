@@ -14455,6 +14455,14 @@ And three more:
 
 They ask for a call that carries across a cell and turns others of a kind towards it, for a core that can be carried, very slowly, and for a courtship: two of a kind that mirror each other and hold still in a shape while it lasts.
 
+And three that hold on to it:
+
+- **Low Tide**: a crab holds the core up between its claws, on a beach it has covered in rays of rolled sand.
+- **The Strike**: an eagle has the core in its talons and its wings thrown open to stop, over a ring of peaks.
+- **The Hammock**: a sloth hangs from a bough by its claws, with the core asleep on its belly.
+
+They ask for a grazer that leaves a pattern of rolled leavings round its hole, for a hunter that circles high out by the wall and falls the whole height of the cell for one chance, and for a creature that grips one bough and carries a core in its lap while others feed in its fur.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
