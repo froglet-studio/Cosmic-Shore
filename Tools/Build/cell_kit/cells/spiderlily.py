@@ -13,7 +13,7 @@ import room
 
 KEY = "spiderlily"
 SEED = 2707
-NAME = "They Have Never Met"
+NAME = "It Leaves a Note"
 DESCRIPTION = "The leaves come up in the cold and have the place to themselves all winter, and wonder who they are doing it for. In spring they lie down. The whole summer there is nothing there at all. Then a storm comes, and three days after it there is a bare green stalk and a red firework on top of it, looking about for somebody to thank. It leaves a note. They have been writing to each other like this for a very long time. Fly in under the long curved stamens as under the ribs of an umbrella, over the ribbons, round the core, and down the bare stalk to see what is just coming up."
 ORIGIN = {
     "maker": "the bank of a rice field, a storm, and three days",
