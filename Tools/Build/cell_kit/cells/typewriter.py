@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "typewriter"
@@ -258,6 +259,19 @@ def letters(w):
         laid += 1
 
 
+WHOLE = np.array([math.cos(math.radians(26)) * math.sin(math.radians(30)), math.sin(math.radians(26)), math.cos(math.radians(26)) * math.cos(math.radians(30))])
+
+
+def pages(w):
+    """Everything typed so far, torn off and thrown over a shoulder: sheets turning over in the air, each with its lines on it."""
+    e = setting.Empty(w, WHOLE, 380)
+    rng = np.random.default_rng(SEED + 9)
+    for k, p in enumerate(e.places(48, 92, 225)):
+        n = W.unit(W.unit(p) * (1 if k % 3 else -1) + 0.6 * W.unit(rng.normal(size=3)))
+        size = min(190, 1.45 * float(e.clear(p)[0]))
+        setting.page(w, p, n, W.unit(rng.normal(size=3)), size * 0.78, size * 1.1, INK, bend=0.5 + 0.7 * rng.random(), part="page", seed=k)
+
+
 def build(w):
     bars(w)
     roller(w)
@@ -265,6 +279,7 @@ def build(w):
     keys(w)
     casing(w)
     frame(w)
+    pages(w)
     letters(w)
 
 

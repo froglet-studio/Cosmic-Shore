@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "docks"
@@ -201,12 +202,27 @@ def ground(w):
         w.sow(W.unit(d * 460 + x * 280 + go * 190) * 462, d, W.BED)
 
 
+def harbour(w):
+    """The water they all stand in, in long rolling roads, and the gulls that live on what is dropped."""
+    e = setting.Empty(w, np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866]), 400)
+    way = lambda p: np.cross(SPOTS[1], p) + 240 * SPOTS[1] * math.sin(p @ SPOTS[0] / 260)
+    for k, L in enumerate(e.lines(17, way, 900, 135, 360)):
+        setting.swell(w, L, W.unit, W.TEAMS[0], W.BLUE, 6, 24, 300)
+    e.see()
+    for k, p in enumerate(e.places(60, 74, 165)):
+        w.part = "gull"
+        go = W.unit(way(p) + 260 * W.unit(p) * math.sin(2.4 * k))
+        setting.gull(w, p, go, W.unit(W.unit(p) + 0.5 * np.cross(go, p) / np.linalg.norm(p) * math.sin(1.7 * k)), 88 + 30 * (k % 3), W.BLUE, W.TEAMS[1])
+
+
+
 def build(w):
     for k in range(6):
         ship(w, k)
         crane(w, k)
         yard(w, k)
     ground(w)
+    harbour(w)
     gold, iron = W.TEAMS[2], W.TEAMS[1]
     detail.paint(w, crane=gold, boom=gold, mast=gold, cab=gold, trolley=gold, quay=gold, hull=iron, bridge=iron, bollard=iron)
 

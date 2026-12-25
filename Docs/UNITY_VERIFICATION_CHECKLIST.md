@@ -2436,6 +2436,13 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: ten cells with empty skies, filled (Garrett, 2026-12-25)
+
+Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories and The Docks. Not opened in Unity. Toy Box, Cell Selector.
+
+1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
+2. Each holds one to four thousand more prisms than before, all under the kit's limit. Is the frame rate as good as before?
+
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.

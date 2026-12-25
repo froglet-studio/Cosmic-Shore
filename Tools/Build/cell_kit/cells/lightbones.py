@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "lightbones"
@@ -141,11 +142,31 @@ def breath(w):
         w.sow(go(q), go(n), (W.BED, W.LEDGE, W.CLIMB, W.WATER)[k % 4])
 
 
+def feathers(w):
+    """What the bone was for: the long feathers of the wing, rooted along its underside and swept together below the core, and down everywhere else."""
+    for k in range(17):
+        s = 0.05 + 0.90 * k / 16
+        q, n, t = on(s, -1.35, girth(s) + 26)
+        o = seat(s)[1]
+        L = []
+        for f in np.linspace(0, 1, 34):
+            r = (q @ o) * (1 - f) + (300 + 60 * (k % 2)) * f + 90 * math.sin(math.pi * f)
+            h = (q @ UP) * (1 - f) + (-1010 + 30 * (k % 3)) * f
+            p = W.unit(o + t * 0.55 * f) * r + UP * h
+            m = np.linalg.norm(p)
+            L.append(p / m * min(max(m, 470), 1140))
+        setting.feather(w, L, W.unit(o - UP * 0.7), 74, W.BLUE, W.TEAMS[2] if k % 4 == 3 else W.TEAMS[1], "flight")
+    e = setting.Empty(w, UP * 1120 - EX * 170, 420)
+    for k, L in enumerate(e.lines(44, lambda p: np.cross(UP, p) - UP * 260, 300, 64, 170, 120)):
+        setting.feather(w, L, W.unit(L[0]), 62, W.BLUE, W.TEAMS[0], "down", 5)
+
+
 def build(w):
     shell(w)
     struts(w)
     knuckles(w)
     breath(w)
+    feathers(w)
     land.first(w, "strut", "branch", "tie", "knuckle", "bone", "lining", "breath")
     room.open_starts(w)
 

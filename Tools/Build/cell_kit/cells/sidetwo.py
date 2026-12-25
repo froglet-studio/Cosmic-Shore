@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "sidetwo"
@@ -182,6 +183,15 @@ def post(w):
                 w.plate(go(p), go(d), go(t), (34, 34, 40), W.TEAMS[2])
 
 
+def heard(w):
+    """The song once it is out: every line of it hangs in the air over the side it came from, drawn the way sound is drawn."""
+    e = setting.Empty(w, at(ARM + 0.2, 830, 760), 300)
+    for k, L in enumerate(e.lines(48, lambda p: np.cross(UP, p) + UP * 34 * math.sin(p @ EX / 210), 900, 62, 175)):
+        face = 1 if L[len(L) // 2] @ UP > 0 else -1
+        loud = lambda i, k=k, face=face: (0.25 + 0.75 * max(0.0, math.sin(0.085 * i + k)) ** 0.7) * (0.55 + 0.45 * math.sin(0.9 * i + k) * math.cos(0.37 * i))
+        setting.waveform(w, L, UP, loud, W.TEAMS[2] if face > 0 else W.TEAMS[0], tall=120, part="sound")
+
+
 def build(w):
     record(w)
     arm(w)
@@ -192,6 +202,7 @@ def build(w):
         t = (2.5 if k % 2 else 4.5) - 0.0
         face = 1 if k % 4 < 2 else -1
         w.sow(go(at(a, OUT - WIDE * (int(t) + (a * face / math.tau) % 1), face * 58)), go(UP * face), (W.BED, W.LEDGE, W.CLIMB, W.WATER)[k // 2 % 4])
+    heard(w)
     land.first(w, "needle", "lift", "head", "collar", "arm", "weight", "post", "label", "crest", "thread", "wall")
     room.open_starts(w)
 

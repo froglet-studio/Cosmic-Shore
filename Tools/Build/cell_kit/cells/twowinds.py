@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "twowinds"
@@ -48,6 +49,18 @@ def scroll(a0, s, h, side):
     return ring(a0 + along / R, R + out, h)
 
 
+def eddies(w):
+    """Above and below the seam the same two winds fall into smaller and smaller whirls."""
+    e = setting.Empty(w, UP * 1130 + EX * 160, 400)
+    for k, p in enumerate(e.places(64, 92, 205)):
+        size = min(150, 0.86 * float(e.clear(p)[0])) * (0.72 + 0.28 * ((k * 0.618) % 1))
+        setting.eddy(w, p, W.unit(UP * 0.6 + W.unit(p) + 0.4 * W.tangent_pair(p)[k % 2]), size, W.TEAMS[2], W.TEAMS[0], 0.62 * size, 2.4 * k)
+    e.see()
+    for k, L in enumerate(e.lines(44, lambda p: np.cross(UP, p) + UP * 200 * math.sin(p @ EX / 180), 800, 48, 170)):
+        w.part = "drift"
+        w.rod(L, 24, 6, 34, W.BLUE, normal=W.unit, taper=lambda t: 0.3 + 0.8 * math.sin(math.pi * t), fill=0.92)
+
+
 def build(w):
     rows = 9
     for k in range(N):
@@ -80,6 +93,7 @@ def build(w):
             p = ring(a0 + (0.13 if j % 2 else -0.13), R + 40, h)
             w.sow(go(p), go(UP * math.copysign(1, h)), (W.BED, W.LEDGE, W.CLIMB, W.WATER)[(j + k) % 4])
     streams(w)
+    eddies(w)
     land.first(w, "eye", "outer", "inner", "outside", "inside")
     room.open_starts(w)
 

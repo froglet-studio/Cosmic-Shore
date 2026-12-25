@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "downwind"
@@ -130,11 +131,34 @@ def scent(w):
         w.sow(go(p), go(EY), (W.CLIMB, W.LEDGE, W.BED)[k // 2 % 3])
 
 
+def plume(w):
+    """The rest of the scent, torn thinner the further it has come: long threads that curl and break, each a road."""
+    e = setting.Empty(w, -EY * 1130 - UP * 60, 430)
+    way = lambda p: np.cross(EX, p) + EX * 420 * math.sin(p @ UP / 170 + p @ EY / 300) + 130 * W.unit(p) * math.sin(p @ EX / 140)
+    for k, L in enumerate(e.lines(70, way, 900, 58, 165)):
+        w.part = "thread"
+        P = W.resample(L, 38)
+        for i in range(len(P) - 1):
+            if (i + 3 * k) % 9 == 8:                                          # where the wind has torn it
+                continue
+            t = W.unit(P[i + 1] - P[i])
+            n = W.unit(P[i])
+            x = np.cross(t, n)
+            a = 0.35 * i + k
+            w.plate((P[i] + P[i + 1]) / 2, W.unit(n * math.cos(a) + x * math.sin(a)), t, (24 + 20 * math.sin(math.pi * i / len(P)), 6, 34), W.TEAMS[1] if k % 3 else W.BLUE)
+    e.see()
+    w.part = "pollen"
+    for k, p in enumerate(e.places(60, 62, 150)):                               # and what else is on the air at night
+        for d in W.fibonacci(8):
+            w.plate(p + d * 21, d, W.tangent_pair(d)[0], (20, 11, 20), W.TEAMS[0])
+
+
 def build(w):
     for side in (1, -1):
         comb(w, side)
     head(w)
     scent(w)
+    plume(w)
     land.first(w, "eye", "stem", "rib", "ruff", "fur", "scent", "hair")
     room.open_starts(w)
 

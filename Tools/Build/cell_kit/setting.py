@@ -1,0 +1,284 @@
+"""Fill the EMPTY side of a cell. `richness.py` says how bare a cell is to fly; this finds where, and puts something there.
+
+    e = Empty(w, lens=SHOTS_direction)      # lens: where the main picture is taken from, so that its view stays open
+    e.places(n, gap, apart)                 # the n emptiest places, the emptiest first, none within `gap` of a prism
+    e.trace(p, way, length, gap)            # a line from p along the field way(p), ended before it meets anything
+    e.lines(n, way, length, gap, apart)     # n such lines from the emptiest places
+
+and a few things to put there, each with the colours handed in: `feather`, `pondweed`, `eddy`, `page`, `waveform`, `bough`, `shoal`,
+`scale`, `gull`, `swell`. They are made for
+the cells that first needed them. Choose what the subject itself would leave in the air, and never the same for two neighbours.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+import world as W
+
+LOW, HIGH = 455.0, 1120.0
+
+
+class Empty:
+    def __init__(self, w, lens=None, wide=340.0):
+        self.w, self.lens, self.wide = w, None if lens is None else W.unit(lens), wide
+        self.more = []
+        self.see()
+
+    def see(self):
+        """Look again, after laying more."""
+        c = np.array(self.w.c, float).reshape(-1, 3)
+        s = np.array(self.w.s, float).reshape(-1, 3)
+        R = np.array(self.w.R, float).reshape(-1, 3, 3)
+        a = R[:, :, 2] * (s[:, 2:3] * 0.36)                                   # a long prism is three balls along its length
+        self.tree = cKDTree(np.concatenate([c, c + a, c - a]))
+
+    def clear(self, p):
+        """How far p is from the nearest prism, or from anything taken since."""
+        p = np.atleast_2d(p)
+        d = self.tree.query(p)[0]
+        if self.more:
+            d = np.minimum(d, cKDTree(np.array(self.more)).query(p)[0])
+        return d
+
+    def open(self, p):
+        """True where the main picture does not look through."""
+        p = np.atleast_2d(p)
+        if self.lens is None:
+            return np.ones(len(p), bool)
+        t = p @ self.lens
+        off = np.linalg.norm(p - t[:, None] * self.lens, axis=1)
+        return (t < 0) | (off > self.wide)
+
+    def places(self, n, gap=140.0, apart=260.0, low=LOW + 60, high=HIGH - 40, where=None):
+        P = np.concatenate([W.fibonacci(420) * r for r in np.linspace(low, high, 7)])
+        P = P[self.open(P)]
+        if where is not None:
+            P = P[[bool(where(p)) for p in P]]
+        d = self.clear(P) if len(P) else np.zeros(0)
+        out = []
+        while len(out) < n and len(P):
+            k = int(np.argmax(d))
+            if d[k] < gap:
+                break
+            out.append(P[k])
+            d = np.minimum(d, np.linalg.norm(P - P[k], axis=1) * gap / apart)
+        return out
+
+    def trace(self, p, way, length, gap=70.0, step=20.0, take=True):
+        """Both ways from p along way(p), as far as there is room, `length` at most."""
+        def half(sign):
+            q, out = np.asarray(p, float), []
+            for _ in range(int(length / 2 / step)):
+                q = q + W.unit(way(q)) * step * sign
+                r = np.linalg.norm(q)
+                q = q / r * min(max(r, LOW), HIGH)
+                if self.clear(q)[0] < gap or not self.open(q)[0]:
+                    break
+                out.append(q)
+            return out
+        L = half(-1)[::-1] + [np.asarray(p, float)] + half(1)
+        if take:
+            self.more += L[::3]
+        return np.array(L)
+
+    def lines(self, n, way, length, gap=70.0, apart=240.0, least=160.0):
+        out = []
+        for p in self.places(n * 2, gap * 1.3, apart):
+            if len(out) == n:
+                break
+            if self.clear(p)[0] < gap:
+                continue
+            L = self.trace(p, way, length, gap, take=False)
+            if (len(L) - 1) * 20 >= least:
+                self.more += list(L[::3])
+                out.append(L)
+        return out
+
+
+def _ends(L, step):
+    L = W.resample(np.asarray(L, float), step)
+    return L, [W.unit(L[min(i + 1, len(L) - 1)] - L[max(i - 1, 0)]) for i in range(len(L))]
+
+
+def feather(w, L, face, wide, shaft, vane, part="feather", notch=9):
+    """A feather along the line L, root first: a pale shaft and two vanes of barbs that lean toward the tip, with a split here and there."""
+    L, T = _ends(L, 30)
+    n = len(L)
+    w.part = part + " shaft"
+    w.rod(L, 13, 11, 30, shaft, normal=face, taper=lambda t: 1.2 - 0.85 * t, fill=0.95)
+    w.part = part
+    for i in range(2, n - 1):
+        t = i / (n - 1)
+        out = wide * min(1, 5 * (t - 0.06)) * (1 - max(0, (t - 0.72) / 0.28) ** 2) ** 0.5
+        f = W.unit(face - T[i] * (face @ T[i]))
+        s = np.cross(T[i], f)
+        for m in (-1, 1):
+            if (i + 4 * (m > 0)) % notch == 0 or out < 16:
+                continue
+            reach = out * (1.0 if m > 0 else 0.72)
+            d = W.unit(s * m + T[i] * 0.55)
+            k = 2 if reach > 62 else 1
+            for h in range(k):
+                c = L[i] + d * (9 + reach * (h + 0.5) / k) - f * (0.10 * reach * ((h + 0.5) / k) ** 2)
+                w.plate(c, W.unit(f + d * 0.2 * (h + 0.5) / k), d, (24, 5, reach / k * 0.95), vane)
+
+
+def pondweed(w, L, stem, needle, tip=W.BLUE, size=1.0, part="weed"):
+    """A stem along L with a whorl of forked needles at every joint."""
+    L, T = _ends(L, 29)
+    w.part = part + " stem"
+    w.rod(L, 13 * size, 13 * size, 29, stem, fill=0.94)
+    w.part = part
+    for j in range(1, len(L) - 1, 3):
+        a, b = W.tangent_pair(T[j])
+        near = size * (1 - 0.5 * j / len(L))
+        for m in range(7):
+            q = math.tau * (m + 0.5 * (j % 2)) / 7
+            o = a * math.cos(q) + b * math.sin(q)
+            v = np.cross(T[j], o)
+            e = W.unit(o + T[j] * 0.45)
+            w.plate(L[j] + e * (12 + 26 * near), v, e, (8, 8, 46 * near), needle)
+            for f in (-1, 1):
+                h = W.unit(e + v * 0.42 * f + T[j] * 0.35)
+                w.plate(L[j] + e * (12 + 53 * near) + h * 23 * near, v, h, (6, 6, 40 * near), tip if (j // 3) % 4 == 0 else needle)
+
+
+def eddy(w, c, axis, size, one, two, tall=60.0, turn=0.0, part="eddy"):
+    """A small whirl: two winds wound into each other round an open eye."""
+    x, y = W.tangent_pair(axis)
+    w.part = part
+    for g, dom in ((0, one), (1, two)):
+        P = []
+        for s in np.linspace(0, 1, 40):
+            a = turn + math.pi * g + 4.6 * s
+            P.append(c + (x * math.cos(a) + y * math.sin(a)) * size * (0.24 + 0.76 * s ** 1.15))
+        w.rod(np.array(P), tall, 8, 34, dom, normal=lambda p: W.unit((p - c) - axis * ((p - c) @ axis)), taper=lambda t: 1.0 - 0.45 * t, fill=0.94)
+
+
+def page(w, c, normal, up, wide, tall, ink, paper=W.BLUE, bend=0.5, lines=7, part="page", seed=0):
+    """A sheet of paper turning over in the air, bent round one axis, with lines of print on it."""
+    up = W.unit(up - normal * (up @ normal))
+    s = np.cross(up, normal)
+    rng = np.random.default_rng(seed)
+    at = lambda u, v, lift=0.0: c + s * u * wide / 2 + up * v * tall / 2 - normal * (bend * tall * 0.30 * v * v - lift)
+    m, n = 3, 6
+    for j in range(n):
+        v0, v1 = -1 + 2 * j / n, -1 + 2 * (j + 1) / n
+        for i in range(m):
+            u = -1 + 2 * (i + 0.5) / m
+            a, b = at(u, v0), at(u, v1)
+            f = W.unit(b - a)
+            w.part = part
+            w.plate((a + b) / 2, np.cross(s, f) if np.cross(s, f) @ normal > 0 else -np.cross(s, f), f, (wide / m * 0.95, 4, np.linalg.norm(b - a) * 0.94), paper)
+    w.part = part + " print"
+    for j in range(lines):
+        v = 0.78 - 1.56 * j / (lines - 1)
+        end = 0.82 if j % 4 != 3 else 0.1
+        u = -0.82
+        while u < end:
+            word = rng.uniform(0.16, 0.42)
+            if u + word > end + 0.1:
+                break
+            f = W.unit(at(0, v + 0.02) - at(0, v - 0.02))
+            nn = np.cross(s, f)
+            nn = nn if nn @ normal > 0 else -nn
+            w.plate(at(u + word / 2, v) + nn * 9, nn, s, (tall / lines * 0.42, 6, word * wide / 2 * 0.95), ink)
+            u += word + 0.09
+
+
+def waveform(w, L, up, loud, dom, line=W.BLUE, tall=80.0, step=17.0, part="sound"):
+    """Sound as it is drawn: upright bars along the line L, as tall as `loud(i)` (0 to 1), on one thin thread."""
+    L, T = _ends(L, step)
+    for i in range(1, len(L) - 1):
+        u = up(L[i]) if callable(up) else up
+        u = W.unit(u - T[i] * (u @ T[i]))
+        h = 9 + tall * abs(loud(i))
+        w.part = part
+        w.plate(L[i], np.cross(T[i], u), u, (step * 0.52, 7, h), dom)
+
+
+def bough(w, L, bark, leaf, turned, wide=20.0, part="bough", seed=0):
+    """A bough along L with leaves on short stalks either side, each leaf two halves folded on its rib. `turned` is the colour of one in five."""
+    L, T = _ends(L, 46)
+    rng = np.random.default_rng(seed)
+    w.part = part
+    w.rod(L, wide, wide * 0.8, 46, bark, fill=0.94, taper=lambda t: 1.2 - 0.85 * t)
+    w.part = part + " leaf"
+    for i in range(1, len(L)):
+        a, b = W.tangent_pair(T[i])
+        for q in range(2):
+            o = 2.4 * i + math.pi * q
+            out = W.unit((a * math.cos(o) + b * math.sin(o)) + T[i] * 0.5)
+            s = W.unit(np.cross(out, rng.normal(size=3)))
+            n = np.cross(s, out)
+            size = rng.uniform(50, 78)
+            dom = turned if rng.random() < 0.2 else leaf
+            for m in (-1, 1):
+                w.plate(L[i] + out * (18 + size / 2) + s * m * size * 0.20 + n * size * 0.05, W.unit(n - s * m * 0.45), W.unit(out - s * m * 0.16), (size * 0.32, 6, size), dom)
+
+
+def fish(w, c, ahead, up, size, body, fin):
+    """A small fish: two flanks, a brow, a forked tail."""
+    s = W.unit(np.cross(up, ahead))
+    up = np.cross(ahead, s)
+    for m in (-1, 1):
+        w.plate(c + s * m * size * 0.10, W.unit(s * m + ahead * 0.05), ahead, (size * 0.40, 6, size * 0.62), body)
+        w.plate(c - ahead * size * 0.56 + up * m * size * 0.17, s, W.unit(-ahead + up * m * 0.8), (size * 0.15, 5, size * 0.40), fin)
+    w.plate(c + ahead * size * 0.44, up, ahead, (size * 0.17, size * 0.25, size * 0.20), fin)
+
+
+def shoal(w, L, size, body, fin, across=46.0, every=62.0, part="shoal", seed=0):
+    """Fish in file along L, three or four abreast, the whole file swaying together."""
+    L, T = _ends(L, every)
+    rng = np.random.default_rng(seed)
+    w.part = part
+    for i in range(len(L)):
+        a, b = W.tangent_pair(L[i])
+        for q in range(3):
+            o = math.tau * q / 3 + 0.8 * i
+            fish(w, L[i] + (a * math.cos(o) + b * math.sin(o)) * across + T[i] * rng.uniform(-16, 16), T[i], W.unit(L[i]), size * rng.uniform(0.75, 1.15), body, fin)
+
+
+def scale(w, L, dom, tick, wide=13.0, part="scale"):
+    """A graduated arc, as on an instrument: a thin band along L with a long mark across it at every fifth and a short one on one side between."""
+    L, T = _ends(L, 34)
+    w.part = part
+    w.rod(L, wide, 7, 34, dom, normal=W.unit, fill=0.95)
+    w.part = part + " mark"
+    for i in range(1, len(L) - 1):
+        r = W.unit(L[i])
+        s = np.cross(T[i], r)
+        h = 44 if i % 5 == 0 else 15
+        for m in (-1, 1) if i % 5 == 0 else (1,):
+            w.plate(L[i] + s * m * (wide / 2 + 6 + h / 2), r, s, (7, 7, h), tick)
+
+
+def gull(w, c, ahead, up, size, wing, tip):
+    s = W.unit(np.cross(up, ahead))
+    up = np.cross(ahead, s)
+    w.plate(c, up, ahead, (size * 0.16, size * 0.13, size * 0.62), wing)
+    for m in (-1, 1):
+        a = W.unit(s * m + up * 0.45 - ahead * 0.05)
+        b = W.unit(s * m - up * 0.12 - ahead * 0.45)
+        w.plate(c + a * size * 0.36, W.unit(up - s * m * 0.45), a, (size * 0.26, 6, size * 0.52), wing)
+        k = c + a * size * 0.64
+        w.plate(k + b * size * 0.32, W.unit(up + s * m * 0.12), b, (size * 0.17, 6, size * 0.60), tip)
+
+
+def swell(w, L, up, dom, crest, rows=4, high=20.0, long=230.0, part="swell"):
+    """A road of water along L: `rows` strips side by side that rise and fall together, white where they peak."""
+    L, T = _ends(L, 36)
+    for i in range(len(L) - 1):
+        u = W.unit(up(L[i]))
+        s = W.unit(np.cross(T[i], u))
+        for q in range(rows):
+            f = lambda j: math.tau * j * 36 / long + 0.7 * q
+            y0, y1 = high * math.sin(f(i)), high * math.sin(f(i + 1))
+            o = s * (q - (rows - 1) / 2) * 34
+            A, B_ = L[i] + o + u * y0, L[i + 1] + o + u * y1
+            t = W.unit(B_ - A)
+            w.part = part
+            w.plate((A + B_) / 2, np.cross(t, s), t, (30, 6, np.linalg.norm(B_ - A) * 0.94), crest if y0 > high * 0.72 else dom)

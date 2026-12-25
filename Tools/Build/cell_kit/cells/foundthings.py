@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "foundthings"
@@ -211,6 +212,22 @@ def bed(w, rng):
             w.sow(go(p + n * (size * 0.6 + 6)), go(n), (W.BED, W.WATER)[len(laid) // 3 % 2])
 
 
+def stream(w):
+    """The stream it all came out of: weed combed one way, and round stones rolling along the bottom."""
+    e = setting.Empty(w, look(FRONT - 1.0, 760, 800), 420)
+    way = lambda p: np.cross(UP, p) + UP * 230 * math.sin(p @ EX / 260)
+    for k, L in enumerate(e.lines(15, way, 760, 105, 330)):
+        setting.pondweed(w, L, W.TEAMS[0], W.TEAMS[0], W.TEAMS[2], 0.95, "weed")
+    e.see()
+    w.part = "cobble"
+    for k, p in enumerate(e.places(26, 100, 240)):
+        size = 40 + 26 * ((k * 0.618) % 1)
+        x = W.unit(p)
+        for d in W.fibonacci(int(size * size / 130)):
+            q = d - x * (d @ x) * 0.42
+            w.plate(p + q * size, W.unit(d + x * (d @ x) * 0.6), W.tangent_pair(d)[0], (size * 0.42, 11, size * 0.42), W.BLUE if k % 3 else W.TEAMS[1])
+
+
 def build(w):
     rng = np.random.default_rng(SEED)
     house(w, rng)
@@ -222,6 +239,7 @@ def build(w):
         t, x, y = ring(u)
         n = W.unit(x * math.cos(k * 1.9) + y * math.sin(k * 1.9))
         w.sow(go(spine(u) + n * (girth(u) + 48)), go(n), (W.LEDGE, W.CLIMB)[k % 2])
+    stream(w)
     land.first(w, "eye", "jaw", "leg", "gill", "snail", "head", "shoulder", "belly", "silk")
     room.open_starts(w)
 

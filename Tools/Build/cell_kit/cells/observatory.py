@@ -9,6 +9,7 @@ import numpy as np
 
 import detail
 import land
+import setting
 import world as W
 
 KEY = "observatory"
@@ -231,6 +232,20 @@ def constellations(w):
         laid += 1
 
 
+POLE = W.unit(np.array([0.36, 0.86, -0.36]))
+
+
+def charts(w):
+    """The sky as they have measured it: hour circles and parallels, marked in degrees, hung where the stars are."""
+    e = setting.Empty(w, np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866]), 330)
+    round_, along = (lambda p: np.cross(POLE, p)), (lambda p: POLE - W.unit(p) * (POLE @ W.unit(p)))
+    for k, L in enumerate(e.lines(13, round_, 1300, 80, 380)):
+        setting.scale(w, L, W.TEAMS[2], W.BLUE)
+    for k, L in enumerate(e.lines(11, along, 900, 70, 330)):
+        setting.scale(w, L, W.TEAMS[1], W.BLUE, 11)
+
+
+
 def build(w):
     for k, (d, a, b, R, lean) in enumerate(SITES):
         w.part = "floor"
@@ -247,6 +262,7 @@ def build(w):
         w.sow(d * (FLOOR + 48 + R * 1.05) - a * R * 0.5, d, W.BASKET)
     peaks(w)
     constellations(w)
+    charts(w)
 
 
 def by(k, x, y, z, tx, tz, fov=86):
