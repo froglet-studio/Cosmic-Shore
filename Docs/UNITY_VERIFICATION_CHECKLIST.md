@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Slightly Sour Rain, Thirteen and No More and Any Breath at All (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Stone towers, thirteen solids and wind chimes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Slightly Sour Rain**: follow the river once round between the towers, then fly through the round hole in the widest one. Is there always a clear way on?
+2. **Thirteen and No More**: go in by one door, round the solid in the middle, and out by a door of another shape. Are the doors wide enough at speed?
+3. **Any Breath at All**: go down the inside of one set, round the striker, and out past the sail. Is the space between the tubes comfortable?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Learning the Ropes, Slow Enough to Bend and Seven in the Air (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Eight knots, folded mountains and six jugglers". Never run in Unity. Toy Box, Cell Selector.
