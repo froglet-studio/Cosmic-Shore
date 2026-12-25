@@ -33813,6 +33813,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Ladies First to It Is Not Celery (2026-12-25, `claude/forest-cells-84`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{okra,seaholly,fennel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Ladies First: through the middle of the slices, in where the side is cut, round the core between the seeds, and out at the top.
+- [ ] Nobody Else Dressed Up: in between two points of the ruff, up over the edge, through the gaps in the thimble, and round the core.
+- [ ] It Is Not Celery: in where the coat has come open, round the core, up one of the pipes, and out through the hair.
+
 ## 🔴 Three forests, Too Many Fingers to One House on the Canal (2026-12-25, `claude/forest-cells-83`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{citronhand,flamelily,tulipmania}.py`.
