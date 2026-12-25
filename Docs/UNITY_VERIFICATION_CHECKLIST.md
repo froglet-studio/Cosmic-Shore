@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 What Is the Password and Shoes Off (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is the Password** (a den made of blankets): does the wall read as patchwork that sags between the chairs? Find the dog on the map, the torch and the tin telephone. Do the strings of lights get in the way at speed?
+2. **Shoes Off** (a soft play centre): fly down both tubes from end to end, and out by a window. Then find the boy who is not coming out. Is the slide clear to follow down?
+
 ## 🔴 All the Way Down to the Toe and Not There This Morning (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
