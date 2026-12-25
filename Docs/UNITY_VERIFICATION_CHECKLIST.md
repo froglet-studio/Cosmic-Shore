@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Brought the Air Down Itself, That Is Not Its Head and Falling Slowly, on Purpose (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Brought the Air Down Itself**: fly up into the bell from below, round the core and out past the spider. Is there room?
+2. **That Is Not Its Head**: which head did you go for first? Then fly down the back between the thorns.
+3. **Falling Slowly, on Purpose**: fly up the rings, along the fish and out between the ribs of a wing.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 An Angel Until Lunchtime, Two Short and One Long and It Kept the Stings (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

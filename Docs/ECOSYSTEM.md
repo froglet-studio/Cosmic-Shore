@@ -14632,6 +14632,14 @@ And three that carry something:
 
 They ask for a glass creature whose crystal shows from every side, for a light that one creature uses to talk to another, and for a thief that eats danger prisms and wears them.
 
+And three that have found a way round it:
+
+- **It Brought the Air Down Itself**: a water spider climbing into its silk bell, and the core is the air it has carried down.
+- **That Is Not Its Head**: a thorny devil on top of the core with its real head tucked down and the false one held up.
+- **Falling Slowly, on Purpose**: a flying fish going over the core with all four wings open and the tip of its tail still beating the water.
+
+They ask for a creature that carries small crystals to one place, for a decoy with a second crystal that is empty, and for a glider that leaves its hunter by going where it cannot follow.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
