@@ -9,6 +9,7 @@ import numpy as np
 
 import detail
 import land
+import setting
 import world as W
 
 KEY = "wrecks"
@@ -223,10 +224,21 @@ def floor(w):
         laid += 1
 
 
+def air(w):
+    """What was shut inside them when they went down is still coming out."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    for k, L in enumerate(e.lines(30, lambda p: W.unit(p) + 0.5 * W.unit(np.cross(np.array([0.3, 0.9, 0.3]), p)) * (1 + math.sin(p[0] / 120)), 620, 88, 235)):
+        if np.linalg.norm(L[0]) > np.linalg.norm(L[-1]):
+            L = L[::-1]
+        w.part = "bubble"
+        setting.bubbles(w, L, 58, W.TEAMS[k % 2 * 2], W.BLUE)
+
+
 def build(w):
     for i in range(len(SHIPS)):
         hull(w, i)
     chains(w)
+    air(w)
     floor(w)
 
 

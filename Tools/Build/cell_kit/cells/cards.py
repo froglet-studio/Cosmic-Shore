@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "cards"
@@ -149,6 +150,17 @@ def table(w):
             w.sow(d * 463, d, W.BED if i % 2 else W.WATER)
 
 
+def draught(w):
+    """Somebody has opened a door. What was not leaning on anything is in the air."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "loose card"
+    for k, p in enumerate(e.places(70, 80, 205)):
+        q = W.unit(p)
+        a, b = W.tangent_pair(q)
+        n = W.unit(q * math.cos(1.3 * k) + a * math.sin(1.3 * k) + 0.5 * b * math.cos(2.9 * k))
+        setting.card(w, p, n, W.unit(a * math.cos(k) + b * math.sin(k)), min(118, 0.98 * float(e.clear(p)[0])), W.TEAMS[k % 2], k // 2, 0.2 + 0.5 * ((k * 0.618) % 1))
+
+
 def build(w):
     roofs = [house(w, i) for i in range(len(HOUSES))]
     done = set()
@@ -157,6 +169,7 @@ def build(w):
         j = min(far)[1]
         done.add((i, j))
         spring(w, i, j, roofs[i], W.TEAMS[i % 3], W.BLUE)
+    draught(w)
     fans(w)
     table(w)
 

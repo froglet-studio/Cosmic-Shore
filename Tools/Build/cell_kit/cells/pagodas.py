@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "pagodas"
@@ -273,10 +274,22 @@ def ground(w):
                         w.part = "step"
 
 
+def lanterns(w):
+    """Let go from every roof on the same night: files of paper lanterns, going up and round."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    w.part = "paper lantern"
+    for k, L in enumerate(e.lines(21, lambda p: W.unit(np.cross(np.array([0.2, 0.95, 0.24]), p)) + 0.9 * W.unit(p) * math.sin(p[0] / 210 + p[1] / 330), 640, 96, 260)):
+        for j, c in enumerate(W.resample(L, 150)):
+            q = W.unit(c)
+            tilt = W.unit(q + 0.25 * W.tangent_pair(q)[0] * math.sin(3 * j + k))
+            setting.lantern(w, c, tilt, 40 + 13 * ((j * 0.618 + k * 0.38) % 1), W.TEAMS[2] if k % 3 else W.TEAMS[1], W.TEAMS[1] if k % 3 else W.TEAMS[2])
+
+
 def build(w):
     for k in range(7):
         pagoda(w, k)
     dragon(w)
+    lanterns(w)
     ground(w)
     wall, tile, paper = W.TEAMS                              # one dragon in one colour, or it is lost among the roofs
     detail.paint(w, eave=tile, spire=tile, scale=paper, fin=paper, head=paper, leg=paper, room=wall, corner=wall, rail=wall, terrace=wall, step=wall, lantern=wall)

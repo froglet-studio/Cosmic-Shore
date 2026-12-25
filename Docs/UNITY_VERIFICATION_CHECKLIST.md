@@ -2436,14 +2436,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
-## 🔴 Cell kit: ten cells with empty skies, filled (Garrett, 2026-12-25)
+## 🔴 Cell kit: eighteen cells with empty skies, filled (Garrett, 2026-12-25)
 
-Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories and The Docks. Not opened in Unity. Toy Box, Cell Selector.
+Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories, The Docks, Snow Globes, House of Cards, Night at the Fair, Dragon Festival, Music Box, Next in Line, Ship Graveyard and Comets. Not opened in Unity. Toy Box, Cell Selector.
 
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
-2. Each holds one to four thousand more prisms than before, all under the kit's limit. Is the frame rate as good as before?
+2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2475,7 +2475,12 @@ Not opened in Unity. Toy Box, Cell Selector.
 22. **Come a Little Closer**: weave between the rays all the way round, then rest inside the great empty bubble. Are the gaps between rays wide enough at speed, and can you tell the three meals from the rays that hold them?
 23. **One Size Fits All**: fly through the open loops one after another along the thread, then in at the worm's mouth and out at a gap in its side. Is a loop wide enough at speed, and can you turn inside the worm?
 24. **Home by Dark**: go in at the great mouth and fly down through the doorways, room by room. How many rooms can you get through before you no longer fit, and can you turn round in the last one?
-25. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+25. **Bless You**: go in by the great round door, follow the coiled tube once round the core, and come out among the hairs. Is there room inside the grain at speed, and can you tell the four other sorts of pollen apart?
+26. **Safety in Numbers**: fly the streets between the towers, go up inside the hollow one and out of its roof with the swimmers. Is the stalk wide enough, and do the towers read as crowds of single bacteria?
+27. **Wrong Coat**: ride the waves of the frill from the tail to the whip, then slip in through one of the long openings in its side. Can you see where the old coat ends and the new one begins, and is there room inside?
+28. **Room for One**: go in by the hole the winner made, follow the running edge round between the egg and its rising wall, and come out where the wall has not lifted yet. Does the gap narrow gently enough to judge at speed?
+29. **Word for Word**: follow the tape of letters into the slot, pass the three carriers, then climb the chain of beads through the roof to what it has made. Can you read the tape as letters from a moving ship, and find the way up?
+30. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
    Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
    Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
    (recoloured, no form changed): does each kind of thing read as one thing from across the cell?

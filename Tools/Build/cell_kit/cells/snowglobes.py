@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "snowglobes"
@@ -252,9 +253,21 @@ def ground(w):
                     w.plate(c + v * h + u * 11, z, u, (6, 5, 17), team)
 
 
+def weather(w):
+    """It has got out. Flakes as big as doors, no two alike, coming down between the globes."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "great flake"
+    for k, p in enumerate(e.places(74, 78, 200)):
+        q = W.unit(p)
+        n = W.unit(q * math.cos(1.9 * k) + W.tangent_pair(q)[k % 2] * math.sin(1.9 * k))
+        size = min(118, 0.86 * float(e.clear(p)[0])) * (0.62 + 0.38 * ((k * 0.618) % 1))
+        setting.flake(w, p, n, size, W.TEAMS[2] if k % 4 == 0 else W.BLUE, W.TEAMS[k % 2], k, (0.38 + 0.2 * ((k * 0.38) % 1), 0.74))
+
+
 def build(w):
     for k in range(5):
         scenes(w, k, *globe(w, k))
+    weather(w)
     ground(w)
 
 

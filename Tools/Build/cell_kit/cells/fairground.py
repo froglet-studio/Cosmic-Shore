@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "fairground"
@@ -227,11 +228,21 @@ def ground(w):
         room.see()
 
 
+def fireworks(w):
+    """Ten o'clock. The last night always ends the same way."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 360)
+    for k, p in enumerate(e.places(24, 125, 300, low=700)):
+        size = min(205, 1.05 * float(e.clear(p)[0]))
+        w.part = "firework"
+        setting.burst(w, p, size, W.TEAMS[k % 3], W.BLUE, 22 if size < 150 else 32)
+
+
 def build(w):
     for k in range(4):
         wheel(w, k)
         skelter(w, k)
     bunting(w)
+    fireworks(w)
     ground(w)
 
 

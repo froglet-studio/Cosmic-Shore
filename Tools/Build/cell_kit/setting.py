@@ -6,7 +6,7 @@
     e.lines(n, way, length, gap, apart)     # n such lines from the emptiest places
 
 and a few things to put there, each with the colours handed in: `feather`, `pondweed`, `eddy`, `page`, `waveform`, `bough`, `shoal`,
-`scale`, `gull`, `swell`. They are made for
+`scale`, `gull`, `swell`, `flake`, `card`, `burst`, `lantern`, `punched`, `seagrass`, `bubbles`, `meteor`. They are made for
 the cells that first needed them. Choose what the subject itself would leave in the air, and never the same for two neighbours.
 """
 from __future__ import annotations
@@ -282,3 +282,125 @@ def swell(w, L, up, dom, crest, rows=4, high=20.0, long=230.0, part="swell"):
             t = W.unit(B_ - A)
             w.part = part
             w.plate((A + B_) / 2, np.cross(t, s), t, (30, 6, np.linalg.norm(B_ - A) * 0.94), crest if y0 > high * 0.72 else dom)
+
+
+def flake(w, c, n, size, dom, tip=W.BLUE, turn=0.0, branch=(0.45, 0.72)):
+    """A snowflake: six arms, two pairs of side needles on each, and a hexagon at the heart."""
+    x, y = W.tangent_pair(n)
+    for k in range(6):
+        a = turn + math.tau * k / 6
+        g, s = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
+        w.plate(c + g * size * 0.60, n, g, (size * 0.10, 8, size * 0.76), dom)
+        w.plate(c + (g * 0.866 + s * 0.5) * size * 0.17, n, W.unit(s * 0.866 - g * 0.5), (size * 0.09, 8, size * 0.15), tip)
+        for t, h in zip(branch, (0.30, 0.20)):
+            for m in (-1, 1):
+                d = W.unit(g * 0.5 + s * m * 0.866)
+                w.plate(c + g * size * t + d * size * (0.08 + h / 2), n, d, (size * 0.075, 7, size * h), tip)
+
+
+def card(w, c, n, up, size, pip, sort=0, bend=0.3):
+    """A playing card on its way down: a pale face a little bent, and three pips on either side, in the shape of its suit."""
+    up = W.unit(up - n * (up @ n))
+    s = np.cross(up, n)
+    at = lambda u, v: c + s * u * size * 0.5 + up * v * size * 0.72 - n * bend * size * 0.45 * v * v
+    for j in range(4):
+        for i in range(2):
+            a, b = at(i - 0.5, -1 + j / 2), at(i - 0.5, -0.5 + j / 2)
+            f = W.unit(b - a)
+            w.plate((a + b) / 2, np.cross(s, f), f, (size * 0.47, 5, np.linalg.norm(b - a) * 0.95), W.BLUE)
+    for v in (-0.62, 0.0, 0.62):
+        f = W.unit(at(0, v + 0.02) - at(0, v - 0.02))
+        nn = np.cross(s, f)
+        for m in (-1, 1):
+            p = at(0, v) + nn * m * 10
+            if sort % 2:                                                     # a diamond is one square on its corner, a club or a heart three squares
+                w.plate(p, nn, W.unit(f + s), (size * 0.24, 7, size * 0.24), pip)
+            else:
+                for g in (f * 0.12, (s * 0.12 - f * 0.08), (-s * 0.12 - f * 0.08)):
+                    w.plate(p + g * size, nn, f, (size * 0.18, 7, size * 0.18), pip)
+
+
+def burst(w, c, size, dom, tip=W.BLUE, arms=34, fall=None, seed=0):
+    """A firework a second after: arms of sparks flung out of one place, breaking up and starting to fall."""
+    fall = W.unit(-c) if fall is None else fall
+    for k, d in enumerate(W.fibonacci(arms)):
+        for t in (0.30, 0.50, 0.70, 0.88, 1.04):
+            p = c + d * size * t + fall * size * 0.26 * t ** 2.4
+            g = W.unit(d + fall * 0.62 * t ** 1.4)
+            w.plate(p, W.tangent_pair(g)[0], g, (size * (0.075 - 0.030 * t), 8, size * 0.145), tip if t > 1 else dom)
+
+
+def lantern(w, c, up, R, dom, trim):
+    """A paper lantern: ribs round a bellied skin, a cap, a foot and a tassel."""
+    x, y = W.tangent_pair(up)
+    for q, h in enumerate((-0.60, 0.0, 0.60)):
+        r = R * math.sqrt(1 - 0.62 * h * h)
+        for k in range(9):
+            a = math.tau * (k + 0.5 * (q % 2)) / 9
+            o = x * math.cos(a) + y * math.sin(a)
+            w.plate(c + o * r + up * h * R, W.unit(o + up * h * 0.75), W.unit(up - o * h * 0.75), (math.tau * r / 9 * 0.88, 7, R * 0.56), dom)
+    for m in (-1, 1):
+        w.ring(c + up * m * R * 1.0, up, R * 0.50, R * 0.17, 9, 8, trim, face="out", fill=0.93)
+    for k in range(3):
+        w.plate(c - up * R * (1.32 + 0.34 * k), x if k % 2 else y, up, (R * 0.16, R * 0.16, R * 0.30), trim)
+
+
+def punched(w, L, up, wide, dom, edge=W.BLUE, seed=0):
+    """A strip of card with a tune punched in it: five tracks, and a hole wherever a tooth is to sound."""
+    L, T = _ends(L, 34)
+    rng = np.random.default_rng(seed)
+    for i in range(len(L) - 1):
+        t = W.unit(L[i + 1] - L[i])
+        s = W.unit(np.cross(t, up(L[i])))
+        n = np.cross(s, t)
+        m = (L[i] + L[i + 1]) / 2
+        for q in range(5):
+            if 0 < i < len(L) - 2 and rng.random() < 0.30:
+                continue
+            w.plate(m + s * (q - 2) * wide / 5, n, t, (wide / 5 * 0.90, 6, np.linalg.norm(L[i + 1] - L[i]) * 0.92), dom)
+        for g in (-1, 1):
+            w.plate(m + s * g * (wide / 2 + 8), n, t, (9, 14, np.linalg.norm(L[i + 1] - L[i]) * 0.94), edge)
+
+
+def seagrass(w, c, up, way, tall, dom, turned, seed=0, blades=6):
+    """A tuft of long flat leaves from one root, all laid over by the same water."""
+    rng = np.random.default_rng(seed)
+    x, y = W.tangent_pair(up)
+    for k in range(blades):
+        a = math.tau * k / blades + rng.uniform(-0.3, 0.3)
+        o = x * math.cos(a) + y * math.sin(a)
+        h = tall * rng.uniform(0.62, 1.0)
+        P = [c + o * (12 + 60 * t) + up * h * t * (1 - 0.18 * t) + way * h * (0.42 * t * t + 0.07 * math.sin(6 * t + k)) for t in np.linspace(0, 1, 10)]
+        w.rod(np.array(P), 25, 6, 38, turned if k % 3 == 2 else dom, normal=W.unit(o * 0.6 + way), taper=lambda t: 1.1 - 0.75 * t ** 2, fill=0.94)
+
+
+def bubbles(w, L, size, dom, rim=W.BLUE):
+    """Air going up along L, each bubble bigger than the one below and flattened like a cap."""
+    L, T = _ends(L, 20)
+    s, i = 0.0, 0
+    run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))])
+    while s < run[-1]:
+        t = s / run[-1]
+        R = size * (0.35 + 0.65 * t)
+        j = int(np.searchsorted(run, s))
+        z = T[min(j, len(T) - 1)]
+        x, y = W.tangent_pair(z)
+        c = L[min(j, len(L) - 1)] + (x * math.cos(2.4 * i) + y * math.sin(2.4 * i)) * size * 0.45
+        w.ring(c, z, R, R * 0.24, 7, 9, rim, face="out", fill=0.92)
+        w.ring(c + z * R * 0.36, W.unit(z), R * 0.74, R * 0.46, 7, 7, dom, face="axis", fill=0.84)
+        s += 2.9 * R + 14
+        i += 1
+
+
+def meteor(w, L, wide, dom, head=W.BLUE):
+    """A streak along L, broken where it burned unevenly, brightest and widest at the end."""
+    L, T = _ends(L, 44)
+    n = len(L) - 1
+    for i in range(n):
+        t = (i + 1) / n
+        g = W.unit(L[i + 1] - L[i])
+        w.plate((L[i] + L[i + 1]) / 2, W.unit(L[i]), g, (wide * (0.25 + 0.75 * t), 8, 44 * (0.80 + 0.15 * t)), dom)
+    x, y = W.tangent_pair(T[-1])
+    for k in range(5):
+        o = x * math.cos(math.tau * k / 5) + y * math.sin(math.tau * k / 5)
+        w.plate(L[-1] + T[-1] * wide * 0.75 + o * wide * 0.62, W.unit(o + T[-1] * 0.7), W.unit(T[-1] - o * 0.7), (wide * 0.70, 9, wide * 1.2), head)

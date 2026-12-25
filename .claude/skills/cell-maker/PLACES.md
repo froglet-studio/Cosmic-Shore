@@ -70,6 +70,16 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
 
+- **From the landscapes thread, 2026-12-25** (cells in its open pull requests):
+  - A form worked out from a real law reads as real with no explanation: curls in a magnetic field, equal-pressure lines, flow round a ball, balances tipped by their loads, Penrose tiles.
+  - Two layers of thin bars a little apart and nearly alike make bands that shift as the pilot moves (`moire`).
+  - Show a moving person as six large copies along one arc, the body in one colour and the head in another. Guide lines beside them hid them.
+  - Lay a floor or lawn in rings round an axis. A scattered floor in team colours reads as confetti.
+  - Slabs over a lower floor give cracks deep enough to fly in: from each seed, walk out to the nearest bisector and stop short (`drylake`).
+  - Draw mountains as columns that run straight up, with a seam kept on every ridge. Rows offset like bricks turned them into cones.
+  - Following a contour, skip any stretch already drawn, or lines are laid twice and taken away as overlaps.
+  - A big area in one team is thinned hard to balance the three, so give most of it to neutral blue.
+
 ## The core, the wall, the air and the sky
 
 Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,
