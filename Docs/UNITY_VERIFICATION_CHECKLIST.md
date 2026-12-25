@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That Was My Chair, It Will Only Crease Again, and Ready or Not (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Was My Chair, It Will Only Crease Again, and Ready or Not". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Was My Chair**: Fly round between the chairs and the runners, then turn over and do the same on the other side.
+2. **It Will Only Crease Again**: Fly along the flat part until you catch up with the iron, then go on into the folds.
+3. **Ready or Not**: Fly round and find all nine.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Wants to Stop First, Neither of Them Is Going to Go, and Five for the Lot (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "An audience, a cycle track and a car boot sale". Never run in Unity. Toy Box, Cell Selector.

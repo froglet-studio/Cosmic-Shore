@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Was My Chair, It Will Only Crease Again, and Ready or Not** (2026-12-25), three cells:
+
+- **That Was My Chair**: A dance floor goes out from the core like a brim, with a ring of chairs on it and one more person than there are chairs. The music has just stopped, two people have got the same chair, and somebody is sitting on the floor. On the other side of the floor another party is still running.
+- **It Will Only Crease Again**: The core is a striped shirt that is nothing but creases. An iron as big as a ship is going round it, and behind it the cloth lies flat and every stripe runs straight. Where it started there is already a new crease.
+- **Ready or Not**: Somebody is counting with their face against the biggest tree on the core, and nine others have hidden, badly. One is behind a lamp post, one is behind a curtain with both feet showing, and one has simply put both hands over their eyes.
+
 **An audience, a cycle track and a car boot sale** (2026-12-25), three cells:
 
 - **Nobody Wants to Stop First**: The inside of a great hoop is an audience, and all you see of it is hands, about a hundred and forty pairs of them, clapping. The core is the stage with the curtain down, the cast is taking another bow along the front of it, and flowers are in the air. One person in the third row has both arms folded.
