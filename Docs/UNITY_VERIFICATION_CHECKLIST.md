@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Fine Until Thursday to Nobody Knows How They Decide (2026-12-25, `claude/forest-cells-57`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pinecone,cocoapod,beechmast}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Fine Until Thursday: in on the side where a squirrel has been at it, round the core, up behind the scales, and out at the tip.
+- [ ] Before It Was Chocolate: in over the edge of the husk, round the core between the beans, and down to the point at the bottom.
+- [ ] Nobody Knows How They Decide: in between two of the four doors, round the core, and out past the bristles.
+
 ## 🔴 Three forests, Nobody Is Watching to He Took the Map (2026-12-25, `claude/forest-cells-56`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{kettle,piggybank,helicopter}.py`.
