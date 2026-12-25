@@ -937,8 +937,13 @@ public static class Program
         var keys = doc.RootElement.GetProperty("colonies");
         for (int i = 0; i < keys.GetArrayLength(); i++)
             if (i >= lib.Colonies.Length || lib.Colonies[i].Key != keys[i].GetString()) keyBad++;
-        int cases = 0, bad = 0, crystalRoute = 0, prismRoute = 0, smallBig = 0, bigWithFloor = 0;
+        int cases = 0, bad = 0, crystalRoute = 0, prismRoute = 0, smallBig = 0, bigWithFloor = 0, spikyChosen = 0, smallSpiky = 0, zeroFloorBad = 0;
         string first = "";
+        // the spiky floor (ShapeshifterFauna.leastSpikySwarm, off by default): these colonies only from 10 bodies or more
+        var spiky = new int[lib.Colonies.Length];
+        var none = new int[lib.Colonies.Length];
+        for (int i = 0; i < lib.Colonies.Length; i++)
+            if (lib.Colonies[i].Key is "lionfish" or "mantis_shrimp" or "seadragon") spiky[i] = 10;
         var taken = new System.Collections.Generic.List<int>();
         var floored = new System.Collections.Generic.List<int>();
         var watch = new System.Diagnostics.Stopwatch();
@@ -970,13 +975,21 @@ public static class Program
                 bigWithFloor++;
                 if (floored.Count < 6) smallBig++;
             }
+            if (table.Choose(n, token, prisms, minted, floored, out int sc, out _, 7, 6, spiky) != ShapeshifterRecipes.Route.None && spiky[sc] > 0)
+            {
+                spikyChosen++;
+                if (floored.Count < 10) smallSpiky++;
+            }
+            // a floor table of zeros changes nothing
+            if (table.Choose(n, token, prisms, minted, floored, out int zc, out int zk, 7, 0, none) != route || zc != ci || (ci >= 0 && zk != k)) zeroFloorBad++;
             if (route == ShapeshifterRecipes.Route.Crystals) crystalRoute++;
             if (route == ShapeshifterRecipes.Route.Prisms) prismRoute++;
             if (!ok) { bad++; if (first.Length == 0) first = $"; first miss: crowd {cases} of {n}, game {got} {(ci < 0 ? "-" : lib.Colonies[ci].Key)} {k}, lab {want}"; }
         }
-        Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0,
+        Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0 && smallSpiky == 0 && zeroFloorBad == 0,
             $"{cases} crowds ({crystalRoute} by crystals, {prismRoute} by prisms), {bad} answered unlike the model{first}; " +
-            $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
+            $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; with the spiky 10-body floor {spikyChosen} spiky, " +
+            $"{smallSpiky} from fewer; a zero floor table changed {zeroFloorBad}; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
     }
 
     // B26. A merged colony grows into its size by eating (ShapeshifterGrowth, as ShapeshifterColony.Growth.cs ships it;
