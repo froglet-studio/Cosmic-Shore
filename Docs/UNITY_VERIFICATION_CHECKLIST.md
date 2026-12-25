@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Any Day Now and Master Plan (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Day Now** (a dragon in its egg): follow the dragon from tail to nose. Does the head read as a head, with one eye not quite shut? Is there room between the coil and the shell at speed?
+2. **Master Plan** (a base in a volcano): fly in at the rocket's side door and out of the bottom, then out through the open roof. Do the lava's danger prisms read as dangerous? Do the sharks read?
+
 ## 🔴 One More Lap and Through the Glass (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
