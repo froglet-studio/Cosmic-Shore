@@ -14624,6 +14624,14 @@ And three that notice things:
 
 They ask for ears that know what moves on the far side of the cell, for a plant that lets go and swims somewhere better, and for a hammer that hits one prism once and has to wait.
 
+And three that carry something:
+
+- **An Angel Until Lunchtime**: a sea angel, clear all through, with the core where its heart is. Six orange arms come out of its head when it sees food.
+- **Two Short and One Long**: a firefly over long grass with the core for its lamp. Somebody in the grass has answered.
+- **It Kept the Stings**: a flame sea slug arched over the core, on its way to an anemone. The stings it eats end up in the tips along its back.
+
+They ask for a glass creature whose crystal shows from every side, for a light that one creature uses to talk to another, and for a thief that eats danger prisms and wears them.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

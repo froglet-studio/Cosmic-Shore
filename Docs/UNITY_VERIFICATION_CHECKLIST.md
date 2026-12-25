@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 An Angel Until Lunchtime, Two Short and One Long and It Kept the Stings (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **An Angel Until Lunchtime**: fly in through its side, round the core and out again. Can the core be seen from every side?
+2. **Two Short and One Long**: fly between the bands of the tail and round the lamp. Does it read as a firefly from the start?
+3. **It Kept the Stings**: fly along the slug's back between the flames, then down past the horns to the anemone. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Heard You Take Off, It Got Up and Left and Do Not Tap on the Glass (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
