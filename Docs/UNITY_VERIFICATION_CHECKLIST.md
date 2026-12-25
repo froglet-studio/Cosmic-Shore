@@ -2436,6 +2436,18 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: First One In, The Long Drink, Six Taps, Due North and A Thousand Teeth, and ten cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **First One In**: follow a pollen tube from its grain down to the seed. Is the way in clear, and is the tube wide enough at speed?
+2. **The Long Drink**: race round inside the coiled tongue. Do you see the turns coming, and can you tell which way is out?
+3. **Six Taps**: climb between the threads to where they meet, then go down the inside of the rope. Is the mouth of the rope easy to find?
+4. **Due North**: thread the row of crystals from one end to the core. Does your vessel fit through them? Then ride between two rails of the field.
+5. **A Thousand Teeth**: one full lap down the groove. Is it wide enough, and can you leave through the slot above at speed?
+6. **Atoll, Falling Aspens, Hop Garden, Nautilus, The Caravan Rests, Nerves, Leaf Skeletons, Dragon Festival, Phages, Multiball**: does each kind of thing
+   read as one thing from across the cell?
+
 ## 🔴 Cell kit: Two Wheels, Where Light Lands and Something Sweet, and a clearer Station and Cobra Lilies (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.

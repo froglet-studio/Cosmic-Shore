@@ -345,6 +345,16 @@ Lessons from the pictures so far:
   edge glows and the far end stays in sight.
 - **A gap in the shell should show the core.** Something Sweet was a closed bud until every other leaf lost nine courses at the waist.
 - **`W.resample(P, step)` takes a spacing, not a count.** Name windows, hoops and sites by course only after printing `len(P)`.
+- **Draw the thing you can't see.** Due North is a small swimmer, and what fills the cell is the field round it: lines traced through a real field
+  (`pull`, two poles), a rail either side to ride, and a dust of filings turned along it. An invisible force, traced step by step, gives long clean
+  curves that never cross, which is hard to design by hand. Flow, heat, sound and scent are still free.
+- **The seam of a tennis ball is the best closed track on a sphere.** `a cos t + b cos 3t, a sin t - b sin 3t, 2 sqrt(ab) sin 2t` (a + b = 1, b near
+  0.24) goes everywhere, never meets itself and never turns sharply. A Thousand Teeth lays a whole belt along it, and one lap shows the whole cell.
+- **Tall pairs that lean in and almost meet make a tunnel you can leave.** The slot overhead is the way out, and the row of tips draws the line ahead.
+- **Repaint before you rebuild.** Of 200 older cells looked at together, the ten weakest all had a good form dealt out in three teams. One
+  `detail.paint` line each, thing by thing (dragon gold, roofs purple, walls cyan), fixed all ten; no form was changed.
+- **The dark sky is worn out as an answer.** `Abyss` is on more than a third of all cells. Take it when the form is made of thin lines; under big solid
+  bodies choose one of the other skies, or the cells start to look like one another.
 - **Two sides are two colours, and the ground is the third.** Endgame's chessmen had gold collars on blue and purple bodies and read as jars; one
   colour to a side, the board in gold and pale, and they were chessmen from across the cell. Mind the Gap's two nerves did it from the first draft.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
