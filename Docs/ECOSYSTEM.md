@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**An audience, a cycle track and a car boot sale** (2026-12-25), three cells:
+
+- **Nobody Wants to Stop First**: The inside of a great hoop is an audience, and all you see of it is hands, about a hundred and forty pairs of them, clapping. The core is the stage with the curtain down, the cast is taking another bow along the front of it, and flowers are in the air. One person in the third row has both arms folded.
+- **Neither of Them Is Going to Go**: A banked cycle track goes round the core like the inside of a bowl, with its lines, a chequered finish and a bell. Two riders have stopped high on the bank and are waiting for each other, and ten more go past below them.
+- **Five for the Lot**: Thirty-nine cars are parked in rings round the core with their boots open and tables of lamps, clocks, books and vases behind them. A rocking horse stands at one end, piles of chairs at the other, and six bunches of balloons are tied up between.
+
 **A diving tower, snow ploughs and wires from tower to tower** (2026-12-25), three cells:
 
 - **It Did Not Look This High from Down There**: The core is a swimming pool with lanes and swimmers. A diving tower goes up from it almost to the wall of the cell, strung with flags, with divers coming off the lower boards. One person stands at the end of the top board and the queue behind goes all the way down the ladder and round the pool.
