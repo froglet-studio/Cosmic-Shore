@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Made It Herself, Mostly Mouth and You Can See His Supper (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Made It Herself**: fly in under her chin, past the eggs and round the core inside the shell. Can you get out between two ribs?
+2. **Mostly Mouth**: fly into the mouth, round the core and out again, then follow the tail to its light.
+3. **You Can See His Supper**: from the front, does it read as a frog with the core inside it?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Do Not Make Her Laugh, It Is Wearing Them and All It Does Is Row (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

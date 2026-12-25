@@ -14664,6 +14664,14 @@ And three that carry the core about with them:
 
 They ask for a creature that stores food for its own kind and gives it back, for a hunter that wears what is left of its meals and can shed the lot, and for one whose prisms change colour in waves that show which way it is about to go.
 
+And three with the core inside them:
+
+- **She Made It Herself**: an argonaut, an octopus in the paper shell she makes for her eggs, with the core for a lamp inside it.
+- **Mostly Mouth**: a gulper eel with its mouth open round the core, and a long thin tail with a light on the end.
+- **You Can See His Supper**: a glass frog on the back of a leaf, clear underneath, so the core shows as what he has inside. His eggs are beside him.
+
+They ask for a creature that builds a shell round something it wants to keep and can leave it behind, for a mouth that closes on a whole patch of the cell, and for a clear body that shows what it ate last.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
