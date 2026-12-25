@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Another Ninety Years, That Was Not the Word, It Wants Salt and It Came with the House (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Another Ninety Years** (a limestone cave): fly between the two pairs of hands on either side. Is there room? Then find the couple who met.
+2. **That Was Not the Word** (a wizard's cellar): follow the beard from his chin to its end, twice round. Can you keep to it?
+3. **It Wants Salt** (an ogre's cave): fly over the pot, then under the hams and onions. Can you see that there is a knight in the soup?
+4. **It Came with the House** (an igloo): fly out by the tunnel. Does the light between the snow blocks read as snow?
+
 ## 🔴 It Is Meant to Sound Like That, Everybody Is Under Arrest, Halfway Through a Buttercup and It Was Only Strawberry (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

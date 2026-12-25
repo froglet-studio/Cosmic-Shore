@@ -194,6 +194,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
   the whole cave hangs. Give the sleepers one colour and her another.
+- **Give the cave its own people** (Another Ninety Years, 2026-12-25). A stalactite and a stalagmite with a face and two arms each make a limestone
+  cave that nobody has seen before, out of the plainest parts there are.
+- **One long thing all the way round the room** (the beard in That Was Not the Word) is a road for the player. Put what it picked up on top of it, and
+  work out where each lap passes before placing anybody, or the cat ends up inside the sleeve.
+- **Small faces sit on the skin, not in it.** On a ball of radius r, eyes and noses go at r + 6 or more, or the ball's own plates remove them.
 - **A pattern on the wall must line up from row to row** (It Is Meant to Sound Like That, 2026-12-25). Give every row a whole number of plates to each
   repeat, and colour by row and column. Colouring by angle leaves every stripe with a torn edge.
 - **Lettering on the outside of a glass wall** is seen back to front from inside, and people see at once where they are (It Was Only Strawberry).
