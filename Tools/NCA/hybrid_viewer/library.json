@@ -1,0 +1,19 @@
+{
+  "colours": {"lizard": [0.49, 0.88, 0.42], "whale": [0.35, 0.66, 1.0], "jelly": [1.0, 0.48, 0.85],
+              "humpback": [0.62, 0.70, 0.82], "dragonfly": [0.25, 0.85, 0.78], "nettle": [1.0, 0.6, 0.29], "puffer": [0.92, 0.83, 0.42]},
+  "rules": [
+    {"id": "h1-4000", "title": "Three animals", "model": "../results/hybrid3d/model_04000.pt", "forms": 3,
+     "note": "October's rule: lizard, whale and jellyfish, trained 4,000 steps. Strong forms: most blends settle on whale.",
+     "surprises": [
+       {"label": "Lizard + jelly seed", "kind": "blend", "a": "lizard", "b": "jelly", "t": 0.5, "say": "Half lizard, half jelly genome. It turned whale, then budded jellyfish bells along its body."},
+       {"label": "Split a lizard", "kind": "split", "a": "lizard", "say": "Cut in two: both halves regrow, fused into conjoined twins."},
+       {"label": "Whale | jelly splice", "kind": "splice", "a": "whale", "b": "jelly", "say": "A whale with a jellyfish front half. The jelly wins first, then the whale comes back."},
+       {"label": "Twin lizards", "kind": "twins", "a": "lizard", "b": "lizard", "say": "Two lizard seeds side by side."}]},
+    {"id": "h1-2000", "title": "Three animals, early", "model": "../results/hybrid3d/model_02000.pt", "forms": 3,
+     "note": "The same rule halfway through training (2,000 steps): weaker forms, more hybrids. A living fossil.",
+     "surprises": [
+       {"label": "Lizard + whale seed", "kind": "blend", "a": "lizard", "b": "whale", "t": 0.5, "say": "A lizard that grows a whale tail, and keeps it."},
+       {"label": "Split a lizard", "kind": "split", "a": "lizard", "say": "One half regrows as a lizard, the other grows a jellyfish bell."},
+       {"label": "Whale + jelly twins", "kind": "twins", "a": "whale", "b": "jelly", "say": "A whale seed and a jelly seed growing into each other."}]}
+  ]
+}

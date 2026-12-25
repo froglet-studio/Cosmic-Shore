@@ -1,0 +1,166 @@
+"""The hybrid library: every checkpoint of every hybrid run, scored by the scorecard (hybrid7_probe.py), kept as
+living fossils, and the distinct ones picked for the lab page.
+
+    python3 Tools/NCA/hybrid7_library.py score  --runs /mnt/project-files/hybrid3d/h7 [--threads 1]   # probe new checkpoints
+    python3 Tools/NCA/hybrid7_library.py table                                                          # print the library
+    python3 Tools/NCA/hybrid7_library.py pick   --out Tools/NCA/hybrid_viewer/library.json [--n 6]     # elites -> page
+
+lib.jsonl (one line per checkpoint): run, step, model path, forms, the scorecard and every hybrid run's numbers.
+
+ELITES. A rule is kept if it is the best in its niche, MAP-Elites style. Niches: how often hybrids stay mixed
+(mixed_time in quarters) x what kind of surprise it makes most (twins / a third animal / runaway / none).
+Quality inside a niche: fidelity of the pure animals (lower error) with dust as a heavy penalty
+(Garrett: stray fragments break the illusion; weight them high even when tiny). The incumbent (h1 step 4000,
+three animals) is always kept as the control.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+LIB = "/mnt/project-files/hybrid3d/h7/lib.jsonl"
+PROBES = "/mnt/project-files/hybrid3d/h7/probes"
+
+
+def load(lib=LIB):
+    if not os.path.isfile(lib):
+        return []
+    return [json.loads(l) for l in open(lib) if l.strip()]
+
+
+def score_new(runs_root, threads=1, steps=600, extra=()):
+    from hybrid7_probe import probe, sheet
+    have = {(r["run"], r["step"]) for r in load()}
+    todo = []
+    for d in sorted(glob.glob(os.path.join(runs_root, "*"))) + list(extra):
+        for m in sorted(glob.glob(os.path.join(d, "model_*.pt"))):
+            st = int(re.findall(r"model_(\d+)", m)[0])
+            run = os.path.basename(d.rstrip("/"))
+            if (run, st) not in have and st > 0:
+                todo.append((run, st, m))
+    for run, st, m in todo:
+        forms = 3 if run.startswith("h1") else 7
+        out, X, meta, names = probe(m, forms, steps, threads=threads)
+        pd = os.path.join(PROBES, f"{run}_{st:05d}")
+        os.makedirs(pd, exist_ok=True)
+        sheet(X, meta, names, os.path.join(pd, "sheet.png"))
+        json.dump(out, open(os.path.join(pd, "score.json"), "w"))
+        row = {"run": run, "step": st, "model": m, "forms": forms, "score": out["score"],
+               "runs": [{k: v for k, v in r.items() if k != "trace"} for r in out["runs"]]}
+        with open(LIB, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        s = out["score"]
+        print(f"{run} {st}: fid {s['fid']:.5f} cut {s['cut_fid']:.5f} dust {s['dust_pure']:.1f}/{s['dust_hybrid']:.1f} "
+              f"mixed {s['mixed_time']:.2f} end {s['mixed_end']:.2f} flips {s['flips']:.2f} third {s['third']:.2f} "
+              f"twins {s['multi_body']:.2f} runaway {s['runaway']:.2f}", flush=True)
+
+
+def niche(s):
+    kind = max((("twins", s["multi_body"] + s["cut_multi"]), ("third", s["third"]), ("runaway", s["runaway"])), key=lambda t: t[1])
+    return (min(3, int(s["mixed_time"] * 4)), kind[0] if kind[1] > 0.05 else "none")
+
+
+def quality(r):
+    s = r["score"]
+    return -(s["fid"] + 0.5 * s["cut_fid"]) - 2e-4 * (s["dust_pure"] + s["dust_hybrid"]) - 0.01 * s["dead"]
+
+
+def elites(rows):
+    best = {}
+    for r in rows:
+        k = niche(r["score"])
+        if k not in best or quality(r) > quality(best[k]):
+            best[k] = r
+    return best
+
+
+def describe(h):
+    a, b = h["a"], h["b"]
+    bits = []
+    if h["mixed_time"] > 0.5:
+        bits.append(f"stays mixed {round(100 * h['mixed_time'])}% of the time")
+    if h["flips"] >= 2:
+        bits.append(f"the lead changes hands {h['flips']} times")
+    if h["third"] > 0.15:
+        bits.append(f"a {h['third_who']} appears ({round(100 * h['third'])}%) though neither parent is one")
+    if h["bodies"] >= 2:
+        bits.append(f"splits into {h['bodies']} bodies")
+    if h["runaway"] > 2.5:
+        bits.append(f"keeps growing ({h['runaway']:.1f}x the bigger parent)")
+    share = sorted(zip(h.get("_names", []), h["share"]), key=lambda t: -t[1])[:2]
+    tail = " Ends " + " / ".join(f"{n} {round(100 * v)}%" for n, v in share if v > 0.05) + "." if share else ""
+    return (", ".join(bits).capitalize() + "." if bits else "Settles quickly.") + tail
+
+
+def interest(h):
+    return h["mixed_time"] + 0.25 * min(h["flips"], 4) + 2 * (h["third"] > 0.15) + 1.5 * (h["bodies"] >= 2) + 0.5 * (h["runaway"] > 2.5) - 0.002 * h["dust"]
+
+
+def surprises(row, n=5):
+    names = [r["a"] for r in row["runs"] if r["kind"] == "pure"]
+    hy = [dict(r, _names=names) for r in row["runs"] if r["kind"] in ("blend", "splice")]
+    hy.sort(key=interest, reverse=True)
+    out, used = [], set()
+    for h in hy:
+        key = frozenset((h["a"], h["b"]))
+        if key in used or interest(h) < 0.3:
+            continue
+        used.add(key)
+        lab = f"{h['a'].capitalize()} + {h['b']} seed" if h["kind"] == "blend" else f"{h['a'].capitalize()} | {h['b']} splice"
+        out.append({"label": lab, "kind": h["kind"], "a": h["a"], "b": h["b"], "t": 0.5 if h["kind"] == "blend" else None, "say": describe(h)})
+        if len(out) >= n - 1:
+            break
+    cuts = [r for r in row["runs"] if r["kind"] == "cut" and r["bodies"] >= 2]
+    if cuts:
+        c = cuts[0]
+        out.append({"label": f"Split a {c['a']}", "kind": "split", "a": c["a"], "say": f"Cut in two, the {c['a']} regrows as {c['bodies']} bodies."})
+    else:
+        out.append({"label": "Shoot a puffer", "kind": "shoot", "a": names[-1], "say": "Grown, then shot through: watch the tunnel close."})
+    return [{k: v for k, v in s.items() if v is not None} for s in out]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("score"); s.add_argument("--runs", default="/mnt/project-files/hybrid3d/h7"); s.add_argument("--threads", type=int, default=1)
+    s.add_argument("--steps", type=int, default=600); s.add_argument("--extra", nargs="*", default=[])
+    sub.add_parser("table")
+    p = sub.add_parser("pick"); p.add_argument("--out", required=True); p.add_argument("--n", type=int, default=6)
+    a = ap.parse_args()
+    if a.cmd == "score":
+        score_new(a.runs, a.threads, a.steps, a.extra)
+    elif a.cmd == "table":
+        for r in sorted(load(), key=lambda r: (r["run"], r["step"])):
+            s = r["score"]
+            print(f"{r['run']:8s} {r['step']:5d} {str(niche(s)):18s} q {quality(r):.5f} fid {s['fid']:.5f} mixed {s['mixed_time']:.2f} "
+                  f"third {s['third']:.2f} twins {s['multi_body']:.2f}/{s['cut_multi']:.2f} runaway {s['runaway']:.2f} dust {s['dust_pure']:.1f}/{s['dust_hybrid']:.1f}")
+    else:
+        rows = load()
+        el = sorted(elites(rows).values(), key=quality, reverse=True)[:a.n]
+        spec = json.load(open(a.out))
+        keep = [r for r in spec["rules"] if r["id"].startswith("h1-")]
+        new = []
+        for r in el:
+            if r["run"].startswith("h1"):
+                continue
+            s = r["score"]
+            k = niche(s)
+            new.append({"id": f"{r['run']}-{r['step']}", "title": f"{r['run'].upper()} step {r['step']}",
+                        "model": r["model"], "forms": r["forms"],
+                        "note": f"Seven animals. Hybrids stay mixed {round(100 * s['mixed_time'])}% of the time; "
+                                f"{round(100 * s['third'])}% of pairings make a third animal, {round(100 * s['multi_body'])}% split into several bodies. "
+                                f"Pure-animal error {s['fid']:.4f}, stray cells {s['dust_pure'] + s['dust_hybrid']:.1f}. Niche: {k[1]}.",
+                        "surprises": surprises(r)})
+        spec["rules"] = new + keep
+        json.dump(spec, open(a.out, "w"), indent=1)
+        print("library:", [r["id"] for r in spec["rules"]])
+
+
+if __name__ == "__main__":
+    main()
