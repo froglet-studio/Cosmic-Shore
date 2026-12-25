@@ -26,6 +26,7 @@ GROUPS = (
     ("rotifer", "wheel animal"),
     ("daphnia", "water flea"),
     ("copepod", "cyclops", "one eye is plenty", "no longer than a comma"),
+    ("greenfly", "aphid", "honeydew", "cornicle", "blackfly"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
