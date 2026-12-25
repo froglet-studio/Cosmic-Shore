@@ -251,6 +251,7 @@ namespace CosmicShore.Gameplay
             if (tuning.PlantScale > 0f)
             {
                 _plantScale = tuning.PlantScale;
+                _scaleStated = true;
                 segmentLength *= _plantScale;
                 whorlRadius *= _plantScale;
                 rootStandoff *= _plantScale;
@@ -618,6 +619,9 @@ namespace CosmicShore.Gameplay
         /// <summary><see cref="FloraVariantTuning.PlantScale"/>: 1 = the plant as authored.</summary>
         float _plantScale = 1f;
 
+        /// <summary>A config that states a scale, 1 included, asks for the plant as it was drawn at that size.</summary>
+        bool _scaleStated;
+
         /// <summary>Floored at the prism scale animator's 0.5 minimum so nothing silently clamps.</summary>
         static Vector3 Floor(Vector3 s) =>
             new(Mathf.Max(0.5f, s.x), Mathf.Max(0.5f, s.y), Mathf.Max(0.5f, s.z));
@@ -701,7 +705,7 @@ namespace CosmicShore.Gameplay
                 // A plant grown by PlantScale is a size nobody has seen trimmed, and its longer stems would
                 // gap at the 10 u ceiling - so a scaled plant is ADMITTED. An unscaled one keeps the shipped
                 // trim below (Docs/ECOSYSTEM.md 34.9), so no existing garden changes look.
-                if (!Mathf.Approximately(_plantScale, 1f)) healthPrism.AdmitTargetScale(_pendingPrismScale.Value);
+                if (_scaleStated) healthPrism.AdmitTargetScale(_pendingPrismScale.Value);
                 healthPrism.TargetScale = _pendingPrismScale.Value;
             }
             _pendingPrismScale = null;
@@ -715,6 +719,22 @@ namespace CosmicShore.Gameplay
             // with no way to play-test it here. Filed rather than smuggled in.
         }
 
+        /// <summary>
+        /// Files a prism with this plant at its own size and starts its life. <see cref="HealthPrism.Initialize"/>
+        /// files it a SECOND time, after <c>Prism.ResetState</c> has closed the window the first filing opened, so
+        /// a size stated only once is replaced by the plain leaf cross-section: a scaled plant's stems and blades all
+        /// stood as chips a couple of units long (Docs/ECOSYSTEM.md 72). An unscaled plant keeps that look, which is
+        /// the one every shipped garden and its volume ladder was judged on.
+        /// </summary>
+        void FileAtSize(HealthPrism prism, Vector3 scale)
+        {
+            _pendingPrismScale = scale;
+            AddHealthBlock(prism);
+            if (_scaleStated) _pendingPrismScale = scale;
+            prism.Initialize("flora");
+            _pendingPrismScale = null;
+        }
+
         /// <summary>Lays one prism on a limb, at the limb's own place.</summary>
         HealthPrism LayPrism(Transform limb, Vector3 position, Quaternion rotation, Vector3 scale)
         {
@@ -724,9 +744,7 @@ namespace CosmicShore.Gameplay
             leaf.transform.rotation = rotation;
             leaf.LifeForm = this;
             leaf.ChangeTeam(domain);
-            _pendingPrismScale = scale;
-            AddHealthBlock(leaf);
-            leaf.Initialize("flora");
+            FileAtSize(leaf, scale);
             // Growth is this plant's feeding - see Flora.NotifyGrew.
             NotifyGrew();
             return leaf;
@@ -799,7 +817,7 @@ namespace CosmicShore.Gameplay
         // ── Seeding / reawakening ─────────────────────────────────────────────
 
         /// <summary>A direction square to the growth axis: where the cone starts turning, and the way a fan faces.</summary>
-        static Vector3 AcrossAxis(Vector3 axis) =>
+        internal static Vector3 AcrossAxis(Vector3 axis) =>
             Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.95f ? Vector3.right : Vector3.up).normalized;
 
         /// <summary>
@@ -895,9 +913,7 @@ namespace CosmicShore.Gameplay
             if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
             leaf.LifeForm = this;
             leaf.ChangeTeam(domain);
-            _pendingPrismScale = collar;
-            AddHealthBlock(leaf);
-            leaf.Initialize("flora");
+            FileAtSize(leaf, collar);
 
             var shoot = new Tip
             {

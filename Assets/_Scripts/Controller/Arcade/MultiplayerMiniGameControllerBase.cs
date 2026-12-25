@@ -95,6 +95,9 @@ namespace CosmicShore.Gameplay
                 // the spawn chain), so an existing draw stands.
                 if (gameData.CourseVariant < 0) gameData.CourseVariant = DrawCourseVariant();
 
+                // The world the host picked for this match, for the same broadcast (Cell.World.cs builds it).
+                gameData.DrawWorld();
+
                 // The server IS the authority, so its config is synced by definition. Set before
                 // the broadcast: Cell.AssignConfig gates its (sticky) IntensityWise choice on this
                 // flag, and on the host that choice can happen at any point after this frame.
@@ -121,7 +124,8 @@ namespace CosmicShore.Gameplay
                     gameData.InviteTriggered,
                     gameData.IsArenaMatch,
                     startClasses, startIntensities, startLevels,
-                    gameData.CourseVariant
+                    gameData.CourseVariant,
+                    gameData.DrawWorld()
                 );
             }
 
@@ -1048,6 +1052,7 @@ namespace CosmicShore.Gameplay
                 gameData.IsArenaMatch,
                 startClasses, startIntensities, startLevels,
                 gameData.CourseVariant,
+                gameData.DrawWorld(),
                 target
             );
         }
@@ -1087,6 +1092,7 @@ namespace CosmicShore.Gameplay
             bool isArenaMatch,
             int[] startClasses, int[] startIntensities, float[] startLevels,
             int courseVariant,
+            string world,
             ClientRpcParams rpcParams = default)
         {
             if (IsServer) return;
@@ -1116,6 +1122,9 @@ namespace CosmicShore.Gameplay
             // The course-pool entry the host drew (-1: this mode has no pool). Before GameConfigSynced below,
             // because a CourseVariantWise Cell makes its sticky config choice the moment that flag is true.
             gameData.CourseVariant = courseVariant;
+
+            // The world this match is played in (empty: the mode's own arena), before the flag for the same reason.
+            gameData.World = world ?? string.Empty;
 
             // The card's per-hull starting element levels (SO_ArcadeGame.StartingElements). A
             // client never runs SyncFromArcadeGame, and element levels are simulated on the

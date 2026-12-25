@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""
+The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
+
+    python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each
+    python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
+    python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
+    python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
+
+A cell wears them with one optional line in cells/<key>.py; a part it does not name stays the shared one:
+
+    PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Splinter", "clumps")}
+
+The shapes are in parts/nuclei.py, parts/membranes.py and parts/shards.py: add a function and its name to the table there,
+look, write. The rules of the game a part may not change: the nucleus is the control zone, radius 392 (its mesh bounds are
+exactly one unit); the membrane stands at 1,200; a mote's +z points at the crystal, which is how a pilot finds it. No part
+has a collider. Only the look is made here, in the cage's two-tone, out of colours every colour set already repaints.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import os
+import re
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (HERE, os.path.dirname(HERE)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import author_primitive_meshes as PM  # noqa: E402
+import world as W  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK  # noqa: E402
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+MESHES = "Assets/_Models/CellParts"
+MATERIALS = "Assets/_Graphics/Materials/CellParts"
+PREFABS = "Assets/_Prefabs/Environment/CellParts"
+MOTION = "Assets/_SO_Assets/Cell Data/CellParts"
+SKYBOXES = "Assets/_Graphics/Skyboxes/CellParts"
+NUCLEUS_RADIUS = 391.911                      # what the shared nucleus measures; the control zone
+FRAMES, LOOP = 24, 12                         # a wall's baked motion: keys in a loop, seconds (the game blends between keys)
+
+LAVENDER = (0.32514533, 0.3480816, 0.754717, 0.4117647)              # the shared cage's three, to the digit: the colour
+BLUE = (0, 0.023529412, 0.7490196, 0.4117647)                        # trace knows them, so every colour set repaints them
+NAVY = (0.0733298857, 0.079784937, 0.164468809, 0.411764711)
+BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spindles' bright
+DEEP = (0, 0.015686275, 0.25, 1)                                        # and two dark blues the game already draws with
+SHADE = (0.0060816035, 0.13338894, 0.38679248, 1)
+# face, edge, rim, chosen in the real game. The nucleus's face is the bright blue because NucleusControlTint paints
+# the holder's colour there; a wall is dark all through, because it fills the view behind a world that must stand out
+PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Shard": (NAVY, BRIGHT, BRIGHT)}
+
+BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
+OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
+
+ABOUT = {
+    "Radiolarian": "a glass skeleton, three nested cages pinned together",
+    "Gyroid": "a ball of tunnels, every passage joining three others",
+    "SeedHead": "a dandelion clock",
+    "Windings": "one cord wound round and round a ball",
+    "Bud": "a flower half open, worn down to its veins",
+    "Druse": "a geode, crystals pointing in",
+    "Chromatin": "a beaded strand folded up on itself",
+    "DesertRose": "clusters of thin gypsum blades round a hollow",
+    "Peel": "two ribbons of rind, one inside the other",
+    "Meander": "the ridges of a brain coral",
+    "Honeycomb": "open six-sided cells, wall to wall",
+    "Scales": "scales in twelve rosettes, breathing outward",
+    "Wicker": "cane woven three ways, over and under",
+    "Ripples": "wind ripples in sand, forking and never level",
+    "Canopy": "leaves with light between them, stirred by gusts",
+    "Fangs": "a cave's crystal teeth, all pointing in",
+    "Foam": "bubbles of every size, each touching the next",
+    "Veins": "a dragonfly's wing",
+    "Cilia": "a coat of hairs with waves running through it",
+    "Roots": "twelve roots that fork until they hold the whole wall",
+    "Splinter": "a chip of crystal", "Leaf": "a folded leaf", "Samara": "a sycamore's winged seed",
+    "Pappus": "a dandelion's seed", "Snowflake": "a six-armed flake", "Grain": "a pinch of blown sand",
+    "Spore": "a studded ball", "Barb": "an arrowhead with three swept fins", "Helix": "a corkscrew tendril",
+    "Ring": "a hoop on three lines, drawn along by its nose",
+    "Basalt": "six-sided columns standing outward, whole faces of them gone",
+    "Knot": "one three-stranded rope tied in itself",
+    "Armillary": "rings within rings, each hung from the one outside it",
+    "Shattered": "a shell the moment after it broke",
+    "Rootball": "a strangler's roots round a tree that is gone",
+    "Cone": "a pine cone, dry and open",
+    "Columns": "basalt columns shoulder to shoulder, broken at steps",
+    "Strata": "a canyon's ledges, each following the one above",
+    "Shoal": "thousands of small fish on one current",
+    "Kelp": "long stalks laid over by a current, swaying",
+    "Mudflat": "cracked plates of dried mud, curled at the rim",
+    "Plumage": "the inside of a wing, feathers lifting in the air",
+    "Petal": "a cupped petal", "Feather": "a piece of down", "Minnow": "a small fish", "Drop": "a falling drop",
+    "Ash": "a curl of burnt paper", "Burr": "a hooked seed",
+    "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
+    "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
+    "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
+}
+
+SCRIPTS = {"membrane": "ff4ad87cf2ae84a48a72dfbaf3ee9269", "motion": "86d9220aab7e4f5ba434905d014dbec3",
+           "snow": "355219de309c3c1418444878b646dca4"}
+RUNTIME = "8d4e8398eedc76c4dadb8604f89b9e1b"
+DUST = ("6475208383231727548", "8282194b0e94abc4397f9c99a7d73027")                    # the shared cytoplasm's own mote
+IDS = {"go": 4210000000000001, "tr": 4210000000000002, "a": 4210000000000003, "b": 4210000000000004}
+
+
+def guid(name):
+    return hashlib.md5(f"cosmicshore/cell-parts/{name}".encode()).hexdigest()
+
+
+# ── what a cell file names ───────────────────────────────────────────────────────────────────
+
+def cytoplasm(choice):
+    """("Leaf", "streams"), "Leaf", or ("Dust", "clumps") for the shared mote strewn another way -> (mote, layout)."""
+    mote, layout = (choice, "even") if isinstance(choice, str) else choice
+    if mote not in SH.SHARDS and mote != "Dust" or layout not in SH.LAYOUTS or (mote, layout) == ("Dust", "even"):
+        raise SystemExit(f"PARTS cytoplasm {choice!r}: one of {', '.join(SH.SHARDS)} or Dust, with {', '.join(SH.LAYOUTS)}")
+    return mote, layout
+
+
+def chosen(m):
+    """A cell's PARTS, checked: {"nucleus": name, "membrane": name, "cytoplasm": (mote, layout)}, only what it names."""
+    parts = dict(getattr(m, "PARTS", {}))
+    for k, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("sky", SK.SKIES)):
+        if k in parts and parts[k] not in table:
+            raise SystemExit(f"{m.KEY}: PARTS {k} {parts[k]!r} is not one of {', '.join(table)}")
+    if "cytoplasm" in parts:
+        parts["cytoplasm"] = cytoplasm(parts["cytoplasm"])
+    if set(parts) - {"nucleus", "membrane", "cytoplasm", "sky"}:
+        raise SystemExit(f"{m.KEY}: PARTS may name a nucleus, a membrane, a cytoplasm and a sky, not {sorted(parts)}")
+    return parts
+
+
+def refs(m):
+    """{slot: (fileID, guid)} of the prefabs a cell's config points at, for the slots it names."""
+    out, p = {}, chosen(m)
+    if "nucleus" in p:
+        out["nucleus"] = (IDS["go"], guid(f"Nucleus {p['nucleus']}"))
+    if "membrane" in p:
+        out["membrane"] = (IDS["go"], guid(f"Membrane {p['membrane']}"))
+    if "sky" in p:
+        out["sky"] = (2100000, guid(f"Sky {p['sky']}"))
+    if "cytoplasm" in p:
+        out["cytoplasm"] = (IDS["a"], guid("Cytoplasm %s %s" % p["cytoplasm"]))
+    return out
+
+
+# ── shapes, at the size the game shows them ──────────────────────────────────────────────────
+
+_NUCLEUS = {}
+
+
+def nucleus(name):
+    """The nucleus as a unit ball."""
+    if name not in _NUCLEUS:
+        s = NU.NUCLEI[name]()
+        _NUCLEUS[name] = s / np.linalg.norm(s.reshape(-1, 3), axis=1).max()
+    return _NUCLEUS[name]
+
+
+def paint(kind):
+    """The renderer adds light, so it wants what Unity makes of a colour the material holds: its linear value."""
+    linear = lambda c: [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c[:3]]
+    return {**dict(zip(("square", "edge", "dark"), map(linear, PAINT[kind]))), "alpha": 1}
+
+
+def layers(parts, folder, crystal=(0, 0, 0), phase=0.0):
+    """The parts as renderer layers (card_art_harness kind "glass")."""
+    out = []
+
+    def add(kind, soup):
+        path = os.path.join(folder, f"part_{kind}.f32")
+        soup.astype("<f4").tofile(path)
+        out.append({"kind": "glass", "file": path, **paint(kind)})
+    if "nucleus" in parts:
+        add("Nucleus", nucleus(parts["nucleus"]) * NUCLEUS_RADIUS)
+    if "membrane" in parts:
+        add("Membrane", MB.laid(MB.MEMBRANES[parts["membrane"]](), phase))
+    if "cytoplasm" in parts and parts["cytoplasm"][0] != "Dust":
+        add("Shard", SH.laid(*parts["cytoplasm"], crystal=crystal))
+    return out
+
+
+# ── the files ────────────────────────────────────────────────────────────────────────────────
+
+BLANK = "    - stream: 0\n      offset: 0\n      format: 0\n      dimension: 0\n"
+
+
+def mesh_asset(name, soup, unit=False):
+    """A native mesh, positions and flat normals only: nothing here reads a UV or a tangent. unit: bounds exactly +-1."""
+    n = np.cross(soup[:, 1] - soup[:, 0], soup[:, 2] - soup[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    raw = np.concatenate([soup.reshape(-1, 3), np.repeat(n, 3, 0)], 1)
+    key = np.round(raw, 5)
+    _u, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    v = raw[first].astype("<f4")
+    if len(v) > 65535:
+        raise SystemExit(f"{name}: {len(v)} vertices, over one 16-bit mesh")
+    p = v[:, :3]
+    lo, hi = (np.full(3, -1.0), np.full(3, 1.0)) if unit else (p.min(0), p.max(0))
+    c, e = (lo + hi) / 2, (hi - lo) / 2
+    blob = v.tobytes()
+    text = PM.ASSET.format(
+        name=name, index_count=len(soup) * 3, vertex_count=len(v), index_buffer=inv.reshape(-1).astype("<u2").tobytes().hex(),
+        vertex_data=blob.hex(), data_size=len(blob), blank_channels=BLANK * 9,
+        cx=PM.fmt(c[0]), cy=PM.fmt(c[1]), cz=PM.fmt(c[2]), ex=PM.fmt(e[0]), ey=PM.fmt(e[1]), ez=PM.fmt(e[2]))
+    none = "      offset: %d\n      format: 0\n      dimension: %d\n"
+    for offset, size in ((32, 4), (24, 2)):                    # the tangent and the UV streams the template carries
+        text = text.replace(none % (offset, size), none % (0, 0))
+    return text
+
+
+def material(kind):
+    """The cage's own material made solid: the same shader and colours, opaque, writing depth, drawn by the instanced path.
+    _scale switches off the cage's vertex shrink, which would crack a body made of many parts."""
+    with open(os.path.join(REPO, "Assets/_Graphics/Materials/CageMaterial.mat"), encoding="utf-8") as fh:
+        t = fh.read().replace("\r\n", "\n")
+
+    def put(a, b):
+        nonlocal t
+        if t.count(a) != 1:
+            raise SystemExit(f"CageMaterial.mat changed: {a!r} is there {t.count(a)} times")
+        t = t.replace(a, b)
+    put("m_Name: CageMaterial", f"m_Name: CellPart{kind}")
+    put("  m_ValidKeywords:\n  - _SURFACE_TYPE_TRANSPARENT\n", "  m_ValidKeywords: []\n")
+    put("m_EnableInstancingVariants: 0", "m_EnableInstancingVariants: 1")
+    put("m_CustomRenderQueue: 3000", "m_CustomRenderQueue: 2000")
+    put("RenderType: Transparent", "RenderType: Opaque")
+    put("  - SHADOWCASTER\n  - DepthOnly\n", "  - SHADOWCASTER\n")
+    for key, value in (("DstBlend", 0), ("DstBlendAlpha", 0), ("SrcBlend", 1), ("Surface", 0), ("ZWrite", 1), ("alpha", 1)):
+        t, k = re.subn(rf"(?m)^    - _{key}: .*$", f"    - _{key}: {value}", t)
+        if k != 1:
+            raise SystemExit(f"CageMaterial.mat changed: _{key}")
+    put("_scale: -17376.4", "_scale: -1000000000")
+    for key, c in zip(("Straight_Color", "Edge_Color", "Nucleus_Dark"), PAINT[kind]):
+        rgba = "{r: %.9g, g: %.9g, b: %.9g, a: %.9g}" % c
+        t = re.sub(rf"(?m)^    - _{key}: .*$", f"    - _{key}: {rgba}", t)
+    return t
+
+
+def template(path):
+    with open(os.path.join(REPO, path), encoding="utf-8") as fh:
+        return fh.read().replace("\r\n", "\n")
+
+
+def solid_prefab(source, name, mesh, mat, scale):
+    """A prefab of one mesh on one renderer, from the shared part's own, with new ids."""
+    t = template(source)
+    for old, new in zip(re.findall(r"(?m)^--- !u!\d+ &(-?\d+)$", t), IDS.values()):
+        t = t.replace(old, str(new))
+    for pattern, new in ((r"m_Name: .+", f"m_Name: {name}"), (r"m_Mesh: .+", f"m_Mesh: {{fileID: 4300000, guid: {guid(mesh)}, type: 2}}"),
+                         (r"  - \{fileID: 2100000, guid: .+", f"  - {{fileID: 2100000, guid: {guid(mat)}, type: 2}}"),
+                         (r"m_LocalScale: .+", "m_LocalScale: {x: %g, y: %g, z: %g}" % ((scale,) * 3)),
+                         (r"m_LocalRotation: .+", "m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}"),
+                         (r"m_CastShadows: 1", "m_CastShadows: 0"), (r"m_ReceiveShadows: 1", "m_ReceiveShadows: 0")):
+        t, k = re.subn(pattern, new, t)
+        if k != 1:
+            raise SystemExit(f"{source}: {pattern} is there {k} times")
+    return t
+
+
+SIGNATURE = (("subdivisions", 3), ("radius", 1200), ("seed", 0), ("placementJitter", 0), ("radialJitter", 0),
+             ("noiseFrequency", 0), ("noiseAmplitude", 0), ("pulseSpeed", 0), ("loopDuration", LOOP), ("bakeFps", FRAMES // LOOP))
+
+
+def membrane_files(name):
+    """The wall's piece, its baked places, sizes and motion, and its prefab. subdivisions 3 is a signature, not a count: at
+    that level no quality tier trims the pieces (CapsuleMembrane.TierCappedCount)."""
+    parts = MB.MEMBRANES[name]()
+    piece, at, _R, size, turn = parts
+    still = turn is not None and not np.abs(turn(0.3)).any()
+    frames = 2 if still else FRAMES
+    q = np.stack([W.quaternion(MB.posed(parts, f / frames)) for f in range(frames)])
+    for f in range(1, frames):                                 # neighbours on one side, so the blend takes the short way
+        q[f] *= np.where((q[f] * q[f - 1]).sum(1, keepdims=True) < 0, -1, 1)
+    vec = lambda a: "".join("  - {x: %.7g, y: %.7g, z: %.7g}\n" % tuple(v) for v in a)
+    sig = "".join(f"    {k}: {v}\n" for k, v in SIGNATURE)
+    motion = ("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n"
+              "  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n"
+              "  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n"
+              f"  m_Script: {{fileID: 11500000, guid: {SCRIPTS['motion']}, type: 3}}\n  m_Name: Membrane {name} Motion\n"
+              f"  m_EditorClassIdentifier: \n  capsuleCount: {len(at)}\n  frameCount: {frames}\n  loopDuration: {LOOP}\n"
+              f"  signature:\n{sig}  capsuleOffsets:\n{vec(at)}  pieceScales:\n{vec(size)}"
+              f"  rotationData: {base64.b64encode(q.astype('<f4').tobytes()).decode()}\n")
+    t = template("Assets/_Prefabs/Environment/CapsuleMembrane.prefab")
+    for old, new in zip(re.findall(r"(?m)^--- !u!\d+ &(-?\d+)$", t), IDS.values()):
+        t = t.replace(old, str(new))
+    head = t[:t.index("  subdivisions: ")].replace("m_Name: CapsuleMembrane", f"m_Name: Membrane {name}")
+    s = dict(SIGNATURE)
+    prefab = head + (
+        f"  subdivisions: {s['subdivisions']}\n  radius: {s['radius']}\n"
+        f"  capsuleMesh: {{fileID: 4300000, guid: {guid(f'Membrane {name} Piece')}, type: 2}}\n  capsuleScale: {{x: 1, y: 1, z: 1}}\n"
+        f"  placementJitter: 0\n  radialJitter: 0\n  seed: 0\n  noiseFrequency: 0\n  noiseAmplitude: 0\n  pulseSpeed: 0\n"
+        f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
+        f"  matrixUpdateHz: 20\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
+        f"  loopDuration: {LOOP}\n  bakeFps: {s['bakeFps']}\n")
+    return mesh_asset(f"Membrane {name} Piece", piece), motion, prefab
+
+
+def cytoplasm_prefab(mote, layout):
+    t = template("Assets/_Prefabs/Environment/Cytoplasm/SnowChanger.prefab")
+    for old, new in zip(re.findall(r"(?m)^--- !u!\d+ &(-?\d+)$", t), IDS.values()):
+        t = t.replace(old, str(new))
+    file, g = DUST if mote == "Dust" else (IDS["go"], guid(f"Shard {mote}"))
+    t = t.replace("m_Name: SnowChanger", f"m_Name: Cytoplasm {mote} {layout}")
+    t, k = re.subn(r"(?m)^  snow: .*$", f"  snow: {{fileID: {file}, guid: {g}, type: 3}}", t)
+    t, j = re.subn(r"(?m)^  shardDistance: (.*)$", rf"  shardDistance: \g<1>\n  layout: {SH.LAYOUTS[layout]}", t)
+    if k != 1 or j != 1:
+        raise SystemExit("SnowChanger.prefab changed: no snow or shardDistance line")
+    return t
+
+
+NATIVE = PM.META                                               # a mesh, material or ScriptableObject
+
+
+def emit():
+    """{path: text} of every part."""
+    prefab_meta = ("fileFormatVersion: 2\nguid: {guid}\nPrefabImporter:\n  externalObjects: {{}}\n  userData: \n"
+                   "  assetBundleName: \n  assetBundleVariant: \n")
+    out = {}
+
+    def add(folder, name, ext, text, meta=NATIVE):
+        out[f"{folder}/{name}{ext}"] = text
+        main = {".mat": "2100000", ".asset": "4300000" if folder == MESHES else "11400000"}.get(ext)
+        head = meta.format(guid=guid(name))
+        out[f"{folder}/{name}{ext}.meta"] = head.replace("mainObjectFileID: 0", f"mainObjectFileID: {main}") if main else head
+    for folder in (MESHES, MATERIALS, PREFABS, MOTION, SKYBOXES):
+        out[folder + ".meta"] = PM.FOLDER_META.format(guid=guid("folder " + folder))
+    shared = template("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat")
+    for name, sky in SK.SKIES.items():
+        add(SKYBOXES, f"Sky {name}", ".mat", SK.material(shared, name, sky))
+    for kind in PAINT:
+        add(MATERIALS, f"CellPart{kind}", ".mat", material(kind))
+    for name in NU.NUCLEI:
+        add(MESHES, f"Nucleus {name} Mesh", ".asset", mesh_asset(f"Nucleus {name} Mesh", nucleus(name), unit=True))
+        add(PREFABS, f"Nucleus {name}", ".prefab", solid_prefab("Assets/_Prefabs/Environment/Nucleus.prefab", f"Nucleus {name}",
+            f"Nucleus {name} Mesh", "CellPartNucleus", NUCLEUS_RADIUS), prefab_meta)
+    for name in MB.MEMBRANES:
+        piece, motion, prefab = membrane_files(name)
+        add(MESHES, f"Membrane {name} Piece", ".asset", piece)
+        add(MOTION, f"Membrane {name} Motion", ".asset", motion)
+        add(PREFABS, f"Membrane {name}", ".prefab", prefab, prefab_meta)
+    for name in SH.SHARDS:
+        add(MESHES, f"Shard {name} Mesh", ".asset", mesh_asset(f"Shard {name} Mesh", SH.mesh(name)))
+        add(PREFABS, f"Shard {name}", ".prefab", solid_prefab("Assets/_Prefabs/Environment/Cytoplasm/shard.prefab", f"Shard {name}",
+            f"Shard {name} Mesh", "CellPartShard", 1), prefab_meta)
+    for mote in [*SH.SHARDS, "Dust"]:
+        for layout in SH.LAYOUTS:
+            if (mote, layout) != ("Dust", "even"):
+                name = f"Cytoplasm {mote} {layout}"
+                add(PREFABS, name, ".prefab", cytoplasm_prefab(mote, layout), prefab_meta)
+    return out
+
+
+# ── the gates ────────────────────────────────────────────────────────────────────────────────
+
+def problems():
+    out = []
+
+    def closed(name, s):
+        """Every edge is met as often one way as the other: no hole a front-faces-only material would show."""
+        _v, i = np.unique(np.round(s.reshape(-1, 3), 5), axis=0, return_inverse=True)
+        i = i.reshape(-1, 3)
+        e = np.concatenate([i[:, [0, 1]], i[:, [1, 2]], i[:, [2, 0]]])
+        n = int(i.max()) + 1
+        a, b = np.sort(e[:, 0] * n + e[:, 1]), np.sort(e[:, 1] * n + e[:, 0])
+        if len(a) != len(b) or (a != b).any():
+            out.append(f"{name} is not closed: {len(np.setxor1d(a, b))} loose edges, near {s.reshape(-1, 3)[np.isin(i, np.setxor1d(a, b) % n).ravel()][:3].round(3).tolist()}")
+        if M.volume(s) <= 0:
+            out.append(f"{name} is inside out")
+    for name in NU.NUCLEI:
+        s = nucleus(name)
+        closed(name, s)
+        clear = NU.sightlines(s)
+        if len(s) > BUDGET["Nucleus"]:
+            out.append(f"{name}: {len(s)} triangles, over {BUDGET['Nucleus']}")
+        if clear < OPEN:
+            out.append(f"{name}: only {clear:.2f} of the lines through it are clear, under {OPEN}")
+    for name, make in MB.MEMBRANES.items():
+        p = make()
+        closed(name, p[0])
+        n = len(p[0]) * len(p[1])
+        r = np.linalg.norm(MB.laid(p).reshape(-1, 3), axis=1)
+        if n > BUDGET["Membrane"]:
+            out.append(f"{name}: {n} triangles, over {BUDGET['Membrane']}")
+        if r.min() < 1050 or r.max() > 1400:
+            out.append(f"{name} reaches from {r.min():.0f} to {r.max():.0f}; a wall stands at 1,200")
+    for name in SH.SHARDS:
+        s = SH.mesh(name)
+        closed(name, s)
+        if len(s) > BUDGET["Shard"]:
+            out.append(f"{name}: {len(s)} triangles a mote, over {BUDGET['Shard']}")
+    return out
+
+
+def numbers(text):
+    """An asset's numbers, for a comparison that forgives two machines' last digits."""
+    out = []
+    for key, dtype in (("rotationData", None), ("_typelessdata", "<f4"), ("m_IndexBuffer", "<u2")):
+        m = re.search(rf"(?m)^ *{key}: (\S+)$", text)
+        if m:
+            raw = bytes.fromhex(m.group(1)) if dtype else base64.b64decode(m.group(1))
+            out.append(np.frombuffer(raw, dtype or "<f4").astype(float))
+            text = text.replace(m.group(1), "")
+    number = r"-?\d+\.?\d*(?:e-?\d+)?"
+    out.append(np.array([float(x) for x in re.findall(rf"(?<=[xyz]: ){number}", text)]))
+    return re.sub(rf"(?<=[xyz]: ){number}", "#", text), out
+
+
+def same(path, want):
+    full = os.path.join(REPO, path)
+    if not os.path.exists(full):
+        return False
+    with open(full, encoding="utf-8") as fh:
+        have = fh.read().replace("\r\n", "\n")
+    if have == want:
+        return True
+    (a, x), (b, y) = numbers(have), numbers(want)
+    return a == b and len(x) == len(y) and all(len(p) == len(q) and (not len(p) or np.abs(p - q).max() < 2e-3) for p, q in zip(x, y))
+
+
+def look(names, folder):
+    import tempfile
+
+    import look as LK
+    import render_card_backgrounds as rcb
+    from PIL import Image
+    names = names or [*NU.NUCLEI, *MB.MEMBRANES]
+    os.makedirs(folder, exist_ok=True)
+    cards, paths = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        for n in names:
+            d = os.path.join(tmp, n)
+            os.makedirs(d)
+            if n in NU.NUCLEI:
+                L, cams = layers({"nucleus": n}, d), (([620, 420, 900], [0, 0, 0], 44), ([260, 190, 420], [-60, -20, 0], 62))
+            elif n in MB.MEMBRANES:
+                # a wall alone is lit as a nucleus is, or its own dark paint would hide the form
+                L = [{**x, **paint("Nucleus")} for x in layers({"membrane": n}, d)]
+                cams = (([1500, 1100, 2300], [0, 0, 0], 50), ([120, 60, -500], [0, 100, 1200], 75))
+            else:
+                path = os.path.join(d, "one.f32")
+                (SH.mesh(n) * SH.FAR).astype("<f4").tofile(path)
+                L, cams = [{"kind": "glass", "file": path, **paint("Shard")}], (([14, 9, 14], [0, 0, 0], 50), ([4, 3, 20], [0, 0, 0], 50))
+            for i, (pos, at, fov) in enumerate(cams):
+                cards.append({"name": f"{n}_{i}", "width": 640, "height": 480, "supersample": 2, "layers": L,
+                              "camera": {"pos": pos, "target": at, "fov": fov},
+                              "look": {**rcb.CELL_LOOK, "WallStrength": 0, "Dust": 0, "FogDistance": 2600}})
+        LK.render(cards, tmp)
+        for c in cards:
+            with open(os.path.join(tmp, c["name"] + ".rgb"), "rb") as fh:
+                img = Image.frombytes("RGB", (640, 480), fh.read())
+            paths.append(os.path.join(folder, c["name"] + ".png"))
+            img.save(paths[-1])
+    return LK.sheet(paths, os.path.join(folder, "parts_sheet.png"), 4, [c["name"][:-2] for c in cards], 480)
+
+
+def main(argv):
+    if argv[:1] == ["list"]:
+        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
+            print(title + "".join(f"\n  {n:<12} {ABOUT[n]}" for n in table))
+        print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
+        return 0
+    if argv[:1] == ["look"]:
+        names = [n for n in argv[1].split(",") if n] if len(argv) > 1 else []
+        print(look(names, argv[2] if len(argv) > 2 else "/tmp/cell_parts"))
+        return 0
+    if argv not in (["write"], ["--check"]):
+        print(__doc__)
+        return 2
+    bad, files = problems(), emit()
+    if argv == ["--check"]:
+        bad += [f"{p} differs from what the kit authors" for p, text in files.items() if not same(p, text)]
+    for b in bad:
+        print("FAIL " + b)
+    if not bad and argv == ["write"]:
+        for p, text in files.items():
+            full = os.path.join(REPO, p)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+        print(f"wrote {len(files)} files, {sum(map(len, files.values())) / 1e6:.1f} MB")
+    print(f"{'FAIL' if bad else 'OK'} - {len(NU.NUCLEI)} nuclei, {len(MB.MEMBRANES)} membranes, {len(SH.SHARDS)} motes, {len(SK.SKIES)} skies")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

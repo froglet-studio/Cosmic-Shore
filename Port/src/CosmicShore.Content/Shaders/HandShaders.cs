@@ -174,15 +174,21 @@ namespace CosmicShore.Content.Shaders
             prog.Lit = lab.SurfaceLit;
             string src = lab.BlendSrc, dst = lab.BlendDst;
             if (src == null && lab.SurfaceAlpha) (src, dst) = ("SrcAlpha", "OneMinusSrcAlpha");
-            int s = src == null ? -1 : ShaderLabSource.BlendFactor(src), d = dst == null ? -1 : ShaderLabSource.BlendFactor(dst);
-            if (src != null && (s < 0 || d < 0)) prog.Approximations.Add($"Blend {src} {dst}: a property-driven blend draws as SrcAlpha OneMinusSrcAlpha");
+            // State handed to a property is each material's to decide; the shader's default stands in for one that says nothing.
+            prog.BlendSrcProperty = lab.StateProperty(src, out int srcDefault);
+            prog.BlendDstProperty = lab.StateProperty(dst, out int dstDefault);
+            prog.ZWriteProperty = lab.StateProperty(lab.ZWrite, out int zwriteDefault);
+            prog.CullProperty = lab.StateProperty(lab.Cull, out int cullDefault);
+            int s = src == null ? -1 : prog.BlendSrcProperty != null ? srcDefault : ShaderLabSource.BlendFactor(src);
+            int d = dst == null ? -1 : prog.BlendDstProperty != null ? dstDefault : ShaderLabSource.BlendFactor(dst);
+            if (src != null && (s < 0 || d < 0)) prog.Approximations.Add($"Blend {src} {dst}: an unknown blend draws as SrcAlpha OneMinusSrcAlpha");
             bool blends = src != null && !(s == 1 && d == 0);
             prog.Transparent = blends;
             prog.BlendSrc = s >= 0 ? s : blends ? 5 : -1;
             prog.BlendDst = d >= 0 ? d : blends ? 10 : -1;
             prog.AlphaMode = (prog.BlendSrc, prog.BlendDst) switch { (1, 10) => 1, (5, 1) or (1, 1) => 2, (2, 0) => 3, _ => 0 };
-            prog.ZWrite = lab.ZWrite switch { "On" => 1, "Off" => 0, _ => -1 };
-            prog.Cull = lab.Cull switch { "Off" => 0, "Front" => 1, _ => 2 };
+            prog.ZWrite = prog.ZWriteProperty != null ? zwriteDefault : lab.ZWrite switch { "On" => 1, "Off" => 0, _ => -1 };
+            prog.Cull = prog.CullProperty != null ? cullDefault : lab.Cull switch { "Off" => 0, "Front" => 1, _ => 2 };
             prog.ZTest = lab.ZTest switch
             {
                 "Never" => 1, "Less" => 2, "Equal" => 3, "Greater" => 5, "NotEqual" => 6, "GEqual" => 7, "Always" or "Off" => 8, _ => 4,
@@ -190,9 +196,9 @@ namespace CosmicShore.Content.Shaders
             prog.Queue = lab.Queue;
             prog.OffsetFactor = lab.OffsetFactor;
             prog.OffsetUnits = lab.OffsetUnits;
-            foreach (var (what, value) in new[] { ("ZWrite", lab.ZWrite), ("Cull", lab.Cull) })
-                if (value != null && value.StartsWith("[", StringComparison.Ordinal))
-                    prog.Approximations.Add($"{what} {value}: a property-driven value draws as the default");
+            foreach (var (what, value, property) in new[] { ("ZWrite", lab.ZWrite, prog.ZWriteProperty), ("Cull", lab.Cull, prog.CullProperty) })
+                if (property == null && value != null && value.StartsWith("[", StringComparison.Ordinal))
+                    prog.Approximations.Add($"{what} {value}: no such number property, so it draws as the default");
         }
     }
 }

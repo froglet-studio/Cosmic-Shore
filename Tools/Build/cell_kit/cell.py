@@ -2,12 +2,20 @@
 """
 The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
 
-    python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures, plants and creatures in place
+    python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
+    python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
+    python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
+    python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
+    python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
+    python3 Tools/Build/cell_kit/cell.py muddle [key ...]         # how mixed the colours are inside each part, worst first
+    python3 Tools/Build/cell_kit/cell.py lost [key ...]           # parts that lost a quarter of their prisms to overlaps, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
+    python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
-A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES; the guide is the
+A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES,
+and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); the guide is the
 /cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
 
     <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
@@ -17,16 +25,26 @@ A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA,
     <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
-and appends the cell to Menu_Main's Cell.CellConfigs, which is what the Toy Box's Cell Selector and the Arkway read.
+A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
+branches never conflict. `list` offers every waiting cell everywhere a cell can be played:
+
+    Menu_Main's Cell.CellConfigs    the Toy Box's Cell Selector and the Arkway
+    Voyage's Cell.CellConfigs       the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
+    Resources/WorldLibrary.asset    the launch panel's world choice in arena and arcade modes (arenas.py)
 """
 from __future__ import annotations
 
+import contextlib
 import glob
 import hashlib
 import importlib.util
+import io
+import multiprocessing
 import os
 import re
+import subprocess
 import sys
+import traceback
 
 import numpy as np
 
@@ -36,6 +54,8 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
+import cell_parts  # noqa: E402
+import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
 
@@ -43,8 +63,10 @@ REPO = L.REPO
 SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
 PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
 COMPONENT = 5270000000000103
+SCENES = (SS.MENU_SCENE, "Assets/_Scenes/Voyage.unity")   # the Toy Box's Cell Selector and Arkway; the voyages' sea
 SITE_KINDS = 31
 MAX_PRISMS = 40000               # the heaviest worlds the game ships are 34-41k (Atlantis 68k)
+WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voyages' stride of 4
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
@@ -130,13 +152,32 @@ def ladder(w, flora, fauna):
     return out
 
 
+def crushed(w, least=0.25):
+    """[(share, part, lost, laid)], worst first: the parts that lost many prisms because they clip earlier ones. `settle` takes
+    those out without a word, and what goes is often what a body is known by: its eyes, its wings, a tree's leaves."""
+    rows = [(n / (n + w.tag.count(part)), part, n, n + w.tag.count(part)) for part, n in w.crushed.items()]
+    return sorted((r for r in rows if r[2] >= 8 and r[0] >= least), reverse=True)
+
+
+def crush_note(w):
+    return "".join(f"  NOTE '{part}' lost {n} of its {laid} prisms to overlaps ({share:.0%}): is it still there to see?\n" for share, part, n, laid in crushed(w))
+
+
+MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and the wall before the cell fails
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
         out.append(f"{len(w.clips())} pairs of prisms clip")
-    C, _R, s, _d, _k = w.arrays()
-    r = np.linalg.norm(C, axis=1)
-    if (r - np.linalg.norm(s, axis=1) / 2).min() < 392 or (r + np.linalg.norm(s, axis=1) / 2).max() > 1200:
+    for part, lost in w.refused.items():
+        whole = lost + w.tag.count(part)
+        if lost >= 10 and lost > MOST_LOST * whole and part not in getattr(m, "CUT", ()):
+            out.append(f"{lost} of the {whole} prisms of '{part}' do not fit between the core and the wall, so it is not there to see: move it, "
+                       f"or name it in CUT if the ball is meant to slice it")
+    C, R, s, _d, _k = w.arrays()
+    reach = np.array([W.span(*box) for box in zip(C, R, s)])
+    if reach[:, 0].min() < 392 or reach[:, 1].max() > 1200:
         out.append("a prism is inside the nucleus or outside the membrane")
     v = [w.by_domain()[t] for t in W.TEAMS]
     if max(v) - min(v) > SMALL * max(v):
@@ -202,6 +243,11 @@ def flora_config(m, f):
     t = put("MaxLivePopulation", f["cap"], t, "PopulationSize")
     t = put("PreferredSites", f["sites"], t, "OffspringSpread")
     t = put("PlantScale", f"{f.get('scale', 1.0):g}", t, "Enabled", "    ")
+    if "pace" in f:                              # this cell's share of the species' own time to stand; the element's law still applies on top
+        own = re.search(r"(?m)^    GrowPeriod: ([\d.]+)$", t)
+        if not own or not 0.1 <= f["pace"] <= 2:
+            raise SystemExit(f"{f['species']} {f['element']}: a pace is 0.1 to 2, of a species that states its own GrowPeriod")
+        t = put("GrowPeriod", f"{float(own.group(1)) * f['pace']:.3g}", t, "LeafSize", "    ")
     if not re.search(r"(?m)^    Enabled: 1$", t):
         raise SystemExit(f"{f['species']} {f['element']}: its variant block is off, so PlantScale would not be read")
     return name, t
@@ -228,13 +274,16 @@ def profile(m, floras):
 
 def cell_config(m, Lad):
     name = f"{m.NAME} Cell Config"
-    a, n, c, mod = arboretum.MEMBRANE, arboretum.NUCLEUS, arboretum.CYTOPLASM, arboretum.MODIFIER
+    worn, mod = cell_parts.refs(m), arboretum.MODIFIER
+    a, n, c = (worn.get(k, shared) for k, shared in (
+        ("membrane", arboretum.MEMBRANE), ("nucleus", arboretum.NUCLEUS), ("cytoplasm", arboretum.CYTOPLASM)))
     return name, arboretum.HEADER % (arboretum.SCRIPT["cell"], name) + (
         f"  CellName: {m.NAME}\n  Description: {m.DESCRIPTION}\n"
         f"  Icon: {{fileID: 21300000, guid: {arboretum.ICON}, type: 3}}\n  Difficulty: 1\n  CellEndGameScore: 0\n"
         f"  MembranePrefab: {{fileID: {a[0]}, guid: {a[1]}, type: 3}}\n"
         f"  NucleusPrefab: {{fileID: {n[0]}, guid: {n[1]}, type: 3}}\n"
         f"  CytoplasmPrefab: {{fileID: {c[0]}, guid: {c[1]}, type: 3}}\n"
+        + ("  Sky: {fileID: %d, guid: %s, type: 2}\n" % worn["sky"] if "sky" in worn else "") +
         f"  CellModifiers:\n  - {{fileID: {mod[0]}, guid: {mod[1]}, type: 3}}\n"
         f"  SpawnProfile: {{fileID: 11400000, guid: {guid(m.KEY, f'{m.NAME} Cell Spawn Profile')}, type: 2}}\n"
         f"  EnvironmentPrefab: {{fileID: {COMPONENT}, guid: {guid(m.KEY, 'prefab')}, type: 3}}\n"
@@ -260,8 +309,10 @@ def emit(m, w, Lad):
     return {k: v if isinstance(v, bytes) else v.encode() for k, v in out.items()}
 
 
-def listed(m):
-    return guid(m.KEY, f"{m.NAME} Cell Config") in SS.read(SS.MENU_SCENE)
+def unlisted(m):
+    """The scenes that should offer the cell and do not."""
+    g = guid(m.KEY, f"{m.NAME} Cell Config")
+    return [s for s in SCENES if g not in SS.read(s)]
 
 
 def on_disk(path):
@@ -287,6 +338,15 @@ def same(path, want):
                 for p, q in zip(a["sites"], b["sites"])))
 
 
+def refusals(w):
+    """One line naming the parts that lost prisms because a corner reached past the core's or the wall's limit, or ''."""
+    if not w.refused:
+        return ""
+    laid = {p: w.tag.count(p) for p in w.refused}
+    return "  refused: " + ", ".join(f"{p} {n:,} of {n + laid[p]:,}" for p, n in sorted(w.refused.items(), key=lambda t: -t[1])) + (
+        f" (every corner must lie {w.inner:.0f} to {w.outer:.0f} from the middle)")
+
+
 def report(m, w, fit, flora, fauna, Lad):
     v = w.by_domain()
     print(f"\n{m.NAME}: {len(w.c):,} prisms, volume {w.volume():,.0f} ({', '.join(f'{v[t]:,.0f}' for t in W.TEAMS)}, neutral "
@@ -294,6 +354,8 @@ def report(m, w, fit, flora, fauna, Lad):
     for kind, rows in (("flora", flora), ("fauna", fauna)):
         for n, cap, prisms, vol in rows:
             print(f"  {kind}  {n:<24} up to {cap:>3} x {prisms:>4} prisms, {vol:>8,.0f} volume a body")
+    if w.refused:
+        print(refusals(w))
     hearts = hearts_of(m, flora, fauna)
     print(f"  colliders: {hearts} hearts always on; at most {w.crowd()} of the world's prisms within {SS.LOD_RADIUS:.0f} u of a "
           f"vessel. Budget {SS.COLLIDER_BUDGET}.")
@@ -308,11 +370,18 @@ def run(m, check):
     bad = problems(m, w, flora, fauna, Lad)
     files = emit(m, w, Lad)
     if check:
+        bad += [f"{p} is left from an earlier cast (cell.py write {m.KEY})" for p in stale(m, files)]
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
-        if not listed(m):
-            bad.append(f"{SS.MENU_SCENE} does not list the cell")
+        if m.KEY in waiting.folders():
+            print("  waiting to be listed (cell.py list)")
+        else:
+            bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
+    print(crush_note(w), end="")
+    if len(w.c) > WHOLE:
+        print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
+              "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
     if bad or check:
         return not bad
     for p, data in files.items():
@@ -320,25 +389,250 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
-    if not listed(m):
-        scene = os.path.join(REPO, SS.MENU_SCENE)
-        with open(scene, encoding="utf-8", newline="") as fh:
-            text = fh.read()
-        with open(scene, "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
-        print("  listed in Menu_Main's Cell Selector")
+    for old in stale(m, files):
+        os.remove(os.path.join(REPO, old))
+        print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
     print(f"  wrote {len(files)} files")
     return True
 
 
+def stale(m, files):
+    """Plant configs an earlier cast of this cell left in its folder, with their metas."""
+    folders = {os.path.dirname(p) for p in files if p.endswith(" Flora Config Data.asset")}
+    return sorted(f"{d}/{n}" for d in folders for n in os.listdir(os.path.join(REPO, d))
+                  if n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")) and f"{d}/{n}" not in files)
+
+
+def enlist(m, scenes=SCENES):
+    """Offer the cell in the scenes that lack it. Every cell writes the same scenes, so this is never done by two at once."""
+    for name in (s for s in unlisted(m) if s in scenes):
+        scene = os.path.join(REPO, name)
+        with open(scene, encoding="utf-8", newline="") as fh:
+            text = fh.read()
+        with open(scene, "w", encoding="utf-8", newline="") as fh:
+            fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
+        print(f"  {m.NAME}: listed in {name}")
+
+
+def alone(job):
+    """run() of one cell in a process of its own: (passed, what it had to say)."""
+    key, check = job
+    words = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(words):
+            ok = run(cells([key])[0], check)
+    except (Exception, SystemExit) as e:             # one broken cell is reported by name; the others still finish
+        ok = False
+        words.write(f"\n{key}\n  FAIL {type(e).__name__}: {e}\n{'' if isinstance(e, SystemExit) else traceback.format_exc()}")
+    return ok, words.getvalue()
+
+
+@contextlib.contextmanager
+def workers(jobs):
+    """A pool with a process for every processor, or for every job when there are fewer. Yields its imap: results in order."""
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):    # read by numpy as each process starts
+        os.environ.setdefault(name, "1")
+    here = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+    with multiprocessing.get_context("spawn").Pool(max(1, min(jobs, here))) as pool:
+        yield pool.imap
+
+
+def run_all(made, check):
+    """Every cell, as many at a time as there are processors. What they print comes out in the cells' own order."""
+    jobs = [(m.KEY, check) for m in made]
+    ok = []
+    with workers(len(jobs)) as each:
+        for passed, words in each(alone, jobs):
+            print(words, end="", flush=True)
+            ok.append(passed)
+    if not check:
+        for m, passed in zip(made, ok):
+            if passed and unlisted(m):
+                waiting.add(m.KEY, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell")
+                print(f"  {m.NAME}: waiting to be listed. Commit its marker; the shared lists stay as they are")
+    return ok
+
+
+def dressed(m, names):
+    """The cell's PARTS with some of them changed: names is any of a nucleus, a membrane and a sky, joined by a comma or a plus."""
+    parts = dict(getattr(m, "PARTS", {}))
+    tables = {"nucleus": cell_parts.NU.NUCLEI, "membrane": cell_parts.MB.MEMBRANES, "sky": cell_parts.SK.SKIES}
+    for name in filter(None, re.split(r"[,+]", names)):
+        slot = next((k for k, table in tables.items() if name in table), None)
+        if slot is None:
+            raise SystemExit(f"{name!r} is no nucleus, membrane or sky (cell_parts.py list)")
+        parts[slot] = name
+    return parts
+
+
+def try_on(argv):
+    """The cell as it is, then in each set of parts asked for. `shot=<name>` picks the shot; the first of SHOTS by default."""
+    import look
+    m = cells(argv[:1])[0]
+    shot = next((a[5:] for a in argv[1:] if a.startswith("shot=")), next(iter(m.SHOTS)))
+    ways = [""] + [a for a in argv[1:] if not a.startswith("shot=")]
+    w, _fit = build(m)
+    own = dict(getattr(m, "PARTS", {}))
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "try")
+    paths = []
+    for i, way in enumerate(ways):
+        m.PARTS = own
+        m.PARTS = dressed(m, way)
+        paths += look.shoot(w, {f"{i}": m.SHOTS[shot]}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0]
+    print(look.sheet(paths, os.path.join(out, f"{m.KEY}_ways.png"), 2, labels=["as it is"] + ways[1:], width=900))
+    return 0
+
+
+def open_shot(m, w):
+    """The first of a cell's shots whose camera has open space round it. A cave's `whole` stands in the rock."""
+    import detail
+    import sky_look
+    room = detail.Room(w)
+    return next((n for n, shot in m.SHOTS.items() if room.free(np.array(sky_look.stand(shot)["pos"], float), 45, 0)), next(iter(m.SHOTS)))
+
+
+def atlas(keys):
+    """One shot of every cell on one page, by name. A picture newer than its cell file is kept, so a second run is quick."""
+    import look
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "atlas")
+    made, paths = cells(keys), []
+    for m in made:
+        path = os.path.join(out, f"{m.KEY}.png")
+        if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(os.path.join(HERE, "cells", f"{m.KEY}.py")):
+            w, _fit = build(m)
+            shot = m.SHOTS[open_shot(m, w)]
+            os.replace(look.shoot(w, {"atlas": shot}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0][0], path)
+            print(f"  {m.NAME}", flush=True)
+        paths.append(path)
+    print(look.sheet(paths, os.path.join(out, "atlas.png"), 6, labels=[m.NAME for m in made], width=480))
+    return 0
+
+
+def taken(m):
+    """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
+    def git(*args):
+        return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
+    here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
+    path = f"{here}/{m.KEY}.py"
+    base = git("merge-base", "HEAD", trunk).strip()
+    theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
+    ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
+    if theirs and base and theirs != ours and not git("ls-tree", base, path):
+        return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
+    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+        _ref, other, text = line.split(":", 2)
+        if other != path and text.split("=", 1)[1].strip().strip("'\"").lower() == m.NAME.lower():
+            return f"bleeding-edge's {other} is already called {m.NAME}"
+    return ""
+
+
+def names():
+    """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
+    four cells were made twice in a day by people who looked at the trunk alone."""
+    here = "Tools/Build/cell_kit/cells"
+
+    def out(*args):
+        r = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
+        return r.stdout
+
+    def show(ref, paths):
+        """One line a cell, read with a single git call: one call a file took minutes on a slow disk."""
+        got = subprocess.run(("git", "cat-file", "--batch"), cwd=REPO, input="".join(f"{ref}:{p}\n" for p in paths).encode(), capture_output=True).stdout
+        lines, at = [], 0
+        for path in paths:
+            end = got.index(b"\n", at)
+            head = got[at:end].split()
+            size = int(head[2]) if head[-1] != b"missing" else -1
+            lines.append(line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else ""))
+            at = end + 1 + (size + 1 if size >= 0 else 0)
+        return "\n".join(sorted(lines))
+
+    def line_of(path, text):
+        name = re.search(r'(?m)^NAME = ["\'](.+?)["\']', text)
+        about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
+        return f"  {name.group(1) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
+
+    out("git", "fetch", "-q", "origin", "bleeding-edge")
+    trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
+    print(f"bleeding-edge, {len(trunk)} cells")
+    print(show("origin/bleeding-edge", trunk))
+    repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
+    pulls = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100", "--jq", '.[]|"\\(.number) \\(.title)"')
+    pulls = [line.split(" ", 1) for line in pulls.splitlines()]
+    if pulls:
+        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
+    for number, title in pulls:
+        ref = f"refs/cells/pr{number}"
+        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
+        if new:
+            print(f"#{number} {title}")
+            print(show(ref, new))
+    return 0
+
+
+def list_waiting():
+    """Write every waiting cell and species into the shared lists, and take its marker away."""
+    import arenas
+    keys, species = list(waiting.folders()), list(waiting.species())
+    if not keys and not species:
+        print("no cell or species is waiting to be listed")
+        return 0
+    for m in cells(keys) if keys else ():
+        enlist(m)
+        waiting.remove(m.KEY)
+    if keys and not arenas.write(keys):
+        return 1
+    for name in species:
+        waiting.remove(os.path.join("species", name))
+    return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
+
+
+def conflicted():
+    """The asset and kit files that still hold a merge conflict. Unity and the authoring scripts both read past the markers."""
+    found = subprocess.run(["git", "grep", "--untracked", "-lE", "^(<{7}|>{7}) ", "--", "Assets/_SO_Assets", "Assets/_Prefabs/Spawnables", "Assets/_Scenes",
+                            "Assets/Resources/*.asset", "Tools/Build/cell_kit"], cwd=REPO, capture_output=True, text=True)
+    if found.returncode not in (0, 1):
+        return [f"could not look for merge conflicts: {found.stderr.strip()}"]
+    return [f"{f} still holds a merge conflict: take bleeding-edge's copy, then run the script that writes it" for f in found.stdout.split("\n") if f]
+
+
 def main(argv):
-    if argv and argv[0] == "look":
+    if argv and (argv[0] in ("list", "write") or "--check" in argv):
+        bad = conflicted()
+        if bad:
+            print("\n".join("  FAIL " + x for x in bad))
+            return 1
+    if argv == ["list"]:
+        return list_waiting()
+    if argv == ["names"]:
+        return names()
+    if argv and argv[0] == "try":
+        return try_on(argv[1:])
+    if argv and argv[0] == "muddle":
+        import muddle
+        found = [(*muddle.score(build(m)[0]), m) for m in cells(argv[1:])]
+        for total, worst, m in sorted(found, key=lambda f: -f[0]):
+            print(f"{total:.2f}  {m.KEY:<16} " + ", ".join(f"{p} {s:.2f}" for p, s in worst))
+        return 0
+    if argv and argv[0] == "lost":
+        found = [(*row, m) for m in cells(argv[1:]) for row in crushed(build(m)[0])]
+        for share, part, n, laid, m in sorted(found, key=lambda f: -f[0]):
+            print(f"{share:.2f}  {m.KEY:<16} {part}: {n} of {laid}")
+        return 0
+    if argv and argv[0] == "atlas":
+        return atlas(argv[1:])
+    if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]
         w, _fit = build(m)
+        if w.refused:
+            print(refusals(w))
+        print(crush_note(w), end="")
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
-        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m))
+        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)
         print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
         return 0
@@ -351,7 +645,19 @@ def main(argv):
         print(__doc__)
         return 2
     keys = [a for a in argv if a not in ("--check", "write")]
-    ok = [run(m, check) for m in cells(keys)]
+    if not check:
+        clash = [f"  FAIL {m.NAME}: {why}" for m in cells(keys) for why in (taken(m),) if why]
+        if clash:
+            print("\n".join(clash))
+            return 1
+    ok = run_all(cells(keys), check)
+    if all(ok):
+        import arenas   # last, and once: it reads every layout just written
+        print("\nWorld library")
+        bad = arenas.check() if check else [] if arenas.write(keys or None) else ["the world library was not written"]
+        print("\n".join("  FAIL " + b for b in bad) or "  OK")
+        if bad:
+            return 1
     print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells")
     return 0 if all(ok) else 1
 
