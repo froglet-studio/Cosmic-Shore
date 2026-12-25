@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Do You, Never Grew Up and Look Into My Eyes (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Do You**: fly up one long plume to where it curls over, then down behind the core through the veil. Do the thin feathers of the veil still show from the start?
+2. **Never Grew Up**: fly in over the nose, between the gills, and along the fin to the tip of the tail. Does the face read as a smile?
+3. **Look Into My Eyes**: fly between the arms and the core, then along the rippling fin. Is there room under the arms?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Not at Home and Inside Out (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
