@@ -55,12 +55,11 @@ def bird(w, c, up, out, s, coat, crest):
     w.part = "tail"
     for q in (-1, 0, 1):
         g = W.unit(-up - out * 0.36 + side * q * 0.20)
-        w.plate(c + out * s * 0.24 - up * s * 0.70 + g * s * 0.24, out, g, (s * 0.11, 5, s * 0.46), crest)
+        w.plate(c + out * s * 0.20 - up * s * 0.86 + g * s * 0.26 + side * q * s * 0.07, out, g, (s * 0.10, 5, s * 0.46), crest)
     w.part = "wing"
-    for q in (-1, 1):
-        for z in range(4):
-            g = W.unit(-up + side * q * (0.32 - 0.06 * z))
-            w.plate(c + out * s * (0.58 - 0.07 * z) + side * q * s * (0.27 + 0.015 * z) + up * s * (0.26 - 0.17 * z), W.unit(side * q + out * 0.5), g, (s * 0.15, 5, s * 0.36), crest if z % 2 else coat)
+    for q in (-1, 1):                                           # folded round the back, clear of the body they cover
+        f = lambda u, v: c + out * s * (0.50 - 0.06 * v) + (out * math.cos(0.35 + 1.05 * u) + side * q * math.sin(0.35 + 1.05 * u)) * (s * 0.42 + 9) * (1 - 0.30 * v) + up * s * (0.44 - 1.02 * v)
+        T.sheet(w, f, (0, 0.5, 1), (0, 0.25, 0.5, 0.75, 1), lambda i, j: crest if j % 2 else coat, thick=5)
 
 
 def build(w):

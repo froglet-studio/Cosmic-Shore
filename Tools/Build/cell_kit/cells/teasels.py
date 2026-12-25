@@ -68,7 +68,7 @@ def build(w):
         for j in range(16):
             t = 0.08 + 0.055 * j
             o = T.round_about(d, j * W.GOLDEN)
-            w.add(at(t) + o * (34 - 9 * t), W.frame(W.unit(o - d * 0.5), d), (6, 6, 22), dom)
+            w.add(at(t) + o * (46 - 12 * t), W.frame(W.unit(o - d * 0.5), d), (6, 6, 22), dom)
         up = W.unit(d + lean * 0.12)
         R, L = 78, 240
         c = at(1.0) + up * (L * 0.5 + 8)
@@ -92,9 +92,9 @@ def build(w):
             for q in (-1, 1):
                 T.sheet(w, lambda u, v: p + s * q * (10 + A * v) + m * (u - 0.5) * B * (0.95 - 0.62 * v ** 2) + d * (A * (0.34 * v - 0.26 * v ** 3) + B * 0.42 * (2 * u - 1) ** 2 * (1.1 - v)), np.linspace(0, 1, 5), np.linspace(0, 1, 7), dom, thick=6)
             w.part = "pond"
-            for k in range(7):
-                o = T.round_about(d, k * math.tau / 7)
-                w.plate(p + o * 34 + d * 17, d, o, (24, 4, 20), W.BLUE)
+            for k in range(6):
+                o = T.round_about(d, k * math.tau / 6)
+                w.plate(p + o * 42 + d * 58, d, o, (30, 4, 22), W.BLUE)
         for j in range(4):
             b = T.ground(d, T.round_about(d, i + j * math.pi / 2), 138, 2)
             w.sow(b, b, W.BED)

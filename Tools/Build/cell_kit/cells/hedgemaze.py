@@ -115,22 +115,22 @@ def topiary(w, d, kind, dom, k):
     w.add(d * (T.FLOOR + HIGH / 2 + 8), W.frame(d, x), (30, 30, HIGH), dom)
     if kind == 0:                                               # a corkscrew
         H = 330
-        n = 74
+        n = 38
         for i in range(n):
             t = i / n
             a = t * math.tau * 3.6 + k
             r = 62 * (1 - 0.82 * t)
             g = W.unit(np.cross(d, o(a)) + d * 0.42)
-            w.plate(d * (base + 18 + H * t) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g) + o(a) * 0.35), g, (r * 0.95 + 6, 9, 25), W.BLUE if i % 12 == 0 else dom)
-        w.rod([d * (base + (H + 26) * t) for t in np.linspace(0, 1, 10)], 9, 9, 38, dom)
+            w.plate(d * (base + 18 + H * t) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g) + o(a) * 0.35), g, (r * 0.70 + 6, 9, 22), W.BLUE if i % 12 == 0 else dom)
+        w.rod([d * (base + (H + 26) * t) for t in np.linspace(0.8, 1, 3)], 9, 9, 38, dom)
     elif kind == 1:                                             # three balls on a pole
         z = base + 8
         for r in (58, 42, 28):
             c = d * (z + r)
             for q in W.fibonacci(int(26 * (r / 42) ** 1.2)):
-                w.plate(c + q * r, q, np.cross(q, d + 0.01), (r * 0.50, 5, r * 0.50), W.BLUE if np.dot(q, d) > 0.86 else dom)
+                w.plate(c + q * r, q, np.cross(q, d + 0.01), (r * 0.46, 5, r * 0.46), W.BLUE if np.dot(q, d) > 0.86 else dom)
             z += 2 * r + 22
-        w.rod([d * (base + (z - base) * t) for t in np.linspace(0, 1, 9)], 9, 9, 40, dom)
+        pass
     else:                                                       # stacked skirts
         for j in range(6):
             r = 66 - 9.5 * j
@@ -138,7 +138,7 @@ def topiary(w, d, kind, dom, k):
             for i in range(n):
                 a = (i + 0.5 * (j % 2)) * math.tau / n
                 g = W.unit(o(a) - d * 0.55)
-                w.plate(d * (base + 50 + 46 * j) + o(a) * r * 0.62, W.unit(d - g * np.dot(d, g)), g, (math.tau * r / n * 0.70, 5, r * 0.80), W.BLUE if (i + j) % 8 == 0 else dom)
+                w.plate(d * (base + 50 + 46 * j) + o(a) * (r * 0.62 + 8), W.unit(d - g * np.dot(d, g)), g, (math.tau * r / n * 0.66, 5, r * 0.62), W.BLUE if (i + j) % 8 == 0 else dom)
         w.rod([d * (base + 320 * t) for t in np.linspace(0, 1, 9)], 9, 9, 40, dom)
 
 

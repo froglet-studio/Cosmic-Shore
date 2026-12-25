@@ -54,7 +54,7 @@ def lily(w, d, o, H, R, dom, tongue, k):
     for i in range(18):
         a = i * math.tau / 18
         g = x * math.cos(a) + y * math.sin(a)
-        w.plate(c + door * R * 0.75 + g * R * 0.64, g, np.cross(door, g), (15, 12, R * 0.64 * math.tau / 18 * 0.92), tongue)
+        w.plate(c + door * R * 0.75 + g * R * 0.64 + W.unit(door * 0.75 + g * 0.64) * 15, g, np.cross(door, g), (13, 9, R * 0.64 * math.tau / 18 * 0.92), tongue)
     w.part = "tongue"                                           # and the forked tongue, a ramp up from the ground's side
     root = c + door * R * 0.80 + (W.unit(o - d * 0.1)) * R * 0.50
     for q in (-1, 1):

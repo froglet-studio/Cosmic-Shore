@@ -35,14 +35,12 @@ def seed(w, c, R, up, dom, k):
     w.part = "seed"
     n = 11
     path = [c + up * R * t for t in np.linspace(-0.985, 0.985, 9)]
+    first = len(w.c)
     T.stem(w, path, lambda t: R * math.sin(math.acos(np.clip(1.97 * t - 0.985, -1, 1))) ** 0.9 + 2, n, R * 0.31, dom, thick=6, stagger=0.5, long=0.93, fill=0.90)
-    o = T.round_about(up, k * 2.3)                              # the pale patch
-    w.part = "patch"
-    x, y = W.tangent_pair(o)
-    w.plate(c + o * (R + 7), o, x, (R * 0.55, 5, R * 0.55), W.BLUE)
-    for j in range(6):
-        g = x * math.cos(j * math.tau / 6) + y * math.sin(j * math.tau / 6)
-        w.plate(c + W.unit(o + g * 0.52) * (R + 6), W.unit(o + g * 0.52), np.cross(o, g), (R * 0.27, 5, R * 0.36), W.BLUE)
+    o = T.round_about(up, k * 2.3)                              # the pale patch: the shell itself, paler
+    for q in range(first, len(w.c)):
+        if W.unit(w.c[q] - c) @ o > 0.80:
+            w.dom[q] = W.BLUE
 
 
 def husk(w, c, up, R, gape, dom, k, inner=None):

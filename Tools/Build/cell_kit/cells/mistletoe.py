@@ -43,7 +43,7 @@ def globe(w, c, R, k, dom, berry):
                 w.plate(e + h * 17, np.cross(h, s), h, (13, 4.5, 31), W.BLUE if rng.random() < 0.02 else dom)
             if rng.random() < 0.42:
                 w.part = "berry"
-                w.plate(e + g * 8, g, s, (12, 12, 12), berry)
+                w.plate(e + g * 27, g, s, (11, 11, 11), berry)
             continue
         for q in (-1, 1):
             todo.append((e, W.unit(g + s * q * 0.66), s, n + 1))
@@ -99,7 +99,7 @@ def fallen(w):
             c = T.ground(d, o, 84 + 9 * i, 11)
             for z in range(3):
                 g = T.round_about(d, z * math.tau / 3 + i)
-                w.plate(c + g * 6, W.unit(g + d * 0.5), np.cross(d, g), (15, 6, 12), C)
+                w.plate(c + g * 8 + d * 5, W.unit(g + d * 0.5), np.cross(d, g), (13, 6, 10), C)
 
 
 def build(w):

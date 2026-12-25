@@ -52,12 +52,23 @@ def pad(w, d, R, dom, wallc, k):
             for z in (-1, 1):
                 rib(R * f2 + 3, a + q * g * 0.25 + 0.012 * z, R * 0.965, a + q * g * 0.25 + z * g * 0.125, deep)
     w.part = "cross"
-    for r, m in ((0.20, n), (0.36, n), (0.53, n * 2), (0.70, n * 2), (0.84, n * 4)):
-        for i in range(m):
-            a = (i + 0.5) * math.tau / m
-            p, q = at(R * r, a - math.pi / m), at(R * r, a + math.pi / m)
+    fork = math.tau / n                                         # a wall from each rib to the next, wherever the ribs are at that radius
+    for r in (0.20, 0.31, 0.56, 0.67, 0.85):
+        if r < f1:
+            at_ = [i * fork for i in range(n)]
+        elif r < f2:
+            s_ = 0.02 + (fork * 0.25 - 0.02) * (r - f1) / (f2 - f1)
+            at_ = [i * fork + q * s_ for i in range(n) for q in (-1, 1)]
+        else:
+            s_ = 0.012 + (fork * 0.125 - 0.012) * (r - f2) / (0.965 - f2)
+            at_ = [i * fork + q * fork * 0.25 + z * s_ for i in range(n) for q in (-1, 1) for z in (-1, 1)]
+        for i, a in enumerate(at_):
+            b = at_[(i + 1) % len(at_)] + (math.tau if i + 1 == len(at_) else 0)
+            p, q = at(R * r, a), at(R * r, b)
+            L = np.linalg.norm(q - p) - 12
             h = deep * (1 - 0.72 * r) * 0.5
-            w.add((p + q) / 2 - d * (h / 2 + 3), W.frame(q - p, np.cross(q - p, d)), (h, 5, np.linalg.norm(q - p) * 0.80), wallc)
+            if L > 9:
+                w.add((p + q) / 2 - d * (h / 2 + 5), W.frame(q - p, np.cross(q - p, d)), (h, 5, L), wallc)
     w.part = "rim"
     m = n * 3
     for i in range(m):                                          # the turned up edge, with one notch to drain the rain

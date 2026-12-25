@@ -69,9 +69,9 @@ def plant(w, c, axis, size, dom, k, leaves=16):
         g = W.unit(axis + o * 0.45)
         w.plate(c + axis * size * (0.34 + 0.085 * j) + o * 7, o, g, (8, 6, size * 0.13), W.BLUE if j % 2 else W.TEAMS[(W.TEAMS.index(dom) + 1) % 3])
     w.part = "heel"
-    for i in range(6):
-        o = x * math.cos(i * math.tau / 6) + y * math.sin(i * math.tau / 6)
-        w.plate(c - axis * 13 + o * 9, W.unit(o - axis * 0.8), W.unit(axis + o * 0.8), (11, 5, 20), W.BLUE)
+    for i in range(5):
+        o = x * math.cos(i * math.tau / 5) + y * math.sin(i * math.tau / 5)
+        w.plate(c - axis * 16 + o * 11, W.unit(o - axis * 0.5), W.unit(axis + o * 0.5), (11, 5, 18), W.BLUE)
 
 
 def build(w):

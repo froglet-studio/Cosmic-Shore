@@ -81,8 +81,8 @@ def tree(w, d, k, s, dom):
             g = W.unit(path[j] - path[j - 1])
             for z in (-1, 1):
                 for m in range(2):
-                    h = W.unit(q * z + g * (0.35 + 0.45 * m))
-                    w.plate(path[j] - g * 15 * m + h * 25, d, h, (12, 3, 40), W.BLUE if (i * 3 + j + m + z) % 19 == 0 else dom)
+                    h = W.unit(q * z + g * 0.55)
+                    w.plate(path[j] - g * 19 * m + h * 29, d, h, (13, 3, 42), W.BLUE if (i * 3 + j + m + z) % 19 == 0 else dom)
         if i % 2 == 0 and i < 12:
             beard(w, path[4] - d * 7, 120 + 70 * rng.random(), T.after(dom, 2), k + i)
         if i % 5 == 1:

@@ -64,9 +64,9 @@ def cage(w, c, g, L, dom, tuft, k):
         w.rod([rim(t) for t in np.linspace(0.06, 0.93, 15)], 10, 8, L * 0.15, dom, normal=lambda p: p - (c + g * L * 0.6))
         e = rim(0.93)
         w.part = "seed"
-        for j in range(5):
-            m = W.unit(-o * 0.4 + T.round_about(g, j * math.tau / 5 + i) * 0.8 + g * 0.9)
-            w.plate(e + m * 21, np.cross(m, s + 0.1 * o), m, (12, 5, 27), tuft)
+        for z, q in ((1.0, 0.45), (1.0, -0.75), (0.1, 1.0)):       # three to a tip, clear of the next tip's
+            m = W.unit(g * z + o * q)
+            w.plate(e + m * 25, np.cross(m, s), m, (13, 5, 28), tuft)
     w.part = "strut"
     for z, f in ((0.34, 1.0), (0.66, 1.0)):                     # what holds the ribs apart
         r = L * 0.66 * math.sin(math.pi * z * 0.95) ** 0.75 - 9
