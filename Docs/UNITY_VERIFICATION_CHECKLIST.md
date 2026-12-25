@@ -2214,6 +2214,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 70. **CombJelly** (a sea gooseberry): ride it in all four elements. Do its combs stay on the egg, and do its two long lines stream behind without crossing?
 71. **SpiderCrab, Ichneumon, FlyingFrog, GiraffeWeevil**: ride each in all four elements. Do the crab's ten limbs stay apart as they step? Does the wasp's long drill trail straight behind, with the sting at its very end? Do the frog's four webbed feet stay open? Does the weevil's box follow its neck without a gap?
 72. **BigfinSquid, BlanketOctopus, VampireSquid**: ride each in all four elements. Do the bigfin's ten threads stay apart as it turns? Do both cloaks ripple as one sheet, with no split down the middle? (The vampire squid's cloak was split until this change.)
+73. **SpinyLobster, YetiCrab, Echidna, OrchidMantis**: ride each in all four elements. Do the lobster's whips stay clear of its fan? Does the hair on the crab's arms follow the arm and not come loose? Do the echidna's spines read as spines and not as extra limbs? Do the mantis's four petals keep off its body as they rock?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
