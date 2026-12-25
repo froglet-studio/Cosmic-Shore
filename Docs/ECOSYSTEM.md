@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mirages, an archery field and revolving doors** (2026-12-25), three cells:
+
+- **There Was Never Any Water**: a flat desert with a town, a ship, palms, camels, a castle and a tower on it, each hung again upside down in the hot air above, and once more above that, upright and far too tall, with pools that are only the sky.
+- **That One Was the Wind**: seven archers and seven great targets, with each arrow drawn at moment after moment of its flight from the bow over the top and down, and others already stuck in the targets and in the grass.
+- **No, After You**: eight giant revolving doors with carpets, ropes and awnings and no building behind them, people going round inside, and luggage on trolleys waiting its turn.
+
 **Light on a pool floor, a racing circuit and an endless xylophone** (2026-12-25), three cells:
 
 - **At the Bottom of the Deep End**: the floor of a pool seen from under water, with sunlight bent by the waves overhead into slanting shafts and a bright net that joins up all round the world, and dive rings, floats and ladders in the water.

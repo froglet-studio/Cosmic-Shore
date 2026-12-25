@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Was Never Any Water, That One Was the Wind and No, After You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mirages, an archery field and revolving doors". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Was Never Any Water**: fly between a thing and its two pictures, then up through the slices. Can you tell which of the three is the real one?
+2. **That One Was the Wind**: fly beside one arrow from the bow to the target. Does the arc read as one arrow flying?
+3. **No, After You**: slip into a compartment, go round with whoever is in there and come out on the other side. Is there room between the wings?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 At the Bottom of the Deep End, Box, Box, Box and Sing the Missing One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Light on a pool floor, a racing circuit and an endless xylophone". Never run in Unity. Toy Box, Cell Selector.
