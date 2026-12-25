@@ -46,14 +46,6 @@ def frame_at(k, s):
     return up, go, np.cross(up, go)
 
 
-def grow(w, start, pivot, f):
-    """Everything laid since `start`, made f times as large about a point on the ground."""
-    for i in range(start, len(w.c)):
-        w.c[i] = pivot + (np.asarray(w.c[i]) - pivot) * f
-        t = np.asarray(w.s[i], float)
-        w.s[i] = tuple(t * f) if isinstance(w.s[i], tuple) else t * f
-
-
 def fairway(w, k):
     team, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
     n = 11
@@ -89,7 +81,7 @@ def fairway(w, k):
         for ch in SEG[k + 1]:
             px, py, tall = {"a": (0, 30, 0), "g": (0, 0, 0), "d": (0, -30, 0), "f": (-1, 15, 1), "b": (1, 15, 1), "e": (-1, -15, 1), "c": (1, -15, 1)}[ch]
             w.plate(m + side * face * 9 + go * px * 17 * face + up * py, side, up if tall else go, (8, 6, 24 if tall else 26), trim)
-    grow(w, start, c, 1.35)
+    land.grow(w, start, c, 1.35)
 
 
 def loop(w, k):
@@ -292,7 +284,7 @@ def build(w):
         fairway(w, k)
         start = len(w.c)
         make[KIND[k]](w, k)
-        grow(w, start, on(k, 0, 0), 1.0 if KIND[k] == "tunnel" else 1.38)
+        land.grow(w, start, on(k, 0, 0), 1.0 if KIND[k] == "tunnel" else 1.38)
     clubs(w)
     shots(w)
     rough(w)

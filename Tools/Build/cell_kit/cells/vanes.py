@@ -43,19 +43,6 @@ SHAPES = {                                                       # outlines, nos
 }
 
 
-def slices(shape, n):
-    """The outline cut into n upright strips: [(x, low, high)], one entry for each run of the shape a strip crosses."""
-    P = np.array(shape, float)
-    Q = np.roll(P, -1, axis=0)
-    x0, x1 = P[:, 0].min(), P[:, 0].max()
-    out = []
-    for i in range(n):
-        x = x0 + (x1 - x0) * (i + 0.5) / n
-        ys = sorted(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]) for p, q in zip(P, Q) if (p[0] > x) != (q[0] > x))
-        out += [(x, lo, hi) for lo, hi in zip(ys[::2], ys[1::2]) if hi - lo > 2]
-    return out, (x1 - x0) / n
-
-
 def steeple(w, k):
     d = STEEPLES[k]
     a, b = W.tangent_pair(d)
@@ -102,7 +89,7 @@ def steeple(w, k):
     c = d * (pin + 62)
     L = 2.2
     w.part = "vane"
-    strips, step = slices(SHAPES[name], 27)
+    strips, step = land.slices(SHAPES[name], 27)
     for i, (x, lo, hi) in enumerate(strips):
         tallness = (hi - lo) * L
         m = max(1, round(tallness / 56))

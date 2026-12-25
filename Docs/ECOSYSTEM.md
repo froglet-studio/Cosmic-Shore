@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Pillars of dust, motorways and pop-up books** (2026-12-25), three cells:
+
+- **Where Stars Begin**: thirteen gnarled pillars of dust reaching in from the wall toward the core, with lit heads and fingers, and new stars between them with rings and two jets each.
+- **Rush Hour**: five motorways at five heights round one world, with corkscrew ramps, signs overhead and stopped traffic.
+- **Once Upon a Page**: eight open books as big as houses, each with a pop-up scene in three layers (castle, ship, wood, city, whale, dragon), and loose pages and letters above them.
+
 **Mended pots, a frozen lake and crazy golf** (2026-12-25), three cells:
 
 - **Mended**: nine great broken pots joined again with gold seams, each with a sherd or two never found, over a mended floor and inside the last sherds of a pot as large as the world.

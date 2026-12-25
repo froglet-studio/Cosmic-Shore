@@ -155,6 +155,27 @@ def tube(w, pts, radius, sides, step, team, thick=7, wrap=0.93, fill=0.92):
             w.plate((p[k] + p[k + 1]) / 2 + o * r, np.cross(run, np.cross(o, run)), run, (2 * r * math.tan(math.pi / sides) * wrap, thick, np.linalg.norm(run) * fill), t)
 
 
+def slices(shape, n):
+    """The outline cut into n upright strips: [(x, low, high)], one entry for each run of the shape a strip crosses."""
+    P = np.array(shape, float)
+    Q = np.roll(P, -1, axis=0)
+    x0, x1 = P[:, 0].min(), P[:, 0].max()
+    out = []
+    for i in range(n):
+        x = x0 + (x1 - x0) * (i + 0.5) / n
+        ys = sorted(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]) for p, q in zip(P, Q) if (p[0] > x) != (q[0] > x))
+        out += [(x, lo, hi) for lo, hi in zip(ys[::2], ys[1::2]) if hi - lo > 2]
+    return out, (x1 - x0) / n
+
+
+def grow(w, start, pivot, f):
+    """Everything laid since `start`, made f times as large about a point on the ground."""
+    for i in range(start, len(w.c)):
+        w.c[i] = pivot + (np.asarray(w.c[i]) - pivot) * f
+        t = np.asarray(w.s[i], float)
+        w.s[i] = tuple(t * f) if isinstance(w.s[i], tuple) else t * f
+
+
 def ferns(roots, goals, step, near, stop=400):
     """Ferns that spread over the sphere from each root until every goal is reached or another fern has it: the figure
     lightning, frost and rivers draw. `goals` are directions to reach, `step` how far a fern grows at a time and `near`

@@ -86,6 +86,14 @@ Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026
 - Panels round a waist or a bend overlap and are trimmed. Make them 0.86 to 0.90 of the gap wide and long, and check `cell.py lost`.
 - All three teams need volume. A two-colour subject fails `write`; put the third colour where the two meet.
 - When the picture of the whole is blocked by something near the camera, turn the camera before you change the cell.
+- **A flat cut-out is the cheapest way to an animal, a ship or a castle.** Write its outline as points, and `land.slices(outline, n)` gives the
+  upright strips to lay. About 25 strips read well (weathervanes, pop-up books). Give each layer one colour.
+- Too small once it is seen in place? `land.grow(w, start, pivot, f)` enlarges everything laid since `start` about its foot. Things on the
+  ground usually wanted 1.3 to 1.4.
+- **A crack or a seam is a line, so lay it as one.** Tiles recoloured along it came out as scattered dashes; a rod run through the points where
+  two pieces are equally near, laid first so the tiles are trimmed to it, came out as gold.
+- For something natural and worn, move the whole surface with slow noise and let the colour fade in from the end the light is on. Fast noise
+  moves single tiles, and the shape turns to rubble.
 
 ## The core, the wall, the air and the sky
 
