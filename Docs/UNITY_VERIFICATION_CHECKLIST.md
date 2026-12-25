@@ -1754,6 +1754,14 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Two caves: First Batch and Behind the Coats; Kaleidoscope's lost ribbon (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **First Batch** (a bread oven): follow the plaited loaf round the core, fly through each of a pretzel's three holes, then down the middle of the sliced loaf. Do pretzels, croissants and long loaves each read as what they are from across the oven?
+2. **Behind the Coats** (a wardrobe): fly up under a striped frock and out at the neck. Is there room for a wing? Look for the keyholes, and for silkmoths among the clothes.
+3. **Kaleidoscope**: gold ribbons fill the gaps between the five-armed stars. Is it still easy to find a way through?
+
 ## 🔴 Four caves with their edges back; moths and swifts (2026-12-24)
 
 Never opened in Unity; Cenotes, Airways and Crystal Giants flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

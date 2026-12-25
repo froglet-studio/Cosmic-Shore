@@ -41,6 +41,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Make the famous thing hollow and let the pilot through it: a carriage open at both ends, a barrel, a crown.
 - **A flat cut-out must face the traffic.** Hung facing the core it is seen edge-on by everyone flying round it; turn it along the way they fly.
 - **A crowd of one animal**: one colour to each animal, wings and all. Two colours to a bat turned a flock into confetti past 300 units.
+- **A cupboard is a cave too.** Everyday insides (a bread oven, a wardrobe) read faster than rock, because every shape is known: a pretzel, a
+  frock, a top hat, a keyhole for a way in. Hang things from the roof and stand things on the core, and leave each one hollow or holed.
+- **A plait needs its strands a full width apart where they cross.** Strands 82 across with 80 between them lost two pieces in five; 76 across
+  with 107 between, over fewer turns, lost one in seven.
 - **Lay the thin telling part first.** Where two prisms clip, the later one goes, so rims and ribs laid after their wall vanish: Cenotes kept
   169 of 758 edge pieces. `Q.first(w, "rim")` at the end of `build` puts a part ahead of the rest. Make a small crystal one solid prism:
   plates on a thing under 30 wide clip each other away.
