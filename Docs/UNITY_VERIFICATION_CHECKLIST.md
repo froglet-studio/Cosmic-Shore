@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 That Will Be the Applause, Can We Keep Her, Has Anybody Tried Turning It, It Is Definitely a Seed, Please Disregard, Tell Him I Am Out, By Now You Will All Have Jet Packs and He Had Only Ever Done Rats (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **That Will Be the Applause** (inside a paper donkey): does the stick read as coming through the wall? Do the sweets read as sweets?
+2. **Can We Keep Her** (the three bears): fly past the three chairs, big to small. Is the girl in the bed easy to see?
+3. **Has Anybody Tried Turning It** (the sword in the stone): look up. Does the knight read as hanging on to the sword?
+4. **It Is Definitely a Seed** (a robbers' cave): does the core read as a round door with a face? Fly along the jars.
+5. **Please Disregard** (a letter in a bottle): find the cork, and the fish at the round windows. Does the line of the sea read?
+6. **Tell Him I Am Out** (inside a tortoise): does the hare read at the front door? Do the lines on the wall read as a shell?
+7. **By Now You Will All Have Jet Packs** (a time capsule): find the robot, the watch, the tape and the letter.
+8. **He Had Only Ever Done Rats** (the piper's cave): follow the children round the wall to the front. Is there room to fly along the line?
+
 ## 🔴 So This Is Where They Go, Everybody Be a Rock, She Has a Perfectly Good Door, The West Wind Has a Cold, That Is Not How Rainbows Work, It Was Only His Shadow, Nobody Shake Hands With It and He Got Some in His Own Eye (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

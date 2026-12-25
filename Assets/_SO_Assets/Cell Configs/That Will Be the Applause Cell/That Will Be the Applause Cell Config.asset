@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Will Be the Applause Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Will Be the Applause
+  Description: The inside of a paper donkey. It is full of sweets, and it is hanging from a tree, and there is a party going on outside. They can hear the singing. The core is the toffee. He is the biggest, and he has read a good deal, and he has told the others all about it. It is in our honour, he says. That is why there are streamers. Somebody out there has just been turned round three times and given a stick. There is a bang, and the wall comes in a bit. That will be the applause, says the toffee. There is another one, and a line of daylight. The small ones have started to put their wrappers straight. The liquorice has not said anything. The liquorice has been to one of these before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: acad92ca51275d6f3730ae141442e6ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2197437b2f0e1b3ab24e130149be19d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 294140200
+    RestlessExitVolume: 294137000
+    FrenzyEnterVolume: 294194600
+    FrenzyExitVolume: 294185000

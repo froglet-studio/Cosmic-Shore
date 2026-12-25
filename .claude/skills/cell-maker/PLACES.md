@@ -215,6 +215,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A shadow is a good character** (It Was Only His Shadow). Flat plates of one team on the wall, with eyes of another, read from everywhere and cost little.
 - **Ask what will not fit before writing.** A ball set into the core loses the part inside it. If more than a quarter of a part goes, `cell.py write`
   refuses the cell, unless the part is named in CUT.
+- **Tell a well-known story from the other side** (Can We Keep Her, Has Anybody Tried Turning It, He Had Only Ever Done Rats, 2026-12-25). The bears, the
+  stone and the piper each have a view of it. The player knows the scene at once, so the drawing only has to carry the joke.
+- **Lay a bed side on.** Seen from the foot or the head it is only a board. Side on, with the sleeper's head on a pale pillow, it reads from across the cell.
+- **A blade is flat and one colour** (Has Anybody Tried Turning It). A ring of narrow plates in two colours looked like a stick. Three wide plates abreast
+  look like a sword.
+- **Search for the plural and the plain word too.** Nesting dolls were drawn a third time, because the search was for one nested doll.
 - **Balance the teams with the back of the core.** The colour of the plates that the player sees last moves the volumes more than anything else does. Four
   cells went from the thinnest plates allowed to nearly full ones by giving the back half to the team that had least.
 - **The same thing in every hole, and one that is not** (Still Nothing). Twenty-three holes with one head each are a pattern, and the odd one out is a joke
