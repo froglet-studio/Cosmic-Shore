@@ -2436,6 +2436,17 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Preened, Mind the Gap and Hold On, and a clearer Loom and Endgame (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Preened**: race down the vault inside the feather. Is it wide enough at speed, and do you see the open stretches coming?
+2. **Mind the Gap**: race round the slot between the two nerves. Then climb through a burst bubble into the room above. Does your vessel fit?
+3. **Mind the Gap**: drop through a five-sided gate. Do the pale tips show it is a way through?
+4. **Hold On**: fly up the underside of a toe, between the hairs. Is there a line through them, or is it a thicket?
+5. **Hold On**: from outside, do you see at once that a foot has hold of the core?
+6. **Endgame** and **The Loom**: can you tell the two sides apart from across the cell, and does the weave stand out from the sky?
+
 ## 🔴 Cell kit: Every Breath, a calmer Nursery sky, and four cells coloured by material (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector, Every Breath.
