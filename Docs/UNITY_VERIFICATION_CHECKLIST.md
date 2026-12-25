@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Who Left That On to Back in Five Minutes (2026-12-25, `claude/forest-cells-47`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lightbulb,whistle,saucer}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Who Left That On: in through the broken pane, round the core, up between the two wires that hold it, and out by the neck.
+- [ ] Play On: in at the mouthpiece, along the slot, round the core, and out through the side.
+- [ ] Back in Five Minutes: up the ramp, round the core, out between the ribs of the dome, and once round the rim along the lights.
+
 ## 🔴 Three forests, Hold This a Minute to Walking the Dog (2026-12-25, `claude/forest-cells-46`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{icecream,horseshoe,yoyo}.py`.
