@@ -14187,18 +14187,17 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
-<<<<<<< HEAD
 **Missing parts put back** (2026-12-24), eight cells. Where two prisms clip, the later one gives way, so a small part laid after the mass it stands on can
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
-=======
+
 **A station, a town, a harbour and a camp** (2026-12-24), four cells:
 
 - **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.
 - **Canal Town**: three canals that run right round the ball, each lined with houses in a colour of its own, with arched bridges and boats.
 - **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
 - **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
->>>>>>> claude/landscape-cells-15
+
 
 **Sand, rain, a tune and a fair** (2026-12-24), four cells:
 
