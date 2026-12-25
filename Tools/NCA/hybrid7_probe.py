@@ -76,6 +76,14 @@ def bodies(x, cells=48):
     return np.array(out)
 
 
+def empty_err(frn=None):
+    """Error of an EMPTY grid against each animal's target (best frame), on the probe arena: the unit of rel fid."""
+    if frn is None:
+        frn = load_targets()[0]
+    tg = embed_targets(frn)
+    return (tg ** 2).flatten(2).mean(-1).min(1).values.numpy()
+
+
 def best_err(x, frames):
     """[B,...] x [B,K,...] -> best frame mse per sample."""
     e = ((x[:, None, ..., :4] - frames) ** 2).flatten(2).mean(-1)
@@ -143,8 +151,13 @@ def probe(model, forms=7, steps=600, grow=300, every=20, threads=2, targets=None
     hy = [r for r in out["runs"] if r["kind"] in ("blend", "splice")]
     pu = [r for r in out["runs"] if r["kind"] == "pure"]
     cu = [r for r in out["runs"] if r["kind"] == "cut"]
+    e0 = empty_err(frn)
+    for r in pu + cu:
+        r["rel"] = r["fid"] / float(e0[names.index(r["a"])])     # 1.0 = no better than an empty grid (dead)
     out["score"] = {
         "fid": float(np.mean([r["fid"] for r in pu])), "cut_fid": float(np.mean([r["fid"] for r in cu])),
+        "rel": float(np.mean([r["rel"] for r in pu])), "cut_rel": float(np.mean([r["rel"] for r in cu])),
+        "rel_each": {r["a"]: round(r["rel"], 3) for r in pu},
         "fid_each": {r["a"]: round(r["fid"], 5) for r in pu},
         "dust_pure": float(np.mean([r["dust"] for r in pu + cu])), "dust_hybrid": float(np.mean([r["dust"] for r in hy])),
         "mixed_time": float(np.mean([r["mixed_time"] for r in hy])), "mixed_end": float(np.mean([r["mixed_end"] for r in hy])),

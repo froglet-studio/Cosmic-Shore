@@ -98,6 +98,9 @@ class Config7:
     forms_per_step: int = 4
     per_form: int = 2
     damage_per_form: int = 1
+    reseed_p: float = 0.34       # 1.0 = hybrid3d's policy (worst always reseeded: pool age ~2 draws, overgrowth past ~300 steps untrained)
+    damage_p: float = 0.5
+    policy_switch_step: int = 0  # record only: the step a run switched from the old reseed policy (0 = from the start)
     pool_per_form: int = 96
     period: int = 8
     window: int = 5
@@ -186,14 +189,17 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
         else:
             idx = np.concatenate([f * P + rng.choice(P, cfg.per_form, replace=False) for f in fsel])
             x0 = pool[idx].float()
+            seeded = [False] * len(fsel)
             with torch.no_grad():
                 for j, f in enumerate(fsel):
                     sl = slice(j * cfg.per_form, (j + 1) * cfg.per_form)
                     e = frame_mse(x0[sl], fr[f]).min(1).values
                     o = torch.argsort(e, descending=True).numpy() + j * cfg.per_form
                     x0[sl], idx[sl] = x0[o].clone(), idx[o]
-                    x0[j * cfg.per_form] = seeds[f]
-                    if cfg.damage_per_form:
+                    if rng.random() < cfg.reseed_p:                     # worst -> seed (not always: samples must AGE
+                        x0[j * cfg.per_form] = seeds[f]                 # or long-horizon growth is never trained)
+                        seeded[j] = True
+                    if cfg.damage_per_form and rng.random() < cfg.damage_p:
                         d = cfg.damage_per_form
                         x0[(j + 1) * cfg.per_form - d:(j + 1) * cfg.per_form] *= sphere_damage(d, *GRID, rng)
             n = int(rng.integers(cfg.min_iter, cfg.max_iter + 1))
@@ -240,7 +246,7 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
             else:
                 cost = err[:, shift[None, :].expand(K, J), kk].mean(-1)
                 free = cost[torch.arange(cost.shape[0]), cost.detach().argmin(1)]
-                lf = torch.cat([seed_cost[:1], free[1:]])
+                lf = torch.cat([seed_cost[:1], free[1:]]) if seeded[j] else free
             losses.append(lf)
         shape_loss = torch.cat(losses).mean()
         gl = torch.zeros(()); dl = torch.zeros(()); sp = torch.zeros(()); hz = torch.zeros(())

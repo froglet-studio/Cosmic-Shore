@@ -66,9 +66,29 @@ def niche(s):
     return (min(3, int(s["mixed_time"] * 4)), kind[0] if kind[1] > 0.05 else "none")
 
 
-def quality(r):
+_E0 = None
+
+
+def rel(r):
+    """(rel, cut_rel): pure-animal error as a share of an empty grid's error (1.0 = dead), back-filled for old rows."""
+    global _E0
     s = r["score"]
-    return -(s["fid"] + 0.5 * s["cut_fid"]) - 2e-4 * (s["dust_pure"] + s["dust_hybrid"]) - 0.01 * s["dead"]
+    if "rel" in s:
+        return s["rel"], s["cut_rel"]
+    if _E0 is None:
+        from hybrid7_probe import empty_err
+        from hybrid7 import load_targets
+        _, _, nm = load_targets(); _E0 = dict(zip(nm, empty_err()))
+    pu = [x for x in r["runs"] if x["kind"] == "pure"]; cu = [x for x in r["runs"] if x["kind"] == "cut"]
+    return (sum(x["fid"] / _E0[x["a"]] for x in pu) / len(pu), sum(x["fid"] / _E0[x["a"]] for x in cu) / len(cu))
+
+
+def quality(r):
+    """Higher is better: pure animals close to their targets after 900 steps (and after a cut), dust weighted
+    heavily (a single stray speck per run costs as much as 2% of a whole animal's error)."""
+    s = r["score"]
+    a, c = rel(r)
+    return -(a + 0.5 * c) - 0.02 * (s["dust_pure"] + s["dust_hybrid"]) - 0.5 * s["dead"]
 
 
 def elites(rows):
@@ -138,7 +158,7 @@ def main():
     elif a.cmd == "table":
         for r in sorted(load(), key=lambda r: (r["run"], r["step"])):
             s = r["score"]
-            print(f"{r['run']:8s} {r['step']:5d} {str(niche(s)):18s} q {quality(r):.5f} fid {s['fid']:.5f} mixed {s['mixed_time']:.2f} "
+            print(f"{r['run']:8s} {r['step']:5d} {str(niche(s)):18s} q {quality(r):.3f} rel {rel(r)[0]:.3f}/{rel(r)[1]:.3f} mixed {s['mixed_time']:.2f} "
                   f"third {s['third']:.2f} twins {s['multi_body']:.2f}/{s['cut_multi']:.2f} runaway {s['runaway']:.2f} dust {s['dust_pure']:.1f}/{s['dust_hybrid']:.1f}")
     else:
         rows = load()
@@ -155,7 +175,7 @@ def main():
                         "model": r["model"], "forms": r["forms"],
                         "note": f"Seven animals. Hybrids stay mixed {round(100 * s['mixed_time'])}% of the time; "
                                 f"{round(100 * s['third'])}% of pairings make a third animal, {round(100 * s['multi_body'])}% split into several bodies. "
-                                f"Pure-animal error {s['fid']:.4f}, stray cells {s['dust_pure'] + s['dust_hybrid']:.1f}. Niche: {k[1]}.",
+                                f"Pure animals at {round(100 * (1 - rel(r)[0]))}% of target (100% = exact), stray cells {s['dust_pure'] + s['dust_hybrid']:.1f}. Niche: {k[1]}.",
                         "surprises": surprises(r)})
         spec["rules"] = new + keep
         json.dump(spec, open(a.out, "w"), indent=1)
