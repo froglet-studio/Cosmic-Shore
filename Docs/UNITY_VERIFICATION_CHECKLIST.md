@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Rained Once, And Then They Sweep It Up, and He Has Been There Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A desert in flower, a sand picture and tulips below the sea". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Rained Once**: Fly low along one band of colour, then up under one of the great flowers.
+2. **And Then They Sweep It Up**: Fly out over the picture from the core, then find the part that has been swept.
+3. **He Has Been There Since Tuesday**: Go over the edge of a bank from the sea down to the tulips, and find the boy.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Who Was That, All Right, One More Row, and Let Go Now (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "An avalanche, a hoop of bubble wrap and twelve trapezes". Never run in Unity. Toy Box, Cell Selector.

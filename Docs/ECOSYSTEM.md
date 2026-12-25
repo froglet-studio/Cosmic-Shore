@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A desert in flower, a sand picture and tulips below the sea** (2026-12-25), three cells:
+
+- **It Rained Once**: A desert after one hour of rain. The dunes are covered in flowers in broad bands of colour that follow the ridges of the sand, six of the flowers are as tall as towers, and the cloud that did it is still over one side with the last of the rain coming out of it.
+- **And Then They Sweep It Up**: A picture in coloured sand lies flat round the core, with lotus petals, a palace with four gates, wheels, scrolls and a rim of flames. People kneel on it with little funnels, and one of them has started on it with a broom, so a piece of it is bare board with a heap of all the colours beside it.
+- **He Has Been There Since Tuesday**: Most of the world is sea with ships on it. Seven round holes in it are kept dry by high banks, with tulips in rows and farmhouses at the bottom. One bank leaks, and a small boy has a finger in the hole.
+
 **An avalanche, a hoop of bubble wrap and twelve trapezes** (2026-12-25), three cells:
 
 - **Who Was That**: The core is a snowy mountain with somebody on the summit who has just sneezed. The rings of the sneeze are still going out, and all round the mountain the snow has let go and is rolling down in one great cloud, with skiers in front of it and pine trees going under.
