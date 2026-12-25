@@ -161,7 +161,7 @@ SHOTS = {
     "whole": {"pos": P(-150, -120, 1140).tolist(), "target": P(10, 30, 0).tolist(), "fov": 108},
     "strings": {"pos": P(250, -470, 830).tolist(), "target": P(0, 480, 560).tolist(), "fov": 98},
     "inside": {"pos": P(-330, -620, 60).tolist(), "target": P(330, -330, 120).tolist(), "fov": 108},
-    "scroll": {"pos": P(420, 900, 560).tolist(), "target": P(0, 960, 420).tolist(), "fov": 78},
+    "scroll": {"pos": P(-430, 860, 620).tolist(), "target": P(0, 960, 420).tolist(), "fov": 78},
 }
 PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
 FLORA = [
