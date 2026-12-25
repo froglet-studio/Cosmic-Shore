@@ -235,7 +235,7 @@ def look(a, r, h):
 
 
 SHOTS = {
-    "whole": eye(look(FRONT - 1.0, 720, 800), look(FRONT - 0.6, 150, -60), 106),
+    "whole": eye(look(FRONT - 1.0, 760, 800), look(FRONT - 0.25, 300, 0), 110),
     "owner": eye(look(FRONT - 0.92, 830, 330), look(FRONT - 0.18, 760, 230), 88),
     "tube": eye(spine(0.52), spine(0.60), 108),
     "shells": eye(look(FRONT + SPAN * 0.32, 1130, 330), spine(0.42), 100),
