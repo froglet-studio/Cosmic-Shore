@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants Salt
+  Description: An ogre's cave, on a wet night. The knight came to slay him. But it was raining, and he was soaked through, and the ogre said that there was hot water if he wanted it. So he has got in. He has kept the helmet on, out of politeness. He thinks that it is the best bath he has ever had. There are carrots in it, which must be how they do it here. The core is the ogre. He has had a taste, and he cannot put a finger on it, but it wants something. They are getting on extremely well. The knight has asked if there is any soap, and the ogre has said that he will just look in the book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ea8a943ffacfc214fcb8ee17ce59a68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc012bb16a46a6e24391ce2f2f0a08ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 304583200
+    RestlessExitVolume: 304580000
+    FrenzyEnterVolume: 304637600
+    FrenzyExitVolume: 304628000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Boo, If That Is All Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: Boo, If That Is All Right
+  Description: You have to be frightening in three ways to pass. There is a noise, and there is a shape, and then there is one of your own. The big ones have all done theirs. There was one that was teeth. There was one that was only a door, a bit open, and two of the examiners had to go and sit down. The core is the last to go. It has got horns, and it has been told that they are coming along nicely. It has done its noise and somebody clapped. It did the shape, and it was a bunny, but it was a dark one. Now it has to do one of its own. It has thought about it for weeks. It takes a breath. It says, what if you had a party, and you waited, and it got to four o'clock, and nobody came. It has gone completely quiet at the back. The one that is teeth is crying.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 408753474106d898668affd1cd830d90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3512d36256cf9aae861f937fc8eaadc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 307521200
+    RestlessExitVolume: 307518000
+    FrenzyEnterVolume: 307575600
+    FrenzyExitVolume: 307566000

@@ -1762,6 +1762,600 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Has Been Everywhere, The Stone Did All the Work, There Is Always Room at the Edge, More or Less What Next Door Did, Not One of Them Is Bent, Is It Six or Is It Seven, It Stopped Everything but the Rain and He Could Only Do Skies (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Been Everywhere** (one folded burrow): follow the line by its colours. Does it break anywhere it should not?
+2. **The Stone Did All the Work** (wells worn by stones): is there a big stone in the small wells and a small one in the big wells?
+3. **There Is Always Room at the Edge** (eight-sided rooms): fly out to the rim. Do the smallest rooms still read?
+4. **More or Less What Next Door Did** (a crust like a maze): does it read as one growth, on the walls and on the core?
+5. **Not One of Them Is Bent** (threads between hoops): look for the waist. Can you fly between the threads?
+6. **Is It Six or Is It Seven** (boxes): do the boxes turn inside out as you look?
+7. **It Stopped Everything but the Rain** (a mail shirt): do the rings look linked from close by? Find the rust.
+8. **He Could Only Do Skies** (a painted night sky): do the strokes hold together from close by, and from the way in?
+
+## 🔴 Nobody Has Ever Won, He Was Told It Was Straight On, Arms Up, With Just a Hint of Pocket, He Keeps Losing Count, Slow, Slow, Quick Quick, Sorry, Is This the Queue for the Other Queue and It Was Much Bigger Than That (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Ever Won** (noughts and crosses): find the game with one square left. Who could win it?
+2. **He Was Told It Was Straight On** (a polar bear among penguins): do the upside-down penguins read as penguins?
+3. **Arms Up** (the inside of a jumper): find the reindeer, the hearts and the snowflakes. Do they read from the inside?
+4. **With Just a Hint of Pocket** (a moth in an old coat): does the cloth read as houndstooth? Find the three grubs.
+5. **He Keeps Losing Count** (a lion and zebras): how many zebras are there? The answer is six.
+6. **Slow, Slow, Quick Quick, Sorry** (a dancing lesson): can the numbers on the feet be read? Find the teacher.
+7. **Is This the Queue for the Other Queue** (a long queue): fly along it from the end to the front.
+8. **It Was Much Bigger Than That** (a fisherman): find the fish. Do the waves read as waves?
+
+## 🔴 There Is One Left, He Never Asks About Me, Yes, but What Is It For, It Might Be the Same One, This One Is Round, She Has Asked Them to Wait, It Has a Great Deal of Character and He Comes on Wednesdays (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is One Left** (Father Christmas, asleep): find the two elves, and what they have found in the sack.
+2. **He Never Asks About Me** (a reflection): do the two faces read as the same boy? Find the girl.
+3. **Yes, but What Is It For** (the first wheel): find the square one, and the plans on the wall.
+4. **It Might Be the Same One** (paths on tiles): follow one path as far as it goes. Does any of them stop short?
+5. **This One Is Round** (cats that fit together): do the cats read as cats from the way in? Look for a gap.
+6. **She Has Asked Them to Wait** (a dragon and a princess): does the board read as a game of draughts? Find the knights.
+7. **It Has a Great Deal of Character** (a cave to let): find the small door with the light on, and the sign beside it.
+8. **He Comes on Wednesdays** (outlaws and a baron): find the pie, the bag and the target.
+
+## 🔴 It Had Only Just Settled, Have You Tried Holding It, He Has a Note from His Doctor, There Was a Bump Once, It Is Not That Sort of Cushion, There Were Only Three Things to Remember, It Is Not the Moon and She Is Not On Until Nine (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Had Only Just Settled** (a snow globe): do the flakes read as snow in the air? Find the eye that is looking in.
+2. **Have You Tried Holding It** (a hill with hiccups): do the table, the cups and the cat read as jumped, and not as floating?
+3. **He Has a Note from His Doctor** (the wolf and the three pigs): find all three houses, and the glass of water.
+4. **There Was a Bump Once** (an agate): do the bands read as one stone? Fly down into the crystals at the back.
+5. **It Is Not That Sort of Cushion** (flying carpets): is there room to fly between them, and to go along with one?
+6. **There Were Only Three Things to Remember** (Icarus): do the wings read as wings from in front and from behind?
+7. **It Is Not the Moon** (moths round a lamp): do the lines read as the way that somebody flew? Is there room to follow one?
+8. **She Is Not On Until Nine** (the moon in her curlers): do the stars read as stars on pegs? Find the one in the tub.
+
+## 🔴 About Your Roof, They Only Know the One, Boo, If That Is All Right, I Expect You Are All Wondering, Everything Tastes of Spoon, He Nearly Had It That Time, One Drop, and Then Another and One of Us Will Have to Go Back (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **About Your Roof** (a meteorite and nineteen newts): does the core read as hot? Look up through the hole that it made.
+2. **They Only Know the One** (a choir of frogs): do the rows read as frogs with their mouths open? Find the conductor's stick.
+3. **Boo, If That Is All Right** (an examination for nightmares): find the one that is teeth, and the one that is only a door.
+4. **I Expect You Are All Wondering** (a detective): find the butler, the colonel, the cook, the lady with the necklace and the parrot.
+5. **Everything Tastes of Spoon** (King Midas): does the gold dog read as a dog? Find the small girl on the stairs.
+6. **He Nearly Had It That Time** (Sisyphus): fly the whole road, from the bottom to the window. Is it wide enough?
+7. **One Drop, and Then Another** (rings in water): do the rings read as rings? Fly close over the hills where two of them meet.
+8. **One of Us Will Have to Go Back** (an elephant on a rope): is there room under the rope? Find the mouse with the cake, and the net.
+
+## 🔴 It Was Only Ever a Bit of Grit, Nobody Let the Cat In, He Is Very Good, Isn't He, Ninety-Eight, Ninety-Nine, Just Once, a Brown One, Of Course You Are, Dear, There Is a Good Seam of E and I Will Be the One in the Scarf (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Only Ever a Bit of Grit** (cave pearls): fly low over the nests. Do the pearls read as round and loose?
+2. **Nobody Let the Cat In** (dominoes): follow the line from the door to the bell. Is there room beside it? Find the cat.
+3. **He Is Very Good, Isn't He** (a mime): does the glass box read? Fly through a pane, then look at the roses on the lid.
+4. **Ninety-Eight, Ninety-Nine** (hide and seek): find the giraffe, the elephant, the crocodile, the bear, the ostrich, and the one who is the same as the wall.
+5. **Just Once, a Brown One** (the goose that lays gold): does the core read as a goose? Look up at the finger and thumb. Find the boy.
+6. **Of Course You Are, Dear** (a fox among rabbits): do the cardboard ears read as cardboard? Find the smallest rabbit.
+7. **There Is a Good Seam of E** (a mine for letters): do the letters read the right way round? Find the Z that will not lie down.
+8. **I Will Be the One in the Scarf** (an invisible man): do the cup, the book and the slippers read as going about by themselves?
+
+## 🔴 Sorry About the Cat, It Is the Very Latest Thing, She Comes Out When It Is Fine, Nobody Cut These, You Only Let Go for a Second, And One for the Pot, Small, but It Is All Paid For and One of Them Is the Broom Cupboard (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Sorry About the Cat** (a monks' writing room): do the paw prints cross the great page? Find the cat.
+2. **It Is the Very Latest Thing** (the emperor's dressing room): do the tailors read as holding nothing at all? Find the boy.
+3. **She Comes Out When It Is Fine** (inside a weather house): does it read as him at the wet door and her at the fine one?
+4. **Nobody Cut These** (a cave of cubes): fly between the biggest crowds. Is there room?
+5. **You Only Let Go for a Second** (lost balloons, 10,800 prisms): fly along the roof among them. How is the frame rate? Find the duck.
+6. **And One for the Pot** (inside a teapot): do the leaves read as leaves? Find the strainer and the lid.
+7. **Small, but It Is All Paid For** (inside a snail's shell): fly the whole stair, from the door to the jam.
+8. **One of Them Is the Broom Cupboard** (a cave of doors): fly close to the doors. Find the brooms.
+
+## 🔴 Please Do Not Breathe, It Has Stopped, You Can Come In, Not a Drop for Six Thousand Years, Budge Up, It Is Actually a Tooth, There Is Always Room for One More, The Line Is Yes and She Pays the Going Rate (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Please Do Not Breathe** (stone needles, 8,600 prisms): fly in among the branches. How is the frame rate?
+2. **It Has Stopped, You Can Come In** (gargoyles drying off): do they read as gargoyles? Find the dog with the towel, and the round window.
+3. **Not a Drop for Six Thousand Years** (painted swimmers): do they read as people swimming? Find the giraffes.
+4. **Budge Up** (a heap of walruses, 8,100 prisms): fly along the ledges, then find the one in the doorway.
+5. **It Is Actually a Tooth** (narwhals): does the twist on the great tusk show? Find the small one with the icicle.
+6. **There Is Always Room for One More** (inside a pelican's beak): fly through the crowd. Find the crab.
+7. **The Line Is Yes** (under a stage): look up at the actor's boots. Find the ghost's sandwich and the one short line in the book.
+8. **She Pays the Going Rate** (the tooth fairy's cave): do the teeth read as teeth? Find the giant's, and the set from the glass.
+
+## 🔴 It Has Never Heard of Down, Everybody Who Was Here, Nobody Has Drawn Them Yet, They Have Never Met, Eleven Floors Down, The Ladders Are Older Than He Is, No Bees So Far and It Waved First (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Never Heard of Down** (curling stone, 9,500 prisms): can you fly in among the tangles? How is the frame rate?
+2. **Everybody Who Was Here** (painted hands): find the big hand and the little one by the roof, and the one with a watch.
+3. **Nobody Has Drawn Them Yet** (stone curtains): fly up between two curtains and along under the roof.
+4. **They Have Never Met** (tunnels in a ship's timber): fly down the inside of one tunnel from end to end.
+5. **Eleven Floors Down** (an underground city): find the one lit kitchen, the school, the sheep and the wine.
+6. **The Ladders Are Older Than He Is** (swiftlets' cave): follow a ladder from floor to roof. Do the birds read as birds?
+7. **No Bees So Far** (stone flowers): do the petals read as petals? Find the bee.
+8. **It Waved First** (a still lake): does the lower half read as a reflection? Count the lanterns, and look at who is waving.
+
+## 🔴 You Are About to Be Opened, Up a Bit, No, Left a Bit, It Will Be Lovely When It Is Finished, A Size Nine, by the Morning, He Never Lets Me Finish, The Cow Was an Accident and They Have Been Round Nine Times (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Are About to Be Opened** (a fortune cookie): do the two thumbs at the crack read as thumbs? Follow the paper right round.
+2. **Up a Bit, No, Left a Bit** (a plaster cast): find the needle, the ruler and the fork, and all the drawings on the wall.
+3. **It Will Be Lovely When It Is Finished** (a giant sloth's burrow): does the core read as a sloth? Find the neighbour with the tea.
+4. **A Size Nine, by the Morning** (inside a shoe): follow the red thread from elf to elf. Do the lace holes read?
+5. **He Never Lets Me Finish** (a ventriloquist's suitcase): does the core read as a dummy, with a jaw on a hinge?
+6. **The Cow Was an Accident** (inside the moon): find the shutter, the rope, the dog and the cow in the chair.
+7. **They Have Been Round Nine Times** (a tunnel of love): fly round the canal with the boats. Are the swans clear?
+
+## 🔴 Could Somebody Do My Nose, Take Us to Your Leader, It Is Catching, He Came Up Here for the Quiet, He Never Asked for Any of It, Every Ninety Minutes, It Is My Turn with the Eye and Nine Hundred Years Overdue (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could Somebody Do My Nose** (Atlas underneath everything): fly through both arms. Does the feather duster reach his nose?
+2. **Take Us to Your Leader** (a flying saucer): does the core read as a cow? Find the hatch below her with the light on.
+3. **It Is Catching** (a cave of yawns): follow the yawns round the wall. Is the cat the only one with its mouth covered?
+4. **He Came Up Here for the Quiet** (a hermit): find the brass band, the queue and the man who sells mugs.
+5. **He Never Asked for Any of It** (inside a volcano): look up at the faces round the rim. Do the goats read as goats?
+6. **Every Ninety Minutes** (under a geyser): fly up past the spout to the benches. Is there room between the rows?
+7. **It Is My Turn with the Eye** (three old sisters): does the core read as one great eye? Find the young man on tiptoe.
+8. **Nine Hundred Years Overdue** (a library): follow the bill from her hand right round the room. How is the frame rate with all the books in view?
+
+## 🔴 Can We Keep Her, Has Anybody Tried Turning It, It Is Definitely a Seed, Please Disregard, Tell Him I Am Out, By Now You Will All Have Jet Packs and He Had Only Ever Done Rats (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Can We Keep Her** (the three bears): fly past the three chairs, big to small. Is the girl in the bed easy to see?
+2. **Has Anybody Tried Turning It** (the sword in the stone): look up. Does the knight read as hanging on to the sword?
+3. **It Is Definitely a Seed** (a robbers' cave): does the core read as a round door with a face? Fly along the jars.
+4. **Please Disregard** (a letter in a bottle): find the cork, and the fish at the round windows. Does the line of the sea read?
+5. **Tell Him I Am Out** (inside a tortoise): does the hare read at the front door? Do the lines on the wall read as a shell?
+6. **By Now You Will All Have Jet Packs** (a time capsule): find the robot, the watch, the tape and the letter.
+7. **He Had Only Ever Done Rats** (the piper's cave): follow the children round the wall to the front. Is there room to fly along the line?
+
+## 🔴 So This Is Where They Go, Everybody Be a Rock, She Has a Perfectly Good Door, The West Wind Has a Cold, That Is Not How Rainbows Work, It Was Only His Shadow, Nobody Shake Hands With It and He Got Some in His Own Eye (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **So This Is Where They Go** (under the sand): fly round among the guests. Do they read as ostriches hanging down through the roof?
+2. **Everybody Be a Rock** (a cave on the moon): can you find the one who is waving? Does the astronaut read at the door?
+3. **She Has a Perfectly Good Door** (a trapdoor spider): fly up between her legs to the lid. Is there room?
+4. **The West Wind Has a Cold** (the cave of the winds): fly along the gusts. Is it clear which one is the west wind?
+5. **That Is Not How Rainbows Work** (the end of a rainbow): follow the rainbow from the roof to the pot. Do the bands stay in order all the way?
+6. **It Was Only His Shadow** (a groundhog at home): does the shape on the wall read as his shadow, with its arms up?
+7. **Nobody Shake Hands With It** (a termite mound): follow the tongue from the door to the new boy. Does it read as a tongue?
+8. **He Got Some in His Own Eye** (the sandman): follow the queue of sheep all the way round to the gate. Do they read as sheep?
+
+## 🔴 Has Everybody Gone, There Is No Such Thing as Tourists, He Has Promised, It Is Only Once a Month, No, Don't Tell Me, It Is Always the Same Note, Nobody Is Getting Out First and Is Somebody There (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Has Everybody Gone** (a box that should not have been opened): follow the footprints up the wall and out under the lid. Can you get out?
+2. **There Is No Such Thing as Tourists** (the bottom of a lake): fly up the neck to the head. Is the boat on the ceiling clear?
+3. **He Has Promised** (a crocodile's mouth): fly in and out between the teeth. Is there room?
+4. **It Is Only Once a Month** (a cellar): does the moon read as a moon behind the bars?
+5. **No, Don't Tell Me** (a sphinx in a tomb): follow the queue down the wall to the front. Do the people read as people with a hand up?
+6. **It Is Always the Same Note** (a jack-in-the-box): start in the corner in front of Jack, then dive under him to the spring. Is it too tight?
+7. **Nobody Is Getting Out First** (a hot spring): fly round over the water. Do the heads read as monkeys?
+8. **Is Somebody There** (a drowned cave): follow the olm from his head to his tail. Then find the man with the lamp.
+
+## 🔴 Four Hundred and Eleven, The First Thing She Ever Made, Nobody Likes to Take the Last One, It Has Got Six Legs, As Far As Anybody Knows, Not the Good Chair, She Has a Lovely Speaking Voice and Still Nothing (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Four Hundred and Eleven** (an orchestra pit): start in front of the triangle player. Is it clear at once what the player is waiting for?
+2. **The First Thing She Ever Made** (a kiln): find the little hole in the door, with an eye at it. Do the vases read as very pleased with themselves?
+3. **Nobody Likes to Take the Last One** (a biscuit tin): fly between the two hands. Is it clear that both have stopped?
+4. **It Has Got Six Legs** (a painted cave): fly along the paintings. Do they read as animals, with too many legs?
+5. **As Far As Anybody Knows** (a cave of extinct animals): find the dodo, the tiger with a cold, and the two rhinoceroses at the way in. Are they all clear?
+6. **Not the Good Chair** (a phoenix at home): follow the line of newts. Do the wings read as wings and as fire?
+7. **She Has a Lovely Speaking Voice** (a sea cave): start in front of the siren, then fly down to the boat. Is it clear that the men are leaving?
+8. **Still Nothing** (a meerkat burrow): fly round and look into the holes. How long does it take you to find the eagle?
+
+## 🔴 Another Ninety Years, That Was Not the Word, It Wants Salt and It Came with the House (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Another Ninety Years** (a limestone cave): fly between the two pairs of hands on either side. Is there room? Then find the couple who met.
+2. **That Was Not the Word** (a wizard's cellar): follow the beard from his chin to its end, twice round. Can you keep to it?
+3. **It Wants Salt** (an ogre's cave): fly over the pot, then under the hams and onions. Can you see that there is a knight in the soup?
+4. **It Came with the House** (an igloo): fly out by the tunnel. Does the light between the snow blocks read as snow?
+
+## 🔴 It Is Meant to Sound Like That, Everybody Is Under Arrest, Halfway Through a Buttercup and It Was Only Strawberry (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Meant to Sound Like That** (inside some bagpipes): fly up and out by each of the three big pipes. Is the checked wall too busy to steer by?
+2. **Everybody Is Under Arrest** (a smugglers' cave): fly in at the cave mouth, over the boat and round the ledges. Can you see the beards?
+3. **Halfway Through a Buttercup** (a mammoth in an ice cave): fly between the crystals, then along the trunk to the flower. Do the crystals look like ice?
+4. **It Was Only Strawberry** (a wasp in a jam jar): fly out by one of the holes in the lid. Can you see that the wall is glass?
+
+## 🔴 The Oracle Is Unwell, Whose Turn Is It to Sing, There Is Somebody in Here and That One Moved (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Oracle Is Unwell** (a goat standing in for an oracle): fly along the queue, then up through the smoke. Can you see past the smoke?
+2. **Whose Turn Is It to Sing** (a dwarf mine): fly along the rails under the truck, then round the six dwarves. Do the diamonds read as cut stones?
+3. **There Is Somebody in Here** (a hero in a telephone box): fly in and out between the panes. Is there room to turn inside?
+4. **That One Moved** (a hall of mirrors): fly round past all ten mirrors. Do you notice the seventh without being told?
+
+## 🔴 The Last Word, Heavier Than It Looks, Second Left, Then Left Again and It Came Out Blurred (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Last Word** (an echo in its cave): start at the door and follow the word round until it is too small to read. Does it read the right way round?
+2. **Heavier Than It Looks** (underneath a pillow): fly between the pillow and the sheet from the coin to the bear. Is it low enough to feel like a bed?
+3. **Second Left, Then Left Again** (the minotaur's labyrinth): follow the red thread along the walls. Can you keep to the corridors?
+4. **It Came Out Blurred** (a yeti's cave): fly past the photographs, then out at the door past the climber. Do they read as photographs that have gone wrong?
+
+## 🔴 Is Anybody Else Awake, He Says He Is Looking, Nearly Out and Only Moving the Furniture (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Is Anybody Else Awake** (a cave of bats): fly along the bar of sunlight from the floor to the crack in the roof. Is she plainly hanging upside down?
+2. **He Says He Is Looking** (a kangaroo's pouch): go round behind him past the shelves, then out at the top. Is there room between his legs and the wall?
+3. **Nearly Out** (a statue in its marble): leave by one of the holes the chisel has made and come back by another. Can you find him looking in?
+4. **Only Moving the Furniture** (a thundercloud): fly between the clouds to the piano, then the wardrobe. Do the clouds read as clouds and not as stones?
+
+## 🔴 She Only Said Hello, All the Better, For Keeping Dry and He Might Not Be Called Kevin (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Only Said Hello** (the gorgon's cave): fly between her guests to the door. Is the visitor with the mirror easy to read as walking backwards?
+2. **All the Better** (inside a four-poster): start at the foot of the bed, then fly round behind the curtains. Is the wolf plainly a wolf in a nightcap?
+3. **For Keeping Dry** (the mermaid's cave): go under the umbrella and up past the bicycle. Do the things from the ship read as what they are?
+4. **He Might Not Be Called Kevin** (a beetle in a matchbox): look up at the eye in the open roof. Does the box feel small, or does the eye feel large?
+
+## 🔴 Come In, Come In, Down the Back, Nobody Did It and More Wishes Is Not Allowed (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Come In, Come In** (a lobster pot): fly in by one round door and out by the other. Does the net read as open, and can you get out between the cords?
+2. **Down the Back** (inside a sofa): fly between the springs, then up past the hand and out between the cushions. What is the hand about to find?
+3. **Nobody Did It** (the cyclops's cave): fly low behind the sheep. Can you see who is underneath them? Then leave by the door.
+4. **More Wishes Is Not Allowed** (inside a genie's lamp): follow the carpet round to the bath, then go up the spout. Do the folded arms leave room to fly?
+
+## 🔴 Can You Guess, Do Not Tell the Museum, Is It Time and He Does the Half Past As Well (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Can You Guess** (Santa's sack): fly up to the mouth of the sack and look at who is counting. Then find the bicycle. Is the football easy to guess?
+2. **Do Not Tell the Museum** (a dinosaur dig): fly the whole length of her, inside the ribs, from the nose to the tail. Is there room between the ribs?
+3. **Is It Time** (the king under the hill): fly round the ring of sleeping knights, then find the horn and read the notice under it.
+4. **He Does the Half Past As Well** (a ghost train): follow the rails once round. Do the riders, the skeleton and the way out read while moving?
+
+## 🔴 Up a Bit, Good Boys, They All Live in There and It Always Does That (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Up a Bit** (a submarine): fly round the captain. Can you see who is looking in at the back window, and what is on top of the boat?
+2. **Good Boys** (the underworld): fly between the three heads and over the river to the gate. Do the heads read as three moods of one dog?
+3. **They All Live in There** (an old wireless): fly between the valves, past the dial and out through the loudspeaker. Do any valves hide the core from every side?
+4. **It Always Does That** (a boiler room): fly in at the furnace door, along a hot pipe and up the stairs. Does the boiler look like somebody, and can you find the caretaker?
+
+## 🔴 Second Class, Twenty-Three Already, Worth Their Salt and Nobody Knows I Am Here (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Second Class** (a pillar box): weave down through the falling letters. Do they read as letters from both sides? Then leave by the slot, past the hand.
+2. **Twenty-Three Already** (an advent calendar): fly once round and look in every door. Can you see that the 24 is still shut, and that the core is a mouse?
+3. **Worth Their Salt** (a salt cathedral): fly up the stairs, through a chandelier and down to the floor. Find the three brothers and the horse.
+4. **Nobody Knows I Am Here** (behind a waterfall): start beside the kettle, fly over his shoulder and out through the thin place in the water. Is the boat there?
+
+## 🔴 That One's a Horse, Two of Everything, Please Use the Bell and Everything Falls Through (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **That One's a Horse** (a cave of shadows): from the core, can you tell what every shadow is? Then find the way out, up the stairs, and the one who took it.
+2. **Two of Everything** (an ark): fly round the gallery once. Can you name all fourteen pairs, and get out by the door past the pair that is late?
+3. **Please Use the Bell** (a door lock): fly along the key, under the pins, and out by the keyhole. Do the five pins end level, and can you read the notice?
+4. **Everything Falls Through** (under a pier): fly up through one of the holes in the boards among the feet, and back down through another. Is the hole wide enough?
+
+## 🔴 Fish from the Kitchen Floor, B Seventeen, Better With, or Better Without and One of Us Is Awake (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Fish from the Kitchen Floor** (a cistern): fly one aisle from end to end above the water, then dive and come back along the bottom. Can you find both stone heads?
+2. **B Seventeen** (a jukebox): fly right round the ring through the holes in the records. Is the hole wide enough, and is the mouse in the way at the gap?
+3. **Better With, or Better Without** (an optician's): fly from the letters to the eye through all five lenses. Can you read the first three lines, and the number in the dots?
+4. **One of Us Is Awake** (a winter den): find the seven sleepers, then go up beside the stalk and out through the snow. Can you get into the flower?
+
+## 🔴 The Cat Has Nothing to Say, Thursdays, Eleven Years with a Spoon and Everybody Squeeze In (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Has Nothing to Say** (a courtroom): fly along the jury, past the cat in the dock, and up to the judge. Can you see the small yellow foot?
+2. **Thursdays** (a dustbin): come in over the rim between the fox and the badger, and go round the bottom. Do both faces read as what they are?
+3. **Eleven Years with a Spoon** (a prison tunnel): fly the whole tunnel from the bed to the desk without leaving it. Is it wide enough at the bends and past the moles?
+4. **Everybody Squeeze In** (a photo booth): fly along the strip of four pictures, round the giraffe, and out under the curtain. Can you read the four pictures?
+
+## 🔴 The Tide Is at Twenty Past, One More Ladle, Somebody Has Had the Hazelnut and Called It (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Tide Is at Twenty Past** (a sandcastle): fly in with the sea through the gate, round the beach ball, and down inside a tower. Do the towers read as turned out of a bucket?
+2. **One More Ladle** (a sauna): fly through the steam over the stones, then out past the moose. Do the stones look hot and solid?
+3. **Somebody Has Had the Hazelnut** (a box of chocolates): fly between the chocolates and up to the hand. Can you tell which one was tried and put back?
+4. **Called It** (the pocket of a pool table): start on the cloth, dive past the black into the net, and come out through a mesh. Can you read the eight? Is the mesh wide enough?
+
+## 🔴 Could You Take Your Hat Off, Anything to Declare, Nobody Touch Anything and The Good Earring (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could You Take Your Hat Off** (a picture house): fly down the beam from the projector to the screen, over the hat. Does the core read as a hat, and can you make out the monster?
+2. **Anything to Declare** (a suitcase): fly round the coconut, find the monkey, then out past the officer. Does the coconut look pleased?
+3. **Nobody Touch Anything** (a diving bell over a mine): fly between the horns and out through a window. Is there room at speed?
+4. **The Good Earring** (the bag of a vacuum cleaner): go round with everything else, find the earring, and leave by the hose. Does the core read as a rabbit made of dust?
+
+## 🔴 It Was Number Sixty-Four, Nobody Mentioned the Cat, Eyes in the Back of Her Head and It Started Quite Small (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Number Sixty-Four** (a house, just after the wrecking ball): fly out through the hole past the foreman, and back in. Is there room between the flying bricks?
+2. **Nobody Mentioned the Cat** (a museum at night): thread the beams to the diamond, then follow the rope up through the dome. Can you see the beams in time?
+3. **Eyes in the Back of Her Head** (a schoolroom): fly round the globe among the paper darts. Does the core read as a globe, and Miss as facing both ways?
+4. **It Started Quite Small** (a snowball): fly round it past the moose, the skis and the man who is waving, then down to the house. Do they read at speed?
+
+## 🔴 The Other End of It, It Was Going In, He Went the Other Way and Twice a Day and Three on Saturdays (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Other End of It** (a bowl of spaghetti): follow the shared strand from one mouse to the other. Fly down through the spaghetti. Is there room at speed?
+2. **It Was Going In** (a crazy golf windmill): fly in at the front arch, round the ball, out at the back, and round the outside past the sails.
+3. **He Went the Other Way** (inside a goal): fly from the stands past the keeper into the net. Can you see the thin net in time to turn?
+4. **Twice a Day and Three on Saturdays** (a circus cannon): follow the fuse from the spark down the barrel, then fly out at the top. Does the core read as his seat?
+
+## 🔴 What Is Worse, It Says Newt, Send in the Soldiers, A Little off the Top, Holding the Coats and Not the Orange One (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is Worse** (inside a bitten apple): fly out through the bite and look back at the worm. Is the face outside easy to read?
+2. **It Says Newt** (inside a cauldron): find the newt from the first start. Fly down under the soup to the fire.
+3. **Send in the Soldiers** (inside a boiled egg): fly round the rim past the six soldiers. Is the yolk easy to tell from the plain core?
+4. **A Little off the Top** (a barber's shop): fly down through a barber's pole. Does the core read as a head?
+5. **Holding the Coats** (a dance hall): fly low over the lit floor between the dancers. Does the cell run smoothly, with about 5,000 prisms?
+6. **Not the Orange One** (inside a bomb): follow one wire all the way from the clock to the open hatch.
+
+## 🔴 She Felt It and Nothing Up My Sleeve (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Felt It** (between the mattresses, with the pea): weave between the springs on each level. Is there head room at speed? Does the cell run smoothly, with about 6,700 prisms?
+2. **Nothing Up My Sleeve** (inside a magician's hat): find the rabbit from the first start. Fly out past the glove.
+
+## 🔴 Wait for the Music, In Here Somewhere, The Real One and Somebody Likes It Burnt (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Wait for the Music** (inside a birthday cake): come in where the slice was and leave by the hole in the top. Is the fork seen in time?
+2. **In Here Somewhere** (inside a handbag): fly round with the receipt. Does it get in the way? Fly out past the hand.
+3. **The Real One** (inside a ghost costume): do the eyes outside the holes read at once? Fly out under the hem.
+4. **Somebody Likes It Burnt** (inside a toaster): fly down a slot beside the toast. Can the wires be seen in time to miss them?
+
+## 🔴 There Goes the Cow and You Keep the Hat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Goes the Cow** (inside a tornado): fly round with the cow. Do the bands read as wind at speed? Does the knitting get in the way?
+2. **You Keep the Hat** (inside a Christmas cracker): fly out through the tear and back, then out by one end. Do the small things read at speed?
+
+## 🔴 Any Minute Now, Try Turning It Off First and Cross My Palm (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Minute Now** (a beach inside an hourglass): fly from the top room to the bottom one past the core. Is there room at the waist at speed? Can the falling sand be seen in time?
+2. **Try Turning It Off First** (inside a light bulb): fly the whole way round inside the coil. Is it wide enough? Do the moths read from the far side?
+3. **Cross My Palm** (inside a crystal ball): does her face read from every start? Fly between the stranger and the sofa.
+
+## 🔴 How Did That Get in There and One More Swing (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **How Did That Get in There** (a ship in a bottle): fly out through the neck beside the threads. Do the rigging and the threads read at speed, and can they be seen in time to miss them? Find the eye.
+2. **One More Swing** (inside a paper party donkey): fly out by the hole that the stick made. Does the wall read as paper fringe? Is there room between the sweets at speed?
+
+## 🔴 What Is the Password and Shoes Off (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is the Password** (a den made of blankets): does the wall read as patchwork that sags between the chairs? Find the dog on the map, the torch and the tin telephone. Do the strings of lights get in the way at speed?
+2. **Shoes Off** (a soft play centre): fly down both tubes from end to end, and out by a window. Then find the boy who is not coming out. Is the slide clear to follow down?
+
+## 🔴 All the Way Down to the Toe and Not There This Morning (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **All the Way Down to the Toe** (a Christmas stocking): look at the wall from near and from far. Does it read as knitting? Fly up to the hand and out past it at the top.
+2. **Not There This Morning** (a planetarium): find the Kettle and the Frog on the dome. Can you fly inside a beam from the projector? Are the seats too close together to pass between?
+
+## 🔴 And Again From the Top and Who Shut the Gate (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **And Again From the Top** (inside an accordion): fly from one end to the other and back. Do the folds change from violet to cyan with the way you fly? Find the one reed that is bent. Is there room to turn inside a fold?
+2. **Who Shut the Gate** (a barn): find the cow on the hay, the pig in the trough and the hens on the rafters. Does the tractor read, and does the open gate draw you out?
+
+## 🔴 Stand Back and Five More Minutes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stand Back** (a popcorn machine): fly up through the popcorn to the pan. Is there room between the pieces at speed, and does it feel as if it is all going off now? Do the lit window and its bulbs draw you out?
+2. **Five More Minutes** (a vampires' crypt): find the one who is up, the glass with the teeth in it, the alarm clock and the cape. Can you fly through the chandelier's hoops?
+
+## 🔴 Windows Up and Nobody Told the Parrot (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Windows Up** (a car wash): fly between the big brushes and along the strips of cloth. Do the brushes read as soft, and is there room between them at speed? Does the car read, with a head in the back?
+2. **Nobody Told the Parrot** (a pirate gun deck): fly in at a port that has an arm in it and down the inside of the arm. Is there room until it curls? Then find the parrot and the sleeper in the hammock.
+
+## 🔴 Somebody Flushed It and Which Way Is Up (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Somebody Flushed It** (an alligator in the sewers): fly through the broken pipes from end to end. Can you get in and out by the missing rings? Then fly in at the alligator's mouth: does it read, and does the duck?
+2. **Which Way Is Up** (a room on a space station): find the cat and the sleeper. Does the room feel as if it has no floor? Is there room between the floating things at speed, and do the hatches lead out?
+
+## 🔴 Nobody Sneeze and Shut the Door (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Sneeze** (inside the wooden horse): leave by the trapdoor, then by the horse's mouth. Is there room at speed beside the ladder and between the teeth? Can you find the man holding his nose?
+2. **Shut the Door** (a snow house): fly out past the bear. Is there room round its head? Do the seal, the sleeping dogs and the two people by the lamp read?
+
+## 🔴 Hold Still and A Lighter Touch (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Hold Still** (inside an old camera): fly in through the iris. Does the picture on the back wall read as a family in front of a house, upside down? Do the folds in the wall read as bellows?
+2. **A Lighter Touch** (a trapped temple): fly down the track ahead of the stone and under the blades to the door. Do the blade edges and the darts read as dangerous? Is there room to leave under the door?
+
+## 🔴 Nearly Had It and Exact Change (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nearly Had It** (a claw machine): find the bear in the claw. Do the bear, elephant, rabbit and squid each read? Fly up the prize chute and out: is it wide enough at speed?
+2. **Exact Change** (a vending machine): fly down an empty spiral from end to end. Can you stay inside it at speed, and is it fun? Do the stuck bag and the arm reaching up for it read?
+
+## 🔴 It Lives and Not Like That (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Lives** (a laboratory): fly into each of the six jars by the gaps in the glass. Can you tell what is in each? Does the lightning between the coils read as dangerous? Does the figure on the table read from its feet?
+2. **Not Like That** (a dishwasher): fly between the plates, up inside a mug, and out by the open door. Are the jets of water avoidable at speed? Is the row of plates wide enough apart?
+
+## 🔴 Any Day Now and Master Plan (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Day Now** (a dragon in its egg): follow the dragon from tail to nose. Does the head read as a head, with one eye not quite shut? Is there room between the coil and the shell at speed?
+2. **Master Plan** (a base in a volcano): fly in at the rocket's side door and out of the bottom, then out through the open roof. Do the lava's danger prisms read as dangerous? Do the sharks read?
+
+## 🔴 One More Lap and Through the Glass (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One More Lap** (a hamster's cage): fly each of the three tubes from end to end. Are they wide enough at speed, and do the missing panes help? Does the hamster in the wheel read?
+2. **Through the Glass** (a goldfish bowl): find the cat, then leave by its eye. Swim in at a goldfish's mouth: is there room? Does the paw at the top read as a paw?
+
+## 🔴 Out of Reach and Window Seat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Out of Reach** (a dungeon): find the ring of keys, and the window whose bars have been sawn. Do the skeletons read as friendly? The hearts of the torches are dangerous: is that plain?
+2. **Window Seat** (an airliner's cabin): fly out through one window and in by the next. Do the seats read as seats from every start? Is the trolley wide enough to fly through?
+
+## 🔴 Still Falling and Behind the Eyes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Still Falling** (a deep hole): follow the shelf round and down, then leave by a door that stands open. Can the three open doors be told from the shut ones? Is there room between the falling things at full speed?
+2. **Behind the Eyes** (inside a robot's head): do the two windows read as eyes and the bars as a mouth? The glow in each glass valve is dangerous: is that plain?
+
+## 🔴 Nobody Home and A Little Wider (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Home** (a haunted hall): fly up inside a ghost from below. Do the ghosts look friendly? A third of the chandelier flames are dangerous: is that fair?
+2. **A Little Wider** (inside a mouth): follow the stripe of toothpaste round, then go out between the lips. Is the hanging thing at the back fun to dodge? Can the small miners on the core be made out?
+
+## 🔴 The Wrong Chimney and After Hours (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Wrong Chimney** (a hearth): find the boots, then fly past them and up the flue. The core of each flame is dangerous: is that plain? Can you fly down into a stocking and turn round?
+2. **After Hours** (a bank vault): fly between the beams, which are danger prisms from lamp to lamp. Are they seen in time at full speed? Then leave by the hole with the rope ladder.
+
+## 🔴 Swallowed and Under the Bed (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Swallowed** (inside a whale): find the mouth from the middle, then fly out through the baleen. Do the ribs and backbone say whale from every start? Can the rowing boats be told from the barrels?
+2. **Under the Bed**: fly up the middle of a mattress spring and into a slipper. Do the monsters look shy and friendly, not frightening? Is there room to turn between the springs?
+
+## 🔴 Stay Lit and Slow Evening (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stay Lit** (inside a carved pumpkin): fly out by the mouth, back in by an eye, and round a candle flame. The core of each flame is dangerous: is that plain? Are the strings of pulp spaced widely enough?
+2. **Slow Evening** (a lava lamp): fly in at the bottom of a blob and out at its top. Do the small blobs, which have no way in, feel like walls or like mistakes?
+
+## 🔴 Every Size But One and Last Collection (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Every Size But One** (a toolbox): fly through a nut, up the road of a screw's thread, and between a spanner's jaws. Are the saws' teeth plainly dangerous, and is there room to pass them?
+2. **Last Collection** (a letter box): fly through an open parcel, through the sky of a postcard, and out by the slot. Do the envelopes read as envelopes from both sides?
+
+## 🔴 No Strings and At Ease (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **No Strings** (a puppet cupboard): fly between a puppet and its strings, across a little stage under the curtain, and out by a keyhole. Can the strings be seen in time to miss them, or do they feel unfair?
+2. **At Ease** (an armoury): fly in at a suit's neck and out at a sleeve, through a ring of candles, and out by an archer's cross. Is there room inside a suit for a wing? Do the spear points read as dangerous?
+
+## 🔴 Under the Bonnet and Wet Paint (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Under the Bonnet** (an engine): fly up through a hollow piston and out past its rings, down the middle of a valve spring, and through the gap of a spark plug. Is there room in each for a wing? Is the way between the fan's blades clear?
+2. **Wet Paint** (a painter's attic): fly through the sky of a picture, through a palette's thumb hole, and out by a window in the roof. Do the pictures read from across the room? Is the gap in each picture wide enough?
+
+## 🔴 The Odd Sock and Sweet Tooth (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Odd Sock** (a washing machine): fly up a trouser leg and out at the waist, in at a shirt's hem and out at the collar, and look for the one striped sock. Is a leg wide enough for a wing? Is the round door clear to see from the far side?
+2. **Sweet Tooth** (a sweet jar): fly through a doughnut, along the inside of a toffee, and between the two faces of a gingerbread man. Is there room in each? Do the pale stripes on the candy canes show against the wall?
+
+## 🔴 Nobody Looking and The Bottom Drawer (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Looking** (a toy chest): fly through a letter block, down the spring of a jack in a box, and out by a heart in the wall. Do the letters read on the blocks? Is there room between them for a wing?
+2. **The Bottom Drawer** (a desk): fly along the inside of a pencil, through a magnifying glass, and into a globe by one sea and out by another. Are the seas wide enough? Are the points of the drawing pins easy to see before you reach them?
+
+## 🔴 Bath Night and Nearly Gold (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Bath Night**: fly between the teeth of a comb, through the hoops of a bubble, and up a stream of water to its tap. Do the ducks read as ducks from every side? Do the soap bubbles get in the way?
+2. **Nearly Gold** (an alchemist's workshop): fly down a copper coil, in at a skull's eye and out at the back, and between the rings of a model of the heavens. Is there room for a wing in each?
+
+## 🔴 Midnight Snack, Packed for Ever and A Stitch in Time (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Midnight Snack** (inside a fridge): fly into the cut face of the half melon, through the missing slice of a cake, and down the neck of a milk bottle and out at its side window. Is there room between the wires of a shelf for a wing? Do the sausages and the fish bones read from across the fridge?
+2. **Packed for Ever** (a pharaoh's tomb): fly past an open coffin and its lid, loop through an ankh, and pass between the oars of a hanging boat. Do the jackals read as jackals? Are the doors in the wall clear to see from the middle?
+3. **A Stitch in Time** (a sewing box): fly through a hole in a button, down the middle of a cotton reel, and between the blades of the scissors. Are the holes in the buttons wide enough for a wing? Does a half open zip read as a way out?
+
+## 🔴 The Band Room and Lost Property (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Band Room**: fly into a guitar by its round hole and out at the back, through a drum, and between the strings of a harp. Are the strings far enough apart for a wing? Do the trumpets under the roof read as trumpets?
+2. **Lost Property**: fly through both sides of a pair of spectacles, and into an alarm clock past its hands. Do the bicycles read from across the room, or do their spokes turn to clutter?
+
+## 🔴 Three caves: First Batch, Behind the Coats, The Secret Dock; Kaleidoscope's lost ribbon (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **First Batch** (a bread oven): follow the plaited loaf round the core, fly through each of a pretzel's three holes, then down the middle of the sliced loaf. Do pretzels, croissants and long loaves each read as what they are from across the oven?
+2. **Behind the Coats** (a wardrobe): fly up under a striped frock and out at the neck. Is there room for a wing? Look for the keyholes, and for silkmoths among the clothes.
+3. **The Secret Dock**: fly into a submarine at the bow and out through its propeller, then into a diving helmet by the front window. The horns of the sea mines are danger prisms: is it clear that they are not to be touched, and is there room to pass them?
+4. **Kaleidoscope**: gold ribbons fill the gaps between the five-armed stars. Is it still easy to find a way through?
+
+## 🔴 Four caves with their edges back; moths and swifts (2026-12-24)
+
+Never opened in Unity; Cenotes, Airways and Crystal Giants flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Cenotes** and **Airways**: a pale rim now shows wherever one room opens into the next. **The Great Cellar**: coloured strips run along the vault's ribs. **Crystal Giants**: solid small crystals stand round each foot.
+2. **Silkmoths** in Last Train, House Lights and the Painted Cave, **swifts** in Cenotes: do they fly there, and do they suit the place? Nobody has seen them in these cells yet.
+
 ## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
 
 Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.

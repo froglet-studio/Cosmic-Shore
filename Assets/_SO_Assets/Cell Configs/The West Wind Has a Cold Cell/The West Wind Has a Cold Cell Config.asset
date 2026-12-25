@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The West Wind Has a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: The West Wind Has a Cold
+  Description: The cave where the winds live, all four of them, with their mother's rules still up on the wall. No blowing indoors. The core is the West Wind. He is the gentle one, who does the blossom, and the washing, and he has a cold. He says that he is perfectly all right. The North Wind has said that he can do it, he does not mind. Nobody wants the North Wind to do the blossom. The South Wind has made him something hot, and the East Wind has gone and stood on the other side of the room. It has been building up since breakfast. The hats have gone up on the high shelf. There is a small town out there, with its windows open, and its sheets on the line, and not the least idea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46d748dd0702f6ff4fbf72afd8c25261, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bae9adb9f4f38120305544d6ced31102, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 316084200
+    RestlessExitVolume: 316081000
+    FrenzyEnterVolume: 316138600
+    FrenzyExitVolume: 316129000
