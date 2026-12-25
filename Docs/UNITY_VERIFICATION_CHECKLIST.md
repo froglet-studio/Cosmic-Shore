@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nobody Sneeze and Shut the Door (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Sneeze** (inside the wooden horse): leave by the trapdoor, then by the horse's mouth. Is there room at speed beside the ladder and between the teeth? Can you find the man holding his nose?
+2. **Shut the Door** (a snow house): fly out past the bear. Is there room round its head? Do the seal, the sleeping dogs and the two people by the lamp read?
+
 ## 🔴 Hold Still and A Lighter Touch (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

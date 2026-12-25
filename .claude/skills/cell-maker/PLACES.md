@@ -98,6 +98,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   sewn. Limbs as short rings, not blocks. Eight toys at 1.6 times the size read where fifteen did not.
 - **Tell the whole story in one opening** (A Lighter Touch, 2026-12-25): a hat, the sky behind it and a slab coming down say more than the rest of the
   room. Put the one thing that matters in the gap where the light comes in.
+- **Let something too big look in** (Shut the Door, 2026-12-25): a bear that fills the doorway at 1.28 times the first guess gives a small room its scale
+  and its joke. The arch behind it, two courses in two colours, is what makes it read as a doorway.
+- **Hoops say how long a room is** (Nobody Sneeze): seven slim ribs round one axis turn a ball into the inside of a body. Thick ribs took most of the
+  orange and thinned every helmet, so keep them near 30 by 26.
 - **Fold the wall** (Hold Still): rings of plates that step 60 units in and out make bellows, and a plain neutral wall becomes the room's own.
 - **A picture made of tiles** reads at 52 units a tile on the far wall, one colour to a thing, and the text map in the cell file is easy to redraw.
 - **A coil is a cave** (Exact Change): one rod wound at half size 100 with a pitch of 104 is a tunnel you can see out of, for 180 prisms.
