@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, The Bit They Leave Out to It Had Two When I Left (2026-12-25, `claude/forest-cells-51`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{doughnut,tincan,unicycle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Bit They Leave Out: in through the hole, round the core, and out where a bite has gone, over the crumbs.
+- [ ] After You: in under the lid, round the core, down among the juice, and out where the side has been trodden in.
+- [ ] It Had Two When I Left: in between the spokes, round the core, up the fork, and out over the saddle.
+
 ## 🔴 Three forests, Extra Everything to Never Seen One Before (2026-12-25, `claude/forest-cells-50`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{burger,suitcase,pineapple}.py`.
