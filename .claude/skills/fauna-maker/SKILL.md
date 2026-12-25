@@ -508,6 +508,10 @@ named in at least one round):
 - **Tiles are two zigzags.** A row of closed six-sided rings needs a wire out to each and reads as scribble. Two zigzag limbs down the back, one the mirror of the other, close clean cells between them.
 - **Sharp things need thin wire.** At girth 1.4 a horn ends in a square strap; at 0.8, with its two edges meeting at one point, it ends in a point.
 - **Pick animals with one thing nothing else has.** Four wings, four shovels for a face, sleeves on a bell: a sea angel, a Microraptor and a slipper lobster were each named at 4 or 5 out of 5 on the first drawing. Choose the subject by asking what a stranger would count or point at.
+- **Two rails need rungs.** The Tully monster's trunk, drawn as one line a side, was read as two stalks (a sea slug, a violin beetle). Four short rungs from rail to rail made it one hose, and both judges named it at 4.
+- **A shape carried in front must be as wide where it leaves the body.** The Paddlefish's paddle on a thin neck was a sucker, then a bird's head. Start it at the body's own width.
+- **A fish known by its paired fins turns into a lizard.** Every fin here has a mirror twin, so the Coelacanth's fleshy fins read as four legs (platypus, leaf insect, lizard) three times over. Dropped. Pick fish known by a front end, a tail or an outline.
+- **Listen to the wrong name.** Both judges called the first Paddlefish a remora, so a real Remora was drawn next, and named by both.
 - **Keep a cross band short of the far edge.** A band that runs from a flap's front edge to its hem follows the front edge only, so it pokes out behind on the back stroke. End it three quarters of the way.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 

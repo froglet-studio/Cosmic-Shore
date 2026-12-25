@@ -1653,6 +1653,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8b51a4699715ca4fc0d6d4c9d508444a, type: 2}
     - {fileID: 11400000, guid: cb36bd312eb98fe01edeca315b3c4943, type: 2}
     - {fileID: 11400000, guid: 94b98dc9cc87fd883b1807a810d1aa5c, type: 2}
+  - Name: Tully
+    ElementConfigs:
+    - {fileID: 11400000, guid: 36cbb5679891cccd3da55cf2632be1f6, type: 2}
+    - {fileID: 11400000, guid: 474def302e28fdfc2c42b5081dd566a7, type: 2}
+    - {fileID: 11400000, guid: bf9169b3c7e4e3c791e15056a9d9efb6, type: 2}
+    - {fileID: 11400000, guid: 078fa0c74176c100c80b093e568b734f, type: 2}
+  - Name: Paddlefish
+    ElementConfigs:
+    - {fileID: 11400000, guid: ca6b77689b3c1e38c7ef8c54e386ccea, type: 2}
+    - {fileID: 11400000, guid: 743806c2ba65f3b6516f9317c056a87d, type: 2}
+    - {fileID: 11400000, guid: cd7e02bc626f1a5f7323275c665b0e23, type: 2}
+    - {fileID: 11400000, guid: 4f5f4cfd321ac8f8fa95226047987ece, type: 2}
+  - Name: Remora
+    ElementConfigs:
+    - {fileID: 11400000, guid: 623e3739b8e9b62987c9c4d99158390a, type: 2}
+    - {fileID: 11400000, guid: f2199761591a49feb4184c065a073975, type: 2}
+    - {fileID: 11400000, guid: a0d08e1dce701a5c00f9a33f53ec05cb, type: 2}
+    - {fileID: 11400000, guid: 630bc24319556d09cab0f984ddd04a67, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3293,6 +3311,12 @@ MonoBehaviour:
     Description: "A small black hunter with four wings and a diamond on its tail. It has never seen the need for the ground."
   - Species: SlipperLobster
     Description: "A flat stone with four shovels for a face. It will clear the path. It did not ask whether you were using it."
+  - Species: Tully
+    Description: "A ringed barrel with a claw on a hose and its eyes on a crossbar. Nobody has ever agreed what it is, least of all the Tully."
+  - Species: Paddlefish
+    Description: "A third of it is paddle. It rows with the other end, and it will not be taking questions."
+  - Species: Remora
+    Description: "It wears a sucker for a hat and it goes where the big ones go. It considers this an arrangement."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
