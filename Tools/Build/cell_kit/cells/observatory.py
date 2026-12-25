@@ -39,7 +39,7 @@ FLOOR = 522.0
 def dome(w, k, d, a, b, R):
     """The drum, the hoops, the slot (toward a), and two doors rolled back either side of it."""
     c = d * (FLOOR + 48)
-    team, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+    team, trim = W.TEAMS[k % 3], W.BLUE
     m = 18
     w.part = "drum"
     for q in range(2):
@@ -77,7 +77,7 @@ def scope(w, k, c, d, a, b, R, lean):
     """The telescope: a lattice barrel, tube at its foot, mirror in petals, and a small mirror held by four vanes at the top."""
     axis = W.unit(d * math.cos(lean) + a * math.sin(lean))
     u, v = b, np.cross(axis, b)
-    team, trim = W.TEAMS[(k + 2) % 3], W.TEAMS[(k + 1) % 3]
+    team, trim = W.TEAMS[(k + 2) % 3], W.BLUE                    # a second colour, so the telescope stands out of its dome
     r, L = R * 0.31, R * 2.55
     foot = c - axis * R * 0.42
     w.part = "scope"
@@ -95,12 +95,12 @@ def scope(w, k, c, d, a, b, R, lean):
                 e0, e1 = math.tau * g / m, math.tau * (g + (1 if g % 2 == 0 else -1)) / m
                 p0 = foot + axis * (z0 + 3) + (u * math.cos(e0) + v * math.sin(e0)) * r
                 p1 = foot + axis * (z1 - 3) + (u * math.cos(e1) + v * math.sin(e1)) * r
-                w.plate((p0 + p1) / 2, o, p1 - p0, (8, 6, np.linalg.norm(p1 - p0) * 0.92), team)
+                w.plate((p0 + p1) / 2 + o * 8 * (g % 2), o, p1 - p0, (8, 6, np.linalg.norm(p1 - p0) * 0.78), team)
     w.part = "mirror"
     for g in range(6):
         e = math.tau * (g + 0.5) / 6
         o = u * math.cos(e) + v * math.sin(e)
-        w.plate(foot - axis * 5 + o * r * 0.56, W.unit(axis - o * 0.22), np.cross(axis, o), (r * 0.62, 5, r * 0.60), W.BLUE)
+        w.plate(foot - axis * 5 + o * r * 0.62, W.unit(axis - o * 0.22), np.cross(axis, o), (r * 0.44, 5, r * 0.44), W.BLUE)
     w.part = "fork"
     for s in (-1, 1):
         w.rod([d * (FLOOR + 6) + b * s * (r + 21) - a * 6, c + b * s * (r + 19) + axis * 6], 20, 11, 40, trim)
@@ -120,7 +120,7 @@ def seen(w, k, end, axis, a, b):
     while np.linalg.norm(end + axis * (reach + 12)) < 1060:
         reach += 12
     c = end + axis * reach
-    team, other = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+    team, other = W.TEAMS[(k + 2) % 3], W.BLUE                   # what a telescope looks at wears its colour
     w.part = "sight"
     for i in range(1, 5):
         f = i / 5
@@ -187,7 +187,7 @@ def peaks(w):
             P, G, L = land.even(run, max(5, round(land.span(run) * 460 / 46)))
             for i, (c, g, l) in enumerate(zip(P, G, L)):
                 r = 448 + max(0, level)
-                w.plate(c * r, W.unit(c + 0.35 * np.cross(c, g) * (1 if j % 2 else -1)), g, (23, 6, l * r * 0.93), (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1])[(j // 2) % 3] if j else W.BLUE)
+                w.plate(c * r, W.unit(c + 0.35 * np.cross(c, g) * (1 if j % 2 else -1)), g, (23, 6, l * r * 0.93), (W.RUBY, W.GOLD)[(j // 6) % 2] if j % 6 == 3 else W.BLUE)
                 if (5 * i + 7 * j) % 31 == 0:
                     w.sow(c * (r + 6), c, (W.LEDGE, W.CLIMB, W.WATER)[j % 3])
 
