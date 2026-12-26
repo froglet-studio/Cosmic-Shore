@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went** (2026-12-25), three cells:
+
+- **The Desert Is Leaking**: At the edge of the desert there is a cliff, and the sand goes over it, all day and all night, in long yellow falls that do not make a sound. It has been at it since before there was anybody to look. Somebody has come out with a broom.
+- **Everybody Is Looking the Wrong Way**: It is all on at once, and everybody is watching the running. She has just gone over the bar, higher than anybody has ever been, and there will never be another one like it. Nobody saw. There was a pigeon.
+- **So That Is Where It Went**: They have let the water out of the moat for the first time in six hundred years. There is a suit of armour with somebody's duck in it, and a bath, and four hundred spoons. And there is the crown. They hanged a man for that.
+
 **None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One** (2026-12-25), three cells:
 
 - **None of Them Go Anywhere**: He sells doors. They stand in rows in a field, each in its own frame, and you can go through all of them. He says that none of them go anywhere. There is a line of them that starts by the gate and goes off into the air, and the one at the end is shut, and there is a light on behind it.

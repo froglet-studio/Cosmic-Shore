@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Desert Is Leaking**: Go along behind the falls, between the sand and the rock, all the way round, and then up over the edge and across the dunes to see the camels, who are going the other way.
+2. **Everybody Is Looking the Wrong Way**: Come up the pole and over the bar with her, down on to the track in front of the runners, and round past the people in the stands, who would like you to get out of the way.
+3. **So That Is Where It Went**: Go round the bottom of the moat, under the bridge, past everything that anybody ever dropped, and then up between the towers to where it was dropped from.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One". Never run in Unity. Toy Box, Cell Selector.
