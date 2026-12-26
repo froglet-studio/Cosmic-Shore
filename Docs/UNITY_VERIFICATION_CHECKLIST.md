@@ -2395,6 +2395,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 251. **Eresus, Eurytides**: ride each in all four elements. Two of two fresh judges named both to the species at the first guess: ladybird spider (sure 2 and 2) and zebra swallowtail (2 and 2). Weak spots: the spider's spots look like paddles on stalks, and the butterfly's small head is lost at the join.
 252. **Astrochelys, Diaethria**: ride each in all four elements. The butterfly: two of two fresh judges at the first guess, to the species (sure 3 and 3). The tortoise: both said Indian star tortoise first and radiated tortoise second (the two carry the same star), so the animal is certain and the species is not. Its first drawing, from above, was read as a pond turtle by two others. Weak spot: the butterfly's front wing can read as a loose loop.
 253. **Kallima**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 2 and 2). Weak spot: the thin body in front of the leaf is a forked line.
+254. **Acromyrmex**: ride each in all four elements. Two of two fresh judges named it at the first guess (leafcutter ant carrying a leaf, sure 3 and 3). Weak spot: the leaf hangs on a thin stalk and could pass for a wing.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
