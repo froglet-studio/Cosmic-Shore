@@ -51,6 +51,7 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   169 of 758 edge pieces. `Q.first(w, "rim")` at the end of `build` puts a part ahead of the rest. Make a small crystal one solid prism:
   plates on a thing under 30 wide clip each other away.
 - **Read the `refused:` line of `cell.py write`.** It still says OK. Five caves had lost a floor, a rim or a roof that way: 691 of 691 pieces in one.
+- **Do not reuse the last cave's cast** (2026-12-26): 235 caves had been given the same four plants and creatures, because each new file was started from the one before. They were cast again from the whole roster, each by what the place is (dry, damp, sea, garden, wood, ice), with a nucleus, wall, motes and sky to suit. `cell.py casts` lists the cells that share a cast: read it before every pull request. Plants with a tall form want `scale` 0.4 to 0.6 in a cave, or one of them hides the core.
 - Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
 - Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane
   cleared beyond 1000 never beats one at 400.
