@@ -14712,6 +14712,14 @@ And three about waiting for somebody:
 
 They ask for a dance that makes two creatures a pair, for a hunter that lies still beside an opening and strikes only at what comes through, and for a kind that everybody has stopped counting and that comes back up from the deep.
 
+And three about effort, and doing without it:
+
+- **Do Not Tell Her It Is Heavy**: a bumblebee flying home with the core slung underneath her in all six legs.
+- **He Has Not Flapped All Day**: a condor with his wings bent right round the core and his fingers spread over the mountains.
+- **Pretend to Be a Sponge**: a frogfish sitting among the sponges on its hands, with its fishing rod out over the core.
+
+They ask for a creature that picks up what it has found and carries it home whole, for air that rises over the core so wide wings can stay up for nothing, and for a creature that takes on the form of the plant it sits beside until it moves.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

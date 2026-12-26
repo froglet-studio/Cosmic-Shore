@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Tell Her It Is Heavy Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Tell Her It Is Heavy
+  Description: A bumblebee is not a graceful thing, but she gets there. She has found the core, decided it is hers, picked it up in all six legs and set off home with it. She flies by shoving the air about rather than by gliding. Fly in between her legs, round the core, up behind a wing and along the fur of her back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dff66dcfe39b123c9865f075da40a739, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd57cb46f56e8ab71999e5063feb8548, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 23461200
+    RestlessExitVolume: 23458000
+    FrenzyEnterVolume: 23509600
+    FrenzyExitVolume: 23500000

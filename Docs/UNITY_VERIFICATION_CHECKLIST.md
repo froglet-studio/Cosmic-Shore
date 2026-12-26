@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Not Tell Her It Is Heavy, He Has Not Flapped All Day and Pretend to Be a Sponge (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Tell Her It Is Heavy**: fly in between her legs, round the core and up behind a wing. Is there room between the legs?
+2. **He Has Not Flapped All Day**: fly the whole length of a wing and slip between the fingers at the end.
+3. **Pretend to Be a Sponge**: fly under the rod past the bait, then up to the mouth. Do you see a fish or a sponge first?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 May I Have the Pleasure, It Has to Come Up Sometime and We Thought You Were Dead (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
