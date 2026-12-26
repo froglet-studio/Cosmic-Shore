@@ -8,8 +8,8 @@ work by merge. Testing an AI visually: the one Vessel Studio artifact (`/vessel-
 (code name Third Eye) in the game view: F2 opens/closes it; a hull is watched through the game's own camera, whoever flies it, and the panel's one camera is Free fly; editor and development builds. The rules every AI follows, difficulty, finish times and the
 test ladder: the **`/vessel-ai`** skill.
 
-**Yash's sessions, any area: build on `Ys-bleeding-edge`, PR into it, and never push or open a PR into `bleeding-edge`**
-unless Yash asks; Yash tests there and decides what is promoted (2026-10-25, [`BRANCH_WORKFLOW.md`](BRANCH_WORKFLOW.md) §1).
+**Yash's sessions, any area: build on `Ys-work`, and never push or open a PR into `bleeding-edge`**
+unless Yash asks; Yash tests there and decides what is promoted (2026-10-25; on `Ys-work` in place of `Ys-bleeding-edge` since 2026-12-26, [`BRANCH_WORKFLOW.md`](BRANCH_WORKFLOW.md) §1).
 
 | Read | When |
 |---|---|
