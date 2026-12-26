@@ -3641,6 +3641,126 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 You Have Only Ever Seen the Other End, He Comes Here Every Day As Well, Has Everybody Got Somebody to Hold, Mind the Two Little Hairs, It Is Coming from That Dot, It Was Here Before There Was a River, It Is Best Not to Ask About the Ball, It Smells Like a Chip Shop in Here, It Is Half Way Through Getting Changed, Was That the Fridge (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **You Have Only Ever Seen the Other End**: does it read as a worm in a burrow under a beach, and do you find the heap?
+2. **He Comes Here Every Day As Well**: do you see two budgies and a mirror, and is it clear that they are the same one?
+3. **Has Everybody Got Somebody to Hold**: do you see a spider, and do the small ones on her back read as small spiders?
+4. **Mind the Two Little Hairs**: do the jaws read as jaws, and can you fly between them and the core?
+5. **It Is Coming from That Dot**: do you find the bird by following the notes up, and the other one on the nest?
+6. **It Was Here Before There Was a River**: does it read as a fish with armour, and do you find its whiskers?
+7. **It Is Best Not to Ask About the Ball**: do they read as beetles, and do you see who is on the top?
+8. **It Smells Like a Chip Shop in Here**: do you make out claws, body and whip, and see where the spray comes from?
+9. **It Is Half Way Through Getting Changed**: does it read as one bird in two coats?
+10. **Was That the Fridge**: does the face read as a guinea pig's?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 So That Is Where They Go, This Way, Do Keep Up, They Were Here Before the Road, It Has Come Back for Another Go, Eleven Days Without Sitting Down, The Piglets Were Let Off, They Are Not Stuck, He Was a Hundred and Thirty at the Time, She Is in Charge of the Trains, It Only Eats the Good Ones (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **So That Is Where They Go**: do you see a stork, and does the spear read as going through its neck?
+2. **This Way, Do Keep Up**: fly through the cells of the comb. Can you find the bird from behind it?
+3. **They Were Here Before the Road**: does the sign read as a sign with the core in it, and do you find the one with a passenger?
+4. **It Has Come Back for Another Go**: do you see a whale and a ship from the first view, and the hole in the side?
+5. **Eleven Days Without Sitting Down**: do you see a bird from underneath, and the others behind it?
+6. **The Piglets Were Let Off**: does her face read as a pig's, and can you count six on the rail?
+7. **They Are Not Stuck**: do they read as goats, and can you count nine?
+8. **He Was a Hundred and Thirty at the Time**: does the core show through the shell, and do you notice the hippo?
+9. **She Is in Charge of the Trains**: does her face read as a cat's, and do you notice the train?
+10. **It Only Eats the Good Ones**: do you see a jumper, and do you find what is eating it?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Prefers It Like That, He Will Be on the Next One, There Was a Mussel in Both of Them, It Was Down There the Whole Time, They Have Been at the Cream Again, What Is Different, It Said, Colour, It Took Her Three Days to Get It Right, Nobody Would Have Him on a Fourth One, It Was the Boots They Followed and It Left Her Half a Heart (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Prefers It Like That**: can you find the wrong note, on the page and in the air?
+2. **He Will Be on the Next One**: do you see a dog, and can you read the clock?
+3. **There Was a Mussel in Both of Them**: is it plain which box it has chosen? Fly in between the arms.
+4. **It Was Down There the Whole Time**: fly down past the eel to the water. Does it feel like a well?
+5. **They Have Been at the Cream Again**: fly into the bottle through the front. Do you notice the bird from in there?
+6. **What Is Different, It Said, Colour**: can you tell the shapes on the tray apart?
+7. **It Took Her Three Days to Get It Right**: do you find the first web, behind the good one?
+8. **Nobody Would Have Him on a Fourth One**: does its face read as a cat's? Do you find the ship going down?
+9. **It Was the Boots They Followed**: do the seven read as goslings from above, and do you notice the boots?
+10. **It Left Her Half a Heart**: does what it's holding read as half a heart, and which presents can you name?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Not Got Anything Else, He Has Turned Himself Inside Out, It Stirs It First, She Took It Out of Her Own Coat, There Were Only Nine of Us, Who Does the Picture Belong To, Nobody Has Sung Back Yet, That Was the Last One in the Basket and She Has Two Hundred Head (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Got Anything Else**: is the tongue the first thing that you see?
+2. **He Has Turned Himself Inside Out**: can you find the bird's head in the middle of all that?
+3. **It Stirs It First**: fly down into the hole with the water going round. Does it feel like a whirlpool?
+4. **She Took It Out of Her Own Coat**: does the nest look soft, and does she look as if she's sitting in it?
+5. **There Were Only Nine of Us**: fly round with the lemmings. Do you find the camera and the edge of the turntable?
+6. **Who Does the Picture Belong To**: does it read as a camera, and is it smiling?
+7. **Nobody Has Sung Back Yet**: fly out through the gaps in the rings. Do you find the other whales, far down?
+8. **That Was the Last One in the Basket**: do you see a pigeon, and do you find the note?
+9. **She Has Two Hundred Head**: can you tell the ant from the greenfly, and do the small ones on the stem read?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Seen You, You May as Well Go Home, That Is It Clean, Somebody Has to Keep the Road Clear, It Has Been Sat There Since Breakfast, She Is Coming Back for the Other Three, It Does Not Shut, It Is Not Meant To, Mind My Feet, and Those, and Those, It Likes Them Facing the Front, They Only Come for the Salt and It Did Ask You Nicely (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Seen You, You May as Well Go Home**: fly down between the two tail feathers to the rackets. Do you find the cat?
+2. **That Is It Clean**: is it plain that it's on its back, and does the dust look thrown?
+3. **Somebody Has to Keep the Road Clear**: fly along the road, under the sengi. Does the road look swept?
+4. **It Has Been Sat There Since Breakfast**: fly in under the hair. Does the core read as the patch on its chest?
+5. **She Is Coming Back for the Other Three**: can you tell the chick from its mother, and do you find the other three?
+6. **It Does Not Shut, It Is Not Meant To**: look at the beak from in front. Do the two halves cross?
+7. **Mind My Feet, and Those, and Those**: follow the feet all the way round. Do you see the wave in them?
+8. **It Likes Them Facing the Front**: do you see an osprey, and which way is the fish facing?
+9. **They Only Come for the Salt**: are the butterflies butterflies from close by, or only squares?
+10. **It Did Ask You Nicely**: fly in between the arms and out again. Do the rings stand out from the skin?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Last Inch Opens by Itself, You Look as If You Have Not Eaten, She Weighs the Same as a Twopence, There Is Nothing the Matter With Her Wing, It Has Got Two, You Are Standing in the Wrong Place, It Did Not Care for the Ground, The Water Goes Up First, It Has Got You Down for a New Coat, Everybody Else Has Gone In and You Left It at the Bottom of the Mountain (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Last Inch Opens by Itself**: follow the bill down from the head to the worm. Is it a curlew at first sight?
+2. **You Look as If You Have Not Eaten**: do you see who is giving what to whom?
+3. **She Weighs the Same as a Twopence**: fly in at the door of the nest and out past the young ones. Is there room?
+4. **There Is Nothing the Matter With Her Wing**: do you see the fox or the bird first, and do you find the eggs?
+5. **It Has Got Two, You Are Standing in the Wrong Place**: fly to the exact side of it. Do the two horns become one?
+6. **It Did Not Care for the Ground**: fly round the back, down the tail. Can you find who is in the pouch?
+7. **The Water Goes Up First**: fly low over its back through the drops. Are they too thick?
+8. **It Has Got You Down for a New Coat**: fly under the arch. Then find the one that is pretending to be a twig.
+9. **Everybody Else Has Gone In**: fly between the legs, just over the wave. Does it look like weather?
+10. **You Left It at the Bottom of the Mountain**: do you see a car, and does the core read as its headlamp?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Went the Other Way, There Is One Under Your Left Foot, It Was Going So Well, He Has Brought It on His Front, She Does My Ears on Thursdays, It Gets in the Way of Dinner, He Is Only Showing Them That He Could, It Is Not a Cold, One Round Bite, That Was Not a Rock, Please Do Not Stroke It, It Makes Its Own Bed Every Night, Everybody In, Quickly, It Has About Nine Seconds Left, He Came as Soon as He Heard, Twenty Thousand, and Then Bed, It Has Somebody Else's Legs On, Is Anybody Sitting Here and He Will Know When It Is Time (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Went the Other Way**: fly along its back between the frills and into the ink. Is there a way through the cloud?
+2. **There Is One Under Your Left Foot**: fly up its chest and into an ear, then down to the termites' roads.
+3. **It Was Going So Well**: come up along its belly and between its arms. Does it look like a jump?
+4. **He Has Brought It on His Front**: fly up through the wet feathers. Can you see the core through them?
+5. **She Does My Ears on Thursdays**: go in through one curl of the horns and out through the other. Do you see a buffalo at once?
+6. **It Gets in the Way of Dinner**: do you see the face, and that the core is its nose?
+7. **He Is Only Showing Them That He Could**: fly between the four legs and out through the fan.
+8. **It Is Not a Cold**: fly through the sneeze. Is it too thick?
+9. **One Round Bite**: find the fresh hole in the whale. Does the core look as though it came out of it?
+10. **That Was Not a Rock**: do you see a fish before you see the reef, or after?
+11. **Please Do Not Stroke It**: fly between the legs and along the bands. Does it look furry?
+12. **It Makes Its Own Bed Every Night**: is there room to fly between the bubble and the fish?
+13. **Everybody In, Quickly**: fly in at the mouth with the young ones. Is it a crowd or a wall?
+14. **It Has About Nine Seconds Left**: fly the ring made by the back and the legs. Does it look fast?
+15. **He Came as Soon as He Heard**: come up the front of the coat, past the core, to the bill.
+16. **Twenty Thousand, and Then Bed**: follow the tongue into the corridor. Can you get in behind it?
+17. **It Has Somebody Else's Legs On**: fly low through the grass and between the legs. Can you still see where you are going?
+18. **Is Anybody Sitting Here**: do you see a capybara, and can you tell who is sitting on it?
+19. **He Will Know When It Is Time**: fly the loops of eggs between the toad's arms and the core.
+20. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Do Not Look Up, He Always Reverses In, It Can Manage, Thank You, Help Yourselves, Backwards, and in Yellow Trousers, Back in the Spring, He Has Been Practising, Strictly Speaking, It Is Falling and Everybody Sway (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
