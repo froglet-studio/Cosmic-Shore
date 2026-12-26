@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Near Me Agrees Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Near Me Agrees
+  Description: Everybody in this room points the same way. They are quite sure about it. Everybody in the next room is quite sure too, and they point the other way, and if you walk from the one to the other nobody is ever more than a little bit different from the person beside them. So from outside it is not a magnet at all. Then somebody comes along with a big one, and the rooms that agree with it get bigger, and the walls go by with a crackle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfa6413408aba519b30ac33242fcefc2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c588bd27eb9553fda8c3c87eac0e4d34, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 30439200
+    RestlessExitVolume: 30436000
+    FrenzyEnterVolume: 30486600
+    FrenzyExitVolume: 30477000
