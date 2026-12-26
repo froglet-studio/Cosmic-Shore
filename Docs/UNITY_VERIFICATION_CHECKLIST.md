@@ -2352,6 +2352,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 208. **Pulex**: ride each in all four elements. Two of two fresh judges named a flea at the first guess in the first drawing, both sure 3.
 209. **Argyropelecus, Gammarus**: ride each in all four elements. Two of two fresh judges named both to the genus at the first guess in the first drawing (hatchetfish sure 3 and 3, amphipod sure 2 and 2).
 210. **Coryphaena, Selene**: ride each in all four elements. Two of two fresh judges named each at the first guess. The lookdown passed in its first drawing (sure 2 and 2); the mahi-mahi in its second (sure 2 and 2; in the first, too short and deep, one judge had said sea bream).
+211. **Oncorhynchus, Chitala**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (knifefish to the species, sure 3 and 3; salmon sure 2 and 2). Both said pink salmon where it had been written up as a sockeye, so its text was corrected; the shape did not change.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
