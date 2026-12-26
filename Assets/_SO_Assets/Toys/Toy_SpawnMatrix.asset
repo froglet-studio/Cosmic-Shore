@@ -2859,6 +2859,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 763da71e5a66f6d16cd621de55cda571, type: 2}
     - {fileID: 11400000, guid: e9806ee4e509d84998aa961a408ba37f, type: 2}
     - {fileID: 11400000, guid: f311515af432e711bd7ecd062873b42a, type: 2}
+  - Name: Chelmon
+    ElementConfigs:
+    - {fileID: 11400000, guid: d3505dc3669eaaa969c1c3c78f485775, type: 2}
+    - {fileID: 11400000, guid: 2b613f32755d6f5501a27d651a62cb58, type: 2}
+    - {fileID: 11400000, guid: b29fd22cb7746d4664627c102ad36ac8, type: 2}
+    - {fileID: 11400000, guid: 73f01d026f839b16baae37c51a087fbe, type: 2}
+  - Name: Artemia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7642d82e97ff25de1405a29b0591fe9b, type: 2}
+    - {fileID: 11400000, guid: 6ce71b3de0e0bfc3f0ff1a62ea97db07, type: 2}
+    - {fileID: 11400000, guid: e805467f383275ad451237c6e6f5cb92, type: 2}
+    - {fileID: 11400000, guid: 8b47b91b9ab88c2be6a2dda9ce44d4c4, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4901,6 +4913,10 @@ MonoBehaviour:
     Description: "a horned lizard: a wide flat body with a saw-toothed rim, and a blunt face under a crown of long horns"
   - Species: Symphysodon
     Description: "a discus fish: a thin round plate with nine bars, a long low fin above and below, and two small rowing fins"
+  - Species: Chelmon
+    Description: "a copperband butterflyfish: a flat round body, a very long thin snout, four broad bands and a false eye in the corner of each fin"
+  - Species: Artemia
+    Description: "a brine shrimp: two eyes on stalks, eleven rowing leaves down each side, a bag of eggs and a feathered fork"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
