@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Put the Cup on the Library**: Fly down a street between the card towers, up under the hand, round the rim of the cup through the steam, and past the cat before it notices.
+2. **It Goes On the End of That One**: Fly in through the open end and along between the floors, out under the slice on the crane, and back underneath between the wooden blocks.
+3. **Undo Your Seat Belt**: Follow the road between the banks of snow, over the lorries, under the lights in the sky, round the cafe's chimney and down to see the thin bit.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass". Never run in Unity. Toy Box, Cell Selector.

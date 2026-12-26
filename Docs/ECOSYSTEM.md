@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt** (2026-12-25), three cells:
+
+- **They Have Put the Cup on the Library**: A model of a new town, made of white card, with bits of sponge on pins for trees and blue paper for the river. A very big hand is putting in one more tower. There is a cup of coffee where the library goes, and the cat has sat down on the hospital.
+- **It Goes On the End of That One**: A big ship that is being put together out of slices, like a loaf the wrong way round. A crane is holding the next one, and you can see into everybody's bedroom, and somebody is in the bath. There is a lady on a stand with a bottle, and she has been practising.
+- **Undo Your Seat Belt**: A road across a frozen lake, which will not be there in April. The lorries go along it a long way apart with their doors open, in case. There is a cafe on skis with a very big cup on the roof, one crack that is longer than it used to be, and a place at the bottom where it is April already.
+
 **He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass** (2026-12-25), three cells:
 
 - **He Has Had That Pole Since His Father**: Thirty-three fishermen, each sitting on his own pole in the sea with the waves going by underneath. Now and then one of them has got something. There is one new pole with a ribbon on it and nobody up there. On the beach are the bicycles, the baskets and a cat who has been here since four.
