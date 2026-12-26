@@ -6835,6 +6835,60 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: It Says the Same Thing Three Times and 47 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **It Says the Same Thing Three Times**: From in front, find the name with a line round it. Can you see the three kinds of writing?
+2. **He Weighed the World in a Shed**: Follow the stick from one little ball to the other. Which way has it turned?
+3. **She Got It off the Cow**: Find Blossom, then the boy.
+4. **She Could See Out of It**: Find the dog, and look where she is looking.
+5. **It Comes to Exactly the Big One**: Fly through the hole in the middle. How many squares are in each box?
+6. **He Dropped It on the Stove**: Fly through the wheel, then find what is on the stove.
+7. **It Was Only the Bell**: Fly under the bell and look at the dogs. Is there any dinner?
+8. **A Sheep, a Duck and a Cockerel**: Find the basket under the balloon. Who has gone up?
+9. **It Had Got Hold of Its Own Tail**: Follow the snake round to its own mouth.
+10. **There Ought to Be One Here**: Look along the shelves of cards for the ones that are not filled in.
+11. **He Took the Handle Off the Pump**: Fly down the street to the pump. What is the man holding?
+12. **It Was in There, It Only Did Not Say**: Fly along the pod and count the yellow ones and the green ones.
+13. **They Were All Wrong and It Came Out Right**: Fly along the pile of cards to the tall part in the middle. Who is standing on it?
+14. **Nobody Is Pushing and It Is Still Moving**: Fly along the bridge with the people. Which way is everybody leaning?
+15. **There Is a Thousand Dollars if You Can Do It**: Read the numbers along the bottom row, then find the gap.
+16. **It Jumps When You Shut the Other Eye**: Look from one eye along its line past the thumb, then from the other.
+17. **It Is Looking for the Three Big Squares**: From in front, find the three big corners. Then find the jam.
+18. **They Were on the Other Side Last Night**: Find the pipe, then the four moons. Then go round behind and look at the drawings.
+19. **It Has Got Another Side and It Is Not the Back**: Fly in where the paper is opening. What colour is the side that is coming up?
+20. **He Is Not Going to Be Hurried**: Fly from the donkey to one heap of hay, then the other. Is there any reason to choose?
+21. **How Far Out Can You Get Before It Goes**: Fly up the pile and under the top book. How much of the table is under it?
+22. **It Remembers What It Was**: Follow the wire from the tea round to the end that is still bent.
+23. **It Came in From the Edges and Met in the Middle**: Follow one of the little brown bits out from the middle.
+24. **Cross Out Every Second One and Then Every Third**: Follow the row from the middle. Who is still standing up, and who is waving?
+25. **The Cat Is Perfectly Well and the Cat Is Not**: Look at one cat, then the other. Which bits of them are the same?
+26. **It Is the Same Boat and There Is None of It Left**: Fly along one ship, then the other. Which one is his?
+27. **Do Not Leave Him with the Goat**: Find the boat. Then count the crossings over the top.
+28. **He Says That You Have Already Told Them**: Look in at both windows. Has either of them said anything?
+29. **It Knows How Long It Has Been**: Start at the skull and go down the back. Then find a clock that has stopped.
+30. **It Would Rather Stand on Its Head**: Follow the five tops from left to right.
+31. **One Grain on the First Square**: Start at the king's corner of the board and go along the rows.
+32. **Eight Queens and Nobody Is Speaking**: Stand where one queen is and look along every line. Can you see another?
+33. **One Cut and Everybody Gets Half**: Fly along the knife. Is there as much on each side of it?
+34. **You Could Get a Cat Under It**: Fly between the world and the string. Can you find a cat?
+35. **If You Could Only Fold It Again**: Go round the piles of paper from the flattest to the tallest.
+36. **Somebody Is Going to Have to Share**: Count the holes, then count the pigeons.
+37. **You Can Walk on It if You Run**: Fly low over the custard beside whoever is running, then find who stopped.
+38. **How Long Is the Seaside**: Follow the coast. Does it get longer the closer you look?
+39. **They Have Had the Whole of For Ever**: Fly along the typewriters. Has anybody got a word?
+40. **It Is Fairly Sure That It Is a Cat**: Go in at the picture and out at the answer.
+41. **Greenland Is Not As Big As All That**: Find Greenland on the map, then on the ball.
+42. **If You Are Taller Than the Next One Then Swap**: Go along the row. Who has to swap next?
+43. **When They Have Finished It Will Be the End of the World**: Fly round the three poles. Which plate can move?
+44. **He Thought That It Was Boxes**: Fly out through each box in turn.
+45. **He Would Like to Be Home for Tea**: Follow the road round the towns. Is there a shorter one?
+46. **Would Everybody Mind Moving Up One**: Fly down the corridor. Is there an end?
+47. **It Will Go When He Has Got This Bit Right**: Fly round the wheel. Why does it stop?
+48. **What Time Is It at Home**: Find the clock, then the ship.
+49. **Rowing cell with quills, and the sea cells with giant kelp** (`oars`, `spans`): stay for three minutes. The quills and the kelp should stand up and fill out, where they used to stop at two pieces.
+
 ## 🔴 Cell kit: You Will Never Need a Fifth and 41 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
