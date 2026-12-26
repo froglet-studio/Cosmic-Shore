@@ -2127,6 +2127,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 95d3443f2ebea5170b5cce2cb47af984, type: 2}
     - {fileID: 11400000, guid: 6f729c35842414f6313a5a34a40fe49c, type: 2}
     - {fileID: 11400000, guid: 603f32ebea140dac3af8d6cbe8644816, type: 2}
+  - Name: Mantispa
+    ElementConfigs:
+    - {fileID: 11400000, guid: 290b53c62d6ce3e220de9cbbf5de2df0, type: 2}
+    - {fileID: 11400000, guid: 132cb6340e4f19d61d9f98ca0bc8d6e4, type: 2}
+    - {fileID: 11400000, guid: 94b1861fceccabfda5653f87ab42df5f, type: 2}
+    - {fileID: 11400000, guid: a574c88e2862bd3a6c9bc5cb65ad4f01, type: 2}
+  - Name: Bathypterois
+    ElementConfigs:
+    - {fileID: 11400000, guid: 35e9e6d59eee0018f1e79811159178d4, type: 2}
+    - {fileID: 11400000, guid: 60dc12de0770bb60b0640b94f1983a22, type: 2}
+    - {fileID: 11400000, guid: 4f8fc6cbba2880fa49a5601fbaa7318a, type: 2}
+    - {fileID: 11400000, guid: 10d067236bbb576a9390e01265940934, type: 2}
+  - Name: Chimaera
+    ElementConfigs:
+    - {fileID: 11400000, guid: da61470cd7dab99bfa0d7948905c77e4, type: 2}
+    - {fileID: 11400000, guid: 7ed5764ab8db35608c49ff963f765aa9, type: 2}
+    - {fileID: 11400000, guid: bcb107c46a36a9fbcf895665b1fba6d7, type: 2}
+    - {fileID: 11400000, guid: 58b7133bb646c3a34af18c90b36bf8b6, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3925,6 +3943,12 @@ MonoBehaviour:
     Description: "The pom-pom crab: a small tiled shield, and a shaggy anemone held out in each hand"
   - Species: Pegasus
     Description: "The seamoth: a fish in ringed armour, with a flat ribbed snout and two broad fans for wings"
+  - Species: Mantispa
+    Description: "The mantidfly: a mantis's folded arms on a lacewing's four netted wings"
+  - Species: Bathypterois
+    Description: "The tripod fish: stilts longer than the whole fish, and a spray of feelers held forward"
+  - Species: Chimaera
+    Description: "The ghost shark: great wings of fins, a stitched face, and a body that thins away to a whip"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
