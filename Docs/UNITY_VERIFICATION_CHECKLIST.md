@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Only Started on Tuesday**: Pick up the line in the square, by the band, and follow the dancers down through the streets. You will be tired before they are.
+2. **The Trees Were Here First**: Fly in at the end of the long hall, down the middle under the hoops, then climb up through the elm trees and out over the roof.
+3. **The Goals Are Three Miles Apart**: Go once round the heap, look for the ball, then follow the running down the street to one of the goals and through the hole in it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Where Did You Think They Went, The Birds Won, He Asked for One More Row (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Where Did You Think They Went, The Birds Won, He Asked for One More Row". Never run in Unity. Toy Box, Cell Selector.

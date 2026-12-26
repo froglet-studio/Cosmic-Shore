@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart** (2026-12-25), three cells:
+
+- **She Only Started on Tuesday**: A small town with steep roofs and one long line of dancers going right through it, round and round and down to the other end of the world, because nobody is able to stop.
+- **The Trees Were Here First**: A palace of glass and iron with three whole elm trees inside it, two crystal fountains, a great many visitors, and some sparrows.
+- **The Goals Are Three Miles Apart**: A football match with a whole town playing in it, one enormous heap of people in the middle, and a mill stone on a wall for each goal.
+
 **Where Did You Think They Went, The Birds Won, He Asked for One More Row** (2026-12-25), three cells:
 
 - **Where Did You Think They Went**: A very long car factory with a banked race track on its roof, new cars going round it, and a ramp like a snail shell at each end that they came up by.
