@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Set a Place for Grandad**: Follow the petals from the gate, round and round and up, under the paper flags, until you get to his picture.
+2. **It Goes Through the Sixth Floor**: Come in along the rail behind the train and go through the building with it. Then turn round and look at the washing.
+3. **They Are Still Asleep, Look**: Look into the three cells first, between the guards. Then go down over the rocks and out to the raft, and look for the red bridge on the far side.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You". Never run in Unity. Toy Box, Cell Selector.

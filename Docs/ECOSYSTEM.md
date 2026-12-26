@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look** (2026-12-25), three cells:
+
+- **Set a Place for Grandad**: A graveyard on the one night when everybody's grandparents come home for supper. There is a path of orange petals to show them the way, candles all along it, food on every grave, and a big altar at the top with a hat on.
+- **It Goes Through the Sixth Floor**: A city on a steep hill had no room left for a railway, so the train goes straight through the middle of a block of flats. There is a station in there, on the sixth floor.
+- **They Are Still Asleep, Look**: A prison on a rock in a cold bay, at night. There are three heads in three beds, made out of soap and paper. The real men are out on the water, on a raft that they made from raincoats, and a searchlight has just missed them.
+
 **It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You** (2026-12-25), three cells:
 
 - **It Was Called Off Once, for Rain**: A regatta on a river with no water in it, in the middle of the desert. The boats have no bottoms, so the crews pick them up by the sides and run. There are eights, sailing boats, two bathtubs and a Viking ship.
