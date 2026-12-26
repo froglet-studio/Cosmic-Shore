@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Bump Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Bump Once
+  Description: To begin with it was only a hole. Some water got in, with a little of something in it, and left it on the wall in a thin line, and went away. A thousand years later there was some more. It was a different colour by then. It laid a line along the inside of the first one, and because there was a bump in the first one, it went round the bump. So did the next. That was two hundred million years ago, and there have been a great many lines, and every single one of them has gone exactly where the last one went. Nobody knows now what the bump was. It might have been a bit of grit. The core is the last of the hole. It is where the next line will go. It has seen what the others did, and it does not see a reason to be different.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19eded107843f186d0f1f48f4e9a57ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46332a16b586351a92ec73f4d240e113, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 374649200
+    RestlessExitVolume: 374646000
+    FrenzyEnterVolume: 374700600
+    FrenzyExitVolume: 374691000

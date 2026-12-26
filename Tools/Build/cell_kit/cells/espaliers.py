@@ -44,7 +44,7 @@ def limb(w, pts, wide, dom, face, leafy=(0.3, 1.0), every=30, k=0, pears=True):
         w.part = "leaf"
         T.leaf(w, path[i] + o * wide * 0.7, o, W.unit(go - o * np.dot(go, o)), 31, 21, dom)
         if pears and (i * 3 + k) % 11 == 0:
-            pear(w, path[i] - face * q * (wide * 0.7 + 12), T.after(dom, 2))
+            pear(w, path[i] - face * q * (wide * 0.7 + 22), T.after(dom, 2))
 
 
 def pear(w, c, dom):
@@ -53,7 +53,7 @@ def pear(w, c, dom):
     for j in range(3):
         o = T.round_about(d, j * math.tau / 3)
         w.plate(c - d * 13 + o * 6.5, o, d, (12, 6, 17), dom)
-        w.plate(c + d * 4 + o * 3.4, o - d * 0.4, d + o * -0.25, (6.5, 4, 14), dom)
+    w.add(c + d * 5, W.frame(d, T.round_about(d, 0)), (9, 9, 14), dom)
 
 
 def tree(w, d, k, kind, dom):

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: All the Better Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7d96a471f97872cf16bf575afd481d3d, type: 2}
+  - {fileID: 11400000, guid: 349ba87033bd0c18deff4966a1d17ee2, type: 2}
+  - {fileID: 11400000, guid: 05becd4618d56630a9973003c4796016, type: 2}
+  - {fileID: 11400000, guid: 95cd2f17b9f33a764736a677983adb2c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+  - {fileID: 11400000, guid: f084a95dbac3ef245a34b86136ff1608, type: 2}
+  - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
+  - {fileID: 11400000, guid: 7d13c50de05152ff6da32b564177efe9, type: 2}

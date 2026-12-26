@@ -26,7 +26,7 @@ N = 13
 def head(w, c, up, R, opened, dom, fire, k):
     """`opened` 0 to 1. Scales from the stalk upward, each a spoon two cells wide."""
     x, y = W.tangent_pair(up)
-    n = 46
+    n = 34
     w.part = "scale"
     for i in range(n - 1, -1, -1):
         t = i / (n - 1)                                         # 0 the outermost and lowest

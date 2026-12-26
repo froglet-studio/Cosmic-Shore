@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Very Latest Thing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Very Latest Thing
+  Description: There are two tailors, and they came very well recommended. They have been here for three weeks. They have cut it, and pinned it, and sewed it, and one of them has just bitten off the thread. They say that it is lighter than air. They say that only clever people can see it. The core is the emperor. He has his arms out, and he is looking in all three of the mirrors. He thinks that it may be a little cool under the arms. The Lord Chamberlain is holding up the back of it, very carefully, with both hands. Everybody else is looking at the ceiling, and it is a very nice ceiling. The procession is at ten. There is a small boy by the door who was only sent in with the shoes. He has just put his hand up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 231dda9547992899d4da6cd21556c580, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ed9db0ba19207f62d7ba50b6a1d37d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 315719200
+    RestlessExitVolume: 315716000
+    FrenzyEnterVolume: 315772600
+    FrenzyExitVolume: 315763000

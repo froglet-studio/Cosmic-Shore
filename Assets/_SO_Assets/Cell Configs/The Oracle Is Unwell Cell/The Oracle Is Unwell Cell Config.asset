@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Oracle Is Unwell Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Oracle Is Unwell
+  Description: The cave of the oracle, on a busy morning. The oracle is not here. She has a cold. It came as a complete surprise. The core is a goat, who was only in here for the laurel, and who has been put on the stool with the scarf on its head and told not to say anything. They have been coming since six. There is a king. There is a man about a horse. They ask it their question through the smoke, and it looks at them, for quite a long time, and goes on chewing, and they turn white and say, yes, I see, I should have known. It has a better record than she does. They have started to leave larger baskets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d036c35146128884db78fe2d61ce2827, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff5f02411f77aed4acea40a47df7d7f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 259579200
+    RestlessExitVolume: 259576000
+    FrenzyEnterVolume: 259633600
+    FrenzyExitVolume: 259624000

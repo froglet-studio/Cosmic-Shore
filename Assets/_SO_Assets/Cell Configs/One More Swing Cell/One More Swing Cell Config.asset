@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One More Swing Cell Config
+  m_EditorClassIdentifier:
+  CellName: One More Swing
+  Description: The inside of a paper donkey, at a party, one swing from the end. Everything in here has been looking forward to this. It was poured in through the back in the dark a week ago, and it has heard the string go up and the counting and the shouting, and somebody small being turned round three times. There is a stick through the wall. There is daylight. The next one is the grandmother, and she is not going to miss.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b8a5f47f31679aaf6e20029f87b8d75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c287ac821d031373ec2ecd59b5ac729, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 157329200
+    RestlessExitVolume: 157326000
+    FrenzyEnterVolume: 157391600
+    FrenzyExitVolume: 157382000
