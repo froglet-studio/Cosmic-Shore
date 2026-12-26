@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Is Definitely a Cloud**: Fly between the plates, where the gap goes all the way through, and find the one that is not a cloud.
+2. **Everybody Does the Photo**: Fly under the boulders, through the gap between the stone and the ground.
+3. **Nobody Move Till It Comes Back**: Drop into a pool and go round the inside, under the edge.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing". Never run in Unity. Toy Box, Cell Selector.

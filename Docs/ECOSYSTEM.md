@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back** (2026-12-25), three cells:
+
+- **That Is Definitely a Cloud**: The wind goes over seven mountains and leaves a pile of smooth plate-shaped clouds above each one. People have stopped the car and come out to look. One of the seven has windows.
+- **Everybody Does the Photo**: Nine boulders as big as houses stand on stones much too small for them, where the ice left them. By each one somebody pretends to hold it up for the photograph. One of them has really moved, and the man under it is not pretending.
+- **Nobody Move Till It Comes Back**: The tide has gone out and left twelve deep pools in the rocks, with starfish, anemones, urchins, limpets and crabs waiting in them. Somebody small has come with a net and a red bucket.
+
 **The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing** (2026-12-25), three cells:
 
 - **The Sky Hanging Down**: Behind a big storm the underside of the cloud comes down in pouches, row behind row, all the way round. On one side the sun has got in under them and they are orange, then they go purple, and round the far side it is still raining. Below there is only long grass and one small house with a light on.
