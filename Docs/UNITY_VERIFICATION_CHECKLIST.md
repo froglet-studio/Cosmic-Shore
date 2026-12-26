@@ -3104,7 +3104,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
-## 🔴 It Has Not Got Anything Else, He Has Turned Himself Inside Out, It Stirs It First, She Took It Out of Her Own Coat, There Were Only Nine of Us, Who Does the Picture Belong To, He Is Watching Your Eyebrows, Nobody Has Sung Back Yet, That Was the Last One in the Basket and She Has Two Hundred Head (2026-12-25)
+## 🔴 It Has Not Got Anything Else, He Has Turned Himself Inside Out, It Stirs It First, She Took It Out of Her Own Coat, There Were Only Nine of Us, Who Does the Picture Belong To, Nobody Has Sung Back Yet, That Was the Last One in the Basket and She Has Two Hundred Head (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
@@ -3114,11 +3114,10 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 4. **She Took It Out of Her Own Coat**: does the nest look soft, and does she look as if she's sitting in it?
 5. **There Were Only Nine of Us**: fly round with the lemmings. Do you find the camera and the edge of the turntable?
 6. **Who Does the Picture Belong To**: does it read as a camera, and is it smiling?
-7. **He Is Watching Your Eyebrows**: do you see a horse, and can you read the sum on the board?
-8. **Nobody Has Sung Back Yet**: fly out through the gaps in the rings. Do you find the other whales, far down?
-9. **That Was the Last One in the Basket**: do you see a pigeon, and do you find the note?
-10. **She Has Two Hundred Head**: can you tell the ant from the greenfly, and do the small ones on the stem read?
-11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+7. **Nobody Has Sung Back Yet**: fly out through the gaps in the rings. Do you find the other whales, far down?
+8. **That Was the Last One in the Basket**: do you see a pigeon, and do you find the note?
+9. **She Has Two Hundred Head**: can you tell the ant from the greenfly, and do the small ones on the stem read?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
 ## 🔴 It Has Seen You, You May as Well Go Home, That Is It Clean, Somebody Has to Keep the Road Clear, It Has Been Sat There Since Breakfast, She Is Coming Back for the Other Three, It Does Not Shut, It Is Not Meant To, Mind My Feet, and Those, and Those, It Likes Them Facing the Front, They Only Come for the Salt and It Did Ask You Nicely (2026-12-25)
 
