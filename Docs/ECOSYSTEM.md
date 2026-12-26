@@ -16590,6 +16590,21 @@ And ten more, from a thylacine to a moa on its egg:
 
 They ask for two creatures that make one shape when they meet, a flock that sleeps while it goes round, a chase that never ends, and a guide who comes out to meet you.
 
+And ten more, from a show pony to two tropicbirds:
+
+- **She Had Been Told It Was the Small One**: a show pony going over the core, which is a good deal bigger than was mentioned.
+- **It Left You a Stick**: a pack rat with both arms round the core, on its heap of things that used to be yours.
+- **It Can Do His Voice**: a bat coming down on a tiger moth, and the moth clicking back at it.
+- **It Is His Day Off**: a cart horse rolling on its back, with the core up between its feet.
+- **It Got Dressed for Something**: a red-lipped batfish from the front, and the core is what it's saying.
+- **He Does the Looking**: straight down on a burrow, with a shrimp that digs, a goby that keeps watch, and the core for the hole.
+- **He Is Only Tickling It**: a trout going over the core like a bridge, with two hands under it.
+- **It Used to Be a God**: an ibis with its head in a bin, and the core is the best thing in the bin.
+- **It Was Very Shy Before**: a ring of locusts, green and alone at one end and a crowd at the other.
+- **They Do This Bit Backwards**: two tropicbirds going round each other backwards, with their tails making the ring.
+
+They ask for a creature that pays for what it takes, two that share a house and each do half, one that turns into somebody else in a crowd, and a wind that a bird can stand in.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
