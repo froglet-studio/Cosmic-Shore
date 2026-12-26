@@ -2338,6 +2338,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 194. **Protoceratops, Hydrochoerus**: ride each in all four elements. Protoceratops in the Fauna Possession Lab: the frills keep clear of the shoulders as it walks. Hydrochoerus: a gap stays open between the two muzzles below the noses, seen from the side.
 195. **Crocuta, BullTerrier**: ride each in all four elements. Crocuta in the Fauna Possession Lab: the brush of a tail keeps clear of the hind legs as it lopes. BullTerrier: the level tail swings without crossing the prisms on the rump.
 196. **Dromedary, Pug**: ride each in all four elements. Dromedary in the Fauna Possession Lab: the neck keeps its curve and the long legs do not cross the sting as it paces. Pug: the curled tail stays a curl and clear of the rump.
+197. **Porker**: ride each in all four elements. Porker in the Fauna Possession Lab: the corkscrew tail stays a corkscrew as it wags, and the ears do not cross the face.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
