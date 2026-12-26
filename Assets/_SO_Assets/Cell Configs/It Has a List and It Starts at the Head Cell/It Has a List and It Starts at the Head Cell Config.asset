@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has a List and It Starts at the Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has a List and It Starts at the Head
+  Description: The first thing a body does is decide which end is which. Then a clock starts in it. In a chick it goes round every hour and a half, and every time it goes round a new block is cut off the end of a long soft rod, one on the left and one on the right, always in pairs, from the head down to the tail. There will be a rib on that one and not on that one. A mouse is cut sixty five times and a snake over three hundred, and all that is different is how fast the clock goes. Nobody has told the last ones yet what they are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a86fd2b03e269479482d3ad75dcb898, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8568f58f57dbf797298678538054a415, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 10430200
+    RestlessExitVolume: 10427000
+    FrenzyEnterVolume: 10477600
+    FrenzyExitVolume: 10468000

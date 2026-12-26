@@ -10,30 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: It Took a Little From Everybody and Never Came Back Navicula Time Flora Config Data
+  m_Name: It Has a List and It Starts at the Head CenturyPlant Time Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: 37db795e005fee0fe7343bda4f1c3298, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 74e8cc97ddd1d26220029230e7d0eb67, type: 3}
   SpawnProbability: 1
   InitialSpawnCount: 2
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 1
   MaxLivePopulation: 3
-  GrowthPerOffspring: 76
+  GrowthPerOffspring: 168
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 60
+  OffspringSpread: 127
   PreferredSites: 2
   Element: 4
   Variant:
     Enabled: 1
     PlantScale: 0.35
     HeartWorldScale: 2.834
-    LeafSize: {x: 2.6, y: 2.6, z: 1}
-    GrowPeriod: 0.3
+    LeafSize: {x: 0, y: 0, z: 0}
+    GrowPeriod: 2.5
     ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 220
+    MaxTotalSpawnedObjects: 489
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []
