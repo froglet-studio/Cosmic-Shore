@@ -2032,7 +2032,7 @@ Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Sel
 
 ## 🔴 They Come in the Night for the Salt, It Was Made to Look Like Wood, Nobody Wrote It Down, It Is Called That in the Book, He Has Wired Up the Cave and They Had to Lower the Road (2026-12-25)
 
-Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all six flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **They Come in the Night for the Salt** (elephants in a cave): do they read as elephants?
 2. **It Was Made to Look Like Wood** (a hall of stone ribs): fly down the middle and round the back of the pillars.
