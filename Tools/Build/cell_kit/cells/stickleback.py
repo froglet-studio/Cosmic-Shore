@@ -149,7 +149,7 @@ FLORA = [
     {"species": "Frogspawn", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "WaterHyacinth", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cattail", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Lotus", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
+    {"species": "Lotus", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Backswimmer", "Mass"), ("Copepod", "Charge"), ("Mayfly", "Time"), ("Tadpole", "Space"))]
