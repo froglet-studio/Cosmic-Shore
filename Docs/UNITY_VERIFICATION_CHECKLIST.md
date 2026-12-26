@@ -3007,6 +3007,189 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants that carry something round and full: LotusPod, PineCone, PussyWillow, BubbleCoral (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LotusPod**: do the seeds stand out of the flat tops, and do the pods read as open-topped cones from below?
+2. **PineCone**: do the cones read as open, with gaps between the scales, and does the smaller one hang clear of the bough?
+3. **PussyWillow**: do the paws read as soft and closed at a distance, or as cages up close?
+4. **BubbleCoral**: at about 800 prisms it is the heaviest of these. Does it grow without a hitch, and can the crystal still be reached between the blades?
+
+## 🔴 One plant each for a cave, a dune, open water and a forest: LionsMane, Hoodia, Sargassum, SpiralGinger (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LionsMane**: do the icicles read as hanging, and do they stop short of the ground?
+2. **Hoodia**: do the dishes read as whole flowers from in front, with no gaps at the rim?
+3. **Sargassum**: sow it in open space, not on a floor. Does it hold together with nothing under it?
+4. **SpiralGinger**: can you fly up inside the taller corkscrew without touching a leaf?
+
+## 🔴 Plants grown for what they carry: Nigella, OakSprig, Milkweed, BottleGourd (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Nigella**: do the balloons read as round and closed, and do the forked threads stay clear of them?
+2. **OakSprig**: do the three acorns hang clear of the bough and of the crystal, and do the leaves read as lobed?
+3. **Milkweed**: can you see into the open side of the pods, and do the parachutes read as leaving?
+4. **BottleGourd**: does the arch hold together from the ground to its far end, about 160 units, while it grows?
+
+## 🔴 Plants known by how they hold themselves: QuiverTree, SpiderPlant, Maidenhair, TurksCap (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **QuiverTree**: does its trunk stand on the ground beside the crystal, and do the eight stars of leaves read apart?
+2. **SpiderPlant**: do the five runners stay in one piece, and do the young ones clear the ground?
+3. **Maidenhair**: about 1,000 prisms, the heaviest of the four. Does a patch of three hold the frame rate, and do the flat hands read from below?
+4. **TurksCap**: do the petals read as rolled back, and do the stamens hang clear?
+
+## 🔴 Plants with one broad thing to show: FanPalm, ElephantEar, KangarooPaw, MushroomCoral (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FanPalm**: do the fans read as pleated, and do they shade the ground they stand over?
+2. **ElephantEar**: do the five leaves hang clear of each other, and can you fly behind one and hide?
+3. **KangarooPaw**: do the tubes read as a paw with claws, seen from in front?
+4. **MushroomCoral**: do its blades shimmer or alias when you fly past, since there are many thin ones side by side?
+
+## 🔴 Plants that look like something else: DollsEyes, BuddhasHand, OrganPipe, DevilsClaw (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DollsEyes**: does each berry read as an eye, with its dark spot, at a normal flying distance?
+2. **BuddhasHand**: do the fingers stay apart, and can you fly between them?
+3. **OrganPipe**: is there room to fly between the pipes, and is it not too heavy in Mass?
+4. **DevilsClaw**: do the two hooks of each pod nearly meet at the tips, and can you fly through the loop?
+
+## 🔴 Plants that hold something: NestFern, CandelabraTree, HoodLily, SeaGrapes (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NestFern**: can you drop into the vase and out again, and do the rippled edges read as ripples?
+2. **CandelabraTree**: is there room to fly down between the arms, and is the crystal easy to find among the roots?
+3. **HoodLily**: can you see the club inside the cup from the front?
+4. **SeaGrapes**: do the bunches read as round beads at a normal flying distance?
+
+## 🔴 Known by their outline: FanAloe, TortoisePlant, GhostOrchid, DutchmansPipe (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FanAloe**: does each hand of leaves stay in one flat plane, and can you fly between the hands?
+2. **TortoisePlant**: can you see the crystal through the cracks in the shell, and is there a way in to it from the top?
+3. **GhostOrchid**: do the wires hold the flowers up visibly, or do the flowers seem to float?
+4. **DutchmansPipe**: does the wide face sit on the end of its pipe with no gap?
+
+## 🔴 One odd idea each: Houseleek, Moonwort, Hydnora, ParachuteFlower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Houseleek**: is the crystal easy to see down inside the rosette, and do the three chicks sit on the ground rather than in it?
+2. **Moonwort**: from across a cell, do the fans still read as separate half-moons?
+3. **Hydnora**: can a small vessel pass between the lobes to the crystal, and do the bristles feel like a warning rather than a wall?
+4. **ParachuteFlower**: can you fly between the posts, under the umbrella, without touching the fringe?
+
+## 🔴 For a hand lens: Salvinia, Clubmoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Salvinia**: do the egg-beaters on its leaves read as open whisks, and does it look right floating with its roots hanging in the open?
+2. **Clubmoss**: do the runners lie along the ground rather than in it, and do the candelabras stand clear of one another?
+
+## 🔴 The forest floor made large: Liverwort, LadderLichen, NoddingMoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Liverwort**: can you fly under the umbrellas without touching a finger?
+2. **LadderLichen**: do the small goblets look as if they grow out of the rims, with no gap you notice?
+3. **NoddingMoss**: do the wires still read as thin lines from across a cell, or do the capsules seem to float?
+
+## 🔴 Three trees by their outline: Cedar, SausageTree, Spruce (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Cedar**: is there room to fly between two shelves?
+2. **SausageTree**: do the sausages hang clear of the trunk, and is there a way in between the roots to the crystal?
+3. **Spruce**: do the seven skirts read as separate tiers from across a cell?
+
+## 🔴 Two giants: StiltPalm, Hogweed (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StiltPalm**: can you fly in between two stilts to the crystal and out again?
+2. **Hogweed**: do the small umbrellas read apart from one another on the big one, from below and from the side?
+
+## 🔴 Three plants with an outline: Pitaya, SeaHolly, Birch (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Pitaya**: do the hanging stems clear the ground with their fruit on, and can you fly under the arch?
+2. **SeaHolly**: does each cone sit in a clear flat ruff, without the ruffs of two heads crossing?
+3. **Birch**: do the dark bands show on the trunks, and do the fine boughs hold up at a distance?
+
+## 🔴 Four odd-habit plants: Bottlebrush, Cannonball, LadySlipper, Bladderwrack (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Bottlebrush**: do the bristles read as round brushes, not as noise, when you fly past close?
+2. **Cannonball**: do the fruit hang clear of the trunk and of one another, with the crystal in plain sight?
+3. **LadySlipper**: can you see into the pouch from above, and do the two ribbons hang free of it?
+4. **Bladderwrack**: do the bubbles sit in pairs on the edges of the straps, and do the fronds fan apart?
+
+## 🔴 Four plants of the wood: InkCap, NestCup, Chilli, Chestnut (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **InkCap**: do the drips hang from the rim of the two old bells and stay joined to it?
+2. **NestCup**: can you see the eggs from above and from the side, and fly over a cup without touching its lip?
+3. **Chilli**: do the peppers hang clear of one another and of the ground?
+4. **Chestnut**: are the three burrs plain to see under the leaves, two of them split with nuts inside?
+
+## 🔴 Five garden plants: Hyacinth, Cabbage, CorkscrewHazel, MorningGlory, Coneflower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Hyacinth**: do the open stars stand apart from one another, with the stem seen between the rings?
+2. **Cabbage**: is the round heart plain to see above its open leaves, and does it sit on the ground, not in it?
+3. **CorkscrewHazel**: do the twigs read as springs, and do the catkins hang down?
+4. **MorningGlory**: does the coil stand up with nothing inside it, and can you see into the funnels?
+5. **Coneflower**: do the petals hang round the spiked dome without touching the stem?
+
+## 🔴 Three ancient plants: ScaleTree, Cooksonia, Dinomischus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ScaleTree**: do the diamonds tile the pole without gaps, and is the forked crown clear of it?
+2. **Cooksonia**: from above, is each tip an open cup with a lid, and can you fly between the forks?
+3. **Dinomischus**: do the outer blades lean out and the inner ones stand, so each head reads as a goblet?
+
+## 🔴 Four plants of wings, claws, fruit and spines: BatFlower, JadeVine, Pomegranate, BarrelCactus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BatFlower**: from in front, do the two wings stand up behind the bells, and do the whiskers fall in clean separate lines?
+2. **JadeVine**: sow it with up pointing down, off a bough. Do the claws hang in tiers with their tips turned back up?
+3. **Pomegranate**: find the split fruit. Can you see the rows of seeds inside it?
+4. **BarrelCactus**: from above, do the open flowers on its crown stand clear of the spines?
+
+## 🔴 Four plants for heights and ledges: Kapok, AngelTrumpet, BeadString, Cotton (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Kapok**: fly into a bay between two of its root walls. Is there room for a vessel, and can the crystal be reached there?
+2. **AngelTrumpet**: fly underneath and look up. Is each trumpet open, and do the five tails curl away from the lip?
+3. **BeadString**: sow it with up pointing down, off a ledge. Do the strings hang apart from each other instead of forming one block?
+4. **Cotton**: does each boll read as a round tuft, not a pile of boxes, from about 200 units?
+
+## 🔴 Four plants of ropes, bells, runners and stars: Amaranth, CrownImperial, Strawberry, Stapelia (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/rope_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Amaranth**: do the ropes hang clear of the floor, and can a pilot fly between them and the stem?
+3. **CrownImperial**: from a hundred units, do the bells hang apart, or close into one skirt?
+4. **Strawberry**: is the berry the first thing seen, and does the runner's small plant sit on the floor?
+5. **Stapelia**: seen from in front, is each flower a five-pointed star?
+
 ## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
@@ -4209,6 +4392,96 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
+
+## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, Go On, Touch It, I Will Swap You Two for It, Two Minutes, Both Sides, All Six at Once, Crack It and Shake It, Draw What You See, He Says He Did Not, Up Again Four Times, Has Anyone Got a Pen, Do You Take Milk, It Was Bigger Than Me, It Went In That Time, Rub It on Your Jumper, Last One in the Box, You Were Told Not To, Not a Squeak, Excuse Me, Sorry, Thank You, Is That Stiff Enough, Have You Cleaned the Ball, Shake for One Minute, Ask It Something Else, Jiggle the Handle, It Is the House, Suck Harder, Do Not Come In, Tick, Said the Ice, Say When, I Had It a Second Ago, Nearly a Point, How Do They Get the Stripes In, I Said, It Is Your Turn to Cook, It Has Not Gone In Straight, Hooray, I Suppose, That One Is for Hooves, Not a Star, Strictly, Somebody Walked Over It, Over the Top of Everest, It Was Raining, and She Had Gone, It Will Do Until Tonight, Everybody in the Library Looked Round, Leave It with Me, That Is Plenty, Thank You, Left Four, Right Seventeen, One More and I Am Getting Up, You Should Have Changed Down Before the Hill, It Walks, It Yaps, It Falls Over, There, That Is It, Hold It There, Is This On, One More Go, It Is Still Wet, They Were All at the Same School, Hold That End, and Do Not Let Go, Mind Your Knuckles, Who Used the Last One, It Is Not Drying, It Is Growing, It Always Makes That Noise, Do Not Open That Door, Just a Small One, They Were Eggs When I Bought Them, It Came in a Much Bigger Box, Nobody Remembers Who Suggested It, and new lives for 74 small-world cells
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Stir**: fly in at the door against the stream and weave between the whips. Is there room between them at speed, and can you find a pore wide enough to leave by?
+2. **Two Million a Second**: fly round the ring of young cells from the pale ones to the red discs, then out through the wall of the gold vessel. Do they read as one cell growing up?
+3. **Everybody Face This Way**: go in at the notch and climb the sheets of rods the way they turn, then look back from behind. Can you read the figure 4, and does the twist show?
+4. **Nine Months, Meals Included**: ride the groove between the pipes round the core and come out among the twigs. Is the groove easy to hold?
+5. **It Saw You Coming**: fly down a funnel of the cut eye, follow the wires to the core and leave by the other eye. From the front, does it read as a fly's face?
+6. **Hold Still, It Likes You**: ride a gold line from one end to the other, then come down between the spikes. Is there room to land among them?
+7. **That Was Meant to Be Straight**: go in where the pencil has lost two of its sides, down past the core to the point, and out along the line. Does it read as a pencil at once?
+8. **And Behind Your Ears**: go in between the tails, round the grease and out again. Is there room between the tails at speed?
+9. **Nobody Decided This**: go in past the sleeping cub, turn round and look at the coat on the walls. Do you see spots at one end, stripes in the middle and a net at the other?
+10. **Just a Sharp Scratch**: come down through the skin with the needles and follow the vessel round the core. Does she read as a mosquito from in front?
+11. **Is This Thing On**: look down on it from above, then go through the gap between the two gold bands. Is there room at speed?
+12. **It Was the Cat**: fly at its face, go up between the hairs and round the big back legs. Does it read as a flea?
+13. **Leave It as You Found It**: go from the house to the arms along the parcels. Is it clear that something is being packed and taken away?
+14. **It Started as a Nuisance**: go in over the steps, count the coats down to the core, and come out between the gold towers.
+15. **I Was Never Here**: follow the line where the open flowers of colour turn into dots. Does it look like a wave going across a skin?
+16. **Everybody on the Left, Pull**: look straight up the middle, then fly between two pipes. Is there room past the gold hands at speed?
+17. **There Was Only One on Sunday**: come up from under it between the roots, and out through the open water.
+18. **It Must Be Round Here Somewhere**: fly out along a finger to its tip, then follow the cable home behind the core. Does it read as a hand feeling its way?
+19. **Three Short, One Long**: count the lit flowers, then fly along the edge between the lit ones and the dark ones. Is the difference clear at speed?
+20. **One Per Cent**: fly in between two of the empty shelves, then through the sieve to the crowded side. Is there room between the shelves?
+21. **There Is Not Much in It**: come in at the mouth end and go out between two blades. Is there room, and does it read as a gill?
+22. **Are You Still There**: fly in along the glass threads, past the end of each coat, to the far side. Can you follow the beats of light in the threads?
+23. **Is It Still There**: come up through the ice ferns to the hole and out to the snow. Does it read as a frosted window from the first view?
+24. **It Still Says Mum**: read the word from the front, then fly round the heart from one cell to the next and up to the needle.
+25. **Go On, Touch It**: find the finger on the glass and follow the bright thread to it. Is it clear that the finger has called it?
+26. **I Will Swap You Two for It**: ride one of the twisted sheets right round the core. Do the bubbles get in the way?
+27. **Two Minutes, Both Sides**: fly low through the little town, then up between two bristles. Is there room at speed?
+28. **All Six at Once**: fly down the inside of a loop and slip through the place where the string stands still. Can you tell which string has how many loops?
+29. **Crack It and Shake It**: go in through the end, ride one curl, and come out of the open side. Do the curls read as two liquids meeting?
+30. **Draw What You See**: fly along inside one row of rooms from dot to dot, then out through the bubble. Does it look like onion skin under a school microscope?
+31. **He Says He Did Not**: go in between two ribs and find the key, the three coins and the car. Can you get out by the throat?
+32. **Up Again Four Times**: come in where it has split and count the coats. Can you fly between two of them?
+33. **Has Anyone Got a Pen**: come down one of the ink channels, over the ball and out along the line it has written.
+34. **Do You Take Milk**: go in at the front, round the leaves, out through the mesh and down a rope of colour. Are the holes in the mesh wide enough?
+35. **It Was Bigger Than Me**: go round with the threads and into the cloud on the stick. Does it read as candy floss being spun?
+36. **It Went In That Time**: fly along the thread, let it open round you, and go through the eye. Which hairs go through and which fold back?
+37. **Rub It on Your Jumper**: fly up through the hair from the roots, round the balloon and past the knot. Is there room between the hairs?
+38. **Last One in the Box**: come down the stick, round the head inside the flame, and out along the strip. Does it read as a match being struck?
+39. **You Were Told Not To**: go in where the cover is off, past the loose ends, and lie along one of the threads. Is it clear that the curls have just sprung out?
+40. **Not a Squeak**: go round between one ball and the next, then over the cage. Do the balls look round enough close to?
+41. **Excuse Me, Sorry, Thank You**: go in under the rim and round with the wheels. Is there room between the hammers and the dome?
+42. **Is That Stiff Enough**: go out between two wires of the whisk, through the bubbles, and up a peak.
+43. **Have You Cleaned the Ball**: find the two rollers and the wheel with slots in it. Does it read as an old computer mouse?
+44. **Shake for One Minute**: come round with the paint, find the straw, go up it and out of the nozzle.
+45. **Ask It Something Else**: go in by the window past the bubble and right round the thing with twenty faces.
+46. **Jiggle the Handle**: follow the chain from the handle down to the flap, then come up through the water. Does it read as a cistern?
+47. **It Is the House**: fly down the tube and through both black lines. Does it look as if it is not quite level?
+48. **Suck Harder**: find the pearl that is stuck in the straw, then go down past it and out among the others. Is it clear that it is a straw?
+49. **Do Not Come In**: ride one of the coloured swirls in to the core. Do the bubbles and the crumbs get in the way?
+50. **Tick, Said the Ice**: go in by the crack, past the core, and out under the slice of lemon. Does it read as an ice cube?
+51. **Say When**: start among the peppercorns, go round between the teeth and come out as dust. Is there room between the cone and the ring?
+52. **I Had It a Second Ago**: fly in under the piece that is lifting, where the glue is in ropes, then follow the torn strip over the top.
+53. **Nearly a Point**: go down between the frills of the shaving, all the way round, then up along the blade. Does it read as a pencil being sharpened?
+54. **How Do They Get the Stripes In**: pick one stripe and follow it from the nozzle to the end. Can you keep to it?
+55. **I Said, It Is Your Turn to Cook**: go in through the fan, past the core, through the hot wire and out into the hair.
+56. **It Has Not Gone In Straight**: go down inside the coil to its point, then out through the cork. Are the little rooms in the cork easy to see?
+57. **Hooray, I Suppose**: fly along the stripes from the mouthpiece into the roll. Do the curled streamers get in the way?
+58. **That One Is for Hooves**: fly between the blades from one to the next, all the way round. Is it clear which tool is which?
+59. **Not a Star, Strictly**: go in by the slice that is missing, past the small rooms to the core, then out over the beach. Does it read as a grain of star sand?
+60. **Somebody Walked Over It**: start beside the core, climb up along the big hair and come out over the skin. Can you see that the muscle is pulling?
+61. **Over the Top of Everest**: go in through a bag at one end, along a pipe and out of the other end. Is there room inside a pipe?
+62. **It Was Raining, and She Had Gone**: fly along the row from one end to the other through all the doors. Do the tongues look as if they are shaking?
+63. **It Will Do Until Tonight**: go round inside the coil, then along the cloth to where it is torn. Does it read as a safety pin at once?
+64. **Everybody in the Library Looked Round**: go in where the two halves are open and fly down to where they are still holding.
+65. **Leave It with Me**: come in from a corner between two of the walls, as the blood does. Is there room to turn at the core?
+66. **That Is Plenty, Thank You**: follow the honey down from the dipper and round the coils. Do the bees read as bees?
+67. **Left Four, Right Seventeen**: go through the three notches that line up, then look for the fourth. Can you tell that the arm is waiting to fall?
+68. **One More and I Am Getting Up**: go up past the drop into the tap, find the washer, then come down to the splash. Does it read as a dripping tap?
+69. **You Should Have Changed Down Before the Hill**: follow the chain round until it climbs from one cog to the next, then find the two small wheels.
+70. **It Walks, It Yaps, It Falls Over**: go in between the two magnets, round the turning part and out by the brushes. Is it clear that it is a motor?
+71. **There, That Is It, Hold It There**: follow the bubbles down to the hole, then go right round inside the ring of the tube.
+72. **Is This On**: come in through the net from the front, then go behind to the coil and the magnet.
+73. **One More Go, It Is Still Wet**: go round with the leaves, then out of a slot with the water. Does it look as if it is spinning?
+74. **They Were All at the Same School**: fly along between two fish, turn at the wall, and go up under the lid. Do they read as fish?
+75. **Hold That End, and Do Not Let Go**: follow the tape round from the inside and out along it to the hook.
+76. **Mind Your Knuckles**: go up the middle from the heap to the handle, between the curls. Do the walls read as a grater?
+77. **Who Used the Last One**: go under the whole row from the spring end, out past the blade, and find the one that has been used.
+78. **It Is Not Drying, It Is Growing**: fly in between two grains, where the needles from both sides meet. Is there room to get through?
+79. **It Always Makes That Noise**: weave between the brushes round the core, then look into one of the round rooms.
+80. **Do Not Open That Door**: follow the light from the small picture, round the core, to the big one. Can you see that it is a cat, and that it has turned over?
+81. **Just a Small One**: go in where the scoop has gone and up the cliff through all the layers. Can you tell them apart?
+82. **They Were Eggs When I Bought Them**: weave along the bottom between the hills to the two with their hats on. Do they read as chicks?
+83. **It Came in a Much Bigger Box**: fly along inside one of the waves from end to end. Is there room, and does it read as cardboard?
+84. **Nobody Remembers Who Suggested It**: fly into the wide end of one of the nets, round the whip and out between two rods.
+85. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
 
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 

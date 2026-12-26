@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Your Knuckles Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Your Knuckles
+  Description: It has got four sides, and people use one. This is the side for cheese. That one is for nutmeg, and it bites. That one is for slices. Nobody has ever been able to tell you what the fourth one is for, and it has been in the family for sixty years. The core is up the middle, in the dry, with the snow coming down. It goes scrape, and all along one wall a row of little mouths each say one thing, and it is cheese. The curls let go and drop, and they have not finished uncurling. Fly up between them. There is only a small bit of the block left now. That is always when it happens. Somebody always says it, too, and it is always a second late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f379fa8c11734684684c805c8fcf2e85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c30c712d039668e0c22571ba155c7f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 50824200
+    RestlessExitVolume: 50821000
+    FrenzyEnterVolume: 50872600
+    FrenzyExitVolume: 50863000

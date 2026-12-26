@@ -261,10 +261,14 @@ def check(keys=None):
 
 
 def write(keys=None):
-    """Author the library. `keys`: search again for these cells only and keep the others' starts."""
+    """Author the library. `keys`: search again for these cells only and keep the others' starts. A waiting cell that is not
+    among them is left out: it is not in the library, and the search for its starts was thrown away (five minutes for 754)."""
     old = read_library()
+    waits = set(cell.waiting.folders()) - set(keys) if keys is not None else ()
     rows, found = [], {}
     for m, layout in layouts():
+        if m.KEY in waits:
+            continue
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
         found[m.KEY] = ring if ring and len(ring) == PILOTS else None
         rows.append((m, layout))
