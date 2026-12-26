@@ -430,6 +430,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "cardinalis": ("a northern cardinal", ["cardinal"], ["blue jay", "jay", "waxwing", "titmouse"]),
  "attacus": ("an Atlas moth", ["atlas moth", "attacus"], ["cecropia", "hercules moth", "silk moth", "saturniid"]),
  "sphyraena": ("a barracuda", ["barracuda", "sphyraena"], ["pike", "needlefish", "wahoo", "gar"]),
+ "pandinus": ("an emperor scorpion", ["emperor scorpion", "pandinus"], ["scorpion", "whip scorpion", "vinegaroon", "pseudoscorpion"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
