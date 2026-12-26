@@ -220,7 +220,7 @@ SHOTS = {
     "between": look(at(4.2, 852, 0.10), at(4.7, 850, -0.06), 108, at(4.2, 1, 0)),
     "village": look(at(2.45, 640, 0.0), at(3.3, 560, 0.0), 104, at(2.7, 1, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Ring", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Vault", "membrane": "Carillon", "cytoplasm": ("Ring", "layers"), "sky": "Hearth"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

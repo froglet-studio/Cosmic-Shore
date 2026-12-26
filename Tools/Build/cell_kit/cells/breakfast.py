@@ -396,7 +396,7 @@ SHOTS = {
     "juice": by(6, 120, 430, 290, 190),
     "berries": by(7, 120, 340, 260, 90),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Feast", "membrane": "Stitches", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

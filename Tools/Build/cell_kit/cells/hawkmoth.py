@@ -16,7 +16,7 @@ KEY = "hawkmoth"
 SEED = 1168
 NAME = "People Keep Saying Hummingbird"
 DESCRIPTION = "It beats its wings eighty times a second, so that there seem to be a good many of them, and it stands perfectly still in the air behind a tongue as long as it is. It has a hundred flowers to do before dark. People come up and say look, a hummingbird, and it has never once had the time to put them right. Follow the tongue from its face to the core, go out between the petals, and come back through the wings."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Pappus", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Moths", "membrane": "Foam", "cytoplasm": ("Pappus", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living hawk moth at a night flower",
     "today": "a moth sits down to eat",

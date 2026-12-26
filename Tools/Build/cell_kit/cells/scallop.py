@@ -16,7 +16,7 @@ KEY = "scallop"
 SEED = 1101
 NAME = "It Has Two Hundred Eyes and No Head"
 DESCRIPTION = "All along the edge of each half there is a row of small bright eyes, and every one of them has a mirror at the back like a telescope. There is no head for them to belong to. When enough of them have seen a starfish it claps its shell shut and shoots off backwards like a set of false teeth. The core is in the door. Fly along the row of eyes and see how many look round."
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scallops", "membrane": "Shoal", "cytoplasm": ("Seabed", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living scallop getting up to leave, and the starfish that is the reason",
     "today": "a creature sees with its head",

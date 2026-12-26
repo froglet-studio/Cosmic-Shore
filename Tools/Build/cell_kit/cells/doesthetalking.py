@@ -241,7 +241,7 @@ SHOTS = {
     "pillow": eye(X * 200 + Z * 940 + UP * 40, at(-0.06, 2.40) * 880, UP, 94),
     "locks": eye(X * 640 + Z * 40 + UP * 60, X * 260 - Z * 900 + UP * 100, UP, 112),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Masks", "membrane": "Wicker", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

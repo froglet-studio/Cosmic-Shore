@@ -101,7 +101,7 @@ SHOTS = {
     "over": {"pos": (D0 * 1110 + U0 * 440).tolist(), "target": (D0 * 900 - U0 * 300).tolist(), "fov": 76},
     "floor": {"pos": (W.unit(D0 + U0) * 560).tolist(), "target": (W.unit(D0 + V0 * .4) * 690).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Fronds", "cytoplasm": ("Barb", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Brollies", "cytoplasm": ("Barb", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 26, "cap": 38, "sites": W.BED, "scale": 1.7},
     {"species": "Saxifrage", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.7},

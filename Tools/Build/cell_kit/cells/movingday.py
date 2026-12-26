@@ -398,7 +398,7 @@ SHOTS = {
     "bath": look(ROOMS[3] * 740 + X * 190, ROOMS[3] * 500, 102, ROOMS[3]),
     "far": look(-Z * 760 - X * 480 + Y * 560, Z * 0, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Village", "membrane": "Wicker", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

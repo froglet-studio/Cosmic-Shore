@@ -315,7 +315,7 @@ SHOTS = {
     "ship": look(W.unit(HOLLOW[0][0] - HOLLOW[4][0] * 0.0 + Y * 0.2 - X * 0.9) * 800, W.unit(HOLLOW[0][0] - X * 0.4) * 620, 104, Y),
     "far": look(eye(3.3, 960, -420), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Village", "membrane": "Mudflat", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

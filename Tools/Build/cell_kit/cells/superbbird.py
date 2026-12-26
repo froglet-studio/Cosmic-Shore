@@ -16,7 +16,7 @@ KEY = "superbbird"
 SEED = 1087
 NAME = "There Was a Bird Here a Minute Ago"
 DESCRIPTION = "He is a small black bird. He clicks twice, throws a cape up over his head, and turns into a smile. It is a wide blue smile on a black oval, with two eyes over it, and it goes snap, snap, snap round the lady in a half circle, bouncing. She has a look at it. The core is where its nose would be. Fly along the smile from one corner to the other."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Feather", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Feather", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living bird of paradise and the log that he keeps clean",
     "today": "a creature has the shape that it has",

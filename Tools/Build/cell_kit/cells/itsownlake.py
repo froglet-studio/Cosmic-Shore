@@ -370,7 +370,7 @@ SHOTS = {
     "trail": look(spot(-3.3, 0.0, 640), spot(-2.3, 0.0, 490), 104, spot(-2.8)),
     "far": look(-S1 * 900 + UP * 420 - S2 * 640, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -246,7 +246,7 @@ SHOTS = {
     "back": eye(W.unit(-HEAD + 0.45 * AX) * 1165, HEAD * -200, 104, AX),
     "hoops": eye(W.unit(-HEAD * 0.6 - AX * 0.75 + GO * 0.2) * 1150, AX * -180, 104, GO),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Grain", "clumps"), "sky": "Spiral"}
+PARTS = {"nucleus": "Caps", "membrane": "Roots", "cytoplasm": ("Toadwood", "clumps"), "sky": "Spiral"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

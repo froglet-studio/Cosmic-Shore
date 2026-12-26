@@ -16,7 +16,7 @@ KEY = "dimetrodon"
 SEED = 1098
 NAME = "It Will Be Ready in a Minute"
 DESCRIPTION = "It woke up stiff. So it has climbed on to its rock, turned its side to the sun and put up its sail, which is as high as a door and full of blood, and it is waiting to be warm enough to be dangerous. The core is the sun. Everybody else is getting an early start. Fly up one of the spines and along the top of the sail, and be gone before it blinks."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Cilia", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living dimetrodon and the swamp it woke up in",
     "today": "a creature is as quick at one time as at another",

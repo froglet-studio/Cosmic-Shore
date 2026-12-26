@@ -292,7 +292,7 @@ SHOTS = {
     "hall": look(W.unit(np.cross(TALL, OTHER)) * 760 + TALL * 330, W.unit(np.cross(TALL, OTHER)) * 560, 104, TALL),
     "far": look(-TALL * 200 + Y * 1000 + X * 300, TALL * 120, 108, TALL),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Village", "membrane": "Bunting", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

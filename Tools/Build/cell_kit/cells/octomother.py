@@ -16,7 +16,7 @@ KEY = "octomother"
 SEED = 1202
 NAME = "She Will Not Be Going Out Again"
 DESCRIPTION = "She found a hole, and pulled the stones in after her, and hung them up one string at a time, like wisteria. That was in the spring. Since then she has blown clean water over them, and stroked them, and pushed away everybody who came to the door, and she has not once gone out for dinner. If you go near enough you can see that there are eyes in them now. It will be this week. Come in at the door, along an arm, round behind the core between the strings, and up past her eye, and do not knock anything."
-PARTS = {"nucleus": "SeedHead", "membrane": "Strata", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Clutch", "membrane": "Strata", "cytoplasm": ("Hatchery", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living octopus and the eggs she is minding",
     "today": "a creature looks after itself first",

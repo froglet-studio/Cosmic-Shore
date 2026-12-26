@@ -316,7 +316,7 @@ SHOTS = {
     "tower": tower_shot(3, 420, 760, 740),
     "well": {**tower_shot(0, 6, 930, 500, 96), "up": W.tangent_pair(SPOTS[0])[1].tolist()},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Contours", "cytoplasm": ("Petal", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Village", "membrane": "Contours", "cytoplasm": ("Petal", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

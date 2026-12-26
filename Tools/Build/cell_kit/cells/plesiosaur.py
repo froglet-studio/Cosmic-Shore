@@ -16,7 +16,7 @@ KEY = "plesiosaur"
 SEED = 1052
 NAME = "Nobody Got a Clear Picture"
 DESCRIPTION = "Half of this animal is neck. It rows itself along with four paddles, low down in the green water, and the head comes round the top of the core some time later to see what the rest of it is doing. Follow the neck from the shoulders up and over to the small face at the end, then come back between the paddles."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bones", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living plesiosaur, and the ammonites that it cracks open",
     "today": "a creature's head and its body are always in the same place",

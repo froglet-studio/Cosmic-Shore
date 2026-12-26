@@ -134,7 +134,7 @@ SHOTS = {
     "hall": eye(_a * 640 - _b * 170 + _s * 40, _b * 700 + _s * 60, 94),
     "up": eye(_a * 530 + _s * 120, _a * 1100 - _s * 60, 92),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Downpour", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.5},
     {"species": "Lotus", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},

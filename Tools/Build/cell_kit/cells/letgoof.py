@@ -211,7 +211,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 20, -Z * 900 + UP * 160, UP, 112),
     "duck": eye(Z * 760 - UP * 760, -UP * 720, UP, 76),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Ring", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Balloons", "membrane": "Foam", "cytoplasm": ("Fairground", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

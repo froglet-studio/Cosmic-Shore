@@ -226,7 +226,7 @@ SHOTS = {
     "stern": {"pos": P(-880, 420, 600).tolist(), "target": P(0, 0, 0).tolist(), "fov": 112},
     "sail": {"pos": P(420, 330, -1000).tolist(), "target": P(0, 0, 0).tolist(), "fov": 112},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Rigging", "cytoplasm": ("Boat", "layers"), "sky": "Frost"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Rigging", "cytoplasm": ("Boat", "layers"), "sky": "Frost"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -16,7 +16,7 @@ KEY = "opossum"
 SEED = 971
 NAME = "Has Everybody Got a Seat"
 DESCRIPTION = "An opossum carries the whole family on her back until they start falling off. There are nine of them up there, and the bough is not wide. Her tail is as good as a hand, and she has put it round the core so that she does not lose that as well. Fly along the bough under her chin, over the top past all nine, and down the tail in a spiral."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Roots", "cytoplasm": ("Tracks", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living opossum and her nine young",
     "today": "a creature moves by itself, and its young find their own way",

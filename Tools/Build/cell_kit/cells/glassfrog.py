@@ -16,7 +16,7 @@ KEY = "glassfrog"
 SEED = 883
 NAME = "You Can See His Supper"
 DESCRIPTION = "A glass frog is green on top and clear underneath, and he is sitting on a leaf with the light on. The core is what he has inside, and you can see all of it. The eggs beside him are his, and he will be up all night with them. Fly in between the ribs and round the core, out by the elbow, then along the leaf from toe to toe."
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Ring", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Reedbed", "even"), "sky": "Lattice"}
 ORIGIN = {
     "maker": "a living glass frog, a leaf and a night with no wind",
     "today": "nothing shows from outside what a creature has eaten",

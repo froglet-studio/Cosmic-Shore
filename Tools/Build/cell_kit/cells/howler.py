@@ -16,7 +16,7 @@ KEY = "howler"
 SEED = 1200
 NAME = "He Is Only Saying Good Morning"
 DESCRIPTION = "He does this at sunrise, and he does it before he has got up. Everybody within three miles knows that he is there, and then somebody in the next valley says that they are there too. By breakfast it has all been settled and nobody has had to hit anybody. The noise is made in his throat, in a hollow bone, and his beard stands out all round it. Come up through the beard to the core, in under his chin, past the teeth, over his head and down his tail to the bough it is holding."
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Moon", "membrane": "Cilia", "cytoplasm": ("Tracks", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living howler monkey in the top of a tree",
     "today": "a loud creature is an angry one",

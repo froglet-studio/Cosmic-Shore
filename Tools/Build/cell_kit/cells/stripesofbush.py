@@ -281,7 +281,7 @@ SHOTS = {
     "goats": look(-X * 610 - Y * 260 + Z * 160, -X * 470 - Y * 330 + Z * 60, 104, -X),
     "far": look(-X * 860 + Y * 480 + Z * 420, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

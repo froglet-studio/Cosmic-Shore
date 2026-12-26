@@ -15,7 +15,7 @@ KEY = "vulture"
 SEED = 571
 NAME = "No Hurry on My Account"
 DESCRIPTION = "A vulture has settled in a dead tree right behind the core, and is leaning over to see how it is getting on. The core is perfectly well. The vulture has said that it can wait. Fly up inside the cloak of its wings, out over the collar, and along the bare neck to the end of its bill."
-PARTS = {"nucleus": "DesertRose", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living vulture, and a tree that ran out of water",
     "today": "a creature that eats the dead comes when something has died",

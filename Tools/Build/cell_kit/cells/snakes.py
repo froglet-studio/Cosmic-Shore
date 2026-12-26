@@ -192,7 +192,7 @@ SHOTS = {
     "body": by(2, -120, 420, 130, -260, 92),
     "board": by(3, -150, 330, -120, -700, 96),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Knot", "membrane": "Dominoes", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.5},

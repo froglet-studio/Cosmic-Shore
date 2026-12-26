@@ -16,7 +16,7 @@ KEY = "giraffeweevil"
 SEED = 1185
 NAME = "He Has Brought His Own Crane"
 DESCRIPTION = "It is a very small red beetle with the neck of something else. The neck goes up, and there is a hinge, and it goes along, and right at the end is the head, wondering how it got there. It is for rolling up leaves. You bite here, and fold there, and lean on it, and walk along, and you go on until you have a parcel, and there is one egg in it. Fly up the neck, over the hinge, along to the head, and down into the roll where the core is."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Cranes", "cytoplasm": ("Spore", "clumps"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living giraffe weevil and the leaf it is rolling",
     "today": "a neck is as long as it needs to be to reach the ground",

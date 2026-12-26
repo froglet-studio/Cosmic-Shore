@@ -273,7 +273,7 @@ SHOTS = {
     "arc": eye([-520, -330, -940], [120, -470, -480], 96),
     "sea": eye([150, -520, 60], [-330, -585, 800], 84),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Drop", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Orrery", "membrane": "Constellation", "cytoplasm": ("Drop", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "lacewing"
 SEED = 947
 NAME = "So They Cannot Eat Each Other"
 DESCRIPTION = "A lacewing puts every egg on the end of its own thread. The first one to hatch is always hungry, and this way it cannot get at the others. She has done the bottom half of the core and is still going. Fly up the ridge of her back between the wings, then down underneath, in and out among the eggs, without touching any."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Veins", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living lacewing and her eggs",
     "today": "a creature leaves its young where they fall",

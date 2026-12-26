@@ -183,7 +183,7 @@ SHOTS = {
     "far": look(X * 960 + Y * 420, -X * 200, 96, Y),
     "cake": look(Y * 760 + Z * 400, Y * 420, 90, Z),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "clumps"), "sky": "Spiral"}
+PARTS = {"nucleus": "Masks", "membrane": "Wicker", "cytoplasm": ("Petal", "clumps"), "sky": "Spiral"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "chiton"
 SEED = 1177
 NAME = "The Eyes Are Made of Stone"
 DESCRIPTION = "It has eight plates, one after another, and a skirt of scales all the way round, and it lived on one rock and scraped it. Then somebody picked it up. It has no head to speak of, but there are hundreds of eyes in its back, set right into the shell, and every one is a little stone that it made itself. They can see you about as well as you can see through a pebble. Go in where it has not quite closed, round under the plates, and out again along the skirt."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Scallops", "membrane": "Foam", "cytoplasm": ("Seabed", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living chiton, just off its rock",
     "today": "eyes are soft, and there are two of them",

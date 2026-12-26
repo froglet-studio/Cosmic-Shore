@@ -200,7 +200,7 @@ SHOTS = {
     "tips": eye((-560, -420, 620), (80, 120, 120), 104),
     "outside": eye((620, 980, -60), (-420, 900, 160), 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Mudflat", "cytoplasm": ("Grain", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Caps", "membrane": "Mudflat", "cytoplasm": ("Toadwood", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Space", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

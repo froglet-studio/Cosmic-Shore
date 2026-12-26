@@ -34,9 +34,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW  # noqa: E402
 
-MB.MEMBRANES.update(WL.WALLS)
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -61,6 +61,71 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Fly": "flies",
+    "Eggshell": "broken halves of eggshell",
+    "Tooth": "sharks' teeth, point first",
+    "Fishbone": "fish bones, head to tail",
+    "Toadcap": "small toadstools",
+    "Ladybird": "ladybirds with their wing cases up",
+    "Dragonfly": "dragonflies",
+    "Trio": "water molecules, one large ball and two small",
+    "Umbrella": "open umbrellas",
+    "Envelope": "letters in envelopes",
+    "Balloon": "balloons on strings",
+    "Teacup": "teacups",
+    "Paw": "paw prints",
+    "Scallop": "scallop shells",
+    "Cobweb": "down, and now and then a fly",
+    "Hatchery": "feathers and eggshell",
+    "Feeding": "fish bones and teeth",
+    "Quayside": "rain and fish bones",
+    "Toadwood": "spores and toadstools",
+    "Lawn": "sprigs and ladybirds",
+    "Reedbed": "drops and dragonflies",
+    "Solution": "bubbles and water molecules",
+    "Downpour": "rain and umbrellas",
+    "Mailroom": "confetti and letters",
+    "Fairground": "confetti and balloons",
+    "Teatime": "petals and teacups",
+    "Tracks": "dust and paw prints",
+    "Seabed": "sand grains and scallops",
+    "Clutch": "a clutch of speckled eggs, points inward",
+    "Moon": "a small moon's crater rims, open between",
+    "Coral": "staghorn coral forking outward",
+    "Bones": "long bones crossed, a spine wound round them",
+    "Web": "orb webs across a frame of twigs, a spider or two",
+    "Scallops": "scallop shells standing out like a grotto's roof",
+    "Tuft": "tufts of bent grass, a few in flower",
+    "Acorns": "acorns in their cups, on twigs with oak leaves",
+    "Plumes": "plumes with barbed vanes, all lying one way",
+    "Cactus": "round cacti, ribbed and spined, a few in flower",
+    "Jaws": "two round jaws of teeth facing one another",
+    "Molecule": "a folded molecule, balls on sticks",
+    "Caps": "toadstools with their feet together",
+    "Jellies": "jellyfish drifting round on three levels",
+    "Lamp": "the lens out of a lighthouse, going round",
+    "Village": "houses, steeples and lanes, right round the ball",
+    "Waterwheel": "a waterwheel turning between its trestles",
+    "Flotilla": "three fleets sailing past each other",
+    "Feast": "six places laid, a glass at every corner",
+    "Icebloom": "snow crystals edge to edge, no two alike",
+    "Ziggurat": "six step pyramids back to back",
+    "Vault": "the ribs and rose windows of a round church",
+    "Railway": "three round railways with a train on each",
+    "Balloons": "hot air balloons, all let go at once",
+    "Pomegranate": "a pomegranate torn open on its seeds",
+    "Masks": "six faces in six moods",
+    "Pendulums": "rows of pendulums, each a little faster than the last",
+    "Weathercocks": "weathercocks swinging to one wind",
+    "Sunflowers": "sunflowers turning to a sun that goes round them",
+    "Watchers": "pairs of eyes, following something behind you",
+    "Compasses": "compasses hunting for a north that wanders",
+    "Brollies": "umbrellas from above, being twirled",
+    "Carillon": "bells rung in rounds",
+    "Mobiles": "hanging mobiles, arms under arms",
+    "Dominoes": "rows of dominoes going down and getting up",
+    "Kites": "kites leaning on one wind",
+    "Cranes": "tower cranes slewing over a town",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -642,7 +707,8 @@ def wearers():
 
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
-QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
+QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes",
+         "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
          "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}

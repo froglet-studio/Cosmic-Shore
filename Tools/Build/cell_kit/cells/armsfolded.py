@@ -167,7 +167,7 @@ SHOTS = {
     "side": eye([-1010, 160, -480], [0, -60, -230], 92),
     "belly": eye([190, -700, -830], [0, -640, 20], 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Feast", "membrane": "Beads", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

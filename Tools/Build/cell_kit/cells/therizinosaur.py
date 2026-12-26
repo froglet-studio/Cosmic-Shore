@@ -16,7 +16,7 @@ KEY = "therizinosaur"
 SEED = 1152
 NAME = "It Is a Vegetarian"
 DESCRIPTION = "When they dug up the claws, and only the claws, they were very worried. Each is as long as a person, and curved, and there are six. They drew it in the dark, with its mouth open. Then they found some more of it. It had a small head, and a large stomach, and little teeth for leaves, and the claws were for pulling the branch down. It is reaching for some now. It has not noticed that the core is in the way. Go in between any two claws, round the core, out under its arm, and up the neck."
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bones", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living therizinosaur in a ginkgo wood",
     "today": "claws are for catching what runs away",

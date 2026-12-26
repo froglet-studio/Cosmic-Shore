@@ -353,7 +353,7 @@ SHOTS = {
     "inside": look(spot(math.tau * 2 / 12)[0] * 600 + UP * 30, spot(math.tau * 2 / 12)[0] * 800, 92, UP),
     "far": look(-UP * 700 - E1 * 780 + E2 * 260, UP * 0, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Hush"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -16,7 +16,7 @@ KEY = "urchinlantern"
 SEED = 1079
 NAME = "Somebody Has to Eat the Rock"
 DESCRIPTION = "Turn a sea urchin over and there is a mouth, and in the mouth is a machine with forty bones and sixty muscles in it, for working five teeth. The teeth never stop growing. It is as well, because what it does with them is eat rock. They have closed on the core. Go in between two of the jaws, once round inside, and out where the points meet."
-PARTS = {"nucleus": "Knot", "membrane": "Cilia", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Cilia", "cytoplasm": ("Feeding", "layers"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living sea urchin, and the hollow in the rock that it has eaten to live in",
     "today": "what is hard stays where it is",

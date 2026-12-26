@@ -16,7 +16,7 @@ KEY = "shrike"
 SEED = 1140
 NAME = "It Has Not Got a Fridge"
 DESCRIPTION = "It is a songbird, and sings quite well. It has the bill for the other sort of work and not the feet, so it cannot hold a thing down to carve it. It takes it to a thorn bush. There are beetles up already, and a grasshopper from Tuesday, all hung in rows. It has found somewhere to put the core and is looking about for who might have seen. Fly round inside the thorns, past the beetles, and up behind its mask."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Barb", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Web", "membrane": "Foam", "cytoplasm": ("Barb", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living shrike in a blackthorn hedge",
     "today": "a creature eats what it catches, where it catches it",

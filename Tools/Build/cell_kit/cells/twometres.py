@@ -195,7 +195,7 @@ SHOTS = {
     "reading": eye(near(0.462, 30), near(0.510), 96),
     "spools": eye(near(0.80) * 1.38 - UP * 60, near(0.83), 92),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Molecule", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

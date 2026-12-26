@@ -344,7 +344,7 @@ SHOTS = {
     "camp": look(W.unit(X * 0.10 - Y * 0.90 - Z * 0.40) * 860 + Z * 230, W.unit(X * 0.10 - Y * 0.90 - Z * 0.40) * 600, 102, X),
     "far": look(-Y * 860 + Z * 560 - X * 300, Y * 0, 108, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Scales", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

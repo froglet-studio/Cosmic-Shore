@@ -230,7 +230,7 @@ SHOTS = {
     "inside": look(1, 0.72, 0, 0, 0.45, 92),
     "ferns": look(0, 0.18, 330, 2.2, 0.0, 84),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Barb", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Storm", "membrane": "Foam", "cytoplasm": ("Barb", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Spire", "element": "Charge", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.0},

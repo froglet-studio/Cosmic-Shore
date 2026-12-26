@@ -16,7 +16,7 @@ KEY = "wobbegong"
 SEED = 1159
 NAME = "Mind the Rug"
 DESCRIPTION = "It has a pattern like a good carpet, and it has a fringe. It lies on whatever there is and takes the shape of it, and things walk about on it. Little fish come and look at the fringe, because the fringe looks like something to eat. It is not a clever plan. It does not need to be, because it has all week. The core was the only lump on this part of the reef. Go in under the edge, where it does not touch, and round the core in the dark, and be careful which end you come out."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Roots", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Roots", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living wobbegong on a reef",
     "today": "a shark goes, or it sinks",

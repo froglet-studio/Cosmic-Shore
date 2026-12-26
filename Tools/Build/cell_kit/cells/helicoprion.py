@@ -16,7 +16,7 @@ KEY = "helicoprion"
 SEED = 1183
 NAME = "Nobody Knew Where It Went"
 DESCRIPTION = "All anybody ever found was the teeth, and they were in a spiral, like a circular saw. For a hundred years people tried to work out where on the shark it went. They put it on the end of its nose, curled up. They put it on its tail. They put it on its back. It goes in the bottom jaw, in the middle, and nobody would have believed you. Start at the core with the smallest teeth, which are the oldest, and follow them round and out until they are bigger than you are."
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living helicoprion in a warm sea",
     "today": "a creature loses its old teeth",

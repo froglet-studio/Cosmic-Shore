@@ -16,7 +16,7 @@ KEY = "gulper"
 SEED = 881
 NAME = "Mostly Mouth"
 DESCRIPTION = "A gulper eel is a mouth with a tail. It has opened up like an umbrella and the core has gone straight in, which it was not expecting either. Fly in over the lower jaw and round the core inside the pouch, back out past the two tiny eyes, and then follow the tail, which goes on much longer than you would think, to the light at the end."
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Cilia", "cytoplasm": ("Feeding", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living gulper eel and very deep water",
     "today": "a creature eats one thing at a time, whatever its own size",

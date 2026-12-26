@@ -298,7 +298,7 @@ SHOTS = {
     "spray": look(W.unit(BOGS[6] + W.tangent_pair(BOGS[6])[0] * 0.8) * 600, BOGS[6] * 620, 104, BOGS[6]),
     "far": look(eye(4.0, 880, -400), Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Mudflat", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

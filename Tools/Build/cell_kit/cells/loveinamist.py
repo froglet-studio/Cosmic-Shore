@@ -123,7 +123,7 @@ SHOTS = {
     "flower": {"pos": (D1 * 1120 + X1 * 200).tolist(), "target": (D1 * 890).tolist(), "fov": 90},
     "among": {"pos": (D0 * 620 - Y0 * 420).tolist(), "target": (D0 * 780 + X0 * 80).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Lace", "cytoplasm": ("Pappus", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Tuft", "membrane": "Lace", "cytoplasm": ("Lawn", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Poppy", "element": "Space", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},

@@ -174,7 +174,7 @@ SHOTS = {
     "between": {"pos": (out(1.75) * 900 + U * -380).tolist(), "target": (out(2.2) * 200 + U * 130).tolist(), "fov": 104},
     "drift": {"pos": (out(-0.4) * 1010 + U * -430).tolist(), "target": (out(0.7) * 330 + U * -420).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Crazing", "cytoplasm": ("Snowflake", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Crazing", "cytoplasm": ("Snowflake", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},

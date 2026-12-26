@@ -16,7 +16,7 @@ KEY = "moose"
 SEED = 1077
 NAME = "You Have Something on Your Antlers"
 DESCRIPTION = "A moose will put its whole head under a lake to get at the roots, and come up wearing the lake. This one has come up with weed all over it, a frog, and the core sitting between its antlers. It is chewing. Nobody has liked to say anything. Fly up between the antlers, under the weed, and round past that nose."
-PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Antlers", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living moose and the bottom of the lake",
     "today": "a crystal stays where the cell put it",

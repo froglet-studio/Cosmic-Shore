@@ -16,7 +16,7 @@ KEY = "barnowl"
 SEED = 167
 NAME = "Without a Sound"
 DESCRIPTION = "An owl drops on the core with its feet closing round it. Thread the long feathers of its wings, meet the pale dish of its face, and dive into the barley bent flat below."
-PARTS = {"nucleus": "Druse", "membrane": "Drizzle", "cytoplasm": ("Feather", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Clutch", "membrane": "Weathercocks", "cytoplasm": ("Hatchery", "even"), "sky": "Neighbour"}
 ORIGIN = {
     "maker": "a living owl over a field of living barley, stopped at the moment it takes hold",
     "today": "flyers hunt in flocks and in plain sight",

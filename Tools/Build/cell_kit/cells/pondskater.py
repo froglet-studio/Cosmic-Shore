@@ -16,7 +16,7 @@ KEY = "pondskater"
 SEED = 719
 NAME = "It Has Never Got Its Feet Wet"
 DESCRIPTION = "A pond skater is standing on the water with the core under it. It is listening with its feet, and it knows you are here. Fly under the arches of its legs, down one of them to the dent it makes, and low across the water between the willow leaves. Then go under, where every foot throws a dark spot with a bright ring round it on the floor of the pond."
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Splash", "membrane": "Kelp", "cytoplasm": ("Reedbed", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living pond skater and a very still evening",
     "today": "a creature is in a thing or outside it, and nothing has a skin you can stand on",

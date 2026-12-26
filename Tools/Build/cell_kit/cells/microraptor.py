@@ -16,7 +16,7 @@ KEY = "microraptor"
 SEED = 1136
 NAME = "Four Wings Seemed Like a Good Idea"
 DESCRIPTION = "It had feathers on its arms, like anybody, and feathers on its legs just as long, and nowhere to put them when it was walking. Up a tree it was a different animal. It jumped, and put out everything it had, and steered with a fan on the end of a tail. Somebody tried two wings after that and it caught on. The core is what it is coming down round. Fly up between the legs, over the back, and out along an arm."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bones", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living microraptor in a ginkgo wood",
     "today": "a creature that flies has two wings",

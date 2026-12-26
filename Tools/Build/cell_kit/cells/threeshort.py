@@ -108,7 +108,7 @@ SHOTS = {
     "edge": eye(-Z * 80 + UP * 660 + X * 160, -UP * 860 + X * 160 - Z * 300, 104, up=Z),
     "back": eye(-X * 420 + UP * 420 - Z * 420, X * 700 - UP * 200 + Z * 100, 104),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Snowflake", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Lamp", "membrane": "Canopy", "cytoplasm": ("Snowflake", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "PampasGrass", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Lantern", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},

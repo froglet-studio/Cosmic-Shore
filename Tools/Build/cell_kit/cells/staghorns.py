@@ -108,7 +108,7 @@ SHOTS = {
     "below": {"pos": (D0 * 560 + G0 * 270).tolist(), "target": (D0 * 900 + G0 * 80).tolist(), "fov": 94},
     "wood": {"pos": (D0 * 760 + np.cross(D0, G0) * 520).tolist(), "target": (D0 * 800).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Sprig", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Croziers", "membrane": "Roots", "cytoplasm": ("Sprig", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "TreeFern", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Cycad", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

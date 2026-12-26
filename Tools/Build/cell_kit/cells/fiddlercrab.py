@@ -16,7 +16,7 @@ KEY = "fiddlercrab"
 SEED = 1061
 NAME = "One of Them Got Out of Hand"
 DESCRIPTION = "He has two claws. One is the right size and he eats with it. The other one kept going, and now it weighs as much as he does, and he waves it at everybody who passes. Today there is something in it. Fly in between the fingers and round the core, then down the arm to see who is on the other end."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scallops", "membrane": "Roots", "cytoplasm": ("Seabed", "layers"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living fiddler crab and the mangrove mud that it sieves for a living",
     "today": "a creature is the same on both sides",

@@ -16,7 +16,7 @@ KEY = "flyingfish"
 SEED = 809
 NAME = "Falling Slowly, on Purpose"
 DESCRIPTION = "A flying fish has come out of the sea with something behind it, and opened all four of its wings. Only the tip of its tail is still in the water, beating, and it has drawn a row of rings there. Fly up the rings, along its side, and out between the ribs of a wing. It can keep this up for longer than whatever is chasing it can wait."
-PARTS = {"nucleus": "Windings", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Koi", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living flying fish and the thing underneath it that made it jump",
     "today": "a creature that is chased goes faster, or is caught",

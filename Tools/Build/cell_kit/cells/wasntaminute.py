@@ -180,7 +180,7 @@ SHOTS = {
     "between": look((X * math.cos(2.0) + Z * math.sin(2.0)) * 850 - Y * 70, (X * math.cos(2.9) + Z * math.sin(2.9)) * 850 + Y * 20, 100, Y),
     "top": look(Y * 1090 + X * 160, X * 0, 100, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Petal", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Balloons", "membrane": "Cilia", "cytoplasm": ("Fairground", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
