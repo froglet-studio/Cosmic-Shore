@@ -2406,6 +2406,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 262. **Attacus, Sphyraena**: ride each in all four elements. Two of two fresh judges named each at the first guess (Atlas moth, sure 3 and 3; great barracuda, sure 3 and 2). After the judging the moth's body was carried on to the head, as both judges asked; that version was filmed, not judged again. Weak spot: the barracuda's short bars can read as more fins.
 263. **Pandinus**: ride each in all four elements. Two of two fresh judges named it at the first guess (emperor scorpion, sure 3 and 3). Both missed the eighth leg, so one belly ring was taken off and the fourth pair of legs put on; that version was filmed, not judged again.
 264. **Prionotus**: ride each in all four elements. Two of two fresh judges named it at the first guess (sea robin, sure 2 and 2), at the third drawing. Weak spot: the four tail fans crowd the middle.
+265. **Columba, Carduelis**: ride each in all four elements. Two of two fresh judges named each at the first guess (European goldfinch, sure 1 and 1; rock pigeon, sure 2 and 2, at its second drawing). The goldfinch was given an eye after the judging; that version was checked, not judged again.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
