@@ -4098,6 +4098,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ee622b2b16676aeb5ef9af25226a6cdd, type: 2}
     - {fileID: 11400000, guid: 5a67a0ea383bb0bcc5da8f47027acc38, type: 2}
     - {fileID: 11400000, guid: ca991768f5a2c3b46bd558b7a41aff48, type: 2}
+  - Name: Cyclops
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4e6f77222eeaf8d61a4079f3d0ede565, type: 2}
+    - {fileID: 11400000, guid: 212a276103f896c2bedf93539c885ef2, type: 2}
+    - {fileID: 11400000, guid: 16019e7587703116ed0fd3b34d2950f5, type: 2}
+    - {fileID: 11400000, guid: 01cf2b842a3bcdd171535d153d07864f, type: 2}
+  - Name: Euglena
+    ElementConfigs:
+    - {fileID: 11400000, guid: 67ca9a01cdbcde0c7026ef31a393ed8e, type: 2}
+    - {fileID: 11400000, guid: ee6f030b728048091895102318a5a922, type: 2}
+    - {fileID: 11400000, guid: 5712b56dfa744c3a9ac0ba391bf86fde, type: 2}
+    - {fileID: 11400000, guid: d21b383aae51821b18f6dc95a40c54b2, type: 2}
+  - Name: Nauplius
+    ElementConfigs:
+    - {fileID: 11400000, guid: a9ac3c8822884fd7546c8da27f850ae6, type: 2}
+    - {fileID: 11400000, guid: c23ee683ed870cb28819b45649744b82, type: 2}
+    - {fileID: 11400000, guid: 151b49753765c3708ed57f87224b1cea, type: 2}
+    - {fileID: 11400000, guid: 7a8be6501f00ee5f25aeb6772f22fc92, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -6552,6 +6570,12 @@ MonoBehaviour:
     Description: "two kite-shaped cells from above, point to point: two great solid eyes side by side, a line down the middle, a solid moustache below them and eight trailing whips, so it looks back at you"
   - Species: Stentor
     Description: "two trumpets foot to foot: a thin stalk opening to a wide bell with a wreath of close hairs round its lip and a string of solid beads down the body"
+  - Species: Cyclops
+    Description: "two pond copepods from above, tail to tail: one solid eye in the middle of the front, two long feelers swept out and back, and at the hips two bags of solid round eggs"
+  - Species: Euglena
+    Description: "two long pointed cells, tail to tail: solid green discs scattered through an open body, a larger nucleus, a red spot at the front and one long whip"
+  - Species: Nauplius
+    Description: "two barnacle larvae, tail to tail: a shield with a solid horn at each front corner, one solid eye in the middle and three pairs of rowing legs with hairs"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
