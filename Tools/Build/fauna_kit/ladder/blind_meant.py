@@ -217,6 +217,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "centrocercus": ("sage grouse", "sage-grouse", "grouse", "prairie chicken"),
  "synthetoceras": ("synthetoceras", "protoceratid", "kyptoceras"),
  "gnathonemus": ("elephantnose", "elephant-nose", "elephant nose", "mormyrid"),
+ "arsinoitherium": ("arsinoitherium", "embrithopod"),
+ "henodus": ("henodus", "placodont", "cyamodus", "psephoderma"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
