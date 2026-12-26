@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Thinks It Is Hidden, Some of the Leaves Are Smiling and This Is Just How It Walks (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Thinks It Is Hidden**: go in under the edge at the front, round the core between the legs, and out through a hole in the leaf. Is there room all the way?
+2. **Some of the Leaves Are Smiling**: go in over the lip, past the core, and out at the neck. Does it read as one wide smile from far off?
+3. **This Is Just How It Walks**: go under it between its feet and follow the marks. Does it read as jumping, and not as standing?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Used to Have a Brain, That Is Not the Way It Is Going and It Was Called That First (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15478,6 +15478,14 @@ And three that are not what they look like:
 
 They ask for a creature that is quick when it is young and then turns into a jar, for one that touches the ground in two places only and goes off to one side, and for one that hangs itself over a bough and stays there.
 
+And three that do not know how they look:
+
+- **It Thinks It Is Hidden**: a tortoise beetle on a leaf with holes in it, under a shell that is gold on top and clear all round, with the core for its body.
+- **Some of the Leaves Are Smiling**: a matamata on a river bed, a turtle got up as a heap of leaves, with its wide mouth open and the core on the way in.
+- **This Is Just How It Walks**: a sifaka crossing open ground in one sideways jump over the core, arms out, with thorn trees behind it.
+
+They ask for a creature that shuts itself in under a window, for one that is a heap of leaves with a mouth in it and lets the river bring its food, and for one that has to dance across wherever there are no trees.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
