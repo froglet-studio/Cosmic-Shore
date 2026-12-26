@@ -22,16 +22,16 @@
       "kind": "build",
       "branch": "claude/phone-bench-rebaseline",
       "job": "Tools/Perf/phone_bench/fold8_default.json",
-      "status": "queued",
-      "note": "phone bench merged with bleeding-edge 2026-12-24 (TrailDiagnostics fix in): the real baseline, S2/SkimRace/S5/Switchback"
+      "status": "held",
+      "note": "phone bench merged with bleeding-edge 2026-12-24 (TrailDiagnostics fix in): the real baseline, S2/SkimRace/S5/Switchback | held 2026-12-26: every queued simulation runs before the phone, so this pair would push fold8-baseline-1226 and fold8-gpu-settings past 08:00; set both back to queued once those two have run"
     },
     {
       "id": "perf-sweep-safe-batch",
       "kind": "build",
       "branch": "claude/phone-bench-safe-batch",
       "job": "Tools/Perf/phone_bench/fold8_default.json",
-      "status": "queued",
-      "note": "rebaseline + behaviour-identical batch (VesselStatus.Live / Fauna.Live instead of scene walks; KitRectMask2D in five menu windows); compare with fold8-rebaseline"
+      "status": "held",
+      "note": "rebaseline + behaviour-identical batch (VesselStatus.Live / Fauna.Live instead of scene walks; KitRectMask2D in five menu windows); compare with fold8-rebaseline | held 2026-12-26: every queued simulation runs before the phone, so this pair would push fold8-baseline-1226 and fold8-gpu-settings past 08:00; set both back to queued once those two have run"
     },
     {
       "id": "fold8-baseline-spindle-lod",
