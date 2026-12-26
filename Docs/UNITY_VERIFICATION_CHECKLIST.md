@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 I Will Have That Open in a Minute, They Can Hear Him in the Next Bay and Have the Lot (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **I Will Have That Open in a Minute**: fly out along a wing over the three bands of colour. Do the feet read as holding the core?
+2. **They Can Hear Him in the Next Bay**: fly in under the nose and round behind the core. Do you see a face from where the round starts?
+3. **Have the Lot**: follow the threads from the tail to the crab. Can you fly between them without catching on every one?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 So That Is Where It Keeps It, Pretty, but Put It Down and I Thought I Felt Something (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

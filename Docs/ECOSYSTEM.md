@@ -15278,6 +15278,14 @@ And three about what is going on inside something, or under its skin:
 
 They ask for a creature that uses its own head as a hammer, for something slow with one fast part, and for a parent that is itself the nest.
 
+And three about what a creature does with the core once it has got it:
+
+- **I Will Have That Open in a Minute**: a macaw with its wings thrown up, holding the core in both feet while it looks for the place to lean.
+- **They Can Hear Him in the Next Bay**: a bull elephant seal face on, with his nose hanging down over his open mouth and the core for the roar. His wives are asleep underneath.
+- **Have the Lot**: a sea cucumber that has thrown its insides at a crab, with the core in among the threads.
+
+They ask for a creature that can work a shell open and leave the inside whole, for a sound that pushes, and for a creature that throws what it is made of and grows it again.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
