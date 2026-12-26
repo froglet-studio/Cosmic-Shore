@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You** (2026-12-25), three cells:
+
+- **It Was Called Off Once, for Rain**: A regatta on a river with no water in it, in the middle of the desert. The boats have no bottoms, so the crews pick them up by the sides and run. There are eights, sailing boats, two bathtubs and a Viking ship.
+- **Would You Mind Going Up a Bit**: Four stone kings and their temple, being moved up the hill block by block before the water comes. Two are finished, one is up to his lap, and one has everything but his head. A crane has got that.
+- **They Can See You**: A palace front that is nothing but small windows, five floors high in the middle and about one room deep. It was built so that the ladies could watch the street without being seen. Elephants are going by.
+
 **Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot** (2026-12-25), three cells:
 
 - **Not Running, Walking Quickly**: A race for waiters, right round the world, down a street of cafes. Each one has a tray with a full glass and a bottle on it, held up in one hand. Running is not allowed, and neither is the other hand.

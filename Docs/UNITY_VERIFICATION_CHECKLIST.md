@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Called Off Once, for Rain, Would You Mind Going Up a Bit, They Can See You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Called Off Once, for Rain**: Run up the dry river from the front, low enough to see all the legs. The Viking ship is towards the back.
+2. **Would You Mind Going Up a Bit**: Come up from the river to the four kings, look the hanging face in the eye, then go in through the door between them and down the hall to the four figures at the end.
+3. **They Can See You**: Fly along the street beside the elephants, climb the balconies to the top, and go over and down behind. There are ladies there, and a long slope, and nothing else.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot". Never run in Unity. Toy Box, Cell Selector.
