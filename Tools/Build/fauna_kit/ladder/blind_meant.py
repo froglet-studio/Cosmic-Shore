@@ -453,6 +453,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "tiktaalik": ("a Tiktaalik", ["tiktaalik"], ["lungfish", "coelacanth", "panderichthys", "acanthostega", "ichthyostega", "crocodile"]),
  "baryonyx": ("a Baryonyx", ["baryonyx"], ["spinosaurus", "suchomimus", "theropod", "spinosaurid"]),
  "psittacosaurus": ("a Psittacosaurus", ["psittacosaurus"], ["protoceratops", "ceratopsian", "triceratops"]),
+ "lambeosaurus": ("a Lambeosaurus", ["lambeosaurus"], ["corythosaurus", "parasaurolophus", "hadrosaur", "olorotitan"]),
+ "einiosaurus": ("an Einiosaurus", ["einiosaurus"], ["styracosaurus", "centrosaurus", "triceratops", "ceratopsian"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
