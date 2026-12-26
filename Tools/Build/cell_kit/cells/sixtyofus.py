@@ -132,6 +132,8 @@ def soot(w):
     for i in range(9):
         d = W.fibonacci(9)[i]
         c = W.unit(d + np.array([0, 0.5, 0])) * 1040
+        if c[2] < -300 or c[1] > 900:
+            continue                                                         # not right in front of the way in
         a, b = W.tangent_pair(W.unit(c))
         for k in range(4 + i % 3):
             f = k * math.pi / 3
@@ -156,8 +158,8 @@ def eye(p, q, fov=92, up=UP):
 
 
 SHOTS = {
-    "whole": eye([-330, 420, -1060], [0, -30, 0], 108),
-    "in": eye([-60, 60, -700], [260, -60, 500], 104),
+    "whole": eye([-60, 60, -700], [260, -60, 500], 104),
+    "ball": eye([-330, 420, -1060], [0, -30, 0], 108),
     "floor": eye([820, -480, -640], [-60, -520, 60], 104),
     "above": eye([300, 1090, -330], [0, 0, 0], 104),
 }
