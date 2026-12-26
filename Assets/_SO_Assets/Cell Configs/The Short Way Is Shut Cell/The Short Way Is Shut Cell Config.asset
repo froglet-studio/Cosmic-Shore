@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Short Way Is Shut Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Short Way Is Shut
+  Description: There is a river in the sea with no banks. It carries more than all the rivers there are, and it is warm, and it goes to visit people who have done nothing to deserve it. It cannot keep straight. It throws a loop, and the loop comes off, and goes round by itself for two years with somebody else's fish in it. At the top it gives away the last of the warm, and it is cold and salt and heavy, and it goes down. The way back is along the bottom, in the dark. It takes a thousand years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e40b1f0f14daddbdbabeae15c6219980, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 745b0d127c571043d6af01ca45fd4460, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 18240200
+    RestlessExitVolume: 18237000
+    FrenzyEnterVolume: 18313600
+    FrenzyExitVolume: 18304000
