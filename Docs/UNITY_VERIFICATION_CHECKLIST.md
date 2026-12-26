@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was the Bubble That Did It, Never Needed a Jaw and With Her Own Bill (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was the Bubble That Did It**: fly out from between the fingers of the claw and through the rings one after another.
+2. **Never Needed a Jaw**: fly straight in past the teeth, round the core and out between the slats of the head.
+3. **With Her Own Bill**: fly down in between the leaves, round the core and out through a gap in the stitches.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Made It Herself, Mostly Mouth and You Can See His Supper (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

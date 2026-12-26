@@ -14672,6 +14672,14 @@ And three with the core inside them:
 
 They ask for a creature that builds a shell round something it wants to keep and can leave it behind, for a mouth that closes on a whole patch of the cell, and for a clear body that shows what it ate last.
 
+And three of animals with one very good tool:
+
+- **It Was the Bubble That Did It**: a pistol shrimp that has just let its big claw go, with the core for the bubble and rings going out through the water.
+- **Never Needed a Jaw**: a lamprey from the front, ring after ring of teeth and the core going down.
+- **With Her Own Bill**: a tailorbird sewing two living leaves together round the core, with the thread still in her bill.
+
+They ask for a creature that throws a bubble which bursts a moment later and pushes everything away, for one that fastens on to something bigger and rides along, and for one that joins two living plants with a thread.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
