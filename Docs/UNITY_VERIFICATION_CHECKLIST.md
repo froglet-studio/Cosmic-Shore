@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 One Thread Is Plenty, The One Underneath Does Everything It Does and There Was a Bird Here a Minute Ago (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One Thread Is Plenty**: fly down the thread and once round the core. Is it clear that she is holding it?
+2. **The One Underneath Does Everything It Does**: skim the water between the legs, then go through to the other side. Does the water read as a surface from both?
+3. **There Was a Bird Here a Minute Ago**: look at it from the start, then fly along the smile. Does it read as a face at once?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Mind You Do Not Wake Them, You Can See What It Is Thinking and There Is Nobody Here (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

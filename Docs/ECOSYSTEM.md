@@ -15318,6 +15318,14 @@ And three about keeping very still:
 
 They ask for a creature that hangs still and can be flown among, for one that is clear in one place, and for one that is taken for a plant until it moves.
 
+And three about doing a lot with very little:
+
+- **One Thread Is Plenty**: a bolas spider on a twig, swinging the core on the end of one thread, and a moth on its way to it.
+- **The One Underneath Does Everything It Does**: a pond skater standing on the water, and another standing on the other side of the same water, with the core half way through.
+- **There Was a Bird Here a Minute Ago**: a superb bird of paradise in the middle of his dance, a black oval with two eyes and a wide smile, and the core for the nose.
+
+They ask for a creature that swings a weight on a line, for a skin across a cell that light things can stand on, and for a creature that puts on another shape to be looked at.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
