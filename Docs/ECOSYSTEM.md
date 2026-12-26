@@ -15462,6 +15462,14 @@ And three with a tool of its own each:
 
 They ask for a creature that feels for its food and never looks, for one that builds a house out of the plants of the cell, and for one that answers with its tail.
 
+And three that found a way round something:
+
+- **It Has Not Got a Fridge**: a masked shrike on a thorn bush wound round the core, with its beetles hung up on the thorns.
+- **It Is Mostly Feet**: a flying frog seen from underneath, all four webbed feet spread, with the core for a stomach.
+- **She Can Hear It Through the Wood**: an ichneumon wasp drilling into a log, with the front of the log cut away and the core inside.
+
+They ask for a creature that hangs its food on the thorns of the cell, for one that opens its feet and comes down as slowly as it likes, and for one that can reach what is hidden inside something solid.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

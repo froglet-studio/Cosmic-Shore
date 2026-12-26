@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Not Got a Fridge, It Is Mostly Feet and She Can Hear It Through the Wood (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Got a Fridge**: fly round between the thorns and the core. Do the beetles read as hung up, and the bird as masked?
+2. **It Is Mostly Feet**: go in under a foot and round behind. Does it read as a frog from in front and from behind?
+3. **She Can Hear It Through the Wood**: fly along inside the log, past the core and out of the end. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Born With One in Its Mouth, He Built It Himself and Nothing Has Tried It Twice (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
