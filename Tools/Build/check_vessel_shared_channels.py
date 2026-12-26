@@ -43,6 +43,20 @@ EMPTY_REF = "{fileID: 0}"
 # Unity's own prefab bookkeeping, on every MonoBehaviour and never wired by anyone.
 BOOKKEEPING = {"m_CorrespondingSourceObject", "m_PrefabInstance", "m_PrefabAsset", "m_GameObject",
                "m_Script", "m_Icon"}
+# Every `m_`-prefixed field belongs to a Unity component (UGUI's `Image.m_Sprite`, `m_Material`,
+# ...), never to a first-party SOAP event or config SO. Whether one HUD image carries a sprite is
+# per-HUD layout, not a contract: the Manta's four ability cards are blank base Images with their
+# picture built from child parts, which read as "the one hull missing a sprite" the day every other
+# HUD-carrying hull happened to wire all of its Images.
+UNITY_FIELD = re.compile(r"^m_[A-Z]")
+
+# Reviewed exemptions: (vessel prefab, component, field) -> why that hull legitimately leaves it empty.
+# Keep each one narrow - an exemption is a per-vessel answer this file otherwise cannot give.
+EXEMPT = {
+    ("Wrasse.prefab", "AIPilot", "boostPolicy"):
+        "the crew hull's boost is the crew's: KiteNavigator spends a saved boost on ring distance "
+        "(AIPilotWantsBoost, KiteNavigatorConfig), so its AIPilot deliberately names no policy",
+}
 
 
 def script_names():
@@ -68,7 +82,7 @@ def components(text, names):
         fields = {}
         for line in joined.splitlines():
             f = re.match(r"^  (\w+): (\{fileID:[^\n]*\})$", line)
-            if f and f.group(1) not in BOOKKEEPING:
+            if f and f.group(1) not in BOOKKEEPING and not UNITY_FIELD.match(f.group(1)):
                 fields[f.group(1)] = f.group(2)
         out.append((names.get(g.group(1), g.group(1)), fields))
     return out
@@ -96,6 +110,8 @@ def audit(vessels):
         if len(missing) != 1 or len(have) < 2:
             continue
         vessel = next(iter(missing))
+        if (vessel, key[0], key[1]) in EXEMPT:
+            continue
         findings.append(
             f"{vessel}: {key[0]}.{key[1]} is empty - wired on all {len(have)} other "
             f"vessel(s) that carry {key[0]} (e.g. {sorted(have)[0]})")
@@ -121,7 +137,16 @@ def self_test():
     # a prefab-internal reference (no guid) is out of scope
     assert audit({"A": [("Z", {"f": "{fileID: 123}"})], "B": [("Z", {"f": "{fileID: 9}"})],
                   "C": [("Z", {"f": EMPTY_REF})]}) == []
-    print("self-test OK (1 clean, 1 fault, 5 non-faults)")
+    # a reviewed exemption is silent for THAT hull only - the same gap elsewhere still fires
+    pol = lambda v: [("AIPilot", {"boostPolicy": v})]
+    assert audit({"A": pol(ref), "B": pol(ref), "Wrasse.prefab": pol(EMPTY_REF)}) == []
+    bad = audit({"A": pol(ref), "B": pol(ref), "C": pol(EMPTY_REF)})
+    assert len(bad) == 1 and bad[0].startswith("C:"), bad
+    # a Unity component field is read out at parse time, not reported as a channel
+    img = "--- !u!114 &1\nMonoBehaviour:\n  m_Script: {fileID: 11500000, guid: " + "b" * 32 + \
+          ", type: 3}\n  m_Sprite: {fileID: 0}\n  onFire: {fileID: 0}\n"
+    assert components(img, {}) == [("b" * 32, {"onFire": EMPTY_REF})], components(img, {})
+    print("self-test OK (1 clean, 2 faults, 7 non-faults)")
     return 0
 
 

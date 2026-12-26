@@ -43,7 +43,12 @@ SCALE_READ = re.compile(r"\.localScale\b")
 FIELD_ASSIGN = re.compile(r"(?:^|[^\w.])(?:this\.)?(_\w+|\w+Scale)\s*=\s*[^=]")
 
 # Reviewed exemptions: "file::member" -> why it is safe.
-ALLOWED = {}
+ALLOWED = {
+    "PosterDrift.cs::OnEnable":
+        "the boot / connecting poster's drift: no layout owner ever writes a poster piece's scale, "
+        "and OnDisable restores the authored pose it took in the same enable - the generator's "
+        "layout, which is exactly the rest it should return to",
+}
 
 
 def method_bodies(src: str):
