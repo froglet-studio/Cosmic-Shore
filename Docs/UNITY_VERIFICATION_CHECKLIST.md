@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 So That Is Where It Keeps It, Pretty, but Put It Down and I Thought I Felt Something (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **So That Is Where It Keeps It**: go in at the open side and follow the tongue all the way round. Does it read as one long tongue?
+2. **Pretty, but Put It Down**: go in by the slit of the shell, round the core and out along the nose. Do you see the harpoon before you are in front of it?
+3. **I Thought I Felt Something**: fly round the core close to her back. Do the young read as somebody looking out? Can you find her face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Only Has a Week, Do Not Step on the Train and Nobody Has Asked About the Horns (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

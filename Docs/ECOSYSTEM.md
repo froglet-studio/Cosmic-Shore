@@ -15270,6 +15270,14 @@ And three about dressing up, for a week, for a fright and for no reason at all:
 
 They ask for a part that is made to be lost, for a creature that is suddenly ten times the size and can leave a piece of itself behind, and for something magnificent that does nothing at all.
 
+And three about what is going on inside something, or under its skin:
+
+- **So That Is Where It Keeps It**: a woodpecker's head with one side open and the core for its brains, and a tongue so long that it goes right round them and in again at the nose.
+- **Pretty, but Put It Down**: a cone snail with the core inside its patterned shell, its nose up, and its harpoon out.
+- **I Thought I Felt Something**: a Surinam toad from above, with the core in the middle of her back and thirty young looking out of it all round.
+
+They ask for a creature that uses its own head as a hammer, for something slow with one fast part, and for a parent that is itself the nest.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
