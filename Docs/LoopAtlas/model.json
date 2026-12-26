@@ -12137,6 +12137,34 @@
    "src": [
     "Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; Docs/Multiplayer/BUGS.md; Docs/MULTIPLAYER_START_HERE.md §5.2 #9"
    ]
+  },
+  {
+   "id": "qa.stoat-hole-hand-test",
+   "name": "Fly the Stoat's black hole and camera in Unity: look, disk, bite, stones, camera, frame time",
+   "area": "qa",
+   "is": "Fly in the Unity editor the Stoat work merged by 2026-12-19, which nobody has checked by hand yet.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On bleeding-edge, never ticked in the editor: the chase camera (#2871, #2882), the lens-lite hole (#2911), the soliton accretion disk (#2972), the bite along the reticle (#2965), the Mass rebalance (#2966) and the lens depth fix (#3065). Slingshot at I4 as the Stoat: 1) The look: a black disc with a thin ring and the prisms behind bent round it; no square, magenta or lens edge; never a black frame flying through; no seam where two lenses overlap. 2) The disk: swallowed prisms circle the hole one way and are gone two seconds after the last. 3) The bite: LT takes the fauna under the reticle, not the one ahead. 4) The stones: judge the new smaller size. 5) The camera: a full-tilt RT swing eases back and in with no snap. 6) Frame time at I4, look 0 against look 2 and the disk on against off; write both numbers in the checklist. Yash flew 7 Slingshot races on 2026-12-23 and Garrett won one at I4 on 2026-12-21; no checklist item is ticked. Steps: the Stoat sections of Docs/UNITY_VERIFICATION_CHECKLIST.md."
+   },
+   "src": [
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md (Stoat sections); Docs/BLACK_HOLE.md §5.5; PRs #2871 #2882 #2911 #2965 #2966 #2972 #3065; Yash, 2026-12-26"
+   ]
+  },
+  {
+   "id": "qa.stoat-hole-editmode-run",
+   "name": "Run the Stoat and black hole EditMode suites in Unity once",
+   "area": "qa",
+   "is": "One batchmode run of the Stoat and black hole edit-mode tests, which GitHub never runs.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Unity CI's unity job is skipped on every run (pull request, schedule and manual) because no Unity runner is set up, so these suites have only run outside Unity: BlackHoleLensLiteTests, BlackHoleSolitonDiskTests, StoatChaseCameraTests, StoatSlingTests, StoatLatchReticleAimTests and StoatLatchTests. Run them in batchmode on bleeding-edge on a machine with the editor (Claude Code on Yash's PC can do it unattended) and record any failure. Part of QA-EDITMODE-TESTS in Docs/QA/QA_BACKLOG.md."
+   },
+   "src": [
+    ".github/workflows/unity-ci.yml; Docs/QA/QA_BACKLOG.md QA-EDITMODE-TESTS; Yash, 2026-12-26"
+   ]
   }
  ],
  "genes": {
