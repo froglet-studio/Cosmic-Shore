@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is Pistachio Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is Pistachio
+  Description: He asked what the green one was. And she said pistachio. And it is not pistachio. It has got a path in it. It has got a sort of a cold, fresh, slightly muddy taste, and then something runs over your tongue, and that will be a squirrel. He has had one bite and he does not like to say anything. There are eleven people behind him. And it is a hot day, so it is going, it has got to the edge of the cone, there is a bit of stream coming down his wrist with a duck on it. And he said to her, is there a wafer. And she said, there is a log. Fly in at the bite, round the light, up between the scoops, and out past the log. You have to eat it from the bottom, his gran says. You bite the end off, and you suck, and the whole wood comes down. Do not listen to her. Look at her cardigan.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66c5073a0b95c9fff5e6360aa603d835, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b7a2754ad0725f2e52c440cff193fb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 48372200
+    RestlessExitVolume: 48369000
+    FrenzyEnterVolume: 48418600
+    FrenzyExitVolume: 48409000
