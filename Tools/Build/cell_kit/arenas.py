@@ -144,7 +144,7 @@ def layouts():
     """[(module, layout)] of every kit cell as shipped."""
     out = []
     for m in cell.cells():
-        path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+        path = os.path.join(cell.REPO, cell.layout_path(m))
         if os.path.exists(path):
             with open(path, "rb") as fh:
                 out.append((m, W.decode(fh.read())))

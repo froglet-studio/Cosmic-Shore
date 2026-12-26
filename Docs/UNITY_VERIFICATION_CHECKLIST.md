@@ -36085,3 +36085,12 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
 10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
 11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?
+
+## 🔴 Cell layouts loaded when a cell is entered (2026-12-26, `claude/world-layouts-on-demand`, NOT RUN IN EDITOR)
+
+`SpawnableAuthoredWorld` loads a listed cell's layout from `Resources/WorldLayouts`. Two cells flown in Amoebius.
+
+1. Run the edit-mode tests `SpawnableAuthoredWorldTests`: every world still reads, and no listed world is held by the menu.
+2. Toy Box, Cell Selector: go into Is This On, then Medusae, then back. Each must stand complete. Watch for a hitch as a cell loads.
+3. Memory Profiler at the main menu, before and after this change: the TextAsset total should fall by about 172 MB.
+4. Start a voyage and an arcade match in a picked world. Both must build it.

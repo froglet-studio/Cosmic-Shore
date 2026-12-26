@@ -20,7 +20,8 @@ A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA,
 and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); the guide is the
 /cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
 
-    <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
+    <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it). Once the cell
+                                    is listed it lives in Assets/Resources/WorldLayouts and is read when the cell is entered
     SpawnableAuthored<NAME>.prefab  the environment, which names the layout
     <NAME> <species> <element> ...  a flora config per plant: the canonical species asset with only this cell's
                                     population, planting ground and plant size changed
@@ -64,6 +65,7 @@ import world as W  # noqa: E402
 
 REPO = L.REPO
 SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
+ON_DEMAND = "Assets/Resources/WorldLayouts"         # SpawnableAuthoredWorld.OnDemandFolder
 PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
 COMPONENT = 5270000000000103
 SCENES = (SS.MENU_SCENE, "Assets/_Scenes/Voyage.unity")   # the Toy Box's Cell Selector and Arkway; the voyages' sea
@@ -241,13 +243,26 @@ PREFAB_META = ("fileFormatVersion: 2\nguid: %s\nPrefabImporter:\n  externalObjec
                "  assetBundleName: \n  assetBundleVariant: \n")
 
 
+def folder(m):
+    return f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell"
+
+
+def layout_path(m):
+    """Where the cell's layout is kept. A listed cell's is in ON_DEMAND, which the game reads by name when the cell is entered: the menu
+    offers every listed cell, so a layout its prefab pointed at would be in memory for as long as the menu is. A waiting cell keeps
+    its layout beside its config, out of the player build, until `list` moves it."""
+    return f"{folder(m)}/{m.KEY}.bytes" if unlisted(m) else f"{ON_DEMAND}/{m.KEY}.bytes"
+
+
 def prefab(m):
     name = f"SpawnableAuthored{m.NAME.replace(' ', '')}"
     text = L.read(os.path.join(REPO, "Assets/_Prefabs/Spawnables/SpawnableGarland.prefab"))
     text = text.replace("52600000000001", "52700000000001").replace("SpawnableGarland", name)
     text = re.sub(r"(m_Script: \{fileID: 11500000, guid: )\w{32}", r"\g<1>" + L.guid_of(os.path.join(REPO, SCRIPT)), text)
     text = re.sub(r"(?m)^  seed: \d+$", f"  seed: {m.SEED}", text)
-    return name, text.rstrip("\n") + f"\n  layout: {{fileID: 4900000, guid: {guid(m.KEY, 'layout')}, type: 3}}\n"
+    held = f"  layout: {{fileID: 4900000, guid: {guid(m.KEY, 'layout')}, type: 3}}\n  layoutKey: \n"
+    named = f"  layout: {{fileID: 0}}\n  layoutKey: {m.KEY}\n"
+    return name, text.rstrip("\n") + "\n" + (held if unlisted(m) else named)
 
 
 def flora_config(m, f):
@@ -320,9 +335,9 @@ def cell_config(m, Lad):
 
 def emit(m, w, Lad):
     """{path: bytes} of everything this cell ships, Menu_Main aside."""
-    d = f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell"
+    d, layout = folder(m), layout_path(m)
     out = {d + ".meta": arboretum.FOLDER_META % guid(m.KEY, "folder"),
-           f"{d}/{m.KEY}.bytes": W.encode(w, m.KEY), f"{d}/{m.KEY}.bytes.meta": BYTES_META % guid(m.KEY, "layout")}
+           layout: W.encode(w, m.KEY), layout + ".meta": BYTES_META % guid(m.KEY, "layout")}
     name, text = prefab(m)
     out[f"Assets/_Prefabs/Spawnables/{name}.prefab"] = text
     out[f"Assets/_Prefabs/Spawnables/{name}.prefab.meta"] = PREFAB_META % guid(m.KEY, "prefab")
@@ -414,6 +429,10 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
+    beside = f"{folder(m)}/{m.KEY}.bytes"
+    if beside not in files and os.path.exists(os.path.join(REPO, beside)):
+        for end in ("", ".meta"):
+            os.remove(os.path.join(REPO, beside + end))
     for old in stale(m, files):
         os.remove(os.path.join(REPO, old))
         print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
@@ -437,6 +456,20 @@ def enlist(m, scenes=SCENES):
         with open(scene, "w", encoding="utf-8", newline="") as fh:
             fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
         print(f"  {m.NAME}: listed in {name}")
+
+
+def move_layout(m):
+    """Bring a listed cell's layout and prefab to where a listed cell keeps them. Nothing is built again. True if it was not there yet."""
+    old, new = f"{folder(m)}/{m.KEY}.bytes", layout_path(m)
+    if old == new or not os.path.exists(os.path.join(REPO, old)):
+        return False
+    os.makedirs(os.path.join(REPO, ON_DEMAND), exist_ok=True)
+    for end in ("", ".meta"):
+        os.replace(os.path.join(REPO, old + end), os.path.join(REPO, new + end))
+    name, text = prefab(m)
+    with open(os.path.join(REPO, f"Assets/_Prefabs/Spawnables/{name}.prefab"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    return True
 
 
 def alone(job):
@@ -625,11 +658,15 @@ def list_waiting():
     """Write every waiting cell and species into the shared lists, and take its marker away."""
     import arenas
     keys, species = list(waiting.folders()), list(waiting.species())
+    moved = sum(move_layout(m) for m in cells() if m.KEY not in keys)        # listed by a branch from before ON_DEMAND
+    if moved:
+        print(f"{moved} listed cells had their layout beside their config: moved to {ON_DEMAND}")
     if not keys and not species:
         print("no cell or species is waiting to be listed")
         return 0
     for m in cells(keys) if keys else ():
         enlist(m)
+        move_layout(m)
         waiting.remove(m.KEY)
     if keys and not arenas.write(keys):
         return 1
