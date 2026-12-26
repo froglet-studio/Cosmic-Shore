@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Neither of Them Would Slow Down**: Start where the sheet is flat, follow it round as the rolls grow, and fly into the end of the last one and round and round to the middle.
+2. **The Top Two Leaves and Nothing Else**: Fly low along a row with a hedge on each side, right round a hill, and hop over into the next.
+3. **Nobody Is Playing a Tune**: Follow one ribbon as it goes over some and under others, right round to the bells, and see whether it is still the same one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This". Never run in Unity. Toy Box, Cell Selector.

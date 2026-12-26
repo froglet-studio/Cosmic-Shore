@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune** (2026-12-25), three cells:
+
+- **Neither of Them Would Slow Down**: The join between two winds, one sheet of cloud right round the core with a warm side and a cold side. It is nearly flat at one end and at the other it has rolled itself up into great spirals.
+- **The Top Two Leaves and Nothing Else**: Round hills of tea, with every hedge following one height all the way round, pickers with baskets on their backs, and a house on the top.
+- **Nobody Is Playing a Tune**: Six ribbons woven into a wide band round the core. Each is the path of one bell through sixty changes of real change ringing, with the six ringers on the core and the bells above them.
+
 **Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This** (2026-12-25), three cells:
 
 - **Twice a Year It Changes Its Mind**: A river that runs right round the core between its banks, and coming up it the wrong way one long step of water from bank to bank, with smaller ones behind it, surfers on the front and cows on the bank.
