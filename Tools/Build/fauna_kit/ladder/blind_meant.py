@@ -373,6 +373,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "leptinotarsa": ("a Colorado beetle", ["colorado beetle", "potato beetle", "striped beetle", "leaf beetle", "cucumber beetle"], ["beetle", "ladybird", "bug"]),
  "rosalia": ("an alpine longhorn beetle", ["longhorn", "long-horned", "longicorn", "rosalia", "cerambyc"], ["beetle", "cockroach", "cricket"]),
  "nephrops": ("a Norway lobster", ["lobster", "langoustine", "scampi", "nephrops"], ["crayfish", "shrimp", "scorpion"]),
+ "goliathus": ("a goliath beetle", ["goliath beetle", "scarab", "chafer", "flower beetle", "june beetle"], ["beetle", "stag beetle", "rhinoceros beetle"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
