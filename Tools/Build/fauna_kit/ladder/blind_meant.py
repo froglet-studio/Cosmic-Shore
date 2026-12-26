@@ -252,6 +252,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "euprymna": ("bobtail", "euprymna", "sepiola"),
  "solaster": ("sun star", "sunstar", "sunflower star", "sunflower sea star", "starfish", "sea star"),
  "acherontia": ("death's-head", "deaths-head", "hawk moth", "hawkmoth", "hawk-moth", "sphinx moth"),
+ "phrynosoma": ("horned lizard", "horned toad", "horny toad", "phrynosoma"),
+ "symphysodon": ("discus", "symphysodon"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

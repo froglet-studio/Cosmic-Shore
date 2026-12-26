@@ -2847,6 +2847,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f8fbb135ce369d7efee94e19977fb4c7, type: 2}
     - {fileID: 11400000, guid: d70658cc7aaf3570c36a9096ee84dc58, type: 2}
     - {fileID: 11400000, guid: 5cf319eebde904e2c47980914b911287, type: 2}
+  - Name: Phrynosoma
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2ffc9361b25ba6ba8cd7d02f5b99019e, type: 2}
+    - {fileID: 11400000, guid: 7b26dfbef885a6c4c26b44692c972a35, type: 2}
+    - {fileID: 11400000, guid: cfa215257cfdb1106334bb2cb166ed78, type: 2}
+    - {fileID: 11400000, guid: 6aa7bf5935ce3f68ac47b388ce2c7069, type: 2}
+  - Name: Symphysodon
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7242c3ff52488abc20c6fe8ed0b6087e, type: 2}
+    - {fileID: 11400000, guid: 763da71e5a66f6d16cd621de55cda571, type: 2}
+    - {fileID: 11400000, guid: e9806ee4e509d84998aa961a408ba37f, type: 2}
+    - {fileID: 11400000, guid: f311515af432e711bd7ecd062873b42a, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4885,6 +4897,10 @@ MonoBehaviour:
     Description: "a sun star: nine broad arms round a middle, each narrowing to a point that curls up as it feels ahead"
   - Species: Acherontia
     Description: "a death's-head hawk moth: long narrow swept wings, a fat ringed body, and a skull between the wings"
+  - Species: Phrynosoma
+    Description: "a horned lizard: a wide flat body with a saw-toothed rim, and a blunt face under a crown of long horns"
+  - Species: Symphysodon
+    Description: "a discus fish: a thin round plate with nine bars, a long low fin above and below, and two small rowing fins"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
