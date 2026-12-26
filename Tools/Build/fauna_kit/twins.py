@@ -21,6 +21,8 @@ import sys
 SPECS = pathlib.Path(__file__).resolve().parent / "specs"
 # "Harlequin beetle (Acrocinus longimanus)" and the older "Fregata magnificens (magnificent frigatebird)" both occur, so
 # the two words at the start and the two after the bracket are both read.
+# Breeds share one Latin name and are not one drawing: a poodle is no dachshund. Asked for by name they are still listed.
+BREEDS = {"Canis familiaris"}
 NAME = re.compile(r"(?:^|\()([A-Z][a-z]+ [a-z]{3,})")
 
 
@@ -58,7 +60,7 @@ def main(args: list[str]) -> int:
             if any(a in f"{spec} {animal}".lower() for a in wanted) and not any(spec in s for s in hits.values()):
                 hits[animal] = {spec}
     else:
-        hits = {n: s for n, s in names.items() if len(s) > 1}
+        hits = {n: s for n, s in names.items() if len(s) > 1 and n not in BREEDS}
     for name, specs in sorted(hits.items()):
         print(f"{name}: {', '.join(sorted(specs))}")
     if not hits:
