@@ -256,6 +256,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "symphysodon": ("discus", "symphysodon"),
  "chelmon": ("butterflyfish", "butterfly fish", "copperband", "chelmon"),
  "artemia": ("brine shrimp", "fairy shrimp", "artemia", "sea monkey"),
+ "torpedo": ("electric ray", "torpedo", "numbfish"),
+ "scyliorhinus": ("mermaid's purse", "mermaids purse", "egg case", "egg-case", "egg capsule", "catshark", "dogfish"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

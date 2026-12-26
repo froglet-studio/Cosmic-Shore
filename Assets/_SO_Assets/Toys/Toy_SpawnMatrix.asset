@@ -2871,6 +2871,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6ce71b3de0e0bfc3f0ff1a62ea97db07, type: 2}
     - {fileID: 11400000, guid: e805467f383275ad451237c6e6f5cb92, type: 2}
     - {fileID: 11400000, guid: 8b47b91b9ab88c2be6a2dda9ce44d4c4, type: 2}
+  - Name: Torpedo
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5335561cd7ac7f4fc75b7342ae5dd2a8, type: 2}
+    - {fileID: 11400000, guid: 6c1c732ad5783ef3621ac305f39cda22, type: 2}
+    - {fileID: 11400000, guid: 04efacb85482f6506f4af2b461b33828, type: 2}
+    - {fileID: 11400000, guid: f7ca14cbde3061e18cf103b2e01b6aac, type: 2}
+  - Name: Scyliorhinus
+    ElementConfigs:
+    - {fileID: 11400000, guid: ad29843bcdf2792d9ce934a2e7b6279f, type: 2}
+    - {fileID: 11400000, guid: 000241c5e23c9fae550a3dd51c3c4b57, type: 2}
+    - {fileID: 11400000, guid: 78350797405b33cdb7bd5b14ae44fafa, type: 2}
+    - {fileID: 11400000, guid: 47b1a4b8ec6a986a40d277e1208f4e61, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4917,6 +4929,10 @@ MonoBehaviour:
     Description: "a copperband butterflyfish: a flat round body, a very long thin snout, four broad bands and a false eye in the corner of each fin"
   - Species: Artemia
     Description: "a brine shrimp: two eyes on stalks, eleven rowing leaves down each side, a bag of eggs and a feathered fork"
+  - Species: Torpedo
+    Description: "an electric ray: a thick round disc with a honeycomb kidney either side of the head, two sails and a fan on a stout tail"
+  - Species: Scyliorhinus
+    Description: "a mermaid's purse: a long flat egg case with a curling string at every corner and a small shark asleep inside on its yolk"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
