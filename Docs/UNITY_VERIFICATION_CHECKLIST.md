@@ -2343,6 +2343,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 199. **AfghanHound, Connochaetes**: ride each in all four elements. Two of two fresh judges named both at the first guess (Afghan hound; blue wildebeest).
 200. **Bulldog, Dilophosaurus**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (English bulldog; Dilophosaurus). Afterwards the crests were made a fifth lower, because both said they could pass for a frill.
 201. **Hammerkop, Marabou**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (hamerkop; marabou stork).
+202. **Curlew**: ride each in all four elements. Two of two fresh judges named it at the first guess (curlew), with ibis second. The head was rounded afterwards, because both asked where the bill ends.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
