@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was Boxes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was Boxes
+  Description: There are six planets, he said, and there are five spaces in between them, and there are five shapes that are the same on every side, and no more than five. That could not be an accident. He was teaching a class at the time and he had to stop. So he put a cube inside a ball, and it touched at the corners, and he put a ball inside the cube, and that touched at the sides, and he put a pyramid in that. He went on until he had used them all up. It nearly fitted. He wanted it made in silver, with a different drink in each one, and a tap, for the Duke. It was quite wrong. There are more planets than that, and they do not go round in circles. He was the one who found that out. He had to give up the boxes to do it, and he was very fond of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9b30f9b0307684d989544186c947efb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19e7c0e89fb532072d1c1ccc04905fd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 12260200
+    RestlessExitVolume: 12257000
+    FrenzyEnterVolume: 12306600
+    FrenzyExitVolume: 12297000
