@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Twice a Year It Changes Its Mind**: Get down behind the first wave and follow it upstream, right round, past the church.
+2. **It Used to Be Easier to Visit**: Fly round the feet of the stacks, through the arches that are left, and quickly through the thin one.
+3. **It Took Less Time Than Reading This**: Come in where the stone came in, go down over the rings, and climb out between the sheets.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In". Never run in Unity. Toy Box, Cell Selector.

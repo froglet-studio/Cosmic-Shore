@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This** (2026-12-25), three cells:
+
+- **Twice a Year It Changes Its Mind**: A river that runs right round the core between its banks, and coming up it the wrong way one long step of water from bank to bank, with smaller ones behind it, surfers on the front and cows on the bank.
+- **It Used to Be Easier to Visit**: A farm that the sea has cut into tall striped stacks, with the house on one and the barn on another, a few arches still standing and a gate with nothing on either side of it.
+- **It Took Less Time Than Reading This**: A crater four seconds after the stone hit. The rings of the ground are still going down and up, the middle has come up again, the beds at the edge are peeled back like the lid of a tin, and everything that was in the hole is on its way out in a cone.
+
 **Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In** (2026-12-25), three cells:
 
 - **Nobody Has Ever Seen One Do It**: A dry lake bed cracked into tiles all round the core, and on it stones as big as pianos, each with a long track behind it that nobody saw it make.
