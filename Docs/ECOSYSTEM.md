@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet** (2026-12-25), three cells:
+
+- **Eight Miles on the Clock**: Forty thousand new cars parked in rows beside the sea, sorted by colour, with one white one that nobody has owned up to. A ship like a shoe box, with thirteen floors and no windows, has come to fetch them.
+- **It Goes Straight Over My Aunt's House**: A city on the sides of a very steep valley, with cable cars going over the roofs instead of buses. People have started painting their roofs, because you can see them.
+- **Whatever You Do, Do Not Look at Your Feet**: A bridge with a glass floor, a very long way up between two cliffs. Some people are walking across the middle, some are going along the edge on their hands and knees, and one man is lying down.
+
 **His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol** (2026-12-25), three cells:
 
 - **His Hair Has to Touch the Grass**: Men are jumping off a tall tower of sticks with vines round their ankles that are exactly the right length. The best one goes off the top. The ground has been dug over so that it is soft, and everybody is round the bottom, dancing.

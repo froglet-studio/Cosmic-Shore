@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eight Miles on the Clock**: Go up and down the rows and find the white one. Then drive up the ramp and go right along the inside of the ship.
+2. **It Goes Straight Over My Aunt's House**: Hang on under a cabin over the washing lines, change at the top, and come back along the market at the bottom.
+3. **Whatever You Do, Do Not Look at Your Feet**: Follow the river in between the cliffs, go straight up under the bridge and look at all the shoes, and then come back over the top.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol". Never run in Unity. Toy Box, Cell Selector.
