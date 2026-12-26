@@ -236,6 +236,21 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Germs | rods with tails and hairs | shiver, some turn end for end | microscopic life, bodies |
 | Wheat | ears of wheat with awns | lean as gusts go over | fields, birds, grass |
 | Geckos | geckos climbing, toes spread | still | lizards, warm forests, caves |
+| Bamboo | clumps of jointed bamboo with sprays of leaves | still | jungle, pandas, temples |
+| Pines | the edge of a pine wood, three trees deep | still | northern woods, snow, camps |
+| Owls | owls on branches | heads go over and back | woods at night, anything watched |
+| Snails | snails and the roads they have made | still | gardens, damp, vegetables |
+| Hares | hares running, and one in three sitting up to look | still | fields, grassland, chases |
+| Frogs | frogs from above, sitting and jumping | still | ponds, rain, leaves |
+| Bicycles | bicycles with nobody on them | rock | wheels, hills, fairs |
+| Suits | hearts, clubs, diamonds and spades | turn over | games, chance, sums |
+| Keys | old keys hanging up, no two alike | swing | doors, locks, houses, ghosts |
+| Dinghies | small boats on their own bit of water | lean over and back | lakes, harbours, ships |
+| Chromosomes | chromosomes, doubled and banded | still | cells dividing, inheritance |
+| Neurons | nerve cells reaching for one another | still | nerves, brains, eyes |
+| Bottles | shelves of bottles and flasks | still | kitchens, chemists, jars |
+| Moons | the moon's whole month in rows | still | nights, tides, calendars |
+| Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -247,7 +262,7 @@ Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
-Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, and `Dust` for the shared one.
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and eight that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
@@ -317,6 +332,20 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Foragers | cut leaves and ants | Leaf, one in 2 an Emmet |
 | Drought | dust and tumbleweeds | Grain, one in 5 a Tumbleweed |
 | Snowmen | snow and snowmen | Snowflake, one in 6 a Snowman |
+| Lamplight | dust and moths | Grain, one in 4 a Moth |
+| Haunting | soot and ghosts | Ash, one in 5 a Ghost |
+| Filament | sparks and light bulbs | Spark, one in 4 a Bulb |
+| Croaking | rain and small frogs | Rain, one in 4 a Froglet |
+| Horology | brass shavings and cogs | Shaving, one in 3 a Cog |
+| Spice | salt and chillies | Salt, one in 4 a Chilli |
+| Wager | coins and dice | Coin, one in 3 a Die |
+| Infection | germs and the viruses that land on them | Rod, one in 3 a Phage |
+| Immunity | drops and antibodies | Drop, one in 2 an Antibody |
+| Bloodstream | plasma and red cells | Drop, one in 2 a Corpuscle |
+| Fireworks | sparks and rockets | Spark, one in 5 a Skyrocket |
+| Schoolroom | shavings and pencils | Shaving, one in 4 a Pencil |
+| Pantry | crumbs and mice | Grain, one in 5 a Mouse |
+| Roost | splinters and bats | Splinter, one in 4 a Bat |
 
 | Sky | What it is | Good for |
 |---|---|---|

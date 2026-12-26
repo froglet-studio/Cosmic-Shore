@@ -77,8 +77,8 @@ def hares():
     """Hares going flat out all the way round, ears back, and one in three sitting up to look."""
     run = [(-70, -6), (-58, 14), (-30, 26), (0, 20), (28, 26), (46, 36), (62, 32), (72, 18), (62, 10), (46, 8), (40, -8), (66, -34), (60, -40), (28, -16), (0, -8), (-24, -12), (-62, -40), (-96, -48), (-98, -42), (-68, -30), (-54, -14)]
     sit = [(-26, -46), (-34, -20), (-22, 8), (-10, 26), (-6, 42), (8, 50), (22, 44), (28, 34), (14, 26), (12, 4), (16, -30), (30, -44), (26, -50), (-10, -50)]
-    piece = M.join(outline(smoothed(run, 2), 4.8), outline(smoothed([(42, 34), (18, 52), (-10, 56), (12, 42)], 2), 3.8), ring(3.6, 3, 6, at=(56, 24)), ring(6, 3.6, 7, at=(-76, 2)),
-                   outline(smoothed([(150 + 1.25 * x, -14 + 1.25 * y) for x, y in sit], 2), 4.8), *(outline(smoothed([(150 + x, 46 + y) for x, y in ear], 2), 3.6) for ear in (((-2, 0), (-16, 38), (-8, 52), (4, 34), (6, 2)), ((8, 2), (10, 40), (20, 50), (22, 30), (14, 2)))), ring(3.6, 3, 6, at=(168, 34))) - np.array([40, 0, 0])
+    piece = M.join(outline(smoothed(run, 2), 6.2), outline(smoothed([(42, 34), (18, 52), (-10, 56), (12, 42)], 2), 4.8), ring(3.6, 3, 6, at=(56, 24)), ring(6, 3.6, 7, at=(-76, 2)),
+                   outline(smoothed([(150 + 1.25 * x, -14 + 1.25 * y) for x, y in sit], 2), 6.2), *(outline(smoothed([(150 + x, 46 + y) for x, y in ear], 2), 4.6) for ear in (((-2, 0), (-16, 38), (-8, 52), (4, 34), (6, 2)), ((8, 2), (10, 40), (20, 50), (22, 30), (14, 2)))), ring(3.6, 3, 6, at=(168, 34))) - np.array([40, 0, 0])
     rng = np.random.default_rng(609)
     d = []
     for p in M.relaxed(25, 609, rounds=24, jitter=0.6):
@@ -108,12 +108,12 @@ def bicycles():
     """Bicycles, hung up by nothing, every one with its bell on, rocking to and fro."""
     s = []
     for x in (-58, 58):
-        s += [ring(40, 4.6, 20, at=(x, -20)), ring(5, 4, 6, at=(x, -20)), *(bar((x + 5 * math.cos(a), -20 + 5 * math.sin(a)), (x + 38 * math.cos(a), -20 + 38 * math.sin(a)), w=1.9) for a in np.arange(9) * TAU / 9)]
-    s += [bar((-58, -20), (-24, 34), w=4.6), bar((-58, -20), (-8, -22), w=4.6), bar((-26, 46), (-8, -22), w=4.8), bar((-8, -22), (38, 30), w=5), bar((-24, 32), (37, 36), w=5), bar((58, -20), (36, 34), (32, 52), w=5),
-          bar((32, 52), (46, 58), (56, 50), (50, 42), w=4.2), bar((-42, 48), (-28, 49), (-12, 45), w=8), ring(11, 3.8, 10, at=(-8, -22)), bar((-8, -22), (2, -40), (10, -40), w=3.8), bar((-8, -22), (-18, -4), (-10, -4), w=3.8), ring(5, 3.4, 7, at=(40, 64))]
+        s += [ring(40, 6.5, 20, at=(x, -20)), ring(5, 4, 6, at=(x, -20)), *(bar((x + 5 * math.cos(a), -20 + 5 * math.sin(a)), (x + 38 * math.cos(a), -20 + 38 * math.sin(a)), w=2.6) for a in np.arange(9) * TAU / 9)]
+    s += [bar((-58, -20), (-24, 34), w=6.2), bar((-58, -20), (-8, -22), w=6.2), bar((-26, 46), (-8, -22), w=6.4), bar((-8, -22), (38, 30), w=6.6), bar((-24, 32), (37, 36), w=6.6), bar((58, -20), (36, 34), (32, 52), w=6.6),
+          bar((32, 52), (46, 58), (56, 50), (50, 42), w=5.6), bar((-42, 48), (-28, 49), (-12, 45), w=8), ring(11, 3.8, 10, at=(-8, -22)), bar((-8, -22), (2, -40), (10, -40), w=3.8), bar((-8, -22), (-18, -4), (-10, -4), w=3.8), ring(5, 3.4, 7, at=(40, 64))]
     d, rng = spread(170, 613, -0.1, 0.3, 0.7)
     late = rng.uniform(0, TAU, len(d))
-    return M.join(*s), d * RADIUS, level(d), same(rng.uniform(0.95, 1.6, len(d))), lambda phase: about(IN, 0.16 * np.sin(TAU * phase * 2 + late))
+    return M.join(*s), d * RADIUS, level(d), same(rng.uniform(1.25, 1.9, len(d))), lambda phase: about(IN, 0.16 * np.sin(TAU * phase * 2 + late))
 
 
 def suits():
@@ -149,11 +149,11 @@ def keys():
 
 def dinghies():
     """Small boats out on a Sunday, each with its own bit of water, leaning over and coming up again."""
-    s = [outline(smoothed([(-62, -8), (-48, -32), (0, -40), (48, -32), (72, 2), (30, -8), (-20, -11)], 2), 5), bar((0, -10), (0, 112), w=4.4), outline(smoothed([(-7, -2), (-7, 104), (-34, 56), (-56, 8)], 3), 4.2), outline([(8, 0), (8, 92), (54, 6)], 4.2),
-         *(bar((-8, y), (-8 - k, y - 6), w=2.4) for y, k in ((76, 14), (48, 28), (24, 38))), bar((0, 112), (18, 107), (0, 101), w=3.4)]
+    s = [outline(smoothed([(-62, -8), (-48, -32), (0, -40), (48, -32), (72, 2), (30, -8), (-20, -11)], 2), 6.4), bar((0, -10), (0, 112), w=4.4), outline(smoothed([(-7, -2), (-7, 104), (-34, 56), (-56, 8)], 3), 5.6), outline([(8, 0), (8, 92), (54, 6)], 5.6),
+         *(bar((-8, y), (-8 - k, y - 6), w=2.4) for y, k in ((76, 14), (48, 28), (24, 38))), bar((0, 112), (18, 107), (0, 101), w=4.2)]
     for k, y in enumerate((-54, -68, -82)):
         n = 78 - 18 * k
-        s.append(bar(*((x, y + 5 * math.sin(x / 9.5 + k)) for x in np.linspace(-n, n, 11 - 2 * k)), w=3.4))
+        s.append(bar(*((x, y + 5 * math.sin(x / 9.5 + k)) for x in np.linspace(-n, n, 11 - 2 * k)), w=4.2))
     d, rng = spread(200, 619, -0.1, 0.25, 0.7)
     late = d @ W.unit(np.array([0.6, 0.5, -0.6])) * 5 + rng.uniform(-0.4, 0.4, len(d))
     return M.join(*s), d * RADIUS, level(d), same(rng.uniform(0.8, 1.45, len(d))), lambda phase: about(IN, 0.23 * np.sin(2 * TAU * phase - late))
