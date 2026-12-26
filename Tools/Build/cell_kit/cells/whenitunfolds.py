@@ -60,18 +60,18 @@ def miura(w, at, ex, ey, ez, cols, rows, a, b, open_, dom, part, grid=2):
 
 
 def build(w):
-    def roof(p):                                                             # the big one, and it goes right over you and down the back
-        g = 0.15 + p[1] / 1010.0
-        r = 1010 + p[2]
-        return np.array([p[0] * 0.94, r * math.cos(g), r * math.sin(g)])
-    miura(w, roof, X, UP, Z, 20, 24, 124.0, 130.0, 0.6, (HILL, VALLEY), "roof", 3)
+    def roof(p):                                                             # the big one, and it stands up behind everything, and it goes right over
+        g, h = 1.42 + p[1] / 1000.0, p[0] / 1000.0
+        r = 1000 + p[2]
+        return np.array([r * math.sin(h), r * math.cos(h) * math.cos(g), r * math.cos(h) * math.sin(g)])
+    miura(w, roof, X, UP, Z, 20, 17, 196.0, 204.0, 0.6, (WINGS, HILL), "roof", 3)
     row = ((-760.0, -330.0, 0.05), (-560.0, -400.0, 0.22), (-250.0, -480.0, 0.42), (190.0, -500.0, 0.62), (660.0, -400.0, 0.84))
     for k, (x, y, op) in enumerate(row):                                     # shut, and not so shut, and open
         c = np.array([x, y, -640.0 + 0.00055 * x * x])
         f = W.unit(np.array([-x * 0.35, 260.0, -900.0]))
         ex = W.unit(np.cross(UP, f)) * -1
         ey = np.cross(f, ex) * (1 if np.cross(f, ex)[1] > 0 else -1)
-        miura(w, lambda p, c=c: c + p, ex, ey, f, 8, 8, 60.0, 64.0, op, (WINGS, WINGS if k % 2 else HILL), "paper", 1)
+        miura(w, lambda p, c=c: c + p, ex, ey, f, 8, 8, 60.0, 64.0, op, (VALLEY, VALLEY if k % 2 else HILL), "paper", 1)
     for k in range(4):                                                       # it is how a leaf does it: these are just out of the bud
         g = -2.2 + 1.45 * k
         o = np.array([math.sin(g), 0, math.cos(g)])
@@ -98,7 +98,7 @@ def build(w):
             p = c + np.array([x, 34 * (abs(i) % 2) - 17, 58.0 * z - 40])
             if abs(i) > 2 and fits(p, 470, 1150):
                 w.part = "panel"
-                w.plate(p, UP + X * 0.55 * (1 if abs(i) % 2 else -1), Z, (62, 13, 53), WINGS if z else HILL)
+                w.plate(p, UP + X * 0.55 * (1 if abs(i) % 2 else -1), Z, (62, 13, 53), VALLEY if z else HILL)
     for q in W.fibonacci(64):
         p = c + q * np.array([112.0, 104, 200]) + Z * -40
         if fits(p, 470, 1150):
