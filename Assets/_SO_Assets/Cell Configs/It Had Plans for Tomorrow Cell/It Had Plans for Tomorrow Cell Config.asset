@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Plans for Tomorrow Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Plans for Tomorrow
+  Description: It has no mouth, because it was never going to need one. It came up through the water this afternoon and put on wings, and then, because it is the only insect that does this, it changed its mind about them and put on a better pair. There are about four thousand others here and they are all dancing, and it is the best evening any of them has ever had. Come up from the river, in between the wings, go round the core, over the enormous eyes, and away along one of the three long tails.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 590cd087eca2de097ab6446d9a9a2a10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6cec5a0923d1d3953829f61ddba0a2e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 39360200
+    RestlessExitVolume: 39357000
+    FrenzyEnterVolume: 39409600
+    FrenzyExitVolume: 39400000

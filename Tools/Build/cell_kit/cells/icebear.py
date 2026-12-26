@@ -165,7 +165,7 @@ SHOTS = {
     "above": {"pos": at(720, 900, 260).tolist(), "target": at(0, 480, 60).tolist(), "fov": 104},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.0},
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
     {"species": "TubeSponge", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

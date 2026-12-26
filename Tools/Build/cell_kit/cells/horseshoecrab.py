@@ -180,9 +180,9 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Halimeda", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Diatom", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Diatom", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("HorseshoeCrab", "Mass"), ("HorseshoeCrab", "Time"), ("Trilobite", "Space"), ("Tern", "Charge"))]
