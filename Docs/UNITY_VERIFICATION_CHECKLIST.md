@@ -35990,6 +35990,32 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eighteen forests, The Rent Is Very Reasonable to It Was in a Ditch (2026-12-26, `claude/forest-cells-98`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{antplant,monkeypot,storksbill,bowiea,pelicanflower,creepingdevil,sandboxpod,trufflepig,yuccamoth,shampooginger,vegetablesheep,mouseplant,dandelion,bucketorchid,jackfruit,agave,shrewpitcher,angelorchid}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eighteen builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Rent Is Very Reasonable: in where it is cut, through the rooms, round the core, and out by a front door.
+- [ ] Let Go of the Nut: in at the mouth, round the core past the nuts, and out under the lid.
+- [ ] Nobody Is Turning It: down the turns of the screw, round the core, and out along the long tail.
+- [ ] It Has Got Out: in through the skin, round the core, and up into the tangle.
+- [ ] Children Wear It as a Hat: in at the middle of the face, round the core, and out through the pouch.
+- [ ] It Is Coming This Way: along its back, round the core, and off over the ones in front.
+- [ ] They Called It the Monkey's Pistol: in between two of the pieces, round the core, and out past the spiked trunks.
+- [ ] The Pig Found It: in at the cut, round the core, and up over the pig.
+- [ ] They Have an Understanding: in under the petals, round the core, and out past the moth.
+- [ ] Squeeze It: in where the cups are gone, round the core, up the middle, and out over the rims.
+- [ ] One of These Is a Sheep: in through the wool, round the core, and out by the back.
+- [ ] Where Are They All Going: in at the side, round the core, and out underneath the tail.
+- [ ] It Is About Ten Past: in on the side that has gone, round the core between the stalks, and away with the others.
+- [ ] Everybody Falls In: in over the rim, round the core over the water, and out by the little door at the back.
+- [ ] It Grows Out of the Side: in where the slice is, round the core among the yellow pods, and out past the trunk.
+- [ ] It Has Been Saving Up: in between the blades, round the core, and up the mast past every plate of flowers.
+- [ ] Do Not Mind Me: in at the front, round the core, up behind the seat, and out under the lid.
+- [ ] It Was in a Ditch: in between the arms, round the core, up behind the wings, and over the halo.
+
 ## 🔴 Twelve forests, Not Seen Since Chicago to It Has Never Been Struck (2026-12-26, `claude/forest-cells-97`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{thismia,cedarapple,hydnora,ghostorchid,devilscigar,snakeplant,loveliesbleeding,dolphinstring,medlar,papaya,lychee,houseleek}.py`.
