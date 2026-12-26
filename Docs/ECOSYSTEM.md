@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze** (2026-12-25), three cells:
+
+- **It Always Does the Least It Can**: Eight bent wires dipped in soap, and the skin on each takes the smallest shape there is: a waist between two rings, a spiral slide, a saddle, a cube that goes in to a little square in the middle. These are the real shapes that soap makes.
+- **The Starfish Has Plenty of Time**: Under the sea ice, very cold salt water drips from the roof and makes itself a pipe of ice on the way down. Eleven of these fingers hang here. Where one has touched the floor the floor freezes, and the starfish are leaving.
+- **Somebody Is Going to Sneeze**: Five pyramids of fifteen people stand round the core, and a sixth has just fallen down. In one of them somebody in the second row is about to sneeze.
+
 **One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side** (2026-12-25), three cells:
 
 - **One Push, and Then Leave It Alone**: Four drawings made by a pen on a pendulum, each a little smaller at every swing, so that they are ribbons winding in to a small hole. One is a shell, one a knot, one the inside of a rose, and one has a kink in it because of the cat.

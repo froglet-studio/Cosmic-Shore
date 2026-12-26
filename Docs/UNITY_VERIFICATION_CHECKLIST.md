@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Always Does the Least It Can**: Fly through the waist and down the slide without popping anything.
+2. **The Starfish Has Plenty of Time**: Fly up between the fingers, and up the inside of a big one.
+3. **Somebody Is Going to Sneeze**: Fly in between the arms and legs, and round the top of each one where the small one is waving.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side". Never run in Unity. Toy Box, Cell Selector.
