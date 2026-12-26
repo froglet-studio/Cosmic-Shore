@@ -101,7 +101,8 @@ jobs:
   validate:
     name: Static validation
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 6.3 to 9.7 minutes on 2026-12-26, most of it the generators step, which grows with every species.
+    timeout-minutes: 20
     outputs:
       # Whether this push touched anything a Unity compile could possibly care
       # about. Read by the unity job to skip the expensive stage on pushes that
