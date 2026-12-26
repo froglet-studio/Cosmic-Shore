@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing in There but Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing in There but Shoes
+  Description: He had made the glass box that she was in, so he knew how the screws went. On the Sunday night he hid in a cupboard with the easels. On the Monday they were shut. He took her off the four nails, and out of the frame, and she was only a plank, about as big as a tea tray. He put her under his smock. The door at the bottom was locked, and he sat on the stairs, and a plumber came along and let him out. Nobody noticed all that day. Nobody noticed until eleven o'clock on the Tuesday, and even then a guard said that she was very likely upstairs, having her photograph taken. They shut the frontiers. They arrested a poet. They asked a young painter some questions, and he cried. More people came to see the wall than had ever come to see her. They queued for hours, and looked at four nails, and some of them left flowers. And the police did call on him. They called on everybody who had worked there. They sat in his room, and they wrote it all down, that he had been at home, and they rested the paper on the trunk. She was in there for two years, under his shoes, next to the stove, so as to keep her dry. The core is her. She has always looked as if she was about to say something, and it turns out that it was this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2e2e8abe0f5b735746aafcaf6f9d509, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c74e89ab05e032717629b8c91f61ae25, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 125117200
+    RestlessExitVolume: 125114000
+    FrenzyEnterVolume: 125183600
+    FrenzyExitVolume: 125174000

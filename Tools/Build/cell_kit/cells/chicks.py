@@ -15,7 +15,7 @@ KEY = "chicks"
 SEED = 401
 NAME = "Open Wide"
 DESCRIPTION = "Five chicks have felt the nest move and are all mouth. The core is what they think is for dinner. Fly from throat to throat round the ring, down between the thin necks, and out through the weave of the nest."
-PARTS = {"nucleus": "Shattered", "membrane": "Wicker", "cytoplasm": ("Birdsong", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Clutch", "membrane": "Wicker", "cytoplasm": ("Birdsong", "globes"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "five living chicks, and a parent that has been back two hundred times today",
     "today": "the young of a creature feed themselves from the moment they appear",

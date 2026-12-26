@@ -202,7 +202,7 @@ SHOTS = {
     "strings": look(W.unit(WHERE[9] + WHERE[12]) * 700, W.unit(WHERE[9]) * 760 + Y * 160, 100, Y),
     "outside": at(14, 1130, 60, 40, 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Dust", "layers"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Masks", "membrane": "Pawprints", "cytoplasm": ("Dust", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

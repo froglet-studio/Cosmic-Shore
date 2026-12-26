@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Ate the Corn and Everybody Waited Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Ate the Corn and Everybody Waited
+  Description: It had four hundred pieces in each wing. It could flap, and it could stretch its neck out, and it could quack, and it could drink. A man called Vaucanson had made it, and you could pay to come in. He put some corn in his hand, and it ate it. Everybody clapped. Then he said, ladies and gentlemen, if you would not mind waiting for a minute. So they all waited. They were dressed very nicely. And then it did what a duck does. Nobody had ever seen anything like it. They told the king. A very clever man called Voltaire said that without the duck there would be nothing to remind you of the glory of France. People came for years. Then it got lost, and somebody found it in an attic, and it had gone quite thin, and a clockmaker spent three years on it, and he had a look inside to see how it worked. There were two boxes. The corn went into one of them. The other one had been filled up before they opened the doors. It was breadcrumbs, dyed green. The man had said that he would explain it one day, and he never did, and he had gone on to make a machine that wove silk, and the weavers threw stones at him. The core is the duck. It does not know about the boxes. It thinks that it is doing rather well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 530a75cff085af51e9a21947c6c1339f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cef1c503507e467ccb682db267ce756f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 129770200
+    RestlessExitVolume: 129767000
+    FrenzyEnterVolume: 129836600
+    FrenzyExitVolume: 129827000

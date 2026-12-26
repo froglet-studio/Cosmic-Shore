@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Rather Walk Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Rather Walk
+  Description: It is a fish, and it has fins, and at the end of each fin there is a hand. It goes about the bottom of one cold bay on them, slowly, with its elbows out, looking cross. There are not many left, so it takes care where it puts its fingers. The core was in the way and it has decided to go over the top. Come in between its two hands, round the core, up past its chin, over the sail on its head, and along its back to the tail, which it hardly ever uses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29cf6e5c3b4288726ec5b94e640fc3f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e3591e2a9e42c994b88836ed63471fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 74527200
+    RestlessExitVolume: 74524000
+    FrenzyEnterVolume: 74575600
+    FrenzyExitVolume: 74566000

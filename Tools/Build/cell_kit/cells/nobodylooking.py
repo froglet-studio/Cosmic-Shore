@@ -236,7 +236,7 @@ SHOTS = {
     "jack": front(JACKS[3], 4.6, 740, 420, 690, 0),
     "heart": eye(HEARTS[0][0] * 700, HEARTS[0][0] * 1110, line(HEARTS[0][0], 0.0), 84),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Overhang"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "LanternCap", "element": "Space", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.3},

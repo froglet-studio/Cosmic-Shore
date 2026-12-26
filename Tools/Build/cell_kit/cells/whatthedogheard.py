@@ -132,7 +132,7 @@ SHOTS = {
     "door": eye([420, -960, -440], [-60, -200, 0], 106),
     "bits": eye([880, -60, -480], [0, 60, 60], 104),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Germs", "cytoplasm": ("Spore", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Chaetoceros", "element": "Space", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.6},

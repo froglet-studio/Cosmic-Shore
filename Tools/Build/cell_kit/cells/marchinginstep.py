@@ -131,7 +131,7 @@ SHOTS = {
     "out": eye(AX * 1040 + np.array([-150, 330, -380]), AX * 880, 98),
     "open side": eye([60, 120, -1150], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Circuit", "cytoplasm": ("Spark", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Lamp", "membrane": "Circuit", "cytoplasm": ("Spark", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

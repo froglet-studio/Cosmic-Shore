@@ -237,7 +237,7 @@ SHOTS = {
     "balloons": on(0.10, 2.9, 420, 0.47, 3.4, 400, 92),
     "chairs": on(-1.05, 1.2, 250, -1.45, 1.6, 140, 90),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Slices", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

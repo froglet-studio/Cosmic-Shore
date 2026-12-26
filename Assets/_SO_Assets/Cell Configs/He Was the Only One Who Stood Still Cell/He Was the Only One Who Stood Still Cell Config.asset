@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Only One Who Stood Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Only One Who Stood Still
+  Description: It was not empty. There were carts, and carriages, and people going to work, and a dog or two, and a woman shouting about fish. But the man at the window up on the top floor had a new kind of box, and a sheet of silver, and the light had to go on falling on it for about five minutes. If you went past it did not see you. If you stopped to blow your nose it did not see you. When he took it out, and held it over some hot mercury, which is a bad idea, there were the houses, and the trees, and every single tile, and nobody. The whole street had gone. And then somebody looked down in the corner. There was a man, with one leg up. He was having his boots cleaned. He had stood quite still, because you do, and so he is the first person that there ever was in a photograph, and you can just see the other one, a bit blurred, brushing. He put his foot down after that, and paid, and went off to wherever it was. Nobody ever found out what he was called. He never knew. The core is the boot. It is the left one. It has come up beautifully.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb78e85e5138322aa96ecc9957f605c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14162d189b4876dd45bd0563a1f1c1a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 120982200
+    RestlessExitVolume: 120979000
+    FrenzyEnterVolume: 121041600
+    FrenzyExitVolume: 121032000

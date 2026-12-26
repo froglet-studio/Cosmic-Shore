@@ -289,7 +289,7 @@ SHOTS = {
     "asleep": eye(BUNK * 640 + AXIS * 330, BUNK * 1040, AXIS, 84),
     "hatch": eye(HATCHES[1] * 520 + AXIS * 330, HATCHES[1] * 1080, AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Spore", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Spore", "even"), "sky": "Parting"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},

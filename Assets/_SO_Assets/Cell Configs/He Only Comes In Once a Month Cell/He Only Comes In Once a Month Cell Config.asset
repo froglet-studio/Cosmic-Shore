@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Comes In Once a Month Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Comes In Once a Month
+  Description: It is warm, and it is bright, and nobody will talk to you. That is what is good about it. There are thirty-six machines, and they all go round, and there is one sock that goes round in every one of them. There is a lady with a magazine. She has been on the same page since he came in. He is a big lad. He has got a very nice coat on, all over, and it was a shirt when he left the house. It was a good shirt. He does it every month, and he never remembers, and then he is in a field with one shoe and a sheep looking at him. So now he comes here instead. He sits on the bench, and he watches his trousers go round, and it is very soothing, and he has only howled the once, at the price of the powder. Something has gone wrong with number nine. There is foam. It is up to the third shelf, and it has got a duck in it. The core is the werewolf. He has got a peg on his nose for the smell, and he has folded everything. The lady has turned the page. She says, excuse me, love, you have dropped a glove. It was not a glove.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bdfe7b065cbe49d9554434a0921f3b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a6f2460384930d4b583aa96ac630659, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 92949200
+    RestlessExitVolume: 92946000
+    FrenzyEnterVolume: 93045600
+    FrenzyExitVolume: 93036000

@@ -313,7 +313,7 @@ SHOTS = {
     "raise": by(5, -330, 420, 330, 60, 0, 170),
     "steps": by(2, 330, -360, 330, 0, 0, 120),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Contours", "cytoplasm": ("Grain", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Contours", "cytoplasm": ("Tomb", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

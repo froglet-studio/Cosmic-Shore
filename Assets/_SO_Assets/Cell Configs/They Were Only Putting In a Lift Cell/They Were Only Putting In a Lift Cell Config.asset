@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Putting In a Lift Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Putting In a Lift
+  Description: It was going to be a lift. It was for people with prams. They dug down as far as somebody's cellar, and there were some clay pipes in it, and a wig. That was a morning gone. Under the wig there was a plague, and a gentleman with a hat on. Under him there was a ship. Nobody knows what a ship was doing there. The street was the river then. Under the ship there was a floor, and it had a picture of a dog on it, in little stones, and it said look out for the dog. The man with the digger got out and had his lunch. They have got a lady with a small brush now, and there are forty of her. Under the dog there was a mammoth. She is very cross about the ship. That was seven years ago, and the lift is the wrong size, and the prams have all grown up and got jobs. The core is the dog. He has been told to look after the floor and nobody has told him to stop. He has seen the brush. He would like it a bit to the left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 13f3a4bca9fb8a3f124a29e64f4dc606, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a56aea6f7941093922c3b991b240b4e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e954600d58964b0f74fdeb13f79778f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 247387200
+    RestlessExitVolume: 247384000
+    FrenzyEnterVolume: 247446600
+    FrenzyExitVolume: 247437000

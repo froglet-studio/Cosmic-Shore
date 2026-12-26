@@ -309,7 +309,7 @@ SHOTS = {
     "dogs": front(DOGS[1], 0.6, 640, 330, 520, 0),
     "fish": front(RACK, 0.4 + math.pi / 2, 660, 420, 620, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowmen", "even"), "sky": "Rime"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

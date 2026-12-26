@@ -114,7 +114,7 @@ SHOTS = {
     "over": {"pos": (A * 1100 + UA * 260).tolist(), "target": (A * 850).tolist(), "fov": 72},
     "floor": {"pos": (W.unit(A + UA * .9) * 600).tolist(), "target": (W.unit(A + VA * .5) * 640).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Canopy", "cytoplasm": ("Sprig", "layers"), "sky": "Shafts"}
+PARTS = {"nucleus": "Croziers", "membrane": "Canopy", "cytoplasm": ("Sprig", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 30, "cap": 42, "sites": W.BED, "scale": 1.5},
     {"species": "StarMoss", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.8},
