@@ -2415,6 +2415,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 271. **Loxia, Synchiropus**: ride each in all four elements. Two of two fresh judges named each at the first guess (red crossbill, sure 3 and 3; mandarinfish, sure 2 and 2). Weak spots: both tails are pinched thin at the heart, and the crossbill's eye sits on a stalk.
 272. **Macrotis, Ceratosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (bilby, sure 2 and 2, at the second drawing; Ceratosaurus, sure 3 and 2). Weak spots: the Ceratosaurus's teeth tangle with the edge of its mouth.
 273. **Cephalopterus**: ride each in all four elements. Two of two fresh judges named it at the first guess (long-wattled umbrellabird, sure 3 and 2). Weak spot: the sleeve joins the breast where a foreleg would.
+274. **Spatula**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern shoveler, sure 2 and 2, at the second drawing). Weak spot: the short line that holds the eye comes from the back of the crown.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

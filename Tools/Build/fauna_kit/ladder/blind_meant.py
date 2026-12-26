@@ -447,6 +447,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "macrotis": ("a bilby", ["bilby", "macrotis"], ["bandicoot", "rabbit", "hare", "jerboa", "elephant shrew"]),
  "ceratosaurus": ("a Ceratosaurus", ["ceratosaurus"], ["theropod", "allosaurus", "carnotaurus", "dilophosaurus", "tyrannosaurus"]),
  "cephalopterus": ("an umbrellabird", ["umbrellabird", "umbrella bird", "cephalopterus"], ["cotinga", "bellbird", "turkey"]),
+ "spatula": ("a shoveler duck", ["shoveler", "spatula", "shoveller"], ["duck", "spoonbill", "mallard"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
