@@ -849,6 +849,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Check the name in the plural and the singular.** Fiddleheads was drawn, judged and tested before anybody saw that Fiddlehead was already in the game. List every `*Flora.prefab` and read it first.
 * **Look a plant up under its other names too.** A lily of the valley was drawn, judged and put in before anybody saw that Muguet, its French name, was already in the game. Search the one-line descriptions in `Tools/Build/*_figures.py` for the shape ("round bells"), not only the names.
 * **A thing people know, with a plant in it, is named at once.** Teapot, boot, barrow, bicycle, boat, well and jar all passed first time, sure 3 of 3: draw the thing plainly and let the flowers be few and tall. Draw glass as thin staves and hoops, so the inside shows.
+* **Cut it flat to show the inside.** A geode broken with a ragged lip was a nest. Sawn, with rings on the flat face and the crystals only in the hollow, it was a geode to both judges.
+* **What grows on a thing must not come out of its mouth.** Ferns near the opening of a shell were tentacles. Moved to the roof, with flowers on stalks and turf underneath, they were a garden.
 * **Two holes side by side are eyes.** The leaf skeleton read as a mask until its holes were three, of different sizes, on one side.
 * **Stand a jar up.** Lying down, a pointed amphora with weed at its mouth was a fish. A thing is known by the way up it is used.
 * **Move the plant, not the crystal.** The clear space round the crystal cuts anything thin that runs through the middle, such as an anchor's shank. Slide the whole drawing until the crystal hangs in an opening.

@@ -5570,6 +5570,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cbbfb84c265fa9d1bdb4a64304c53b4b, type: 2}
     - {fileID: 11400000, guid: a5c4d349d9b4d23212e6551e304305e6, type: 2}
     - {fileID: 11400000, guid: f7ae6f0ba427afa332b98b051b7ede75, type: 2}
+  - Name: Geode
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6bf0c9a3e25734817eefb50b31f4e343, type: 2}
+    - {fileID: 11400000, guid: b86f386984c36b903ad2ad93c960175c, type: 2}
+    - {fileID: 11400000, guid: 78fa6ef1dd710867a42dbf73de73baa9, type: 2}
+    - {fileID: 11400000, guid: dea760a4274acb13e9a5f5b7b30fcd51, type: 2}
+  - Name: MossShell
+    ElementConfigs:
+    - {fileID: 11400000, guid: 825e9cd5f91848280afa8aaddd144607, type: 2}
+    - {fileID: 11400000, guid: eb59b483d513b8b1ed216c05d68875d7, type: 2}
+    - {fileID: 11400000, guid: 87ec191b91751c21193490a2f9ac7467, type: 2}
+    - {fileID: 11400000, guid: 1b1d3cc184c60391553fb68c25e6e9ff, type: 2}
+  - Name: StagSkull
+    ElementConfigs:
+    - {fileID: 11400000, guid: 80914ae8861cd815a517752c64ecb1a5, type: 2}
+    - {fileID: 11400000, guid: 28a965f72af61548cb74ef2aad7ae88f, type: 2}
+    - {fileID: 11400000, guid: 628284edb2abefc694d026f1afe4c8ea, type: 2}
+    - {fileID: 11400000, guid: 1d69081b850e0b54d8f3f19ace7fe90a, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7459,6 +7477,12 @@ MonoBehaviour:
     Description: "Something is looking out of the window. It only wants to know who you are. Each element is its own plant."
   - Species: AmphoraReef
     Description: "It was sent full of oil and arrived full of everything else. Each element is its own plant."
+  - Species: Geode
+    Description: "It was plain for a very long time and it did not mind. Each element is its own plant."
+  - Species: MossShell
+    Description: "The snail moved out. The garden did not. Each element is its own plant."
+  - Species: StagSkull
+    Description: "It is spring in there. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
