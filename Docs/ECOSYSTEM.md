@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them** (2026-12-25), three cells:
+
+- **Nobody Is to Look**: The guard is being changed in front of the palace, and it is the hottest day of the year. A hundred and forty-four of them are standing still in wool with a bear on each head. The third from the left has gone over, quite slowly, like a tree. Nobody is to look. A boy has looked.
+- **There Is a Handkerchief in the Middle**: Two villages have got hold of one rope, and they have been pulling since dinner time over a river with a pig on the far side of the argument. The handkerchief has not moved. The rope goes all the way round and joins up at the back, and nobody has gone to look.
+- **She Is Winning All of Them**: Forty people sit in a ring at forty boards, thinking as hard as they can. One girl goes round the inside. She stops, looks, moves something, and goes on to the next one. Three have gone home already. She has got school tomorrow.
+
 **Is That All of It, It All Came Out of There, Lane Four Has a Seal in It** (2026-12-25), three cells:
 
 - **Is That All of It**: They paste the world on in strips, like peeling an orange backwards. Eight are on. One is half on, and it has most of the sea in it, and there are three to go. A dozen little ones are hung up to dry, and one of them has got two Australias. Nobody has noticed.

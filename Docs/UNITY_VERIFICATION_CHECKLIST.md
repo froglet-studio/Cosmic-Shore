@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Is to Look**: Go along between the rows under the tall hats, over the one who is lying down, up the front of the palace past the balcony, and then away round the three ribbons of smoke that the aeroplanes have left.
+2. **There Is a Handkerchief in the Middle**: Start at the handkerchief, over the water, and follow the rope between the two lines of people leaning back, until you come to the two big ones at the end with their backs to each other.
+3. **She Is Winning All of Them**: Fly round between the tables and the world, with the boards on one side of you and the carpet on the other, then up to look at the cup, and out over the people on the benches.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Is That All of It, It All Came Out of There, Lane Four Has a Seal in It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Is That All of It, It All Came Out of There, Lane Four Has a Seal in It". Never run in Unity. Toy Box, Cell Selector.
