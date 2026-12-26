@@ -36742,6 +36742,31 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Seventeen forests, Mind the Cottage to They Have Been Talking About You (2026-12-26, `claude/forest-cells-105`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{woodroll,mobiuswood,knottree,sampler,willowden,chairoplane,alphorn,toboggan,potbound,woodplane,seasonwheel,handscroll,treeconveyor,huskies,bamboochute,hollowlog,underthewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seventeen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Mind the Cottage: in at the open end, round the light, all along the inside between the tree tops, and out where the edge of it stops.
+- [ ] He Only Went Out for Ten Minutes: in through the ring, round the light, along over the trees, and keep going until you are under them.
+- [ ] It Was to Remember Something: in through the loop, round the light, over and under and over along the bark, and out by the roots.
+- [ ] Please Do Not Look at the Back: in past the needle, round the light, along the front from tree to tree, and out through the hoop.
+- [ ] You Have to Say the Word: in at the doorway, round the light, up along the plait, and out through the tuft on the top.
+- [ ] Somebody Has Found the Lever: in between the chains, round the light, along with the chairs, and out when it lets you.
+- [ ] They Will Have Heard That in Austria: in at the big end, round the light, down the narrow part as far as you dare, and out with the note.
+- [ ] You Steer and I Will Scream: in at the top, round the light, down in the gutter with the rest of them, and out at the bottom in a heap.
+- [ ] It Did Say to Repot It: in at the crack, round the light, round and round and round with the rest of it, and out at the top, where the leaves are.
+- [ ] All in One Go: in at the loose end, round the light, along the curl with the grain, and out at the slot.
+- [ ] It Is Always October over There: in between the blossom, round the light, along over the tops through the whole year, and out where it is snowing.
+- [ ] There Is Somebody Very Small on the Bridge: in at the gap, round the light, along the mountains with the river on your left, and out past the red stamp.
+- [ ] Would You Like That Wrapped: in behind the last one, round the light, along over all the pointed tops, and out through the trumpet.
+- [ ] They Think It Is Just Ahead: in over the sled, round the light, along above all their backs, and out past Biscuit.
+- [ ] Any Minute Now It Will Go Tock: in under the first drip, round the light, down from pipe to pipe, and out over the stone.
+- [ ] Do Not Wake the One on the End: in at the big end, round the light, along over their backs, and out of the hole in the roof.
+- [ ] They Have Been Talking About You: in on the edge of it, with the wood above you and the talk below you, round the light the way that the threads go, and up through the hole, and stand very still.
+
 ## 🔴 Eight forests, It Was Only Going Up to Every One of Them Knew Somebody in It (2026-12-26, `claude/forest-cells-104`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{mooncaught,paperwood,clockworktree,violinwood,greenship,autumnpaint,seeddrawers,logcabin}.py`.
