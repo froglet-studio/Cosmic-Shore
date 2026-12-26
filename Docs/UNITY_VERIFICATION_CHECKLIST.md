@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Walked, If You Must Know**: Go along a row at the height of the hats, then in under the ropes of the one that is walking.
+2. **It Has to Break on the First Go**: Go down the slip between the props with the ship right over you, out at the stern where the river jumps up, and back along the deck.
+3. **They Are Taking the Lake Away**: Follow the blocks along the black water, up a ramp, and round the walls of ice behind the shed.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door". Never run in Unity. Toy Box, Cell Selector.
