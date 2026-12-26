@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It** (2026-12-25), three cells:
+
+- **It Is Dirty Again at the Top**: A very tall building made entirely of windows, with six people hanging down the outside of it on ropes and cradles. It takes them a year to reach the bottom, and by then the top wants doing.
+- **They Drank the Lake Again**: A hill of forest is burning, and beside it lies a lake. Four aeroplanes come down one after another, skim the water with a hole open in the floor, and go up again to drop the lake on the fire.
+- **That Is a Long Way to Carry It**: A line of camels crosses the desert with slabs of salt tied to both sides, from the pans where people lever it out of the ground to a town that is waiting for it.
+
 **Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River** (2026-12-25), three cells:
 
 - **Squares, All the Way to the Sky**: A desert on its way to a railway line, and thousands of little walls of straw poked into the sand in squares to hold it still. Beyond the last square the dunes are still loose, and forty people are kneeling there with spades.

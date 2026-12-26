@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Dirty Again at the Top**: Climb the glass past the cradles with the street a long way below, then go over the roof and look at the helipad and the arms that hold the ropes.
+2. **They Drank the Lake Again**: Come in low over the lake behind the aeroplane that is scooping, follow it up over the trees, and go through the falling water to the edge of the fire.
+3. **That Is a Long Way to Carry It**: Start over the salt pans among the people with the levers, then follow the camels nose to tail across the sand until you come to the tower in the town.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River". Never run in Unity. Toy Box, Cell Selector.
