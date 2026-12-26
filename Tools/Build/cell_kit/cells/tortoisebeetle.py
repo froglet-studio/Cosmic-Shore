@@ -16,7 +16,7 @@ KEY = "tortoisebeetle"
 SEED = 1146
 NAME = "It Thinks It Is Hidden"
 DESCRIPTION = "When anything comes near it pulls in its feet, and its feelers, and its head, and lets the shell down flat on the leaf all round, and nothing can get a claw under it. It is an excellent shell. It is also completely clear. You can see its feet. Nobody has liked to say. It has not got everything in yet, so there is still a gap under the edge at the front. Go in there, round the core between the legs, and out through one of the holes it has eaten in the leaf."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Druse", "membrane": "Beetles", "cytoplasm": ("Drop", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living tortoise beetle on a bindweed leaf",
     "today": "a shell is there so that nothing can see in",

@@ -15,7 +15,7 @@ KEY = "skunk"
 SEED = 563
 NAME = "You Were Told Twice"
 DESCRIPTION = "A spotted skunk is standing on its hands with its tail up and the core against its chest. There were two warnings before this one. Fly between its arms, up behind the core along the stripes, out over a back foot, and through the tail."
-PARTS = {"nucleus": "SeedHead", "membrane": "Pawprints", "cytoplasm": ("Spore", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Tuft", "membrane": "Pawprints", "cytoplasm": ("Lawn", "streams"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living spotted skunk, out of patience",
     "today": "a creature that is attacked was never given the chance to say so first",

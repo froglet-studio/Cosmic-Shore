@@ -16,7 +16,7 @@ KEY = "babirusa"
 SEED = 1151
 NAME = "They Were Meant to Go Down"
 DESCRIPTION = "A pig has four tusks. Two grow up, and two grow down. In this pig the two that should have gone down have turned round and gone up as well, through the top of its nose, and then over, towards its own forehead. Nobody knows what they are for. They break if it fights with them. It does not discuss it, and it is in every other way a sensible animal that likes mud. The core has got in behind the bars. Go in over the snout, between the tusks, round behind the core, and out past an ear."
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Antlers", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living babirusa in a wallow on an island",
     "today": "a tooth grows in a mouth",

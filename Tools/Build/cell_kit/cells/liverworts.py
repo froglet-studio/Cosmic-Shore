@@ -138,7 +138,7 @@ SHOTS = {
     "road": {"pos": (W.unit(D0 + O0 * 0.42) * 560).tolist(), "target": (D0 * 480 - O0 * 120).tolist(), "fov": 92},
     "under": {"pos": (D0 * 610 + O0 * 210).tolist(), "target": (D0 * 960 - O0 * 40).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Rain", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Caps", "membrane": "Foam", "cytoplasm": ("Rain", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

@@ -144,7 +144,7 @@ SHOTS = {
     "inside": {"pos": (D0 * 520 + C0 * 30).tolist(), "target": (D0 * 900 - C0 * 40).tolist(), "fov": 96},
     "among": {"pos": (D0 * 900 - B0 * 420).tolist(), "target": (D0 * 640 + C0 * 330).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Auger", "membrane": "Roots", "cytoplasm": ("Oakfall", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Auger", "membrane": "Autumn", "cytoplasm": ("Oakfall", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "ShelfStair", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Haircap", "element": "Time", "count": 18, "cap": 27, "sites": W.BED, "scale": 1.0},

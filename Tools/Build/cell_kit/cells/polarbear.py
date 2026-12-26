@@ -16,7 +16,7 @@ KEY = "polarbear"
 SEED = 1206
 NAME = "There Is a Nose at the Door"
 DESCRIPTION = "There is a hole in the ice about as big as a plate, and he has put his whole face in it to see if anybody is coming. He is very good at this. He covers his nose with his paw sometimes, because it is the only part of him that shows. He has not moved for three days, and from down here, if you did not know, you would say it was a cloud. Come up past the core, right up under his chin, round by one paw, out over the top of the ice, along his back, and down by another hole he has not found."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Whales", "cytoplasm": ("Tracks", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living polar bear on the sea ice",
     "today": "a hunter chases",

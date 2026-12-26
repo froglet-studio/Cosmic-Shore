@@ -197,7 +197,7 @@ SHOTS = {
     "out": eye(at(420, 330, 660), at(-260, -200, -700), 104),
     "back": eye(at(-240, 260, -1060), at(60, 0, 0), 108),
 }
-PARTS = {"nucleus": "Zoetrope", "membrane": "Webs", "cytoplasm": ("Snowflake", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Zoetrope", "membrane": "Webs", "cytoplasm": ("Snowday", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Snowdrop", "element": "Time", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},
     {"species": "FrostFlower", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

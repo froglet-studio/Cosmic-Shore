@@ -16,7 +16,7 @@ KEY = "potterwasp"
 SEED = 1118
 NAME = "She Never Had a Lesson"
 DESCRIPTION = "She goes and gets a mouthful of water, and finds some dust, and makes a ball, and brings it back, and puts it on. When it is as round as it ought to be she gives it a neck, and turns the edge out, which is not for anything that anybody can see. It is just how she does it. The core is what the jug is for. Fly in by the hole she has not filled in yet, and come out at the top past the wasp."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Beetles", "cytoplasm": ("Foragers", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living potter wasp on a twig in the sun",
     "today": "a creature's nest is a heap",

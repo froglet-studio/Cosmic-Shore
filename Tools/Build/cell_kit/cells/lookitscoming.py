@@ -310,7 +310,7 @@ SHOTS = {
     "fort": look(FORT * 880 - Y * 260, FORT * 540, 100, Y),
     "far": look(dirn(2.0, 0.5) * 1020, Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Constellation", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

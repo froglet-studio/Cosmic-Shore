@@ -139,7 +139,7 @@ SHOTS = {
     "ears": eye(at(-60, 260, 1090), at(0, 480, 300), 104),
     "back": eye(at(-300, -120, -1120), at(0, 80, 0), 110),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Ripple", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Band", "membrane": "Veins", "cytoplasm": ("Ripple", "even"), "sky": "Murk"}
 PARTS["cytoplasm"] = ("Drop", "layers")
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -15,7 +15,7 @@ KEY = "platypus"
 SEED = 599
 NAME = "Somebody Sewed This Together"
 DESCRIPTION = "A platypus is curled round the core. It has the bill of one animal, the coat of another, the tail of a third, and you can see where they were sewn. There is a label. Fly along the stitches at the neck, down the middle of the back, over the tail, and read what the label says, which is nothing."
-PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Spore", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Clutch", "membrane": "Ripples", "cytoplasm": ("Hatchery", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a needle, a good deal of thread, and three animals",
     "today": "a creature is one species from nose to tail",

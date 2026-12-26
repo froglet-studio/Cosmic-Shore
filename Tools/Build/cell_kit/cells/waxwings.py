@@ -16,7 +16,7 @@ KEY = "waxwings"
 SEED = 1133
 NAME = "It Has Been Up and Down the Row Twice"
 DESCRIPTION = "They sit on a branch in a line, very well turned out, and the one at the end picks a berry. It gives it to the next one, who gives it to the next one, and when it gets to the last one that one gives it back. In the end somebody eats it, usually by mistake. The core is the berry. Get in the line on the branch, go up one bird and down the other, and do not eat it."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Plumes", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "living waxwings in a rowan tree in the snow",
     "today": "a creature that finds something eats it",

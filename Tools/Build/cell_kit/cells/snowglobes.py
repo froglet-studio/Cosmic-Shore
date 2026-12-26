@@ -284,7 +284,7 @@ SHOTS = {
     "fir": shot(2, 430, 20, 0, 1.4, 72),
     "light": shot(3, 200, 40, 20, 0.9, 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Pinewood", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Constellation", "cytoplasm": ("Pinewood", "globes"), "sky": "Hush"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

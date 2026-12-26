@@ -142,7 +142,7 @@ SHOTS = {
     "among": {"pos": (D1 * 800 + O1 * 300).tolist(), "target": (D1 * 720 - O1 * 100).tolist(), "fov": 92},
     "floor": {"pos": (D1 * 530 - O1 * 240).tolist(), "target": (D1 * 600 + O1 * 100).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Brambles", "cytoplasm": ("Needles", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Marchers", "membrane": "Brambles", "cytoplasm": ("Needles", "even"), "sky": "Frost"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
     {"species": "LanternCap", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

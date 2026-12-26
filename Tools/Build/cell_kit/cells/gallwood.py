@@ -142,7 +142,7 @@ SHOTS = {
     "side": {"pos": (P1 + np.cross(G1, O1) * 430 + O1 * 60).tolist(), "target": P1.tolist(), "fov": 92},
     "far": {"pos": (P0 - np.cross(G0, O0) * 430 + G0 * 120).tolist(), "target": (P0 - G0 * 60).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Brambles", "cytoplasm": ("Dust", "layers"), "sky": "Veil"}
+PARTS = {"nucleus": "Acorns", "membrane": "Brambles", "cytoplasm": ("Dust", "layers"), "sky": "Veil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.9},
     {"species": "MapLichen", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

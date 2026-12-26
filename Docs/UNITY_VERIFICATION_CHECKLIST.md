@@ -80,7 +80,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] The shards still point at the crystal in each, and you can still find it by them.
 - [ ] A cell with another layout (Whale Fall) and one with no parts look as before: same shards, same size.
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
-- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
+- [ ] Four more on `claude/cell-parts-17` (2026-12-26): in Here Be Dragons the shards lie in a flat ring with gaps; in Volvox they stand in hollow balls; in Hourglasses they wind up a funnel; in Kelp Forest they stand in columns.
+- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers twelve layouts).
 
 ### 🔴 Two kinds of shard in one cell, on 182 cells (`claude/cell-parts-14`, 2026-12-26, Garrett) — NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
@@ -96,6 +97,18 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] The koi and the moths swim and fly head first; the wind cups turn with their round backs leading.
 - [ ] The musical box's pins pass the comb without touching it. The two balls of wire make a moving third pattern.
 - [ ] Taking control of the nucleus is counted as before: its size is unchanged.
+- [ ] The same for the twelve nuclei of `parts/places.py`: Lamp, Waterwheel, Flotilla and Railway turn, every train goes engine first and every boat bow first; Village, Feast, Icebloom, Ziggurat, Vault, Balloons, Pomegranate and Masks stand still. The core shows through each.
+- [ ] And for the fourteen of `parts/wild.py`: Jellies drift bells first; Clutch, Moon, Coral, Bones, Web, Scallops, Tuft, Acorns, Plumes, Cactus, Jaws, Molecule and Caps stand still. The threads of Web do not shimmer from the edge of the cell.
+- [ ] And for the ten of `parts/household.py`: in Flutter every butterfly flies head first and in Marchers every ant walks head first; the minute hands of Clocks go clockwise seen from outside; the balls of Atom keep to their hoops; Firs, Grove, Posy, Band, Toolbox and Reels stand still.
+- [ ] And for the twelve of `parts/toybox.py`: in Traffic every car drives forward with its wheels to the road; in Carousel the inner row of horses goes faster than the outer and no horse's leg cuts the floor; in Satellites none passes through the little world. Look at The Monkey Pot (Fruitbowl), the green ship (Anchors) and the bombardier (Rockets).
+- [ ] And for the fifteen walls of `parts/company.py`: do Owls, Bicycles, Suits, Keys, Dinghies and Spiders move with no jump as their 12 seconds start again; are Owls (the knotted tree), Hares (Hares) and Bamboo (the panda) plain from the core, and do they stay behind the world?
+- [ ] And for the fourteen motes added with them (Moth to Bat): fly close to a few in Bloodstream (Bloodstream), Haunting (Ghost Tea) and Roost (The Bat). Is each known for what it is, and does its front still point at the crystal?
+- [ ] The fourteen new pairs of shards (Cobweb, Hatchery, Feeding, Quayside, Toadwood, Lawn, Reedbed, Solution, Downpour, Mailroom, Fairground, Teatime, Tracks, Seabed): the rarer kind is known at a glance beside a vessel.
+- [ ] The fifteen pairs after them (Bathtime, Bakery, Snowday, Playroom, Endgame, Cordial, Harvest, Slicing, Tomb, Vespers, Eelgrass, Laundry, Foragers, Drought, Snowmen): the same.
+- [ ] The eleven walls of `parts/moving_walls.py` (Pendulums, Weathercocks, Sunflowers, Watchers, Compasses, Brollies, Carillon, Mobiles, Dominoes, Kites, Cranes): each piece moves smoothly for half a minute, with no jump when its 12 second loop starts again.
+- [ ] The fourteen walls of `parts/crowds.py`: Slices, Autumn, Whales, Puzzle (loose pieces only), Planets, Germs and Wheat move smoothly with no jump every 12 seconds; Herds, Hands, Starfish, Fishbones, Beetles, Cutlery and Geckos stand still and stand the right way up.
+- [ ] The eight skies Sunburst, Harbour, Nave, Stormfront, Rime, Parting, Aquarium and Overhang: the bright side of Sunburst and Nave never hides a prism in front of it.
+- [ ] The eight skies Foothills, Stillwater, Sierra, Fjord, Sundown, Moonring, Raindrop and Grooves (the sky shader is new here: far hills and rings of light): the hills meet all the way round with no seam, the crests do not shimmer while turning, and the frame rate on a phone is the same as with Starfield.
 
 ### 🔴 Ten more nuclei, ten more motes and twelve more walls, on 413 cells (`claude/cell-parts-13`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
 

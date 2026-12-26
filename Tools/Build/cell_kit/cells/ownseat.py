@@ -174,7 +174,7 @@ SHOTS = {
     "bell": eye(at(-260, 1010, 400), at(260, 420, -240), 104),
     "valves": eye(at(-560, -330, 930), at(40, -260, 560), 100),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Band", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

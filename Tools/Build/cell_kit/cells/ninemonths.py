@@ -154,7 +154,7 @@ SHOTS = {
     "tree": eye(way(1.0) * 0.62 + Z * 560 - UP * 120, way(1.0) * 1.25, 104),
     "back": eye(-Z * 1000 - UP * 260, UP * 120, 106),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Petal", "even"), "sky": "River"}
+PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Bloodstream", "even"), "sky": "River"}
 FLORA = [
     {"species": "PassionFlower", "element": "Mass", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Snowdrop", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},

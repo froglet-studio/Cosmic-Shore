@@ -377,7 +377,7 @@ SHOTS = {
     "welding": look(spot(1.38, 230, 150), spot(1.65, 60, 66), 104, spot(1.5)),
     "far": look(spot(5.7) * 1.9 - UP * 420, UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Pappus", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Railway", "membrane": "Strata", "cytoplasm": ("Pappus", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
