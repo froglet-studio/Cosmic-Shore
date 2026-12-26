@@ -120,3 +120,23 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **The part of a face that is widest goes in the open** (example, It Is Mostly Bubbles but You Can Dance to It). Seen from the way in, a big low mouth with a thick lip makes a fish at once, before its eyes or fins do; put the hole in the coat there, so that the core is what is in its mouth. A row of wires with birds on them makes a tune only if each bird is as tall as the gap between two wires.
 - **Tip a small face up to where you come from** (the runner in The Sheep Are Not Carrying Anything). The way in looks down a little, so a head under the core that faces straight out shows only its hair. Give it a frame of its own, tipped up by about 40 degrees, and put every feature in that frame. Two rows of big square teeth say more than any mouth line.
 - **One feature of a face can be the whole core** (example, It Says It Is From the Council). A cat's eye needs no cat round it: a green ring, an upright slit that takes a third of its width, a light in it, and the hole it is looking through. Close it off with a wall all round so that nothing beside it gives its size away, then put the small frightened things at the bottom.
+- **Speed is ears** (example, He Has Got His Own Goggles). Everything that the wind can move goes the same way: two long ears straight out, a scarf, a
+  tongue to one side, rain in lines. The dog itself is only a pale ball with two very large round goggles, and it reads from across the cell.
+- **Two animals, one core** (example, He Came Every Day for Seventy-Six Days). The second head rests on the first one: its nose low enough to touch
+  the forehead of the core, its face straight up from there, and its antlers level at 500 to each side. Tipped forward, the nose hid the whole of the
+  face.
+- **A face below you must look up at you** (the same). The head of the tortoise is 250 under the way in, and a face drawn straight ahead showed only
+  its top. Turn the eyes, nose and mouth 20 degrees up, about the middle of the head.
+- **An animal in its nest needs a team to itself** (example, There Is a Mouse on Middle C). In paper of four colours the mouse was gone. In plain
+  paper with a little gold, all of the mouse in cyan, she reads at once: two ears of 88, eyes of 36, whiskers past the edge of the core.
+- **A nose can be the whole of it** (example, It Is the Bottom of the Bag That He Likes). Two nostrils 0.40 to each side, each of them three rings
+  that lean out and a dark floor behind, and nobody asks where the eyes are.
+- **A head with a long jaw** (example, He Is Down in the Book as One Handbag). The core is the back of the head; the eyes stand on top as two balls of
+  110, and the jaw comes out at the bottom to 770 and gets narrower. The ribs of the aeroplane, gold and violet in turn, make the tunnel.
+- **A sleeping animal is only its face** (the same). A head laid on a body in the same colours is a heap. Use the whole core for the face: two shut
+  eyes as arcs of nine plates, a nose, a mouth, ears that stand off the top.
+- **A face the other way up** (example, He Has Told Her Not to Turn It On) is a man on his back at once, as long as the hair, the brows and the floor
+  are where they should be.
+- **A face pressed on glass** (example, You Can Not Tell Who It Is) has its nose and cheeks drawn as flat pale discs in front of everything else.
+- **The back of a head** (example, You Will Never Guess Who He Had in the Back) needs a cap, two ears, rolls at the neck, and a pair of eyes in a
+  mirror over it.

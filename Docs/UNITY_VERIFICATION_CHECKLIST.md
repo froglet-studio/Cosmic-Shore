@@ -65,6 +65,61 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Forty-eight caves that you are inside of, from She Is Hoping That It Is Not Egg to To Be Unrolled at Half Past Two (2026-12-26)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **She Is Hoping That It Is Not Egg**: can you see that it is egg?
+2. **He Can Smell His Own Breakfast**: is it plainly Africa?
+3. **It Has Not Risen and Nobody Is to Open the Door**: can you see the family at the door?
+4. **He Has Got His Own Goggles**: do the ears look like ears?
+5. **They Can Hear It but They Cannot Get It**: can you see all three children?
+6. **He Came Every Day for Seventy-Six Days**: is it clear that he is a moose?
+7. **Do Not Open until March**: do you see the eyes in the holes?
+8. **There Is a Mouse on Middle C**: can you find the hammer that is down?
+9. **It Said on the Plans That It Was Wider**: do the boots look as if they are coming at you?
+10. **The Lady Upstairs Has Lost an Arm**: can you find the real mouse?
+11. **They Know Who It Is by the Hat**: can you find the queen?
+12. **So That Is Where They All Went**: is it clear that the cat is upside down?
+13. **It Is the Bottom of the Bag That He Likes**: is it a horse at first sight?
+14. **It Has Been Ten to Three since the Ferry**: can you find the grain of sand?
+15. **He Is Down in the Book as One Handbag**: is it a crocodile from the way in?
+16. **He Has Been Looking at It Since October**: can you read the letters backwards?
+17. **There Were Only Supposed to Be Two of Them**: is it an umbrella from the way in?
+18. **The Floor Is Newer Than He Is**: does the river glow?
+19. **It Has Been Stewing Since Ten**: can you find the lost spoon?
+20. **Somebody Has Dropped the Bucket**: can you see the one with his hand on his mouth?
+21. **Do Not Stop It Now**: do the two blades read as a screw?
+22. **He Has Missed the Last Bus by Nine Thousand Years**: is it a mammoth from the way in?
+23. **You Have to Wipe the Shovel First**: does the egg read as an egg?
+24. **He Has Been Limping since the Alps**: is it a boot from the way in?
+25. **It Is Going Up to the Third Floor**: can you see that the carpet is one strip?
+26. **The Folded Over Ones Are the Best**: does the folded one look folded?
+27. **There Is a Little Castle, and Somebody Is In**: can you find the shrimp in his chair?
+28. **They Have Put a Towel Down for Him**: does the towel read as a road?
+29. **He Never Did Trust the Bank**: do the coils read as springs?
+30. **He Only Got In for a Nap**: is he a frog from the way in?
+31. **She Is Not Coming Up for That**: can you see the marks on her hood?
+32. **One of Them Has Had Enough**: does the core read as a pair rolled up?
+33. **You Can Do an Egg in There as Well**: check that the egg shows its crack and the ring below reads as one bar that goes round
+34. **He Got In All Right**: check that Miss Trimble's glasses and mouth show between the bars
+35. **He Has Discovered It, and He Has Named It after His Wife**: check that the eye reads as an eye, and the spider as the thing he has discovered
+36. **He Is on His Ninth Go**: check that the ball, the eight holes and the four people on the edge can be seen
+37. **It Keeps Going Out**: check that the lump looks alight and the rings of the wood go round
+38. **There Is a Hand in Here**: check that the fingers and the thumb read as a hand
+39. **He Has Told Her Not to Turn It On**: check that the face reads as upside down with a torch in his mouth
+40. **It Is Only a Ball to You**: check that the curved line shows on the ball and the birds read as birds
+41. **You Can Not Tell Who It Is**: check that the nose and the cheeks look flat and the hands read as hands
+42. **He Went In to Find the Corner**: check that the stripes run away from you and the face shows in the quilt
+43. **They Never Have This Trouble in the Films**: check that the face fills the duct and the slats can be seen through
+44. **The Next Train Is Not until Ten Past**: check that the cheeks, the bell and the slide read as a trombone player
+45. **You Will Never Guess Who He Had in the Back**: check that the core reads as the back of a head and the eyes show in the mirror
+46. **Everybody Lean**: check that the room is tipped and the lamp and the fish bowl are level
+47. **He Was Promised the Front This Year**: check that the core reads as the seat of a pair of check trousers
+48. **To Be Unrolled at Half Past Two**: check that the bands cross and the eyeglass makes one eye bigger
+
+---
+
 ### 🔴 Seventy-three caves, from They Are Still Finding Them in the River to It Has Been Following Us Since Crewe (2026-12-26)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

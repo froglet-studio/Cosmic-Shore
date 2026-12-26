@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Came Every Day for Seventy-Six Days Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: efb969c4febe5fde71a308f0ee612c56, type: 2}
+  - {fileID: 11400000, guid: 36a23cdc7b4672aa5b9ec4da325ba383, type: 2}
+  - {fileID: 11400000, guid: 0d952e81611822f4ec215e38791528e9, type: 2}
+  - {fileID: 11400000, guid: e23851335bf023a6c0da59b7b65b64ba, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 155d56c67c32af82f92ad6e8aff62806, type: 2}
+  - {fileID: 11400000, guid: ebe9229a9b2f7a147921fee40f271a91, type: 2}
+  - {fileID: 11400000, guid: 58ff4a658b04f387b924e0eda601196e, type: 2}
+  - {fileID: 11400000, guid: 12ecabbecc1379cc7b7599f528719f05, type: 2}

@@ -1,0 +1,117 @@
+# Being inside a thing
+
+Part of [CAVES.md](../CAVES.md). Each line was learned by drawing it wrong first; the name in brackets is the cave it came from, so
+open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add yours at the end, in this form.
+
+The recipe of the forty-eight caves behind this page: a wall about 850 out that runs away from you from z = +700 to -400 in rows 118 apart, open or dark
+at the far end; the core is somebody's face, or the one thing that everybody knows; four or five known things at 600 to 800 out with z of +400 to
++700; and somebody small near the bottom of the picture who has an opinion about it.
+
+- **A picture with gaps in one colour** (example, He Can Smell His Own Breakfast): the kit gives all three teams the same volume and shrinks the
+  plates of the two that have too much. Africa in gold came out as loose squares while violet had almost nothing to do. Look at `thinned` in the first
+  line of the drawing: any team under 0.6 wants less to do, or give the lightest team something large, such as the rim of the helmet.
+- **Look up out of a box** (example, She Is Hoping That It Is Not Egg): four sides that run towards you from the opening, the lid leaning back, finger
+  ends over the edge, and what is in the box lying big and close under your nose. The one thing that she has not seen is the nearest thing to you, so
+  you know it before she does.
+
+- **People looking in go beside the core, not behind it** (example, It Has Not Risen and Nobody Is to Open the Door). From the way in the core covers
+  25 degrees to each side, so a face behind it at 700 out was not seen at all. Heads at 850 to the side, level with the core or a little in front of
+  it, with the side walls of the room starting nearer to you, show all four.
+
+- **A pipe you are in is the best frame there is** (example, They Can Hear It but They Cannot Get It). Rings of plates round the way in, 940 out and
+  74 apart, with a joint in another colour and bolts on it, lead the eye to the core from every side. Leave a dark ring behind the core for light to
+  come in, and put the faces that look in against that dark ring.
+
+- **A box with striped walls gives depth for nothing** (example, Do Not Open until March). One slat in three in another team, running away from you on
+  all four sides, all point at the core. The end is left open and dark, so the core stands in front of nothing.
+
+- **Let something come out of the core towards you** (example, It Said on the Plans That It Was Wider). Two legs from the bottom of the core to 700
+  out, with the soles of the boots facing you and nails in them, give more depth than anything on the walls. Keep the walls plain brick, one in nine
+  gold and one in eleven cyan.
+- **Rooms on both sides, a face in the middle** (example, The Lady Upstairs Has Lost an Arm). Three floors at 590 to 980 out on each side, open to
+  you, each with two or three things in it that are 100 to 200 big, and the side walls in the lightest team, so that no other team is thinned until it
+  has gaps.
+
+- **Two walls of six-sided cells** (example, They Know Who It Is by the Hat). Each cell is six thin plates, 54 in radius, on two planes that lean a
+  little towards you, with something in half of them. A wide hat on the core closes the top without a roof.
+- **Under something low** (example, So That Is Where They All Went). A floor and a ceiling 1,300 apart, both going away, with the core between them
+  and nothing at the sides but the edge of the thing. One arm from beside the core to nearly under your nose does what the boots do in the chimney.
+- **Net, veil or grating in front of a face**: one line in every 20 degrees and no more, with eyes of 90 behind it. At 28 lines round, the face was
+  gone.
+
+- **Rings on rings, with wheels round them** (example, It Has Been Ten to Three since the Ferry). An eye that fills the core, five wide rings of
+  plates round it at 550 to 580, and twelve wheels of 150 to 215 at 700 to 900 out, each turned a little towards the way in. Nothing else is needed.
+  Give the rings all three teams, since they are the largest things there.
+
+- **A shop window from the inside** (example, He Has Been Looking at It Since October). Four faces of a box in a two-team chequer run away from you,
+  and the core is a face pressed to the glass at the far end with a flat nose and a flat hand on each side. Letters laid with the normal pointing away
+  from you (-Z) come out back to front, as they do on glass.
+- **An umbrella from underneath** (example, There Were Only Supposed to Be Two of Them). A dome round an axis tipped up by 0.42, its panels in two
+  teams with a ring of the third, moved 165 towards you so that its edge stands outside the people. On a face of 95, lay the eyes and mouth before the
+  head and 10 further out, or the head swallows them.
+
+- **A tunnel with a floor that glows** (example, The Floor Is Newer Than He Is). Ten rings of plates at 850, two teams and a little of the third, run
+  away and bend; the floor is a river all in the brightest team, tipped towards you by 0.2 to 0.4, and it leads the eye straight to the core. A ball
+  of dark plates with the bright team only in wavy cracks looks hot.
+- **A line round the wall** (example, It Has Been Stewing Since Ten). The wall of a pot in one team above and another below, with a row of the third
+  between, says how full it was. Rings of tea tipped up by 0.16, with a few leaves of five plates on them, make a floor that is not a floor.
+
+- **Looking up a shaft** (example, Somebody Has Dropped the Bucket). People who look over the far edge are hidden behind the core unless they stand
+  well out: put them at 770 out and z of +200 or more, and stop the wall there, so that the sky shows between them and the core.
+- **A blade that goes round the wall like a screw** (example, Do Not Stop It Now). Two strips of plates, 1.25 turns each, two plates high and in two
+  teams, on a wall that is mostly neutral with one row in three of the third team. The turning line leads in to the core better than any ring.
+
+- **Ice is all round hollows** (example, He Has Missed the Last Bus by Nine Thousand Years). Seven plates make one cup, in two pale teams, with one
+  dark line of ash through them. Tusks and trunks that come at you are cut off by the picture's edge: keep them within z of 760 and let them go out to
+  the side.
+
+- **From the fire's own point of view** (example, You Have to Wipe the Shovel First). Everybody has looked in at a fire; look out of it. The faces go
+  over the top of the core, in a row at the far end, and need 130 or more to be read from there. An egg is a ball in the bright team with a flat wavy
+  skirt round its middle, tipped 45 degrees towards you.
+- **The inside of something you wear** (example, He Has Been Limping since the Alps). A boot is a tunnel with an open roof: laces cross there with sky
+  between. A row of stitches in the bright team along a stripe of the second team makes any wall look like leather. A ball can be made into a square
+  tower by pushing its plates out along the fifth power of the direction.
+
+- **A spiral that runs away** (example, It Is Going Up to the Third Floor). One strip, 2.25 turns from 610 out to 930, with its near end 440 further
+  towards you at the outside than at the inside, so that every turn shows its border. It is the strongest line in to a core that there is.
+- **Foil** (example, The Folded Over Ones Are the Best). A ring of 34 plates turned 25 degrees one way and the other, at 895, in two pale teams with a
+  few of the third: the zigzag gives rays that all run to the core. A saddle, h = 0.35 (x x - y y) / R, in small square plates with a darker edge, is
+  a crisp.
+
+- **A room whose window is the core** (example, There Is a Little Castle, and Somebody Is In). The room is round, its stones run away from you, and
+  what looks in at the far end is the core. Gravel in all four colours at once is right here and almost nowhere else.
+- **Legs that make the room** (example, They Have Put a Towel Down for Him). Eight legs that go up to 330 and out to 900 and down again stand like the
+  ribs of a tent round the bath, and the eyes are eight rings in the bright team in two rows. Keep the walls neutral: the animal has the two loud
+  teams for itself.
+
+- **Stripes above and below, coils at the sides** (example, He Never Did Trust the Bank). Striped cloth in four turns, running away over your head and
+  under your feet, does the work of walls, and the sides can then be open coils that you see through. One coil near you, bent and in the bright team,
+  shows what all the pale ones are.
+- **Boards with light between** (example, He Only Got In for a Nap). Boards 118 wide every 150, on five sides, in two teams. Eyes that stand off the
+  top of the core as two balls of rings say frog before anything else does.
+
+- **Weaving** (example, She Is Not Coming Up for That). Thirty plates to a row, each 16 further out or further in than the next, turned about in the
+  row above, with thin posts behind, is a basket at once. A cobra is a flat hood in small square plates on each side of the core, in front of the
+  wall, with one ring on each half of it.
+- **Things rolled in a ball** (example, One of Them Has Had Enough). Rows of plates round a tipped axis, in stripes, spots, rings or diamonds, make
+  each ball of socks another one; five in different patterns with one pattern for the core. Put the round end of the core towards you, not its side.
+
+- **A face looking in through bars** (example, He Got In All Right). Three wide bars bent round the front of the core, with gaps where the eyes and
+  the mouth are: the core behind them is somebody outside, and you are inside. A wall of loose turned plates, no two alike, reads as chalk or rock
+  (You Can Do an Egg in There as Well).
+- **Tip the whole pit** (example, He Is on His Ninth Go). A bowl round the core hides everything on its far edge and shows you its outside. Draw it
+  level, then turn all of it 0.68 about the left to right line, leave the near edge out, and you look down into it with the far edge above the core. A
+  small class that turns each plate, ring and rod (`Tipped` in golfbunker.py) does it.
+- **A hand from the inside of what it wears** (example, There Is a Hand in Here). Fingers are stacks of rings with a wider one in another team at each
+  knuckle and a pale nail of nine plates. They come in from the lower corners, and the core is the thumb.
+- **A long trough** (example, It Is Only a Ball to You) with broken rings round the core is a pool, without one flat sheet of water.
+- **Stripes that all run to one far end** (example, He Went In to Find the Corner) give more depth than any other wall and cost no more than a plain
+  one.
+- **A tunnel by its rails** (example, The Next Train Is Not until Ten Past). Sleepers in two teams and two pale rails lead to the core better than the
+  walls do; leave out the floor under them. A thing held out at you (a trombone's slide) may cross in front of the core only if it is thin.
+- **Tip the room, not the lamp** (example, Everybody Lean). Lay the whole room along two tipped directions and leave the lamp, the water and the steam
+  straight up and down: that says it is going round a bend.
+- **Bands that cross** (example, To Be Unrolled at Half Past Two). Two sets of rings that lean opposite ways, one inside the other with wide gaps,
+  make a thing that is wrapped up, and stay open to fly through.
+- **The core can be cloth** (example, He Was Promised the Front This Year). An even check, one seam, a patch, a pocket and a belt are a pair of
+  trousers.
