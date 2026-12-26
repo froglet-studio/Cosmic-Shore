@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Dressed by Six, Gone by Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: Dressed by Six, Gone by Lunch
+  Description: She was an egg at midnight. At four in the morning she got up, in the dark, in the bamboo, so fast that you can hear it, it creaks. By five she had her hat on. By six she had let down her skirt, all the way to the floor, and it is lace, every bit of it, and nobody helped her, and there is not a stitch out. She has got until about lunch. There is no wedding. There is nobody here but flies. And she smells, there is no nice way to say this, she smells like something behind a butcher's, and the flies think that she is the most beautiful thing that they have ever seen in their lives, and do you know, they are right. Fly in through the net, round the light, and up under the hat. Mind the lace.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cb38a25986df1a100f91f7abd507146, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0b8b0ed9329d6446f0d607d0564d829, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 76266200
+    RestlessExitVolume: 76263000
+    FrenzyEnterVolume: 76313600
+    FrenzyExitVolume: 76304000
