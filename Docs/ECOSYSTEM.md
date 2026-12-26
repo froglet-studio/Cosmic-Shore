@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Is Not Going In Today, This One Is Leaving Right Now, He Did Not Ask for It** (2026-12-25), three cells:
+
+- **He Is Not Going In Today**: A bridge into the city at half past eight, with two hundred people going over it in the same black hat, and one with a kite going the other way.
+- **This One Is Leaving Right Now**: A bus station with nearly sixty buses in it, painted all over, with a boy at every door shouting that this is the one.
+- **He Did Not Ask for It**: A wild goat with a crown on, at the top of a tower three floors high in the middle of the square, being king until Thursday.
+
 **Look Both Ways, and Up, He Is Not Waving at You, It Floats, but It Does Not Steer** (2026-12-25), three cells:
 
 - **Look Both Ways, and Up**: A main road that goes straight across the only runway, with a barrier down at each side, and a very big aeroplane going past in between.
