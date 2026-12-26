@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Arms Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Arms Up
+  Description: It is dark, and it is hot, and it smells of Grandma's. The core is five. He had one arm in, and then he had two, and somebody said arms up, and he put them up, and since then there has been no news. He can see a light. That might be the neck. It might be a sleeve. He went for it once already and it was a sleeve. There are reindeer in here, all the way round, and they are the wrong way about, because this is the back of them. It took her from August. She has done him one every year, and they are always for a boy who is two sizes bigger, or two sizes smaller, and they have both got to be ever so careful about what they say. There are two hands coming up from below. One of them has got hold of his ear. A voice says, nearly there. It said that before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2517fd5922a06d113f3bde5e7781d1b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0580543457531c8ffaaad40e53f2a647, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 59501200
+    RestlessExitVolume: 59498000
+    FrenzyEnterVolume: 59560600
+    FrenzyExitVolume: 59551000

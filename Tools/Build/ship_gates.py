@@ -31,6 +31,8 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
+# The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [
@@ -119,7 +121,9 @@ GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/auth
                    'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
                    # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
                    # a fauna species gains configs and the table was not regenerated: run the script (no --check).
-                   'Tools/Build/author_shapeshifter_cell.py']
+                   'Tools/Build/author_shapeshifter_cell.py',
+                   # every cell made by the cell kit: layout flush and balanced, assets equal to its Python (/cell-maker)
+                   'Tools/Build/cell_kit/cell.py']
 
 
 def generators(root=ROOT):
@@ -140,8 +144,9 @@ def tail(text, lines=3, width=220):
     return ' '.join(last)[:width]
 
 
-def run_one(script, args, root=ROOT, env=None, timeout=GATE_TIMEOUT_S):
+def run_one(script, args, root=ROOT, env=None, timeout=None):
     """(exit code, combined output). A missing script or a timeout is a failure, never a pass."""
+    timeout = timeout or SLOW_GATES_S.get(script, GATE_TIMEOUT_S)
     try:
         p = subprocess.run([sys.executable, script] + list(args), cwd=root, env=env, capture_output=True,
                            text=True, encoding='utf-8', errors='replace', timeout=timeout)

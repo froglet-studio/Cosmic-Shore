@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Net Is Over There Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Net Is Over There
+  Description: There was a drum roll, and then a very loud bang, and somebody in a cape is now going round the core head first through a row of burning hoops. The four people with the net are running as fast as they can, and they are running the wrong way. At the far end stands a big painted board that says where the show is. It has a hole in it in the shape of a person with a cape, from yesterday. Fly out of the cannon, through the smoke and all the hoops, and through the hole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e355e54cfd5bee491d936085232de50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64508a11188c1da0cdb478c6d8f35390, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 28468200
+    RestlessExitVolume: 28465000
+    FrenzyEnterVolume: 28515600
+    FrenzyExitVolume: 28506000

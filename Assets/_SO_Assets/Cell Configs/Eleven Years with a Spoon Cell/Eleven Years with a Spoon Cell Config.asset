@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eleven Years with a Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eleven Years with a Spoon
+  Description: A tunnel out of a prison, dug with a spoon. It starts behind a bed and goes once and a half round, because it was dark, and the plan was on the back of a stamp. The core is the ball at the end of the chain. Three moles came along in the fourth year and have been very good about it. There is a mop in the bed, in a nightcap, that has fooled everyone since the spring. The tunnel comes up tonight. It comes up under the governor's desk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 581dc3f89d591b54085e33fe7cd857e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 251965a1b4566f3c1c5733bf20449a88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 68714200
+    RestlessExitVolume: 68711000
+    FrenzyEnterVolume: 68773600
+    FrenzyExitVolume: 68764000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of It Was Picked This Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of It Was Picked This Morning
+  Description: There is a market here with no ground under it. Everybody has come in a long thin boat with whatever they grow, and the canal goes right round the core with the houses standing over it on legs, so the boats go round and round and the shopping comes to you. One boat is nothing but melons, in a heap, with a small boy on top. One is all flowers. One is doing noodles, with steam, and has a queue, which in boats is a serious thing. An old man in the wrong lane is selling hats, and is wearing all of them. Fly down the water between the boats, and under the houses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 331c1672ae0cbfb655b16585df9afccd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa1a9750ff50b1a2d6e2368d14327f42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 33631200
+    RestlessExitVolume: 33628000
+    FrenzyEnterVolume: 33678600
+    FrenzyExitVolume: 33669000

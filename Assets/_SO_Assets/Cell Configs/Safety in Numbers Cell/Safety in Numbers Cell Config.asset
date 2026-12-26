@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Safety in Numbers Cell Config
+  m_EditorClassIdentifier:
+  CellName: Safety in Numbers
+  Description: A city with nobody in charge. Ten thousand bacteria have glued themselves together into towers with round heads and streets of water between. Fly the streets, go up inside a stalk that has hollowed itself out, and burst from the roof with the swimmers who are leaving to start another town.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4060d7f34a0c47e41b3ab8ea2f3dac40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9942b8ba683151a26e6b2b529d4c7e85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 27416200
+    RestlessExitVolume: 27413000
+    FrenzyEnterVolume: 27463600
+    FrenzyExitVolume: 27454000

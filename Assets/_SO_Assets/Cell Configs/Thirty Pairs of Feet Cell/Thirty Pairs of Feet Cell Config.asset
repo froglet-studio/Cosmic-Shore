@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Thirty Pairs of Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Thirty Pairs of Feet
+  Description: A dragon of paper and silk is out in the street, half as long again as the way round the world, held up on poles by thirty people who can see nothing but the person in front. It is after the pearl, which is on a stick, and somebody is running with it. The dragon is hollow all the way through. Fly in at the mouth, over the tongue, and see how long it takes to come out at the tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3cc5562e397e40d9584393e1433c54f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e0a6580cfcc8e5ccf1bfb914d01a766, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 29435200
+    RestlessExitVolume: 29432000
+    FrenzyEnterVolume: 29484600
+    FrenzyExitVolume: 29475000

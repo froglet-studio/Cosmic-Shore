@@ -237,11 +237,7 @@ namespace CosmicShore.Content
         public static Material Build(UnityDocument doc, AssetFile file, AssetLoader loader)
         {
             var body = doc.Body;
-            var shaderRef = ObjRef.From(body["m_Shader"]);
-            string shaderName = ShaderNameFor(shaderRef, loader.Db);
-            bool builtin = shaderRef.IsNull || shaderRef.Guid == AssetLoader.BuiltinExtraGuid || shaderRef.Guid == AssetLoader.BuiltinDefaultGuid;
-            var shaderPath = builtin ? null : loader.Db.PathOf(shaderRef.Guid);
-            var shader = shaderPath == null ? Shader.Find(shaderName) : Shader.Find(shaderName, shaderRef.Guid, loader.Db.ProjectRelative(shaderPath));
+            var shader = ShaderFor(ObjRef.From(body["m_Shader"]), loader.Db);
             var mat = new Material(shader) { name = body.Str("m_Name") ?? "Material" };
             mat.renderQueue = body.Int("m_CustomRenderQueue", -1); // -1: the shader's queue (Material.renderQueue)
 
@@ -279,6 +275,32 @@ namespace CosmicShore.Content
             foreach (var kw in body["m_ValidKeywords"]?.Items ?? Array.Empty<YNode>())
                 if (!string.IsNullOrEmpty(kw.Scalar)) mat.EnableKeyword(kw.Scalar);
             return mat;
+        }
+
+        /// <summary>The engine shader a serialized reference names (a material's <c>m_Shader</c>, or a script's Shader field).</summary>
+        public static Shader ShaderFor(ObjRef shaderRef, AssetDatabase db)
+        {
+            string shaderName = ShaderNameFor(shaderRef, db);
+            bool builtin = shaderRef.IsNull || shaderRef.Guid == AssetLoader.BuiltinExtraGuid || shaderRef.Guid == AssetLoader.BuiltinDefaultGuid;
+            var shaderPath = builtin ? null : db.PathOf(shaderRef.Guid);
+            return shaderPath == null ? Shader.Find(shaderName) : Shader.Find(shaderName, shaderRef.Guid, db.ProjectRelative(shaderPath));
+        }
+
+        /// <summary>
+        /// A script's Shader field (<c>[SerializeField] Shader stillShader</c>): the shader a .shader file, a Shader Graph,
+        /// a URP package shader or a built-in names; null for anything else, as Unity's own missing reference.
+        /// </summary>
+        public static Shader LoadShaderReference(ObjRef r, AssetDatabase db)
+        {
+            if (r.IsNull || string.IsNullOrEmpty(r.Guid)) return null;
+            if (r.Guid != AssetLoader.BuiltinExtraGuid && r.Guid != AssetLoader.BuiltinDefaultGuid)
+            {
+                var path = db.PathOf(r.Guid);
+                if (path == null ? !PackageShaders.ContainsKey(r.Guid)
+                    : !(path.EndsWith(".shader", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".shadergraph", StringComparison.OrdinalIgnoreCase)))
+                    return null;
+            }
+            return ShaderFor(r, db);
         }
 
         /// <summary>Shaders that ship in the URP package (not in the project), by their .meta guid.</summary>

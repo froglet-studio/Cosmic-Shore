@@ -274,6 +274,21 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ANamedWorldWinsOverTheIndex_AndHoldsAsThePoolGrows()
+        {
+            var c = Map();
+            c.Location("core").WorldName = "nautilus";
+            var pool = new List<string> { "a", "b", "c", "d", "Nautilus", "f", "g", "h" };
+            var cells = VoyageRules.Corridor(c, "jade", "core", 3, pool.Count, null, pool);
+            Assert.AreEqual(4, cells[^1], "the place's own world is the one it names");
+            Assert.AreNotEqual(4, cells[^2], "and the sea before it is another");
+            pool.InsertRange(0, new[] { "x", "y" });
+            Assert.AreEqual(6, VoyageRules.Corridor(c, "jade", "core", 3, pool.Count, null, pool)[^1]);
+            c.Location("core").WorldName = "a world nobody made";
+            Assert.AreEqual(6, VoyageRules.Corridor(c, "jade", "core", 3, 8, null, pool)[^1], "an unknown name keeps the index");
+        }
+
+        [Test]
         public void ATakeFromTheWrongPlaceIsRefused()
         {
             var c = Map();

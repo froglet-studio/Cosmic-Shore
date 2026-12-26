@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Up a Bit, No, Left a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: Up a Bit, No, Left a Bit
+  Description: The inside of a plaster cast, in the fifth week. It comes off on Friday. The core is the itch. He moved in on the second day, and he has never been so happy. It is warm, and it is dark, and nobody can get at him. They have tried a ruler. They have tried a fork. Tonight it is one of Grandma's knitting needles, and it has come very close, and he has moved over a bit. He is not a bad sort. He only wants somebody to think about him, and they do, they think about him all day long. Everybody at school has signed it. You can see it all from in here, the wrong way round, with a cat and a rocket and a heart from somebody who will not say who. He has asked if he can keep it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f061a8e4cff8e674759b5627f8f7bc6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6231b7c5e6e04919a0a8e6fc9a58b8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 287337200
+    RestlessExitVolume: 287334000
+    FrenzyEnterVolume: 287433600
+    FrenzyExitVolume: 287424000

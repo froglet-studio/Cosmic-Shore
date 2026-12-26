@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Seventeen Years Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 00f1e8c926e1564c070db01434917594, type: 2}
+  - {fileID: 11400000, guid: 885cfaeda58a02607192ca9f441085b7, type: 2}
+  - {fileID: 11400000, guid: 8f863d5c0076997ad1fa38adf5123bfd, type: 2}
+  - {fileID: 11400000, guid: ac5ade96dc27eaf8f930e290639705a9, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6f8a38498ba4beb13626f4331dcfaf56, type: 2}
+  - {fileID: 11400000, guid: a35a14b377fc43242503288d46f87edf, type: 2}
+  - {fileID: 11400000, guid: 5cf5fccfc01982aa386230e9cc1d78cf, type: 2}
+  - {fileID: 11400000, guid: d2da71421487a30bba3108d4efd4038c, type: 2}
+  - {fileID: 11400000, guid: f65cd04039d05d2dda8ebfcc63e7386c, type: 2}
+  - {fileID: 11400000, guid: f084a95dbac3ef245a34b86136ff1608, type: 2}

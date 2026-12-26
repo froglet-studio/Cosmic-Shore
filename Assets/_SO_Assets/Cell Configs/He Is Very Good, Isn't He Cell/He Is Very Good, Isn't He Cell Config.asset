@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Very Good, Isn't He Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Very Good, Isn't He
+  Description: He does the one with the wind. He does the one with the rope. Everybody has seen him do the box, and he comes to the end of it and climbs out, and there is a bow, and they all go home. This is the box. It is a real one. It came down on him on Tuesday in the middle of the wind. He has looked for the edges, and there are edges. He has knocked. They loved the knocking. He has pointed at the box, and at himself, and then at the door, and a woman in the second row laughed so much that she had to be taken outside. The core is the mime. He has never said a word on a stage in thirty-one years, and he does not think that he could start now. They are on their feet. They are throwing flowers. Every one of them lands on the lid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84080f34a18cb93e2d7cda8bcac5856a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1670a955d22bca50c4c9ba4dbb87207, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 345321200
+    RestlessExitVolume: 345318000
+    FrenzyEnterVolume: 345386600
+    FrenzyExitVolume: 345377000

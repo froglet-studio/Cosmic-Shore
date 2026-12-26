@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-a-stem-and-leaf-plant-whose-config-state-efd064",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T16:12:58+00:00",
+  "area": "Living plants",
+  "summary": "A stem-and-leaf plant whose config states a PlantScale now stands at the size it was drawn. Before, the second filing in HealthPrism.Initialize stamped the plain leaf size over every prism. Plants with no stated scale are unchanged.",
+  "why": "Peacock stood at 4% of its drawn mass, so the plants in the showcase cells barely showed.",
+  "branch": "claude/plants-full-size",
+  "lane": "ecology",
+  "commit": "344f86a9c",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/PhyllotacticFlora.cs",
+    "Tools/Build/check_flora_live_growth.py"
+  ]
+}

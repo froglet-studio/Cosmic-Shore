@@ -1165,7 +1165,7 @@ namespace CosmicShore.Engine
         /// <summary>The trail material: set, or the renderer's second material slot (where Unity serializes it).</summary>
         public Material trailMaterial
         {
-            get => _trailMaterial ?? (sharedMaterials is { Length: > 1 } m ? m[1] : null);
+            get => _trailMaterial ?? (MaterialSlots.Length > 1 ? MaterialSlots[1] : null);
             set => _trailMaterial = value;
         }
         public float lengthScale { get; set; } = 2f;

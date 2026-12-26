@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Hundred and Eleven Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Hundred and Eleven
+  Description: The pit of an opera house, in the second act. The core is the triangle. That is to say, he plays it. He has one note to play this evening. It comes after four hundred and eleven bars of nothing at all, and it is the best note in the whole thing. If it is right nobody will notice, and if it is wrong they will never talk about anything else. He is on two hundred and eight. The tubas are asleep. There is a great deal going on up on the stage, by the sound of the feet. He has not taken his eyes off the conductor since a quarter to eight. The trombone has just leaned over, and asked him in a whisper what day it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbfb354ecb6a633299252eda53f66957, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6934f7bdc408d81c16bc5b8226e5fff3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 216855200
+    RestlessExitVolume: 216852000
+    FrenzyEnterVolume: 216951600
+    FrenzyExitVolume: 216942000

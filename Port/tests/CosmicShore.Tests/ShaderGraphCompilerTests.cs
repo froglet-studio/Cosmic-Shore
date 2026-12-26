@@ -72,6 +72,58 @@ public class ShaderGraphCompilerTests
         if (ContentYamlTests.ProjectRoot != null) Assert.True(calls >= 70, $"only {calls} custom function calls found");
     }
 
+    /// <summary>
+    /// An HLSL file that gains a parameter leaves its GLSL port behind, and every graph that calls it stops
+    /// linking (SpindleGrownSway's learned turn, 2026-12-17, took all five spindle graphs and the cell membrane
+    /// down to the generic family). A call passes the node's inputs (samplers excepted) and then its outputs.
+    /// </summary>
+    [Fact]
+    public void EveryCustomFunctionCall_PassesAsManyArgumentsAsItsGlslPortTakes()
+    {
+        var wrong = new SortedSet<string>();
+        int checkedCalls = 0;
+        foreach (var p in GraphPaths())
+        {
+            ShaderGraphAsset g;
+            try { g = ShaderGraphAsset.Load(p); } catch (InvalidDataException) { continue; }
+            foreach (var n in g.Nodes.Where(n => n.Type == "CustomFunctionNode" && n.Int("m_SourceType") == 0))
+            {
+                var fn = n.Str("m_FunctionName") + "_float";
+                var takes = GlslParameterCounts(fn);
+                if (takes.Count == 0) continue; // the coverage test above names it
+                int passes = n.Inputs.Count(s => s.Type != "SamplerState") + n.Outputs.Count();
+                checkedCalls++;
+                if (!takes.Contains(passes))
+                    wrong.Add($"{fn} in {Path.GetFileName(p)}: the graph passes {passes}, the port takes {string.Join(" or ", takes)}");
+            }
+        }
+        Assert.True(wrong.Count == 0, "GLSL ports out of step with their HLSL:\n" + string.Join("\n", wrong));
+        if (ContentYamlTests.ProjectRoot != null) Assert.True(checkedCalls >= 70, $"only {checkedCalls} custom function calls checked");
+    }
+
+    /// <summary>The parameter count of every definition of <paramref name="fn"/> in the GLSL library.</summary>
+    static List<int> GlslParameterCounts(string fn)
+    {
+        var counts = new List<int>();
+        var src = ShaderGraphLibrary.Source;
+        for (int at = src.IndexOf("void " + fn + "(", System.StringComparison.Ordinal); at >= 0;
+             at = src.IndexOf("void " + fn + "(", at + 1, System.StringComparison.Ordinal))
+        {
+            int i = at + ("void " + fn + "(").Length, depth = 0, commas = 0;
+            bool any = false;
+            for (; i < src.Length; i++)
+            {
+                char c = src[i];
+                if (c == '(') depth++;
+                else if (c == ')') { if (depth == 0) break; depth--; }
+                else if (c == ',' && depth == 0) commas++;
+                else if (!char.IsWhiteSpace(c)) any = true;
+            }
+            counts.Add(any ? commas + 1 : 0);
+        }
+        return counts;
+    }
+
     [Fact]
     public void EveryProjectGraph_Compiles()
     {

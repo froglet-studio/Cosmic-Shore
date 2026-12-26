@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Left
+  Description: He is asleep. The core is Father Christmas, and he got in at six, and he sat down to take off one boot. That was as far as it went. The reindeer have got the good chairs. They are lying on their backs with their feet in the air, and the one with the nose has still got it on. It has all been done. It was every chimney there is, in one night, in the snow, and nobody saw, and nobody was missed. Two of the elves are folding up the sack. They have turned it inside out, to shake it. One of them has stopped. It was right down in the corner. It is quite a small one, with a ribbon. They have both read the label. They have looked at him, and they have looked at the clock. The littler one has started, very quietly, to put on the boots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8df0515cc2ee8660dd188c7f69635f9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a51717c3134866c49fae7a4f55ce233, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 319707200
+    RestlessExitVolume: 319704000
+    FrenzyEnterVolume: 319765600
+    FrenzyExitVolume: 319756000

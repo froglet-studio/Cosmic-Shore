@@ -20,7 +20,10 @@ HTTP:
                                  FrogletAnalyticsSink sends
     POST /v1/batch               the same
     GET  /                       the console page (Tools/Analytics/console/; public: it holds no data and asks for a key)
-    GET  /healthz                {"ok": true} (public, for uptime checks)
+    GET  /healthz                {"ok": true, "commit": "<the code's git commit>"} (public, for uptime checks and for
+                                 the Analytics update workflow to see the new code arrive)
+    POST /v1/update              admin key: ask the VM to run its self-update now (writes the request file that
+                                 froglet-analytics-update.path watches; the update itself runs as root, tests first)
     GET  /v1/me                  {"name", "admin"} for the key sent
     GET  /v1/overview?build=release&days=90[&play=all|solo_vs_ai|solo|multi]   Overview (play: Retention, Matches too)      } Authorization:
     GET  /v1/retention?build=..&days=..              Retention                        } Bearer <read key>
@@ -924,6 +927,31 @@ for _routes, _nb in ((REV65_GET, NB.GET), (REV65_POST, NB.POST), (REV65_PUT, NB.
 INGEST_PATHS = ("/batch", "/v1/batch", "/capture", "/e")
 
 
+_COMMIT = []
+
+
+def running_commit():
+    """The git commit this server's code is at, read once ("" when it is not a git checkout)."""
+    if not _COMMIT:
+        import subprocess
+        try:
+            out = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=5)
+            _COMMIT.append(out.stdout.strip() if out.returncode == 0 else "")
+        except (OSError, subprocess.SubprocessError):
+            _COMMIT.append("")
+    return _COMMIT[0]
+
+
+def update_request_path(app):
+    """Where POST /v1/update leaves its request: config "update_request", else update-requested beside the config
+    (/var/lib/froglet-analytics/update-requested on the VM, which froglet-analytics-update.path watches)."""
+    if app.config.get("update_request"):
+        return app.config["update_request"]
+    if app.config_path:
+        return os.path.join(os.path.dirname(os.path.abspath(app.config_path)), "update-requested")
+    return None
+
+
 def make_handler(app):
     class Handler(BaseHTTPRequestHandler):
         server_version = "FrogletAnalytics/1"
@@ -1076,7 +1104,7 @@ def make_handler(app):
                 return self._static(raw)
             path = raw.rstrip("/") or "/"
             if path == "/healthz":
-                return self._send(200, {"ok": True})
+                return self._send(200, {"ok": True, "commit": running_commit()})
             if self._reader() is None:
                 return self._send(401, {"error": "A read key is needed (Authorization: Bearer <key>)."})
             if path == "/v1/me":
@@ -1142,6 +1170,8 @@ def make_handler(app):
             path = urlparse(self.path).path.rstrip("/")
             if path in INGEST_PATHS:
                 return self._ingest()
+            if path == "/v1/update":
+                return self._update()
             refused = self._pick_game()
             if refused:
                 return self._send(*refused)
@@ -1215,6 +1245,21 @@ def make_handler(app):
             result = C.ask(game.agg, body.get("question"), app.config["claude_model"], app.config["claude_effort"])
             game.store.log_ask(reader, str(body.get("question") or "")[:500], result.get("sql"), "error" not in result)
             return self._send(200, result)
+
+        def _update(self):
+            """Ask for the self-update now (the GitHub Actions workflow "Analytics update" sends this). Only a key in
+            admin_keys itself, never all_keys_admin's readers. The server only leaves a file; root's update reads it."""
+            admin = _match_key(self._bearer(), app.config["admin_keys"])
+            if admin is None:
+                return self._send(401, {"error": "An admin key is needed to update the server."})
+            where = update_request_path(app)
+            if not where:
+                return self._send(503, {"error": "This server has no update request file (no config path)."})
+            already = os.path.exists(where)
+            if not already:
+                with open(where, "w") as handle:
+                    json.dump({"at": S.now_ms(), "by": admin}, handle)
+            return self._send(202, {"queued": True, "already": already, "commit": running_commit()})
 
         def _erase(self):
             if self._admin() is None:

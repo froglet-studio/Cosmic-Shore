@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Kelp Forest Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: aa67e7dfc6c341730d4660e1dd700d95, type: 2}
+  - {fileID: 11400000, guid: 7e2e6ea26f051a991b5402315c30b145, type: 2}
+  - {fileID: 11400000, guid: 70ec82e240998c110c45352a6c787e5a, type: 2}
+  - {fileID: 11400000, guid: 80ccc8248f5f03747aeea62cf63af6fa, type: 2}
+  - {fileID: 11400000, guid: fa4d4fd90e0d620624d017f9340a5c21, type: 2}
+  - {fileID: 11400000, guid: 160f27c1043ea3ded0f3000605d2e7a7, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 1c392fa9520a8e329a92d9085f76c2a6, type: 2}
+  - {fileID: 11400000, guid: 249b982438f92c3d8e5c6af64df01caa, type: 2}
+  - {fileID: 11400000, guid: 01e68b93dd37b294f72f596784253345, type: 2}
+  - {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - {fileID: 11400000, guid: 030766e042a7a02a9341d29e183e8a60, type: 2}
+  - {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}

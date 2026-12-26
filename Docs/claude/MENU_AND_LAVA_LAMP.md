@@ -66,6 +66,8 @@ public interface IScreen
 - **`ProfileDisplayWidget`** — RETIRED 2026-10-25 (on no scene or asset, deleted with the M8 dead-code pass, `Docs/Reports/DEAD_CODE_M8.md`). It displayed player name + avatar from `[Inject] PlayerDataService` / `OnProfileChanged`; do not look for it under `Assets/_Scripts/UI/Elements/`.
 - **`NavLink` / `NavGroup`** (`Assets/_Scripts/UI/Elements/`) — Tab navigation within a screen. `NavGroup` discovers child `NavLink` components and manages selection state with crossfade animations.
 - **`ModalWindowManager`** (`Assets/_Scripts/UI/Modals/ModalWindowManager.cs`) — Base class for modal windows. Caches `ScreenSwitcher` reference at startup. Handles open/close animations, audio, and modal stack integration.
+  While a window with a SOLID backing (alpha 1, no sprite, reaching both sides and the bottom) is open, the menu's scene
+  camera draws only the strip that shows past it (`HiddenWorldCrop`, 2026-12-24). A backing below alpha 1 costs the whole cell.
 
 #### Style-B component kit (the menu redesign)
 

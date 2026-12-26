@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Compile the SHIPPED shapeshifter cores (ShapeshifterLibrary.cs, ShapeshifterGenome.cs, ShapeshifterColonyPose.cs,
 # ShapeshifterOrbit.cs, ShapeshifterSchool.cs, ShapeshifterKin.cs, ShapeshifterSerpent.cs, ShapeshifterTour.cs,
-# ShapeshifterRecipes.cs, ShapeshifterRagdoll.cs, ShapeshifterMurmuration.cs, ShapeshifterEcology.cs, ShapeshifterGrowth.cs: pure C#, no Unity) with Program.cs and hold them to the lab's Python (reference.json and
+# ShapeshifterRecipes.cs, ShapeshifterRagdoll.cs, ShapeshifterMurmuration.cs, ShapeshifterEcology.cs, ShapeshifterGrowth.cs, ShapeshifterSeats.cs: pure C#, no Unity) with Program.cs and hold them to the lab's Python (reference.json and
 # recipe_reference.json, written by Tools/Build/fauna_kit/shapeshifter/unity_export.py). Exit code is non-zero on any failed bar.
 #
 #   bash Tools/Build/shapeshifter_harness/run.sh
@@ -11,7 +11,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
-DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
+if [ -z "${DOTNET_ROOT:-}" ]; then                       # a per-user install, else the system package
+  DOTNET_ROOT="$HOME/.dotnet"; [ -x "$DOTNET_ROOT/dotnet" ] || DOTNET_ROOT=/usr/lib/dotnet
+fi
 DOTNET="$DOTNET_ROOT/dotnet"
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
 REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)
@@ -20,7 +22,7 @@ OUT="${TMPDIR:-/tmp}/shapeshifter_harness"
 mkdir -p "$OUT"
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 SS="$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter"
-CORES=("$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/FaunaTurnField.cs" "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs" "$SS/ShapeshifterRecipes.cs" "$SS/ShapeshifterRagdoll.cs" "$SS/ShapeshifterMurmuration.cs" "$SS/ShapeshifterEcology.cs" "$SS/ShapeshifterGrowth.cs")
+CORES=("$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/FaunaTurnField.cs" "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs" "$SS/ShapeshifterRecipes.cs" "$SS/ShapeshifterRagdoll.cs" "$SS/ShapeshifterMurmuration.cs" "$SS/ShapeshifterEcology.cs" "$SS/ShapeshifterGrowth.cs" "$SS/ShapeshifterSeats.cs")
 # Unity compiles these against netstandard2.1, which is narrower than net8.0: fail the way Unity would, first.
 "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig "-r:$NSREF" -target:library -out:"$OUT/unityprofile.dll" \
   "${CORES[@]}" || { echo "FAIL: the shapeshifter cores do not compile against netstandard2.1 (Unity's API profile)" >&2; exit 1; }

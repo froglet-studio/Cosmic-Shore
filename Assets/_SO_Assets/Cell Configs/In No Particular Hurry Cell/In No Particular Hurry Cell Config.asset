@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In No Particular Hurry Cell Config
+  m_EditorClassIdentifier:
+  CellName: In No Particular Hurry
+  Description: The water has been told about waterfalls. It has heard that they are very exciting. It would sooner do it like this. It comes in at the top, and it fills up a pool, and when the pool is full it leans on the edge, and a little of it goes over. As it goes over it leaves some stone behind, about as much as you would get off a pencil. So the edge gets higher, and the pool gets deeper, and it waits, and it goes over again. It has built all of this. There are pools under pools under pools, and every one of them has a rim like the edge of a pie, and there is not a sound. A drop that came in at the roof when there were mammoths has got about half way down. It says that it has enjoyed it so far. The core is in the deepest one, and has gone a very good colour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9aea2463a9ecc7bae3dcee4c5743c0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7918a585a82e6cc2b1d29a8f77c02227, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 96312200
+    RestlessExitVolume: 96309000
+    FrenzyEnterVolume: 96503600
+    FrenzyExitVolume: 96494000

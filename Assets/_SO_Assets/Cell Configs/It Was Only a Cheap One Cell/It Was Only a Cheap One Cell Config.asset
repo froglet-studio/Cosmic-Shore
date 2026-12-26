@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Cheap One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Cheap One
+  Description: It went at the corner. It always goes at the corner, where the wind has been waiting behind the bank. The core was dry until a second ago, tucked up under the middle where the ribs meet, and now the whole roof has gone up the other way like a tulip, and it can see the sky, and the sky is coming down. Eight ribs, eight stays, two of them bent. One panel has let go of its corner and is clapping. Fly up the outside of it with the wind, over the edge, and down into the bowl, where the rain is starting to collect. Somebody is holding on to the handle with both hands and walking backwards and laughing. There is a bin on the next corner with three more of them in it, all legs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e03f5b652b6aaee5ec2eb9ffa28c986, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76e28f1e25e2dc2658f4e91c1e9d9474, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 26175200
+    RestlessExitVolume: 26172000
+    FrenzyEnterVolume: 26222600
+    FrenzyExitVolume: 26213000

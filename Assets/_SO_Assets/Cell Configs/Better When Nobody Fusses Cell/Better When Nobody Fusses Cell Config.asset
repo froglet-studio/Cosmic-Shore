@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Better When Nobody Fusses Cell Config
+  m_EditorClassIdentifier:
+  CellName: Better When Nobody Fusses
+  Description: She had it for nine years. She fed it and she turned it to the light and she talked to it and she put it in a bigger pot, and it did not do a thing. So she put it in the spare room and forgot it. And she went in for the ironing board one night in June, in the dark, and the whole room smelled of chocolate, and there it was. Twenty-odd stars, made of wax, each with another star sat on top of it, as neat as buttons, and a drop of syrup hanging off every one. And she stood there. And she said oh, you beauty, and she went to give it some water, and it dropped the lot. Fly in between the stars, round the core, and out again. Do not tell it that it is doing well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1de605ac7e60c7e9c365919127e7b9f3, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c97ddeaed5af54d65ef0a9ebb5c9971, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2e6a21211d11f343cbb20505e83ae9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 45668200
+    RestlessExitVolume: 45665000
+    FrenzyEnterVolume: 45715600
+    FrenzyExitVolume: 45706000

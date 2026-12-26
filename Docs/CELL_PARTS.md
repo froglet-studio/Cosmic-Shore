@@ -1,0 +1,124 @@
+# Cell parts: a nucleus, a membrane, a cytoplasm and a sky of a cell's own
+
+Asked for by Garrett, 2026-12-24: "Make new flora and fauna, cell nuclei and cell membranes and cytoplasm (shards). Make new
+assets to make cells express as much diversity as we can while making each cell a unique and wonderful experience."
+
+A kit cell (`Tools/Build/cell_kit/cells/<key>.py`) wears them with one optional line. A part it does not name stays the
+shared one, and a cell without the line is unchanged.
+
+```python
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+```
+
+`cell.py look` then draws the real parts, and `cell.py write` points the cell's config at their prefabs. Nothing else to do.
+
+## What there is
+
+`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code.
+
+| Nucleus | What it is | Good for |
+|---|---|---|
+| Radiolarian | three nested cages pinned together | glass, plankton, anything built of struts |
+| Gyroid | a ball of tunnels | caves, coral, wormholes |
+| SeedHead | a dandelion clock | meadows, seeds, sparks |
+| Windings | one cord wound round a ball | webs, nests, silk |
+| Bud | a flower half open, worn to its veins | gardens, forests |
+| Druse | a geode, crystals pointing in | caves, ice |
+| Chromatin | a beaded strand folded on itself | eggs, spawn, cells about cells |
+| DesertRose | clusters of thin gypsum blades | dunes, badlands |
+| Peel | two ribbons of rind | fruit, bark, contrails |
+| Meander | a brain coral's ridges | reefs, canyons, dunes |
+| Basalt | six-sided columns standing outward, whole faces gone | caves, canyons, vents |
+| Knot | one three-stranded rope tied in itself | serpents, nests, vines |
+| Armillary | rings within rings, each hung from the last | machines, orbits, helices |
+| Shattered | a shell the moment after it broke | eggs, storms, waves |
+| Rootball | a strangler's roots round a tree that is gone | forests, mangroves |
+| Cone | a pine cone, dry and open | conifers, seeds |
+
+| Membrane | What it is | Moves | Good for |
+|---|---|---|---|
+| Honeycomb | six-sided cells, wall to wall | leans slowly | hives |
+| Scales | scales in twelve rosettes | breathes outward from each heart | fish, serpents, cones |
+| Wicker | cane woven three ways | still | nests, baskets |
+| Ripples | wind ripples that fork | a wind passes over | dunes, sea floor |
+| Canopy | leaves with light between | gusts cross the cell | forests |
+| Fangs | crystal teeth pointing in | still | caves, ice |
+| Foam | bubbles of every size | each bobs | surf, spawn |
+| Veins | a dragonfly's wing | still | wings, leaves, cracked ground |
+| Cilia | a coat of hairs | waves of lean run through it | tide pools, microbes |
+| Roots | roots that fork until they hold the wall | still | forests, river deltas |
+| Columns | basalt columns broken off at steps | still | caves, vents |
+| Strata | a canyon's ledges, one above another | still | canyons, arches, dunes |
+| Shoal | thousands of small fish on one current | tails beat, a roll crosses the shoal | open water, reefs |
+| Kelp | long stalks with floats and blades | sways down each stalk | kelp forests, tide pools |
+| Mudflat | dried plates curled at the rim | still | dry lakes, shed skins |
+| Plumage | the inside of a wing | feathers lift as air passes | birds, nests, peacocks |
+
+Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr, and
+`Dust` for the shared one.
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
+in each, and the emptiest place still gets some.
+
+| Sky | What it is | Good for |
+|---|---|---|
+| Abyss | nearly nothing out there | deep sea, vents, caves |
+| Nursery | clouds as big as the sky | jellies, spawn, open water |
+| Starfield | many small stars, a faint band | snow, deserts at night |
+| River | a galaxy from inside, wide and torn, straight across | dunes, canyons, meadows |
+| Lattice | the net alone, its cells very large | glass, diatoms |
+| Tissue | the net, very fine | microbes, colonies |
+| Hearth | the galaxy's heart, near and warm; light comes from one side | hives, nests, forests |
+| Spiral | another galaxy, seen whole | sponges, still worlds |
+| Murk | lit water, deeper on one side | reefs, ponds, kelp |
+
+The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
+game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
+it itself only when it is the scene's own, never as a satellite (a preview, a world on a route). A tier that draws the baked
+sky (web, low phones) keeps the baked one.
+
+**On a voyage** (and the Arkway) the corridor shows it: `CellConveyor` knows which world the camera is in, so each world's
+sky comes up as you cross its wall and the scene's own returns in the open water between. The crossing runs from 1.15 to 0.75
+of the membrane radius (`SkyPassage`). What two skies lay alike is mixed all the way; what they lay differently goes down,
+changes in the dark and comes up as the new one. So a sky that moves one thing (Nursery's clouds) crosses more gently than
+one that moves everything (River), and a world with no sky of its own changes nothing.
+
+The kit's pictures do not draw it; look in the real game.
+
+## Rules a part may not change
+
+- **The nucleus is the control zone.** `Cell` reads its radius from the renderer's bounds, so every nucleus mesh has bounds of
+  exactly one unit and its prefab the scale 391.911. At least 0.40 of the lines through it must be clear, because pilots lay
+  prisms inside it.
+- **The membrane stands at 1,200.** It has no collider. `CapsuleMembrane` draws one small mesh many times; its places, sizes
+  and motion are baked in `Assets/_SO_Assets/Cell Data/CellParts`. `subdivisions: 3` in the prefabs is part of the bake's
+  signature and stops a low quality tier from trimming the pieces. It is not a count.
+- **A mote's +z points at the crystal**, which is how a pilot finds it (`SnowChanger.ShardLaw`). Draw a front, and draw it at the
+  size it has at the wall; `shards.mesh` takes the stretch back out.
+- **A sky keeps every colour** of the shared one, or a colour set would not repaint it. Keep `_StarBaseProb` low and
+  `_GalacticWidth` under 0.15: they decide what a sky costs.
+- **No up**, as everywhere in a cell. A nucleus whose nature is one body (Bud, Peel) may have an axis.
+- **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
+  colour bright because `NucleusControlTint` paints the holder's colour there.
+
+## Add one
+
+1. Add a function and its name to `parts/nuclei.py`, `parts/membranes.py` or `parts/shards.py`, and a line to `ABOUT` in
+   `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
+   (`fingerprint`), its contour lines, a surface from any field (`nets`).
+2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is
+   inside out, one over its triangle budget, or a nucleus nobody can see into.
+3. Put it on a cell and see it in the real game, which Amoebius plays without Unity (`/cell-maker`, "See it in the real game").
+
+## What the pictures taught
+
+- **Judge colour in the game, form in the kit.** The kit's pictures have no bloom or grading. Three colourings that looked right
+  there came out as pale blobs in the game; one look at the real game settled it. Dark faces with a bright rim read best.
+- **A wall is a backdrop.** It fills the view behind everything, so with the cage's own blues it crowded the world out. Dark all
+  through, with bare sky left between its clusters, it puts the world in front again.
+- **Solid beats see-through.** Drawn at the old cage's tenth opacity, a nucleus made of many parts is fog.
+- **Facets carry a shape, smooth skin hides it**, but the saw teeth a grid leaves must be eased out first (`mesh.smooth`).
+- **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
+  that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
+- **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
+- **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
+- **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
