@@ -1762,6 +1762,32 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 They Are Only Circles, It Was a Duck a Minute Ago, They Are Not Speaking, or It Is a Vase, It Says Seventy to Me, It Is Perfectly Flat, Go and Feel It, The Rest of It Is Grass, You Have to Stand Further Back and It Goes Round If You Come In (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Are Only Circles** (rings of crooked bricks): from the way in, does it look like one spiral? Follow one ring round and see that it is not.
+2. **It Was a Duck a Minute Ago** (a drawing with two answers): what is it? Can you make it change?
+3. **They Are Not Speaking, or It Is a Vase** (two faces or a vase): which do you see first?
+4. **It Says Seventy to Me** (coloured dots): what is the number? It is twenty-nine, in the bright dots.
+5. **It Is Perfectly Flat, Go and Feel It** (four balls that are not there): fly at one. Find the spider.
+6. **The Rest of It Is Grass** (a tiger in the long grass): how soon do you see it?
+7. **You Have to Stand Further Back** (an owl made of dots): fly in until it is only dots, and then back out.
+8. **It Goes Round If You Come In** (rings of tilted tiles): fly straight at the core, and then back away. Do the rings seem to turn?
+
+## 🔴 Do Not Breathe on It Yet, In No Particular Hurry, They Put Him in with the Knees, Just in Case, It Starts at the End of the Nose, Whose Turn Is It to Blink, It Is Not a Fern and All You Need Is a Ruler (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Do Not Breathe on It Yet** (combed colours): do the bands read as marbled paper?
+2. **In No Particular Hurry** (still pools): do the rims look as if they hold water?
+3. **They Put Him in with the Knees** (a tunnel of bones): find the heart. Is it funny and not grim?
+4. **Just in Case** (a seed store): find the lady in the big coat. Can the sprigs in the jars be told apart?
+5. **It Starts at the End of the Nose** (a face in one line): look from the way in. How far in can you fly before she is gone?
+6. **Whose Turn Is It to Blink** (a hundred eyes): find the one that is crying.
+7. **It Is Not a Fern** (sprays in the rock): do the sprays reach from crack to crack?
+8. **All You Need Is a Ruler** (stars from straight lines): follow one band as far as it goes.
+
 ## 🔴 It Has Been Everywhere, The Stone Did All the Work, There Is Always Room at the Edge, More or Less What Next Door Did, Not One of Them Is Bent, Is It Six or Is It Seven, It Stopped Everything but the Rain and He Could Only Do Skies (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

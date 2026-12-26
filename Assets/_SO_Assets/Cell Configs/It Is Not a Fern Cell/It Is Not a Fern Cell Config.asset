@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Fern Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Fern
+  Description: People find these and they are so pleased. They wrap them in a handkerchief and take them to somebody. They say that it is a fern, and it must be ever so old. Look, you can see all the fronds. And the somebody looks at it, and is kind, and says that it is not a fern. It is metal. Some water got into a crack, with a bit of metal in it, and it crept, and where it crept the metal stayed. It had to go one way or another. So it forked. Then each of the forks did. There is only one good way to get into every corner of a place, starting from a line, and a fern found it, and frost, and rivers, and lightning, and your own insides, and none of them had met. The core has got it as well. It has been told about it. It says that it knows it is not a fern, and that it is a fern to him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54e3f3152d0b297285e0adf1580a7d37, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1909398f3fa482a6a193dd1e91652489, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 154494200
+    RestlessExitVolume: 154491000
+    FrenzyEnterVolume: 154550600
+    FrenzyExitVolume: 154541000

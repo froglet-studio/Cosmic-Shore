@@ -233,6 +233,20 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   - Rooms in a world with too many neighbours (There Is Always Room at the Edge): turn each room over its own walls. The back of the cave is the middle, so put something there.
   - Linked rings, leaning one way and then the other (It Stopped Everything but the Rain), and boxes from three slanted tiles, a team to each side (Is It Six or Is It Seven).
   - Keep the core plain here, with a few bands on it.
+- **A picture on the wall of a cave, drawn for whoever stands at the door** (It Starts at the End of the Nose, 2026-12-25). One spiral line winds out from the core, and it
+  is thick where there is light and thin where there is not, so the core is the nose and the whole cave is a face. Work out where each place on the wall looks from the
+  way in (`her(x, y)` in `endofthenose.py` says how bright and what colour), and any picture can go there. Make it big: the core hides the middle third.
+- **`seen(x, y)` in `things.py` puts any picture on the wall of a cave** (batch 79, 2026-12-25): say where a thing is in the picture from the way in and it gives the place on
+  the wall, how large it is there, and which way right and up go. Lay plates along `W.unit(right * a + up * b)` and never along a made up right angle, or circles come out as
+  bent crosses towards the corners. Sort the picture by a small function of x and y that answers "what is here" (`tiger`, `owl`, `animal`), and one loop over a grid does the rest.
+- **The best pictures use the core as a part of the face**: the owl's beak, the tiger's nose, the eye that belongs to a duck and a rabbit. Two bright eyes just above the core
+  and a dark shape between them read at once, at any size, whatever they are made of.
+- **Tricks for the eye work, because the player moves**: tiles that lean one way in one ring and the other way in the next (It Goes Round If You Come In), squares squeezed as
+  if on a ball (It Is Perfectly Flat, Go and Feel It), crooked bricks in rings (They Are Only Circles). Two colours to a trick, the brightest contrast there is.
+- **What did not work, so do not try it again:** shapes made of small squares that turn into birds as they go up the wall. Up close they are only squares, and from the way in
+  next door hides them. A shape has to be one simple thing with a big face on it (the cats) to be found in a pattern.
+- **Combed colours, rims round pools, and sprays that fork** (Do Not Breathe on It Yet, In No Particular Hurry, It Is Not a Fern) all come from bending or growing one line on
+  the flat sheet first and then rolling it up.
 - **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
   to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
 - **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a
