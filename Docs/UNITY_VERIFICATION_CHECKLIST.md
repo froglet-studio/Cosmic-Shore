@@ -36886,3 +36886,33 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
 10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
 11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?
+
+## 🔴 Menu speed batch C1, C2, C3, C5 and the foldable render scale G1 (2026-12-26, claude/project-thread-3r76xp)
+
+From the December 24 performance sweep. Not opened in Unity and not measured: no saving below is a measurement. Only G1
+is meant to change what a player sees.
+
+1. **Tests**: run `ColorSetUIThemeTests`, `SettingsAutoDetectorTests`, `KitRectMask2DTests` and `VoyageBoardTests` in
+   Edit Mode. (`EveryShippedSet_GivesTheConsolesTheme` already failed on 2026-12-02 for an unrelated reason.)
+2. **C1, rivals**: fly the Jewel Wasp, the Angler and the Jacks against AI. Do their attacks still find rivals, and
+   still ignore teammates?
+3. **C1, creatures**: fly the Starling with Chain Lightning near creatures. Does the lightning still jump between them?
+   With a TALON or DOE pilot, hold the pilot sight. Are predators (TALON) or herbivores (DOE) still marked?
+4. **C1, light fauna**: open a cell with a light fauna school. Does the school still appear once the cell has prisms?
+5. **C2, theme**: wear Dart Frog. Open Home, Arcade, a game's configure window, Hangar, Ark and Settings, and make a
+   toast appear in each. Is every panel, label and new card in the set's colours, with no flash of the old ones?
+   Switch sets with a window open: does everything follow?
+6. **C2, cost**: Profiler, menu, on a toast. `UIThemeLive.Sweep` should be far below the 21-41 ms the sweep saw, followed
+   by `UIThemeLive.Recheck` at about 1 ms a frame for a short while.
+7. **C3, clipping**: open Voyages (every page, the pickers and the crew popup), the Ark's squads and crew screens,
+   Quests, Credits and What's New. Close and reopen each. Are pictures still cropped to their boxes, lists still cut at
+   their edges, and all text there on the first frame?
+8. **C5, Voyages**: open and close Voyages from the HyperSea page several times. Are the map, the route and the scale
+   marks right on opening? Pick another voyage, change the squad in the Hangar and reopen: is it up to date? Close it with
+   the map full screen, then with a picker open: same as before?
+9. **C5, lobby**: with a friend in the lobby, close the window on the Ark page. Do seat changes still reach the friend?
+10. **G1, foldable**: clear the app's data, start it closed, then open the phone. After about half a second Settings
+    should show 93% (Galaxy Z Fold inner screen), not 100%. Close it: back to 100%. Restart it open: still 93%.
+    If it only changes after a restart, Unity is not reporting the new screen while running; note that here.
+11. **G1, hand-set**: set render scale to 80% by hand, fold and unfold, restart. It must stay 80%.
+12. **G1, update**: install over an older build that first ran closed. Opened on the inner screen, it should show 93%.
