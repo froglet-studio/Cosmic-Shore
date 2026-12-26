@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pull, and Do Not Stand Underneath**: Come up the rope over the crowd, round the tower from floor to floor to the gold on the top, then down between the roofs to find the other one.
+2. **Do Not Look at the Blue Bit**: Follow the rope along over everybody's heads and the ladders, and then drop into a crack and fly along the bottom of it between the walls.
+3. **That Was One Ring**: Go round the men with the hammers, along the five tables, in and out of the sheets that blew away, and up between the pillars round the gold roof.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something". Never run in Unity. Toy Box, Cell Selector.

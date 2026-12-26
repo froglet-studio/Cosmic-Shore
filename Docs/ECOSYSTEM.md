@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring** (2026-12-25), three cells:
+
+- **Pull, and Do Not Stand Underneath**: Two towers on wheels, each as tall as a church and held together with cane, are being pulled through the town by everybody in it on ropes. The wheels have eyes, so as to see the road. There are people on every floor and on every roof, and the brakes are a man with a piece of wood.
+- **Do Not Look at the Blue Bit**: A glacier with six great cracks in it and a line of people going across, all on one rope. When they come to a crack they put a ladder down flat and walk over it. Someone has marked the way with little flags. The man at the tent said that he would just stay and mind the stove.
+- **That Was One Ring**: Six men with hammers are beating a small packet, and there is gold in it, getting thinner. On five tables you can see how big it was, and how big it is after lunch. It is going on the roof, which is about two thirds done. Somebody opened a door, and some of it is going to be the sea's.
+
 **Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something** (2026-12-25), three cells:
 
 - **Pass the Salt Along, Would You**: Every table in the village has been put end to end down the middle of the street, and the street goes nearly twice round the world. Everybody is at it. There is soup, and a pie, and a fish that is looking up. The salt is at the other end and it was asked for some time ago.
