@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Eat It Over the Keyboard Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Eat It Over the Keyboard
+  Description: Fold it in three, roll it out, put it somewhere cold and go away. Fold it in three, roll it out, go away. Do that three times and there are twenty-seven sheets of butter in there, and not one of them is touching another. Then it is cut in triangles, rolled up from the wide end and bent round, and in the oven the water in the butter turns to steam and lifts every sheet off the one below. Somebody has had a bite. Fly in there and count them. The way in is from the side that faces the core. The knife is coming with more butter, as if that was what it was short of. Mind the flakes. There is one on the carpet, one in your sleeve, and one that you will find on Thursday, under the letter G.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 17d28ab8231eb662350e40d67ceeb134, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1699d80fe06f5d853ecb2a2c99aa7498, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 28379200
+    RestlessExitVolume: 28376000
+    FrenzyEnterVolume: 28426600
+    FrenzyExitVolume: 28417000
