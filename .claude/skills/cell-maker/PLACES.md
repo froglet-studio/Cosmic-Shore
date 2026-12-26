@@ -281,7 +281,7 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Stacks of rings** (They Did the Air): a cushion of 4 to 9 rings, narrow in the foot, is 80 prisms, and a hundred of them on the wall never look alike if the height and the banding vary.
 - **Cast and dress every cell for itself, in the file, before the first look.** 235 caves had been started from one another and shared four creatures and one set of parts; it took a pass over all of
   them to put right. `cell.py casts <key>` tells you.
-- **The same small thing a thousand times** (They Are Waiting for One to Hit, 2026-12-26): eleven hundred glass eyes in rows on the wall of a round tank, six plates to an eye. A test on the place (`lit`) turns
+- **The same small thing a thousand times** (a round tank of glass eyes, 2026-12-26, taken out again as a double of Ten Thousand Eyes and Nothing Yet): eleven hundred glass eyes in rows on the wall of a round tank, six plates to an eye. A test on the place (`lit`) turns
   one ring of them another colour, and that ring is the whole story.
 - **Rows that lean one way and then the other** (Nobody Wrote It Down): nothing on the wall but thin slanting bars in bands, the slant turning over from band to band, with whole blocks in one colour. It is
   the cheapest wall there is and one of the best.

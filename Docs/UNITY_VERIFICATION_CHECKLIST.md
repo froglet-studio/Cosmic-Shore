@@ -2030,17 +2030,16 @@ Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Sel
 5. **It Went Out by the Back Door**: find the hole with the sun in it.
 6. **Not Without Your Shoes**: weave between the knives. Is it too tight?
 
-## 🔴 They Are Waiting for One to Hit, They Come in the Night for the Salt, It Was Made to Look Like Wood, Nobody Wrote It Down, It Is Called That in the Book, He Has Wired Up the Cave and They Had to Lower the Road (2026-12-25)
+## 🔴 They Come in the Night for the Salt, It Was Made to Look Like Wood, Nobody Wrote It Down, It Is Called That in the Book, He Has Wired Up the Cave and They Had to Lower the Road (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
-1. **They Are Waiting for One to Hit** (a tank under a mountain): find the ring of eyes that is lit, and the boat.
-2. **They Come in the Night for the Salt** (elephants in a cave): do they read as elephants?
-3. **It Was Made to Look Like Wood** (a hall of stone ribs): fly down the middle and round the back of the pillars.
-4. **Nobody Wrote It Down** (caves dug by hand): find the horse, the fish and the bird.
-5. **It Is Called That in the Book** (a cave of drips): can you fly between the strings?
-6. **He Has Wired Up the Cave** (an organ of stones): follow a wire from its hammer to the organ.
-7. **They Had to Lower the Road** (paintings down a mine): do the pictures read as pictures? Find the kettle.
+1. **They Come in the Night for the Salt** (elephants in a cave): do they read as elephants?
+2. **It Was Made to Look Like Wood** (a hall of stone ribs): fly down the middle and round the back of the pillars.
+3. **Nobody Wrote It Down** (caves dug by hand): find the horse, the fish and the bird.
+4. **It Is Called That in the Book** (a cave of drips): can you fly between the strings?
+5. **He Has Wired Up the Cave** (an organ of stones): follow a wire from its hammer to the organ.
+6. **They Had to Lower the Road** (paintings down a mine): do the pictures read as pictures? Find the kettle.
 
 ## 🔴 It Is Only the Way You Are Standing, They Started with the Roof, Somebody Has Left the Beans On, They Did the Air, There Is Weather Down Here, It Only Ever Leaned on It and Follow the String (2026-12-25)
 
