@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Only Wants the Small Ones, It Will Be Ready in a Minute and Mine Are Further Apart (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Wants the Small Ones**: go in at the front and out between the gills. Is there a way out that you can see?
+2. **It Will Be Ready in a Minute**: fly up a spine and along the top of the sail. Does the light come through it?
+3. **Mine Are Further Apart**: fly out along a stalk to the eye. Is it clear at once that the core is a head?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Had It in the Book Upside Down, They Thought the Mouth Was a Jellyfish and The Professors Laughed (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

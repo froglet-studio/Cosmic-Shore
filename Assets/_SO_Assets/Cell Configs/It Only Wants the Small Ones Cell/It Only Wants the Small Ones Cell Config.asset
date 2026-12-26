@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wants the Small Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wants the Small Ones
+  Description: It is as long as a bus and its mouth is as wide as a garage, and it is coming this way with the door open. It is all right. It wants soup. It swims along with its mouth open and the sea goes in at the front and out at the sides, and whatever was in the sea stays behind. The core is in the doorway. Go in at the front and out by one of the gills.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbc508c158c1707a05e71b7ede2879b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 994197ecc5afc5719716b1169f3792dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 26427200
+    RestlessExitVolume: 26424000
+    FrenzyEnterVolume: 26475600
+    FrenzyExitVolume: 26466000

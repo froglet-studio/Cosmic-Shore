@@ -15350,6 +15350,14 @@ And three from half a billion years ago:
 
 They ask for a creature with no right way up, for one that is three creatures until it is seen whole, and for one with a long arm for a nose.
 
+And three that look worse than they are:
+
+- **It Only Wants the Small Ones**: a basking shark coming straight on with its mouth open and the core in the doorway, with five hoops of gills to fly out by.
+- **It Will Be Ready in a Minute**: a dimetrodon side on to the core with its sail up behind it, warming.
+- **Mine Are Further Apart**: a stalk-eyed fly with the core for its head and its two eyes a long way out on either side, and another fly come to measure.
+
+They ask for a creature that is a net, for one that has to be warmed by the core before it can do anything, and for creatures that settle a quarrel by looking.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
