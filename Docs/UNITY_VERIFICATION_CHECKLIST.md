@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Please Pass on the Outside**: Start at the foot, by the mist, and climb along the planks with the rock on one side and nothing on the other. Squeeze past the two who are saying after you, and stop at the top for tea.
+2. **It Has Only Ever Been Shut Once**: Come up the river between the houses, under the two arms, and through the gap between the gates before it closes. Then climb the waves on the other side and look back at how much higher they are.
+3. **It Is Mostly Going to Be Bread**: Follow the ore from the mountain over the hills, then drop under the belt and fly between its legs. Come up past the washing that was clean this morning, and dive with the ore into the ship.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It". Never run in Unity. Toy Box, Cell Selector.

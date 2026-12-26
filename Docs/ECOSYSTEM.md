@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread** (2026-12-25), three cells:
+
+- **Please Pass on the Outside**: One great rock standing on its own, with a path of planks bolted to the outside of it that goes nearly twice round and up to a tea house on the top. There is a chain to hold, and a stretch that nobody finished, with holes for your toes.
+- **It Has Only Ever Been Shut Once**: A river mouth with a high sea on one side and a low town on the other, and two curved gates swinging shut between them. Each hangs on two long arms from an enormous ball on the bank.
+- **It Is Mostly Going to Be Bread**: A conveyor belt sixty miles long that carries a mountain, a bit at a time, over hills, two roads and three gardens to a ship. The wind takes the dust off it in one long white line.
+
 **Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It** (2026-12-25), three cells:
 
 - **Do Not Stand Under Dennis**: A hay barn with one side open, and a line of eleven people going up a stair of bales from the trailer to the roof, with a bale in the air between each of them and the next. The one in orange has just dropped his.
