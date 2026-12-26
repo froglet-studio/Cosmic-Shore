@@ -2809,6 +2809,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Old forms: WireCoral, PowderPuff, Stromatolite (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WireCoral**: each turn of the coil is tied to the one below by thin limbs. Do those spoil it as one long whip, or do they pass unnoticed?
+2. **PowderPuff**: about 1,000 prisms a plant, most of them thin threads. Does a stand of six hold its frame rate? Are the threads still seen from 300 units?
+3. **Stromatolite**: do the floors read as layered stone in the danger and shield looks?
+
 ## 🔴 Curious growers: Jaboticaba, PipeCoral, Cordyceps, Crocus (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

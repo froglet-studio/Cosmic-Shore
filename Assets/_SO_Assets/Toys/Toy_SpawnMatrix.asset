@@ -3098,6 +3098,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 643eb1d70797203f6a0b68b1462ac549, type: 2}
     - {fileID: 11400000, guid: 373c3c1784288b3ea6ec5daf45d0e623, type: 2}
     - {fileID: 11400000, guid: 5b6d7f2525b2a91d40bcd080470b0cec, type: 2}
+  - Name: WireCoral
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9ffe1ef518245762b7c7dbec35cd87d1, type: 2}
+    - {fileID: 11400000, guid: f67bfee8d97c3c1e162c8b5ea14743aa, type: 2}
+    - {fileID: 11400000, guid: 59ac239832aef90957bf8f335e61461f, type: 2}
+    - {fileID: 11400000, guid: 78f41365e01eff78dc2ded0b7f25b982, type: 2}
+  - Name: PowderPuff
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3cc2b054939df0a5622b9053767b7283, type: 2}
+    - {fileID: 11400000, guid: 53cd19d5d1aae94ca2d90cfa68c8a5ae, type: 2}
+    - {fileID: 11400000, guid: d5310e2f2b93dde888e22bfb95c4f64d, type: 2}
+    - {fileID: 11400000, guid: 9555d10f71ac95b0290d8f4f84fcf6d1, type: 2}
+  - Name: Stromatolite
+    ElementConfigs:
+    - {fileID: 11400000, guid: c0cd7f4dd4899fe2aad865ad1673af9e, type: 2}
+    - {fileID: 11400000, guid: 385b72dda5e463363a39af8a7dbbc9e4, type: 2}
+    - {fileID: 11400000, guid: 73b51cb0b6eed1f4ffb833a45f32c3af, type: 2}
+    - {fileID: 11400000, guid: d421c9225b6ec6350a0b84caebda6364, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4163,6 +4181,12 @@ MonoBehaviour:
     Description: "The caterpillar had plans. These are not them. Each element is its own plant."
   - Species: Crocus
     Description: "Three threads to a flower, and it is counting them. Each element is its own plant."
+  - Species: WireCoral
+    Description: "One stem, no branches, no hurry. It has gone round three and a half times so far. Each element is its own plant."
+  - Species: PowderPuff
+    Description: "Every flower is a small explosion that has been asked to wait. Each element is its own plant."
+  - Species: Stromatolite
+    Description: "The oldest thing alive here. It has been building the same step for three billion years. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
