@@ -316,6 +316,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "dromedary": ("a dromedary", ["dromedary", "arabian camel", "one-humped camel", "one humped camel"], ["camel", "bactrian", "llama"]),
  "pug": ("a pug", ["pug"], ["dog", "bulldog", "french bulldog"]),
  "porker": ("a pig", ["pig", "hog", "swine", "sow"], ["wild boar", "warthog", "tapir"]),
+ "scottie": ("scottish terrier", "scottie", "terrier", "schnauzer"),
+ "chrysocyon": ("maned wolf", "fox", "wolf", "wolves", "jackal"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
