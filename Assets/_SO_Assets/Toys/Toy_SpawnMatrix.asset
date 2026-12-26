@@ -2835,6 +2835,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d17dc8d693ed669fc93b9678e5b3c7ef, type: 2}
     - {fileID: 11400000, guid: 96daf585dde85373ca1c8efe71249708, type: 2}
     - {fileID: 11400000, guid: 347cb115ed746b0538ef7b7e348befb9, type: 2}
+  - Name: Solaster
+    ElementConfigs:
+    - {fileID: 11400000, guid: 40079beb313fb0abc056c9e39eea2344, type: 2}
+    - {fileID: 11400000, guid: aebdbc912cdc82ff430de2f77104eac4, type: 2}
+    - {fileID: 11400000, guid: eed9a63ef62b17738d143ce6bfd01c00, type: 2}
+    - {fileID: 11400000, guid: 4a3e6fafe9ef69fc8032631e9703e968, type: 2}
+  - Name: Acherontia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 53d5c287be24cef2d7c2b944602deac2, type: 2}
+    - {fileID: 11400000, guid: f8fbb135ce369d7efee94e19977fb4c7, type: 2}
+    - {fileID: 11400000, guid: d70658cc7aaf3570c36a9096ee84dc58, type: 2}
+    - {fileID: 11400000, guid: 5cf319eebde904e2c47980914b911287, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4869,6 +4881,10 @@ MonoBehaviour:
     Description: "an antlion larva: two long curved jaws with teeth inside, a small square face on a thin neck, a fat ringed body with tufts of bristle"
   - Species: Euprymna
     Description: "a bobtail squid: a short round body with two round fins like ears, two enormous eyes, eight short arms"
+  - Species: Solaster
+    Description: "a sun star: nine broad arms round a middle, each narrowing to a point that curls up as it feels ahead"
+  - Species: Acherontia
+    Description: "a death's-head hawk moth: long narrow swept wings, a fat ringed body, and a skull between the wings"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
