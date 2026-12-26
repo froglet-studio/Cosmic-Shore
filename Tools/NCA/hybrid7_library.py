@@ -151,7 +151,7 @@ def main():
     s = sub.add_parser("score"); s.add_argument("--runs", default="/mnt/project-files/hybrid3d/h7"); s.add_argument("--threads", type=int, default=1)
     s.add_argument("--steps", type=int, default=600); s.add_argument("--extra", nargs="*", default=[])
     sub.add_parser("table")
-    p = sub.add_parser("pick"); p.add_argument("--out", required=True); p.add_argument("--n", type=int, default=6)
+    p = sub.add_parser("pick"); p.add_argument("--out", required=True); p.add_argument("--n", type=int, default=4); p.add_argument("--max-rel", type=float, default=0.75)
     a = ap.parse_args()
     if a.cmd == "score":
         score_new(a.runs, a.threads, a.steps, a.extra)
@@ -161,21 +161,27 @@ def main():
             print(f"{r['run']:8s} {r['step']:5d} {str(niche(s)):18s} q {quality(r):.3f} rel {rel(r)[0]:.3f}/{rel(r)[1]:.3f} mixed {s['mixed_time']:.2f} "
                   f"third {s['third']:.2f} twins {s['multi_body']:.2f}/{s['cut_multi']:.2f} runaway {s['runaway']:.2f} dust {s['dust_pure']:.1f}/{s['dust_hybrid']:.1f}")
     else:
-        rows = load()
-        el = sorted(elites(rows).values(), key=quality, reverse=True)[:a.n]
+        rows = [r for r in load() if not r["run"].startswith("h1")]
+        ok = [r for r in rows if rel(r)[0] <= a.max_rel and r["score"]["dead"] <= 0.1]
+        pick = sorted(ok, key=quality, reverse=True)[:1]                 # the most faithful rule always
+        for r in sorted(elites(ok).values(), key=quality, reverse=True):  # then the best of each other niche
+            if len(pick) < a.n and all(niche(r["score"]) != niche(p_["score"]) for p_ in pick):
+                pick.append(r)
         spec = json.load(open(a.out))
         keep = [r for r in spec["rules"] if r["id"].startswith("h1-")]
         new = []
-        for r in el:
-            if r["run"].startswith("h1"):
-                continue
+        arm = {"m1": "dust penalty", "m2": "dust + hybrid hygiene", "m0": "no dust penalty", "m1s1": "dust penalty, seed 2"}
+        for i, r in enumerate(pick):
             s = r["score"]
             k = niche(s)
-            new.append({"id": f"{r['run']}-{r['step']}", "title": f"{r['run'].upper()} step {r['step']}",
+            ra, rc = rel(r)
+            new.append({"id": f"{r['run']}-{r['step']}", "title": ("Seven animals" if i == 0 else f"Seven, {k[1] if k[1] != 'none' else 'mixed'}") + f" ({r['step']})",
                         "model": r["model"], "forms": r["forms"],
-                        "note": f"Seven animals. Hybrids stay mixed {round(100 * s['mixed_time'])}% of the time; "
-                                f"{round(100 * s['third'])}% of pairings make a third animal, {round(100 * s['multi_body'])}% split into several bodies. "
-                                f"Pure animals at {round(100 * (1 - rel(r)[0]))}% of target (100% = exact), stray cells {s['dust_pure'] + s['dust_hybrid']:.1f}. Niche: {k[1]}.",
+                        "note": f"Seven animals, one rule ({arm.get(r['run'], r['run'])}, step {r['step']}). Shape error {ra:.2f} "
+                                f"(0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). "
+                                f"Across 42 mixes: stays mixed {round(100 * s['mixed_time'])}% of the time, "
+                                f"{round(100 * s['third'])}% drift to a third animal's genome, {round(100 * s['multi_body'])}% become several bodies. "
+                                f"Stray cells per run: {s['dust_pure'] + s['dust_hybrid']:.1f}.",
                         "surprises": surprises(r)})
         spec["rules"] = new + keep
         json.dump(spec, open(a.out, "w"), indent=1)

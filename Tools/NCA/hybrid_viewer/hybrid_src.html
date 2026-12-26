@@ -12,6 +12,7 @@
   #hud { position: fixed; left: 16px; top: 16px; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box;
          background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
   #hud h1 { font-size: 15px; margin: 0; }
+  #hud > *, #genomeUi > *, #rulesUi > * { flex-shrink: 0; }
   .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .lbl { color: var(--muted); min-width: 52px; }
   button { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer; font: inherit; }
@@ -26,7 +27,8 @@
   #stats { color: var(--muted); font-variant-numeric: tabular-nums; }
   #say { color: var(--muted); }
   #say b { color: var(--fg); font-weight: 600; }
-  .legend { display: flex; gap: 10px; color: var(--muted); font-size: 12px; }
+  .legend span { white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 12px; }
   .legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; background: var(--c); vertical-align: -1px; }
   #toggle { display: none; }
   @media (max-width: 560px) { #hud { top: auto; bottom: 12px; left: 12px; width: calc(100vw - 24px); max-height: 52vh; } }
