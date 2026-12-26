@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly Trees Up There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly Trees Up There
+  Description: People have been up there and said that it was dust. They went to the front. They only ever go to the front, they have the flag and the photograph, and it is back in the pot in time for supper. If they had gone round the side a bit they would have been in the wood. It goes all along the inside, out of the wind. It is very quiet. The trees do not weigh anything, so they get tall. When it is a new moon you can see the edge of it, all little points, and people say that is mountains. And there is a bench, and there is a man who does the lamp, and he puts it out a bit more every night until it is gone and then he has to start again. That is his flask. Fly in between the horns, round the light, along through the trunks, over the nightcap, and out at the bottom point, and say good evening. He does not get many. They all go to the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6c7b6c4a1aa5472245d1c03df7c6354, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1281ad6ef8124a7be091a1e19bbe5ee1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 26972200
+    RestlessExitVolume: 26969000
+    FrenzyEnterVolume: 27018600
+    FrenzyExitVolume: 27009000
