@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Too Hot Indoors**: Go along the street, low down, through the water, and then up between the fire escapes and the washing to the tanks on the roofs. Mind the ladders. Everybody is asleep.
+2. **Do Not Kink It**: Fly down the inside of the pipe. There are gaps to get in by where the last pieces have not been joined on yet, and it comes up, goes over, and then goes down into the trench. Come out before they fill it in.
+3. **There Was No Barn at Breakfast**: Fly in under the piece that is going up, over the heads of the people pushing, and straight on through all the others, one frame after another, and out of the back of the barn.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes". Never run in Unity. Toy Box, Cell Selector.

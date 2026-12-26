@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast** (2026-12-25), three cells:
+
+- **It Was Too Hot Indoors**: There is no air at all. So everybody has pulled the mattress out of the window and on to the fire escape, all the way up both sides of the street, and somebody with a very big spanner has opened the hydrant. It is a quarter to four.
+- **Do Not Kink It**: It goes from there to there, and they are putting it in the ground all in one go, like a very long worm. Seven tractors have got hold of it, and not one of them may sneeze. In two years nobody will know that it was here, except the cows, who like it, because it is warm.
+- **There Was No Barn at Breakfast**: There was no barn at breakfast. By eleven it was lying about on the grass, in slices. Now everybody who can lift has got hold of a long pole, and somebody has just said the word. Lunch has been ready since ten.
+
 **Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes** (2026-12-25), three cells:
 
 - **Keep Left, Keep Left**: It opens its mouth, and they drive in, one behind the other, and somebody in a yellow coat waves both arms. Then it opens the other end, and they all drive out again, and it is another country. The roofs are different. The lorries go round and come back.
