@@ -658,6 +658,7 @@ named in at least one round):
   - **A crest must start on the forehead.** Parasaurolophus's crest, rooted where the head meets the neck, was an axolotl's gills or a pair of flippers. Rooted two thirds of the way up the face, rising over the skull and lying close along the neck, both judges named it.
   - **Three facts name an animal; one alone does not.** The John Dory got the surest answers so far (3 of 3, twice) from a deep round body, one ringed spot and long trailing threads, each drawn once and large. When a judge is unsure, add the second or third fact before adding detail to the first.
   - **A crest feather is a leaf, not a line.** The cockatoo's crest was a fish's fin when webbed into one sheet and spider legs when drawn as single ribs. Two ribs that meet at a forward-curled tip, webbed only to each other, four of them from one spot on the brow, and both judges named the species.
+  - **A mirrored crest turns into wings.** Tapejara's tall pointed sail, drawn twice by the symmetry, was a bat's second pair of wings to one judge of two. One smooth round edge, smaller than the wings and well forward of them, and both named the species.
   - **An animal with one impossible part is the easiest of all.** Helicoprion's toothed spiral and Longisquama's row of bent paddles were named exactly, fully sure, by both judges on the first drawing. Look for the fossil that people argued about for a century.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 

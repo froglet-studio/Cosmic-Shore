@@ -2439,6 +2439,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: fcc0d0885482e54f23172072893295db, type: 2}
     - {fileID: 11400000, guid: 732dac587128522af0cef02594a85813, type: 2}
     - {fileID: 11400000, guid: 6da1b8adfabdc16cff84479f92e3ca53, type: 2}
+  - Name: Amargasaurus
+    ElementConfigs:
+    - {fileID: 11400000, guid: d9ea56f5bb11ea333ea1a949a6d2b6ab, type: 2}
+    - {fileID: 11400000, guid: 92b7b14bbe0ed792a8139ae1160de74d, type: 2}
+    - {fileID: 11400000, guid: c28aa9f441f77ea3234d0be95e74307c, type: 2}
+    - {fileID: 11400000, guid: bde4ab0954927da3db829413fd675827, type: 2}
+  - Name: Tapejara
+    ElementConfigs:
+    - {fileID: 11400000, guid: e1d63ab4c2cbf3def8e554b3580497ce, type: 2}
+    - {fileID: 11400000, guid: 0129ac8955dca2d1272af4ece830b566, type: 2}
+    - {fileID: 11400000, guid: b97a6205c28f4da9de418de23299edc8, type: 2}
+    - {fileID: 11400000, guid: a2c4ce41286d0f1d86e0a26d5590f1b0, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4341,6 +4353,10 @@ MonoBehaviour:
     Description: "A shark that kept every tooth it ever had, in a spiral saw in its jaw. Mind the oldest ones."
   - Species: Longisquama
     Description: "A small lizard with a row of tall paddles standing on its back. They have been called wings, feathers and a fern. It has not said."
+  - Species: Amargasaurus
+    Description: "A small one, for a long-necked giant. It has put two rows of railings up its own neck. You may not hold them."
+  - Species: Tapejara
+    Description: "A flying reptile that is mostly the sail on its own head. It flies with this. In wind."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
