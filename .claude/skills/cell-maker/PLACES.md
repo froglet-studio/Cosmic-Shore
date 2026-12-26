@@ -243,6 +243,19 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   and a dark shape between them read at once, at any size, whatever they are made of.
 - **Tricks for the eye work, because the player moves**: tiles that lean one way in one ring and the other way in the next (It Goes Round If You Come In), squares squeezed as
   if on a ball (It Is Perfectly Flat, Go and Feel It), crooked bricks in rings (They Are Only Circles). Two colours to a trick, the brightest contrast there is.
+- **`picture(w, what, step)` in `things.py`** (batch 80, 2026-12-25) fills the wall with small squares from one function that says what is at x, y, and `near_line` gives how far a
+  place is from a drawn line. With the two of them a new picture cave is about forty lines. Step 0.05 to 0.06 for letters and faces, 0.08 for anything else.
+- **Then break the picture**: something real has to come out of it towards the player, or it is only wallpaper. The elephant's trunk with a teacup in it, the front of the train,
+  three darts, the drops that run down the glass.
+- **Flat things that everybody knows from the front make the best pictures**: a dartboard, a playing card, a carpet, one word out of a comic with the core for its O.
+  Give the word one colour that nothing behind it has.
+- **The game's camera shows about 1.25 to each side of the core and 0.7 up and down** from the way in, much less than the offline pictures do. Fit the picture into that with
+  `zoom`, look at it with a field of view of 71, and leave the outside of the wall for things to find.
+- **Keep thick things out of the first look** (One of These Is the Fridge, 2026-12-25): sixteen cables wind round the core, and every one of them is bent out of a cone round the way
+  in, so that the face is clear and the tangle frames it. Without that the first thing you see is the side of a cable.
+- **A thing that floats in front of a wall picture must be drawn half way to the eye** to be seen from the way in: take the place on the wall and bring it closer
+  (`lost` in `whathaseaten.py`). It looks twice the size and parts from the picture as soon as you move.
+- **What could not be read, so do not try it again:** five wallpapers torn back one under another. Small patterns next to small patterns are only noise.
 - **What did not work, so do not try it again:** shapes made of small squares that turn into birds as they go up the wall. Up close they are only squares, and from the way in
   next door hides them. A shape has to be one simple thing with a big face on it (the cats) to be found in a pattern.
 - **Combed colours, rims round pools, and sprays that fork** (Do Not Breathe on It Yet, In No Particular Hurry, It Is Not a Fern) all come from bending or growing one line on

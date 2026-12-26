@@ -1762,6 +1762,31 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 That Is Supposed to Be a Bear, Only for Eleven Minutes, That One Is the Dog, Change in the Middle, It Was Not Drawn for You, One of These Is the Fridge, One Got Left and (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **That Is Supposed to Be a Bear** (stars joined up): which ones can you name before you read the outline?
+2. **Only for Eleven Minutes** (a room of huge stones): follow the beam in from over the door.
+3. **That One Is the Dog** (a crayon picture): does it look like the front of a fridge? Find Granny.
+4. **Change in the Middle** (a railway map): follow one line from end to end.
+5. **It Was Not Drawn for You** (a bird in a desert): when do you see that it is a bird?
+6. **One of These Is the Fridge** (wires): follow one wire from plug to plug. Is there room to fly?
+7. **One Got Left** (a pea in a colander): do the holes read as stars?
+
+## 🔴 One Hundred and Eighty, It Was Only Painted On, Somebody Drew a Smile on It, Nobody Has Mentioned It, He Is Never the Wrong Way Up, Would You Mind Shutting the Door, It Does Not Go Up for Just Anybody and And Then It Says Pow (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One Hundred and Eighty** (a dartboard): are the numbers in the right places? Fly round the three darts.
+2. **It Was Only Painted On** (a painted tunnel): does the train look as if it is coming out? Fly in under the arch.
+3. **Somebody Drew a Smile on It** (a steamed up window): can you read the smile, the heart and the cat?
+4. **Nobody Has Mentioned It** (an elephant in a front room): follow the trunk out to the teacup.
+5. **He Is Never the Wrong Way Up** (a king on a card): turn the ship over. Is he still the right way up?
+6. **Would You Mind Shutting the Door** (a picture made of sand): find the piece that is not finished.
+7. **It Does Not Go Up for Just Anybody** (carpets): find the mistake in the border. It is in one of the corners.
+8. **And Then It Says Pow** (a page from a comic): does the core read as the O?
+
 ## 🔴 They Are Only Circles, It Was a Duck a Minute Ago, They Are Not Speaking, or It Is a Vase, It Says Seventy to Me, It Is Perfectly Flat, Go and Feel It, The Rest of It Is Grass, You Have to Stand Further Back and It Goes Round If You Come In (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
