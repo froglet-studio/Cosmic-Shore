@@ -2157,6 +2157,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 206360af2fb522c89c741e97ef6ddb14, type: 2}
     - {fileID: 11400000, guid: 72e5aa6bca7c961b1cea43a4076215c3, type: 2}
     - {fileID: 11400000, guid: e260da3a48f6a0d56b235ed80602683c, type: 2}
+  - Name: Therizinosaurus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8e859486e2c59aa91c06c20c76da428b, type: 2}
+    - {fileID: 11400000, guid: be4f46d421b10f297172cb0a0b0e4eab, type: 2}
+    - {fileID: 11400000, guid: 91b21f40066a8678f7d16e4fd139ef70, type: 2}
+    - {fileID: 11400000, guid: ee314cc5bfe707cd2c502e9efa1003be, type: 2}
+  - Name: Jacana
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8fc94ebd94158e2498a488a3529a5b01, type: 2}
+    - {fileID: 11400000, guid: a63dcbdfdd68a47a87f3577a3f663d8e, type: 2}
+    - {fileID: 11400000, guid: f458be60dffc80d13a279e5ce07a452a, type: 2}
+    - {fileID: 11400000, guid: e59409928eec6ae7fe6bdb8fb3d96a78, type: 2}
+  - Name: Odontomachus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2dc393a68770662ddf6a49773035fe23, type: 2}
+    - {fileID: 11400000, guid: c783983b8bb5ac8fd50e3a0a75214794, type: 2}
+    - {fileID: 11400000, guid: fe7b36367c21b82f3c50c2b17964fa76, type: 2}
+    - {fileID: 11400000, guid: 66c431f6667045d56a84f7495d43a303, type: 2}
+  - Name: Drongo
+    ElementConfigs:
+    - {fileID: 11400000, guid: 87645c957085d8713811681af48d0007, type: 2}
+    - {fileID: 11400000, guid: 60d95f7b041276d2592eaa7b098fd459, type: 2}
+    - {fileID: 11400000, guid: 02e7c62e5f4b7ccaa0105fadcae9b399, type: 2}
+    - {fileID: 11400000, guid: 4467f700aaa8799db2cc64addb0ed710, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3965,6 +3989,14 @@ MonoBehaviour:
     Description: "Horns wider than the cow is long, sweeping out and round to the front. It turns its head slowly, for good reason."
   - Species: Tanystropheus
     Description: "A small web-footed lizard behind a neck as long as the rest of it. The head arrives first and the body follows later."
+  - Species: Therizinosaurus
+    Description: "A barrel of a belly, a small head on a long neck, and three straight scythes on each hand. It eats leaves."
+  - Species: Jacana
+    Description: "A small bird on enormous toes, every one as long as it is. It walks on whatever floats."
+  - Species: Odontomachus
+    Description: "An ant with two toothed jaws locked open in a straight line. They shut faster than you can see."
+  - Species: Drongo
+    Description: "A tufted bird towing two bare wires, each with a paddle at the end. The paddles turn a moment after it does."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

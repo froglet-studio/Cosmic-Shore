@@ -58,11 +58,11 @@ for k, a in enumerate(K.angles(N)):
         d = (-1.0, 0.0, 1.0)[i]
         L = (30.0, 36.0, 28.0)[i]
         limbs.append(rib(f"Claw{k}_{i}", f"Reach{k}", [K.along(arm, 0.97)[0], P(28.0 + 5.0 * d, -9.0), P(29.4 + 7.6 * d, -9.0 + 0.5 * L), P(26.0 + 8.0 * d, -9.0 + L)], (3.6, 0.5), 2.0, sway=RAKE, normal=[1.0, 0.0, 0.0]))
-    leg = rib(f"Stride{k}", f"Side{k}", [K.along(side, 0.66)[0], P(23.0, -61.0), P(28.0, -72.0), P(26.0, -84.0)], (4.8, 2.4), 2.0, sway=WALK)
+    leg = rib(f"Stride{k}", f"Side{k}", [K.along(side, 0.66)[0], P(24.0, -60.0), P(30.0, -71.0), P(27.0, -84.0)], (7.4, 3.0), 2.3, sway=WALK)
     limbs.append(leg)
     for i in range(3):
         d = -1.57 + (i - 1) * 0.55
-        limbs.append(rib(f"Toe{k}_{i}", f"Stride{k}", [K.along(leg, 0.98)[0], P(26.0 + 5.0 * math.cos(d), -84.0 + 5.0 * math.sin(d)), P(26.0 + 10.0 * math.cos(d), -84.0 + 10.0 * math.sin(d))], (1.8, 0.6), 1.6, sway=WALK))
+        limbs.append(rib(f"Toe{k}_{i}", f"Stride{k}", [K.along(leg, 0.98)[0], P(27.0 + 6.0 * math.cos(d), -84.0 + 6.0 * math.sin(d)), P(27.0 + 12.0 * math.cos(d), -84.0 + 12.0 * math.sin(d))], (2.8, 0.8), 2.0, sway=WALK))
     prisms += K.plates(side, (0.42, 0.49, 0.56, 0.63, 0.70, 0.78), (0.5, 1.9, 4.6))
 membranes += [K.web("Side0", "Side1", 2), K.web("Face0", "Face1", 2)]
 prisms.append(K.sting(tail, -LONG - 33.6, 5.2))
