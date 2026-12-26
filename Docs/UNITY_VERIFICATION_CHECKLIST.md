@@ -2401,6 +2401,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 257. **Lynx**: ride each in all four elements. Two of two fresh judges named it at the first guess (Iberian lynx, sure 2 and 2), at the third drawing: with long solid ears and looped legs two others saw a double-headed eagle, because two solid ears side by side are an open beak. Weak spots: no short tail can be seen, and the muzzle is a little long.
 258. **Pinto**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the coat: pinto horse (sure 2 and 2). Weak spots: the tail is short, thin and held up, and the muzzle can look like a bent limb.
 259. **Markhor**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 3 and 3).
+260. **Nasua**: ride each in all four elements. Two of two fresh judges named it at the first guess (coati, sure 2 and 2). Weak spot: the ear can look like a small horn.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

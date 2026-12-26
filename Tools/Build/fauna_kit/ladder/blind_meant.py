@@ -426,6 +426,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "lynx": ("a lynx", ["lynx", "bobcat", "caracal"], ["cat", "wildcat"]),
  "pinto": ("a pinto horse", ["pinto", "paint horse", "horse", "pony", "piebald", "skewbald"], ["zebra", "donkey", "foal"]),
  "markhor": ("a markhor", ["markhor"], ["goat", "ibex", "kudu", "antelope"]),
+ "nasua": ("a coati", ["coati", "coatimundi", "nasua"], ["raccoon", "lemur", "civet", "mongoose"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
