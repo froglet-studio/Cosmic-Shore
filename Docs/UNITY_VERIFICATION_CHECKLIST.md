@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **None of Them Go Anywhere**: Start at the door by the gate and go through all of them, one after another, up and round, as far as the last one. Then come down and look at the others.
+2. **Is He Allowed to Do That**: Go along the road over everybody's heads, through three bridges and under the arch, and keep on until you get to the rhinoceros. Give him a wave.
+3. **It Is a Green One**: Go down the beam of the torch between the tents, over the queue, and up to the stage, where the last song is on and the lights go up through the rain.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out". Never run in Unity. Toy Box, Cell Selector.

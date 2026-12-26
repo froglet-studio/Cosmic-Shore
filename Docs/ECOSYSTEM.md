@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One** (2026-12-25), three cells:
+
+- **None of Them Go Anywhere**: He sells doors. They stand in rows in a field, each in its own frame, and you can go through all of them. He says that none of them go anywhere. There is a line of them that starts by the gate and goes off into the air, and the one at the end is shut, and there is a light on behind it.
+- **Is He Allowed to Do That**: They all set off at once, over the bridges and round the town. The one in front has been in front all the way, and looks as if he has only gone out for a paper. The one at the back is in a rhinoceros, and has stopped for a sandwich.
+- **It Is a Green One**: They only went to get some chips. It is dark now, and it is raining, and there are a great many tents in the field, and they were all bought at the same shop. Theirs is a green one. It was by the tall flag. It was not that tall flag.
+
 **They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out** (2026-12-25), three cells:
 
 - **They Have Been Seen off Iceland**: A box fell off a ship in a small storm, and the lock was not much of a lock. Twenty-eight thousand ducks got out. They have been going round and round the sea ever since, over the top and back underneath, and all of them are smiling.
