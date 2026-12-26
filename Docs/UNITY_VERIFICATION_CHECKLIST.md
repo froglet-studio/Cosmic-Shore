@@ -4220,7 +4220,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Do Not Take Your Eye Off It and 6 more small worlds (waiting to be listed)
+## 🔴 Cell kit: Do Not Take Your Eye Off It and 8 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
 
@@ -4231,6 +4231,8 @@ Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cell
 5. **To Me, To You**: Ride the rope over the top wheel and down to the coil. Do you see the piano?
 6. **Hold On to Something**: Go in behind the sail, round the core, and down to the boat. Does it feel windy?
 7. **Is It Cold in Here or Is It Me**: Go in at the gate and round between the wall and the core. Is it too dark in there?
+8. **One of You Is Not Pushing**: Fly round with the sailors between two bars, then down the hatch to the anchor. Can you spot the one who is standing up straight?
+9. **Somebody Get the Washing In**: Fly into a cup and out again, then under the vane. Do the wind lines get in the way?
 
 ## 🔴 Cell kit: He Does It in Stripes and 19 more small worlds (waiting to be listed)
 
