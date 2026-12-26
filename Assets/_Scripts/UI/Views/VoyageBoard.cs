@@ -454,8 +454,19 @@ namespace CosmicShore.UI
 
         internal string ElementName(Element e) => _rules.ElementName(e);
 
+        ModalWindowManager _window;
+        CanvasGroup _windowGroup;
+
+        // The window never deactivates when it closes (it hides by its CanvasGroup's alpha), so Update runs behind it.
+        // Only the HyperSea page at rest, with nothing open over it, may stop: the voyage page plays its rewards in, the
+        // Ark page keeps the lobby's seats in step with the party, and an overlay can outlive the window.
+        bool RestsUnseen() =>
+            _window && _windowGroup && !_window.IsOpen && _windowGroup.alpha <= KitSightline.HiddenAlpha &&
+            _page == Page.Sea && _riseT >= 1f && !CrewOpen && !_ark.PickerOpen && _sea.Settled;
+
         void Update()
         {
+            if (RestsUnseen()) return;
             float dt = Time.unscaledDeltaTime;
             _crew.Tick(dt);
             if (_page == Page.Sea)
@@ -513,6 +524,8 @@ namespace CosmicShore.UI
 
         void OnEnable()
         {
+            _window = GetComponentInParent<ModalWindowManager>(true);
+            _windowGroup = _window ? _window.GetComponent<CanvasGroup>() : null;
             if (_page == Page.Voyage) HubShoulders.Claim(this);
         }
 

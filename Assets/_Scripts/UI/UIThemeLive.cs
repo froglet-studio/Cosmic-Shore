@@ -34,8 +34,9 @@ namespace CosmicShore.UI
     /// UI that appears later is born in the theme: the UI prefab assets in memory are painted where they live (as the
     /// world colour trace paints world prefabs; in the editor each change is put back when play ends), and the kit
     /// reads the live tokens on enable. For what comes from elsewhere, a root canvas whose hierarchy changed is swept
-    /// again within a quarter of a second (<see cref="Tick"/>; the list of root canvases is refreshed once a second),
-    /// and every canvas of a newly loaded scene. A view that paints from data takes the new theme at its next refresh,
+    /// again within a quarter of a second (<see cref="Tick"/>; the list of root canvases is refreshed once a second):
+    /// what is new on it at once, what was already there a slice a frame. Every canvas of a newly loaded scene is swept
+    /// whole. A view that paints from data takes the new theme at its next refresh,
     /// or listens to <see cref="Changed"/>.
     /// </summary>
     public static class UIThemeLive
@@ -53,38 +54,54 @@ namespace CosmicShore.UI
         static readonly HashSet<int> CanvasDirty = new();                    // root canvases changed since their last sweep
         const float SweepEvery = 0.25f;   // a canvas whose hierarchy keeps changing is swept at most this often
         static readonly List<Canvas> RootCanvases = new(16);
-        static readonly List<MonoBehaviour> Behaviours = new(1024);   // one walk of a canvas: everything a sweep paints
 
-        // What a sweep left each graphic of a root canvas as (root canvas id -> graphic id -> colour and material). A
-        // sweep is a fixed point, so a graphic whose colour and material are still what the last sweep left is skipped:
-        // the menu's root canvas holds thousands of graphics, inactive windows included, and every toast or row that
-        // came or went swept them all again (0.06-0.1 s of ThemeManager.Update a time, measured 2026-11-30 and 12-01).
-        // Forgotten whenever the worn theme or the colour trace changes; rebuilt per canvas on each sweep, so a
-        // destroyed graphic is never kept.
-        static readonly Dictionary<int, Dictionary<int, Settled>> CanvasSettled = new();
-        static readonly Dictionary<int, GameObject> SettledRoots = new();   // root id -> root, so a gone root's record is dropped
+        // What sweeps know of one root canvas. Two things are kept per component:
+        //  - that it was seen at all: a component a sweep has not seen is NEW, and is painted in the sweep's own frame;
+        //  - for a graphic, the colour and material the last paint left it with. A paint is a fixed point, so a graphic
+        //    that still has both is skipped.
+        // The components already seen are checked again over the next frames (ContinueSweeps): the menu's root canvas
+        // holds thousands, closed windows included, and asking them all in the frame a toast or a card came was a 21-41
+        // ms spike (editor captures, December 2026). Forgotten whenever the worn theme or the colour trace changes.
+        sealed class CanvasRecord
+        {
+            public GameObject Root;
+            public Dictionary<int, Settled> Seen = new(256);
+            public readonly List<MonoBehaviour> Items = new(256);   // the last walk, kept while a recheck is under way
+            public int Cursor;   // where in Items the next slice starts (the recheck is a ring)
+            public int Left;     // how many of Items the recheck still has to visit
+        }
+
+        static readonly Dictionary<int, CanvasRecord> Records = new();   // root id -> record
+        static readonly List<CanvasRecord> Rechecks = new(8);            // records with a recheck under way
+        static readonly List<MonoBehaviour> Fresh = new(256);
+        static readonly List<GameObject> RestartRoots = new(8);
         static readonly List<int> GoneRoots = new(8);
-        static Dictionary<int, Settled> _settledSpare = new(256);
         static int _settledTraceVersion = int.MinValue;
         static ColorSetUITheme.Palette _settledPalette;
+
+        const double RecheckBudgetSeconds = 0.001;   // main-thread time a frame gives to rechecks (one slice at least)
+        const int SliceSize = 64;                    // components between two looks at the clock
 
         readonly struct Settled
         {
             readonly Color _color;
             readonly Material _material;
+            readonly bool _painted;   // false: seen, never settled
 
             public Settled(Color color, Material material)
             {
                 _color = color;
                 _material = material;
+                _painted = true;
             }
 
             public bool Is(Color color, Material material) =>
-                ReferenceEquals(material, _material) &&
+                _painted && ReferenceEquals(material, _material) &&
                 color.r == _color.r && color.g == _color.g && color.b == _color.b && color.a == _color.a;
         }
 
         static readonly ProfilerMarker SweepMarker = new("UIThemeLive.Sweep");
+        static readonly ProfilerMarker RecheckMarker = new("UIThemeLive.Recheck");
         static readonly ProfilerMarker CollectMarker = new("UIThemeLive.Sweep.Collect");
         static readonly ProfilerMarker ColoursMarker = new("UIThemeLive.Sweep.Colours");
         static readonly ProfilerMarker KitMarker = new("UIThemeLive.Sweep.Kit");
@@ -113,8 +130,8 @@ namespace CosmicShore.UI
 
         public static bool IsLive => _live != null;
 
-        /// <summary>How many graphics the last canvas sweep painted (the rest it skipped as settled). For tests and
-        /// Profiler reading.</summary>
+        /// <summary>How many graphics the last canvas sweep painted, its recheck so far included (the rest it skipped as
+        /// settled). For tests and Profiler reading.</summary>
         public static int LastSweepPainted { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -128,7 +145,6 @@ namespace CosmicShore.UI
             CanvasSwept.Clear();
             CanvasDirty.Clear();
             RootCanvases.Clear();
-            Behaviours.Clear();
             ForgetSettled();
             _nextTick = 0f;
             _prefabPaintFrame = 0;
@@ -207,7 +223,7 @@ namespace CosmicShore.UI
         /// Every frame (ThemeManager.Update), sweeps again each root canvas whose hierarchy grew or shrank since the last
         /// sweep: rows, cards and windows instantiated from prefabs authored in the base theme, repainted within a quarter
         /// of a second (a canvas is swept at most that often, so a HUD that changes every frame costs four sweeps a
-        /// second). Cheap otherwise: an int compare per root canvas; the list of root canvases is refreshed once a
+        /// second). What the canvas already held is checked again over the frames that follow. Cheap otherwise: an int compare per root canvas; the list of root canvases is refreshed once a
         /// second (unscaled), so a brand-new root canvas waits at most that long.
         /// </summary>
         public static void Tick(float unscaledTime)
@@ -226,6 +242,7 @@ namespace CosmicShore.UI
                     if (canvas.isRootCanvas) RootCanvases.Add(canvas);
                 ForgetGoneRoots();
             }
+            bool swept = false;
             foreach (var canvas in RootCanvases)
             {
                 if (!canvas) continue;
@@ -243,13 +260,14 @@ namespace CosmicShore.UI
                 if (CanvasSwept.TryGetValue(id, out var at) && unscaledTime - at < SweepEvery) continue;
                 CanvasDirty.Remove(id);
                 CanvasSwept[id] = unscaledTime;
-                SweepCanvas(canvas.gameObject, _live);
+                SweepChanged(canvas.gameObject);
+                swept = true;
             }
+            if (!swept) ContinueSweeps(RecheckBudgetSeconds);   // never on top of a sweep's own frame
         }
 
         /// <summary>
-        /// Sweeps <paramref name="root"/> and everything under it into the worn theme now, as <see cref="Tick"/> does for
-        /// a root canvas whose hierarchy changed: every colour a canvas draws, then the kit asked to paint. Nothing when
+        /// Sweeps <paramref name="root"/> and everything under it into the worn theme now, all of it in this call: every colour a canvas draws, then the kit asked to paint. Nothing when
         /// no colour set's theme is worn. A second sweep of an unchanged root changes nothing and skips every graphic
         /// the first one settled.
         /// </summary>
@@ -259,78 +277,218 @@ namespace CosmicShore.UI
             SweepCanvas(root, _live);
         }
 
-        // Every colour under `root` into the current theme (graphics, then the colours that are not Graphics), then the
-        // kit asked to paint, from ONE walk of the hierarchy (it used to be seven, three of them allocating arrays).
+        /// <summary>
+        /// What <see cref="Tick"/> does for a root canvas whose hierarchy changed: paints what is new under
+        /// <paramref name="root"/> now, and leaves what earlier sweeps have seen to <see cref="ContinueSweeps"/>.
+        /// </summary>
+        public static void SweepChanged(GameObject root)
+        {
+            if (_live == null || !root) return;
+            using var _ = SweepMarker.Auto();
+            var record = Collect(root);
+            PaintRange(Fresh, 0, Fresh.Count, record, _live);
+            // All of it was new (a first sweep): nothing is left to check.
+            bool all = Fresh.Count == record.Items.Count;
+            Fresh.Clear();
+            if (all)
+            {
+                StopRecheck(record);
+                return;
+            }
+            // The ring goes on from where the last recheck stood, so a canvas that changes all the time is still
+            // checked to its end. The list may have moved under the cursor: start on a whole control.
+            record.Left = record.Items.Count;
+            record.Cursor = GroupStart(record.Items, record.Cursor);
+            if (!Rechecks.Contains(record)) Rechecks.Add(record);
+        }
+
+        /// <summary>Goes on checking what changed canvases already held, for about <paramref name="budgetSeconds"/> (one
+        /// slice at least). True while there is more to check.</summary>
+        public static bool ContinueSweeps(double budgetSeconds)
+        {
+            if (_live == null || Rechecks.Count == 0) return false;
+            if (IsRecordStale())
+            {
+                // The theme or the trace changed under the recheck: what was seen no longer counts, so start again.
+                RestartRoots.Clear();
+                foreach (var r in Rechecks) RestartRoots.Add(r.Root);
+                ForgetSettled();
+                foreach (var root in RestartRoots) SweepChanged(root);
+                RestartRoots.Clear();
+                return Rechecks.Count > 0;
+            }
+
+            using var _ = RecheckMarker.Auto();
+            double until = Time.realtimeSinceStartupAsDouble + budgetSeconds;
+            do
+            {
+                var record = Rechecks[0];
+                if (record.Root) RecheckSlice(record);
+                else record.Left = 0;
+                if (record.Left <= 0) StopRecheck(record);
+            } while (Rechecks.Count > 0 && Time.realtimeSinceStartupAsDouble < until);
+
+            if (Rechecks.Count > 1)
+            {
+                // Canvases take turns, so a large one does not hold up the rest.
+                var first = Rechecks[0];
+                Rechecks.RemoveAt(0);
+                Rechecks.Add(first);
+            }
+            return Rechecks.Count > 0;
+        }
+
+        static void StopRecheck(CanvasRecord record)
+        {
+            record.Items.Clear();   // holds no destroyed component between sweeps
+            record.Left = 0;
+            Rechecks.Remove(record);
+        }
+
+        static void RecheckSlice(CanvasRecord record)
+        {
+            var items = record.Items;
+            int start = record.Cursor < items.Count ? record.Cursor : 0;
+            int end = GroupEnd(items, start, Mathf.Min(start + Mathf.Min(SliceSize, record.Left), items.Count));
+            PaintRange(items, start, end, record, _live);
+            record.Left -= end - start;
+            record.Cursor = end < items.Count ? end : 0;
+        }
+
+        // A slice never ends inside a control: a kit control paints the graphics under it after their own colours were
+        // traced, and a kit text or themed graphic paints the graphic beside it, so each must be in one slice with them.
+        static int GroupEnd(List<MonoBehaviour> items, int start, int end)
+        {
+            Transform control = null;
+            for (int i = start; i < end; i++) control = Outermost(control, items[i]);
+            while (end < items.Count)
+            {
+                var b = items[end];
+                if (b && !(control && b.transform.IsChildOf(control)) && !SameObject(items[end - 1], b)) break;
+                control = Outermost(control, b);
+                end++;
+            }
+            return end;
+        }
+
+        // The first place at or after `at` that is not inside a control (see GroupEnd); 0 past the end.
+        static int GroupStart(List<MonoBehaviour> items, int at)
+        {
+            if (at <= 0) return 0;
+            for (; at < items.Count; at++)
+            {
+                var b = items[at];
+                if (!b || SameObject(items[at - 1], b)) continue;
+                var parent = b.transform.parent;
+                if (!parent || !parent.GetComponentInParent<KitSelectableBase>(true)) return at;
+            }
+            return 0;
+        }
+
+        static Transform Outermost(Transform control, MonoBehaviour b) =>
+            b is KitSelectableBase && b && !(control && b.transform.IsChildOf(control)) ? b.transform : control;
+
+        static bool SameObject(MonoBehaviour a, MonoBehaviour b) => a && b && a.gameObject == b.gameObject;
+
+        // All of `root`, in this call.
         static void SweepCanvas(GameObject root, ColorSetUITheme.Palette from)
         {
             using var _ = SweepMarker.Auto();
-            if (_settledTraceVersion != ColorTrace.Version || !ReferenceEquals(_settledPalette, _live))
+            var record = Collect(root);
+            Fresh.Clear();
+            PaintRange(record.Items, 0, record.Items.Count, record, from);
+            StopRecheck(record);
+        }
+
+        // ONE walk of the hierarchy into the root's record, with the components no sweep had seen in Fresh.
+        static CanvasRecord Collect(GameObject root)
+        {
+            if (IsRecordStale())
             {
                 ForgetSettled();
                 _settledTraceVersion = ColorTrace.Version;
                 _settledPalette = _live;
             }
-
-            Behaviours.Clear();
-            using (CollectMarker.Auto()) root.GetComponentsInChildren(true, Behaviours);
-
             int rootId = root.GetInstanceID();
-            CanvasSettled.TryGetValue(rootId, out var was);
-            var now = _settledSpare;
-            now.Clear();
+            if (!Records.TryGetValue(rootId, out var record))
+                Records[rootId] = record = new CanvasRecord { Root = root };
+
+            using (CollectMarker.Auto())
+            {
+                var items = record.Items;
+                items.Clear();
+                root.GetComponentsInChildren(true, items);
+                Fresh.Clear();
+                foreach (var b in items)
+                    if (b && record.Seen.TryAdd(b.GetInstanceID(), default)) Fresh.Add(b);
+                if (record.Seen.Count > items.Count * 2 + 256) DropGone(record);
+            }
             LastSweepPainted = 0;
+            return record;
+        }
+
+        // Destroyed components leave their entry behind; dropped once they outnumber the living.
+        static void DropGone(CanvasRecord record)
+        {
+            var living = new Dictionary<int, Settled>(record.Items.Count);
+            foreach (var b in record.Items)
+                if (b && record.Seen.TryGetValue(b.GetInstanceID(), out var settled)) living[b.GetInstanceID()] = settled;
+            record.Seen = living;
+        }
+
+        static bool IsRecordStale() =>
+            _settledTraceVersion != ColorTrace.Version || !ReferenceEquals(_settledPalette, _live);
+
+        // Every colour of items[start..end) into the current theme (graphics, then the colours that are not Graphics),
+        // then the kit asked to paint.
+        static void PaintRange(List<MonoBehaviour> items, int start, int end, CanvasRecord record,
+                               ColorSetUITheme.Palette from)
+        {
             using (ColoursMarker.Auto())
             {
                 // Each kind paints its own fields, so one pass in hierarchy order is the same as one pass per kind.
-                foreach (var b in Behaviours)
+                for (int i = start; i < end; i++)
                 {
-                    switch (b)
+                    switch (items[i])
                     {
-                        case Graphic g: SwapUnlessSettled(g, from, was, now); break;
+                        case Graphic g: SwapUnlessSettled(g, from, record.Seen); break;
                         case TMP_InputField f: RetraceTint(f, from); RetraceInput(f, from); break;
                         case Selectable sel: RetraceTint(sel, from); break;
                         case Shadow sh: RetraceShadow(sh, from); break;
                     }
                 }
             }
-            CanvasSettled[rootId] = now;
-            SettledRoots[rootId] = root;
-            _settledSpare = was ?? new Dictionary<int, Settled>(256);
 
             // The kit, in the order it was always painted (a selectable last, so it wins over a themed graphic it owns).
+            // Asked for life first: a component seen some frames ago may be gone.
             using (KitMarker.Auto())
             {
-                foreach (var b in Behaviours)
-                    if (b is KitThemedGraphic t) t.Apply();
-                foreach (var b in Behaviours)
-                    if (b is KitText t) t.Apply();
-                foreach (var b in Behaviours)
-                    if (b is KitSelectableBase s) s.RepaintTheme();
+                for (int i = start; i < end; i++)
+                    if (items[i] is KitThemedGraphic t && t) t.Apply();
+                for (int i = start; i < end; i++)
+                    if (items[i] is KitText t && t) t.Apply();
+                for (int i = start; i < end; i++)
+                    if (items[i] is KitSelectableBase s && s) s.RepaintTheme();
             }
-            Behaviours.Clear();
         }
 
         // Swap, unless the graphic is still exactly what the last sweep of this canvas left it as (same palette, same
         // colour trace): a sweep is a fixed point, so it would change nothing. A text with a vertex gradient and a sea-lines
         // graphic are never settled (their gradient and their material's colours are not in the record).
-        static void SwapUnlessSettled(Graphic g, ColorSetUITheme.Palette from, Dictionary<int, Settled> was,
-                                      Dictionary<int, Settled> now)
+        static void SwapUnlessSettled(Graphic g, ColorSetUITheme.Palette from, Dictionary<int, Settled> seen)
         {
             if (!g) return;
             int id = g.GetInstanceID();
             // Asked every time: a text that turned its gradient on since it was settled has colours the record never saw.
             bool gradient = g is TMP_Text text && text.enableVertexGradient;
-            if (!gradient && was != null && was.TryGetValue(id, out var settled) && settled.Is(g.color, MaterialOf(g)))
-            {
-                now[id] = settled;
-                return;
-            }
+            if (!gradient && seen.TryGetValue(id, out var settled) && settled.Is(g.color, MaterialOf(g))) return;
             LastSweepPainted++;
             Swap(g, from);
+            seen[id] = default;
             if (gradient) return;
             var m = MaterialOf(g);
             if (m && (SeaCopySet.Contains(m) || m.HasProperty(LineColorId))) return;
-            now[id] = new Settled(g.color, m);
+            seen[id] = new Settled(g.color, m);
         }
 
         // A TMP sub-mesh's `material` getter clones its shared material (see SwapSea); its shared material is the read.
@@ -341,20 +499,19 @@ namespace CosmicShore.UI
         static void ForgetGoneRoots()
         {
             GoneRoots.Clear();
-            foreach (var pair in SettledRoots)
-                if (!pair.Value) GoneRoots.Add(pair.Key);
+            foreach (var pair in Records)
+                if (!pair.Value.Root) GoneRoots.Add(pair.Key);
             foreach (var id in GoneRoots)
             {
-                SettledRoots.Remove(id);
-                CanvasSettled.Remove(id);
+                StopRecheck(Records[id]);
+                Records.Remove(id);
             }
         }
 
         static void ForgetSettled()
         {
-            CanvasSettled.Clear();
-            SettledRoots.Clear();
-            _settledSpare.Clear();
+            Records.Clear();
+            Rechecks.Clear();
             _settledTraceVersion = int.MinValue;
             _settledPalette = null;
         }

@@ -69,7 +69,7 @@ namespace CosmicShore.UI
             VoyageKit.Row(_tabsRow, 6f, TextAnchor.MiddleLeft).childForceExpandHeight = true;
 
             var view = At("Grid", Frame, 0f, GridY, GridWidth, GridHeight);
-            view.gameObject.AddComponent<RectMask2D>();
+            view.gameObject.AddComponent<KitRectMask2D>();
             VoyageKit.Block(view, VoyageKit.Clear, hit: true);
             Grid = At("Cards", view, 0f, 0f, GridWidth, GridHeight);
             Scroll = view.gameObject.AddComponent<ScrollRect>();
@@ -82,7 +82,7 @@ namespace CosmicShore.UI
 
             Panel = At("Focused", Frame, PanelX, PanelY, PanelWidth, PanelHeight);
             kit.Box(Panel, Ground, Line);
-            Panel.gameObject.AddComponent<RectMask2D>();
+            Panel.gameObject.AddComponent<KitRectMask2D>();
 
             BarLeft = Text(Frame, "BarLeft", 0f, BarY, 1000f, BarHeight, 15f, kit.Sub);
             float ctaX = Screen.x - CtaWidth;
@@ -300,7 +300,7 @@ namespace CosmicShore.UI
             c.Button.targetGraphic = fill;
             c.Button.transition = Selectable.Transition.None;
             c.Picture = At("Picture", c.Root, 0f, 0f, w, picture);
-            c.Picture.gameObject.AddComponent<RectMask2D>();
+            c.Picture.gameObject.AddComponent<KitRectMask2D>();
             c.PictureGroup = c.Picture.gameObject.AddComponent<CanvasGroup>();
             c.Corner = Text(c.Root, "Corner", 10f, 8f, w - 50f, 18f, 13f, _kit.Cyan);
             c.Lock = At("Lock", c.Root, 10f, 10f, 18f, 18f).gameObject.AddComponent<Image>();

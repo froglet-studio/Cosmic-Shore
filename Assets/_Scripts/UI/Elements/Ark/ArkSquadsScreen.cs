@@ -533,7 +533,7 @@ namespace CosmicShore.UI
 
             // The seat's choices: a scrolling grid of tiles.
             var view = At("Choices", Left, GridY, GridW, GridH, _pickLevel);
-            view.gameObject.AddComponent<RectMask2D>();
+            view.gameObject.AddComponent<KitRectMask2D>();
             VoyageKit.Block(view, VoyageKit.Clear, hit: true);
             var scroll = view.gameObject.AddComponent<ScrollRect>();
             scroll.horizontal = false;

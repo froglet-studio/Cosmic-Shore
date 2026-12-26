@@ -245,7 +245,7 @@ namespace CosmicShore.UI
             s.ArtBox = VoyageKit.Node("Picture", s.Root);
             s.ArtBox.anchorMin = s.ArtBox.anchorMax = new Vector2(0.5f, 0.5f);
             s.ArtBox.pivot = new Vector2(0.5f, 0f);
-            var mask = s.ArtBox.gameObject.AddComponent<RectMask2D>();
+            var mask = s.ArtBox.gameObject.AddComponent<KitRectMask2D>();
             mask.softness = new Vector2Int(48, 32);
             var art = VoyageKit.Node("Art", s.ArtBox);
             VoyageKit.Stretch(art);
@@ -431,7 +431,7 @@ namespace CosmicShore.UI
             pic.pivot = new Vector2(0f, 0.5f);
             pic.sizeDelta = new Vector2(96f, 0f);
             pic.anchoredPosition = Vector2.zero;
-            var picMask = pic.gameObject.AddComponent<RectMask2D>();
+            var picMask = pic.gameObject.AddComponent<KitRectMask2D>();
             picMask.softness = new Vector2Int(24, 0);
             var art = VoyageKit.Node("Art", pic);
             VoyageKit.Stretch(art);

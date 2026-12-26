@@ -324,7 +324,7 @@ namespace CosmicShore.UI
             // A sliver of the chip's own picture at its right, fading in from the words.
             var art = VoyageKit.Node("Art", rt);
             VoyageKit.Anchor(art, 0.56f, 0f, 1f, 1f);
-            art.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(48, 0);
+            art.gameObject.AddComponent<KitRectMask2D>().softness = new Vector2Int(48, 0);
             view.ArtGroup = art.gameObject.AddComponent<CanvasGroup>();
             var picture = VoyageKit.Node("Picture", art);
             VoyageKit.Stretch(picture);

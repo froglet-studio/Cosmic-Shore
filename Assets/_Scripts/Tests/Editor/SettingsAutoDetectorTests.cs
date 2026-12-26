@@ -199,6 +199,25 @@ namespace CosmicShore.Tests
             Assert.AreEqual(AntiAliasingSetting.FXAA, d.AntiAliasing);
         }
 
+        // A foldable (Galaxy Z Fold: about 2.6 M pixels closed, 4.3 M open) first run closed kept 100% and 4x MSAA on the
+        // inner screen. The two screens need different fits, and moving a fit touches nothing else.
+        [Test]
+        public void Foldable_InnerScreenNeedsItsOwnFit_AndCopyFitMovesOnlyThat()
+        {
+            var closed = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.High, TargetFrameRate = 90 };
+            var open = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.High, TargetFrameRate = 60 };
+            SettingsAutoDetector.FitToPixels(closed, 1080L * 2424L, integratedGpu: false);
+            SettingsAutoDetector.FitToPixels(open, 1968L * 2184L, integratedGpu: false);
+
+            Assert.AreEqual(100, closed.RenderScalePercent);
+            Assert.AreEqual(93, open.RenderScalePercent);
+            Assert.IsFalse(SettingsAutoDetector.SameFit(closed, open));
+
+            SettingsAutoDetector.CopyFit(open, closed);
+            Assert.IsTrue(SettingsAutoDetector.SameFit(closed, open));
+            Assert.AreEqual(90, closed.TargetFrameRate, "only the fit moves");
+        }
+
         [Test]
         public void GraphicsCard_KeepsTheRecommendationItHad()
         {

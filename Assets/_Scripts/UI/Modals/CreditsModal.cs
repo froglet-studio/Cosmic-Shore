@@ -398,7 +398,7 @@ namespace CosmicShore.UI
             // pointer, so an alpha-0 image here is what makes the list scrollable by touch/mouse.
             viewportImage.color = new Color(0f, 0f, 0f, 0f);
             viewportImage.raycastTarget = true;
-            viewport.gameObject.AddComponent<RectMask2D>();
+            viewport.gameObject.AddComponent<KitRectMask2D>();
 
             var column = NewRect("Content", viewport);
             column.anchorMin = new Vector2(0f, 1f);

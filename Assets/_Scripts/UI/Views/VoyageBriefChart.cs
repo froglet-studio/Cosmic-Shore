@@ -65,7 +65,7 @@ namespace CosmicShore.UI
             _board = board;
             _kit = kit;
             _root = figure;
-            _root.gameObject.AddComponent<RectMask2D>();
+            _root.gameObject.AddComponent<KitRectMask2D>();
             // The lent map lies here, under everything else; it takes no press (the page steps it).
             _slot = VoyageKit.Node("Map", _root);
             VoyageKit.Stretch(_slot);

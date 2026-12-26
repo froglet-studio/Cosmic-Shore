@@ -210,7 +210,7 @@ namespace CosmicShore.Gameplay
 
     /// <summary>
     /// TALON and DOE: every predator, or every herbivore (CALLSIGNS.md §2, rows 12 and 13), in the colour of the domain
-    /// it fights for. There is no live list of fauna, so the sight takes a census of the scene's fauna every
+    /// it fights for. The sight takes a census of the live fauna (<see cref="Fauna.Live"/>) every
     /// <see cref="CensusSeconds"/> while it is held, never per frame, and draws the census's live positions each frame.
     /// Photons only: it reads the creatures and changes nothing.
     /// </summary>
@@ -230,8 +230,8 @@ namespace CosmicShore.Gameplay
             {
                 _nextCensusAt = Time.unscaledTime + CensusSeconds;
                 _census.Clear();
-                var all = Object.FindObjectsByType<Fauna>(FindObjectsSortMode.None);
-                for (int i = 0; i < all.Length; i++)
+                var all = Fauna.Live;   // the registry, not a scene walk
+                for (int i = 0; i < all.Count; i++)
                     if (all[i] && all[i].Diet == _diet) _census.Add(all[i]);
             }
             var set = ctx.Set;

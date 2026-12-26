@@ -227,7 +227,7 @@ namespace CosmicShore.UI
         {
             // Three across, 200 x 150, 16 apart; more scroll.
             _gridView = At("Choices", Pad, GridY, GridWidth, GridBottom - GridY, c);
-            _gridView.gameObject.AddComponent<RectMask2D>();
+            _gridView.gameObject.AddComponent<KitRectMask2D>();
             var hit = VoyageKit.Block(_gridView, VoyageKit.Clear, hit: true);
             var scroll = _gridView.gameObject.AddComponent<ScrollRect>();
             scroll.horizontal = false;

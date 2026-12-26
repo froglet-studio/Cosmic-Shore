@@ -462,8 +462,9 @@ namespace CosmicShore.Gameplay
         void ScanFauna()
         {
             _fauna.Clear();
-            foreach (var f in FindObjectsByType<Fauna>(FindObjectsSortMode.None))
-                if (f && f.isActiveAndEnabled) _fauna.Add(f);
+            var live = Fauna.Live;
+            for (int i = 0; i < live.Count; i++)
+                if (live[i]) _fauna.Add(live[i]);
         }
 
         void RefreshCell(Vector3 near, bool force)
