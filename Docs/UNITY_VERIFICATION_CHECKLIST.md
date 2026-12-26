@@ -35990,13 +35990,14 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
-## 🔴 Twenty-one forests, Everybody Pull to She Thought It Looked Cold (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
+## 🔴 Thirty-three forests, Everybody Pull to He Did Not Want Those Bits (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{weaverants,treebike,leafminer,leafcutterbee,beanjar,broadbean,initials,daisychain,stickytape,pressedflower,likebutter,fatball,
-rubbertree,familytree,persimmons,pincushion,witchesbroom,campfire,woodpile,stuckup,treejumper}.py`.
+rubbertree,familytree,persimmons,pincushion,witchesbroom,campfire,woodpile,stuckup,treejumper,
+leafpile,bughotel,stickrace,charcoal,grasswhistle,clootie,mushroombasket,hollowoak,drivethrough,birdhide,firetower,owlpellet}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
-- [ ] Toy Box, Cell Selector: each of the twenty-one builds with its own sky, core, wall and motes, and nothing stands inside the core or
+- [ ] Toy Box, Cell Selector: each of the thirty-three builds with its own sky, core, wall and motes, and nothing stands inside the core or
       outside the membrane.
 - [ ] Everybody Pull: in at the gap that is not sewn yet, round the core, and out past the ants on top.
 - [ ] He Was Only Going to Be a Minute: in at the hollow under the crossbar, round the core, and out past the front wheel.
@@ -36019,6 +36020,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] It Warms You Three Times: in where the door is, round the core, up the middle, and out under the bark.
 - [ ] That Was to Get the Other One Down: in through the branches, round the core, past the chair, and out by the boy.
 - [ ] She Thought It Looked Cold: in at the hole, round the core, up inside, and out of the neck.
+- [ ] Three Two One: in where somebody else has, round the core, up between the boots, and down with the falling leaves.
+- [ ] The Best Room Has Been Taken: in at the front, round the core, up behind the cones, and out under the eaves.
+- [ ] Mine Is the One With the Bend in It: in under the arch, round the core, out with the current, and up over the rail.
+- [ ] It Has Only Got One Leg: in where the turf has gone, round the core, up the chimney, and down past the ladder.
+- [ ] No, Tighter Than That: in between the fingers, round the core, and up past the thumbs.
+- [ ] You Tie It On and You Go Home: in under the arms, round the core, up through the cloths, and out over the spring.
+- [ ] She Is Not for Eating: in under the handle, round the core, out through the weave, and round the red one.
+- [ ] It Has Had a Door Put On: in at the door, round the core, up where the roof was, and out by the chimney.
+- [ ] Fold Your Mirrors In: in over the bonnet, round the core, through the dark and out the other side.
+- [ ] You Should Have Been Here Yesterday: in along the slot, round the core, over the mud, and up onto the roof.
+- [ ] Nothing to Report: in between the legs, round the core, up with the stairs, and once round the walkway.
+- [ ] He Did Not Want Those Bits: in through the fur, round the core, between the ribs, and out by the skull.
 
 ## 🔴 Eighteen forests, The Rent Is Very Reasonable to It Was in a Ditch (2026-12-26, `claude/forest-cells-98`, NOT RUN IN EDITOR)
 
