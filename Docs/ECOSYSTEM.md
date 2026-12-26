@@ -16471,6 +16471,21 @@ And ten more, most of them true stories:
 
 They ask for creatures that do something for somebody else that makes no sense until you know the story: feeding a stranger, limping for a fox, or shouting at a pond until it stands up.
 
+And ten more, each with one odd habit that is true:
+
+- **It Has Seen You, You May as Well Go Home**: a motmot swinging its tail round the core like a clock, so that a cat knows it has been noticed.
+- **That Is It Clean**: a chinchilla on its back in a bath of dust, with its feet up round the core.
+- **Somebody Has to Keep the Road Clear**: a sengi on the road that it sweeps every morning, with its nose down to one leaf.
+- **It Has Been Sat There Since Breakfast**: a gelada picking the lawn with both hands, and the core is the red patch on its chest.
+- **She Is Coming Back for the Other Three**: a woodcock flying over a ditch with a chick held between her legs.
+- **It Does Not Shut, It Is Not Meant To**: a crossbill upside down on a spruce cone, with its beak in the door and the core inside.
+- **Mind My Feet, and Those, and Those**: a giant millipede walking once round the core.
+- **It Likes Them Facing the Front**: an osprey carrying a fish home nose first, with the core between the two of them.
+- **They Only Come for the Salt**: a river turtle with the core in the crook of its neck, and butterflies drinking its tears.
+- **It Did Ask You Nicely**: a blue-ringed octopus over the core with every ring switched on.
+
+They ask for creatures with one habit that nobody else has: sweeping a road, washing in dust, telling a hunter that it has been seen, or letting somebody else have the salt.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

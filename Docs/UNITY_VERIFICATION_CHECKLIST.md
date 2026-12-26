@@ -3104,6 +3104,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Seen You, You May as Well Go Home, That Is It Clean, Somebody Has to Keep the Road Clear, It Has Been Sat There Since Breakfast, She Is Coming Back for the Other Three, It Does Not Shut, It Is Not Meant To, Mind My Feet, and Those, and Those, It Likes Them Facing the Front, They Only Come for the Salt and It Did Ask You Nicely (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Seen You, You May as Well Go Home**: fly down between the two tail feathers to the rackets. Do you find the cat?
+2. **That Is It Clean**: is it plain that it's on its back, and does the dust look thrown?
+3. **Somebody Has to Keep the Road Clear**: fly along the road, under the sengi. Does the road look swept?
+4. **It Has Been Sat There Since Breakfast**: fly in under the hair. Does the core read as the patch on its chest?
+5. **She Is Coming Back for the Other Three**: can you tell the chick from its mother, and do you find the other three?
+6. **It Does Not Shut, It Is Not Meant To**: look at the beak from in front. Do the two halves cross?
+7. **Mind My Feet, and Those, and Those**: follow the feet all the way round. Do you see the wave in them?
+8. **It Likes Them Facing the Front**: do you see an osprey, and which way is the fish facing?
+9. **They Only Come for the Salt**: are the butterflies butterflies from close by, or only squares?
+10. **It Did Ask You Nicely**: fly in between the arms and out again. Do the rings stand out from the skin?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Last Inch Opens by Itself, You Look as If You Have Not Eaten, She Weighs the Same as a Twopence, There Is Nothing the Matter With Her Wing, It Has Got Two, You Are Standing in the Wrong Place, It Did Not Care for the Ground, The Water Goes Up First, It Has Got You Down for a New Coat, Everybody Else Has Gone In and You Left It at the Bottom of the Mountain (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
