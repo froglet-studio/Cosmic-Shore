@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain** (2026-12-25), three cells:
+
+- **They Go Along Together for Six Miles**: A dark warm river and a pale cold one that have met and run along in one bed, side by side, with curls all down the line between them.
+- **You Can Walk Right Over It**: A flat striped field with twelve square yards dug down into it, a tree in each, and rooms with round-topped doors in all four walls.
+- **It Looks Like Rain**: One of each kind of cloud at its own height, from the flat grey one on the hills up to the hooks of ice, and a storm cloud that goes up through all of them and spreads out sideways at the top.
+
 **Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement** (2026-12-25), three cells:
 
 - **Six Sides, and Nobody Drew Them**: The top of Saturn. Bands of cloud go round a hole in the middle, and the fast wind among them has six straight sides, with an Earth hung beside one corner to show the size.

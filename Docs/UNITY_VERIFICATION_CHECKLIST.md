@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Go Along Together for Six Miles**: Start where they meet and follow the line between the two colours down to the end, where you cannot tell any more.
+2. **You Can Walk Right Over It**: Skim the field, drop down past a tree into a yard, and look into the rooms before you come up.
+3. **It Looks Like Rain**: Go in at the side of the big one and fly up the inside of it, then out under the anvil and back down through the mackerel sky.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement". Never run in Unity. Toy Box, Cell Selector.
