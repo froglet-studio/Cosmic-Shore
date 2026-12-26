@@ -206,6 +206,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "ceratogaulus": ("a horned gopher", ["horned gopher", "ceratogaulus", "epigaulus", "mylagaulid"], ["mole", "gopher", "marmot", "badger"]),
  "alucita": ("a many-plumed moth", ["plumed moth", "plume moth", "alucita", "alucitid", "twenty-plume", "pterophorid"], ["moth", "butterfly", "feather star"]),
  "duliticola": ("a trilobite beetle", ["trilobite beetle", "duliticola", "platerodrilus", "net-winged beetle larva"], ["trilobite", "beetle larva", "firefly larva", "isopod"]),
+ "macrochelys": ("an alligator snapping turtle", ["snapping turtle", "macrochelys", "chelydra", "snapper"], ["turtle", "mata mata", "softshell"]),
+ "alectis": ("a pennant fish", ["pennant fish", "pennantfish", "threadfish", "threadfin", "alectis", "african pompano", "diamond trevally"], ["lookdown", "trevally", "angelfish", "moonfish", "roosterfish"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

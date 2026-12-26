@@ -2267,6 +2267,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 123. **Megaloceros, Polypterus**: ride each in all four elements. Do the giant deer's antlers clear the walls and other creatures in a full cell, or does it need more room? Do the bichir's flags ripple one after another?
 124. **Rupicola, Ceratogaulus**: ride each in all four elements. Does the cock-of-the-rock's disc stay flat and whole while the wings beat across it? Do the gopher's spades dig without passing through its head?
 125. **Alucita**: ride each in all four elements. Do the two fans open and close like a hand without the plumes crossing, and are the combs of hairs still visible at the distance a cell is played at?
+126. **Duliticola**: ride each in all four elements. Do the three big plates stay clear of each other as the body wags, and does the small head stay in front of the shield?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
