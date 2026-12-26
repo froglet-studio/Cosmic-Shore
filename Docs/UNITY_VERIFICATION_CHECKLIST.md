@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Does Not Bite and It Does Not Sting, She Thinks It Is Dinner and There Are Quite a Few of Them (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Does Not Bite and It Does Not Sting**: fly up between the arms. Are the thorns fair to pass, and does the body at the bottom read?
+2. **She Thinks It Is Dinner**: does the core read as a jellyfish, and can you fly down through the strings?
+3. **There Are Quite a Few of Them**: go in between two legs of the basket and out by the tail. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Throws It, It Is Not a Branch After Nine and It Will Be Along in a Minute (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

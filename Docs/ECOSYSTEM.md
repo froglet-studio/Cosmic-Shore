@@ -15422,6 +15422,14 @@ And three that hunt in the dark, each without chasing anything:
 
 They ask for a creature that carries its web in its hands and throws it, for one that hides by being the next piece of whatever it is sitting on, and for one that ties up its dinner from across the room and walks over in its own time.
 
+And three that are not quite what they look like:
+
+- **It Does Not Bite and It Does Not Sting**: a whip spider with its two thorny arms in a ring round the core, and its two long whips feeling the walls.
+- **She Thinks It Is Dinner**: a leatherback turtle coming down on the core, which has a frill and strings on and looks like a jellyfish.
+- **There Are Quite a Few of Them**: one krill with the core in the basket of its legs, and thirty more going by.
+
+They ask for a creature that finds everything out by touch and is gentle about it, for one that goes by the look of a thing and can be wrong, and for one that makes a basket of itself and strains a whole sea through it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
