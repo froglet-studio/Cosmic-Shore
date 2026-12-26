@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Moon Does Most of the Work**: Go in through one of the open gates, along the pond to the mill, round its wheel, and then out to the moon between the ropes.
+2. **It Is a Bridge and Also a Ferry**: Go under the beam with the ship, up between the wires, along inside the beam, and down past the queue on the other bank.
+3. **Let It Go Over**: Follow the rails in under the roof with the snow going over your head, look out between the posts, and come out in front of the train.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One". Never run in Unity. Toy Box, Cell Selector.

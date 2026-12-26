@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over** (2026-12-25), three cells:
+
+- **The Moon Does Most of the Work**: A stone dam goes all the way round, with the sea on one side and a full pond on the other, and eight pairs of gates that the sea pushes open by itself. The mill sits on the dam with its wheel underneath. The moon is up there with three ropes tied to the top of the water.
+- **It Is a Bridge and Also a Ferry**: Two towers on each side of a river with a great beam across the top of them, and no road. A platform with four cars and one bicycle on it hangs from the beam on very long wires, and everybody else is waiting in a queue while a ship goes under.
+- **Let It Go Over**: A railway goes right round a mountain under a long wooden roof, and three avalanches are coming down, over the roof and off the edge. A train with a wedge on the front of it as big as a house is throwing snow out of the way in the gap.
+
 **You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One** (2026-12-25), three cells:
 
 - **You Can Hear It Groaning From the Next Town**: A river with five great wooden wheels in it, each one as tall as a church, lifting jars of water up to a stone channel in the sky. The channels go off on tall arches over the flat roofs of a town.
