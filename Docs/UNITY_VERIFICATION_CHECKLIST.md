@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Dripstone, HatchedEgg, VineHeart, Waterfall (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Waterfall**: go in through the parting in the water. Is there room between the fall and the cliff to reach the crystal and get out?
+2. **Dripstone** (1,795 prisms): fly between the hanging and the standing points. Is it slow to grow, or slow to draw?
+3. **HatchedEgg**: drop in over the low side of the rim. Do the broken points read as points and not as steps?
+4. **VineHeart**: fly through the heart. Does the crystal in the middle spoil or help it?
+
 ## 🔴 WhaleBones, NestBough, DewWeb, WildComb, SeaArch, MermaidsPurse (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

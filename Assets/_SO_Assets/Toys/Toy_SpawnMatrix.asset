@@ -5624,6 +5624,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 238031c1c74c52395b2da01bd8c186ad, type: 2}
     - {fileID: 11400000, guid: 05637601c71d6f2f3dc516fc7589c341, type: 2}
     - {fileID: 11400000, guid: 18ab7290c4005dbc79f37e235433454e, type: 2}
+  - Name: VineHeart
+    ElementConfigs:
+    - {fileID: 11400000, guid: d9bbfd3898fbb9eab33fc55a1822138b, type: 2}
+    - {fileID: 11400000, guid: ffa3059a6472aea9c45e9c298fe50182, type: 2}
+    - {fileID: 11400000, guid: f495791132b58a0338952447fa7def8b, type: 2}
+    - {fileID: 11400000, guid: 494d9b326768112d8f716bdc20540781, type: 2}
+  - Name: Waterfall
+    ElementConfigs:
+    - {fileID: 11400000, guid: dc59caf290a640b5fe0d0d407f065f13, type: 2}
+    - {fileID: 11400000, guid: bbd57c0596d531ac5cf9ae90b1cd4015, type: 2}
+    - {fileID: 11400000, guid: e6326a6aa7f391a7506c7240cea9cfce, type: 2}
+    - {fileID: 11400000, guid: d342522626a93691ba2797649ee04ae4, type: 2}
+  - Name: HatchedEgg
+    ElementConfigs:
+    - {fileID: 11400000, guid: 72f9ba8378d151671e117ca995dee836, type: 2}
+    - {fileID: 11400000, guid: 07de4b1ae8b8a6597c7d993c8926e7f3, type: 2}
+    - {fileID: 11400000, guid: 99f664991f3e18d2f0cbe79d34e6027f, type: 2}
+    - {fileID: 11400000, guid: ebc2ce5b1370b7c1a715c2ce76bad9a5, type: 2}
+  - Name: Dripstone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 75b9c35350481264e5272c0b03c39582, type: 2}
+    - {fileID: 11400000, guid: 62ecb378fe501245f64eda99e0e172d0, type: 2}
+    - {fileID: 11400000, guid: 20644e0977d1917b1b09e36f423944f3, type: 2}
+    - {fileID: 11400000, guid: 4bc23fa555692910c9b1a159c386fc7f, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7531,6 +7555,14 @@ MonoBehaviour:
     Description: "The sea has been knocking for a long time, and someone let it in. Each element is its own plant."
   - Species: MermaidsPurse
     Description: "Four strings, one door, already spent. Each element is its own plant."
+  - Species: VineHeart
+    Description: "Neither of them planned it. Each element is its own plant."
+  - Species: Waterfall
+    Description: "There is always a room behind it. Go and look. Each element is its own plant."
+  - Species: HatchedEgg
+    Description: "Something left in a hurry and did not shut the door. Each element is its own plant."
+  - Species: Dripstone
+    Description: "It grows by one drop at a time, from both ends, and has never missed. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
