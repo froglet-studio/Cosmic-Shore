@@ -96,7 +96,7 @@ def tube(w, pts, radii, dom, part, n=12, step=46.0, bands=None):
             o = x * math.cos(g) + y * math.sin(g)
             fill(w, p + o * r, o, ax, (math.tau * r / n * 0.88, 16, L[-1] / m * 0.88), dom if bands is None else bands(u, g), part, 448.0, 1150.0)
 
-ARMS = 14
+ARMS = 9
 
 
 def candle(w, top, fat, long, part="candle"):
@@ -123,15 +123,15 @@ def build(w):
         for i in range(13):
             r = 60 + 60.0 * i
             fill(w, o * r + UP * (640 - dip * (r / 780) ** 2), t, o, (34, 26, 55), WOODEN if i % 6 else W.BLUE, "arm", 455, 1160)
-        fat = 9 + 2.75 * ((-k) % ARMS)
-        for j, r in enumerate((560.0, 700.0, 840.0)):
-            wide = 92 + 26 * j
+        fat = 12 + 4.6 * ((-k) % ARMS)
+        for j, r in enumerate((600.0, 830.0)):
+            wide = 104 + 26 * j
             m = 2 * round(wide / 44) + 1
             base = 640 - dip * (r / 780) ** 2 - 30
             for i in range(m):
                 fill(w, o * r + t * (2 * wide * (i + 0.5) / m - wide) + UP * base, UP, t, (15, 15, 2 * wide / m * 0.9), VAT, "stick", 455, 1160)
             for e in (-1, 1):
-                candle(w, o * r + t * e * wide * 0.62 + UP * (base - 8), fat * (1.0 if j else 0.9), 300 - 40 * abs(j - 1))
+                candle(w, o * r + t * e * wide * 0.62 + UP * (base - 8), fat, 390 - 60 * j)
     for r in (330.0, 905.0):
         n = round(math.tau * r / 62)
         for i in range(n):
@@ -206,7 +206,7 @@ SHOTS = {
     "along": eye([-860, 120, -620], [300, 260, 200], 100),
     "hive": eye([360, -260, 1060], [-40, -380, 600], 96),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Honeycomb", "cytoplasm": ("Bee", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Lamp", "membrane": "Lampions", "cytoplasm": ("Bee", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
