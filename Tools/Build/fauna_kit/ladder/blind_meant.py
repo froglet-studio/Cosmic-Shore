@@ -311,6 +311,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "corythosaurus": ("a Corythosaurus", ["corythosaur", "hadrosaur", "duck-billed dinosaur", "duckbilled dinosaur", "lambeosaur", "hypacrosaur"], ["dinosaur", "parasaurolophus"]),
  "protoceratops": ("a Protoceratops", ["protoceratops", "leptoceratops", "bagaceratops"], ["triceratops", "ceratopsian", "dinosaur"]),
  "hydrochoerus": ("a capybara", ["capybara"], ["guinea pig", "rodent", "hippo", "bear"]),
+ "crocuta": ("a spotted hyena", ["hyena", "hyaena"], ["dog", "wolf", "bear"]),
+ "bullterrier": ("a bull terrier", ["bull terrier"], ["dog", "pit bull"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
