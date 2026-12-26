@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Did the Air Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5cdc0d4fb33ce109e3142a8a9bc4319b, type: 2}
+  - {fileID: 11400000, guid: df6d927243a16b4eb1f754b8b2840099, type: 2}
+  - {fileID: 11400000, guid: 1e96a3d55ff1019ac6fdb027ee089464, type: 2}
+  - {fileID: 11400000, guid: a88ff19aa961482c42ef173dba41cf9a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6c0b705f287ba2db24cf1e89d7ccf49e, type: 2}
+  - {fileID: 11400000, guid: 1bca2434eaf21c0894bc64a360aeab6e, type: 2}
+  - {fileID: 11400000, guid: ed14ed33d6ee2f0274fd6686de43ae81, type: 2}
+  - {fileID: 11400000, guid: 3bee1a5cc46d36e36aeac15784ad4816, type: 2}
+  - {fileID: 11400000, guid: c8c4c5fa593ee71ab7e543b3badd86d3, type: 2}
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}

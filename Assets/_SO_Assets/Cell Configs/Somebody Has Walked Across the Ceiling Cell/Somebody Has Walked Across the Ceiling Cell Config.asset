@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Walked Across the Ceiling Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Walked Across the Ceiling
+  Description: Do not look at the floor. There is nothing on the floor. Look up. They go right across, one, two, one, two, as long as a bath, and each of them has got three toes and a heel. It weighed as much as eight buses. It did not weigh anything on the ceiling. What it was, was this. There was a beach. It was a nice day, and it was a hundred and sixty million years ago, and something went for a walk down to the water and stood about, and went back. Then the tide came in with some mud, very gently, and filled up the holes. The mud went hard. The beach went soft, and washed away, and here you are, underneath, looking at the bottoms of its feet. The core is a pebble that it trod on. It has been thinking about it ever since. It says that there was a little one as well, and that the little one was running to keep up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7f5feaf21919428e7d39ea5c94905d6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23cd287b5576a35d041910a8ccf77569, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 171685200
+    RestlessExitVolume: 171682000
+    FrenzyEnterVolume: 171822600
+    FrenzyExitVolume: 171813000

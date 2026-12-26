@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All One Piece of String Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All One Piece of String
+  Description: He ate for a month, and it was only the one kind of leaf, and he ate so loudly that it sounded like rain. Then one morning he stopped. He held up his head and he moved it from side to side. He is making an eight. That is all that he does. He makes an eight, and then he moves along a bit and makes another eight, and it is thinner than a hair, and it comes out of his chin. He does that for three days. He does not stop for anything. When he has finished, there is a small white room with him in it, and there is no door. It is all one piece. It is a mile long, and there is not one knot in it. The core is what he is going to be. It has not got its eyes open yet. It is very quiet in here. It is the nicest room that it has ever been in, and it does not know yet how you get out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ac1e3e0eb0694401f01e6a6323ad32f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de32f87db84a1ad6b8680214b5fe2632, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 250880200
+    RestlessExitVolume: 250877000
+    FrenzyEnterVolume: 250944600
+    FrenzyExitVolume: 250935000

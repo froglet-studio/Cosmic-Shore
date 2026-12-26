@@ -80,3 +80,6 @@ SPEC = {
     "forms": FORMS,
     "possession": {"top_speed": 30.0, "mouth_reach": 30.0, "attack": "whip", "turn_rate": 7.5, "speed_ease": 1.4, "feel": "Small and twitchy: it snaps to speed and turns on a coin. Dart, flick, and vanish into the ball."},
 }
+
+
+K.solid(SPEC)          # drawn flat, then given its thickness
