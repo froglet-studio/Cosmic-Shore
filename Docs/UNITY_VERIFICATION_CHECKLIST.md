@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 This Face Is for Visitors, Mind the Rug and Nobody Told Its Feathers (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **This Face Is for Visitors**: go in through the face, past the core, down the back, and up between the whips. Does it read as a face from the front?
+2. **Mind the Rug**: go in under the fringe and round the core. Is there room under the rug?
+3. **Nobody Told Its Feathers**: come in low, up under one wing, between chest and core, and out over the other. Is there room behind the core?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Will Hear About It Shortly, It Does Not Look Like This at Home and They Are Only Comparing (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15510,6 +15510,14 @@ And three that are much larger or odder than they need to be:
 
 They ask for a creature so long that it takes a while to hear from its own tail, for one that is kept in shape by where it lives, and for one that settles a fight by whose mouth is wider.
 
+And three that are spread out for everybody to see:
+
+- **This Face Is for Visitors**: a puss moth caterpillar with its neck pulled up into a large red face with two false eyes, and the core for the small real head in the middle.
+- **Mind the Rug**: a wobbegong, a shark with a pattern and a fringe, lying over the core like a rug thrown over a chair.
+- **Nobody Told Its Feathers**: a cormorant on a post with both wings hung out to dry and the core in front of its chest.
+
+They ask for a creature with a second face that it keeps for visitors, for one that takes the shape of what it lies on, and for a diver that gets wet and has to be hung up afterwards.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
