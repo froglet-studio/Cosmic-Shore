@@ -252,7 +252,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -399,6 +399,14 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Parting | a warm light on one side, a galaxy on the other | pairs, opposites |
 | Aquarium | far cells going up through long beams | deep water and what lives in it |
 | Overhang | one veined cell filling a third of the sky | night animals, small things looked down on |
+| Foothills | four ranges of low hills all along the horizon | farms, orchards, processions, large walking animals |
+| Stillwater | hills round a lake, seen twice | water birds, boats, ponds |
+| Sierra | high mountains with the day coming up behind | climbs, castles, anything with a long way down |
+| Fjord | steep sides, deep water, northern lights | snow, ice, wolves, long ships |
+| Sundown | the last of the sun behind one line of hills | deserts, dust, races, the end of a day |
+| Moonring | a small moon with a ring of light round it | night animals, moons, sleep |
+| Raindrop | nine rings going out from one drop | rain, water, small sounds |
+| Grooves | the whole sky a gramophone record | music, reels, anything that turns |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -407,6 +415,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 
 - **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,

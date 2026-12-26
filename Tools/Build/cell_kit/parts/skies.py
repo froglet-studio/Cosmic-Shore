@@ -153,6 +153,31 @@ SKIES = {
     # one close cell filling a third of the sky, veined, with stars round it
     "Overhang": {**ALONE, "_SisterStrength": 0.42, "_SisterCount": 1.0, "_SisterSize": 0.92, "_SisterVeins": 3.0, "_SisterDirection": (0.15, 0.95, -0.25), "_StarBaseProb": 0.02, "_StarBrightness": 0.7,
                  "_StarDensity": 60.0},
+    # four ranges of low hills all along the horizon, the furthest the palest
+    "Foothills": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.14, "_RidgeRise": 0.10, "_RidgeScale": 4.0, "_StarBaseProb": 0.025, "_StarBrightness": 0.8, "_StarDensity": 60.0,
+                  "_AtmosphereStrength": 0.05, "_AtmosphereHeight": -0.05, "_AtmosphereFalloff": 6.0},
+    # hills round a lake with no wind on it, seen twice
+    "Stillwater": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.12, "_RidgeRise": 0.13, "_RidgeScale": 3.2, "_RidgeMirror": 0.8, "_StarBaseProb": 0.03, "_StarBrightness": 0.9, "_StarDensity": 56.0,
+                   "_AtmosphereStrength": 0.07, "_AtmosphereHeight": -0.12, "_AtmosphereFalloff": 8.0},
+    # high mountains close to, with the day coming up behind them
+    "Sierra": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.25, "_RidgeRise": 0.34, "_RidgeScale": 2.4, "_AtmosphereStrength": 0.12, "_AtmosphereHeight": 0.10, "_AtmosphereFalloff": 3.0,
+               "_NebulaStrength": 0.10, "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # steep sides, deep water and the northern lights
+    "Fjord": {**ALONE, "_RidgeStrength": 0.9, "_RidgeHeight": -0.20, "_RidgeRise": 0.24, "_RidgeScale": 5.0, "_RidgeMirror": 0.6, "_CurtainStrength": 0.32, "_CurtainScale": 2.4, "_CurtainHeight": 0.16,
+              "_StarBaseProb": 0.015, "_StarBrightness": 0.6},
+    # the last of the sun behind one line of hills, in long beams
+    "Sundown": {**ALONE, "_RidgeStrength": 1.0, "_RidgeHeight": -0.16, "_RidgeRise": 0.08, "_RidgeScale": 6.0, "_CoreBrightness": 0.55, "_CoreSize": 0.006, "_CoreHaloSize": 0.22, "_GalacticWidth": 0.14,
+                "_GalacticBrightness": 0.02, "_CoreDirection": (0.82, 0.02, -0.57), "_GalacticNormal": (0.0, 1.0, 0.0), "_ShaftStrength": 0.22, "_ShaftScale": 9.0, "_ShaftFalloff": 2.4,
+                "_ShaftDirection": (0.82, 0.02, -0.57)},
+    # a small bright moon with the ring round it that means snow tomorrow
+    "Moonring": {**ALONE, "_HaloStrength": 0.36, "_HaloCount": 1.0, "_HaloSize": 0.42, "_HaloWidth": 0.007, "_HaloDirection": (-0.72, 0.26, 0.64), "_CoreBrightness": 0.6, "_CoreSize": 0.003,
+                 "_CoreHaloSize": 0.03, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (-0.72, 0.26, 0.64), "_GalacticNormal": (0.0, 0.9265, -0.3764), "_StarBaseProb": 0.015,
+                 "_StarBrightness": 0.7, "_NebulaStrength": 0.08},
+    # one drop has fallen in the sky, and the rings are going out from it
+    "Raindrop": {**ALONE, "_HaloStrength": 0.34, "_HaloCount": 9.0, "_HaloSize": 1.25, "_HaloWidth": 0.005, "_HaloDirection": (0.45, -0.60, 0.66), "_AtmosphereStrength": 0.03, "_AtmosphereHeight": -0.6,
+                 "_AtmosphereFalloff": 2.0},
+    # the whole sky a gramophone record
+    "Grooves": {**ALONE, "_HaloStrength": 0.22, "_HaloCount": 34.0, "_HaloSize": 2.7, "_HaloWidth": 0.0022, "_HaloDirection": (-0.30, 0.90, -0.30)},
 }
 
 
