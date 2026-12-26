@@ -301,6 +301,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "greyhound": ("greyhound", "whippet", "sighthound"),
  "geococcyx": ("roadrunner",),
  "antilope": ("blackbuck",),
+ "llama": ("llama", "alpaca", "guanaco"),
+ "paradisaea": ("bird of paradise", "bird-of-paradise"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
