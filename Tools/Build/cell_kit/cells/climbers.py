@@ -133,7 +133,7 @@ SHOTS = {
     "level": {"pos": (D1 * 600 + O1 * 520 - np.cross(D1, O1) * 330).tolist(), "target": (D1 * 730).tolist(), "fov": 98},
     "road": {"pos": (W.unit(np.array([math.cos(0.3), 0.45 * math.sin(1.0), math.sin(0.3)])) * 600).tolist(), "target": (W.unit(np.array([math.cos(1.0), 0.45 * math.sin(2.4), math.sin(1.0)])) * 480).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Spore", "layers"), "sky": "Frost"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Sprig", "layers"), "sky": "Frost"}
 FLORA = [
     {"species": "DevilsFingers", "element": "Charge", "count": 5, "cap": 7, "sites": W.BED, "scale": 0.7},
     {"species": "FallFern", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

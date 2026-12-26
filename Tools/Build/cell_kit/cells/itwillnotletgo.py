@@ -193,7 +193,7 @@ SHOTS = {
     "rope": eye(ring(5.2)[0] * 800 + UP * 330, ring(6.0)[0] * 480 + UP * 330, 104),
     "under": eye(ring(0.2)[0] * 880 - UP * 690, [0, -330, 0], 110),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Flames", "cytoplasm": ("Spore", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Flames", "cytoplasm": ("Sherd", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

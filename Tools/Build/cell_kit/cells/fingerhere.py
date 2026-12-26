@@ -147,7 +147,7 @@ SHOTS = {
     "out": eye([330, 520, -420], [820, 300, 420], 104),
     "under": eye([380, -560, 760], [-160, 200, 0], 108),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Scales", "cytoplasm": ("Helix", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Druse", "membrane": "Scales", "cytoplasm": ("Helix", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
     {"species": "FrostFlower", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

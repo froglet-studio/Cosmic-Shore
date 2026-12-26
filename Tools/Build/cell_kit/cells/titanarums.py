@@ -134,7 +134,7 @@ SHOTS = {
     "down": {"pos": (D0 * 1010 + X0 * 170 + Y0 * 60).tolist(), "target": (D0 * 520).tolist(), "fov": 92},
     "under": {"pos": (D0 * 500 - Y0 * 420).tolist(), "target": (D0 * 780 + Y0 * 60).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Spore", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Rootball", "membrane": "Bats", "cytoplasm": ("Spore", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Rafflesia", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
     {"species": "JugVine", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},

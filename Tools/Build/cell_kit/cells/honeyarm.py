@@ -173,7 +173,7 @@ SHOTS = {
     "above": {"pos": P(60, 980, 430).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(230, -330, 1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Stitches", "cytoplasm": ("Bee", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pollen", "membrane": "Stitches", "cytoplasm": ("Orchard", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

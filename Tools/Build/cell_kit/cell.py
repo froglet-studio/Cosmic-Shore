@@ -38,6 +38,7 @@ branches never conflict. `list` offers every waiting cell everywhere a cell can 
 from __future__ import annotations
 
 import contextlib
+import functools
 import glob
 import hashlib
 import importlib.util
@@ -560,18 +561,31 @@ def atlas(keys):
     return 0
 
 
+@functools.lru_cache(maxsize=1)
+def trunk_base():
+    """Where this branch left bleeding-edge as last fetched."""
+    return subprocess.run(("git", "merge-base", "HEAD", "origin/bleeding-edge"), cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=1)
+def trunk_names():
+    """Every NAME line on bleeding-edge as last fetched, read once for a whole run: it takes git most of a second."""
+    return subprocess.run(("git", "grep", "-E", "^NAME = ", "origin/bleeding-edge", "--", "Tools/Build/cell_kit/cells"),
+                          cwd=REPO, capture_output=True, text=True).stdout.splitlines()
+
+
 def taken(m):
     """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
     def git(*args):
         return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
     path = f"{here}/{m.KEY}.py"
-    base = git("merge-base", "HEAD", trunk).strip()
+    base = trunk_base()
     theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
     ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
     if theirs and base and theirs != ours and not git("ls-tree", base, path):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
-    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+    for line in trunk_names():
         _ref, other, text = line.split(":", 2)
         name = text.split("=", 1)[1].strip()[1:-1]
         if other == path and name != m.NAME and not os.environ.get("CELL_RENAME"):

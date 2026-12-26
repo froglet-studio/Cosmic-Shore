@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Sneeze on Square Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Sneeze on Square Nine
+  Description: It was two days from home with four thousand jars of olive oil. It has been here ever since, and it was going quite well until these people came. They have put string over everything, in squares, and every square has got a number. They have twenty minutes each. They come down, they lie on nothing with a pencil that works under water, and they draw every single jar in their square, exactly where it is. Nobody touches. Nobody kicks. If you sneeze on square nine you can lose a whole Roman. They go up again to have their tea. In the evening they put all of the squares together on a big table, and there is always a jar that was not there yesterday. They have words about it. They think it is Peter. The core is one of the jars. It has got an octopus in it. She has been moving things. It is her house, and she does not care for how they have got it, and she has forty minutes every day when everybody is at tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3bf888af1b584844b196dea2916ee12d, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69d34159b1ac16a185eb9fb7a2031f92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ee912301c0b02cb5aed18a7cfcc1172, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 130804200
+    RestlessExitVolume: 130801000
+    FrenzyEnterVolume: 130862600
+    FrenzyExitVolume: 130853000

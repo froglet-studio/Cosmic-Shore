@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Any Minute Now It Will Go Tock Cell Config
+  m_EditorClassIdentifier:
+  CellName: Any Minute Now It Will Go Tock
+  Description: It fills up. That is all it does. It fills up, and it fills up, and you watch it, and nothing happens, and you think, it is broken. And you look at your shoe. And it goes, tock. And you missed it. And so you watch it again, you watch it properly this time, you do not blink. It fills up. And there is a frog, and you only look at the frog for one second. Tock. It was put there to frighten the deer, so that they would not eat the lettuces. And the deer were frightened, in the spring of 1640. And now they come for the company. And the man who made it used to sit just there, on that stone, and somebody said, do you not get tired of it. And he said, of what. Fly in under the first drip, round the light, down from pipe to pipe, and out over the stone. And do not look at the frog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7460f6dfbb1bc265f3afee8677d356b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20b8218a41cf34625be6494ced1e4f8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 44892200
+    RestlessExitVolume: 44889000
+    FrenzyEnterVolume: 44939600
+    FrenzyExitVolume: 44930000

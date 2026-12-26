@@ -192,7 +192,7 @@ SHOTS = {
     "knife": eye([330, 760, -780], [-240, 480, -160], 96),
     "below": eye([-560, -700, -620], [60, -160, 0], 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Dust", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Agate", "membrane": "Stitches", "cytoplasm": ("Dust", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

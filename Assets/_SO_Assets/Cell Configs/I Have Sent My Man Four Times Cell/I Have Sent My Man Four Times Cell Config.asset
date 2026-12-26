@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Have Sent My Man Four Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Have Sent My Man Four Times
+  Description: They are made of mud. You had a lump of it as big as a biscuit, and you poked it with the end of a reed, and you put it in the sun, and that was a letter. He has kept every one. There are a great many. They are not nice letters. One says, you said that you would give me good copper, and look at what you gave my man. One says, who do you think I am. One says, I have sent my man for my money four times now and he had to go through the war to get there, and you were rude to him. It is three thousand and seven hundred years ago and he is still very cross. Nobody knows why the man who sold the copper kept them. He put them up on shelves. The core is him. He has got a beautiful beard and he is looking at something over there. He has not seen any letters. What letters? It is lovely copper. Feel the weight of that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e94b03eb921556c7dd92706d0acdc40, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cdb86abbb026197f3095727cb9a4f0d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0db098d46e0d75402fa37060d7b617e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 26900
+    FrenzyExit: 26300
+    RestlessEnterVolume: 290175200
+    RestlessExitVolume: 290172000
+    FrenzyEnterVolume: 290228600
+    FrenzyExitVolume: 290219000

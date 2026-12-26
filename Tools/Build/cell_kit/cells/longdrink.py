@@ -230,7 +230,7 @@ SHOTS = {
     "head": eye(_h * 0.72 + np.array([0, 0, 420]) + np.cross(W.unit(_h), [0, 0, 1]) * 120, _h * 1.02 + np.array([0, 0, 30]) - np.cross(W.unit(_h), [0, 0, 1]) * 90, 84),
     "flowers": eye(_d * 1130 + W.tangent_pair(_d)[0] * 260, _d * 700 - W.tangent_pair(_d)[0] * 130, 96, W.tangent_pair(_d)[1]),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Swirl", "cytoplasm": ("Spore", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Swirl", "cytoplasm": ("Meadow", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.3},
     {"species": "Hibiscus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

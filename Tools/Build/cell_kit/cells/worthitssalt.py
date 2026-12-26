@@ -282,7 +282,7 @@ SHOTS = {
     "floor": eye(UP * -500 - X * 620, X * 300 - UP * 560, UP, 104),
     "up": eye(-UP * 560 + Z * 520, UP * 900 - X * 100, X, 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Spillikins", "cytoplasm": ("Drop", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Spillikins", "cytoplasm": ("Salt", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Clover", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},

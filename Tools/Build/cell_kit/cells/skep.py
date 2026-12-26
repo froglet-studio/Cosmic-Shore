@@ -174,7 +174,7 @@ SHOTS = {
     "combs": {"pos": (out(0.6) * 480 + U * 60).tolist(), "target": (out(1.5) * 430 + U * 480).tolist(), "fov": 104},
     "badger": {"pos": (out(2.35) * 1080 + U * 230).tolist(), "target": (out(2.5) * 330 + U * 60).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Brambles", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Pollen", "membrane": "Brambles", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "Haircap", "element": "Charge", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 7, "sites": W.BED, "scale": 0.6},

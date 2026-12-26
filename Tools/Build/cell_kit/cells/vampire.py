@@ -15,7 +15,7 @@ KEY = "vampire"
 SEED = 443
 NAME = "Inside Out"
 DESCRIPTION = "A vampire squid is pulling its cloak over its own head, with the core inside. Eight arms hold the web open like the ribs of an umbrella, each lined with soft spikes and lit at the tip. Fly in under the web, from arm to arm, and out over the hem."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Snowflake", "layers"), "sky": "Pleats"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Copepod", "layers"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living squid that is not one, a kilometre down, in water with almost no breath in it",
     "today": "a creature lives on what it catches",

@@ -166,7 +166,7 @@ SHOTS = {
     "top": eye(T * 1050 + _d * 330, [0, 0, 0], 112),
     "needle": eye(skin(1.12, 0.62) * 1.55 + _d * 260, skin(1.1, 0.7) * 1.2, 104),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Wicker", "cytoplasm": ("Splinter", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Knitting", "cytoplasm": ("Splinter", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

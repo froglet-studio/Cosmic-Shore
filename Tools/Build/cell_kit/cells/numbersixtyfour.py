@@ -346,7 +346,7 @@ SHOTS = {
     "bricks": eye(SIDE * 640 + OUT * 330 + AXIS * -260, OUT * 760 + AXIS * 130, AXIS, 100),
     "piano": eye(round_(5.55)[0] * 560 + AXIS * 330, round_(5.0)[0] * 850 + AXIS * 180, AXIS, 92),
 }
-PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Cavern", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

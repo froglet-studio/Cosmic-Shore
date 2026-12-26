@@ -218,7 +218,7 @@ SHOTS = {
     "wood": eye(W.unit(DOMES[1] + 0.86 * DOMES[2] + 0.13 * BLOCKS[0]) * 690, W.unit(DOMES[1] - 0.6 * DOMES[2]) * 760, 98, W.unit(DOMES[1] + DOMES[2])),
     "dome": eye(DOMES[2] * 900 + W.tangent_pair(DOMES[2])[1] * 400, DOMES[2] * 640, 82, DOMES[2]),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Tussock", "cytoplasm": ("Ring", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Tussock", "cytoplasm": ("Ring", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Haircap", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},

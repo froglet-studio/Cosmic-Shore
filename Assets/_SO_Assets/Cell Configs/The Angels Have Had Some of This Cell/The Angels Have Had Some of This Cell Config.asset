@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Angels Have Had Some of This Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Angels Have Had Some of This
+  Description: Nobody has ever stolen any. That is what they say. There are nine thousand barrels in here, and a man called Hamish has got the only key, and he wears it on a string. He goes round with a small hammer, and he taps each one, and listens, and writes down how full it is. It is always a bit less. It is two in every hundred, every year, and it has gone out through the wood, and up, and there is not a mark on the floor. It is the angels, he says. They have to have their share. There is no need to go on about it. There is a smell in here like a Christmas cake that has been left on a boat. The walls have gone black. Outside, all of the trees have gone black as well. The core is the oldest barrel. It has been in since before Hamish was. He will not look up, he makes a point of it, but he always puts out a glass. There are eleven of them on the beams tonight. One has lost a shoe. One of them keeps on starting a song.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bec6de071adf2b370cf39078cb8e10bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 727fd92d452d8152d9e1b73ac7f47ba7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 261839200
+    RestlessExitVolume: 261836000
+    FrenzyEnterVolume: 261915600
+    FrenzyExitVolume: 261906000

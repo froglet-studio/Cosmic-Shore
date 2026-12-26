@@ -154,7 +154,7 @@ SHOTS = {
     "crown": {"pos": (D0 * 1010 + U0 * 170 + V0 * 190).tolist(), "target": (D0 * 960).tolist(), "fov": 74},
     "floor": {"pos": (W.unit(REEDS[0] + YOUNG[1] * .9) * 640).tolist(), "target": (W.unit(REEDS[0] + OLD[5] * .9 + YOUNG[1] * .2) * 640).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Scales", "cytoplasm": ("Spore", "clumps"), "sky": "Shafts"}
+PARTS = {"nucleus": "Meander", "membrane": "Scales", "cytoplasm": ("Sprig", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 26, "cap": 38, "sites": W.BED, "scale": 1.7},
     {"species": "Fiddlehead", "element": "Mass", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},

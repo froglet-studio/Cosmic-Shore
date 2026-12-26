@@ -16,7 +16,7 @@ KEY = "passionflower"
 SEED = 510
 NAME = "Passion Flower"
 DESCRIPTION = "A passion flower has opened round the core. Fly the ring between its striped crown and the anthers hanging above, climb the column, and spin down a corkscrew tendril behind."
-PARTS = {"nucleus": "SeedHead", "membrane": "Wicker", "cytoplasm": ("Helix", "even"),
+PARTS = {"nucleus": "Croziers", "membrane": "Blossom", "cytoplasm": ("Helix", "even"),
          "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living passion flower, open for one day, with the core where its nectar should be",
