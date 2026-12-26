@@ -2284,6 +2284,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 140. **Betta, Thunnus**: ride each in all four elements. Betta and Thunnus in the Fauna Possession Lab: the fighting fish's veils ripple as cloth and never pass through its body or tail. The tuna's front half stays still while its stalk and crescent beat, and it is one of the fastest things in the lab.
 141. **Hapalochlaena, Amphiprion**: ride each in all four elements. Hapalochlaena and Amphiprion in the Fauna Possession Lab: the octopus's rings lie on its skin and travel with the arms, without floating off as they curl. The clownfish's side fins row, its three bars stay across the body, and its fin reads as two humps.
 142. **Dytiscus**: ride each in all four elements. Dytiscus in the Fauna Possession Lab: both oars pull together and glide between strokes, and the hairs on them bend with the oar. The line round the edge stays inside the body's outline.
+143. **Nematistius**: ride each in all four elements. Nematistius in the Fauna Possession Lab: the seven plumes ripple one after another and never touch, while the forked tail does the work. Beside Alectis it must read as a different fish: a comb in front, not streamers behind.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
