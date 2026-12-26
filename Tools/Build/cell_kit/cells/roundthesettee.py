@@ -195,7 +195,7 @@ def build(w):
             continue
         s = W.unit(np.cross(v, np.array([0.2, 1.0, 0.35])))
         for m in range(3):
-            fill(w, v * (446 + 34 * m) + s * 25 * m * m, s if m == 2 else v, np.cross(v, s) + v * 0.5 + s * 0.4 * m, (30 - 6 * m, 9, 64 - 12 * m), CARPET, "hair", 430, 1172)
+            fill(w, v * (446 + 34 * m) + s * 25 * m * m, s if m == 2 else v, np.cross(v, s) + v * 0.5 + s * 0.4 * m, (30 - 6 * m, 8, 64 - 12 * m), CARPET, "hair", 430, 1172)
     for i in range(25):                                                      # the settee
         for j in range(12):
             x, y = 58.0 * (i - 12), -470 + 56.0 * j
@@ -222,7 +222,7 @@ def build(w):
         for j in range(-18, 19):
             p = np.array([58.0 * i, FLOOR - 14, 58.0 * j])
             r = math.hypot(p[0], p[2])
-            fill(w, p, UP, X, (53, 6.5, 53), HIM if abs(max(abs(i), abs(j)) - 9) < 1 or (i % 6 == 0 and j % 6 == 0) else CARPET, "carpet", 520, 1160)
+            fill(w, p, UP, X, (53, 6, 53), HIM if abs(max(abs(i), abs(j)) - 9) < 1 or (i % 6 == 0 and j % 6 == 0) else CARPET, "carpet", 520, 1160)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "eye", "brow", "nose", "mouth", "ear", "hair", "people", "limb", "chimney", "engine", "coach", "steam", "rail", "sleeper", "platform", "mountain", "settee", "carpet")
