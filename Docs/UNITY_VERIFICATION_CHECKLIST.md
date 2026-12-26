@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nobody Knew Where It Went, It Must Not Let Go and He Has Brought His Own Crane (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Knew Where It Went**: start at the core with the smallest teeth and follow the spiral out. Can you follow it to the end?
+2. **It Must Not Let Go**: come up past the shell, along the foot, and in among the bubbles. Is there room between them?
+3. **He Has Brought His Own Crane**: go up the neck, over the hinge, along to the head and down into the roll. Is the way into the roll clear?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Rest Is Exaggeration, You Will Not Feel a Thing and They All Do It at Once (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

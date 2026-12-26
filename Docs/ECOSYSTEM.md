@@ -15574,6 +15574,14 @@ And three with one very good trick each:
 
 They ask for a creature a story could have started from, for a bite that takes the pain away first, and for a row of creatures that all do the same thing at the same moment.
 
+And three that carry some very odd equipment:
+
+- **Nobody Knew Where It Went**: a helicoprion in profile, with the core at the middle of its spiral saw of teeth.
+- **It Must Not Let Go**: a violet snail hanging from the raft of bubbles it blew, with the core for the biggest bubble.
+- **He Has Brought His Own Crane**: a giraffe weevil reaching over the core with its hinged neck, and the leaf half rolled.
+
+They ask for a creature that keeps every tooth it ever had, for one that builds the thing that keeps it afloat, and for one with a crane on the front.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
