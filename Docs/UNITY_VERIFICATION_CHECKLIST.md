@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has No Inside and We Are In It**: Fly in at the bottom and keep to the pipe. You arrive inside the bottle without ever going through the glass.
+2. **One of Them Is on the Ice Lolly**: Fly up the inside of the cone of light, then find the mirror that is wrong.
+3. **I Have Been in This Room Before**: Go through four doors in a line and you are back where you began. Find the man under the table.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something". Never run in Unity. Toy Box, Cell Selector.

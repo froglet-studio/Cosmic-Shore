@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before** (2026-12-25), three cells:
+
+- **It Has No Inside and We Are In It**: A Klein bottle as big as the room. Its neck comes out at the top, bends over, goes in through its own wall, runs down past the core and opens as the hole in the bottom, so it has only one side.
+- **One of Them Is on the Ice Lolly**: A hundred and seven mirrors stand round a tall tower, each tilted by exactly the angle that sends the sun to its top. One has been knocked by a ladder and is melting a boy's ice lolly.
+- **I Have Been in This Room Before**: A cube with one more direction than usual, drawn bent so that it fits. Six furnished rooms stand round the core, each with the same table, chair and lamp and doors to four others.
+
 **The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something** (2026-12-25), three cells:
 
 - **The Soup Does That by Itself**: Warm soup comes up in the middle, spreads out and goes down round the edge, all over the core, in twenty-six fat rolling rings that press against each other. A thin layer heated from below really does this. There are croutons, leeks and a spoon.
