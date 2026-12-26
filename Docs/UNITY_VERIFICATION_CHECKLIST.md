@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only a Small Shout**: Fly down the slope with the skiers, then turn under the curl of the front and climb through the smoke to see where it broke.
+2. **All of It Was Picked This Morning**: Fly down the water between the boats and under the houses.
+3. **It Is Not That One Either**: Fly along the belt with the bags, and out through the rubber strips.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off". Never run in Unity. Toy Box, Cell Selector.

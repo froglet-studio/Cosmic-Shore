@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either** (2026-12-25), three cells:
+
+- **It Was Only a Small Shout**: There was a winter's worth of snow on top of the core until somebody at the bottom shouted hello. Now it has cracked right round in great blocks, and one rolling front is coming down on every side at once with nine skiers in front of it.
+- **All of It Was Picked This Morning**: A market on a canal that runs right round the core, with houses on legs leaning over it. There are boats of melons, flowers, noodles and fruit, and an old man selling hats who is wearing all of them.
+- **It Is Not That One Either**: A baggage belt goes right round the core and nearly every bag on it is the same bag. There is a cello, a pushchair, a case that has burst and is leaving a trail of socks, and a child who has got on.
+
 **The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off** (2026-12-25), three cells:
 
 - **The Size of Golf Balls**: Huge hailstones are coming down all round the core, and some have been cut in half to show the rings of ice inside, one for every trip up through the storm. Somebody is walking home with a saucepan on their head, and the car had only been washed this morning.
