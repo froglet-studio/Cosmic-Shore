@@ -59,6 +59,12 @@ A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`
 - **Never put a sky made of lines (Currents, Marbling) behind a wall made of lines** (Strata, Contours, Swirl, Filings, Labyrinths, Orbits, Score, Ripples). The two tangle.
 - **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
 - **Motes** read best when they are a known thing (Key, Spoon, Note, Boat, Snowflake).
+- **Not one more pale ball with dark blue round it.** Lay the first pictures of a batch side by side: twenty-four good stories of 2026-12-26 were
+  one picture (a glowing ball in the middle, a dish of dark blue plates under it). The core, the motes and the plankton are pale blue whatever you do,
+  so the world must bring the colour. Measured over 150 flights, seven tenths of all that was lit was blue. Three cures, all of them together:
+  give the LARGEST surface to a team and keep neutral for lines and linings (`write` notes a world that is over half neutral); choose a warm or a green
+  sky; and give the batch different outlines (a corridor, a curtain, a crowd, one great thing to the side, a ceiling), with the core in the
+  middle of no more than half of them, hidden, worn or seen from below in the rest.
 - `write` warns when more than twelve cells share a wall and a sky. Take the warning.
 - **Dress a batch in one go, side by side.** Eleven of one afternoon's thirty cells had been given Contours and six had Ripples, one at a time and each for a good reason. Print the `PARTS` line of the whole batch, then give no two the same wall and take a wall out of the story (Rails for the man on the railway, Telegraph for the crystal radio, Geese for the first flight, Rigging for the submarine).
 - **Let the core wear the subject, or live in it.** Headphones on it, a barrel or a tin box round it, a horn opening behind it, a hose arching over it: these read at the first look. A table with small people round it needs a second look, so give it one very large thing as well.

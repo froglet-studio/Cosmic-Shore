@@ -18,7 +18,7 @@ ORIGIN = {
     "today": "the sun is coming up behind the front ones, and number fifteen has got it already",
     "needs": "somebody to go along and knock on the door",
 }
-FIELD, NEAR, FAR = W.TEAMS
+NEAR, FIELD, FAR = W.TEAMS
 UP = np.array([0.0, 1.0, 0.0])
 
 
@@ -57,9 +57,9 @@ def tower(w, at, dom):
 
 
 def build(w):
-    ridge(w, 640.0, FAR, "fifteen", ((600.0, 760.0, 1.25), (-250.0, 560.0, 1.9)), 2, 46.0)
-    ridge(w, 470.0, FIELD, "second", ((-640.0, 600.0, 1.7), (-380.0, 330.0, 1.5), (420.0, 260.0, 1.5), (760.0, 330.0, 1.5)), 3, 46.0)
-    ridge(w, -500.0, NEAR, "front", ((-640.0, 250.0, 1.6), (-330.0, 60.0, 1.5), (-40.0, -90.0, 1.4), (290.0, 130.0, 1.6), (640.0, 40.0, 1.5)), 3, 46.0)
+    ridge(w, 640.0, FAR, "fifteen", ((600.0, 760.0, 1.25), (-250.0, 560.0, 1.9)), 1, 46.0)
+    ridge(w, 470.0, FIELD, "second", ((-640.0, 600.0, 1.7), (-380.0, 330.0, 1.5), (420.0, 260.0, 1.5), (760.0, 330.0, 1.5)), 1, 46.0)
+    ridge(w, -500.0, NEAR, "front", ((-640.0, 250.0, 1.6), (-330.0, 60.0, 1.5), (-40.0, -90.0, 1.4), (290.0, 130.0, 1.6), (640.0, 40.0, 1.5)), 1, 46.0)
     for i in range(-15, 16):                                                 # fields, right up to where they were not let in
         for j in range(-15, -1):
             p = np.array([62.0 * i, -690.0 + 22 * math.sin(i * 0.7) * math.cos(j * 0.6), 62.0 * j - 20])
@@ -101,7 +101,7 @@ SHOTS = {
     "fifteen": eye([-60, 620, -960], [520, 480, 640], 84),
     "between": eye([-1040, 330, 380], [700, 220, 740], 92),
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Cranes", "cytoplasm": ("Envelope", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Pollen", "membrane": "Cranes", "cytoplasm": ("Envelope", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},
