@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Knows How Long It Has Been Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Knows How Long It Has Been
+  Description: There is a bone, and it wants to know how old it is. It has got a clock in it. Everything that eats has got one, and when you have your dinner it is being wound. There is an odd sort of carbon that comes down from the top of the sky, and gets in the leaves, and then it is in the cow, and it is in you. And one after another they go off. They go off all the time, but you have had your tea so it is made up again. Then one day you do not have any tea. And from then on nobody winds it. Half of them have gone in five thousand seven hundred and thirty years. Half of what is left goes in the next. You can sit beside a bone with a very good ear and hear one go. So this is a man who had bread and cheese on a Tuesday, and it was the last Tuesday but one of the winter, and there were wolves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c64402e8edd4a87674d2ed1828e4d6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 717aaffa4e6a8c17e32b85a3ff341b9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 7447200
+    RestlessExitVolume: 7444000
+    FrenzyEnterVolume: 7493600
+    FrenzyExitVolume: 7484000

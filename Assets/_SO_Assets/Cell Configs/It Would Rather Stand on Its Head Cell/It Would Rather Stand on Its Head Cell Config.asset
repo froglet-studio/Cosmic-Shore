@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Rather Stand on Its Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Rather Stand on Its Head
+  Description: It is a little fat top with a stalk, like a mushroom, and you spin it by the stalk. It goes round very well. And then it starts to lean. You think that it is going to fall over, because that is what they do. It leans and it leans, and the stalk is scraping on the table, and there is a sort of a hop. And it is standing on its stalk. It is upside down, with the heavy end in the air, still spinning, and looking very pleased. That is the wrong way for anything to go. It has gone uphill. It has had to slow down to pay for it. And there is something worse, if you look. It has begun to go round the other way, if you ask the top, but not if you ask the table. There is a picture of two of the cleverest men in the world, bent right down with their hands on their knees, at the opening of a new building, looking at one on the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01c4a4beba76fc0d5b00c81b34e23c41, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d889f0fa4965831cd001288229d0e99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 8682200
+    RestlessExitVolume: 8679000
+    FrenzyEnterVolume: 8728600
+    FrenzyExitVolume: 8719000
