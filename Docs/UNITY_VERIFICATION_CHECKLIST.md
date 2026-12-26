@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Somebody Has Put Toast in the Tree to It Says Forty Paces but It Does Not Say Whose (2026-12-26, `claude/forest-cells-114`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wassail,sower,logflume,orienteer,hanami,newcar,roofrack,phonemast,canoelegs,pannage,catstuck,treasurewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Somebody Has Put Toast in the Tree: in with the torches, round and round with everybody, up into the branches past the toast, once round the light, and shout.
+- [ ] He Has Not Looked Behind Him: in behind him, over the ones that are only dots, faster and faster as they get taller, once round the light, and come out over his hat.
+- [ ] You May Get Wet: up the clanking bit, along the top where it is nice, once round the light, and then over, with your arms up.
+- [ ] Everybody Is Looking at the Map: low, between the trees, from one flag to the next, once round the light, and do not follow anybody.
+- [ ] He Has Been Sent to Keep the Place: in low, over the shoes, up through the pink of it, once round the light, and out where it is falling.
+- [ ] It Is Supposed to Smell of a Forest: up the road, between the ones that are real, through the hole in the one that is not, once round the light, and up the string to the mirror.
+- [ ] It Looked Smaller When It Was Outside: along underneath it, from the stump to the star, over the little car, once round the light, and out through the net.
+- [ ] Nobody Will Notice: in over the real ones, up the ladder in the middle, past the drums, once round the light, and out through the plastic.
+- [ ] It Has Got Six Legs and It Is Lost: in at the front, under the boat, where the light is, in and out of all the legs, once round it, and out at the back.
+- [ ] They Are Only Allowed for Sixty Days: in low, along with them, nose down, over the acorns, up the trunk to the light, once round it, and drop.
+- [ ] He Will Come Down When He Is Hungry: up the ladder, all the way round, once round the light, and up to where the cat is, and look at the view.
+- [ ] It Says Forty Paces but It Does Not Say Whose: along the dots, in between the trees, once round the light, over the end that has rolled up, and stop at the X.
+
 ## 🔴 Fourteen forests, It Is Not for You to One More and Then I Will Have My Lunch (2026-12-26, `claude/forest-cells-113`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wildbridge,daphne,nextgoal,heronry,kitetree,logdrive,foghill,bremenband,hesperides,birnam,tortoisewood,leopardtree,cellowood,onemanwood}.py`.
