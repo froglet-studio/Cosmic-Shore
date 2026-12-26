@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards** (2026-12-25), three cells:
+
+- **It Is a Boat That Does Not Go Anywhere**: There is a bank of sand here that has had nineteen ships. So they painted a boat red, wrote HERE on the side of it, and tied it up with a chain that goes half way round the world. Everybody else goes past, and waves. The crew have grown tomatoes.
+- **Somebody Has Let a Dog In**: The band is playing in the park, and everybody is listening with their eyes shut. The tune goes out under the roof on its five lines and away over the trees. A dog has got the end of the trombone, and so far it is all in time.
+- **It Only Goes Forwards**: A railway engine cannot turn round by itself. So they built a table for it to stand on, and six people push. It weighs a hundred and ten tons, and it goes round quite easily, which nobody has ever got used to. The one that was done before it has gone.
+
 **Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them** (2026-12-25), three cells:
 
 - **Nobody Is to Look**: The guard is being changed in front of the palace, and it is the hottest day of the year. A hundred and forty-four of them are standing still in wool with a bear on each head. The third from the left has gone over, quite slowly, like a tree. Nobody is to look. A boy has looked.

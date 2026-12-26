@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Boat That Does Not Go Anywhere**: Come in down the beam of the lamp, go round the mast and along the deck by the buckets, and then follow the chain over the front and down, to the anchor on the other side.
+2. **Somebody Has Let a Dog In**: Fly in through the bandstand between the players, down over the rows of deckchairs, and then catch the tune and go along between its lines, round the notes, until it runs out.
+3. **It Only Goes Forwards**: Go over the table while they are pushing, down any of the twelve lines into the shed, past an engine that is only breathing, and up after the train that has already left.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them". Never run in Unity. Toy Box, Cell Selector.
