@@ -4910,6 +4910,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 JackOLantern, HangingBasket, BeanTepee, Posy, Cornucopia, HedgeMaze, HedgeHare, SkyIsle, RootBridge, SplitOak, LoopTree, Windthrow (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** LoopTree (a ring 73 units across inside), BeanTepee, SplitOak and RootBridge (over the deck, between the rails). Does a vessel fit, and is the crystal in the opening easy to take?
+2. **JackOLantern**: the back is open and the crystal is the candle's flame. From the front, does the face read against a bright sky? From above the grin can blend into the shell behind it.
+3. **HedgeMaze**: about 600 large prisms, 213 across and 39 high. Can a small vessel fly the lanes, about 13 units wide? If not, is it still worth having as a thing to fly over?
+4. **SkyIsle** and **HangingBasket** need no ground: do they look right in open space, and wrong standing on a floor?
+5. **Cornucopia** (1,630 prisms) and **HedgeHare** (1,510) are the heaviest. Do several together hold frame rate?
+6. **Windthrow** should lie on a floor, not stand on its roots.
+
 ## 🔴 Seedling, WinterOak, Potato, FallenLog, CherryBlossom, OrangeTree, PineBough, Topiary, FairyRing, RoseArch, HollyWreath (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

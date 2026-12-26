@@ -843,6 +843,10 @@ Each of these was wrong in the first picture and right after the change named.
   known by a small detail (clove, pistachio) failed in the same week.
 * **A plant in use reads at once.** A rose arch, a holly wreath, topiary, a fairy ring and an orange tree with its fruit were named by both judges at the first drawing: people know the
   arrangement as well as the plant. An arch, a ring or a hollow log also gives the vessel something to fly through.
+* **A hollow thing needs its far side open.** A carved pumpkin's grin showed the shell behind it, in the same colour, and looked filled in. With the back cut away the same face read at once, and a vessel can get in.
+* **Do not let a bent trunk turn over.** `root_figures.lathe` picks a fresh frame at each step and flips where the axis passes about 60 degrees from upright, which tears a ring or a lying trunk. Use
+  `holdfast_figures.lathe`, which carries its frame along.
+* **Check the name in the plural and the singular.** Fiddleheads was drawn, judged and tested before anybody saw that Fiddlehead was already in the game. List every `*Flora.prefab` and read it first.
 * **Two shapes that turn into something else.** A thick bare trunk with a small crown is a baobab, so give a winter oak elbows and fine twigs. A cut round face with spokes is a wheel.
 * **Draw what must stay whole first.** A stump's roots drawn after its bark lost their upper ends to it and floated free. Drawn first, the bark filled in round them.
 * **Broad petals laid in rows are a wall.** A pansy came out as a skull: this kit has one colour, so a flower known by its markings is not a subject.
