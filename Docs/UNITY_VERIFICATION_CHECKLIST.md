@@ -4220,6 +4220,56 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: He Does It in Stripes and 19 more small worlds (waiting to be listed)
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **He Does It in Stripes**: Fly in through one wheel, along the turning blades and out through the other. Do the clippings get in the way?
+2. **It Depends What You Mean by Now**: Go between the layers, from the back plate to the front rule. Is there room to turn between them?
+3. **It Was Probably a Lorry**: Go in at the torn sheet, along the inside of the drum, and round with the gold line. Can you follow it to the big one?
+4. **We Never Got That Letter**: Fly down inside a falling strip, turning the way that it turns. Can you tell that it was one page?
+5. **And It Has Gone Very Quiet**: Fly in beside the dart that is still in the air. Does the board read at once?
+6. **That Noise Is Quite Normal**: Go in past the fan and along the outside of the hot part to the back. Is it too tight behind the fan?
+7. **Bag First, Then You**: Go between two arms and under the hub to the toothed wheel. Does it read as a turnstile?
+8. **You Can Peel the Stickers Off**: Go in where five little cubes are missing, round the core, and out through the gap under the top. Can you get out again?
+9. **There Is Room to Grow**: Fly round just under the edge until you find the hook. Do the holes between the stitches show?
+10. **Have You Turned It Off**: Follow the hose from the nozzle back to the split, then fly through the water. Do you lose it on the way?
+11. **It Has Its Own Seat on the Bus**: Fly in at the bell and round the inside of the pipe as far as you fit. How far do you get?
+12. **This Is the Forty-First Go**: Go along the underside of the board between the wheels, then down the steps. Does it look as if it is turning over?
+13. **Just Behind the Ears**: Go in at a window in the glass, round the core, and out through the mist. Is the window big enough?
+14. **One Is Always a Bit Higher**: Fly in between the two open shells and look into each cup. Do they read as castanets?
+15. **There Were a Hundred of Them**: Fly low over the cloth between the pins, then in at the burst seam. Do the heads look like pins from far off?
+16. **Now Run Underneath It**: Go in at one cup, past the core, and out of the other. Is the narrow part wide enough?
+17. **With Bits In**: Go round between the ribs of the dome, then up into the rooms of the orange. Does it read as juice being made?
+18. **You Are Rushing**: Go in at the open front and follow the rod across. Is it clear that the pale rods are where it was?
+19. **She Has Seen the Rope**: Ride along the top of the loop to the knot, then down the rope to the ground. Can you follow it?
+20. **You Do Not Touch It**: Fly along one of the lines from the top of the rod to the bottom. Does it read as hands playing something?
+
+## 🔴 Cell kit: Sorry, It Is Always Cold and 19 more small worlds (waiting to be listed)
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **There Is No Pump**: Climb inside one of the wide pipes, past its plates, and come out through the holes in its side. Is there room to turn?
+2. **There Is a Joke on the Stick**: Go in at the bite and look for the core, then down to the stick. Does it read as an ice lolly?
+3. **Take Two and Lie Down**: Fly round the outside of the curl of foil, then through the pocket that has been pushed. Do the tablets read?
+4. **You Will Have to Breathe In, Love**: Go through one of the gaps in the wall sideways, beside a red cell. Is the gap wide enough at speed?
+5. **I Have Only Been Two Minutes**: Go in at the slot and follow the chute round its corners, then out through the big wheel. Does it read as a parking meter?
+6. **Sorry, It Is Always Cold**: Fly up the inside of the tube from the drum to the fork, through the gold rings. Can you stay in it all the way?
+7. **It Only Does It at Three in the Morning**: Go in through the slots at the edge and round the battery. Does it read as a smoke alarm?
+8. **You Will Feel a Little Scratch**: Go in between the marks, round the core, and out beside the needle. Is it clear which way the plunger is coming?
+9. **It Is Coming On to Rain**: Go through the coil of the spring, then along between the two halves to the line. Does it read as a clothes peg?
+10. **Where All the Little Circles Go**: Go up through one hole in the page and down through the other, then into the heap. Can you see that it is a hole punch?
+11. **It Said to Read This First**: Go up beside the pipe inside the can, round the handle and down the hose into the cloud. Is the cloud too thick to fly in?
+12. **You Can Have It When I Have Finished**: Fly between the rows of pins, straight and then on the slant, and follow one hair. Is it too crowded?
+13. **And the Pink One Is for You**: Fly under the block between the star that stamps and the star it has left. Is there room?
+14. **The First One Always Goes Down Quickly**: Climb one string of bubbles from the floor to the foam and come out through the top. Do the bubbles read as rising?
+15. **It Was Only a Cheap One**: Go up the outside with the wind, over the edge and down into the bowl. Does it read as an umbrella?
+16. **Do Not Help It**: Fly round inside every ring, up and over and down to the landing. Can you stay inside at speed?
+17. **Put the Lid On First**: Go in at the front, climb round with the fruit and leave by the top. Does it look as if it is spinning?
+18. **It Is a Carrier Bag**: Ride a gold beam in at a big window and round the corners inside the glass. Can you follow it?
+19. **Are You Expecting Anybody**: Fly down the inside of the longest tube, then out through the rings of sound. Is the tube wide enough?
+20. **Do Not Blink**: Fly round in the gold ring, then under the edge of the clear bowl. Does it read as an eye?
+
 ## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, Go On, Touch It, I Will Swap You Two for It, Two Minutes, Both Sides, All Six at Once, Crack It and Shake It, Draw What You See, He Says He Did Not, Up Again Four Times, Has Anyone Got a Pen, Do You Take Milk, It Was Bigger Than Me, It Went In That Time, Rub It on Your Jumper, Last One in the Box, You Were Told Not To, Not a Squeak, Excuse Me, Sorry, Thank You, Is That Stiff Enough, Have You Cleaned the Ball, Shake for One Minute, Ask It Something Else, Jiggle the Handle, It Is the House, Suck Harder, Do Not Come In, Tick, Said the Ice, Say When, I Had It a Second Ago, Nearly a Point, How Do They Get the Stripes In, I Said, It Is Your Turn to Cook, It Has Not Gone In Straight, Hooray, I Suppose, That One Is for Hooves, Not a Star, Strictly, Somebody Walked Over It, Over the Top of Everest, It Was Raining, and She Had Gone, It Will Do Until Tonight, Everybody in the Library Looked Round, Leave It with Me, That Is Plenty, Thank You, Left Four, Right Seventeen, One More and I Am Getting Up, You Should Have Changed Down Before the Hill, It Walks, It Yaps, It Falls Over, There, That Is It, Hold It There, Is This On, One More Go, It Is Still Wet, They Were All at the Same School, Hold That End, and Do Not Let Go, Mind Your Knuckles, Who Used the Last One, It Is Not Drying, It Is Growing, It Always Makes That Noise, Do Not Open That Door, Just a Small One, They Were Eggs When I Bought Them, It Came in a Much Bigger Box, Nobody Remembers Who Suggested It, and new lives for 74 small-world cells
 
 Not opened in Unity. Toy Box, Cell Selector.
