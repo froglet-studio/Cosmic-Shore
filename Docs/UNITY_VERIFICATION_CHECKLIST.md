@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Will Have to Ask the Tide**: Come in low over the sand behind the plane, through the spray, then turn off by the cafe with the tower on it. Mind the people digging for cockles.
+2. **He Is Not Going Until There Is Enough in the Hat**: Fly up the river and under the arch, then come round and stand beside him on the edge, and go off it.
+3. **She Will Dig You Out in Ten Minutes**: Go along between the heads and under the umbrellas, round the clock, and then up to the top of the volcano to look in.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look". Never run in Unity. Toy Box, Cell Selector.

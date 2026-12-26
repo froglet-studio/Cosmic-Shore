@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes** (2026-12-25), three cells:
+
+- **You Will Have to Ask the Tide**: An airport on a beach. The three runways are marked with poles, and the sea covers them twice a day, so the timetable goes by the tide. A small plane is just putting its wheels down in the wet.
+- **He Is Not Going Until There Is Enough in the Hat**: A high old stone bridge over a cold green river. A man in red trunks is standing on the edge, and somebody is going round with a hat. Another one is on his way down.
+- **She Will Dig You Out in Ten Minutes**: A hot black beach, and rows of people buried up to the neck in it, each with a towel and an umbrella. They are all watching the clock. The volcano that keeps the sand warm is just behind them.
+
 **Set a Place for Grandad, It Goes Through the Sixth Floor, They Are Still Asleep, Look** (2026-12-25), three cells:
 
 - **Set a Place for Grandad**: A graveyard on the one night when everybody's grandparents come home for supper. There is a path of orange petals to show them the way, candles all along it, food on every grave, and a big altar at the top with a hat on.
