@@ -2553,6 +2553,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d63514415131978d29bfda9dd63cec62, type: 2}
     - {fileID: 11400000, guid: a10a883572c5498adfc09014b7a1ec0d, type: 2}
     - {fileID: 11400000, guid: d91aa61fd483f7116afff7c70dd2f722, type: 2}
+  - Name: Rupicola
+    ElementConfigs:
+    - {fileID: 11400000, guid: d1d0c9ee99987c0a679d641a0ac4dbfd, type: 2}
+    - {fileID: 11400000, guid: dbb523b33fea18434ba5e2eb2b52652a, type: 2}
+    - {fileID: 11400000, guid: 233acc0cde1650a033a424e1099c84de, type: 2}
+    - {fileID: 11400000, guid: 502e2f04fbf11d7eb9f7620d44bd4c44, type: 2}
+  - Name: Ceratogaulus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7ddc9f235e082bbfbacc9cce3649a819, type: 2}
+    - {fileID: 11400000, guid: 3d691c244ad9d6496e415258a7216204, type: 2}
+    - {fileID: 11400000, guid: 61525ecb8b9352ff58b4ac34d88844dd, type: 2}
+    - {fileID: 11400000, guid: 36bbb2cc1802c5a45893deb8372acbc5, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4493,6 +4505,10 @@ MonoBehaviour:
     Description: "The giant deer: a new pair of doors every spring, a narrow head to carry them, and four fine legs to get them through the trees."
   - Species: Polypterus
     Description: "A bichir: scale armour, a row of little flags down each edge, and two fins on stout arms. It can walk if it must."
+  - Species: Rupicola
+    Description: "A cock-of-the-rock: a bird that has shut its own beak in a disc of feathers and is delighted with the effect."
+  - Species: Ceratogaulus
+    Description: "A gopher with two horns on its nose, two great spades for hands, and no idea why it has the horns."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
