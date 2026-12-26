@@ -504,7 +504,8 @@ Lessons from the pictures so far:
 - **A net over the core wants few, thick, twisted ropes.** Thirty-four of them in Don't Pick at It, two strands each and no two alike, leave windows a ship can use and still say net at a glance; each is a line from edge to edge pushed out to its own height, so they cross without cutting one another.
 - **Ask for the nearest stories, not only for a word:** `cell.py doubles --say "the whole story in two sentences"` before you draw, and `cell.py doubles <key>` once it is
   written. On 2026-12-26 it found eleven doubles in a hundred caves that had each been searched word by word: a cave where stone grows sideways, a tomb the sun visits once a year,
-  a tank that waits for one flash. Over about 0.25, read both stories.
+  a tank that waits for one flash. Read the first three answers
+  whatever they score: a stone wearing a pothole came to only 0.16 against The Stone Did All the Work, and was the same story.
 - **Look for a subject under its plain name AND its proper one.** On 2026-12-25 five cells were drawn a second time (a synapse, a leaf's pore, a coccolith, a walking motor, a clot) because `cell.py names synapse` found nothing: the cells are written in plain words. `cell_kit/subjects.py` now joins the two, so add your cell's proper words to it, and read the list of cells already made in the project notes as well.
 - **An animal looks like itself from the front and a little above.** One Eye Is Plenty was an egg from the side and from behind; its feelers, eye and shoulders only made an animal of it once the first view stood in front of its face. Try the face before changing the body.
 - **Give a cut its walls.** The slits of Exactly Half of It were gaps in two thin faces and looked like a drawing on a plate. Lined from the front face to the back they became lanes, and the deepest, with a colour to each side, is the best flight in the cell.
