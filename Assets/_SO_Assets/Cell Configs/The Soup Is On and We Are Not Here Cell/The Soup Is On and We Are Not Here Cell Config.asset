@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Soup Is On and We Are Not Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Soup Is On and We Are Not Here
+  Description: There are forty-eight of us and we are not here. There is somebody up there with a very good ear. So nobody is to drop a spoon, or shut a door, or cough. If you have to cough then you do it into Gerald. It is about as wide as a bus. You sleep in a bed that is still warm from the last one, over the torpedo, and the torpedo has got a name. There is a ham hanging in the wheel and there are onions in the periscope. The cook has made soup. He has made it in the middle of all this, very quietly, in a pan as big as a hat, and every man has had a cup of it passed along to him from hand to hand, in the dark, and it was hot. The core is the ear. It has got the headphones on. It can hear them up there, and they have got a gramophone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64b8c6e8bac4f26afd84acb5064f6d00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 533a9a383e3bc74e66cadd059de319f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 200671200
+    RestlessExitVolume: 200668000
+    FrenzyEnterVolume: 200730600
+    FrenzyExitVolume: 200721000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Boy Nodded Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Boy Nodded Off
+  Description: There is a bronze bowl with a small hole in it, and it floats on the pool. The water comes in through the hole. When the bowl goes down with a clonk, a boy hits the gong, and puts an empty one on the water, and that is how it gets to be later. It has worked for six hundred years. It is a warm room, though, and it is very quiet, and there is the sound of water. So the boy has nodded off. Three bowls have gone down. All over the city it is still ten past four. The queen is on her ninth cup of tea. The market has not shut, and a man who was to be hanged at half past has got out a pack of cards. The core is the gong. It has seen the bowls go. It is not able to do it by itself. It is looking at the boy, and humming, as loudly as it dares.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70dd9c2450ae0e35230f7c5f4d518284, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e359978ea142ffdba6091d1ac5f72156, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 246201200
+    RestlessExitVolume: 246198000
+    FrenzyEnterVolume: 246256600
+    FrenzyExitVolume: 246247000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Lake Was Here Yesterday Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Lake Was Here Yesterday
+  Description: There is a lake there on the map. The map is quite right. It was there on Monday, with a boat on it, and two swans, and a man selling teas. On Tuesday there was a noise like somebody finishing a drink. Now there is grass. It is a bit wet, and there are some surprised fish, and the boat is sitting in the middle on its bottom looking as if it had meant to. It goes down there, between those stones. It goes round and round and then it goes. There is another lake underneath, exactly the same size, that it lives in for the summer. In October you will hear it coming up the stairs. The core is a swan. She has not moved, on principle. She had been in the middle of the lake, and she is still in the middle of the lake. The man has already changed the sign, and he is selling teas on the grass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a89577707b39d65f8131a2946449282, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 321248042554317ffa70924994a1c804, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 141188200
+    RestlessExitVolume: 141185000
+    FrenzyEnterVolume: 141246600
+    FrenzyExitVolume: 141237000

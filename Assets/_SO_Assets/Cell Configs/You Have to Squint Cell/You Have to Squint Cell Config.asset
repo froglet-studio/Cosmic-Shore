@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Squint Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Squint
+  Description: Mind your head there, madam. Now if you would all look along my torch. That is the camel. You have to squint. There is the hump, and there is his face. And over there we have got the wedding cake, and nobody has cut it yet, ha ha. He does that one every time. He has done it eleven times today. There is the organ, and that is the three little pigs, and this one here is Queen Victoria from the side. The core is the one that does not look like anything. It has been in here for as long as any of them. It has been a potato, and somebody's uncle, and once a small boy said that it looked like a stone, and they all laughed, and it thought that was the nicest thing that anybody had ever said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61c5cea2fcffd67ac39a183159422297, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea4fb49dadf7d8c84412c6614c1499c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 216693200
+    RestlessExitVolume: 216690000
+    FrenzyEnterVolume: 216789600
+    FrenzyExitVolume: 216780000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do the Tunnel with Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do the Tunnel with Their Feet
+  Description: The horse does the pulling. That is the arrangement. But the canal goes into the hill, and the tunnel was dear, and it was three miles, and somebody had said, do you want a path in it for the horse, and somebody had said, how much. So the horse goes over the top. He knows the way. He has a nice walk, and he waits at the other end, and he has a look at the view. And down here everybody lies on their back on a plank, and puts their boots on the wall, and walks. It takes four hours. You cannot see anything. You go past your own footprints from last week. The core is the cargo. It is a cheese, and it is in no hurry, and it is the only one who has got a seat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce49e2842eae83acf64a0cc308e49ca4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a682c1161315a5739a2b571d30cffa4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 184092200
+    RestlessExitVolume: 184089000
+    FrenzyEnterVolume: 184151600
+    FrenzyExitVolume: 184142000
