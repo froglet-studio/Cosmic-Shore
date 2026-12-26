@@ -14570,7 +14570,7 @@ They ask for a creature that throws a mouthful of what it lives in at whatever s
 
 And three that are busy:
 
-- **You Missed a Bit**: a moray eel has gone over the top of the core and opened its mouth, and a shrimp has climbed in to do its teeth. Two more shrimps are waiting.
+- **Do Not Close Yet**: a moray eel has gone over the top of the core and opened its mouth, and a shrimp has climbed in to do its teeth. Two more shrimps are waiting.
 - **I Know You Are Under There**: a hammerhead going round the core, sweeping its head over the sand. Seven rays are buried down there, and all that shows of each is an outline and two eyes.
 - **This Is a Good One**: a gorilla has found out what noise the core makes. One fist has just landed on it, the other is on its way, and the sound is going out in rings.
 

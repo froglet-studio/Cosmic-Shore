@@ -2002,11 +2002,11 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 3. **Just Right**: fly in between two flames and along the salamander's back. Does the fire read as fire?
 4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
-## 🔴 You Missed a Bit, I Know You Are Under There and This Is a Good One (2026-12-25)
+## 🔴 Do Not Close Yet, I Know You Are Under There and This Is a Good One (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
-1. **You Missed a Bit**: fly in over the moray's lower jaw, round behind the shrimp and out. Is there room, and can you tell what the shrimp is doing?
+1. **Do Not Close Yet**: fly in over the moray's lower jaw, round behind the shrimp and out. Is there room, and can you tell what the shrimp is doing?
 2. **I Know You Are Under There**: from the start, can you tell it is a hammerhead? How many of the seven rays do you find?
 3. **This Is a Good One**: fly up one arm, behind the head and down the other. Do the rings read as sound?
 4. In each: does the round start with every pilot in clear air, with one pilot and with nine?

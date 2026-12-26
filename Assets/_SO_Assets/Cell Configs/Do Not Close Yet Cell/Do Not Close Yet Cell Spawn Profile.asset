@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: You Missed a Bit Cell Spawn Profile
+  m_Name: Do Not Close Yet Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,10 +19,10 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: 26edf06cb04e36c9a209f8d5a4d556e8, type: 2}
-  - {fileID: 11400000, guid: 67222af9276da13e36921428d0474c6b, type: 2}
-  - {fileID: 11400000, guid: f0701ce8eb54fe11b080e5d561af6089, type: 2}
-  - {fileID: 11400000, guid: 8f4a96f022fc98e28d8bd48fdd2d206c, type: 2}
+  - {fileID: 11400000, guid: 9901792c72894c4c41417947e172536d, type: 2}
+  - {fileID: 11400000, guid: 310ae2ee4353c80096f37eff7d334ea1, type: 2}
+  - {fileID: 11400000, guid: 9475eb60ab4a43e57b39c2849fb1089a, type: 2}
+  - {fileID: 11400000, guid: f8202e29b39fd64a98b4d7c375926126, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1

@@ -14,7 +14,7 @@ import world as W
 
 KEY = "moray"
 SEED = 613
-NAME = "You Missed a Bit"
+NAME = "Do Not Close Yet"
 DESCRIPTION = "A moray eel has come out of the reef, gone over the top of the core and opened its mouth, and a shrimp has climbed in to do its teeth. Fly in over the lower jaw, go round behind the shrimp, and come out again before anybody shuts anything. Two more shrimps are waiting."
 PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Drop", "even"), "sky": "Lattice"}
 ORIGIN = {
