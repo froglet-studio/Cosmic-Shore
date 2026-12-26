@@ -38018,6 +38018,29 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Fifteen forests, Sorry, I Have Put It Back to Somebody Put Some Music On (2026-12-26, `claude/forest-cells-109`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{stonewood,flatforest,leapfrogwood,drunkwood,oldestwood,cherryweek,onlytree,treeline,halfhaircut,deeproot,archwalk,rocksplit,postoak,orangetub,loopwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Sorry, I Have Put It Back: in between the drums where it cracked, look at the ends of it, all the rings are there, you can count them, and round the light, and down over the letters, and out.
+- [ ] He Was Sitting on the Porch: in under the light, down among the bare ones that never fell over, and along with the trunks, any way at all, it is always away, until you get to the edge where they start to be trees again.
+- [ ] I Was Only Doing My Lace: in under his arms, over the light and between his hands, up past his chin, he would wave but look, and out over his back through all the leaves that have not caught up, and down and along with the little ones, up, and over, and up, and over.
+- [ ] He Has Put Another Beer Mat Under It: in where the slab has gone, round the light, out through a crack past the ice, mind the tusk, and up between the trees with your head on one side.
+- [ ] Do Not Tell Anybody Where It Is: in between the ribbons at the bottom, go round with them, the way that they go, up and round the light, and out at the top where it broke, in about the time of the Romans.
+- [ ] It Is Only This Week: in through the strings, they do not mind, they swing back, once round the light, up inside where it is all pink, over the crutches, and out low across the mats.
+- [ ] There Was Only One Tree: in under the thorns, round the light, down the trunk, over the bonnet, and off across the sand for a bit, there is lots, there is nothing, and turn round, and come back, and do try to miss it.
+- [ ] It Has Dropped a Bit, If Anything: up the slope into the wind and you will hardly move, then turn, once round the light, under the big one, and go with it, out over the edge.
+- [ ] The Same As Last Time, Please: in through the long side, it is like brushing a horse, once round the light among the knuckles, and out over the short side, which is all stubs, and very cold about the ears.
+- [ ] You Should See the Rest of It: down from the beetle, in between the big ones, once round the light where they part to let it by, and then follow the thin one, right down, to where it is dark, and there is a very small drip.
+- [ ] We Have Passed That Bench: in at any of the gaps, and go round with the petals under you, as fast as you like, and round, and round, and then up through the roof, and there is the light, it was in the middle all the time.
+- [ ] It Asked Very Quietly: in through the crack, it is quite wide now, once round the light, up between its toes, and out through the leaves.
+- [ ] Dear Tree: in with the letters, round and round, in at the hole, once round the light, and out at the back with a good one.
+- [ ] Mind the Paintwork: in through the leaves, it smells marvellous, once round the best one, and down past the box, and give them a push.
+- [ ] Somebody Put Some Music On: in low, and go through every one, there are a good many, one two three, once round the light with the big one, and out over the sea.
+
 ## 🔴 Sixteen forests, It Is Not Letting Go Yet to Salt, Vinegar, Mustard, Pepper (2026-12-26, `claude/forest-cells-108`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{hugback,crescentwood,longnose,plentyhorn,rockingwood,barrelraising,sawntree,armwrestle,flatpacktree,earwood,bubblepipe,handstand,onemanband,wintersleep,treewheel,skippingtrees}.py`.
