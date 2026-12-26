@@ -849,6 +849,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Check the name in the plural and the singular.** Fiddleheads was drawn, judged and tested before anybody saw that Fiddlehead was already in the game. List every `*Flora.prefab` and read it first.
 * **Look a plant up under its other names too.** A lily of the valley was drawn, judged and put in before anybody saw that Muguet, its French name, was already in the game. Search the one-line descriptions in `Tools/Build/*_figures.py` for the shape ("round bells"), not only the names.
 * **A thing people know, with a plant in it, is named at once.** Teapot, boot, barrow, bicycle, boat, well and jar all passed first time, sure 3 of 3: draw the thing plainly and let the flowers be few and tall. Draw glass as thin staves and hoops, so the inside shows.
+* **Two holes side by side are eyes.** The leaf skeleton read as a mask until its holes were three, of different sizes, on one side.
+* **Stand a jar up.** Lying down, a pointed amphora with weed at its mouth was a fish. A thing is known by the way up it is used.
+* **Move the plant, not the crystal.** The clear space round the crystal cuts anything thin that runs through the middle, such as an anchor's shank. Slide the whole drawing until the crystal hangs in an opening.
 * **A round belly needs rows close together at its foot and shoulder.** Where the radius grows by more than about 9 in one row, the next row is out of reach. Start the belly wider, or step by 7.
 * **Hoops with spikes along the top are a rib cage.** A bare willow tunnel read as a skeleton; leaves lying over the roof, and its mouth turned to the viewer, made it a tunnel.
 * **Root a drawing on a piece nothing else overlaps.** A piece that lies inside an earlier one is dropped, and if that was the root the whole plant is "out of reach".

@@ -5528,6 +5528,48 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f09d05070f7b9efe0dd4f1ecb6c8d4a1, type: 2}
     - {fileID: 11400000, guid: b005a4da0461d7f99603e1797f14027b, type: 2}
     - {fileID: 11400000, guid: 9e6dc4ee93a75fa18d992c9d938658d1, type: 2}
+  - Name: LeafSkeleton
+    ElementConfigs:
+    - {fileID: 11400000, guid: 500efe63d6452e9a8090249cc210c038, type: 2}
+    - {fileID: 11400000, guid: 4cba9b775de1e2f478f9f7e543d6170a, type: 2}
+    - {fileID: 11400000, guid: 2c00e906eae50787a73ff405ead21293, type: 2}
+    - {fileID: 11400000, guid: 52857904d956d6a7ebb270c2a11b50b7, type: 2}
+  - Name: ChestReef
+    ElementConfigs:
+    - {fileID: 11400000, guid: d0bbf661b5fd6759b8268e2dc99b5700, type: 2}
+    - {fileID: 11400000, guid: c96f26a3030aac4a1d133c9700cca603, type: 2}
+    - {fileID: 11400000, guid: d6676e095e2765bba26a5bf1b1b9d50b, type: 2}
+    - {fileID: 11400000, guid: 12160d7dd275045d3c7d84c14d874525, type: 2}
+  - Name: ShipWheel
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2c739d4d9fbc77e8e88ea44e47f408de, type: 2}
+    - {fileID: 11400000, guid: f9d1c3e9183f1660549e82e03fa76c68, type: 2}
+    - {fileID: 11400000, guid: 6895ab7551ded6df3de83e416a3a24d6, type: 2}
+    - {fileID: 11400000, guid: 5ebb0f7bc3f82324400189fb6d056825, type: 2}
+  - Name: RuinArch
+    ElementConfigs:
+    - {fileID: 11400000, guid: e71e98bf055c7c125dc035b553b0e798, type: 2}
+    - {fileID: 11400000, guid: b459582b28def13742a48cc1862ae82c, type: 2}
+    - {fileID: 11400000, guid: be048107af7705f94585fa2630d21526, type: 2}
+    - {fileID: 11400000, guid: 38c5a33e9cd3572278bfaade55ddfdec, type: 2}
+  - Name: AnchorReef
+    ElementConfigs:
+    - {fileID: 11400000, guid: a43cebfb38cd73eca38a8648a68f2058, type: 2}
+    - {fileID: 11400000, guid: 9048d88a3c2642a3f5cd43a8277a66aa, type: 2}
+    - {fileID: 11400000, guid: 7bbf293c850bfc1541185ba147f05562, type: 2}
+    - {fileID: 11400000, guid: 30a6a50c7b26175a9459a9c36167b9ea, type: 2}
+  - Name: HelmetReef
+    ElementConfigs:
+    - {fileID: 11400000, guid: bb0e0b1a8ba5db0152aeb415f3183bd6, type: 2}
+    - {fileID: 11400000, guid: 8417c47bd0d1777f78d8c7d70ecfcafb, type: 2}
+    - {fileID: 11400000, guid: f9e55d1b177213ca30f9dd75807cc32a, type: 2}
+    - {fileID: 11400000, guid: 852d2204f673a93c0a166055c459828f, type: 2}
+  - Name: AmphoraReef
+    ElementConfigs:
+    - {fileID: 11400000, guid: eb235b6d94ac6aa18f30c38d6dbc8640, type: 2}
+    - {fileID: 11400000, guid: cbbfb84c265fa9d1bdb4a64304c53b4b, type: 2}
+    - {fileID: 11400000, guid: a5c4d349d9b4d23212e6551e304305e6, type: 2}
+    - {fileID: 11400000, guid: f7ae6f0ba427afa332b98b051b7ede75, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7403,6 +7445,20 @@ MonoBehaviour:
     Description: "It was left out so long that it took root. Each element is its own plant."
   - Species: JarGarden
     Description: "It makes its own rain. Each element is its own plant."
+  - Species: LeafSkeleton
+    Description: "Everything soft has gone. What held it up is still holding. Each element is its own plant."
+  - Species: ChestReef
+    Description: "The gold went long ago. This moved in the same afternoon. Each element is its own plant."
+  - Species: ShipWheel
+    Description: "Steady as she grows. Each element is its own plant."
+  - Species: RuinArch
+    Description: "The wall has gone. The way through it has not. Each element is its own plant."
+  - Species: AnchorReef
+    Description: "It still holds, though nothing is asking it to. Each element is its own plant."
+  - Species: HelmetReef
+    Description: "Something is looking out of the window. It only wants to know who you are. Each element is its own plant."
+  - Species: AmphoraReef
+    Description: "It was sent full of oil and arrived full of everything else. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

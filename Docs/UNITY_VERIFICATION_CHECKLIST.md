@@ -4910,6 +4910,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 AnchorReef, HelmetReef, AmphoraReef, LeafSkeleton, ChestReef, ShipWheel, RuinArch (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HelmetReef**: fly in through the open back to the crystal. Is there room to turn, and can you see out of the barred window?
+2. **AnchorReef**: the crystal hangs in the curve of one arm. Do the chain links read as links and not as a rod?
+3. **AmphoraReef**: is the broken hole wide enough to see the crystal from outside?
+4. **LeafSkeleton**: the net is very fine (2.6 units). Does it shimmer at a distance, and does the leaf still read when only its veins are drawn?
+5. **RuinArch**: fly through the opening. Are the hanging strands in the way, and does the stone look heavy enough to be stone?
+6. **ChestReef** (1,648 prisms): can the crystal be reached between the lid and the coral?
+
 ## 🔴 RoseWell, Scarecrow, JarGarden, OldBicycle, FlowerBoat, Teapot (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
