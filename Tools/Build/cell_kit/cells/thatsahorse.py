@@ -256,7 +256,7 @@ SHOTS = {
     "out": eye(at(0.10, math.pi - 0.45) * 620, OUTSIDE * 1000, UP, 92),
     "fire": eye(at(0.42, 1.9) * 960, UP * 430, UP, 92),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Cinders", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

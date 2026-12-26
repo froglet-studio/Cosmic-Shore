@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Comes Out Red Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Comes Out Red
+  Description: Before anybody had thought of a wheel, or a cow, somebody had thought of red. They found it in a hill. It comes off on you. So they went in with the horn off a deer and a stone lamp, and they dug, and they brought it out in baskets, and other people walked for a month to come and get some. It is not good for anything. You cannot eat it. You can only put it on. They were very serious about it. They went on for so long that the hole is a cave now, and everybody who ever went in has come out red, and has wiped a hand on the wall on the way past. Little ones as well, low down. The core is the last big lump. It is still there because somebody said to leave some for the next lot. The next lot had a look at it, and thought about it, and they left it as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97e7afa4328c585160b83a05a6c46a8a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9177173f112358dca1921b54f24f23b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4adf26162b33b2ba56294542f51ba8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 234807200
+    RestlessExitVolume: 234804000
+    FrenzyEnterVolume: 234860600
+    FrenzyExitVolume: 234851000

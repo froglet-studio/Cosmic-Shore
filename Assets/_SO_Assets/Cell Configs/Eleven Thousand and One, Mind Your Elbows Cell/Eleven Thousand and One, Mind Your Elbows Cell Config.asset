@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eleven Thousand and One, Mind Your Elbows Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eleven Thousand and One, Mind Your Elbows
+  Description: Nobody has made any smoke here for thirty years. The swifts have got it. They do not really have feet, not to stand on. They have got hooks, and they hang, and what they want is a nice rough wall going straight up and a lot of other people. So they go round and round the top in the evening, saying who they are. Then one of them goes in backwards. Then it is like water going down a sink, only it is birds. It takes eleven minutes. They hang up like coats, one over the edge of the next one, all the way down, and it is warm, and there is a good deal of shuffling. There is always one who comes in late. The core is the top of the old furnace, with the door shut and a face on it that somebody drew in chalk. It used to do all this by itself. It says that the company is better now, but that it does miss the toast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 742d6eb1bbbc9f0713485228bbb42c44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1525ce88eb39c606be79613dee3f5c59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 238135200
+    RestlessExitVolume: 238132000
+    FrenzyEnterVolume: 238188600
+    FrenzyExitVolume: 238179000

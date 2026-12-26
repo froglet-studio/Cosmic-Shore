@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Ready in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Ready in a Minute
+  Description: It woke up stiff. So it has climbed on to its rock, turned its side to the sun and put up its sail, which is as high as a door and full of blood, and it is waiting to be warm enough to be dangerous. The core is the sun. Everybody else is getting an early start. Fly up one of the spines and along the top of the sail, and be gone before it blinks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8424e56979d8db7c0db8e5fa9e31f391, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3cbc1e32c35d0c1a58741222f6db45e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 26700
+    FrenzyExit: 26100
+    RestlessEnterVolume: 39486200
+    RestlessExitVolume: 39483000
+    FrenzyEnterVolume: 39537600
+    FrenzyExitVolume: 39528000

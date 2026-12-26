@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Post It Through Itself Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Post It Through Itself
+  Description: It is a jelly that somebody has taken the water out of without letting it notice. It kept its shape. It is glass, and it is ninety-nine parts nothing. You can pick up a piece as big as yourself with one hand and you are not quite sure you have. There is a blowlamp under it. There is a flower on top of it. The heat goes in and it has to go by the strings, bead to bead to bead, round every hole, and it never gets there. It went to a comet once, with its hands out, and caught some dust, and brought it home without a mark on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47280eb9f0f6f27a34ea984d70f6cea5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c90a62164b25df71d5af17297c5dd364, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 15992200
+    RestlessExitVolume: 15989000
+    FrenzyEnterVolume: 16039600
+    FrenzyExitVolume: 16030000

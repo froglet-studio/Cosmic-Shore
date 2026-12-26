@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Not the Way It Is Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Not the Way It Is Going
+  Description: The sand is too hot to lie on, so it does not. It puts down two small pieces of itself and throws the rest over them, and then picks up the first two. It goes along like that, sideways, quite fast, looking at something else. It leaves a row of marks, all the same, none of them joined, and people have stood over those for some time. The core was in the way. Fly under the loops, along the marks to see where it has been, and look it in the horns.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a37c8b63c4c2a3e6d7206293129d5c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 825dbcd64d29ace033d4e83b7ecf6b0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 41720200
+    RestlessExitVolume: 41717000
+    FrenzyEnterVolume: 41769600
+    FrenzyExitVolume: 41760000

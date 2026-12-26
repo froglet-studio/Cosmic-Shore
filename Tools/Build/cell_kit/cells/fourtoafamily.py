@@ -182,7 +182,7 @@ SHOTS = {
     "under": look(frame(4.6)[0] * 800 - Y * 720, Y * -40, 106, Y),
     "ditch": look(frame(ditches()[2])[0] * 560 + Y * 20, frame(ditches()[2])[0] * 960 + Y * 160, 100, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

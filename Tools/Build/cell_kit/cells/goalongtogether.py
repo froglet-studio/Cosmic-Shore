@@ -244,7 +244,7 @@ SHOTS = {
     "boat": look(over(2.12, 120, -120), over(2.35, 40), 96, over(2.3, 0)),
     "end": look(over(5.0, 240, -80), over(5.7, 0), 106, over(5.3, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

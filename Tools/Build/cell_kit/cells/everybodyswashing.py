@@ -217,7 +217,7 @@ SHOTS = {
     "top": look(oven(5)[0] + oven(5)[1] * 560 - oven(5)[2] * 260, oven(5)[0] + oven(5)[1] * 330, 104, oven(5)[1]),
     "roofs": look(oven(2)[0] + oven(2)[1] * 190 - oven(2)[2] * 330, oven(2)[0] + oven(2)[1] * 210, 106, oven(2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Ash", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

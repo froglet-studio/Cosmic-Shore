@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not That They Do Not Like Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not That They Do Not Like Us
+  Description: Everybody out there is going away. The ones that are twice as far are going twice as fast. You would think that we had said something. But if you went and lived on one of them it would look just the same, they would all be going away from you, and so would we. It is like a bun. The currants do not go anywhere. They sit still in the dough, and the dough gets bigger, and every currant thinks that all the others are leaving. There is not a middle, and there is not an edge that anybody has found. Nobody knows who put it in the oven, and it is rising faster than it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28376a57dac7b0c843a72676bac16d7d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43bee2e2ce875163d15743218f1740a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 33987200
+    RestlessExitVolume: 33984000
+    FrenzyEnterVolume: 34033600
+    FrenzyExitVolume: 34024000

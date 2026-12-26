@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone in the Wrong Way and Taught the Rest Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone in the Wrong Way and Taught the Rest
+  Description: There is nothing in it. It is not a germ. It has got no orders and it does not want anything. It is one of your own, folded up like all the others are folded, only this one got folded wrong. That would not matter. But when it leans on one of the good ones, that one looks at it, and thinks, oh, is that how, and goes the same. And then there are two. They fit on top of one another, that is the trouble, as neat as chairs, and it gets longer, and it is stiff, and it snaps, and then there are two ends. It started with one, having a bad day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1f0ffd7603325e8775bb0b2608cad5e8, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da197db8dd1c8b8226c808d63d1465f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 040bac5a03799fdd06c3d7453c195305, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 5281200
+    RestlessExitVolume: 5278000
+    FrenzyEnterVolume: 5354600
+    FrenzyExitVolume: 5345000

@@ -117,7 +117,7 @@ SHOTS = {
     "between": {"pos": (S * 715 + U * 90 + G * 120).tolist(), "target": (S * 540 + G * 520 - U * 60).tolist(), "fov": 104},
     "family": {"pos": (S * 830 + U * 330 - G * 560).tolist(), "target": (S * 900 + U * 190 + G * 300).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Tracery", "cytoplasm": ("Splinter", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Tracery", "cytoplasm": ("Cavern", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "Haircap", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.5},
     {"species": "StarMoss", "element": "Time", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.5},

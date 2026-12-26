@@ -303,7 +303,7 @@ SHOTS = {
     "volcano": by(2, -0.8, 320, 310, 190),
     "castle": by(3, -1.6, 110, 240, 160),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "PaperChains", "cytoplasm": ("Pappus", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Linked", "membrane": "PaperChains", "cytoplasm": ("Pappus", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

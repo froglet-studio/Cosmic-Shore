@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Knock First Cell Config
+  m_EditorClassIdentifier:
+  CellName: Knock First
+  Description: There is a lake at the bottom of the world with two miles of ice on top of it. It has never seen the sun. It is a bit warm, because of the rock. It has had the same water in it for fifteen million years, and nobody has been in, and nobody has gone out. They have got their own ways of doing things down there. Everybody is very pale and very polite, and nobody has got any eyes, because what for? Then on Tuesday there was a noise. It was a sort of buzzing. It went on for eleven winters. And this morning the ceiling went crack, and the end of a drill came down through it, going round and round, with a light on it, and a camera, and a flag. The core is the oldest thing in the lake. It has got a hundred arms and it has never needed to put any of them up before. It thinks that it might be a guest. It is wondering if there are any clean cups.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 307f5114d9de9294b9bb1031a28d6055, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29fe10f70a9f4a0f11454cd2d7e95013, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f1b13bd5d5e363a3d04006b7e6396b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 265040200
+    RestlessExitVolume: 265037000
+    FrenzyEnterVolume: 265099600
+    FrenzyExitVolume: 265090000

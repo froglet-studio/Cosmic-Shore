@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All the Way Down with No Brakes Cell Config
+  m_EditorClassIdentifier:
+  CellName: All the Way Down with No Brakes
+  Description: It is only the one engine. She goes up in the morning, and it takes her until dinner time, and she says I think I can. And then they put a tree on her. They put four trees on her. And she comes down. And nobody ever says, I think I can, about coming down, you just can. And it was put up by six men, in a hurry, out of whatever was standing there, and it goes round, and it goes round again, because it was that or a tunnel. And every single bit of it is wobbling, and it always has. And the driver has got his hat on back to front. And the fireman has stopped putting coal on, he is just holding on to the shovel. And there is a cow. There is always a cow, down at the bottom, on the line, and she looks up at the same time every day and she gets off, because she has got a watch. Fly in under the rails, round the light, through the legs, and down along behind the last log. Hold on to your hat. Toot toot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c01f6edb722fafacf1d07549b2c19661, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1a78f566aead1874c4f93759c743150, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 28993200
+    RestlessExitVolume: 28990000
+    FrenzyEnterVolume: 29039600
+    FrenzyExitVolume: 29030000

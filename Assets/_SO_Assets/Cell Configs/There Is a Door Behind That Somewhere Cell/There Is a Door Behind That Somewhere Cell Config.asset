@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Door Behind That Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Door Behind That Somewhere
+  Description: You light one, and you say whatever it is, and you go home to your dinner. It burns down, and the wax runs off the edge, and it stops. That is only a spoonful. But then there is the next one. There have been about eleven million. It has gone down the steps like a slow white river. It has gone over the saint as far as his chin, and he looks as if he is having a shave. It has gone over a bench, and a dog's bowl, and a bicycle that belonged to a man called Leon, who only popped in. Mrs Bassi comes on Fridays with a scraper. She does a bit by the door. She used to do it with her mother, and they once got down as far as a floor, and it was blue. Somewhere behind the big lump there is another door. Nobody remembers what is through there. The core is the big lump. It started as one candle on a stone. It has got forty burning on it tonight, and one of them is for Leon's bicycle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6acaf71bf7631eaa0e62abf13ac90243, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c2e5af79c98055bc5f9c097f10c316e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 268691200
+    RestlessExitVolume: 268688000
+    FrenzyEnterVolume: 268761600
+    FrenzyExitVolume: 268752000

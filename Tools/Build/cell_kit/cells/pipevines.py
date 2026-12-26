@@ -138,7 +138,7 @@ SHOTS = {
     "mouth": {"pos": (D0 * 930 + O0 * 470).tolist(), "target": (D0 * 900 + O0 * 90).tolist(), "fov": 86},
     "wood": {"pos": (D0 * 560 - O0 * 330).tolist(), "target": (D0 * 900 + O0 * 40).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Segments", "membrane": "Foam", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Segments", "membrane": "Ivy", "cytoplasm": ("Spore", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Monstera", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "Orchid", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},

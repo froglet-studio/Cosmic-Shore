@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Waited Years for This Puddle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Waited Years for This Puddle
+  Description: Its egg lay in the dust for twenty years and was trodden on by camels. Then it rained. It has about two weeks, to hatch and eat and grow up and lay some eggs, before the sun drinks the lot, and it is not wasting any of them. It has three eyes and more legs than anybody has the patience for. The core is under the shield with the legs. Go in at the back where the tail comes out, along the legs, and out under the eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87a10fa0abb7b30ffa5b0e658d453f8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03d7146cdc528a1860664b646cc89deb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 39141200
+    RestlessExitVolume: 39138000
+    FrenzyEnterVolume: 39190600
+    FrenzyExitVolume: 39181000

@@ -220,7 +220,7 @@ SHOTS = {
     "fields": at(3, 150, 240, 720, -160, -330, 480, 88),
     "tulips": at(6, 260, 230, 560, -20, -60, 620, 90),
 }
-PARTS = {"nucleus": "Turbine", "membrane": "Stitches", "cytoplasm": ("Dart", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Sails", "membrane": "Stitches", "cytoplasm": ("Dart", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.6},

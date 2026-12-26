@@ -17,7 +17,7 @@ KEY = "giantclams"
 SEED = 102
 NAME = "Giant Clams"
 DESCRIPTION = "Great folded shells gape open all over the core, each spilling a soft bright mantle. Drop into one, round the pearl, and be out again before it remembers to shut."
-PARTS = {"nucleus": "Druse", "membrane": "Swirl", "cytoplasm": ("Jelly", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Swirl", "cytoplasm": ("Swarm", "even"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living garden: each one farms the light in its own lip and has grown for as long as the core has shone",
     "today": "a plant opens once and stays open",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Along in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Along in a Minute
+  Description: It cannot run and it cannot bite much. It feels its way up to you in the dark with two soft feelers, so gently that you think it is the wind, and works out how big you are, and whether you are worth it. Then it squirts two lines of glue out of its face and waves them about, and they are dry before you can turn round. The core is what it was worth. Fly out along the glue, count the feet on the way back, and there are forty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06fc6820a3ce3a9866525e3cf34f641c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 820e326e95ec90d0b14244f0a72c6f66, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 41166200
+    RestlessExitVolume: 41163000
+    FrenzyEnterVolume: 41216600
+    FrenzyExitVolume: 41207000

@@ -154,7 +154,7 @@ SHOTS = {
     "beside": {"pos": (C0 + S0 * 420 - U0 * 60).tolist(), "target": (way(1000)[0]).tolist(), "fov": 74},
     "roof": {"pos": (C0 + U0 * 290 - G0 * 200).tolist(), "target": (way(1200)[0]).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Tendrils", "cytoplasm": ("Butterfly", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Croziers", "membrane": "Tendrils", "cytoplasm": ("Butterfly", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Wisteria", "element": "Time", "count": 20, "cap": 24, "sites": W.WATER, "scale": 1.3},
     {"species": "Wisteria", "element": "Space", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},

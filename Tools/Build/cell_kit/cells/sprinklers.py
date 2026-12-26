@@ -239,7 +239,7 @@ SHOTS = {
     "through": by(SPOTS[0], 330, 4.0, 110, 230, 90),
     "splash": by(W.unit(H[:, 2]), 340, 0.6, 170, 90),
 }
-PARTS = {"nucleus": "Turbine", "membrane": "Veins", "cytoplasm": ("Rain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Turbine", "membrane": "Veins", "cytoplasm": ("Rain", "streams"), "sky": "Barometer"}
 FLORA = [
     {"species": "Foxglove", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

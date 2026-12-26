@@ -210,7 +210,7 @@ SHOTS = {
     "above": {"pos": P(380, 900, -440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(330, -240, -1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "Pleats"}
+PARTS = {"nucleus": "Windings", "membrane": "Ripples", "cytoplasm": ("Shaving", "layers"), "sky": "Pleats"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.5},
     {"species": "CottonGrass", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Like to Be Hurried Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Like to Be Hurried
+  Description: It looks like nothing at all. It is a lot of poles tied together, floating on a bay, and a man on a box. But underneath, on every pole, there are ropes, and on every rope, one above another all the way down, there are oysters. They are doing nothing. It is what they are best at. They have got their mouths a little bit open, and the whole sea goes in at one side and out at the other, and comes out cleaner. It takes three years. You cannot do anything to make it quicker, and he has tried music. Now and then he pulls one up to see how it is, and it shuts. The ones on the end rope always do better, and he does not know why that is, and it annoys him. His father had the same raft, and it annoyed him as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16e95c09d6dcde781a06fa5cf452dab1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f25b6f1d3d9041ba2e686f19e1b67826, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 59113200
+    RestlessExitVolume: 59110000
+    FrenzyEnterVolume: 59159600
+    FrenzyExitVolume: 59150000

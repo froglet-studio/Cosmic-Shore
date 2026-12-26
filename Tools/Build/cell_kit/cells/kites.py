@@ -242,7 +242,7 @@ SHOTS = {
     "boxes": on(6, 0.50, 260, -90, -60, 0.2),
     "wings": on(3, 0.70, 330, 90, -90, 0.15),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Bunting", "cytoplasm": ("Dart", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Windcups", "membrane": "Bunting", "cytoplasm": ("Dart", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.7},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.8},

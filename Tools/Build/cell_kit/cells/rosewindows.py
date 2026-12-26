@@ -172,7 +172,7 @@ SHOTS = {
     "floor": seen(5, 170, 120, 760, 5, 440, 84),
     "column": seen(2, -330, 250, 700, 2, 700, 90),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "rays"), "sky": "Shafts"}
+PARTS = {"nucleus": "Bud", "membrane": "Zellige", "cytoplasm": ("Petal", "rays"), "sky": "Shafts"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Rose", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},

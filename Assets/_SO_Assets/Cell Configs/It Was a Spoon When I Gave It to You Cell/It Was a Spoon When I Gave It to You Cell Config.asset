@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Spoon When I Gave It to You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Spoon When I Gave It to You
+  Description: It is a proper metal. It is shiny, and it rings if you drop it, and it is a spoon. She has only been holding it. Everybody in there stands in a row, with their hands on the ones next to them, and they are all shivering, because everything does. The warmer it gets the more they shiver. There is a moment when somebody lets go, and the one next to that has got nothing to hold on to, and it goes all along the row. They are the same people. There are just as many of them. But they can walk past each other now, and it has gone through her fingers. It only wants thirty degrees, and a hand is thirty-seven. He is keeping his face very straight, and he has got another one for the tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db8876a2a20ecf563be5748ba7ad4fe7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e81b67e83fc0de83a44452ddd928f4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 7759200
+    RestlessExitVolume: 7756000
+    FrenzyEnterVolume: 7805600
+    FrenzyExitVolume: 7796000

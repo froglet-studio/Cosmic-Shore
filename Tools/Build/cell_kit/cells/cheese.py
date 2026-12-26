@@ -256,7 +256,7 @@ SHOTS = {
     "tunnel": eye(_c2 + _x2 * 300 - _y2 * 8, _c2 - _y2 * 8, _u2, 84),
     "mice": eye(WHEELS[0][0] + WHEELS[0][1] * 190 + WHEELS[0][2] * 290 + WHEELS[0][3] * 90, WHEELS[0][0] + WHEELS[0][1] * 110, WHEELS[0][1], 84),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Pumice", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Morel", "element": "Time", "count": 8, "cap": 10, "sites": W.BED, "scale": 1.6},
     {"species": "LanternCap", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.4},

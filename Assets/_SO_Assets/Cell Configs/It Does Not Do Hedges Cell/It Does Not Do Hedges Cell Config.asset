@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Do Hedges Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Do Hedges
+  Description: Somebody has put a saw on the front of a fish. It swings it from side to side through a shoal, and then goes back to see what it has. The saw can also feel a heart beating under the sand. Fly along the saw between the teeth, over the flat head, and down the long tail, and mind the end if it turns round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd079d46e7d9c541605c1eb35f45a295, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: acfe4888312f1b8eb11976776bd46bd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 10811200
+    RestlessExitVolume: 10808000
+    FrenzyEnterVolume: 10861600
+    FrenzyExitVolume: 10852000

@@ -206,7 +206,7 @@ SHOTS = {
     "hole": look(eye(4.0, 640, 260), eye(4.0 + math.pi * 0.75, 500, -330), 106, Y),
     "below": look(eye(5.0, 900, -480), Y * -40, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Clockwork", "cytoplasm": ("Ash", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

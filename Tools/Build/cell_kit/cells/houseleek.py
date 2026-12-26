@@ -191,7 +191,7 @@ SHOTS = {
     "above": {"pos": P(-430, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-560, -330, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "Saxifrage", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.35},

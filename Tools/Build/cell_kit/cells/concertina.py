@@ -227,7 +227,7 @@ SHOTS = {
     "over": {"pos": P(-430, 900, 480).tolist(), "target": P(0, 0, 0).tolist(), "fov": 108},
     "log": {"pos": P(-700, -400, 760).tolist(), "target": P(0, -90, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Score", "cytoplasm": ("Spore", "layers"), "sky": "Leadlight"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Score", "cytoplasm": ("Spore", "layers"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

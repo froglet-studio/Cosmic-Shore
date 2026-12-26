@@ -171,7 +171,7 @@ SHOTS = {
     "above": {"pos": P(-300, 960, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-430, -250, 980).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Basalt", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "Cholla", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Lithops", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

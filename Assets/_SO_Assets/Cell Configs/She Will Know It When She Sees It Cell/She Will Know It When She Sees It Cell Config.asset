@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Will Know It When She Sees It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Will Know It When She Sees It
+  Description: They have all moved out. They got up from the table, twenty thousand of them, and they went out of the front door, and nobody had packed. And she sat down here. So they all sat down here. And they are holding on to her, and they are holding on to each other, and somebody at the bottom is holding on to nothing at all and being very good about it. And they have sent some girls out to look at places. And one has come back and she has found a chimney, and she is dancing it, look, it is that way, and it is so big, and it has got a view. And one has found a hole in a church. And one has found a post box, and she is the loudest. And there is a man underneath with a basket. He has put a clean sheet down. He has rubbed the basket with a bit of mint. He is saying, ladies. Fly in under the bough, round the light, in through the bees, and out where it is thin. Hum. It is only manners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9e5777bcea4279abba99e6276496219, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0450f9cbb45dbfe7b3ec40555de93776, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 022657e448704896e270c204f61fcc3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 71638200
+    RestlessExitVolume: 71635000
+    FrenzyEnterVolume: 71685600
+    FrenzyExitVolume: 71676000

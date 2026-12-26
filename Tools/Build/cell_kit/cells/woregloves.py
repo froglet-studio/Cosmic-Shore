@@ -162,7 +162,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Spore", "layers"), "sky": "Marbling"}
+PARTS = {"nucleus": "Meander", "membrane": "Knitting", "cytoplasm": ("Spore", "layers"), "sky": "Drifters"}
 FLORA = [
     {"species": "PixieCup", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.4},
     {"species": "ReindeerLichen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

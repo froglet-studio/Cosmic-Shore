@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Rivers That Never Touch, Going Opposite Ways Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Rivers That Never Touch, Going Opposite Ways
+  Description: He has been standing on the ice since June and he has not got cold feet, or rather he has, that is the trick of it. The warm goes down the middle. The cold comes up all round it, in little pipes, hugging it, and by the time the warm has got to the bottom it has given it all away, and by the time the cold has got to the top it has been given it. Nobody is any worse off. His feet are one degree. One degree is all they need. There is an egg on them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9768f843ac68ac93305e961922b2c607, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdc68037e1222851312996ec621b575f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 104896200
+    RestlessExitVolume: 104893000
+    FrenzyEnterVolume: 104943600
+    FrenzyExitVolume: 104934000

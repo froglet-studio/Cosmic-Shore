@@ -137,7 +137,7 @@ SHOTS = {
     "under": {"pos": (D0 * 560 - Y0 * 240).tolist(), "target": (D0 * 960 - Y0 * 60).tolist(), "fov": 92},
     "over": {"pos": (D0 * 1150 + Y0 * 420).tolist(), "target": (D0 * 780 - Y0 * 40).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pumice", "membrane": "Fronds", "cytoplasm": ("Sprig", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "Heliconia", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

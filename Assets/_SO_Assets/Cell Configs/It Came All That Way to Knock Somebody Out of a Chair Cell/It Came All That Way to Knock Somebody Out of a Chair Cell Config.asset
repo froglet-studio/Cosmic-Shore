@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came All That Way to Knock Somebody Out of a Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came All That Way to Knock Somebody Out of a Chair
+  Description: It is dark blue glass and under it there are two rooms with a slope between them. In every seat there is somebody small sitting still. Then a piece of light comes in, eight minutes from the sun, and it hits one of them, and he is out of his chair and running, and there is an empty chair. He goes down the slope and the empty chair goes up it. They cannot get back together through the wall, so he has to go all the way round by the wire, and somewhere along the wire there is a kettle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20d94a63f57871910c21b7e03ee8e94d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a0d0228fd74057772c73c56a038d116, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 32231200
+    RestlessExitVolume: 32228000
+    FrenzyEnterVolume: 32277600
+    FrenzyExitVolume: 32268000

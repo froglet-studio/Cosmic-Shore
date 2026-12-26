@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Steer and I Will Scream Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Steer and I Will Scream
+  Description: It is only a sort of gutter. It has got ice in it. And you sit in the front, and I will sit behind you, and he will sit behind me, and whoever is at the back does the pushing and then has to jump. That was the plan. And he jumped, and it had gone. So there are three on it, and there is one running. And there is no brake. There is your feet. And there is a lean, where it goes round, and it goes right up the side, and you can see the tops of the trees and they are next to you. And then you can see them again. They were the same trees. And somebody has gone past on a tea tray with her knitting. She does it every day, it is how she gets to the shops. Fly in at the top, round the light, down in the gutter with the rest of them, and out at the bottom in a heap. Again. Can we go again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 11509f719139f3e3e79d06b474756d64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2326599a9868e351ff7595fb169b4bb5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 43624200
+    RestlessExitVolume: 43621000
+    FrenzyEnterVolume: 43671600
+    FrenzyExitVolume: 43662000

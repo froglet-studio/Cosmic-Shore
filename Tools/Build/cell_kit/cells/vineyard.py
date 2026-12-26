@@ -213,7 +213,7 @@ SHOTS = {
     "house": {"pos": (HOUSES[0] * 640 + W.tangent_pair(HOUSES[0])[0] * 230).tolist(), "target": (HOUSES[0] * 490).tolist(), "fov": 82, "up": HOUSES[0].tolist()},
     "leaves": under(5, 0.4, -140, 110, -90),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Trellis", "cytoplasm": ("Leaf", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Croziers", "membrane": "Trellis", "cytoplasm": ("Leaf", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

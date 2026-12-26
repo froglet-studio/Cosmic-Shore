@@ -140,7 +140,7 @@ SHOTS = {
     "crater": {"pos": P(-640, -160, 860).tolist(), "target": P(-330, -60, 60).tolist(), "fov": 96},
     "under": {"pos": P(560, -720, 640).tolist(), "target": P(-60, -120, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Dust", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Pumice", "membrane": "Tracery", "cytoplasm": ("Dust", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "LanternCap", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

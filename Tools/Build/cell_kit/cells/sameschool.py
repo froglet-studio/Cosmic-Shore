@@ -184,7 +184,7 @@ SHOTS = {
     "whole": eye([330, 640, 790], [60, -90, 0], 112),
     "over": eye(Y * 960 + X * 330, Y * -100 + X * 120, 104, -Z),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Minnow", "even"), "sky": "River"}
+PARTS = {"nucleus": "Cone", "membrane": "Netting", "cytoplasm": ("Minnow", "even"), "sky": "River"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -174,7 +174,7 @@ SHOTS = {
     "thaw": {"pos": P(-560, 40, -960).tolist(), "target": P(0, -60, 0).tolist(), "fov": 104},
     "above": {"pos": P(860, 660, 60).tolist(), "target": P(0, 100, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Snowflake", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Pinewood", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

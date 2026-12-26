@@ -16,7 +16,7 @@ KEY = "sunflower"
 SEED = 34
 NAME = "Sunflower"
 DESCRIPTION = "The core is the seed head of one enormous sunflower. Skim the spiral arms of seeds, slip out between two petals, and fly up the hollow stem behind."
-PARTS = {"nucleus": "SeedHead", "membrane": "Honeycomb", "cytoplasm": ("Samara", "streams"),
+PARTS = {"nucleus": "SeedHead", "membrane": "Honeycomb", "cytoplasm": ("Hedgerow", "streams"),
          "sky": "Marbling"}
 ORIGIN = {
     "maker": "a living sunflower that opened with the core at its heart and is setting seed on it",

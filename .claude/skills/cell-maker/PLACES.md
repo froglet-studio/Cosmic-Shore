@@ -327,6 +327,70 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A broad river falling round the core** (Ninety Yellow Ducks, 2026-12-26): six strands side by side on one slow spiral, three turns, crossing the way in above and below eye height. It shows the size of the cell at once, and gives small things something to ride on.
 - **Change one half of a face** (If the Cat Goes Green, 2026-12-26): the same head in two colours with a wavy line down the middle tells the story without a word, and it balances two teams at the same time.
 - **Pipes made of hoops** (an underground river, 2026-12-26): rings 62 apart and 27 long can be seen through and flown through. Keep the middle of the way in clear by pushing every pipe up or down as it passes in front.
+- **A car is seen from above** (All Eight Were Very Clean): from below or end on it is a heap of plates. Put it under eye level with its roof turned to the way in, dark glass, and one stripe.
+- **An animal in neutral blue is not there**: a giant deer could not be seen until its body was one team's colour.
+- **Hanging crystals want one colour and few arms** (Take Your Boots Off, Please): seven arms each in three colours were a muddle. Five long ones, all in one colour, read as antlers.
+- **A wheel round the core, facing the pilot, is a frame** (He Has Walked as Far as Spain, 2026-12-26): two rims at 760 and 812 on either side of the core, and the face inside. Keep the boards of the wheel neutral, or the ears are lost against them.
+- **Folds, not layers** (It Is Coming, but Not Today, 2026-12-26): nine rolls of three plates each, on a line that goes up and down three and five times round the world, one colour to a roll and neutral gaps between. 1,700 prisms, and the whole cave moves. The best rock wall so far.
+- **Pipes in ranks** (The Mice Are in the Low Notes, 2026-12-26): 60 round pipes on two circles, their height and width both following cos(4a), so that they go big, small, big. 45 prisms a pipe. The heights make the picture, so keep a run of pipes in one colour.
+- **Stripes that all meet at one point, off to the side** (She Was Flat Ten Minutes Ago, 2026-12-26): 24 long stripes, every other one neutral, from a point high on the left to a mouth low on the right. The whole cell turns round that line, and it is the boldest wall of any cave. Put the meeting point where the way in can see it, never behind the core.
+- **A roof of poles** (The Lamb Comes In When It Is Minus Thirty, 2026-12-26): 44 thin poles from the wall to a wheel over the core, every fourth one a second colour, with plain felt behind and a crossed lattice below. It fills the top half of the first picture for 480 prisms.
+- **A net over the finds** (Do Not Sneeze on Square Nine, 2026-12-26): three rings of string and 22 cross pieces laid over jars that lie anyhow. The even lines make the untidy things under them look meant.
+- **A hall of pillars** (Everybody's Bath for a Week, 2026-12-26): a grid of 262 with every place left out that is under 640 or over 1000 from the middle, or in the way in. Banded in two teams, one gold ring at the top and bottom, an arch to each neighbour, and one cyan tide mark at the same height on every pillar and on the wall.
+- **Rings of sound** (You Get Used to Stopping in the Middle of a, 2026-12-26): eight rings round the line of sight, each wider than the last, on an open sky. They need 330 prisms, they lead the eye to the core, and the whole cell is one shape.
+- **A trumpet for a core** (the same cave): level rings round the line of sight in four colours, tilted a little inwards, with two thick lips further out.
+- **Rows of things with round ends that face the pilot** (The Angels Have Had Some of This): three rows of barrels, 60 in all, with the end of each one drawn as a ring and three bars. The ends run away on both sides like a street.
+- **A crowd hanging from three wavy branches** (They Are Having an Argument About a Branch): 70 bats at 75 prisms each, one in eleven with both wings out. A dark sky behind and no wall.
+- **A row that climbs** (Eight Hundred Horses and One Bucket, 2026-12-26): one ramp of 2.6 turns with an arch and a horse every few steps. The arches must be one bright colour. In the colour of the wall they were lost.
+- **Seams in the wall** (They Walked Here for Six Thousand Years for the Blue): three wavy bands in the courses of the rock, in one colour, set back a little, with small gold flecks along them. No part of its own, 0 prisms more, and it carries the whole cell.
+- **A roof of shallow cups** (The Mountain Is Breathing Out): 62 cups of three rings each on an open sky read as melted ice.
+- **A light in a door** (Brother Fintan Has Gone Down for the Milk): a round hut for a core with one hole and one gold lamp in it. Leave the hole wider than the frame, or the frame breaks up.
+
+
+- **Curved furrows on a round face** (Nobody Has Told Him It Is Round): fourteen rods that turn as they go out, two colours in turn. A wheel, a millstone or a turbine reads at once, where the same pattern in small plates did not.
+- **Wax, ice or cloth hanging down a wall** (There Is a Door Behind That Somewhere): 84 rods from the roof, each with its own length and a ball at the end, every fifth one coloured. It makes the way in look like the mouth of something.
+- **A wheel on a shaft that points at the pilot** (She Likes to Look at It): eight gold spokes laid on the core, teeth round its edge and a shaft that comes towards the way in. The best machine so far.
+
+- **A wall of skulls in squares** (It Looks Just Like Water): six rows of nineteen, one plate and one short rod to a skull, a coloured square behind every other one, and the sky showing through the rest. Put it behind the core, as the thing to find.
+- **An oily bubble** (the same cave): level courses all round the core, coloured by one slow wave in three bands side by side, and half of it plain. The same bands on scattered plates were only speckles.
+- **A white bird on a blue wall has to be another colour** (The Swan Is Bigger Than He Is): the swan could not be seen until it was gold.
+
+- **Two lines of footprints** (They Both Went Round It): a child's in gold and a dog's in cyan, side by side, all the way round a plain stone floor. A trail with two colours tells a story and shows the way round.
+- **The inside of a hull** (He Will Want His Spoons): nine rows of planks with one gold nail to a plank. The rows of nails draw the whole shape, and one thing on a long chain at the side gives the size.
+
+- **Cubes** (They Were All Rich Until Lunch): six faces of long plates, combed one way on one face and at right angles on the next, every other line neutral. Leave out the face towards the wall. The core can be a cube with half a side of 432.
+- **One letter** (It Is Supposed to Be the Wrong Way Round): a single letter on a plain core, 46 thick, reads from anywhere.
+
+- **A machine face on** (Nobody Is Flying Until June, 2026-12-26): 22 fan blades in two teams, each of five plates that twist a little more the further out they are, inside a plain round lip, with a white swirl in the middle. It fills the core and reads from the first second.
+- **Frills** (The Skirt Is Still Going): rows of plates round the core, each row pushed in and out by a sine and each plate leaning with it, one team to a row. The rows are offset, so the whole thing looks as if it is turning.
+- **A crystal with flat faces** (It Has Kept a Diary): twelve five sided faces of nested stripes, drawn from the twelve directions of a dodecahedron. A core does not have to be round.
+- **One big face, not a heap of small ones** (No, That One's Mine): 64 small faces on the core were a muddle and so were 34. One face, the wrong way up, reads.
+
+- **One wave through the whole wall** (The Last One Was a Raven, 2026-12-26): courses round the way in, with height and team both taken from `sin(2a + 8.5r)`. Two spiral arms run round the entire cell and the wall looks shaken. Colour by height, never by row.
+- **A sign everybody can read** (The Cello Has Its Own Boat): a dot under an arch, 0.8 radians wide, on a plain core. Music signs, arrows and punctuation are as strong as a face and nobody else is using them.
+- **Lights in water** (same): under every lamp, one long thin plate at the mirrored height, a little below the lake. It costs one plate a lamp.
+
+- **Four fingers at once** (Hold Still, She Is Not Finished, 2026-12-26): one path, drawn as four rods side by side in one team, reads at once as a hand along a soft wall, and at 40 apart it is the strongest wall in any cave so far. Six of them in different teams go right round and meet behind the core. The same four lines make the face on the core.
+- **A lit hole with one thing in it** (Nobody Has Ever Got Hungry Enough): seven round holes with a thick gold rim, one known thing in each, on a plain wall. The rims are what the eye finds from the way in.
+- **Shelves packed with one plate each** (I Have Sent My Man Four Times): 300 letters of one plate with six small marks. The same shape over and over in one team with one in four in another is a wall of letters, and it costs little.
+
+- **A wall made of boulders** (The Wind Goes Straight Through It, 2026-12-26): no courses at all. 60 rounded stones in six rows, each a ball with its corners pushed out (`sign(d) * abs(d) ** 0.72`), 90 plates a stone, neutral blue with one in five in a colour, small ones wedged between, and a bright sky in the gaps. `boulder()` in its file. 5,600 prisms, and it is the first cave wall with real depth.
+- **Ribs across the way in, one behind another** (Nobody Was Supposed to See This Bit): nine oak arches 200 apart, two colours in turn, with bent braces inside them. The eye goes straight down it.
+- **Thin the shelves, not the things on them** (a cheese cave that was drawn, and then taken out because Big Cheese was there first): 150 cheeses of 24 plates in runs of three of one colour.
+
+- **A football** (It Went Behind the Drill): the 12 corners of an icosahedron and its 20 faces are the middles of the patches. Give each plate to the nearest one, leave a gap where two are as near, and turn it so that a dark patch faces the way in.
+- **A pitch, a field or a carpet can bend with the bottom of the world**: 23 by 19 plates on a ball of radius 985, each lying flat on it.
+- **Creatures roosting one over the next** (Eleven Thousand and One): six prisms a bird on the wall, and three winding files of the same bird with its wings open. The flying ones tell the pilot what the sitting ones are.
+
+- **A wall you can see out through** (They Got In When They Were Small): threads up, hoops across and one spiral ridge, with no rock behind them. The sky does the rest. Use a sky with something in it.
+- **One big hand on the core and many small ones on the wall** (Everybody Comes Out Red): the big one tells the pilot what the small ones are.
+
+- **Leave a gap in every shelf at the way in** (Nobody Has Found the Other Side): a ledge that runs the whole way round at eye level fills the first picture. Skip the part where the sine of the angle is over 0.72.
+- **One of our own can be the double** (2026-12-26): a seal on a secret beach was drawn and then taken out, because I Left Him Right Here already has the beach, the pups and the whiskered face. The search gave it only 0.15. Read the first three answers whatever they score.
+
+
+- **Tall jars in five rows on ledges** (He Only Threw a Stone): four or five rings each and a lid. A hundred of them cost 5,000 prisms and make a wall that is worth flying along.
+
 - **A sewer is hoops on one line** (As Long as Two Buses): 22 hoops along the way in, every third one coloured, make the deepest first view of any cave so far.
 - **Neutral blue wool on a blue wall is nothing** (How Did You Get Down There): the thing that the cave is about always wears a team colour.
 

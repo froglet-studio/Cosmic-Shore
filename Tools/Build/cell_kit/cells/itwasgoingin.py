@@ -376,7 +376,7 @@ SHOTS = {
     "flag": eye(at(0.0, FRONT + 2.55) * 1010 + AXIS * -330, at(0.0, FRONT + 3.14) * 860 + AXIS * -330, AXIS, 98),
     "window": eye(at(0.0, FRONT + 1.57) * 1080 + AXIS * 180, at(0.0, FRONT + 1.57) * 200 + AXIS * 80, AXIS, 92),
 }
-PARTS = {"nucleus": "Turbine", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Sails", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

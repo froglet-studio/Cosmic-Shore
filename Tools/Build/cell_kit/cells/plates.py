@@ -193,7 +193,7 @@ SHOTS = {
     "along": look(SPOTS[20] * (G0 + 210) + _s(20)[0] * 330, SPOTS[20] * (G0 + 290), 92),
     "level": look(SPOTS[15] * (G0 + 420) + _s(15)[1] * 420, SPOTS[15] * (G0 + 330), 84),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Orbits", "cytoplasm": ("Ring", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Orbits", "cytoplasm": ("Sherd", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

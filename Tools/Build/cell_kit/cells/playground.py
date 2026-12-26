@@ -267,7 +267,7 @@ SHOTS = {
     "round": by(5, -270, 200, 680, 540, 84),
     "dome": by(7, 260, 260, 640, 540, 84),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Contours", "cytoplasm": ("Pappus", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Swings", "membrane": "Contours", "cytoplasm": ("Parade", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},

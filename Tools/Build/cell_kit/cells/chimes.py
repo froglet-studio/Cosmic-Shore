@@ -200,7 +200,7 @@ SHOTS = {
     "note": by(4, -330, 260, 250),
     "bells": by(6, 380, -260, 130, 250, 86),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Drizzle", "cytoplasm": ("Pappus", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Windcups", "membrane": "Drizzle", "cytoplasm": ("Pappus", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

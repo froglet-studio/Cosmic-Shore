@@ -182,7 +182,7 @@ SHOTS = {
     "bolts": eye(at(-0.5, 1000, 420), at(0.1, 700, -400), 104),
     "arm": eye(at(GATE + 0.7, 980, 480), at(GATE + 0.4, 640, 0), 104),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Strata", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Strata", "cytoplasm": ("Pockets", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

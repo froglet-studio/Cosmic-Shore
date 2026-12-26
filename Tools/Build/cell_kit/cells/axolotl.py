@@ -15,7 +15,7 @@ KEY = "axolotl"
 SEED = 457
 NAME = "Never Grew Up"
 DESCRIPTION = "An axolotl has curled itself round the core with its tail over the top, and is smiling, because its face is that shape. Fly in over its nose, between the six feathered gills that stand up round its head, and along the fin down its back."
-PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Bubbles", "layers"), "sky": "Pleats"}
+PARTS = {"nucleus": "Croziers", "membrane": "Kelp", "cytoplasm": ("Bubbles", "layers"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living axolotl, at the bottom of the last clean canal",
     "today": "a creature that loses a part of itself goes without it",

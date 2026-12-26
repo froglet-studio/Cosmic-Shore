@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Professors Laughed Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: dea31eedbb108999e629ae5464886ea1, type: 2}
+  - {fileID: 11400000, guid: d27e9abd93c759c361a772b729e56f53, type: 2}
+  - {fileID: 11400000, guid: 58d314fcffd372a222648ca77dcd3cd3, type: 2}
+  - {fileID: 11400000, guid: ca3351e2602d060f65335df44594e6ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6bd57792c72bd3e0f3142c49eac84e03, type: 2}
+  - {fileID: 11400000, guid: 65f82c849737eea7ae75a65b23cd718f, type: 2}
+  - {fileID: 11400000, guid: bd440c7ddcd26820ffc0f20a3cd559f7, type: 2}
+  - {fileID: 11400000, guid: 2ee2a53ff0a12a74eceee63bc55e1aba, type: 2}

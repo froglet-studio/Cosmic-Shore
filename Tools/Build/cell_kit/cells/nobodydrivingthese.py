@@ -246,7 +246,7 @@ SHOTS = {
     "trains": look(on(3.95, 60, 230), on(3.0, -40, 0), 106, -frame(3.5)[0]),
     "back": look(on(4.35, 0, 190), on(5.3, 0, 0), 106, -frame(4.8)[0]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Splinter", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -225,7 +225,7 @@ SHOTS = {
     "vault": eye(at(0.0, 1.45) * 600, at(0.12, 2.35) * 960, -at(0.05, 2.0), 92),
     "floor": eye(W.unit(CASKS[3] + 0.75 * W.tangent_pair(CASKS[3])[0]) * 720, CASKS[3] * 540, CASKS[3], 88),
 }
-PARTS = {"membrane": "Masonry", "nucleus": "Rootball", "cytoplasm": ("Drop", "clumps"), "sky": "Coal"}
+PARTS = {"membrane": "Masonry", "nucleus": "Tumblers", "cytoplasm": ("Drop", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "LanternCap", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.3},
     {"species": "GlowThreads", "element": "Mass", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},

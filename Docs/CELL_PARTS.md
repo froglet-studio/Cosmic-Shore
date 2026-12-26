@@ -58,14 +58,34 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Stairwell | two flights of stairs winding round one well | houses, towers, dungeons, slides |
 | Nest | twigs wound round three eggs | birds, burrows, hay, things with a home |
 | Parasols | twelve beach umbrellas with their feet together | rain, balloons, bells of flowers, fairs |
+| Bismuth | square terraces stepping down into their own middles | crystals, mines, towers of squares |
+| Pumice | a thin ball with holes of every size | caves, sponges, volcanoes, cheese |
+| Agate | a stone cut in slices, ring inside ring | strata, tree rings, cakes, cut fruit |
+| Nautilus | a nautilus sawn down the middle, every room showing | shells, pearls, grottoes |
+| Husk | a winter cherry's lantern worn to its veins, the berry in it | fruit, pods, seed heads |
+| Croziers | fern heads still wound up on themselves | ferns, vines, tails and tentacles |
+| Pollen | high ridges fenced with spines, open between | flowers, bees, burrs, cacti |
+| Linked | smoke rings, every one through every other | chains, magnets, hoops, fields |
+| Antlers | shed antlers hooked together | deer and other beasts, bare woods, thorns |
+| Shields | oval shields of chalk, spoked like wheels | chalk, wheels, armour, tortoises |
+| Swings | a chair swing at full speed, its seats flown out | fairs, playgrounds, roads that go round |
+| Zoetrope | a drum of slits, and birds turning the other way in it | films, dances, things caught at moments |
+| Tumblers | the wheels of a combination lock on one spindle | locks, vaults, gates, cellars |
+| Windcups | three storeys of wind cups, turning against each other | weather, kites, ships, fields |
+| Moths | a lantern, and moths going round it on five tilted ways | lamps, night flowers, candles, caves |
+| Koi | rings of carp going opposite ways | ponds, tanks, fish |
+| Sails | two crosses of windmill sails, turning against each other | mills, paper windmills, torn leaves |
+| Auger | a water screw climbing in a cage of staves | drills, taps, corkscrews, wells |
+| MusicBox | a pinned drum and its steel comb | music, instruments, songs |
+| Moire | two balls of slanted wire, turning opposite ways: a third pattern moves where they cross | nets, cages, magnets, weaving |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
 glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
 600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
 
-**Eight of them move**: Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
-balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
+**Eighteen of them move**: the last ten above, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
 
@@ -125,20 +145,67 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Pawprints | the tracks of something that walked right round | still | animals, lost things, long walks |
 | Ammonites | ribbed ammonites lying as they settled | still | sea beds, rock, shells, deep time |
 | Labyrinths | round mazes, one way in | still | puzzles, queues, burrows, offices |
+| Bulrushes | stands of bulrushes | lean with one wind | ponds, river banks, herons, frogs |
+| Lilypads | lily pads from underneath, notched and ribbed | still | ponds, pond life |
+| Blossom | crooked boughs in blossom | still | orchards, single flowers, bees |
+| Netting | a trawl hung up to dry, with its floats | still | the sea, nets of every kind |
+| Woodgrain | the grain of a plank, parting round its knots | still | trees, timber, things made of wood |
+| CityLights | a town at night, only its windows | still | towns, stations, lifts, buses |
+| Knitting | squares of plain knitting and the yarn between | still | wool, beds, jumpers |
+| Script | lines of handwriting | still | books, pens, notes, names |
+| Bats | a ribbon of bats going out | rock and pitch as they fly | caves with a way out, night |
+| Toadstools | toadstools in rows | still | fungi, the floor of a wood |
+| Zellige | panels of star tiles, missing at the edges | still | baths, halls, mosques, kitchens |
+| Ivy | ivy going up, a leaf at every turn | still | gardens, ruins, climbers |
 
-A wall made of small solid shapes (Geese, Butterflies, Pinwheels) is dark violet: put a black sky behind it, never Dawn or Tissue,
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
+
+A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
-Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), and `Dust` for the shared one.
+Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
+Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern), and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
 broad walls the figure is hidden. The count of motes is the same
 in each, and the emptiest place still gets some.
+
+**Two motes in one field.** A pair is named as a mote is, `"cytoplasm": ("Orchard", "streams")`. `SnowChanger.companion` is the
+second shard and `companionEvery` says how rare it is; the count, the places and the way they point do not change, and both
+wear the first one's material, so a cell's tint reaches both. It costs one more draw call. To add one, write a line in
+`shards.PAIRS`: the first is the weather, the second the thing looked for in it, so make the second the more knowable shape.
+
+| Pair | What it is | Made of |
+|---|---|---|
+| Orchard | petals, and a bee among them | Petal, one in 6 a Bee |
+| Oakfall | leaves coming down with the acorns | Leaf, one in 5 a Acorn |
+| Pinewood | snow, and needles shaken off with it | Snowflake, one in 3 a Needles |
+| Seafront | rain, and gulls out in it | Rain, one in 7 a Gull |
+| Puddle | paper boats among the drops | Drop, one in 6 a Boat |
+| Pond | bubbles, and the tadpoles that made them | Bubbles, one in 3 a Tadpole |
+| Cinders | burnt paper, and what is still alight | Ash, one in 4 a Spark |
+| Wreck | broken pots and loose coins | Sherd, one in 4 a Coin |
+| Workbench | wood shavings and dropped bolts | Shaving, one in 4 a Bolt |
+| Kitchen | spilt salt and the spoons | Salt, one in 4 a Spoon |
+| Meadow | dandelion seed and butterflies | Pappus, one in 6 a Butterfly |
+| Plankton | glass boats, and what grazes on them | Diatom, one in 3 a Copepod |
+| Swarm | krill, and jellyfish drifting through | Krill, one in 6 a Jelly |
+| Birdsong | down, and a tune in it | Feather, one in 3 a Note |
+| Midnight | dust with stars in it | Grain, one in 6 a Star |
+| Dig | sand with bones in it | Grain, one in 6 a Bone |
+| Understorey | spores, and the fern they came from | Spore, one in 3 a Sprig |
+| Culture | corkscrews and rods on one slide | Helix, one in 2 a Rod |
+| Reef | small fish and their bubbles | Bubbles, one in 2 a Minnow |
+| Pockets | buttons and keys | Button, one in 3 a Key |
+| Parade | paper planes through confetti | Confetti, one in 4 a Dart |
+| Tideline | hoops of foam and turret shells | Ring, one in 3 a Whelk |
+| Hedgerow | burrs and winged seeds | Burr, one in 3 a Samara |
+| Cavern | crystal chips and dripping water | Splinter, one in 3 a Drop |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -179,14 +246,23 @@ in each, and the emptiest place still gets some.
 | Upwelling | light coming up out of the floor | vents, roots, cellars, fires |
 | Currents | the lines of a chart, wide apart | rivers, wind, sailing, roads |
 | Marbling | the same lines crowded close | shells, stone, paper, fruit |
+| Drifters | many small cells a long way off, among faint cloud | drops, seeds, bones, bubbles |
+| Twilight | the last of the light, and a curtain over it | things left out at dusk, deserts, single plants |
+| Veil | one slow veil across lit water | orchids, fungi, climbers |
+| Window | a light on one side, and its beams right across | rooms, workshops, orchards |
+| Barometer | a weather map with one cell riding over it | towns, wheels, weather, games |
 
-**The last nine are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
+**The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
 drawn before and after, the shared sky is the same to the last texel. They mix with the older numbers, so a new sky may be a few
 sisters over a Horizon, or shafts through a Murk. Kept from trying them in the game:
 
 - **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
+  Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
+- **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,
+  Currents 1.09, Aurora 1.23. No graphics card has been timed.
 - **They are lost on a cell that is a room.** Where the prisms themselves close the cell (most caves) no sky shows; leave it alone.
 - **A sister cell is a ball**: rim, veins on the near side and the far, a nucleus lit from the core's side. Never a disc.
 
@@ -227,7 +303,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py`, `parts/membranes.py` or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

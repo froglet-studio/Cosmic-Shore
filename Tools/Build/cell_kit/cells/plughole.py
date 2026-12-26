@@ -195,7 +195,7 @@ SHOTS = {
     "throat": by(3, 20, 10, 880, 470, 96),
     "low": by(4, 250, -190, 540, 620, 92),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Swirl", "cytoplasm": ("Minnow", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Auger", "membrane": "Swirl", "cytoplasm": ("Minnow", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

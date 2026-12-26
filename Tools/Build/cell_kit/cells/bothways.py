@@ -103,7 +103,7 @@ SHOTS = {
     "along": eye(X * 640 + UP * 820 + Z * 120, X * 560 - UP * 300 - Z * 60, 104),
     "mouth": eye(Z * 1140 + UP * 60, UP * 0, 112),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Koi", "membrane": "Shoal", "cytoplasm": ("Reef", "streams"), "sky": "River"}
 FLORA = [
     {"species": "SeaFan", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "SeaPen", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

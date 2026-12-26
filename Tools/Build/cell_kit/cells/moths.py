@@ -192,7 +192,7 @@ SHOTS = {
     "wing": {"pos": [1080, -330, 420], "target": [820, 60, -60], "fov": 74},
     "eye": {"pos": [1020, 420, 420], "target": [900, 180, 60], "fov": 78},
 }
-PARTS = {"nucleus": "Flock", "membrane": "Webs", "cytoplasm": ("Ash", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Moths", "membrane": "Webs", "cytoplasm": ("Meadow", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 10, "cap": 16, "sites": W.BED, "scale": 1.3},
     {"species": "MossCampion", "element": "Mass", "count": 10, "cap": 16, "sites": W.BED, "scale": 1.6},

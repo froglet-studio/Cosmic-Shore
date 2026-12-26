@@ -16,7 +16,7 @@ KEY = "muskox"
 SEED = 251
 NAME = "Standing Together"
 DESCRIPTION = "Eight musk oxen stand in a ring on the core with their horns out and their calves in the middle. Race the ring under eight pairs of horns, squeeze between two shaggy sides, and drop in where the calves are."
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Antlers", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a herd of living musk oxen that has smelled something in the storm",
     "today": "a creature under attack runs, or fights alone",

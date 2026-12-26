@@ -203,7 +203,7 @@ SHOTS = {
     "above": {"pos": P(-330, 800, 720).tolist(), "target": P(0, 60, 0).tolist(), "fov": 120},
     "low": {"pos": P(-330, -300, 1000).tolist(), "target": P(0, 200, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Note", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Blossom", "cytoplasm": ("Note", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "Haircap", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

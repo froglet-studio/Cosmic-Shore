@@ -132,7 +132,7 @@ SHOTS = {
     "surface": {"pos": T.ground(D0, O0, 420, 230).tolist(), "target": (D0 * 640).tolist(), "fov": 90},
     "moss": {"pos": (D0 * 800 + O0 * 290).tolist(), "target": (D0 * 830).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Drizzle", "cytoplasm": ("Spore", "layers"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Rootball", "membrane": "Drizzle", "cytoplasm": ("Needles", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Papyrus", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

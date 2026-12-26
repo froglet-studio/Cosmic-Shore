@@ -116,6 +116,20 @@ SKIES = {
     "Currents": {**ALONE, "_CurrentStrength": 0.32, "_CurrentScale": 1.2, "_CurrentLines": 14.0},
     # the lines crowded close: marbled paper
     "Marbling": {**ALONE, "_CurrentStrength": 0.20, "_CurrentScale": 2.6, "_CurrentLines": 26.0, "_CurrentWidth": 0.002, "_NebulaStrength": 0.12},
+    # ---- two things at once ----
+    # many small cells a long way off, like spawn seen across a pond
+    "Drifters": {**ALONE, "_SisterStrength": 0.8, "_SisterCount": 8.0, "_SisterSize": 0.13, "_SisterSeed": 11.0, "_SisterDirection": (0.55, 0.20, 0.80),
+                 "_NebulaStrength": 0.22, "_NebulaScale": 1.4},
+    # the last of the light, and the first curtain over it
+    "Twilight": {**ALONE, "_AtmosphereStrength": 0.055, "_AtmosphereHeight": -0.25, "_AtmosphereFalloff": 4.0, "_CurtainStrength": 0.24, "_CurtainScale": 2.0,
+                 "_CurtainHeight": 0.10, "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # one slow veil across still, lit water
+    "Veil": {**ALONE, "_CurtainStrength": 0.15, "_CurtainScale": 1.1, "_CurtainHeight": -0.75, "_NebulaStrength": 0.20, "_NebulaScale": 2.6},
+    # a window on one side, and the light that comes in at it
+    "Window": {**ALONE, "_ShaftStrength": 0.42, "_ShaftScale": 7.0, "_ShaftFalloff": 1.2, "_ShaftDirection": (0.85, 0.42, -0.30)},
+    # a weather map: level lines, and a cell riding over them
+    "Barometer": {**ALONE, "_CurrentStrength": 0.24, "_CurrentScale": 0.8, "_CurrentLines": 22.0, "_CurrentWidth": 0.0022, "_SisterStrength": 0.5, "_SisterCount": 1.0,
+                  "_SisterSize": 0.22, "_SisterDirection": (0.75, 0.30, 0.55)},
 }
 
 

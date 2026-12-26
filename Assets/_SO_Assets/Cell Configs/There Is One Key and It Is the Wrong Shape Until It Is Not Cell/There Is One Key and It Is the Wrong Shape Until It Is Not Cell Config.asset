@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Key and It Is the Wrong Shape Until It Is Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Key and It Is the Wrong Shape Until It Is Not
+  Description: It does one job. It has a dent, and there is one thing in the world that goes in the dent, near enough. When it goes in, the whole of it shuts, like a mitten, and there is a sort of a wrench, and it opens, and there are two things where there was one. That is it. It does not get used up. It does not get tired. It does it six hundred thousand times a second, and it has done it eleven times while you were wondering whether it could. Without it the same thing would happen anyway, all by itself, in about two thousand years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e3a14f85b9e3f4d8986a7409e11dce8, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e55420154111df6bcc42c25b6985202, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b241ce1f1184c38d69d8a15a76aa953, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 23502200
+    RestlessExitVolume: 23499000
+    FrenzyEnterVolume: 23563600
+    FrenzyExitVolume: 23554000

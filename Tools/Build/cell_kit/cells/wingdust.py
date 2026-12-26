@@ -14,7 +14,7 @@ KEY = "wingdust"
 SEED = 1665
 NAME = "Wing Dust"
 DESCRIPTION = "The dust on a butterfly's wing, close enough to fly under. Every grain is a ribbed scale, laid in rows like shingles. Run the street beneath one row, come up between two scales, and follow the loose ones the last touch knocked away."
-PARTS = {"nucleus": "Gyroid", "membrane": "Lace", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Lace", "cytoplasm": ("Meadow", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a butterfly, one cell of its wing to each scale, grown flat and left behind empty",
     "today": "the world lays the scales; a scale that is broken stays broken",

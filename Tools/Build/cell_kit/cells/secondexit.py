@@ -300,7 +300,7 @@ SHOTS = {
     "under": look(W.unit(SPOTS[0] + SPOTS[JOIN[2][0]] * 0.4) * 575, SPOTS[2] * 690, 108, Y),
     "far": look(eye(3.6, 1000, -500), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Honeycomb", "cytoplasm": ("Ring", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Swings", "membrane": "Honeycomb", "cytoplasm": ("Ring", "even"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

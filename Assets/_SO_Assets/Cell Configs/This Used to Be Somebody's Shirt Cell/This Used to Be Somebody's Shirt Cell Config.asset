@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Used to Be Somebody's Shirt Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Used to Be Somebody's Shirt
+  Description: The rag man brings everything. Shirts, sails, a tablecloth with gravy on. The girls cut off the buttons. Then the river turns the wheel, and the wheel lifts the hammers, and the hammers go bump on the rags all day and all night until there is no shirt left, and it is only a sort of porridge. He puts a sieve in the porridge and lifts it out and gives it a shake, one way and then the other, and it is a sheet of paper. Nobody has ever been able to say what the shake is. He has got a name in the sieve, made of wire, and if you hold the paper up to the window you can see it. Then it all goes upstairs to dry, hung over ropes, thousands and thousands. The first thing that anybody wrote on this one was, thank you for the shirt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6439350d845688bb1f438493afac93ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 131a544bcecf0e1a6a0696564a465a3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 68438200
+    RestlessExitVolume: 68435000
+    FrenzyEnterVolume: 68484600
+    FrenzyExitVolume: 68475000

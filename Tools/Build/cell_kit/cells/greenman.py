@@ -152,7 +152,7 @@ SHOTS = {
     "mouth": {"pos": (pt(-0.16, MOUTH - 0.10, 260)).tolist(), "target": pt(0.03, MOUTH + 0.05, -100).tolist(), "fov": 96},
     "behind": {"pos": (-G * 1010 + S * 360 + U * 160).tolist(), "target": (G * 300).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Spore", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Croziers", "membrane": "Fronds", "cytoplasm": ("Spore", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "FallFern", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "Haircap", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.8},

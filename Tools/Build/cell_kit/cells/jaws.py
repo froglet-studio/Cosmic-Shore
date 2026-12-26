@@ -14,7 +14,7 @@ KEY = "jaws"
 SEED = 31
 NAME = "Jaws"
 DESCRIPTION = "Twelve pairs of jaws hang open in a line, each bigger than the last. Thread them all without touching a tooth, because every tooth still stings."
-PARTS = {"nucleus": "DesertRose", "membrane": "Fangs", "cytoplasm": ("Splinter", "clumps"),
+PARTS = {"nucleus": "DesertRose", "membrane": "Fangs", "cytoplasm": ("Bone", "clumps"),
          "sky": "Elder"}
 ORIGIN = {
     "maker": "twelve hunters that swam in line, each after the smaller one ahead, and lost their crystals there",

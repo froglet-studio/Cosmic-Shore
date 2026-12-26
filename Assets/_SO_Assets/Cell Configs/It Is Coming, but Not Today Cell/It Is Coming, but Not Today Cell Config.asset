@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming, but Not Today Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming, but Not Today
+  Description: The salt was at the bottom of an old sea. Then a good deal of rock came and sat on it, and salt does not like that, so it came up. It came up through three miles of rock like toothpaste, and out of the top, and now it is a mountain, and it is running down both sides. You cannot see it go. It does a yard in a year if there has been rain. It has got folds in it like a blanket that somebody has kicked off, red and white and green, and there are caves in the folds. The goats come up to lick it. There are two hundred goats, and they have licked a shelf right round the inside, just the height of a goat. The core is a very old lump of it that has been licked quite smooth. It is a bit sticky. It has asked if they would mind doing the back. They have started on the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a4bb29c63c1a0b244e677664fc24282, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15374da8921dfb3d3786edd26e2e5a76, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 317437200
+    RestlessExitVolume: 317434000
+    FrenzyEnterVolume: 317574600
+    FrenzyExitVolume: 317565000

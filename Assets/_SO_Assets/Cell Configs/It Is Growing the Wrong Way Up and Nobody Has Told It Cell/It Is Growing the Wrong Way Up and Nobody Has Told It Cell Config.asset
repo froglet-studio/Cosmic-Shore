@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Growing the Wrong Way Up and Nobody Has Told It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Growing the Wrong Way Up and Nobody Has Told It
+  Description: You drop in a crystal. It sits there. Then it puts on a coat, and it swells up inside the coat, and the coat splits at the top and a bit gets out, and that puts on a coat. By teatime it is a foot high. It has got branches. It has got a sort of a bud. There is a blue one and a green one, and one that has got its elbow against the glass. It is not alive. It has never been alive. It leans to the light, or you would swear it did. Do not knock the table.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1a0281aba8c053129bf67cfce1cb566, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1530fe93a606b02e7b337a1f4cbff97b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 50659200
+    RestlessExitVolume: 50656000
+    FrenzyEnterVolume: 50706600
+    FrenzyExitVolume: 50697000

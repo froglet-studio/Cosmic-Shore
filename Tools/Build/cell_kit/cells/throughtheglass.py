@@ -268,7 +268,7 @@ SHOTS = {
     "diver": front(DIVER, 0.0, 720, 380, 640, 0),
     "paw": look(AXIS * 700 + CAT * 420 - _s * 330, AXIS * 860),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Bubbles", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Koi", "cytoplasm": ("Bubbles", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

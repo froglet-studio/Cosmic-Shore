@@ -193,7 +193,7 @@ SHOTS = {
     "below": seen(12, 0.05, 0.1, -170, 20, -110, 92),
     "lead": seen(30, 0.2, 0.0, -230, 25, 20, 90),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Snowflake", "layers"), "sky": "Aurora"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Krill", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "FrostFlower", "element": "Space", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 1.0},
     {"species": "CottonGrass", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.0},

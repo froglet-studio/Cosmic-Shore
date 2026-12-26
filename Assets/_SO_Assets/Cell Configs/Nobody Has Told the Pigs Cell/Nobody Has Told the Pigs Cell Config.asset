@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Told the Pigs Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Told the Pigs
+  Description: This is how you take a castle. You start a long way back, behind a hedge, and you dig. When you are under the corner tower you stop, and you put in a lot of wood to hold it up, and you tiptoe, because there are people upstairs. They know. They have put a bowl of water on the floor, and they sit and look at it all night to see if it shakes. Then you need something that burns really hot. The king has written a letter about it. It is a real letter. Send us, it says, with all speed, by day and by night, forty of the fattest pigs, the sort that are no good for eating. So here they are. They have come sixty miles. They have been given apples, and scratched behind the ears, and they think that it is a holiday. The core is the fattest of them all. She has looked at the wood. She has looked at the man with the torch. She has looked at all the others, and she has gone round behind a post, where nobody is watching, and she has started on a tunnel of her own.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: baeb33f572fcd2853433dc60cdfe41fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39341178478c43e51e98bf392739b213, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 27200
+    FrenzyExit: 26600
+    RestlessEnterVolume: 274386200
+    RestlessExitVolume: 274383000
+    FrenzyEnterVolume: 274438600
+    FrenzyExitVolume: 274429000

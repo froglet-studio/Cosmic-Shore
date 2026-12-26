@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Smell of Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Smell of Cow
+  Description: It is a large bird with a face like a surprise, and it lives on leaves, and it keeps them in the front of itself until they have gone off. That takes most of the day. It is not much good at flying because of all the leaves. Its children have claws on their wings. If anything comes they drop straight into the river, and swim, and when it has gone they climb all the way back up, hand over hand. Come in under the wing, past the core, and up through the crest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80ac1735b8555f59ecd2f2f049cb3d2f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbdf58b88a448ecc95fee04fddfbe920, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 40639200
+    RestlessExitVolume: 40636000
+    FrenzyEnterVolume: 40689600
+    FrenzyExitVolume: 40680000

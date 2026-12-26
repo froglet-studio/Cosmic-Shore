@@ -139,7 +139,7 @@ SHOTS = {
     "other": eye(-W.unit(_p * [1, 0.1, 1]) * 1110, [0, 0, 0], 112),
     "above": eye(UP * 1060 + _s * 260, [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Bolt", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Ivy", "cytoplasm": ("Bolt", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

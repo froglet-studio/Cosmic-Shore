@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Ever Been to the Other Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Ever Been to the Other Side
+  Description: It is a piece of road with a railing. You drive on to it and it goes. It has got one chain, and the chain is on the bottom of the river, and it comes up at the front and goes round a wheel and goes down again at the back, and that is all there is to it. It cannot get lost. He has been across four hundred thousand times, and that is five times round the world, and he has never seen the bend. He would quite like to. There are two ducks who go every morning and come back at four. There is a bell on that side. If you ring it he comes, and if it is dark he comes in his pyjamas. They want to build a bridge. They have wanted to build a bridge since his grandfather. The chain is longer every year, and he takes out a link and gives it to somebody getting married.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ceb83eff73ccf14b5e3e889d77e1d78, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a6041e71860b8cae4e7cedad8b9c026, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 54999200
+    RestlessExitVolume: 54996000
+    FrenzyEnterVolume: 55046600
+    FrenzyExitVolume: 55037000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Only Say Two Things and It Said All of This Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Only Say Two Things and It Said All of This
+  Description: There is a road with a gap in it. Right round the gap, not touching, there is a collar. Put a little charge on the collar and the gap closes up and they all run across, and take it off and it opens and nobody can. That is on, and that is off. There are thousands of millions of them on a thing the size of a stamp, and the wall is so thin that now and then one of the runners is simply on the other side without having gone through. It does this thousands of millions of times a second, mostly while it waits for you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bcbf0242aca9496d9606317a5adc69e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9529d63084102001a8ca27b9e11b75a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 70876200
+    RestlessExitVolume: 70873000
+    FrenzyEnterVolume: 70922600
+    FrenzyExitVolume: 70913000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All One Piece Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All One Piece
+  Description: There is half a mile of thread in this, and there is only one end. The caterpillar has made it out of its own spit, by standing in the middle and moving its head from side to side in an eight, about once a second, for three days. When it gets to the end of the thread it will be shut in, and that is the idea. The core is in there with it. Get in at the gap while there is one, and follow the caterpillar round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2256e65ba5bf6913d92406cb3167ce1d, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a6ff8c1dde1a7748ffe6e1238e0ae68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b810a9cb9758b1f773528389ff45229, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 50884200
+    RestlessExitVolume: 50881000
+    FrenzyEnterVolume: 50932600
+    FrenzyExitVolume: 50923000

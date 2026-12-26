@@ -200,7 +200,7 @@ SHOTS = {
     "clip": eye(CLIPS[0] * 560, CLIPS[0] * 890, line(CLIPS[0], 0.0), 84),
     "pencil": eye(PENCILS[0] * 520, PENCILS[0] * 800, line(PENCILS[0], 1.0), 94),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Pockets", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "GhostBells", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},
     {"species": "StarMoss", "element": "Space", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

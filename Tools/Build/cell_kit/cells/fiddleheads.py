@@ -175,7 +175,7 @@ SHOTS = {
 }
 _a, _b = seam(0.045) * R0, seam(0.075) * R0
 SHOTS["root"] = {"pos": [float(x) for x in _a], "target": [float(x) for x in _b], "fov": 88}
-PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Spore", "streams"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Croziers", "membrane": "Tendrils", "cytoplasm": ("Understorey", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.6},
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 18, "sites": W.BASKET, "scale": 4.6},

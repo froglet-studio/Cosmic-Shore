@@ -311,7 +311,7 @@ SHOTS = {
     "train": spot(-0.20, 1.30, 120, 0.02, 1.95, 30),
     "stack": spot(0.86, 5.3, 330, 1.50, 5.3, 60),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Grain", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Salt", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Barley", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

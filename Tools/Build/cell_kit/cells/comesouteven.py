@@ -172,7 +172,7 @@ SHOTS = {
     "table": look(at(2.7, 640, 0.42), at(3.1, 520, 0.2), 98, at(3.0, 1, 0.2)),
     "between": look(at(4.2, 780, -0.4), at(3.4, 760, 0.1), 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Clockwork", "cytoplasm": ("Grain", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Grain", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

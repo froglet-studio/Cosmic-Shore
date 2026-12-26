@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Loses a Minute in the Autumn Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Loses a Minute in the Autumn
+  Description: He could not keep a plant alive. He had tried. He had tried with a fern and he had tried with a cactus. And so he made one. And it took him forty years, and he did it properly, it has got roots, and they are springs. And every leaf is a wheel, and every wheel is turning the next one, and it goes all the way round, and the last one is turning the first one. And it is right, twice a day, about being a tree. And in the spring it goes tick. And in the autumn the leaves come off one at a time, on the hour, and he goes round with a little tin. And there is a bird in it that he did not make. And she has built a nest, in the works, and it has stopped the whole of March. And he has not said anything. He has made it a very small hat. Fly in through the gap in the wheels, round the light, along between the teeth, and out down the key. Somebody give it six turns. Not seven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2190dbc364a40f3da619e3a7e569b205, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07b08d74c01e8b059f29b3e3cc3a3e72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 23810200
+    RestlessExitVolume: 23807000
+    FrenzyEnterVolume: 23856600
+    FrenzyExitVolume: 23847000

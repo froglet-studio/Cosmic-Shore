@@ -217,7 +217,7 @@ SHOTS = {
     "book": front(BOOKS[3], 3.93, 700, 330, 500, 0),
     "heavens": front(MODELS[2], 1.83, 800, 390, 860, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bismuth", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.3},
     {"species": "DevilsFingers", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.0},

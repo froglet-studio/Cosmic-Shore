@@ -129,7 +129,7 @@ SHOTS = {
     "ribbon": eye(at(0.4, 960, 260), at(1.5, 560, 0), 104),
     "under": eye([120, 560, 1010], [0, -20, 0], 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Mudflat", "cytoplasm": ("Confetti", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Shattered", "membrane": "Zellige", "cytoplasm": ("Confetti", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "DesertRose", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Iris", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

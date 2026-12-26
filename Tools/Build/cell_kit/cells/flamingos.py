@@ -16,7 +16,7 @@ KEY = "flamingos"
 SEED = 359
 NAME = "Bill to Bill"
 DESCRIPTION = "Two flamingos stand face to face, and their necks close round the core. Fly the whole curve from one breast to the other, slip out where the bills nearly touch, and skim the water where their rings meet."
-PARTS = {"nucleus": "Bud", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Bud", "membrane": "Plumage", "cytoplasm": ("Krill", "streams"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "two living flamingos in the middle of a dance that a thousand others are also doing",
     "today": "two creatures of a kind meet and nothing comes of it to look at",

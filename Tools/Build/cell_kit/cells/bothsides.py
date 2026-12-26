@@ -168,7 +168,7 @@ SHOTS = {
     "foam": eye(at(900, 60, 600), at(120, -260, 0), 104),
     "back": eye(at(120, 360, -1040), at(0, -80, 0), 108),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Canopy", "cytoplasm": ("Gull", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Zellige", "cytoplasm": ("Gull", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "TubeSponge", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PixieCup", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},

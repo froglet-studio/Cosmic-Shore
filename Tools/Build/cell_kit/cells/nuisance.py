@@ -120,7 +120,7 @@ SHOTS = {
     "towers": eye(SIDE * 1120 - OPEN * 60 + UP * 160, -OPEN * 900 + UP * 260 + SIDE * 420, 100),
     "back": eye(-OPEN * 1130 + UP * 240 - SIDE * 160, SIDE * 760 + UP * 60, 108),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Scales", "cytoplasm": ("Petal", "layers"), "sky": "Marbling"}
+PARTS = {"nucleus": "Shields", "membrane": "Scales", "cytoplasm": ("Petal", "layers"), "sky": "Marbling"}
 FLORA = [
     {"species": "MermaidCup", "element": "Mass", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Peacock", "element": "Time", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},

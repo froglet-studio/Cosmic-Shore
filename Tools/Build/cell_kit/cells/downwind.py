@@ -174,7 +174,7 @@ SHOTS = {
     "scent": eye(UP * 800 + EY * 500, UP * 500 - EY * 620, 100),
     "side": eye(stem(-1, 0.5) - EY * 560 + EX * 220, stem(-1, 0.56), 96),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Pinwheels", "cytoplasm": ("Dust", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Moths", "membrane": "Pinwheels", "cytoplasm": ("Meadow", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

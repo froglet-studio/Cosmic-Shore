@@ -212,7 +212,7 @@ SHOTS = {
     "needle": {"pos": P(1010, 330, -220).tolist(), "target": P(40, 0, 60).tolist(), "fov": 116},
     "tip": {"pos": P(-880, 430, -560).tolist(), "target": P(0, 0, 0).tolist(), "fov": 114},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Lace", "cytoplasm": ("Petal", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Windings", "membrane": "Lace", "cytoplasm": ("Sprig", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -213,7 +213,7 @@ SHOTS = {
     "him": {"pos": P(-230, 640, 860).tolist(), "target": P(150, 330, 0).tolist(), "fov": 108},
     "lid": {"pos": P(-880, 60, 700).tolist(), "target": P(0, 80, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Tendrils", "cytoplasm": ("Spore", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Tendrils", "cytoplasm": ("Sprig", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

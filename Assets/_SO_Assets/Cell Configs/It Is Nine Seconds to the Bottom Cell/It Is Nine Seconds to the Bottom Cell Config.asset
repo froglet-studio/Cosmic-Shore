@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Nine Seconds to the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Nine Seconds to the Bottom
+  Description: It goes down so far that it has got its own fog. The parrots live in the wall, a long way down, and there are thirty thousand of them, and every morning they all have to get out by the same hole. You cannot fly straight up. It is too steep. So they go round, and round, and round, and it takes them twenty minutes, and they shout the whole way. In the evening they do not bother with any of that. They come over the edge and shut their wings and drop. Some people came to see it and they thought that it looked like fun. They have brought their own wings, in a bag. One of them has jumped, and he has just remembered that there were two strings and that it does matter which. The core is a parrot who has not left yet. She has had a look over the side. She thinks that somebody ought to stay behind and mind the eggs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d94cb1ce140deda972d10d97dbe48069, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6e3bb48ee736fd6630b3b77618fe0d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 202569200
+    RestlessExitVolume: 202566000
+    FrenzyEnterVolume: 202672600
+    FrenzyExitVolume: 202663000

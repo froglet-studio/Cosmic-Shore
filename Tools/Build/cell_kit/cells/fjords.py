@@ -207,7 +207,7 @@ SHOTS = {
     "bend": road(0.80, 60, 16, 110, 90),
     "tops": road(0.30, 560, 30, 330),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Krill", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
     {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},

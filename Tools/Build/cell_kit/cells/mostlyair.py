@@ -172,7 +172,7 @@ SHOTS = {
     "round": look(W.unit(STICKS[8] + STICKS[9] * 0.6) * 640, STICKS[10] * 760, 96, STICKS[9]),
     "drum": look(X * 860 + Y * 190, Z * 200, 92),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Salt", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Blowball", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

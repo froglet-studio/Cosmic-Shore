@@ -222,7 +222,7 @@ SHOTS = {
     "inside": eye(LAST + MOUTH * BIG * 0.72, HOUSE[-2][0], 104, AX),
     "lodgers": eye(W.unit(-AHEAD * 0.9 + AX * 0.35 + W.unit(LAST) * 0.9) * 1150, HOUSE[-2][0] * 0.8, 98, W.unit(LAST)),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Ammonites", "cytoplasm": ("Spore", "layers"), "sky": "Trench"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Ammonites", "cytoplasm": ("Diatom", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

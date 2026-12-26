@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not That One's Fault Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not That One's Fault
+  Description: Let sand run out of your hand and it makes a heap. The heap gets steeper, and then it is as steep as it is ever going to be, and it stays like that. After that nobody can say. The next grain may just sit there. It may move two others. It may bring down one whole side. They tried it for years with a balance and a very slow drip. There are a lot of little slides, and not many big ones, and there is no such thing as the usual size. Hills do it, and forests on fire, and the price of wheat. It is no good asking which grain it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d08eca43290985bc6169b8337ec134c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ab314af036ad17b121d767d256a6358, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 16979200
+    RestlessExitVolume: 16976000
+    FrenzyEnterVolume: 17026600
+    FrenzyExitVolume: 17017000

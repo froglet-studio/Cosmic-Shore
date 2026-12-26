@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One of Them Knew Somebody in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One of Them Knew Somebody in It
+  Description: He did it with an axe. He was all by himself, and it was him and the axe, and he said to the trees, I am most awfully sorry. And he fitted them together at the corners, like fingers. And there was not one nail. And there is a window with one pane, and there is a door you have to lift. And it is warm. Oh, it is warm. There is a kettle, and there is a sock, and there is something in a pot that has been in the pot since Sunday. And outside it is so cold that the wolves are standing on one leg. And the trees have come up. They come a bit nearer every night, he has noticed. And he used to think that it was to frighten him. And it is not that. They are looking at the walls. They knew that one. That one was ever so funny. Fly in at the door, round the light, up through the rafters, and out along the smoke. Stamp your feet. Shut the door, were you born in a barn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16fb2e46707c530377d68d815f8e923c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04970b72fe7c2f97e50db984ff2c71c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 92046200
+    RestlessExitVolume: 92043000
+    FrenzyEnterVolume: 92092600
+    FrenzyExitVolume: 92083000

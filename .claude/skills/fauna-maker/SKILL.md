@@ -405,6 +405,8 @@ seven at the first try and the eighth after it changed animals.
 - **A ruff, collar or bell is a cone round the axis, not a fan at each side.** `K.polar(r, a + pi * ((j + 0.5) / RAYS - 0.5), z)` for each half, webbed across the
   two seams (`Ray05` to `Ray10`, `Ray15` to `Ray00`): a full disc from in front, a blade from above.
 - **Redrawing a merged species keeps its prism count.** Fewer needs a person's yes (the performance rule).
+- **Reshaping a merged species moves the cells that hold it.** Their volume thresholds are worked out from its body, and CI does not check
+  them. `grep -l '"<Species>"' Tools/Build/cell_kit/cells/*.py`, then `cell.py write <those keys>` and commit the configs (Cinder, 2026-12-26: three of five cells).
 - **A flat fan of fingers opens about 65 degrees each way.** At 83 it was a starburst on a stalk.
 
 **Thirteen more** (seven old lab sketches redrawn, then `elephant`, `triceratops`, `ankylosaur`, `crane`, `stingray`, `starfish`; two fresh judges each, every one

@@ -16,7 +16,7 @@ KEY = "worldturtle"
 SEED = 41
 NAME = "World Turtle"
 DESCRIPTION = "A turtle carries the core inside its shell and a garden on its back. Drop through a well in the shell, circle the hidden hall below, and come out past its neck."
-PARTS = {"nucleus": "Basalt", "membrane": "Scales", "cytoplasm": ("Spore", "layers"),
+PARTS = {"nucleus": "Basalt", "membrane": "Ivy", "cytoplasm": ("Spore", "layers"),
          "sky": "Spiral"}
 ORIGIN = {
     "maker": "one living giant that grew its shell round the core and has carried it ever since",

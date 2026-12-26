@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looks Just Like Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looks Just Like Water
+  Description: There is a road, and a bank, and a place that does pancakes, and in between there is a pool of tar. It has been there for fifty thousand years. When it rains there is a bit of water on the top, with leaves on it, and it looks lovely. A mammoth thought so. She got one foot in. She made a great deal of noise about it, and a cat with very long teeth heard her, and thought, well, that one is not going anywhere. So the cat came in. Then some wolves heard the cat. That is how it went, over and over, for a very long time, and nobody ever got out to tell the others. There are four hundred wolves. Now there are people at the top with small brushes and big buckets. They have washed every wolf. They have also found a camel, two million beetles, a dragonfly and a traffic cone. The core is a bubble. It started from the bottom before there was a town, and it is still on its way up. It is going to go bloop. Everybody up there is going to look round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c61190f33a1f4cfbc401f65b10a372aa, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d7bf4d350d2a76f430f51941700ce6a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44a31ec3c2bc81c4272504c633095603, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 218117200
+    RestlessExitVolume: 218114000
+    FrenzyEnterVolume: 218172600
+    FrenzyExitVolume: 218163000

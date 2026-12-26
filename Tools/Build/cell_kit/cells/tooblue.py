@@ -170,7 +170,7 @@ SHOTS = {
     "scales": eye([-880, 40, -420], [0, 40, 0], 90),
     "below": eye([420, -820, -500], [0, -160, 0], 104),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Webs", "cytoplasm": ("Bee", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Pollen", "membrane": "Webs", "cytoplasm": ("Orchard", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
 ]

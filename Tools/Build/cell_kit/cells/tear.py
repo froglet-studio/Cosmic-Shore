@@ -182,7 +182,7 @@ SHOTS = {
     "outside": eye(-FRONT * 780 + _x * 780, -FRONT * 500 + _y * 160, 100),
     "gap": eye(FRONT * 690 + _y * 430 + _x * 120, -FRONT * 120 - _x * 260, 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Ammonites", "cytoplasm": ("Snowflake", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Druse", "membrane": "Ammonites", "cytoplasm": ("Salt", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "FrostFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

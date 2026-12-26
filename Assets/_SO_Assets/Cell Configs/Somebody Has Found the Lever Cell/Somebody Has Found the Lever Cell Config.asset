@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Found the Lever Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Found the Lever
+  Description: It was an ordinary tree. It had a very big top to it, and long, long bits hanging down, and somebody sat on one. And then somebody else sat on one. And a badger said, has this always been here, and it was a lever. And the tree said, hold tight please. And off it went. And it was lovely and slow, and you could wave to your mother. And then it was not slow. And now everybody is out at the side with their ears back, and there is a hedgehog that has let go of a sandwich, and the sandwich is keeping up. And your mother goes past. And your mother goes past. And your mother goes past. And there are fourteen chairs, and there are fifteen of them now, and nobody likes to say. Fly in between the chains, round the light, along with the chairs, and out when it lets you. Keep your arms in. Do not eat first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2f708315ffc59b39c1d19c9730f7d90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f96bddc1cf6f9842415b2dcd0164c10, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 28118200
+    RestlessExitVolume: 28115000
+    FrenzyEnterVolume: 28164600
+    FrenzyExitVolume: 28155000

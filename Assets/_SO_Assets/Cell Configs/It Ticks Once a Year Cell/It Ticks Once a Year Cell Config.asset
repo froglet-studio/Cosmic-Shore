@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Ticks Once a Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Ticks Once a Year
+  Description: They wanted to make a clock that would go for ten thousand years. So they needed somewhere quiet, and they hollowed out a mountain. It is as tall as a church. It ticks once a year. There is another hand that goes round once in a hundred years, and a cuckoo that comes out once in a thousand, and nobody who built it is ever going to see the cuckoo, and they built it a very good cuckoo. If you climb all of the stairs you can push the big wheel round, and it will ring the bells for you, and it will never ring them in the same order twice, not for the whole ten thousand years. If nobody comes, it does not mind. It keeps the time to itself, and it waits until somebody asks. The core is the face. It has got the stars on it, because there might not be any numbers by then. It says that it is still quite early.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a4a8d6a8568136b0e1130f81f7c6289d, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9fca6e51230b1ea4a2e56968bcd4a50e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1891781820774fab3f962987181e298f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 297930200
+    RestlessExitVolume: 297927000
+    FrenzyEnterVolume: 298067600
+    FrenzyExitVolume: 298058000

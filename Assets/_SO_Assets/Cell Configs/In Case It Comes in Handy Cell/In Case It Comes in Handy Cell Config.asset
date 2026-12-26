@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In Case It Comes in Handy Cell Config
+  m_EditorClassIdentifier:
+  CellName: In Case It Comes in Handy
+  Description: One of them has got a tube out and has pulled the other one up close. They are not related. They only met just now. It has a spare ring, written all the way round on both sides, and it is letting one side of it go down the tube, and each of them will write in the missing half, and then they will both have one. It says how to take a certain medicine to pieces. It cost a lot to find out. Everybody who did not know it is dead. And here it is giving it away, to anybody, in the time that it takes you to eat your lunch, and that one will give it to the next one. The doctor said to finish the packet. Did you finish the packet?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: efc139611f6890327d612d22edc455fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f957982326fdfc4f3bcc2f8db3671cd2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 18464200
+    RestlessExitVolume: 18461000
+    FrenzyEnterVolume: 18510600
+    FrenzyExitVolume: 18501000

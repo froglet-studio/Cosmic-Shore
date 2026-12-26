@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Mice Are in the Low Notes Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Mice Are in the Low Notes
+  Description: There are eleven thousand pipes. The littlest is the size of a pencil, and only dogs and one of the choirboys can hear it. The biggest is as tall as a house, and you do not hear that one at all, you just feel that something is about to happen. There is a family of mice in it. They like it in there. It is round, and it is out of the wind, except on Sundays. On Sundays the wind comes from underneath. So on Saturday night they get everything in, and put the little ones in the high notes where it only tickles. But today is a Thursday, and nobody has told them about the wedding. There is a boy round the back with his arms round the big wooden handle. The core is the wind. It is a great leather bag with folds in it, and it is full right up, and it has been told to wait for the bride. She is on the step. She is looking for her other shoe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc6cd01145c570dc299143e88445e73a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7737bcfcfaafaa86a2ee513ce9eb8709, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 278464200
+    RestlessExitVolume: 278461000
+    FrenzyEnterVolume: 278530600
+    FrenzyExitVolume: 278521000

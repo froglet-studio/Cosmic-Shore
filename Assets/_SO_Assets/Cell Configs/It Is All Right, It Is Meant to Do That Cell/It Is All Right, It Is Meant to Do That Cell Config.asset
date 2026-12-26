@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Right, It Is Meant to Do That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Right, It Is Meant to Do That
+  Description: They have come a quarter of a million miles and it is only the last sixty that are any trouble. You do not come in nose first. You come in with your back to it, like getting into a cold sea. The air cannot get out of the way and it piles up, and it is hotter than the outside of the sun, about as far off as the end of your bed. The shield is supposed to burn. That is the whole idea of it. For four minutes nobody can hear them. There are three of them, and one of them is holding a rock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dcfc56dcfc33c427e1bb9fa363768c5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22896989757da969aefd00c9097eb185, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 47268200
+    RestlessExitVolume: 47265000
+    FrenzyEnterVolume: 47316600
+    FrenzyExitVolume: 47307000

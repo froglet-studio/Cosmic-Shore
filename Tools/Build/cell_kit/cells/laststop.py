@@ -195,7 +195,7 @@ SHOTS = {
     "wheels": {"pos": P(1000, -480, -240).tolist(), "target": P(300, -380, 60).tolist(), "fov": 106},
     "cab": {"pos": P(-420, 160, -1050).tolist(), "target": P(20, 60, -300).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Rails", "cytoplasm": ("Leaf", "layers"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Rootball", "membrane": "Rails", "cytoplasm": ("Sprig", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FallFern", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},

@@ -157,7 +157,7 @@ SHOTS = {
     "above": eye(T * 940 + _o * 640, T * 300, 106),
     "under": eye(-T * 1010 - _o * 420, [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Pawprints", "cytoplasm": ("Pappus", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Linked", "membrane": "Pawprints", "cytoplasm": ("Pappus", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

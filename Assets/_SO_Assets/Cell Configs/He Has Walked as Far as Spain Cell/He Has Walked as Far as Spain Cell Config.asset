@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Walked as Far as Spain Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Walked as Far as Spain
+  Description: The castle is on the top of a hill, and the water is at the bottom of it. So there is a well as deep as the hill, and over the well there is a wheel, and in the wheel there is a donkey. He walks. The wheel goes round and the bucket comes up. Nobody has ever had to tell him to stop. He stops when he hears it bump. He has been doing it for twenty-one years, and somebody has worked out that he has walked as far as Spain. He was very interested to hear it. He has asked what it is like there, and if there are any thistles. When they drop a stone down the well you can say your whole name before it lands, and your address. The core is the donkey. He is looking at the carrot. It has been on the end of that stick since he was four, and he knows perfectly well about the stick. He just likes to have something to look at.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97e7afa4328c585160b83a05a6c46a8a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48e847f6b0f37fc61b4c898a436ab226, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ae3635ea647cf728085a26595ab2444, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 291523200
+    RestlessExitVolume: 291520000
+    FrenzyEnterVolume: 291582600
+    FrenzyExitVolume: 291573000

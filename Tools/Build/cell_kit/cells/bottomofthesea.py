@@ -132,7 +132,7 @@ SHOTS = {
     "in": eye(A * 700 + S * 330 + T * 200, -A * 600 + S * 420 + T * 260, 100),
     "side": eye(-A * 560 - S * 960 + UP * 330, A * 60, 108),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Scales", "cytoplasm": ("Snowflake", "layers"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Splash", "membrane": "Scales", "cytoplasm": ("Krill", "layers"), "sky": "Upwelling"}
 FLORA = [
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "TubeWorm", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

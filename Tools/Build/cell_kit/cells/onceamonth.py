@@ -213,7 +213,7 @@ SHOTS = {
     "claws": eye(-X * 520 + Z * 60 + UP * 260, -X * 420 - Z * 960 + UP * 40, UP, 112),
     "back": eye(-Z * 860 - X * 60 + UP * 160, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Burr", "clumps"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Fangs", "cytoplasm": ("Burr", "clumps"), "sky": "Moonrise"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

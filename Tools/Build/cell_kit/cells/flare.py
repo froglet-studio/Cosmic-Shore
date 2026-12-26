@@ -221,7 +221,7 @@ SHOTS = {
     "rope": {"pos": (W.unit([-1, -0.12, 0.45]) * 760).tolist(), "target": (W.unit([-0.8, -0.8, 0.1]) * 830).tolist(), "fov": 86, "up": W.unit([-1, -0.12, 0.45]).tolist()},
     "burst": {"pos": (W.unit([-1, -0.62, -1.5]) * 900).tolist(), "target": (W.unit([-1, -1, -0.8]) * 640).tolist(), "fov": 84, "up": W.unit([-1, -0.62, -1.5]).tolist()},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Pinwheels", "cytoplasm": ("Ash", "rays"), "sky": "Horizon"}
+PARTS = {"nucleus": "Linked", "membrane": "Pinwheels", "cytoplasm": ("Ash", "rays"), "sky": "Horizon"}
 FLORA = [
     {"species": "Anemone", "element": "Charge", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.3},
     {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 8, "sites": W.BASKET, "scale": 0.8},

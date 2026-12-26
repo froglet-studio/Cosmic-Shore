@@ -162,7 +162,7 @@ SHOTS = {
     "ring": eye(at(1.4, 890, -190), at(3.6, 770, 20), 92, at(2.6, 1)),
     "pole": eye([60, 1080, 40], [0, 600, 0], 98, [1, 0, 0]),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Ring", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Croziers", "membrane": "Fronds", "cytoplasm": ("Sprig", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Space", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.2},
     {"species": "Haircap", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 1.6},

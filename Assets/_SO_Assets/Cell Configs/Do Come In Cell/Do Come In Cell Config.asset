@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Come In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Come In
+  Description: An ant lion has dug a pit in dry sand, as steep as sand will stand, and is sitting at the bottom of it with its jaws open round the core. All of it is under the sand but the head. Fly round the rim, down the slope past the ant, who is not going up as fast as it is walking, and in between the jaws. It throws sand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7fd96d134dba49af9d4a5d39118d4a23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08b5a9c99e5c9a4bc710290a0ebd10e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 19633200
+    RestlessExitVolume: 19630000
+    FrenzyEnterVolume: 19683600
+    FrenzyExitVolume: 19674000

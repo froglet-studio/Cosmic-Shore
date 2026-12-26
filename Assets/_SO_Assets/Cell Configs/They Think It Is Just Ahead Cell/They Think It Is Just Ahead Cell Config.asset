@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think It Is Just Ahead Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think It Is Just Ahead
+  Description: You do not have to say go. You have to say stop. You have to say it for about a quarter of a mile. They are called Biscuit, and Admiral, and the Other Admiral, and Socks, and Mrs Pike, and they have all got one ear that does what it likes. And they can smell something. It is just ahead. It is dogs. It is ten dogs, and they are going the same way, and they are going at exactly the same speed, and they have got a sled, and it smells of the same sandwiches. And Biscuit is at the front, and he thinks, if we just go a tiny bit faster. And they have been going a tiny bit faster since last night. And the man at the back can see them now. He can see somebody's back, up ahead, in a hat. It is a nice hat. He has got one like that. Fly in over the sled, round the light, along above all their backs, and out past Biscuit. Do not tell them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c3aae8682f2c11f48501fed23314e87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3042449eecd7cfcb2dd1015ef767683, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 11502200
+    RestlessExitVolume: 11499000
+    FrenzyEnterVolume: 11548600
+    FrenzyExitVolume: 11539000

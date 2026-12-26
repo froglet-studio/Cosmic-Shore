@@ -121,7 +121,7 @@ SHOTS = {
     "under": {"pos": (D0 * 560 + O0 * 190).tolist(), "target": (D0 * 860 + O0 * 260).tolist(), "fov": 92},
     "wood": {"pos": (W.unit(D0 + O0 * 0.55) * 800).tolist(), "target": (D0 * 740).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "CottonGrass", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

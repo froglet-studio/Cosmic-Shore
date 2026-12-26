@@ -140,7 +140,7 @@ SHOTS = {
     "silk": {"pos": (out(1.0) * 760 + U * 800).tolist(), "target": (U * 860).tolist(), "fov": 100},
     "husk": {"pos": (out(2.0) * 960 + U * -560).tolist(), "target": (out(1.5) * 480 + U * -120).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Trellis", "cytoplasm": ("Dust", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Trellis", "cytoplasm": ("Dust", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},

@@ -147,7 +147,7 @@ SHOTS = {
     "channel": eye(A * 1010 + FRONT * 260, [0, 0, 0], 100, S),
     "page": eye([760, -420, 720], [-100, -200, 0], 104),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Wicker", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gears", "membrane": "Script", "cytoplasm": ("Ash", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "Calla", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Honesty", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

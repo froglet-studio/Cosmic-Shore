@@ -255,7 +255,7 @@ SHOTS = {
     "slope": look(eye(4.6, 700, 40), eye(5.3, 830, 130), 106, Y),
     "church": look(CHURCH * 760 + eye(0.0, 330, 0), CHURCH * 600, 100, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Snowflake", "even"), "sky": "Hush"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
