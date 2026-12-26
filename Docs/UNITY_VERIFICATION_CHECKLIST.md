@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Were All Having Their Tea**: Start in the boathouse, where the tea is still on the table, go out through the open doors and down the slip after the boat, then round to the far side to see who sent the rocket up
+2. **We Do It Again Every Year**: Fly between the two people who have nearly met in the middle, go under the bridge along the river, then follow the great rope that everybody is carrying
+3. **If You Can See It, It Has Broken**: Go down an aisle between the frames, climb up through the threads to one of the two great reels, then look for the one that has come loose
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken** (2026-12-25), three cells:
+
+- **They Were All Having Their Tea**: a lifeboat going down its slip, out of a house on tall legs and into a bad sea
+- **We Do It Again Every Year**: a rope bridge being made of grass by two villages, over a deep gap with a river in it
+- **If You Can See It, It Has Broken**: a silk mill, with thousands of bobbins below and a tent of threads above them
+
 **Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One** (2026-12-25), three cells:
 
 - **Hit It Until It Stops Leaking**: one enormous barrel round the core, being pulled into shape with a rope, with the fire lit inside it
