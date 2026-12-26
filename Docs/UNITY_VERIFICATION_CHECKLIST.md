@@ -151,6 +151,29 @@ prisms it pulls in; with none shielded nothing changes.
       52 to 100 did. At 60 fps and below the hole throws many out by itself (`Docs/BLACK_HOLE.md` §8), so this says little there.
 - [ ] The same hole in plain prisms looks exactly as before (they still destroy each other).
 
+### 🔴 Amoebius particle trails: no overrun at 256 points, ribbon ratio, lingering trails, speed and inherit fixes (`claude/amoebius-particle-trail-fixes`, 2026-12-22, Yash) — ENGINE BUILT, PARTICLE TESTS PASS (15, the 7 new ones fail on the old code), NOT PLAYED
+
+**What landed.** `Port/src/CosmicShore.Engine/Rendering/ParticleSystem.cs` (Amoebius only; Unity is untouched). A
+per-particle trail at its 256-point cap wrote one past the end of its buffer, which threw inside the system's step
+and froze that effect for the frame; it now drops its oldest point. Ribbons join only the particles `trails.ratio`
+picks (fx_BlueCrackle draws about one in five). With "Die with particles" off, a trail fades out after its particle
+dies. Colour and size by speed read the speed the particle really moves at. Inherit velocity only acts in world
+space. A pooled effect moved while inactive starts with no speed. Scrolling noise no longer jumps at each loop.
+Found in the review of #2920 and Codex's review of #2981. Seven new `ParticleSystemTests`.
+
+**Verify (Yash plays as Beautiful_B).**
+- [x] Engine tests: `dotnet test Port/tests/CosmicShore.Tests --filter ParticleSystemTests` passes (15 tests, 2026-12-22).
+- [ ] In Amoebius on bleeding-edge, signed in as Beautiful_B, fly the Stoat for at least two minutes in a match with
+  long-lived trails and the lens effects: no `IndexOutOfRangeException` from `ParticleSystem` in the log, and long
+  trails keep following their particles the whole time.
+- [ ] fx_BlueCrackle's ribbons look thinner than before (about one particle in five joins a ribbon), not missing.
+- [ ] An effect whose trails have "Die with particles" off: the trail stays and fades after its particle is gone,
+  instead of vanishing with it. The effect's object is not disabled or destroyed until the trail has faded.
+- [ ] A pooled effect (an impact or explosion) that reappears somewhere new does not streak or fly off on its
+  first frame.
+- [ ] A looping effect with scrolling noise moves smoothly across its loop point (no snap once a cycle).
+- [ ] Afterwards, check Froglet Analytics for Beautiful_B's session: no crash or error spike on the run.
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.
