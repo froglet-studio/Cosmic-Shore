@@ -264,7 +264,10 @@ def write(keys=None):
     """Author the library. `keys`: search again for these cells only and keep the others' starts."""
     old = read_library()
     rows, found = [], {}
+    others_waiting = cell.waiting.folders() if keys is not None else ()
     for m, layout in layouts():
+        if m.KEY in others_waiting and m.KEY not in keys:       # not in the library yet, so a search for it would be thrown away
+            continue
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
         found[m.KEY] = ring if ring and len(ring) == PILOTS else None
         rows.append((m, layout))
