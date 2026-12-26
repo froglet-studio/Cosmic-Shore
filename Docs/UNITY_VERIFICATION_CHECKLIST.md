@@ -1909,6 +1909,272 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 One Man Is Only There to Pour the Water and Every Day He Put a Few More Stones round It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One Man Is Only There to Pour the Water**: can you find the man with the small jug?
+2. **Every Day He Put a Few More Stones round It**: does the house look as if it is giving way?
+
+## 🔴 The Whole House Went Round after the Sun and He Only Meant to Paint the One Wall (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Whole House Went Round after the Sun**: do you see the house before you reach the sun?
+2. **He Only Meant to Paint the One Wall**: can you see the bird?
+
+## 🔴 They Grew a Hedge Right across India and The Whole Country Changed Sides on a Sunday (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Grew a Hedge Right across India**: can you see that it is a hedge?
+2. **The Whole Country Changed Sides on a Sunday**: can you see the H and the arrow?
+
+## 🔴 It Said the Same Thing Three Times and The Camels Had to Walk in Alphabetical Order (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Said the Same Thing Three Times**: can you see three different kinds of writing?
+2. **The Camels Had to Walk in Alphabetical Order**: can you read the letters on the flags?
+
+## 🔴 There Was Nobody on It at All and It Rained All June and So She Wrote a Monster (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Nobody on It at All**: does it feel like the inside of a ship?
+2. **It Rained All June and So She Wrote a Monster**: does the sun look dull and dusty?
+
+## 🔴 It Has Been Saying Its Prayers since 1560 and He Thought That It Was a Ship Firing Its Guns (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Been Saying Its Prayers since 1560**: is it clear that you are inside something that moves?
+2. **He Thought That It Was a Ship Firing Its Guns**: do the seven rings read as a sound going round?
+
+## 🔴 All of the Trees Were Lying Down and Pointing and The Bridge Was Dancing and There Was a Dog on It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **All of the Trees Were Lying Down and Pointing**: do all of the trees point away from the middle?
+2. **The Bridge Was Dancing and There Was a Dog on It**: does the road look as if it is twisting?
+
+## 🔴 The Ships Came Down the Hill and Nobody Had Felt Anything (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Ships Came Down the Hill**: do the ships look as if they are rowing in the air?
+2. **Nobody Had Felt Anything**: can you find the toad that got the ball?
+
+## 🔴 Nobody in the Hotel Noticed and There Was Something in the Walking Sticks (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody in the Hotel Noticed**: is it clear that the hotel stands on a screw?
+2. **There Was Something in the Walking Sticks**: can you see the eggs inside the sticks?
+
+## 🔴 He Had Not Built Anything Before and She Made One for Everybody Who Had Left (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Had Not Built Anything Before**: is the ball in the middle clearly made of wheels?
+2. **She Made One for Everybody Who Had Left**: can you see that the mouth is only half sewn?
+
+## 🔴 It Went On Working after They Had Switched It Off and Five Thousand People Bring Everybody's Lunch (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Went On Working after They Had Switched It Off**: do the two lights look like something that came on in the sun?
+2. **Five Thousand People Bring Everybody's Lunch**: does the middle read as lunch tins?
+
+## 🔴 The Postman Went Over the Roofs and They Took the Sand Out in Their Trousers (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Postman Went Over the Roofs**: does it feel like three hundred buildings holding each other up?
+2. **They Took the Sand Out in Their Trousers**: can you fly along the inside of the tunnel?
+
+## 🔴 You Could Only See It If You Could Fly and It Was All Written Down in Knots (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Could Only See It If You Could Fly**: can you tell what the drawings are?
+2. **It Was All Written Down in Knots**: do the knots read as knots?
+
+## 🔴 They Built It Straighter on the Way Up and Every Letter Has to Be Backwards (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Built It Straighter on the Way Up**: does the tower lean and bend while the string stays straight?
+2. **Every Letter Has to Be Backwards**: are the letters on the core backwards?
+
+## 🔴 It Had a Barber and a Cinema and It Was Getting Smaller and He Was There to Meet the Three O'Clock (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Had a Barber and a Cinema and It Was Getting Smaller**: do the ribs look like streets with a roof on?
+2. **He Was There to Meet the Three O'Clock**: does one ear look as if it has gone down?
+
+## 🔴 They Had Gone About It the Quick Way and The Road Is Warm in Winter (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Had Gone About It the Quick Way**: is it a beaver in goggles?
+2. **The Road Is Warm in Winter**: do the walls look as if the fire is spreading?
+
+## 🔴 Nobody Had Thought of Looking Further Down and The Next Note Is in August (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Had Thought of Looking Further Down**: is it the head that you know?
+2. **The Next Note Is in August**: can you find the bags of sand on the keys?
+
+## 🔴 The Whole Lake Went Down a Hole the Size of a Dinner Plate and There Was Honey Coming Out of the Light Switch (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Whole Lake Went Down a Hole the Size of a Dinner Plate**: does the lake look as if it is going round?
+2. **There Was Honey Coming Out of the Light Switch**: do you see that it is a light switch?
+
+## 🔴 He Had in Mind to Do Something Big and They Put the Head on the Wrong End (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Had in Mind to Do Something Big**: can you get inside a tower?
+2. **They Put the Head on the Wrong End**: can you see that the head is on the tail?
+
+## 🔴 The Last Person Who Could Speak It Was a Parrot and He Said That He Could Make It Rain, and Then He Could (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Last Person Who Could Speak It Was a Parrot**: do the shapes in the air look like words?
+2. **He Said That He Could Make It Rain, and Then He Could**: can you find the cow on the door?
+
+## 🔴 He Took Five Thousand of Them and They Were All of Snow and Somebody Had Brought a Ball (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Took Five Thousand of Them and They Were All of Snow**: are any two of them the same?
+2. **Somebody Had Brought a Ball**: can you see the laces on the ball from the way in?
+
+## 🔴 There Is a Ship under the Bank and An Elephant Went Across to See If It Would Hold (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is a Ship under the Bank**: can you find the prison, the church and the hotel?
+2. **An Elephant Went Across to See If It Would Hold**: do you see the ice or the elephant first?
+
+## 🔴 If You Speak Low the Whole Hill Hums and There Were Seven Slides and a Polar Bear (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **If You Speak Low the Whole Hill Hums**: do the rings look like a sound?
+2. **There Were Seven Slides and a Polar Bear**: can you find the person who has been on the high board for some time?
+
+## 🔴 He Did Not Like to Tell the Police and He Had Been a Giant for a Year (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Did Not Like to Tell the Police**: do you know which tower it is from the way in?
+2. **He Had Been a Giant for a Year**: can you find the man who has got an idea?
+
+## 🔴 They Had Been Bolted In from the Outside and They Had Worked It Out in Pounds (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Had Been Bolted In from the Outside**: can you name three of the fish without being told?
+2. **They Had Worked It Out in Pounds**: does the aeroplane look as though it has only just stopped?
+
+## 🔴 It Was Mostly Togo and Everybody Was on the Line, and So Was the Cow (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Mostly Togo**: does he look like a dog who is listening?
+2. **Everybody Was on the Line, and So Was the Cow**: can you find where she broke it?
+
+## 🔴 He Threw Fresh Cherries at Them and The Wallpaper Was a Door (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Threw Fresh Cherries at Them**: can you find the man who does the shopping?
+2. **The Wallpaper Was a Door**: do both sides of the door look as though they belong where they are?
+
+## 🔴 If You Poke One Here the Other One Jumps in America and Please Do Not Bump into the King (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **If You Poke One Here the Other One Jumps in America**: can you find the bowl with nobody in it?
+2. **Please Do Not Bump into the King**: does he look worried rather than cross?
+
+## 🔴 There Are Three in Case One Is Looking Out of the Window and Very Good Cameras and Nobody Has Been Back for Them (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Are Three in Case One Is Looking Out of the Window**: do they look as if they are working?
+2. **Very Good Cameras and Nobody Has Been Back for Them**: is the Earth the first thing that you see?
+
+## 🔴 He Had Only Gone In for Some Chairs and It Took the Church Two Days to Go Three Miles (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Had Only Gone In for Some Chairs**: do the stones read against the violet walls?
+2. **It Took the Church Two Days to Go Three Miles**: is there room to fly in at the window?
+
+## 🔴 They Would Not Pay for It So We Drove It In and Nobody Had Told Them about the Wrinkles (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Would Not Pay for It So We Drove It In**: can you tell the jeeps from the lorries?
+2. **Nobody Had Told Them about the Wrinkles**: is it funny at first sight?
+
+## 🔴 Twenty Eight Thousand of Them Went Overboard and The Bats Look after the Books (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Twenty Eight Thousand of Them Went Overboard**: is it a duck at first sight?
+2. **The Bats Look after the Books**: can you see that the bats are bats?
+
+## 🔴 They Bought All the Curtain Material in Three Towns and They Said That a Quarter of a Mile Was Plenty (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Bought All the Curtain Material in Three Towns**: is it clear how far down the ground is?
+2. **They Said That a Quarter of a Mile Was Plenty**: does the whale read from the way in?
+
+## 🔴 It Was Lighter Than the Others and Somebody Rang and We Were Out (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Lighter Than the Others**: can you read the numbers on the core?
+2. **Somebody Rang and We Were Out**: do the two fences read as a telescope?
+
+## 🔴 You Can Still Read the Walls If You Have Time and It Was Dry When They Made It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Can Still Read the Walls If You Have Time**: do the walls read as newspaper?
+2. **It Was Dry When They Made It**: does the light read as light?
+
+## 🔴 It Tasted of Cheese and Then It Was Lovely and I Must Have Gone the Wrong Way, He Said (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Tasted of Cheese and Then It Was Lovely**: can you tell at once that the core is a bottle?
+2. **I Must Have Gone the Wrong Way, He Said**: does the aeroplane read against the hills?
+
+## 🔴 One Long String Knows When the Sea Is Coming In and You May Look but There Is Nothing to Smell (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One Long String Knows When the Sea Is Coming In**: can you follow the string?
+2. **You May Look but There Is Nothing to Smell**: does the core read as a flower from every side?
+
+## 🔴 Every Half an Hour He Hits It on the Head and In Case We Need Them Later (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Every Half an Hour He Hits It on the Head**: do the two dragons read above the elephant?
+2. **In Case We Need Them Later**: is it clear that the core is a bean in a scarf?
+
 ## 🔴 He Would Only Do It When You Had Gone and The Pictures Are Good, Though (2026-12-25)
 
 Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
