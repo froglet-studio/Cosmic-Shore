@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Today Was a Very Little Longer Than Yesterday Cell Config
+  m_EditorClassIdentifier:
+  CellName: Today Was a Very Little Longer Than Yesterday
+  Description: It is not a very good top. It has a sea on it that slops about, and the moon has hold of the sea, and every time it goes round it rubs. It used to do it in twenty two hours. There are corals that wrote that down, a thin line for each day and a thick one for the year, and there are four hundred in a year. There is a man in Paris whose job it is. When it gets too far behind he puts one more second into the last minute of the year, and nobody ever does anything with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be11d78efdad7f19b0b1dd1f7f8de1d0, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44237e8e30a77e5af84d9635ef7528cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95ac2d8070ac72710209248758ad7c8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 16859200
+    RestlessExitVolume: 16856000
+    FrenzyEnterVolume: 16905600
+    FrenzyExitVolume: 16896000
