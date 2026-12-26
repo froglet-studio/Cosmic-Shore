@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On** (2026-12-25), three cells:
+
+- **Do Not Drop Anything**: A bowl of mesh in a hollow of the hills, and hung over the middle of it, on cables from three towers, a three-cornered bridge with a round room under it.
+- **It Goes In Empty**: Eight nets as big as houses along one shore, each hung from four bent poles on the end of a beam, with stones on ropes to balance it. Each one is a bit further down than the last.
+- **The Beams Are for Standing On**: A great mosque of mud, all buttresses, with three towers and rows of beams sticking out of it. People with baskets are running to it from the mud pits, and it is orange as far up as they have got with the mending.
+
 **It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden** (2026-12-25), three cells:
 
 - **It Heard Them Coming, Once**: Three round concrete dishes and one long curved wall on a beach, all looking out to sea. An aeroplane is coming to each dish, with the noise spreading out in front of it in arcs.

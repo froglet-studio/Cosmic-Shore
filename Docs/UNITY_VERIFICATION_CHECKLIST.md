@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Drop Anything**: Go down one of the cables to the bridge, drop past the round room into the bowl, and climb out over the edge between two towers.
+2. **It Goes In Empty**: Fly along the shore through the poles, over one net and under the next.
+3. **The Beams Are for Standing On**: Go along the wall between the beams and the people on them, then up round a tower to the egg on its point.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden". Never run in Unity. Toy Box, Cell Selector.
