@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hotter Than the Sun, Mind the Paint Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hotter Than the Sun, Mind the Paint
+  Description: The ring in the middle of this is ten times as hot as the middle of the sun, and it weighs less than a stamp. There is no pot that would hold it. So nothing holds it. It hangs in the air inside a cage of magnets, and every line in it goes round the long way and round the short way at once, so that no part of it is ever at the top for long. Fly along a line and you will see. You will come back to where you began, but not quite. The coils outside are colder than anywhere in space. Between the hottest thing for a very long way and the coldest there are two metres, and a man called Derek with a tin of white gloss. Now and then it gets a finger out. When it does it all stops, at once, and has to be started again. It was on for nearly a minute on Tuesday. Mind the paint.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 382cec4fa3cc3ff18bca191abc871ae2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7fb5c0878775077a72aa6e3654090fc7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 77458200
+    RestlessExitVolume: 77455000
+    FrenzyEnterVolume: 77506600
+    FrenzyExitVolume: 77497000
