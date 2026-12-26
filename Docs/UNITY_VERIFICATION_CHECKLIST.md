@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Yours Is the Third Drawer Up**: Go round the outside past the drawers that are open, over the feet, in through one of the gaps, and back round the inside past the man bringing the tea.
+2. **Has Everybody Washed Their Feet**: Fly over the rim and round among the dancers, out again and under the tub between its legs, past the pipe, and down the hill along the rows of vines.
+3. **It Is Only Raining on Number Six**: Fly in low past the numbers to table six, up through the rain round the umbrella and into the cloud, and come out over all the people who are pretending not to look.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes". Never run in Unity. Toy Box, Cell Selector.

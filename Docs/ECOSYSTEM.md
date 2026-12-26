@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six** (2026-12-25), three cells:
+
+- **Yours Is the Third Drawer Up**: A hotel that is one very large chest of drawers, bent round until the ends met. Every room is a drawer. You get in, and somebody pushes you shut. It is quite comfortable, but it is best not to sneeze, or everybody has to say bless you. The feet are other guests.
+- **Has Everybody Washed Their Feet**: They have picked all of it. It is in the big tub on legs, and nine people are walking about on it, singing a song with forty verses. The juice comes out of a pipe at the bottom, where there are people with buckets. You will have had some.
+- **It Is Only Raining on Number Six**: There are fifteen tables in this restaurant and it is raining on one of them. The cloud came in with a party of four, and they went, and it did not. The waiter is holding an umbrella and has said that he is very sorry, and that it does seem to like fish.
+
 **Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes** (2026-12-25), three cells:
 
 - **Has This Got a Second Floor**: Fifty moving stairs in the air, some going up and some coming down, and everybody on them holding on to the rail. Most of them get to a floor. A floor is about as big as a table. One of them does not get to anything, and there is a man at the top of it, looking.
