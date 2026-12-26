@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Could Go at Any Moment Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Could Go at Any Moment
+  Description: It is not using its legs to jump. It is far too slow for that. It has bent them up and locked them, and it has been stretching a spring inside each knee for the last half a second, and all it has to do now is let go. It has not looked to see where it will come down. The core is going with it, and has not been told. Come in under the feelers, over the head, round the core between the two knees, down one shin past the spikes, and out along the grass before it decides.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8aaeaf56f32a2a35435b3fc2f3f5c391, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa38973f97ba01c6c63a0a9e91fd591c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 55634200
+    RestlessExitVolume: 55631000
+    FrenzyEnterVolume: 55683600
+    FrenzyExitVolume: 55674000
