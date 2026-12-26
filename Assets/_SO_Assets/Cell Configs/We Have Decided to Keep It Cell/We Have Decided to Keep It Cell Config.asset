@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Have Decided to Keep It Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Have Decided to Keep It
+  Description: It came up behind the sofa. It was about so big, and it had two leaves on, and she said, oh, leave it. And they went on holiday. And now it is in the front room, and the back bedroom, and the back bedroom of the people upstairs, who turned out to be them. The bath has got a branch in it. The bath has got him in it as well, and they have come to an arrangement. You cannot shut the landing. You cannot find the landing. In the autumn you do the stairs with a rake. And a man came round from the council with a form, and there was a box for loft, and a box for conservatory, and he stood and looked up for a long time, and he put his pen away, and he said, is that a woodpecker. Fly in at the front, there is no front, round the light, up past the bath, and out through the roof with the rest of it. Wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8bd8ad3ee0d670964f634f5e9a20a2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 626f6822fde1ad1d6f2cfa9d27a82700, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 47124200
+    RestlessExitVolume: 47121000
+    FrenzyEnterVolume: 47170600
+    FrenzyExitVolume: 47161000

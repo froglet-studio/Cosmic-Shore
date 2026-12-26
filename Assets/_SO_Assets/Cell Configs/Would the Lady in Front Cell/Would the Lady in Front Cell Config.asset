@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would the Lady in Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would the Lady in Front
+  Description: She said that she wanted something for the brim. Just a bit of green. And the man in the shop said, had she thought about a wood. It is a very good hat. It has got a great many trees on it and a pair of deer, and it wants doing with a rake. It comes off sideways. It went to the wedding in its own car. And now it is at the pictures, and the picture has started, and somebody behind has said would the lady in front mind, and she would not mind at all, she has not heard, there is a cuckoo up there. She thinks that it is a lovely picture. It has got a lot of birds in it. Fly in through the net, round the light, out over the ribbon and between the trees, and round under the brim where it is quiet. They can see a bit of it now. They can see a bit of the top. It has got a hat in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0a058cf01a134a3f3cd94dab627a67ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2b5e8bb82b7e740cc54763e4fa24258, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 31660200
+    RestlessExitVolume: 31657000
+    FrenzyEnterVolume: 31707600
+    FrenzyExitVolume: 31698000

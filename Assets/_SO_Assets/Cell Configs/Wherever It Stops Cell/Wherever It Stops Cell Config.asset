@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wherever It Stops Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wherever It Stops
+  Description: You shut your eyes, and you spin it, and you put your finger down, and that is it, you have to go there. That is the rule. You cannot have another go. She has had the sea eleven times. She has had the same bit of sea twice. He got a place with a volcano, and he has started learning the word for hello. And it goes round, and it ticks where it is bent, and you can feel all of it going by under the end of your finger, it is smooth, and it is smooth, and it is trees. It is all trees. She can feel them bending over. And there is somebody down there in a clearing with a cup of tea who has just looked up. Fly in through the sea, round the light, up under the biggest wood, and out over the top, and mind the finger. Not yet. Do not look. Now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcf0131ad50fd584c965ff422762674a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ac8219666b5d2d3a5b2b08db5e071c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 21740200
+    RestlessExitVolume: 21737000
+    FrenzyEnterVolume: 21786600
+    FrenzyExitVolume: 21777000

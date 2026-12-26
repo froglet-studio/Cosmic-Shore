@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Going to Tidy It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Going to Tidy It Up
+  Description: It was a hedge. It was a perfectly good hedge. And there was a bit that stuck out on the left, so he had it off, and then there was a bit that stuck out on the right. And you have to stand back, with a hedge, you have to get down and go right back to the shed and put your head on one side. And from the shed it had got a bit of a handle. He did not mean it to have a handle. But you cannot have a handle and no spout. And they have been coming out from the village to look at it, and there is a lady who wants one, and he has said to every single one of them, yes, it is a teapot, it was always going to be a teapot. It was going to be a hedge. Fly in at the front where he went too far, round the light, up under the lid, and out by the spout. He is just going to do that one bit there. He is just going to even it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f86fd1a6024a7cc4e5e6ebddfc607b7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3ff7006b43948a2bfa9da3de5922851, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 32997200
+    RestlessExitVolume: 32994000
+    FrenzyEnterVolume: 33043600
+    FrenzyExitVolume: 33034000

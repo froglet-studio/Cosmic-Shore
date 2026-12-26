@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Quick, Be a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Quick, Be a Tree
+  Description: Do not cough. It is not a tree. It is starlings. They saw you coming, and there was nowhere to sit, and one of them said, quick, be a tree. So that is what they did. There is a lot of them, so it is a good one. It has got roots. It has got a hole for an owl. They have been doing it since ten to four and their feet hurt, because they have not got them on anything. And it would have been perfectly all right, only one of them on the end thinks that you have got crisps. Fly in under the lowest leaves, only they are not leaves, and round the light, up through the middle of it with your elbows in, and out with the ones who are leaving. And do not look back. There will not be anything there, and it is a horrible feeling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d8239947d7905ad61b7a893ad857da4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19e2eccfa655c320b032fd475e7e2331, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 12338200
+    RestlessExitVolume: 12335000
+    FrenzyEnterVolume: 12384600
+    FrenzyExitVolume: 12375000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Here Comes the Aeroplane Cell Config
+  m_EditorClassIdentifier:
+  CellName: Here Comes the Aeroplane
+  Description: He will not eat it because it is a tree. And she said, it is not a tree, it is broccoli. And he said, look. And she looked. She got her glasses. There is a bench. There are some people having a walk. There is a sign up about dogs. And she has been giving him that twice a week since he had teeth. But she had said it now, she had said you are not getting down until it is finished, and you cannot go back on that, so she did the only thing that you can do. She said, here comes the aeroplane. And all of the people in the wood looked up. Fly in at the bite, round the light, up between the bobbles, and out along the fork. Just the one mouthful. Just the one, for Grandad. And then a yoghurt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5058dcf24331e3c93cff752407858035, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6e85ca0e7fa86ea003ec14082849e51, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 9387200
+    RestlessExitVolume: 9384000
+    FrenzyEnterVolume: 9433600
+    FrenzyExitVolume: 9424000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Raining Under Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Raining Under Here
+  Description: He went under it to keep dry. Anybody would. It was the only cloud in the sky, and it was green, and it had a handle. And he got in under the edge, and he shook himself, and it started. It has been coming down ever since. He can see out. There are people out there having a cricket match. There is somebody with an ice cream. And he could go, he could just walk out, it is only over there, it is about as far as a bus. But he would get wet. So he is sitting in the bend of the handle with his own umbrella up, and it is going pat, pat, on that, and he has got a cheese sandwich, and it is quite nice, really. It is a different sort of dry. Fly in where the drips are, round the light, up the wound up trunks to where it all folds in, and out down one of the ribs to the point. It says on the handle, please return to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66d29313bebdefecfb03a996c1460c68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e49a2723d21b8ef3908f7b774fe1cab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 20198200
+    RestlessExitVolume: 20195000
+    FrenzyEnterVolume: 20244600
+    FrenzyExitVolume: 20235000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lift Your Feet Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lift Your Feet Up
+  Description: She does it on a Friday. She does the stairs and then she does the wood. She says, lift your feet up, and you lift your feet up, and it all goes past underneath, the trees and the bracken and a man called Colin. And you say, I was looking at that. And she says, you can look at it in the pan. It gets everywhere, wood. You think that you have got it all, and you move the sofa, and there is a copse. And there is always that one last line of it, on the edge of the pan, that will not go in. You go back a bit. You do it again. There is still a line. It is a smaller line. It is eleven saplings. In the end you just look round, and you do it with your foot. Fly in over the edge of it, round the light, over the top of the heap, and out before the brush. Colin is all right. He has gone in the green bin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00e36d0e6c6a3fb82ed6e94a5d4f4e14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d34a922510ae16e950b24a1ddb6ca24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 26463200
+    RestlessExitVolume: 26460000
+    FrenzyEnterVolume: 26509600
+    FrenzyExitVolume: 26500000
