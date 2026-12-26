@@ -3560,6 +3560,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 66e90e3ad21e85832043fc06e53d20f8, type: 2}
     - {fileID: 11400000, guid: f8d6f1354b910f0e4f7956e85d727eed, type: 2}
     - {fileID: 11400000, guid: 420b027a79716339ea3057a3c8de993a, type: 2}
+  - Name: SeaPalm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 05e2d6db2d92297a8ea4df7322f7504d, type: 2}
+    - {fileID: 11400000, guid: 503698d7c06ea6c92bdc5016025582a8, type: 2}
+    - {fileID: 11400000, guid: cec33118371f264116bd5633cc3feab7, type: 2}
+    - {fileID: 11400000, guid: adeb27b1dde8198b42f4c91c278977f3, type: 2}
+  - Name: Physalis
+    ElementConfigs:
+    - {fileID: 11400000, guid: 119b8934b0bdef472505c565e13595b3, type: 2}
+    - {fileID: 11400000, guid: 64e7a96374d2dbb640ece521079738f0, type: 2}
+    - {fileID: 11400000, guid: 7348fe97a6ec88e8ac7b06885cabdf3f, type: 2}
+    - {fileID: 11400000, guid: 35878af656121860f0a9a4c9037bbf9d, type: 2}
+  - Name: OldManCactus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7fbaad199924fd64ed6c75e380a13ed1, type: 2}
+    - {fileID: 11400000, guid: c5e502125c52c0168567f11f83d89d84, type: 2}
+    - {fileID: 11400000, guid: c5bb3bd3323100261db5fbf14392df54, type: 2}
+    - {fileID: 11400000, guid: 5faa1bdc45447e1366760ebafb3fb32e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4779,6 +4797,12 @@ MonoBehaviour:
     Description: "Somebody has hung the good chandeliers outside. Each element is its own plant."
   - Species: Cladonia
     Description: "Two living things in one coat, and slower than either. Each element is its own plant."
+  - Species: SeaPalm
+    Description: "It has chosen the one rock where the waves hit hardest, and it is having a lovely time. Each element is its own plant."
+  - Species: Physalis
+    Description: "The lanterns are lit from inside. Nobody has been seen lighting them. Each element is its own plant."
+  - Species: OldManCactus
+    Description: "The beard is for shade. The advice is free. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

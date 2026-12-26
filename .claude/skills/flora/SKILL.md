@@ -766,6 +766,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Fewer and larger, twice more (2026-12-26).** A silversword's column with 78 small daisies was a rough pipe; 44 daisies half as large again read as flowers. A bramble with something at every joint of its canes was a hedge; leaves and berries at every second joint let the arch show, and the arch is what names it. Before adding a part, look at whether the line under it can still be seen.
 * **A fork that forks is the cheapest intricate plant (2026-12-26).** The reindeer lichen is one rule applied five times: go on, then split in three, each piece shorter (0.86, 0.80, 0.74, 0.62) and thinner (0.70), turned by about a radian so no two splits line up. Fifteen lines of code, 950 prisms, and it reads as itself from every side. Let the clip pass thin the crowded middle.
 * **Let one part curl round the crystal.** A wall laid along a line in plan (`plan(u, t)`: an arc with waves in it, wider at the top) gives the crested cactus a room with the crystal in it and one way in.
+* **Hair hangs close and starts at the top.** Loose locks standing off a column read as wire. Eighty locks that leave
+  the wall a little and then fall straight down it, most of them near the crown, read as a beard (`OldManCactus`).
+* **A hanging thing needs air round it.** Lanterns under every other joint merged into one lump; under every third, larger
+  and on a longer cord, each one reads alone (`Physalis`).
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
