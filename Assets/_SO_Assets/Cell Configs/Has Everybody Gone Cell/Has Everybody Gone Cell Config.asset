@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Everybody Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Everybody Gone
+  Description: The inside of a box that nobody was supposed to open, about a minute after somebody did. All the troubles in the world were kept in here, on pegs, with their names up. You can see which way they went. They went up the wall, and over the edge, in a hurry. The lid is still open a crack. Somebody is looking in at the keyhole, and has gone rather pale. The core is Hope. She is small and has feathers, and she was at the bottom, under Rheumatism, for a very long time. She has taken one hand off one eye. She thinks that she might go out as well, in a minute, and see if anybody needs anything. Hiccups is still here. He slept through it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b6b9da97a3da012a925986f2ee5abaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5bfd49acc68c8f8b0ef635558d2083f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 205647200
+    RestlessExitVolume: 205644000
+    FrenzyEnterVolume: 205700600
+    FrenzyExitVolume: 205691000

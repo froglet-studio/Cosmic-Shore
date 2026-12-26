@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Allowed on the Train Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Allowed on the Train
+  Description: There is a sign with a picture of it and a red line through the picture. It is the same at the hotel. It has never understood this, because everybody who gets as far as the inside goes quiet and shuts their eyes, and says that it is like custard that has been told a secret. It is only the coming in. An orang-utan can smell one from the far side of a valley and will be there by lunch time, and so will a tiger, and they do not even like each other. Do not stand under the tree. Fly in at the open seam, between the pillows, round the core, and hold your breath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32f324edbb5ecd20aef527b6f137d3ec, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9965c1a7ec46c3450d1dbfb62c86e5e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b3b04525b40c8e5051c47ba6cb2f471, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 109237200
+    RestlessExitVolume: 109234000
+    FrenzyEnterVolume: 109283600
+    FrenzyExitVolume: 109274000

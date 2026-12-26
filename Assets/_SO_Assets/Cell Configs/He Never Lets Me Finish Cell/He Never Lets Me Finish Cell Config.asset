@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Never Lets Me Finish Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Never Lets Me Finish
+  Description: The inside of a suitcase, on a train, after the show. The core is the one who sits on the knee. People think that the other one does the talking. The other one has not had an idea of his own since Margate. It is a good little act. He says something rude about a lady in the front row, and the other one goes red, and drinks a glass of water, and everybody claps the water. It was not a good house tonight. There were eleven. One of them laughed, at the back, all the way through, and it was a boy, and he waited afterwards to shake hands. It was not the other one's hand that he wanted. In here there are three spare bow ties, a duck who did it before him, and a pillow. The other one always puts in a pillow. He has never said anything about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8e81ee05941d640a1e564d2a04c58ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5090c1c9e8e3d0d0ca1cf2cb59382f7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 213622200
+    RestlessExitVolume: 213619000
+    FrenzyEnterVolume: 213676600
+    FrenzyExitVolume: 213667000
