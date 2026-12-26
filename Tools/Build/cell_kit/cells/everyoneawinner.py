@@ -202,7 +202,7 @@ SHOTS = {
     "rope": look(THROW[1] * 760 + Y * 90 + W.tangent_pair(THROW[1])[0] * 180, THROW[1] * 1000 - Y * 60, 86),
     "round": look(X * 880 - Z * 240 - Y * 120, X * 300 + Z * 640, 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Ring", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Ring", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

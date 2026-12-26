@@ -196,7 +196,7 @@ SHOTS = {
     "above": {"pos": P(-520, 780, 610).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-380, -480, 930).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Butterflies", "cytoplasm": ("Snowflake", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Butterflies", "cytoplasm": ("Snowflake", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "Orchid", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Clubmoss", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

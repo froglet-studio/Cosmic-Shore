@@ -126,6 +126,9 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Ammonites | ribbed ammonites lying as they settled | still | sea beds, rock, shells, deep time |
 | Labyrinths | round mazes, one way in | still | puzzles, queues, burrows, offices |
 
+A wall made of small solid shapes (Geese, Butterflies, Pinwheels) is dark violet: put a black sky behind it, never Dawn or Tissue,
+whose blue is as dark as the birds are and swallows them.
+
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,

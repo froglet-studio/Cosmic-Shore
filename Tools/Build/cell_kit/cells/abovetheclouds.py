@@ -240,7 +240,7 @@ SHOTS = {
     "painter": look(on(2.0, 330, 170), on(2.244, 230), 96, on(2.2, 0)),
     "gate": look(on(4.05, 70), on(4.488, 90), 100, on(4.3, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Drop", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Drop", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

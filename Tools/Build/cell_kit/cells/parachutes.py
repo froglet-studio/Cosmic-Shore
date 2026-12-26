@@ -166,7 +166,7 @@ SHOTS = {
     "crown": by(3, 260, -190, 1110, 820, 88),
     "smoke": {"pos": (H @ np.array([math.cos(0.9) * 0.96, math.sin(0.9) * 0.96, 0.10]) * 900).tolist(), "target": (H @ np.array([math.cos(1.9), math.sin(1.9), 0.38]) * 860).tolist(), "fov": 96, "up": (H @ np.array([math.cos(0.9), math.sin(0.9), 0.1])).tolist()},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},

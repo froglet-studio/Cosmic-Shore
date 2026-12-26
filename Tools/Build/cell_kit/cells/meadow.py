@@ -123,7 +123,7 @@ SHOTS = {
     "drop": {"pos": (D0 * 730 + O0 * 430 + S0 * 60).tolist(), "target": (D0 * 700 + O0 * 180).tolist(), "fov": 86},
     "above": {"pos": (D0 * 1110 + O0 * 180).tolist(), "target": (D0 * 640 - O0 * 40).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Butterflies", "cytoplasm": ("Butterfly", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Butterflies", "cytoplasm": ("Butterfly", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Groundsel", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Allium", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},
