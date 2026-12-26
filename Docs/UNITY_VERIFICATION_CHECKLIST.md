@@ -2809,6 +2809,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Old wood: HollowOak, Bristlecone, Coppice (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HollowOak**: is the crystal visible through the doorway, and can it be taken from outside? Does the trunk close as a ring while it grows?
+2. **Bristlecone**: does the grain wind round the trunk without gaps?
+3. **Coppice**: does the crystal show between the poles, inside the ring of stumps?
+
 ## 🔴 Standing in a crowd: GooseBarnacle, SeaSquirt, Banyan (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -3056,6 +3056,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 50cf3cf3b32db56c3608aa0b918ad9d5, type: 2}
     - {fileID: 11400000, guid: 9d9eaff5040a3da9a341bf692d3d87c5, type: 2}
     - {fileID: 11400000, guid: 6a8b2732f93dae9f8ba743bf07dd4af9, type: 2}
+  - Name: HollowOak
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1c0989c3d9923f023ba3eda54abc83e1, type: 2}
+    - {fileID: 11400000, guid: 412da1ec2e02d4089358bfa10dc223c2, type: 2}
+    - {fileID: 11400000, guid: 051222e9609be1249fb3175b3f5c7eb9, type: 2}
+    - {fileID: 11400000, guid: cc942258c1b588aa06673b34f84b21b3, type: 2}
+  - Name: Bristlecone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 397ef1928abf477ccd4a119d8f81bd9e, type: 2}
+    - {fileID: 11400000, guid: 420924750c86b6ad2201adfded13303c, type: 2}
+    - {fileID: 11400000, guid: e71c24a7f0de51d6b125b91366982630, type: 2}
+    - {fileID: 11400000, guid: 35b6fed03a72d6e16fd0a3f936fe653a, type: 2}
+  - Name: Coppice
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2862cf1752e65ac927ceb705395eaefc, type: 2}
+    - {fileID: 11400000, guid: 33c385f0dcb96d2b6c70d644c70abf06, type: 2}
+    - {fileID: 11400000, guid: 160eed0798c70a6c54d436603d420d3f, type: 2}
+    - {fileID: 11400000, guid: 01b19ae6ac75d294fdb4c10e5b09fec9, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4107,6 +4125,12 @@ MonoBehaviour:
     Description: "In at the top, out at the side. That is the whole plan. Each element is its own plant."
   - Species: Banyan
     Description: "It is one tree. It has been told there are several. Each element is its own plant."
+  - Species: HollowOak
+    Description: "The door has always been open. Nobody remembers it being a door. Each element is its own plant."
+  - Species: Bristlecone
+    Description: "Older than anyone you know, and all but finished for the last thousand years. Each element is its own plant."
+  - Species: Coppice
+    Description: "Cut to the ground nine times. This is the tenth answer. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
