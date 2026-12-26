@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Left Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Left Over
+  Description: It says two people. It has got a picture of two people, and they are smiling, and it has got a picture of one person, and there is a line through him. Well. There is just the one of him. He has laid everything out. He has got eleven of A, and he has got a bag of B, and he has found C, he was kneeling on it. That is the bottom, that goes in the ground. You do not need glue. And that slides on to that, and that goes in there, and you turn it a quarter, and then you have to turn it all back because it is upside down. He has been asked not to do the leaves until the end. He has done some of the leaves. It is going to be an oak. It might be a wardrobe. Fly in between the boughs, along a dotted line, round the light, down the hole for the long bolt, and out past the key. Then have a look on the carpet. There. By the skirting board. That was important, that one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d26477aa0919d5b781f2fe8d44f31712, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4082c00f6a8987d50d749ba530e3b45a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dae96370e88c2ac3b787114caa26c957, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 14235200
+    RestlessExitVolume: 14232000
+    FrenzyEnterVolume: 14281600
+    FrenzyExitVolume: 14272000

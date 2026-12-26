@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not Going to Be Hurried Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not Going to Be Hurried
+  Description: There is a donkey, and there is a heap of hay over there, and there is a heap of hay over there. They are just the same size. They are just as far away, and they smell the same, and it is a flat field. He is very hungry. He would like to go to that one, but why should he go to that one and not that one? He would need a reason, and he is a sensible donkey. So he is standing here, and he is thinking about it. It has been said that he will starve. They have been saying so for six hundred years, and they always say it was a man called Buridan who said it, and he never did, he only had a dog. But it does happen in computers. There is a little switch that has got to be a yes or a no, and now and again it gets asked at just the wrong moment, and it stands there in the middle for ages. A fly has landed on his left ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3813ee330a05526124d45a66bffcf66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8281dc351c40815a70dc8d4ccafb2ad4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 14038200
+    RestlessExitVolume: 14035000
+    FrenzyEnterVolume: 14084600
+    FrenzyExitVolume: 14075000
