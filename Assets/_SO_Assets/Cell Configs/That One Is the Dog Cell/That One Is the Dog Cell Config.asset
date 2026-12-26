@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is the Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is the Dog
+  Description: This is our house. It has got a door. This is Mum, and this is you, you have got big hands because you were waving. That is the dog. He is bigger than the house because he was nearer. That is grass. It goes along the bottom. That is sky, it goes along the top, and there is nothing in between, because you can look for yourself, there isn't. The core is the sun. It has a face because it was a nice day. It used the whole of the yellow. It is always in the middle, and it always has eleven spokes, and it has been on the fridge since March, under the magnet that looks like a strawberry. The man from the bank came round and stood in front of it for quite a while. He said that he used to be able to do that. He asked who the one was with no arms. That is Granny. She has got her arms behind her back because she has brought something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d95129087d5ec600cd2e1de63138cbdc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e31e2f80289b8a0f311b367b48a142d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 35100200
+    RestlessExitVolume: 35097000
+    FrenzyEnterVolume: 35155600
+    FrenzyExitVolume: 35146000

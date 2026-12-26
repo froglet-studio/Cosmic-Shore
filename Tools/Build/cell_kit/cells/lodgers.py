@@ -277,5 +277,5 @@ FLORA = [
     {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Spore", "Time"), ("Lacewing", "Space"), ("Beetle", "Mass"), ("Firefly", "Charge"))]
+    ("Tardigrade", "Time"), ("Owl", "Charge"), ("Kitten", "Mass"), ("Earwig", "Space"))]
 HIVES = []

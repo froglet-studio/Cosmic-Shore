@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Ever a Bit of Grit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Ever a Bit of Grit
+  Description: It gets in the way, a bit of grit. It lies at the bottom of the puddle and it is not doing any good to anybody. Then a drop falls on it, and it turns over. It takes about a minute for the next one. This goes on. Nobody is in charge, and nobody has anything in mind. After a hundred years it has got a coat on, and after a thousand it has eleven, and it is as round as anything you have ever seen, and so are all the others in there with it. They are not stuck down. If the drip moves over by the width of a finger they all set hard, and that is that. The core is the biggest. It still has the grit in the middle. It has never mentioned it, but if you are ever in there, and you are feeling small, it would like you to have a look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3ab9eaca3625b299131de58a9d89408, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b29fe75e61753bc6dcfa941183070534, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53b33a5aa94f32f33f3f1652cde6a4e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16800
+    RestlessExit: 16600
+    FrenzyEnter: 29900
+    FrenzyExit: 29300
+    RestlessEnterVolume: 204433200
+    RestlessExitVolume: 204430000
+    FrenzyEnterVolume: 204492600
+    FrenzyExitVolume: 204483000

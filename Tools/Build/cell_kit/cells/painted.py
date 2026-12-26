@@ -276,5 +276,5 @@ FLORA = [
     {"species": "MossBeard", "element": "Mass", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Firefly", "Time"), ("Firefly", "Mass"), ("Flittermouse", "Charge"), ("WhipSpider", "Space"), ("BoneSnake", "Mass"), ("Isopod", "Time"))]
+    ("Firefly", "Time"), ("Silkmoth", "Mass"), ("Flittermouse", "Charge"), ("WhipSpider", "Space"), ("BoneSnake", "Mass"), ("Isopod", "Time"))]
 HIVES = []

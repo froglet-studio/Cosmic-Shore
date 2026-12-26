@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was Not the Word Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was Not the Word
+  Description: A wizard's cellar, about a minute after he said something. It was a very small spell, and it was only to take a little off the length. The core is the wizard. That was not the word. It has been round the room twice and it is still coming. It has picked up a chair, and the kettle, and the cat, who is quite comfortable. There are two apprentices and one pair of scissors. They have found the place in the book, and it says that on no account should anybody say it again to see. He has got his mouth shut and both hands up. He would like it to be known that he did say Tuesday was no good for this sort of thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9efce1dbfd665559aab7daf44f937fa6, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51f1c49538b4525d505bdbc1af3c5e7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e80cfd0b6fe18be063a32691400119d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 228224200
+    RestlessExitVolume: 228221000
+    FrenzyEnterVolume: 228300600
+    FrenzyExitVolume: 228291000

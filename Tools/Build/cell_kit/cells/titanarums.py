@@ -60,8 +60,8 @@ def leaftree(w, foot, d, H, dom, spots, k):
         w.rod([e(t) for t in np.linspace(0.03, 1, 7)], wide, wide * 0.8, 30, dom, normal=up, taper=lambda t: 1.1 - 0.4 * t)
         s = np.cross(up, g)
         w.part = "leaflet"
-        for j in range(5 if deep else 7):
-            t = 0.30 + 0.70 * j / (4 if deep else 6)
+        for j in range(4 if deep else 5):
+            t = 0.30 + 0.70 * j / (3 if deep else 4)
             for q in (-1, 1):
                 a = 1.15 - 0.55 * t
                 h = W.unit(g * math.cos(a) + s * q * math.sin(a) - up * (0.10 + 0.22 * t))

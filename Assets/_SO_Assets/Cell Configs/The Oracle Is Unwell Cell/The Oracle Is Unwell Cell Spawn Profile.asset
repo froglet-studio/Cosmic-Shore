@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Oracle Is Unwell Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 16faad043acbd5865c7bafd61caa4877, type: 2}
+  - {fileID: 11400000, guid: 7a64492a05b0e9203f6433bd515f9b06, type: 2}
+  - {fileID: 11400000, guid: de3b91ad2d5b939aa6d1cab84beb5bec, type: 2}
+  - {fileID: 11400000, guid: c14fe973990b8193eedb9947535199bd, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e10e864915b4cfaeebb0010c92ba459d, type: 2}
+  - {fileID: 11400000, guid: 7308b357bb1ac9b2214b31daf0e4a6b5, type: 2}
+  - {fileID: 11400000, guid: bface8384b5e88bf5954abea5b9e56a5, type: 2}
+  - {fileID: 11400000, guid: b61302b79a650263252c06fd03c01dd0, type: 2}
+  - {fileID: 11400000, guid: 0ece654edee9a838a53e64ca953e6108, type: 2}

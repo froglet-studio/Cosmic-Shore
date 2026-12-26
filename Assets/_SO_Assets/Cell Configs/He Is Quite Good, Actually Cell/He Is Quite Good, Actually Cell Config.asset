@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Quite Good, Actually Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Quite Good, Actually
+  Description: It goes in the spare room, because of the neighbours, who are on the other side of the wall of the spare room. The core is inside the big drum and it goes off every time a foot comes down. Fly straight through it. The skins are off, he took them off, he said it was a sound. Then go up and look along the edge of that cymbal, because it has just been hit and it is not flat any more. It is a wave. A cymbal is a sheet of metal that cannot make its mind up, all the way round, for about nine seconds. There is a stick there, and there, and there, and that is all the same stick. He is fourteen. He has been told seven o'clock. It is ten past. The bang on the wall came in exactly on the beat, and he has kept it in. He is quite good, actually.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81d763766fc4fd74e8abe3f71c8a36d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 322a51d00016d5435999f42f13842bea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 50895200
+    RestlessExitVolume: 50892000
+    FrenzyEnterVolume: 50942600
+    FrenzyExitVolume: 50933000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Holding the Coats Cell Config
+  m_EditorClassIdentifier:
+  CellName: Holding the Coats
+  Description: A dance hall at ten to two in the morning, under the mirror ball. The octopus has eight partners and is keeping up with all of them. The records are being played by an owl, for whom this is the middle of the day. By the wall is somebody who said they were quite happy holding the coats. The last song has just come on, and it is a slow one, and somebody is walking all the way across the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb259a28307c2db056ee635305830d53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c89824b139a8428a2c46422225edf47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 117702200
+    RestlessExitVolume: 117699000
+    FrenzyEnterVolume: 117768600
+    FrenzyExitVolume: 117759000
