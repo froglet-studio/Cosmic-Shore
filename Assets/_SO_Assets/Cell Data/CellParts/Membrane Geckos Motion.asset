@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d9220aab7e4f5ba434905d014dbec3, type: 3}
+  m_Name: Membrane Geckos Motion
+  m_EditorClassIdentifier: 
+  capsuleCount: 105
+  frameCount: 2
+  loopDuration: 12
+  signature:
+    subdivisions: 3
+    radius: 1200
+    seed: 0
+    placementJitter: 0
+    radialJitter: 0
+    noiseFrequency: 0
+    noiseAmplitude: 0
+    pulseSpeed: 0
+    loopDuration: 12
+    bakeFps: 2
+  capsuleOffsets:
+  - {x: 69.63353, y: 1110.887, z: 448.4199}
+  - {x: 448.6563, y: 1106.347, z: 121.2564}
+  - {x: -183.9615, y: 1161.81, z: 237.3921}
+  - {x: -371.4012, y: 904.5892, z: 695.5426}
+  - {x: 329.0781, y: 1145.241, z: -141.8857}
+  - {x: 24.0725, y: 1198.359, z: -57.92875}
+  - {x: 175.4349, y: 1172.534, z: 185.4373}
+  - {x: 347.424, y: 1078.483, z: 395.1846}
+  - {x: -433.7018, y: 1054.622, z: 373.7315}
+  - {x: 572.3016, y: 938.3994, z: 481.5366}
+  - {x: -192.8814, y: 1055.838, z: 536.66}
+  - {x: 284.7551, y: 963.4651, z: 656.2389}
+  - {x: 690.9467, y: 967.1194, z: 165.1448}
+  - {x: 356.4734, y: 640.1769, z: -950.3159}
+  - {x: -433.0363, y: 502.8951, z: -999.7881}
+  - {x: 891.3734, y: 799.5968, z: 78.09245}
+  - {x: -1028.526, y: 583.6383, z: -203.7183}
+  - {x: 1046.609, y: 576.733, z: 109.4895}
+  - {x: 953.7238, y: 580.4514, z: 439.8716}
+  - {x: -1025.343, y: 616.1339, z: 95.13752}
+  - {x: -662.5734, y: 555.4841, z: -832.1261}
+  - {x: 1135.688, y: 380.9123, z: -71.53701}
+  - {x: 884.4408, y: 456.1879, z: 670.5647}
+  - {x: -190.8349, y: 677.5549, z: -971.8546}
+  - {x: 1091.89, y: 393.3148, z: 305.0914}
+  - {x: -52.83437, y: 406.7378, z: -1127.729}
+  - {x: 284.1939, y: 299.9296, z: 1126.622}
+  - {x: -1034.312, y: 147.2974, z: -590.3409}
+  - {x: 983.5277, y: 669.1461, z: -157.8507}
+  - {x: -113.2392, y: -55.27736, z: -1193.366}
+  - {x: 664.6432, y: 582.3306, z: 811.8746}
+  - {x: -1120.542, y: 346.721, z: 253.3203}
+  - {x: 20.02812, y: 385.508, z: 1136.214}
+  - {x: -687.3679, y: 173.7473, z: -968.1618}
+  - {x: 1149.098, y: 138.9247, z: 316.6618}
+  - {x: 99.67532, y: 598.1769, z: -1035.495}
+  - {x: -1042.414, y: 406.2044, z: -434.0183}
+  - {x: -458.9938, y: -36.43848, z: 1108.15}
+  - {x: 1037.072, y: 246.0038, z: 551.3298}
+  - {x: -1050.141, y: 275.1792, z: 511.3518}
+  - {x: 820.6728, y: 90.39926, z: -870.8181}
+  - {x: -877.4579, y: 498.7334, z: -649.1014}
+  - {x: 1095.545, y: 214.6953, z: -440.0994}
+  - {x: -212.0399, y: 198.5266, z: -1164.314}
+  - {x: 764.7488, y: 321.4399, z: 867.0845}
+  - {x: -1153.768, y: 209.4923, z: -254.8164}
+  - {x: 100.1627, y: 91.90438, z: 1192.276}
+  - {x: -848.7876, y: -25.76868, z: -847.8771}
+  - {x: 1179.044, y: -91.57469, z: 203.6419}
+  - {x: -1004.84, y: -100.7686, z: 648.1832}
+  - {x: 347.4875, y: 151.1228, z: -1138.602}
+  - {x: 455.9184, y: 68.20324, z: 1107.92}
+  - {x: 1174.323, y: 50.15785, z: -241.7649}
+  - {x: 918.1325, y: 95.789, z: 766.7185}
+  - {x: -182.0572, y: 62.3688, z: 1184.468}
+  - {x: 1193.028, y: 125.8171, z: 29.21771}
+  - {x: -495.5081, y: 231.7104, z: 1068.074}
+  - {x: 705.6471, y: 77.85512, z: 967.4713}
+  - {x: -1137.82, y: 380.3012, z: -27.13125}
+  - {x: 1109.749, y: -157.3162, z: -428.6119}
+  - {x: -473.888, y: -322.295, z: 1054.304}
+  - {x: -1129.489, y: -49.48144, z: 402.2527}
+  - {x: 444.2585, y: -245.3274, z: 1087.405}
+  - {x: -1132.166, y: -41.28394, z: -395.5945}
+  - {x: 1187.349, y: -162.3048, z: -62.12816}
+  - {x: -244.8683, y: -198.8212, z: 1157.804}
+  - {x: 212.3155, y: -102.9148, z: -1176.576}
+  - {x: 1073.792, y: -159.9527, z: 511.2588}
+  - {x: -1187.295, y: 80.77898, z: 154.2922}
+  - {x: 996.3489, y: -426.0697, z: -515.5129}
+  - {x: -670.218, y: -169.6202, z: 980.8348}
+  - {x: -868.0339, y: 258.4947, z: -787.2088}
+  - {x: -1054.236, y: -323.662, z: 473.1067}
+  - {x: 690.4978, y: -135.241, z: -972.0714}
+  - {x: 698.8691, y: -198.3662, z: 955.1088}
+  - {x: 972.7152, y: -179.5512, z: -679.4016}
+  - {x: -124.8692, y: -425.7001, z: 1114.983}
+  - {x: 571.5344, y: -386.055, z: -981.9928}
+  - {x: -721.2435, y: -426.6999, z: 858.915}
+  - {x: 711.4764, y: -461.7767, z: 848.8601}
+  - {x: 811.3418, y: -393.9554, z: -791.5324}
+  - {x: 410.2945, y: -519.862, z: 1000.701}
+  - {x: -359.7921, y: -552.9828, z: 1002.377}
+  - {x: -403.6366, y: -948.1109, z: -614.9498}
+  - {x: 203.8883, y: -713.8619, z: 942.7782}
+  - {x: 783.3419, y: -685.1329, z: -597.4684}
+  - {x: -455.3581, y: -733.5812, z: 833.3712}
+  - {x: -474.8704, y: -1079.193, z: 223.252}
+  - {x: 469.5515, y: -837.8016, z: -719.4511}
+  - {x: -529.5455, y: -878.677, z: 622.5017}
+  - {x: 233.3117, y: -984.0817, z: -645.8706}
+  - {x: -320.5033, y: -1057.457, z: 468.0408}
+  - {x: -654.7575, y: -862.0709, z: -517.8091}
+  - {x: 805.0365, y: -865.9351, z: -205.1162}
+  - {x: 68.91492, y: -1111.479, z: -447.0616}
+  - {x: 408.178, y: -1057.951, z: -392.5953}
+  - {x: -266.9361, y: -923.6889, z: 718.0139}
+  - {x: -136.9899, y: -956.2417, z: -711.9239}
+  - {x: 461.1883, y: -1055.304, z: 337.104}
+  - {x: -190.9957, y: -1172.406, z: 170.2506}
+  - {x: 337.3834, y: -1145.102, z: -122.1229}
+  - {x: -60.14765, y: -1181.799, z: -199.3334}
+  - {x: -337.3535, y: -1145.297, z: -120.3597}
+  - {x: 99.46313, y: -1195.194, z: 40.23164}
+  - {x: 193.5654, y: -1143.804, z: 306.9921}
+  pieceScales:
+  - {x: 1.510077, y: 1.510077, z: 1.510077}
+  - {x: 1.185674, y: 1.185674, z: 1.185674}
+  - {x: 0.989169, y: 0.989169, z: 0.989169}
+  - {x: 1.461137, y: 1.461137, z: 1.461137}
+  - {x: 1.283188, y: 1.283188, z: 1.283188}
+  - {x: 1.557577, y: 1.557577, z: 1.557577}
+  - {x: 1.457842, y: 1.457842, z: 1.457842}
+  - {x: 1.275372, y: 1.275372, z: 1.275372}
+  - {x: 1.251502, y: 1.251502, z: 1.251502}
+  - {x: 0.8622396, y: 0.8622396, z: 0.8622396}
+  - {x: 1.052188, y: 1.052188, z: 1.052188}
+  - {x: 1.300632, y: 1.300632, z: 1.300632}
+  - {x: 1.578862, y: 1.578862, z: 1.578862}
+  - {x: 0.9844074, y: 0.9844074, z: 0.9844074}
+  - {x: 1.279717, y: 1.279717, z: 1.279717}
+  - {x: 1.121794, y: 1.121794, z: 1.121794}
+  - {x: 1.300232, y: 1.300232, z: 1.300232}
+  - {x: 1.4211, y: 1.4211, z: 1.4211}
+  - {x: 1.193187, y: 1.193187, z: 1.193187}
+  - {x: 1.31374, y: 1.31374, z: 1.31374}
+  - {x: 0.9844664, y: 0.9844664, z: 0.9844664}
+  - {x: 1.380251, y: 1.380251, z: 1.380251}
+  - {x: 1.312252, y: 1.312252, z: 1.312252}
+  - {x: 1.390787, y: 1.390787, z: 1.390787}
+  - {x: 1.507823, y: 1.507823, z: 1.507823}
+  - {x: 1.210173, y: 1.210173, z: 1.210173}
+  - {x: 1.253329, y: 1.253329, z: 1.253329}
+  - {x: 1.419444, y: 1.419444, z: 1.419444}
+  - {x: 0.9019124, y: 0.9019124, z: 0.9019124}
+  - {x: 1.444689, y: 1.444689, z: 1.444689}
+  - {x: 1.104297, y: 1.104297, z: 1.104297}
+  - {x: 1.312272, y: 1.312272, z: 1.312272}
+  - {x: 1.293346, y: 1.293346, z: 1.293346}
+  - {x: 1.488362, y: 1.488362, z: 1.488362}
+  - {x: 0.9132647, y: 0.9132647, z: 0.9132647}
+  - {x: 1.137805, y: 1.137805, z: 1.137805}
+  - {x: 1.388706, y: 1.388706, z: 1.388706}
+  - {x: 0.9452845, y: 0.9452845, z: 0.9452845}
+  - {x: 1.463805, y: 1.463805, z: 1.463805}
+  - {x: 1.548682, y: 1.548682, z: 1.548682}
+  - {x: 1.009452, y: 1.009452, z: 1.009452}
+  - {x: 1.180754, y: 1.180754, z: 1.180754}
+  - {x: 1.165954, y: 1.165954, z: 1.165954}
+  - {x: 1.122833, y: 1.122833, z: 1.122833}
+  - {x: 1.143223, y: 1.143223, z: 1.143223}
+  - {x: 1.000883, y: 1.000883, z: 1.000883}
+  - {x: 1.326391, y: 1.326391, z: 1.326391}
+  - {x: 1.567297, y: 1.567297, z: 1.567297}
+  - {x: 1.388433, y: 1.388433, z: 1.388433}
+  - {x: 1.532282, y: 1.532282, z: 1.532282}
+  - {x: 1.017077, y: 1.017077, z: 1.017077}
+  - {x: 0.8572036, y: 0.8572036, z: 0.8572036}
+  - {x: 1.501291, y: 1.501291, z: 1.501291}
+  - {x: 1.260396, y: 1.260396, z: 1.260396}
+  - {x: 1.17301, y: 1.17301, z: 1.17301}
+  - {x: 1.58828, y: 1.58828, z: 1.58828}
+  - {x: 1.599935, y: 1.599935, z: 1.599935}
+  - {x: 0.8798464, y: 0.8798464, z: 0.8798464}
+  - {x: 1.236425, y: 1.236425, z: 1.236425}
+  - {x: 1.23876, y: 1.23876, z: 1.23876}
+  - {x: 0.8573559, y: 0.8573559, z: 0.8573559}
+  - {x: 1.137434, y: 1.137434, z: 1.137434}
+  - {x: 1.176719, y: 1.176719, z: 1.176719}
+  - {x: 1.36653, y: 1.36653, z: 1.36653}
+  - {x: 1.094708, y: 1.094708, z: 1.094708}
+  - {x: 1.179712, y: 1.179712, z: 1.179712}
+  - {x: 1.084489, y: 1.084489, z: 1.084489}
+  - {x: 1.464622, y: 1.464622, z: 1.464622}
+  - {x: 1.088318, y: 1.088318, z: 1.088318}
+  - {x: 1.356346, y: 1.356346, z: 1.356346}
+  - {x: 1.390681, y: 1.390681, z: 1.390681}
+  - {x: 1.293575, y: 1.293575, z: 1.293575}
+  - {x: 1.339349, y: 1.339349, z: 1.339349}
+  - {x: 1.271221, y: 1.271221, z: 1.271221}
+  - {x: 1.292673, y: 1.292673, z: 1.292673}
+  - {x: 1.233961, y: 1.233961, z: 1.233961}
+  - {x: 1.230505, y: 1.230505, z: 1.230505}
+  - {x: 1.497771, y: 1.497771, z: 1.497771}
+  - {x: 1.195861, y: 1.195861, z: 1.195861}
+  - {x: 0.9647199, y: 0.9647199, z: 0.9647199}
+  - {x: 0.8846815, y: 0.8846815, z: 0.8846815}
+  - {x: 1.152633, y: 1.152633, z: 1.152633}
+  - {x: 0.969103, y: 0.969103, z: 0.969103}
+  - {x: 1.503823, y: 1.503823, z: 1.503823}
+  - {x: 0.8615987, y: 0.8615987, z: 0.8615987}
+  - {x: 1.276848, y: 1.276848, z: 1.276848}
+  - {x: 1.053822, y: 1.053822, z: 1.053822}
+  - {x: 1.394291, y: 1.394291, z: 1.394291}
+  - {x: 1.555185, y: 1.555185, z: 1.555185}
+  - {x: 0.9836236, y: 0.9836236, z: 0.9836236}
+  - {x: 1.204364, y: 1.204364, z: 1.204364}
+  - {x: 1.185445, y: 1.185445, z: 1.185445}
+  - {x: 1.564247, y: 1.564247, z: 1.564247}
+  - {x: 1.323607, y: 1.323607, z: 1.323607}
+  - {x: 1.197816, y: 1.197816, z: 1.197816}
+  - {x: 0.9902151, y: 0.9902151, z: 0.9902151}
+  - {x: 1.414592, y: 1.414592, z: 1.414592}
+  - {x: 1.042451, y: 1.042451, z: 1.042451}
+  - {x: 1.523211, y: 1.523211, z: 1.523211}
+  - {x: 1.205097, y: 1.205097, z: 1.205097}
+  - {x: 1.017223, y: 1.017223, z: 1.017223}
+  - {x: 1.313896, y: 1.313896, z: 1.313896}
+  - {x: 1.554472, y: 1.554472, z: 1.554472}
+  - {x: 1.27209, y: 1.27209, z: 1.27209}
+  - {x: 1.269521, y: 1.269521, z: 1.269521}
+  rotationData: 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

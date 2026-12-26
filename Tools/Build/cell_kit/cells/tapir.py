@@ -16,7 +16,7 @@ KEY = "tapir"
 SEED = 1174
 NAME = "The Small One Is a Melon"
 DESCRIPTION = "She is a sensible sort of animal with half a trunk, and somebody has put a blanket on her. In the dark she looks like a large stone. The calf does not look like her at all. It has stripes and spots from end to end, exactly like a melon, and in six months it will all have worn off and nobody will be able to talk about it. Go in under the blanket, past the core, and along the calf from its nose to where a tail would be."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Moon", "membrane": "Herds", "cytoplasm": ("Tracks", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living tapir and her calf beside a forest pool",
     "today": "the young look like the old, only smaller",

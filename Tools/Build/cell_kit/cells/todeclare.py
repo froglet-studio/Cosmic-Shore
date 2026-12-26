@@ -341,7 +341,7 @@ SHOTS = {
     "flops": eye(at(0.0, 2.55) * 660 + AXIS * -60, at(0.0, 3.05) * 790 + AXIS * -200, AXIS, 94),
     "bottle": eye(at(0.0, 4.65) * 700 + AXIS * -170, at(0.0, 5.3) * 740 + AXIS * -470, AXIS, 94),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Harbour"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "BirdOfParadise", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

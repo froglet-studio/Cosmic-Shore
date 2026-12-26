@@ -16,7 +16,7 @@ KEY = "ribbonworm"
 SEED = 1175
 NAME = "You Made It Jump"
 DESCRIPTION = "It is a flat soft thing with no eyes to speak of, and it has nothing to fight with, so it keeps a sort of tree rolled up inside its face. If you make it jump, the whole tree comes out at once, sticky, and branches as it comes, and branches again, until you are inside it. Then it sucks it all back in like spaghetti. It would rather you had knocked. Come along the worm to its mouth and out through the branches, all the way round the core to the last twig."
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Scallops", "membrane": "Shoal", "cytoplasm": ("Seabed", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living ribbon worm on a reef",
     "today": "you can see how much of a creature there is",

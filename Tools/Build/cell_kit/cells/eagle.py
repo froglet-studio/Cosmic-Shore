@@ -15,7 +15,7 @@ KEY = "eagle"
 SEED = 373
 NAME = "Feet First"
 DESCRIPTION = "An eagle has the core in its talons and its wings thrown open to stop. Fly up between the claws, along the great feathers to their tips, and down among the peaks that ring the floor."
-PARTS = {"nucleus": "Knot", "membrane": "Plumage", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Plumes", "membrane": "Plumage", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living eagle, which saw something shine from two miles up",
     "today": "whatever hunts in a cell comes at its prey along the level",

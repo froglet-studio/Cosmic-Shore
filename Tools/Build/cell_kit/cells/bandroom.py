@@ -270,7 +270,7 @@ SHOTS = {
     "trumpet": eye(_t * 770 + _tf * 330 - np.cross(_t, _tf) * 300, _t * 830, _t, 80),
     "drum": eye(_r * 620 + _rf * 330 + np.cross(_r, _rf) * 80, _r * 600, _r, 84),
 }
-PARTS = {"nucleus": "MusicBox", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "MusicBox", "cytoplasm": ("Dust", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 1.2},
     {"species": "LanternCap", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 1.2},

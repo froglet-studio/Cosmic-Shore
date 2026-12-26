@@ -182,7 +182,7 @@ SHOTS = {
     "sausage": look(X * 700 + Z * 230 + Y * 150, X * 680 + Y * 70, 92, Y),
     "above": look(Y * 1100, X * 0, 90, X),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Iris", "membrane": "Hands", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Hoodia", "element": "Mass", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
     {"species": "DevilsClaw", "element": "Charge", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

@@ -15,7 +15,7 @@ KEY = "thefold"
 SEED = 1951
 NAME = "The Fold"
 DESCRIPTION = "One endless ribbon, folded round the core to hold it. Dive down the barrel of arrows, come up inside a coil and spiral through it, then follow the cord to the next, all the way to the twisted sheet at the far side."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Helix", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Molecule", "membrane": "Veins", "cytoplasm": ("Helix", "streams"), "sky": "Parting"}
 ORIGIN = {
     "maker": "a living cell somewhere, which made this chain and let it fold itself; the core is what it was made to hold",
     "today": "the world lays it folded",

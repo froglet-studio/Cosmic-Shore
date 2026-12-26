@@ -128,7 +128,7 @@ SHOTS = {
     "heap": eye([-160, 560, -640], [0, 60, 0], 96),
     "storm": eye([1040, -240, -1060], [420, -80, -200], 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Ash", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Molecule", "membrane": "Constellation", "cytoplasm": ("Solution", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

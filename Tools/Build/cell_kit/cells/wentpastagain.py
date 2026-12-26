@@ -223,7 +223,7 @@ SHOTS = {
     "between": look(X * 720 + Y * 520 - Z * 300, -X * 100 + Y * 100 - Z * 700, 104, Y),
     "chase": ride(3, 96, 104, 104, 20),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Ring", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Railway", "membrane": "Labyrinths", "cytoplasm": ("Mailroom", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

@@ -215,7 +215,7 @@ SHOTS = {
     "lid": eye(Z * 500 + UP * 1000 + X * 200, UP * 640, UP, 100),
     "back": eye(X * 700 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Confetti", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Masks", "membrane": "Honeycomb", "cytoplasm": ("Confetti", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

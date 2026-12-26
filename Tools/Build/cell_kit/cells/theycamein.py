@@ -365,7 +365,7 @@ SHOTS = {
     "nose": look(HEAD * 700 + axes(HEAD, 0.4)[2] * 330 - axes(HEAD, 0.4)[1] * 60, HEAD * 640, 98, HEAD),
     "far": look(eye(2.9, 1010, 420), Y * 230, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Columns", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Vault", "membrane": "Cranes", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

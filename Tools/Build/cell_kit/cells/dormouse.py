@@ -16,7 +16,7 @@ KEY = "dormouse"
 SEED = 1129
 NAME = "Not Before the Bluebells"
 DESCRIPTION = "It ate nuts until it was a ball, wove a bigger ball out of honeysuckle bark, got in, pulled its tail up over its nose and turned itself down. It is as cold as the wood is. Its heart goes once every few seconds, and if you put your ear to it you can hear it snore. The core is what is keeping it going. Fly round inside the tail, over the paws, and out past the ears, and do it quietly."
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Acorns", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "Harbour"}
 ORIGIN = {
     "maker": "a living dormouse under the leaves in January",
     "today": "a creature is awake, or it is dead",

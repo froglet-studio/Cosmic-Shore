@@ -55,6 +55,8 @@ namespace CosmicShore.Core
             new("_SisterStrength", new[] { "_SisterCount", "_SisterSize", "_SisterSeed", "_SisterVeins" }, "_SisterDirection", "_CoreDirection"),
             new("_ShaftStrength", new[] { "_ShaftScale", "_ShaftFalloff", "_DriftSpeed" }, "_ShaftDirection"),
             new("_CurrentStrength", new[] { "_CurrentScale", "_CurrentLines", "_CurrentWidth", "_DriftSpeed" }),
+            new("_RidgeStrength", new[] { "_RidgeHeight", "_RidgeRise", "_RidgeScale", "_RidgeMirror" }),
+            new("_HaloStrength", new[] { "_HaloCount", "_HaloSize", "_HaloWidth" }, "_HaloDirection"),
             // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
             new("_AmbientStrength", System.Array.Empty<string>()),
             new("_DustStrength", System.Array.Empty<string>()),

@@ -193,7 +193,7 @@ SHOTS = {
     "above": by(5, 0.3, 600, 90, 60, 88),
     "between": by(6, 3.6, 130, 300, 100, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Grain", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Ammonites", "cytoplasm": ("Tomb", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "BarrelCactus", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Hoodia", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

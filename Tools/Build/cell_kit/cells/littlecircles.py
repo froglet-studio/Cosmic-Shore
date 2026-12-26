@@ -138,7 +138,7 @@ SHOTS = {
     "above": eye(at(330, 640, 800), at(-60, 60, 0), 108),
     "snow": eye(at(380, -480, 900), at(300, -330, 0), 100),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Scales", "cytoplasm": ("Petal", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Scales", "cytoplasm": ("Petal", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

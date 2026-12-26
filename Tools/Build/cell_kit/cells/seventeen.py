@@ -116,7 +116,7 @@ SHOTS = {
     "climb": {"pos": (D0 * 560 - Y0 * 300).tolist(), "target": (D0 * 860).tolist(), "fov": 96},
     "suits": {"pos": (D1 * 760 + W.tangent_pair(D1)[1] * 330).tolist(), "target": (D1 * 740).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Orbits", "cytoplasm": ("Dust", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Band", "membrane": "Orbits", "cytoplasm": ("Dust", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.9},
     {"species": "FallFern", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.9},

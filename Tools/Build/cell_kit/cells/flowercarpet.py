@@ -405,7 +405,7 @@ SHOTS = {
     "above": look(street(2.6, 0) * 860, street(2.7, 0) * 470, 104, Z),
     "far": look(-X * 800 - Y * 500 - Z * 560, Z * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Petal", "clumps"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Village", "membrane": "Plumage", "cytoplasm": ("Petal", "clumps"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

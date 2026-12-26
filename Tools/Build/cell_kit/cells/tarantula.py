@@ -16,7 +16,7 @@ KEY = "tarantula"
 SEED = 1076
 NAME = "It Has Left Itself Behind"
 DESCRIPTION = "Every so often a tarantula gets too big for its skin. It lies on its back, the lid comes off, and it pulls all eight legs out of all eight legs at once, like somebody getting out of eight wellingtons. The old skin stays where it was, hairs and all, with the core inside. Fly through the empty one. The full one is underneath, waiting to go hard."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Barb", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Barb", "even"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living tarantula, and all the ones that it has been before",
     "today": "a creature is one body for as long as it lives",

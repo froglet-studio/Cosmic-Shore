@@ -15,7 +15,7 @@ KEY = "camel"
 SEED = 383
 NAME = "The Last Straw"
 DESCRIPTION = "A camel kneels in the sand with the core roped between its humps, and will get up when it is ready. Fly under the ropes, along the woven blanket with its fringe, and up the long neck to a face that has seen all this before."
-PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Cactus", "membrane": "Ripples", "cytoplasm": ("Drought", "streams"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living camel, and whoever tied the knots and walked away",
     "today": "a core stays where it was put, and a cell never goes anywhere",

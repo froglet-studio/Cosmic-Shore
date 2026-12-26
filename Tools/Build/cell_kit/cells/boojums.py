@@ -141,7 +141,7 @@ SHOTS = {
     "side": {"pos": (ring(0.3) * 760 + AXIS * 420).tolist(), "target": (ring(0.3) * 620).tolist(), "fov": 90},
     "candles": {"pos": (AXIS * 760 + UA * 430).tolist(), "target": (AXIS * 740 - UA * 60).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Fronds", "cytoplasm": ("Grain", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Cactus", "membrane": "Fronds", "cytoplasm": ("Drought", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Protea", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},
     {"species": "Groundsel", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},

@@ -116,7 +116,7 @@ SHOTS = {
     "bank": {"pos": at(A0 + 1.2, 0.08, 590).tolist(), "target": at(A0 + 1.52, -0.20, 560).tolist(), "fov": 100},
     "over": {"pos": at(A0 + 2.4, 0.30, 1080).tolist(), "target": at(A0 + 2.7, 0.0, 640).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Pawprints", "cytoplasm": ("Sprig", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Grove", "membrane": "Pawprints", "cytoplasm": ("Sprig", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Foxglove", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
