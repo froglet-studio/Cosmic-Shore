@@ -2906,6 +2906,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Come Out Again Later, Please Do Not Pop It and There Is a Nose at the Door (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Come Out Again Later**: come in under the front teeth, round the core, and out over the nose. Do the cheeks read as cheeks?
+2. **Please Do Not Pop It**: go in between two seams of the balloon, round the core and out again. Are the gaps wide enough?
+3. **There Is a Nose at the Door**: come up past the core to his chin, then round a paw and out over the top of the ice. Can you see his whole face from below?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Eaten Something Round, She Will Not Be Going Out Again and Nobody Has Caught Him Yet (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

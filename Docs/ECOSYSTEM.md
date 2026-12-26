@@ -15950,6 +15950,14 @@ And three that have the core inside, or in their arms:
 
 They ask for a creature that takes on more than it can manage and then has to lie down, for a creature that stays in for as long as it takes, and for one that is mostly what it is wearing.
 
+And three that do something odd with their faces:
+
+- **It Can Come Out Again Later**: a chipmunk with both cheeks full, trying to get the core in as well.
+- **Please Do Not Pop It**: a hooded seal blowing a balloon out of his own nose, with the core inside it, and the seal it is meant to impress.
+- **There Is a Nose at the Door**: a polar bear looking down through a hole in the ice, with the core coming up for air.
+
+They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
