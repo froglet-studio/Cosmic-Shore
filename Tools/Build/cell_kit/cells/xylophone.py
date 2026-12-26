@@ -232,7 +232,7 @@ SHOTS = {
     "high": by(70, 220, -120, 230, 4),
     "missing": by(GONE, 130, 90, 130, 0, 82),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Stitches", "cytoplasm": ("Ring", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

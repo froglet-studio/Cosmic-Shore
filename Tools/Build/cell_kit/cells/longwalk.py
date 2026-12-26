@@ -17,7 +17,7 @@ KEY = "longwalk"
 SEED = 92
 NAME = "The Long Walk"
 DESCRIPTION = "A herd of elephants winds round and round the core, trunk to tail, from the great leader to the smallest calf. Run between their legs, or ride the line of their backs."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Constellation", "cytoplasm": ("Ash", "clumps"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living herd that has walked round the core so long that it has worn a road",
     "today": "a herd (Grazer) keeps loosely together and has no order",

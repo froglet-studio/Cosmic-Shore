@@ -302,7 +302,7 @@ SHOTS = {
     "quarry": look(HILL * 900 + W.tangent_pair(HILL)[0] * 420, HILL * 600, 98, HILL),
     "far": look(eye(4.4, 920, 420), Y * 20, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Feather", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Feather", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

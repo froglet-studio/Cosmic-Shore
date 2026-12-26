@@ -394,7 +394,7 @@ SHOTS = {
     "jars": over(2, -230, -130, 190, 20, 0, 40),
     "house": over(1, 170, 235, 200, 10, 30, 40),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Contours", "cytoplasm": ("Dust", "clumps"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.45},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

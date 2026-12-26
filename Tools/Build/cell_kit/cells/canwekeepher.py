@@ -246,7 +246,7 @@ SHOTS = {
     "chairs": eye(X * 760 + Z * 60 + UP * 60, X * 300 - Z * 860 - UP * 100, UP, 108),
     "round": eye(X * 640 + Z * 60 + UP * 60, X * 260 - Z * 900 - UP * 60, UP, 112),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Wicker", "cytoplasm": ("Leaf", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Lampions", "cytoplasm": ("Leaf", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

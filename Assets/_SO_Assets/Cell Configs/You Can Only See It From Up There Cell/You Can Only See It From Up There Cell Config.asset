@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Only See It From Up There Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Only See It From Up There
+  Description: It is a horse. If you stand on it, it is a path. It goes along for a bit and then it turns a corner, and there is a round place with nothing in it, and that is the eye. Somebody made it three thousand years ago, on the side of a hill, out of chalk, and they could never have seen it. It was not for them. Every seven years it gets a green face, and the whole village goes up with hammers and buckets and gives it a good scrub, and has buns. Nobody has ever missed one. There was a war, and they put turf over it so that the aeroplanes would not know where they were, and then they took the turf off again. If you stand in the eye and turn round three times you can have a wish. Some people say that it is a dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89b6bd1e3d715c5e2c235ca482f39b0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c05830adcd7dfb4359640a0a0697ac1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 39394200
+    RestlessExitVolume: 39391000
+    FrenzyEnterVolume: 39441600
+    FrenzyExitVolume: 39432000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Its Thinking With the Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Its Thinking With the Outside
+  Description: The top of its head is solid bone, and round, and polished, and it is by a long way the biggest thing about it. Behind that there is a small room with a brain in it. When there is something to be decided, it goes back a few steps, puts its head down, and runs at it. This has always worked. It has decided something about you. The core is the thick part. Get out of the way to one side, go round behind the frill of knobs, along its back, and down through the dust.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da442fb617e2ce763a5c86f42efec339, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4012081b85313cfc040c86f24bd3e2b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 61973200
+    RestlessExitVolume: 61970000
+    FrenzyEnterVolume: 62024600
+    FrenzyExitVolume: 62015000

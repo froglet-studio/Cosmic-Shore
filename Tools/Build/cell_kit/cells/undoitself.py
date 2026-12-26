@@ -227,7 +227,7 @@ SHOTS = {
     "shed": look(ways(1.4)[0] + ways(1.4)[2] * 145, ways(0.8)[0], 108, at(1.1, 1, 0)),
     "under": look(at(2.4, 1040, -0.5), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Splinter", "even"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

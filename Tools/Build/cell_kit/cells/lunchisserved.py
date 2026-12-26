@@ -186,7 +186,7 @@ SHOTS = {
     "lake": eye([330, -900, 420], [0, -60, 0], 112),
     "cord": eye([-520, 860, -330], [60, 330, 0], 108),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Tussock", "cytoplasm": ("Spore", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

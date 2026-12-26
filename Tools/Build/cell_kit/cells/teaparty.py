@@ -372,7 +372,7 @@ SHOTS = {
              "target": (CAKES[0] * 660).tolist(), "fov": 80, "up": CAKES[0].tolist()},
     "side": shot(3, 60, 200, -520, 60, -40, 0, 86),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Lace", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

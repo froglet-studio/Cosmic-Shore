@@ -276,7 +276,7 @@ SHOTS = {
     "cakes": look(ring(1.80, 620, 360), ring(2.45, 890, 60), 86, A),
     "tangle": look(ring(5.0, 760, -560), ring(5.6, 560, -300), 90, A),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Spoon", "clumps"), "sky": "Gauze"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 6, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

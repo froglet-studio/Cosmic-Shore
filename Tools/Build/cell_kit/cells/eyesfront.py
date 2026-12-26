@@ -314,7 +314,7 @@ SHOTS = {
     "frog": eye(at(0.0, FRONT + 0.75) * 560 + AXIS * -190, at(0.0, FRONT + 0.52) * 760 + AXIS * -340, AXIS, 90),
     "darts": eye(at(0.0, FRONT - 1.2) * 800 + AXIS * 430, at(0.0, FRONT - 2.4) * 680 + AXIS * 130, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

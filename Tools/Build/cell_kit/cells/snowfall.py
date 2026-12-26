@@ -13,7 +13,7 @@ import world as W
 
 KEY = "snowfall"
 SEED = 17
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 NAME = "Snowfall"
 DESCRIPTION = "A snowfall held still. Shoot down the hollow six-sided columns and dart between the arms of the great crystals. The smallest ones sting."
 ORIGIN = {

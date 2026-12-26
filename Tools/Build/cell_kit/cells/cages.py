@@ -139,7 +139,7 @@ SHOTS = {
     "inside": {"pos": (C0 * (MIDDLE - 40) + np.array([-110, 60, 60])).tolist(), "target": (C0 * (MIDDLE + 50)).tolist(), "fov": 92},
     "fingers": {"pos": [560, 170, 250], "target": [590, -20, -20], "fov": 84},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Geese", "cytoplasm": ("Spore", "clumps"), "sky": "Elder"}
 FLORA = [
     {"species": "LatticeCage", "element": "Space", "count": 8, "cap": 8, "sites": W.WATER, "scale": BIG},
     {"species": "LatticeCage", "element": "Time", "count": 8, "cap": 8, "sites": W.BASKET, "scale": SMALL},

@@ -328,7 +328,7 @@ SHOTS = {
     "furrow": look(spot(1, -0.7, -0.95) * 620, spot(1, 0.1, 0.1) * 500, 106, spot(1, -0.3, -0.4)),
     "gulls": look(spot(2, 0.25, -0.05) * 720, spot(2, -0.1, -0.5) * 560, 100, spot(2, 0, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

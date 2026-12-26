@@ -176,7 +176,7 @@ SHOTS = {
     "below": look(way(4.4) * 700 - Y * 760, Y * 60, 92),
     "bubbles": look(way(0.4) * 980 - Y * 120, way(1.5) * 620, 96),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Tracery", "cytoplasm": ("Ring", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

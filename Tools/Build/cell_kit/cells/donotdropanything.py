@@ -325,7 +325,7 @@ SHOTS = {
     "edge": look(dirn(1.35, 0.62) * 760, dirn(4.2, 1.2) * 560, 106, dirn(1.35, 0.7)),
     "hills": look(dirn(5.4, -0.15) * 860, dirn(5.1, 0.45) * 660, 106, dirn(5.4, 0.3)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Spore", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Spore", "even"), "sky": "Elder"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

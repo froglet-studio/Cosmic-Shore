@@ -219,7 +219,7 @@ SHOTS = {
     "hello": look(on(0.7, -1.05) * 640 + on(2.27, 0) * 170, on(0.7, -1.40) * 560, 90, on(0.7, -1.3)),
     "above": look(Y * 1120, X * 0, 90, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Snowflake", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Space", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

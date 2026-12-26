@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The One Underneath Does Everything It Does Cell Config
+  m_EditorClassIdentifier:
+  CellName: The One Underneath Does Everything It Does
+  Description: It stands on the water because it is too light to go in. The water bends under each foot and does not break. There is another one just like it underneath, standing on the other side, foot to foot, that moves when it moves. The core has got half way through. Skim the water between the legs, then go down through the gap and do it all again upside down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b3477f989362c12b58fdd79f3949896, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9326689a29ce3b12b37ff3b59fdc634d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 21114200
+    RestlessExitVolume: 21111000
+    FrenzyEnterVolume: 21168600
+    FrenzyExitVolume: 21159000

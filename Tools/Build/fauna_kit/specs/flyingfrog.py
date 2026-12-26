@@ -103,3 +103,5 @@ SPEC = {
     "forms": FORMS,
     "possession": {"top_speed": 24.0, "mouth_reach": 12.0, "attack": "whip", "turn_rate": 4.6, "speed_ease": 1.4, "feel": "One kick and hold. Tip a foot to turn."},
 }
+
+K.solid(SPEC, hoops=2, line=False)          # drawn flat, then given its thickness

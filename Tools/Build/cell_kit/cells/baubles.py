@@ -151,7 +151,7 @@ SHOTS = {
     "under": {"pos": (D0 * 510 + X0 * 330 + Y0 * 60).tolist(), "target": (D0 * 700).tolist(), "fov": 96},
     "star": {"pos": (D0 * 1090 - Y0 * 300).tolist(), "target": (D0 * 960).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Lace", "cytoplasm": ("Snowflake", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Conifer", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

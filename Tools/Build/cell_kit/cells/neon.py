@@ -193,7 +193,7 @@ SHOTS = {
     "fish": by(5, 110, 460, 40),
     "street": {"pos": (SPOTS[1] * 800 + frame(1)[2] * 520 + frame(1)[1] * 90).tolist(), "target": (SPOTS[1] * 430 + frame(1)[2] * 170).tolist(), "fov": 84, "up": SPOTS[1].tolist()},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Drizzle", "cytoplasm": ("Jelly", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

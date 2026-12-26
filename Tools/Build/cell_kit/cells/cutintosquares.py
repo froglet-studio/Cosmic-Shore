@@ -297,7 +297,7 @@ SHOTS = {
     "horse": look(dirn(math.tau * 2 / 7 + 0.75 + 0.42, -0.5) * 640, dirn(math.tau * 2 / 7 + 0.75, -0.42) * 540, 100, dirn(math.tau * 2 / 7 + 0.9, -0.42)),
     "far": look(eye(4.0, 920, 440), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Snowflake", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

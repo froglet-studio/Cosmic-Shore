@@ -164,7 +164,7 @@ SHOTS = {
     "fall": eye(_e * 640 + W.unit(_L[-1] - _L[-3]) * 420, _e * 700 - W.unit(_L[-1] - _L[-3]) * 60, 92),
     "crater": eye(AXIS * 1150 + _x * 200, AXIS * 860 - _x * 260, 92),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Basalt", "membrane": "Drizzle", "cytoplasm": ("Splinter", "clumps"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.6},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},

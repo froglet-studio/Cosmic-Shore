@@ -14,7 +14,7 @@ SEED = 83
 NAME = "Puffer Circles"
 DESCRIPTION = "A small fish ploughed these six great rings to please a mate. Skim the ridges like a record groove, spiral in to the raked heart, then follow its furrow to the next ring."
 PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"),
-         "sky": "Nursery"}
+         "sky": "Colony"}
 ORIGIN = {
     "maker": "one small living fish that ploughed each ring with its fins and set a shell on every ridge",
     "today": "builder colonies and bees lay mass in a plan (BUILDERS_AND_THIEVES 2, ECOSYSTEM 66); neither draws a pattern in the open",

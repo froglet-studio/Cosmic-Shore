@@ -231,7 +231,7 @@ SHOTS = {
     "side": {"pos": (POLE * 700 + out(3.4) * 420).tolist(), "target": (POLE * 690).tolist(), "fov": 84, "up": POLE.tolist()},
     "small": by(2, 210, 2.0, 60),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

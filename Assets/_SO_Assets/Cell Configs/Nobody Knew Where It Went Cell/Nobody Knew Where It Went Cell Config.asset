@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Knew Where It Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Knew Where It Went
+  Description: All anybody ever found was the teeth, and they were in a spiral, like a circular saw. For a hundred years people tried to work out where on the shark it went. They put it on the end of its nose, curled up. They put it on its tail. They put it on its back. It goes in the bottom jaw, in the middle, and nobody would have believed you. Start at the core with the smallest teeth, which are the oldest, and follow them round and out until they are bigger than you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 286ae6c1487e9cfcdca76ab3d0b361bd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aceb2193259072f10516e8e84e988d87, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 60489200
+    RestlessExitVolume: 60486000
+    FrenzyEnterVolume: 60539600
+    FrenzyExitVolume: 60530000

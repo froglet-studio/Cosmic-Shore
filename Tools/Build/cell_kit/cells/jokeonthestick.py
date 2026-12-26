@@ -161,7 +161,7 @@ SHOTS = {
     "stick": eye(at(-260, -760, 780), at(0, -330, 0), 106),
     "above": eye(at(-100, 1100, 160), [0, 0, 0], 108, Z * -1),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Scales", "cytoplasm": ("Snowflake", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Scales", "cytoplasm": ("Snowflake", "layers"), "sky": "Marbling"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

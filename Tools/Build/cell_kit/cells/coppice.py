@@ -142,7 +142,7 @@ SHOTS = {
     "down": {"pos": (D0 * 1150).tolist(), "target": (D0 * 450).tolist(), "fov": 88},
     "fence": {"pos": (W.unit(D1 + O1 * 0.62) * 590).tolist(), "target": (D1 * 500).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},
     {"species": "Gentian", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

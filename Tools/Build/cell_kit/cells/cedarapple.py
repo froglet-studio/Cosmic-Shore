@@ -204,7 +204,7 @@ SHOTS = {
     "above": {"pos": P(-520, 830, 520).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(330, -500, 930).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Spark", "even"), "sky": "River"}
 FLORA = [
     {"species": "Cedar", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

@@ -184,7 +184,7 @@ def _shots():
 
 
 _shots()
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Trellis", "cytoplasm": ("Leaf", "clumps"), "sky": "Vigil"}
 FLORA = [
     {"species": "Poppy", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

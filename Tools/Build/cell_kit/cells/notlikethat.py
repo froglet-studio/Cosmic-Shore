@@ -224,7 +224,7 @@ SHOTS = {
     "pan": front(PAN, 2.2, 720, 330, 680, 0),
     "mugs": front(CUPS[2], 0.8, 640, 420, 540, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Splash", "cytoplasm": ("Drop", "even"), "sky": "River"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

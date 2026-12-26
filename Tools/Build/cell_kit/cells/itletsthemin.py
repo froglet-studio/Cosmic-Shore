@@ -240,7 +240,7 @@ SHOTS = {
     "net": look(by(1, 720, -230, -330), by(1, 560, 20, -170), 96, by(1, 1, 0, -200)),
     "small": look(by(5, 760, 200, 190), by(5, 520, 0, 262), 96, by(5, 1, 0, 260)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

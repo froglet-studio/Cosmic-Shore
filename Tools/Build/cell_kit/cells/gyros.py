@@ -147,7 +147,7 @@ SHOTS = {
     "stand": by(3, -260, 260, 540, 720, 92),
     "trace": by(4, 200, -250, 1060, 780, 88),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Armillary", "membrane": "Score", "cytoplasm": ("Ring", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

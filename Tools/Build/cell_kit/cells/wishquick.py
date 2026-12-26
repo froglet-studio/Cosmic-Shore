@@ -176,7 +176,7 @@ SHOTS = {
     "tail": look(at(X * math.cos(0.3) + Z * math.sin(0.3), 0.72, 0.30) * 0.86, at(X * math.cos(0.3) + Z * math.sin(0.3), 0.72, 0.02), 98, X),
     "below": look(-Y * 900 + X * 200, Z * 500 + Y * 100, 100, -Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

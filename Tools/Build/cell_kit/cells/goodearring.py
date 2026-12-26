@@ -350,7 +350,7 @@ SHOTS = {
     "in": eye(at(0.10, 2.35) * 760, IN * 980, AXIS, 98),
     "behind": eye(at(0.30, 4.9) * 940, AXIS * 150, AXIS, 106),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Turbine", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

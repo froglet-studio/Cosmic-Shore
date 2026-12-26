@@ -206,7 +206,7 @@ SHOTS = {
     "slots": look(slot(2, -5.6)[0] * 900 + Y * -140, slot(2, 1)[0] * 790 + Y * -400, 106, Y),
     "under": look(eye(5.6, 1010, -740), Y * 40, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Spore", "even"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

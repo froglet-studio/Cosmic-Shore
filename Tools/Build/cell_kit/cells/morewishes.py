@@ -233,7 +233,7 @@ SHOTS = {
     "carpet": eye(at(-0.05, 5.9) * 700, at(-0.36, 5.2) * 890, UP, 108),
     "window": eye(at(0.10, -1.55) * 590, at(0.10, -1.85) * 1085, UP, 96),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

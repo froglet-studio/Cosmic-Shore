@@ -182,7 +182,7 @@ SHOTS = {
     "above": {"pos": P(-440, 820, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-330, -430, 980).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Wicker", "cytoplasm": ("Minnow", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Butterflies", "cytoplasm": ("Minnow", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Orchid", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Monstera", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -67,7 +67,7 @@ SHOTS = {
     "gills": {"pos": eye(10, 7, 0.36, 600), "target": eye(10, 7, 0.02, 810), "fov": 88},
     "floor": {"pos": eye(5, 13, 0.5, 520), "target": eye(5, 0, 0.9, 520), "fov": 84},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Fronds", "cytoplasm": ("Spore", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "GreatCap", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.4},
     {"species": "GreatCap", "element": "Space", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 3.2},

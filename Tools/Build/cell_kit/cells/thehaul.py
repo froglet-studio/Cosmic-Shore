@@ -16,7 +16,7 @@ KEY = "thehaul"
 SEED = 1985
 NAME = "The Haul"
 DESCRIPTION = "Three giant walkers haul the core along a great hollow track. Weave between their legs as they stride, dive into the track where a plate is missing, race round inside it, then swing out to a pole and thread the bubbles on their cable."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the walkers, which live in the cell and carry what it needs from one side to the other",
     "today": "the world lays them in mid stride",
