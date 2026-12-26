@@ -2302,6 +2302,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 158. **Torpedo, Scyliorhinus**: ride each in all four elements. Torpedo and Scyliorhinus in the Fauna Possession Lab: the ray's disc stays still while the fan of its tail sweeps; the purse's strings curl slowly while the shark inside keeps rowing.
 159. **Macrotermes, Argyroneta**: ride each in all four elements. Macrotermes and Argyroneta in the Fauna Possession Lab: the queen barely moves while her attendants fuss round her; the spider's front legs feel about while its bell stays round.
 160. **Colinus**: ride each in all four elements. Colinus in the Fauna Possession Lab: one egg rocks, then the next, and the sticks of the nest stay still.
+161. **Lycosa, Cymothoa**: ride each in all four elements. Lycosa and Cymothoa in the Fauna Possession Lab: the spider's legs go four and four while the young stay put on her back; the fish's tail sweeps and the louse in its mouth stays between the jaws.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
