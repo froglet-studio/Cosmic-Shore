@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Could Also Fly, That Is Where the Stories Come From and Go Away I Am a Ball (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Could Also Fly**: fly between its legs, round the core and along the bill. Do you see folded wings, or extra legs?
+2. **That Is Where the Stories Come From**: follow the mane from the tail, twice round, to the face. Is the ribbon easy to follow?
+3. **Go Away I Am a Ball**: fly in at the gap past its face, among the legs, and round under the plates. Is there room inside?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Everybody Had the Same Idea, Perfectly Happy Up Here and Whatever You Do Do Not Stop (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

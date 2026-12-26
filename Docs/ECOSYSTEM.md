@@ -15222,6 +15222,14 @@ And three about where water stops:
 
 They ask for hunters that all go for one place the moment one of them does, for a creature of the water that can spend a while out of it, and for one that can cross what would drown it as long as it keeps its speed up.
 
+And three about being bigger, longer and rounder than anybody expects:
+
+- **It Could Also Fly**: a pterosaur as tall as a giraffe, walking over the core on the knuckles of its folded wings.
+- **That Is Where the Stories Come From**: an oarfish winding up past the core, a silver ribbon with a mane down the whole of its back.
+- **Go Away I Am a Ball**: a woodlouse most of the way to being a ball, with the core shut up inside it among its legs.
+
+They ask for a creature that folds its wings and walks when the ground is worth looking at, for one so rarely seen that only its passing is known, and for one that closes into a ball when something big comes near, and rolls.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
