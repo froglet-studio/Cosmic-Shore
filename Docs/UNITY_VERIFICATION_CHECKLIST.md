@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Only Opening a Letter, It Has Never Been Dusted and Some of Them Go Left (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Opening a Letter**: come down a wing, along the bill to the point, and follow the cut past the core. Can you pass through the water without trouble?
+2. **It Has Never Been Dusted**: go in at the slit between the teeth, round the core and out over the flaps. Is the slit wide enough?
+3. **Some of Them Go Left**: come up through the strings, into the float, past the core and out along the sail. Can you find a way into the float?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nobody Knew Where It Went, It Must Not Let Go and He Has Brought His Own Crane (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

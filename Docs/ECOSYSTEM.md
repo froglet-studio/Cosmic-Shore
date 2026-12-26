@@ -15582,6 +15582,14 @@ And three that carry some very odd equipment:
 
 They ask for a creature that keeps every tooth it ever had, for one that builds the thing that keeps it afloat, and for one with a crane on the front.
 
+And three from the top of the sea and just under it:
+
+- **It Is Only Opening a Letter**: a skimmer flying with its long lower bill in the water, slitting the sea beside the core.
+- **It Has Never Been Dusted**: a cowrie from underneath, the core inside, with its cloak coming up both sides to polish the shell.
+- **Some of Them Go Left**: a Portuguese man o' war under sail, with the core inside the float and its strings spread below.
+
+They ask for a creature that finds its dinner by running a finger along the water, for one that wears itself outside its own house, and for a creature that is a crew with a sail.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
