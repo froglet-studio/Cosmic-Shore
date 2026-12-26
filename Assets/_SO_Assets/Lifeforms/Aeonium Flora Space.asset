@@ -10,29 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: Physalis Flora Charge
+  m_Name: Aeonium Flora Space
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: b364bd92f90a1ba7872af24df6c57385, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: bd6e303305cee98a7ba471b1c8332263, type: 3}
   SpawnProbability: 1
   InitialSpawnCount: 1
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 1
   MaxLivePopulation: 3
-  GrowthPerOffspring: 214
+  GrowthPerOffspring: 265
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 262
+  OffspringSpread: 299
   PreferredSites: 1
-  Element: 1
+  Element: 3
   Variant:
     Enabled: 1
-    HeartWorldScale: 2.504
+    HeartWorldScale: 1.833
     LeafSize: {x: 0, y: 0, z: 0}
-    GrowPeriod: 5
-    ShieldPeriod: 0
-    MaxTotalSpawnedObjects: 602
+    GrowPeriod: 9
+    ShieldPeriod: 0.0
+    MaxTotalSpawnedObjects: 760
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []

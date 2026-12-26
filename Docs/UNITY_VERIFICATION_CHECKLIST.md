@@ -2834,12 +2834,12 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
-## 🔴 Shaggy bodies: SeaPalm, Physalis, OldManCactus (2026-12-26)
+## 🔴 Shaggy bodies: SeaPalm, Aeonium, OldManCactus (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
-2. **Physalis**: the lanterns hang from thin cords. When a cord is broken, does its lantern go with it, and can a vessel see the berry inside?
+2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
 ## 🔴 Odd bodies: MedusasHead, CrestedCactus, Medinilla, Cladonia (2026-12-26)

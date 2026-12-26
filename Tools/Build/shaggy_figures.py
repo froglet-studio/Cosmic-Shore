@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shaggy bodies: a sea palm, a Chinese lantern plant and an old man cactus (FigureFlora).
+"""Shaggy bodies: a sea palm, a tree aeonium and an old man cactus (FigureFlora).
 
     python3 Tools/Build/shaggy_figures.py [species ...] [--elements]     # pictures, as fungi_figures.py makes them
 
@@ -54,45 +54,43 @@ def sea_palm():
     return f.finish(12.0, heart=ROOM)
 
 
-def physalis():
-    """A Chinese lantern plant: arching stems hung with papery five-sided lanterns, big ones first, a berry lit inside every one."""
+def aeonium():
+    """A tree aeonium: bare stems that fork like candlesticks, and flat on the end of every one a dish of spoon leaves."""
     f = Figure()
-    for i in range(3):
-        a = 0.3 + i * TAU / 3
-        S = (1.0, 0.80, 1.16)[i]
-        b, v = polar(1, a), polar(1, a + math.pi / 2)
-        k = 19
-        stem = walk(b * 13.0 - UP * 18.0, lambda t, b=b: UP * (1.6 - 1.95 * t ** 1.5) + b * (0.02 + 0.95 * t), k, 7.0 * S)
-        stalk(f, stem, lambda t: 2.6 - 1.4 * t, "stem")
-        for j in range(4, k):
-            c, g, l, t = stem[j]
-            s = 1 if j % 2 else -1
-            d0 = W.unit(v * s + g * 0.3 + UP * 0.45)             # one leaf up and to the side at every joint
-            leaf = walk(c + d0 * 1.2, lambda t2, d0=d0: d0 - UP * 0.9 * t2, 3, 4.4 * S * (1.1 - 0.4 * t))
-            for m, (cc, h, l2, tt) in enumerate(leaf):
-                side = W.unit(W.np.cross(h, UP))
-                w = (3.6, 4.8, 2.6)[m] * S * (1.1 - 0.4 * t)
-                for e in (-1, 1):
-                    w2 = W.unit(side * e + UP * 0.25)
-                    f.plate(cc + w2 * w * 0.5, W.unit(W.np.cross(h, w2)), h, (w * 0.95, 0.7, l2 * 0.95), "leaf")
-            if j < 7 or j % 3 != 1:
-                continue
-            size = S * (1.65 - 0.75 * t)                         # and a lantern under every third
-            cord = walk(c - UP * 0.6, lambda t2, v=v, s=s: -UP + v * s * 0.12, 3, 3.6)
-            stalk(f, cord, lambda t2: 0.9, "cord", False)
-            p, _ = tip(cord)
-            prof = ((0.6, 0.0), (5.2, -2.0), (6.4, -7.0), (4.6, -12.0), (0.5, -17.0))
-            for q in range(5):
-                c1 = a + q * TAU / 5
-                d = polar(1, c1)
-                for m in range(4):
-                    (r0, y0), (r1, y1) = prof[m], prof[m + 1]
-                    A, B = p + (d * r0 + UP * y0) * size, p + (d * r1 + UP * y1) * size
-                    h = W.unit(B - A)
-                    side = polar(1, c1 + math.pi / 2)
-                    w = 2 * math.tan(math.pi / 5) * (r0 + r1) / 2 * size
-                    f.plate((A + B) / 2, W.unit(W.np.cross(h, side)), h, (max(0.9, w * 0.90), 0.7, float(W.np.linalg.norm(B - A)) * 0.95), "paper")
-            f.plate(p - UP * 7.4 * size, polar(1, a), UP, (3.4 * size, 3.4 * size, 3.4 * size), "berry")
+
+    def dish(o, g, R, turn):
+        x, z = frame(g)
+        n = 30
+        for q in range(n):                                       # small and upright in the middle, broad and flat at the rim
+            h = (q + 0.5) / n
+            d = ring(g, x, z, turn + q * GOLD)
+            lift = 1.25 * (1 - h) ** 1.6 + 0.10
+            v = W.unit(d + g * lift)
+            L = R * (0.34 + 0.62 * h)
+            side = W.unit(W.np.cross(g, d))
+            up = W.unit(W.np.cross(v, side))
+            at = o + g * (1.4 * (1 - h)) + d * R * 0.10
+            w = R * (0.13 + 0.24 * h)
+            f.plate(at + v * L * 0.30, up, v, (w * 0.62, 0.9, L * 0.56), "leaf")
+            f.plate(at + v * L * 0.78, up, v, (w, 1.0, L * 0.42), "leaf")
+
+    def grow(at, d, level, L, w, turn, S, root=False):
+        limb = walk(at, lambda t, d=d: W.unit(d) + UP * (0.95 * t if level else 0.15 * t), 4, L / 4)
+        stalk(f, limb, lambda t: w * (1 - 0.18 * t), "stem", root)
+        o, g = tip(limb)
+        if level == 2:
+            dish(o + g * 0.6, W.unit(g + UP * 0.6), (12.6, 9.6)[int(turn * 7) % 2] * S, turn)
+            return
+        m = 3 if level == 0 else 2
+        for q in range(m):
+            e = polar(1, turn + q * TAU / m)
+            grow(o, UP * (0.55 + 0.20 * q) + e * (1.0 if level == 0 else 0.85), level + 1, L * (0.80 + 0.10 * q), w * 0.74, turn + 1.9 + 1.3 * q, S * (1.0, 0.86, 0.95)[q])
+
+    for i in range(2):
+        a = 0.5 + i * TAU / 2
+        S = (1.0, 0.78)[i]
+        b = polar(1, a)
+        grow(b * 21.0 - UP * 18.0, UP + b * 0.42, 0, 24.0 * S, 5.0 * S, a, S, True)
     return f.finish(12.0, heart=ROOM)
 
 
@@ -132,8 +130,8 @@ def old_man_cactus():
 SPECIES = {
     "SeaPalm": (sea_palm, "a stand of smooth stalks, each with a mop of ribbons pouring off its top",
         "It has chosen the one rock where the waves hit hardest, and it is having a lovely time. Each element is its own plant."),
-    "Physalis": (physalis, "arching stems hung with papery lanterns, a berry lit inside every one",
-        "The lanterns are lit from inside. Nobody has been seen lighting them. Each element is its own plant."),
+    "Aeonium": (aeonium, "bare forking stems with a flat dish of spoon leaves on the end of every one",
+        "A candlestick with a green plate on every arm. Nobody has come to dinner yet. Each element is its own plant."),
     "OldManCactus": (old_man_cactus, "ribbed columns under a long beard that hangs in locks",
         "The beard is for shade. The advice is free. Each element is its own plant."),
 }
