@@ -15430,6 +15430,14 @@ And three that are not quite what they look like:
 
 They ask for a creature that finds everything out by touch and is gentle about it, for one that goes by the look of a thing and can be wrong, and for one that makes a basket of itself and strains a whole sea through it.
 
+And three about waiting for the right time of year:
+
+- **It Has Two Summers**: Arctic terns going round the core from the bottom ice to the top ice, two of them close to.
+- **Not Before the Bluebells**: a dormouse asleep in its nest with the core in its lap and its tail up beside it.
+- **It Has Got Legs Now**: a frog in five steps round the core, from jelly to tadpole to legs to frog.
+
+They ask for a creature that follows the summer from pole to pole of its cell, for one that turns itself down to almost nothing for half the year, and for one that is one animal in the water and another out of it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

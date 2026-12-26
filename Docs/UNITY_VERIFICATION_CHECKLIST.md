@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Two Summers, Not Before the Bluebells and It Has Got Legs Now (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Two Summers**: follow the terns from the bottom ice to the top. Is the line easy to keep, and do the birds read?
+2. **Not Before the Bluebells**: does it read as a dormouse asleep, and is there room to fly between the tail and the belly?
+3. **It Has Got Legs Now**: go round from the jelly. Does each step read as the next one?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Does Not Bite and It Does Not Sting, She Thinks It Is Dinner and There Are Quite a Few of Them (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
