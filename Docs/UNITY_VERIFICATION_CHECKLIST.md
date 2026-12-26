@@ -3339,14 +3339,12 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Somebody Has Coloured Them In**: Go up a gully with the stripes on both sides, over the ridge by a crayon, and down the next one.
 4. Frame rate in each with the plants grown.
 
-## 🔴 You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time (2026-12-25)
+## 🔴 You Should See the Feet (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "You Should See the Feet". Never run in Unity. Toy Box, Cell Selector.
 
 1. **You Should See the Feet**: Follow the duck up the middle of her waves, past the seven small ones, then go under the water and look up at the feet.
-2. **Lift It Straight Up, and Do Not Wobble**: Fly along the inside of the sheet, close to the colours, from the bath to the hands.
-3. **It Also Tells the Time**: Fly in under the net, go round between the sky and the ground, and follow the leaning ring to the sun.
-4. Frame rate in each with the plants grown.
+2. Frame rate in each with the plants grown.
 
 ## 🔴 There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout (2026-12-25)
 
@@ -3357,14 +3355,13 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Two Eggs, and Try Not to Shout**: Fly behind the water, between it and the rock, up over the lip and along the rope to the stove.
 4. Frame rate in each with the plants grown.
 
-## 🔴 All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It (2026-12-25)
+## 🔴 All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It". Never run in Unity. Toy Box, Cell Selector.
 
 1. **All In Together, Never Mind the Weather**: Fly in after a rope has gone by, go round the core among the other jumpers, and get out before the next one.
-2. **Whatever You Do, Do Not Take It Out**: Fly low over the fields to the boy, over the bank to the ships, and down under the sea to the shoals.
-3. **He Did Not Know the Cat Was on It**: Fly along the inside of the wave, past the cat, to the uncle who is holding the end of it.
-4. Frame rate in each with the plants grown.
+2. **He Did Not Know the Cat Was on It**: Fly along the inside of the wave, past the cat, to the uncle who is holding the end of it.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It (2026-12-25)
 
@@ -3479,14 +3476,13 @@ Never run in Unity. Toy Box, Cell Selector.
 2. **Somebody Only Had to Brush It Off**: Fly in between the blades to the middle of a rose, and out by another side.
 3. Frame rate in each with the plants grown.
 
-## 🔴 Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning (2026-12-25)
+## 🔴 Somebody Has Stopped in the Middle, They Will Be Gone by the Morning (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "Somebody Has Stopped in the Middle, They Will Be Gone by the Morning". Never run in Unity. Toy Box, Cell Selector.
 
 1. **Somebody Has Stopped in the Middle**: Follow a wire down from the top of a tower and try to catch somebody up.
-2. **The Wind Made Some Boats**: Fly down the lanes between the hulls, into the wind, and find the one with the sail.
-3. **They Will Be Gone by the Morning**: Fly in under the petals of a flower, then down along the crack.
-4. Frame rate in each with the plants grown.
+2. **They Will Be Gone by the Morning**: Fly in under the petals of a flower, then down along the crack.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 Quick, Wish for Something, Glop, That Was Not a Whole Minute (2026-12-25)
 
