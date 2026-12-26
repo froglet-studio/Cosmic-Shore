@@ -557,6 +557,10 @@ Lessons from the pictures so far:
 - **Turn a flat round thing off its axis.** A roll of tape or a coil seen straight on is a target. Put the first view well to one side and turn the odd part (the lifting end, the piece that sticks out) towards it (`losttheend`, `hoorayisuppose`).
 - **What stands behind the core is hidden by it.** Put wings, collars and lids out to the sides or above, and let a stream or a jet pass in front of the core and below it, with its pole tipped towards the first view.
 - **Lace and threads want rods 25 wide or more**, with nothing in another colour close behind them. Boulders half in the ground push past 1176, so skip the buried rows. `T.turned` under a radius of about 20 eats its own plates: use one to three `w.plate` instead.
+- **A ring round the core leaves about 600 units to hang things on.** Seven keys on a split ring came out short and fat and read as a flower, and the cell was dropped. Hang nothing long from a ring: let the ring itself be the subject.
+- **Look for a thing whose working part is already a ring or a coil, and put the core in it**: the coil of a safety pin, the pin of a pocket knife, the vein in a liver. The core then explains itself and nothing has to be moved out of its way.
+- **Pipes side by side become one lump.** Thirteen pipes in two colours, turn and turn about, with a pipe's width of dark between them, read as pipes; twenty-three in one colour read as a boulder (`onlyoneway`).
+- **When two teams stay too heavy at the thinnest setting, paint a third of their plates `W.BLUE`** before you touch the shape. The pale plates also draw the pattern (`keepitinabottle`, a chequered shell).
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.

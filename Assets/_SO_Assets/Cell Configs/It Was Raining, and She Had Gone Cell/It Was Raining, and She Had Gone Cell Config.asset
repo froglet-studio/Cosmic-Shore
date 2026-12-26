@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Raining, and She Had Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Raining, and She Had Gone
+  Description: There are ten small rooms, and each has two brass tongues in it, one for blowing and one for breathing in, and everybody who has ever sat on a step with their hat pulled down has got the whole of it out of those. The core is in the fourth room, where the sad note is. Go along the row through the holes, long tongues at one end and short ones at the other, all shaking so fast that you see them in three places. There is a certain amount of crumbs in here. There is some of everybody who has ever borrowed it. The dog has gone as well, in the next verse. Nobody is going to get it back at this rate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd4d48482d4c6d5b6708b89b374f72ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa7f77aa066d5e3454516df426414979, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 35313200
+    RestlessExitVolume: 35310000
+    FrenzyEnterVolume: 35361600
+    FrenzyExitVolume: 35352000
