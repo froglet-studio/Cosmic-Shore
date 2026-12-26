@@ -834,6 +834,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Even stalks in an even ring are tentacles.** Ten equal celery stalks with tufts at the tips were a soft coral and a stalked jellyfish. Uneven heights, tall ones inside
   short ones, and side shoots below the tips made it celery at full confidence.
 * **A window belongs at the back and at the widest part.** Doors that ran down to the foot of a fruit were read as a bite or a fault from below.
+* **A real leaf is an outline cut from rows.** Fans of plates along each vein left gaps and read as a feather. One closed outline of (across, along) points, filled in rows of 7 to 8
+  units with each row's plates sized to end exactly on it, was a maple at full confidence (`leafmould_figures.maple`). One big leaf beats two half-size ones.
+* **A cut fruit is its walls, not its filling.** The onion is four rings standing on edge with nothing between them, and both judges were sure. Fillings made of many small round things
+  (mangosteen segments, cauliflower curds) turn to rubble: at this prism size a knob needs at least ten units across and room round it.
+* **Broad petals laid in rows are a wall.** A pansy came out as a skull: this kit has one colour, so a flower known by its markings is not a subject.
 * **`lathe()` turns its staves over where the axis passes 30 degrees from level.** A stem that crosses that slope gets long crossed staves and stray prisms: keep each piece
   on one side of it.
 * **Later prisms yield.** Draw a stalk before the fruit it carries, or the fruit's skin deletes the stalk and the fruit is out of reach.

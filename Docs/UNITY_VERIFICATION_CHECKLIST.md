@@ -4910,6 +4910,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Blueberry, Coconut, StarAnise, RoseHip, Maple, Enoki, Onion (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground.
+
+1. **Blueberry**: seven berries with five-pointed crowns, the crystal in the largest, open at its back. Can a vessel find that way in?
+2. **Coconut**: a bunch of nuts under feathered fronds. Do the fronds still read as feathers in the Mass form?
+3. **StarAnise**: about 340 prisms, 145 units across, eight boats in a flat star, open to the front. The crystal sits in the middle: easy to take?
+4. **RoseHip**: about 1,150 prisms, 270 units across, four flasks on a thorny arch, the crystal in the largest, open at its back.
+5. **Maple**: about 400 prisms, 200 units across. One leaf with the crystal in front of it, and two pairs of winged keys. Seen edge on the leaf is thin: does it still look good from the side?
+6. **Enoki**: about 930 prisms, 155 units tall, 34 threads with the crystal among them. Can a vessel pass between the threads to reach it?
+7. **Onion**: about 420 prisms, 200 units tall. Four rings, open front and back: can a vessel fly straight through and take the crystal on the way?
+
 ## 🔴 Olive, Tomato, Radish, Garlic, Pear, BellPepper, Broccoli, Apple, Leek, Celery, Hazelnut, Fennel, GingerRoot, Persimmon (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, so they also suit a cell with no floor. In most of them the crystal is inside a fruit or root with a window at the back.

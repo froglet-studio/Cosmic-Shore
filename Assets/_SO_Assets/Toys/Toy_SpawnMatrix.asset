@@ -5216,6 +5216,48 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c7a9cc02a2c7951b24d6c7dc6605bd24, type: 2}
     - {fileID: 11400000, guid: 497330d149f3f108e0120ee330901b47, type: 2}
     - {fileID: 11400000, guid: 6ce51b8c5b1d3c2979e5726260791c72, type: 2}
+  - Name: Maple
+    ElementConfigs:
+    - {fileID: 11400000, guid: 16d70adcea924b87f5c070676570ee4f, type: 2}
+    - {fileID: 11400000, guid: 69cc62ccb14882e7180c47bffe436e5a, type: 2}
+    - {fileID: 11400000, guid: 21c6f887e6048b2c03af82ad9ec9ce59, type: 2}
+    - {fileID: 11400000, guid: 912b2a1995e1a65139b8167ba3423ad4, type: 2}
+  - Name: Enoki
+    ElementConfigs:
+    - {fileID: 11400000, guid: 57173523080f3482b4217e8ee9609465, type: 2}
+    - {fileID: 11400000, guid: 42b02e5267959e5d4c9ad1bdbf0b7da8, type: 2}
+    - {fileID: 11400000, guid: 9a49d4a89852f2d781c1d9710b46aebf, type: 2}
+    - {fileID: 11400000, guid: 24608e4f73048a89edf725f2e6d53749, type: 2}
+  - Name: Onion
+    ElementConfigs:
+    - {fileID: 11400000, guid: 091432e14491438cddb17bc07f3c4d69, type: 2}
+    - {fileID: 11400000, guid: ba33dfb0c3f15d9a79317f3b099b8925, type: 2}
+    - {fileID: 11400000, guid: cfb8cbdc39ab582bf7424b191c63af54, type: 2}
+    - {fileID: 11400000, guid: 86b5dadf363e183d107fd88c5c435284, type: 2}
+  - Name: Blueberry
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3b006089cb5b9ed6814ab58cf5c13e9b, type: 2}
+    - {fileID: 11400000, guid: 5960aae30144f01c5a54161b72e9c2f1, type: 2}
+    - {fileID: 11400000, guid: 84a78ab24582182e721f68d79add1540, type: 2}
+    - {fileID: 11400000, guid: efeb3588ee0d998a6b2156aeda3f339a, type: 2}
+  - Name: Coconut
+    ElementConfigs:
+    - {fileID: 11400000, guid: a2b9a152e3ae6b0ea345df6be366fdc7, type: 2}
+    - {fileID: 11400000, guid: 9ec164cf97a09947f0489295ceb08b8e, type: 2}
+    - {fileID: 11400000, guid: 024cb25eb2d7c1ad8a2a9cbf50485b25, type: 2}
+    - {fileID: 11400000, guid: 441dea3a1a442b48d9e3bc36bbea1912, type: 2}
+  - Name: StarAnise
+    ElementConfigs:
+    - {fileID: 11400000, guid: 35d0aafb4592fe3b1112df0fa93b0b97, type: 2}
+    - {fileID: 11400000, guid: c6eaf0c765ac441143b0273176056250, type: 2}
+    - {fileID: 11400000, guid: 3d99e512bfb1a03f44e4961c52024c92, type: 2}
+    - {fileID: 11400000, guid: e0469641dfb61a4adf4a20038af282e8, type: 2}
+  - Name: RoseHip
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9d278fe36e73e7f2f6732494d2d565d6, type: 2}
+    - {fileID: 11400000, guid: 8eb379d042a14a15db7889c702686d66, type: 2}
+    - {fileID: 11400000, guid: 632ac2f1089276f57acb6033a29365c6, type: 2}
+    - {fileID: 11400000, guid: 9dba072a5806a428965c87aeebe85bdf, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -6987,6 +7029,20 @@ MonoBehaviour:
     Description: "It is not a root. It is a stem that decided to stay in bed, and every knuckle is a year. Each element is its own plant."
   - Species: Persimmon
     Description: "A day too early it turns your mouth to felt. After the first frost, with the leaves all gone, it is honey. Each element is its own plant."
+  - Species: Maple
+    Description: "It invented the helicopter and then let children throw it off bridges. Each element is its own plant."
+  - Species: Enoki
+    Description: "Kept in the dark it grows tall and pale and keeps looking for a door. Each element is its own plant."
+  - Species: Onion
+    Description: "Every layer is hiding another layer that is also hiding something. Each element is its own plant."
+  - Species: Blueberry
+    Description: "The blue is dust. Rub it off and the berry underneath is nearly black. Each element is its own plant."
+  - Species: Coconut
+    Description: "It falls in the sea, floats for three months, and starts again on somebody else's beach. Each element is its own plant."
+  - Species: StarAnise
+    Description: "Eight is lucky. Nature usually manages seven and a half. Each element is its own plant."
+  - Species: RoseHip
+    Description: "What is left when the rose has finished showing off. The birds think this is the good part. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
