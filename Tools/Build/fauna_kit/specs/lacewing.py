@@ -38,11 +38,14 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(K.grown(names[-1], "Core", [P(0.6, z0 - 0.9 * j)] + [U(*q) for q in pts], girth=((0.9, 0.4, 0.5)[j], 0.25), design="rib", section=2, step=(2.6, 3.0, 3.0)[j], sway=beat))
         cap = K.grown(f"Cap{k}_{s}", names[0], [K.along(limbs[-3], 1.0)[0], K.along(limbs[-2], 1.0)[0], K.along(limbs[-1], 1.0)[0]], girth=(0.4, 0.4), design="rib", section=2, step=2.0, sway=beat)
         limbs.append(cap)
-        membranes += [K.web(names[0], names[1], 4), K.web(names[1], names[2], 4)]
+        edges = [K.find(limbs, n) for n in names]
+        for j in (0, 1):                                                                         # the net: a cross vein that runs edge to edge and back
+            pts = [K.along(edges[j + i % 2], 0.24 + 0.076 * i)[0] for i in range(10)]
+            limbs.append(K.grown(f"Net{k}_{s}_{j}", names[j], pts, girth=(0.4, 0.3), design="rib", section=2, step=2.6, sway=dict(beat, amp=0.5)))
         prisms += K.plates(K.find(limbs, names[0]), (0.66,), (0.5, 1.8, 4.0))
 membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 2)]
 prisms.append(K.sting(tail, -LONG - 9.6, 5.0))
-VEINS = [f"Vane{{k}}_{s}_{j}" for s in (0, 1) for j in (1, 2)] + ["Cap{k}_0", "Cap{k}_1"]
+VEINS = [f"Vane{{k}}_{s}_{j}" for s in (0, 1) for j in (1, 2)] + ["Cap{k}_0", "Cap{k}_1"] + [f"Net{{k}}_{s}_{j}" for s in (0, 1) for j in (0, 1)]
 FORMS = {
     "Time": K.form(limbs, N, "one evening, all of it.", grow=[("stream", "Vane{k}_1_0", 0.97, (0.5, 0.0, -1.0), 22.0)]),
     "Charge": K.form(limbs, N, "every pane lit.", grow=[("blade", "Side{k}", 0.3, (1.0, 0.0, 0.8), 6.0)], thorns=["Vane{k}_0_0"], bare=["Side{k}"] + VEINS),

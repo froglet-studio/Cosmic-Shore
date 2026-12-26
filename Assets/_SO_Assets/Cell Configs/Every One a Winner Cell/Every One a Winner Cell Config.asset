@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One a Winner Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One a Winner
+  Description: The core is a fairground stall with a prize on every peg, and you may have any of them you can get a ring over. There is a teapot and a duck and a clock and a bear. The rings are in the air now, a good dozen of them, each as wide as a street, and they come in from three people at the edge who are all leaning over the rope. One ring has gone right round the whole stall, which does not count. Fly through the rings on their way in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c820f7a19aa28827677236b8648ec92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27c3525c7ff7d255806d412910aa2271, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 20519200
+    RestlessExitVolume: 20516000
+    FrenzyEnterVolume: 20566600
+    FrenzyExitVolume: 20557000

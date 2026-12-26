@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Say Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Say Thursday
+  Description: They had plenty of time. Everybody was going two by two, and it was all very orderly, and there was a list. The core is the unicorn. She has got the picnic. He said Thursday. She heard him quite distinctly, an old man with a beard, standing on a plank. He said that it would come on to rain on Thursday. So they did not hurry, and they stopped to look at some flowers, and the other one wanted to see if there was a rainbow. That is it, there, in the distance, with a giraffe on it. It has got both of the elephants, and it has got the wasps. It has got the two snails, who set off in March. There is a dove, who has come to say that they are ever so sorry. The other unicorn has asked if that was today. He has said, never mind, look at it, we have the whole place to ourselves. She has not said anything yet. She is putting up her umbrella.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e2f2edb80856828c8c75859c46b78be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fbed81143b96a5c14aec0e175355f12d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 146749200
+    RestlessExitVolume: 146746000
+    FrenzyEnterVolume: 146801600
+    FrenzyExitVolume: 146792000

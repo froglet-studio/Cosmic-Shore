@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then They Sweep It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then They Sweep It Up
+  Description: A great picture made of coloured sand lies flat round the core, wider than a town, laid a line at a time by people on their knees with little metal funnels. It has gates and lotuses and rings of flame, and every quarter answers the one across from it. It took them nine days and there is not a grain out of place. It is finished, so one of them has fetched a broom. Fly out over it from the middle, while there is still some left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b724dac5fde17ba3eb0aae2169078f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 551c22badc654c98250322af31e506b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 23299200
+    RestlessExitVolume: 23296000
+    FrenzyEnterVolume: 23346600
+    FrenzyExitVolume: 23337000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Second Class Cell Config
+  m_EditorClassIdentifier:
+  CellName: Second Class
+  Description: The inside of a pillar box, a minute before the post goes. Every letter in here is on its way to somebody. The core is a parcel, and it says on it which way up it would like to be. There is a hand at the slot with one more letter, and it has been there for some time. She has not decided. There is also a snail. It has been in here since Tuesday, and it has eaten most of a gas bill and one side of a love letter, which will arrive as a blank sheet and be taken the wrong way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f2f626b773b7226a7b0dfe816838ac2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0e228698f0ab9307897752c7803a917, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 249137200
+    RestlessExitVolume: 249134000
+    FrenzyEnterVolume: 249196600
+    FrenzyExitVolume: 249187000

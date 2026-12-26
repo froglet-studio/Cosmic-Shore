@@ -261,6 +261,14 @@ def open_lane(w, starts, clear=100):
         setattr(w, name, [getattr(w, name)[i] for i in keep])
 
 
+def first(w, *parts):
+    """Put these parts ahead of the rest. Where two prisms clip, the later one shrinks or goes, so a thin telling part (a rim,
+    a rib, an edge) must be laid before the mass it sits on. Call it last in build()."""
+    order = sorted(range(len(w.c)), key=lambda i: w.tag[i] not in parts)
+    for name in ("c", "R", "s", "dom", "kind", "tag"):
+        setattr(w, name, [getattr(w, name)[i] for i in order])
+
+
 def spaced(P, gap, want=None, taken=()):
     """Indices of points at least `gap` apart, in the order given; `taken` are places already used."""
     out, have = [], [np.asarray(p, float) for p in taken]

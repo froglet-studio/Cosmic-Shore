@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This One Is Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: This One Is Round
+  Description: It is warm, and it is dry, and somebody told somebody. There are ninety of them. They have all fitted in. It is a thing that cats can do. The ears of this one go under the chin of that one, and the feet of that one go either side of the ears of the next, and so on, up the wall, and over, and down again on the other side, and if you were to try to slide a piece of paper in anywhere they would all look at you. The core is a cat as well. It got here last. It has been round the whole cave twice, very politely, looking for a gap. There is not a gap. They have all budged up to look. It has been explained to it that it is nobody's fault. It is only that everyone else is the same shape, and this one is round. So it has had to have the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d0f13f940ebe84ff5c33676f4e833a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ab05d216c2707cb466a800ed634c519, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 252596200
+    RestlessExitVolume: 252593000
+    FrenzyEnterVolume: 252660600
+    FrenzyExitVolume: 252651000

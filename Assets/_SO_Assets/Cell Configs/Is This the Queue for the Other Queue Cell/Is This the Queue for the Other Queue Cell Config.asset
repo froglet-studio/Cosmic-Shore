@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is This the Queue for the Other Queue Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is This the Queue for the Other Queue
+  Description: It starts outside. It goes four times round, and people have brought sandwiches. The core is a small girl, and she is at the front. She has been in it since she was a baby. Her mother had the place before her, and her grandmother before that, and there was a man in the family who is supposed to have seen the door. Everybody is very good about it. Nobody pushes. If you have to go off for a minute then somebody will keep your place, and will mention it for years. This morning she turned round, and she asked the lady behind her what it was for. The lady said, well. Then she asked the man behind. It is going back along the line now. You can hear it go. It has been round twice already, and nobody has said anything yet, but some of them have started to look at their shoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a11e164dca9ac2ffed5e725d72fb2eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46f2dd3d84b6c3ee1d192e9d88656721, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 101212200
+    RestlessExitVolume: 101209000
+    FrenzyEnterVolume: 101277600
+    FrenzyExitVolume: 101268000

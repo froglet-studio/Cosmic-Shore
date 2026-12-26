@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Over the Top of Everest Cell Config
+  m_EditorClassIdentifier:
+  CellName: Over the Top of Everest
+  Description: You breathe in, and then you have to breathe it all out again by the same door, and there is always some left behind. A goose thinks that this is very funny. A goose has bags for the breathing and pipes for the using, and the air goes in at the back and along and out at the front, and it is always new. That is how they get over the mountains at night, talking. The core is in the middle of the pipes. Go in through a bag, choose a pipe and go with the wind. All along the sides are small rooms where it is let into the blood. You cannot turn round. Nobody has ever needed to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39dc31d5e7796acf3f7439091321b74a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e803e269f16d127abab8cd7e825b4be7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 35849200
+    RestlessExitVolume: 35846000
+    FrenzyEnterVolume: 35896600
+    FrenzyExitVolume: 35887000

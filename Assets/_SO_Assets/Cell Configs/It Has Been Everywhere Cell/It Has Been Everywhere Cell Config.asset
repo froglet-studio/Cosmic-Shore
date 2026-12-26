@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Everywhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Everywhere
+  Description: Something ate its way round this wall. It was not in a hurry. It began at the bottom, and it went along a bit, and up a bit, and back, and it never once went through a place where it had been before, because there is nothing left to eat there. It never left a place out either. You would think that you have to choose. If you follow it with your finger then your finger will go everywhere there is, and you will not lift it, and you will not cross your own way, and you will be some time. It changes colour as it goes. That is only the different kinds of rock. The core is where it stopped. It is all curled up. It has done the whole cave, and it is very round now, and it has gone to sleep with its mouth against the last bit, so as to know where to start.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a92d1f179d0968823cb4bc5804e75331, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e84fbdf1a518c38d356bca5c4454e90c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 228101200
+    RestlessExitVolume: 228098000
+    FrenzyEnterVolume: 228161600
+    FrenzyExitVolume: 228152000
