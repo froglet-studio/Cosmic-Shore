@@ -420,15 +420,20 @@ namespace CosmicShore.Player
             }
             if (arg == "autopilot")
             {
-                // The local pilot's own vessel flies itself, through the game's own ToggleAIPilot (an AI seat's
+                // The local pilot's own vessel flies itself, handed to the game's AI pilot (an AI seat's
                 // pilot), so a scripted run films that vessel using its abilities with nobody at the controls
                 // (Port/tools/amoebius_scenes.py render --clip: the clips the Froglet Atlas plays in each circle).
+                // Through IdleAutopilot.HandOver, the game's own hand-over (PilotControl.TrySetAIFlies), never a bare
+                // ToggleAIPilot: the hand-over also PAUSES the pilot's InputController. Left running, its strategy (the
+                // pad's, when one is connected, or the keyboard's) rewrote the resting sticks and triggers every frame
+                // before the hull read them, and the AI's writes landed after: an Urchin, whose throttle is RT - LT and
+                // parks at rest, read 0 and sat at its spawn for the whole match (Railrush, Hijack, 2026-12-23).
                 int n = 0;
                 foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
                 {
                     var player = v.VesselStatus?.Player;
-                    if (player == null || !player.IsLocalPilot) continue;
-                    v.ToggleAIPilot(true);
+                    if (player == null || !player.IsLocalPilot || v.VesselStatus.AIPilot == null) continue;
+                    IdleAutopilot.HandOver(v);
                     n++;
                 }
                 Console.WriteLine($"[arcade] autopilot on {n} local vessel(s)");

@@ -313,10 +313,12 @@ namespace CosmicShore.Gameplay
         public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
 
         /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
-        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand). A cell with no
+        /// flora, or a library with the ecology off, holds a null controller (see <see cref="Ecology"/>): nothing
+        /// to count against, so the meal is not counted.</summary>
         public static void ReportEaten(Cell host, float volume)
         {
-            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco?.Eat(volume);
         }
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>

@@ -70,7 +70,7 @@ namespace CosmicShore.Core
         [SerializeField, Tooltip("Seconds to wait for PlayerDataService init after auth.")]
         private float playerDataTimeout = 5f;
 
-        [SerializeField, Tooltip("Hard safety timeout - force-navigates to main menu if everything hangs.")]
+        [SerializeField, Tooltip("Hard safety timeout on signing in - force-navigates to main menu if it hangs. Loading the profile after it has its own (Player Data Timeout).")]
         private float safetyTimeout = 10f;
 
         [SerializeField, Tooltip("Seconds to wait per attempt for HostConnectionService to start the Relay host (minimum 15s). Three attempts are made before giving up.")]
@@ -103,6 +103,16 @@ namespace CosmicShore.Core
 
         bool _signedInSubscribed;
 
+        /// <summary>When (realtimeSinceStartup) the boot gives up on the flow. Pushed back once signed in.</summary>
+        float _safetyDeadline;
+
+        /// <summary>The boot decided there is no session to be had now: the menu starts offline without waiting for Relay.</summary>
+        bool _startOffline;
+
+        /// <summary>Play as guest presses that ended with no session. The second one starts the game offline.</summary>
+        int _guestFailures;
+        const int GuestFailuresBeforeOffline = 2;
+
         AuthenticationData AuthData => _authDataVariable?.Value;
 
         // ──────────────────────────────────────────────
@@ -118,6 +128,10 @@ namespace CosmicShore.Core
 
             if (confirmUsernameButton)
                 confirmUsernameButton.onClick.AddListener(OnConfirmUsernameClicked);
+
+            // Enter in the name field confirms it; it only left the field before.
+            if (usernameInputField)
+                usernameInputField.onSubmit.AddListener(OnUsernameSubmitted);
 
             if (signInChooser)
             {
@@ -140,6 +154,9 @@ namespace CosmicShore.Core
 
             if (confirmUsernameButton)
                 confirmUsernameButton.onClick.RemoveListener(OnConfirmUsernameClicked);
+
+            if (usernameInputField)
+                usernameInputField.onSubmit.RemoveListener(OnUsernameSubmitted);
 
             if (signInChooser)
             {
@@ -194,12 +211,18 @@ namespace CosmicShore.Core
                 // player first: nothing here is worth doing while they cannot see it.
                 await WaitForPrivacyFlowAsync(ct);
 
-                // Race the entire auth flow against a hard safety timeout.
-                // WhenAny returns the 0-based index of the first task to complete.
+                // Race the auth flow against a hard safety timeout. The deadline moves once the player is signed in
+                // (HandlePostAuthFlowAsync): a slow profile load is not a server that cannot be reached, and cutting it
+                // short skipped the pilot-name step for new players.
+                // WhenAny returns the 0-based index of the first task to complete; the loser is cancelled, so a flow
+                // that was timed out cannot open the sign-in window or the name step over the menu it is loading.
+                using var flow = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                _safetyDeadline = Time.realtimeSinceStartup + safetyTimeout;
                 int winnerIndex = await UniTask.WhenAny(
-                    RunAuthFlowCoreAsync(ct),
-                    UniTask.Delay(TimeSpan.FromSeconds(safetyTimeout), ignoreTimeScale: true, cancellationToken: ct)
+                    RunAuthFlowCoreAsync(flow.Token),
+                    UniTask.WaitUntil(() => Time.realtimeSinceStartup >= _safetyDeadline, cancellationToken: flow.Token)
                 );
+                flow.Cancel();
 
                 if (winnerIndex == 1 && !_navigated)
                 {
@@ -317,7 +340,19 @@ namespace CosmicShore.Core
                 }
             }
 
-            // 3. No cached auth - show UI or auto-login.
+            // 3. Nobody to sign in, and asking would strand the player: the sign-in window has no way past it without a
+            //    connection. Play offline when they chose to, when the device has no network, or the first time a
+            //    saved session is still there but could not be restored. Coming back online after that asks: UGS drops the
+            //    token only when the token is invalid, so any other lasting refusal would keep the player offline for good.
+            if (StartsOfflineWithoutSession(_offlineMode is { OfflinePreferred: true }, IsOffline,
+                                            _facade is { SessionTokenExists: true, SessionRestoreFailures: <= 1 }))
+            {
+                CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] No session and no way to get one now. Starting offline.");
+                StartOffline();
+                return;
+            }
+
+            // 4. No cached auth - show UI or auto-login.
             HideLoading();
             if (authPanel != null)
             {
@@ -334,6 +369,19 @@ namespace CosmicShore.Core
                 CSDebug.LogWarning("[AuthScene] No auth panel in scene - attempting automatic anonymous sign-in.");
                 await AttemptAutoSignInAsync(ct);
             }
+        }
+
+        /// <summary>
+        /// Without a session: true starts the game offline, false asks the player to sign in.
+        /// </summary>
+        internal static bool StartsOfflineWithoutSession(bool offlinePreferred, bool deviceOffline, bool savedSessionNotRestored) =>
+            offlinePreferred || deviceOffline || savedSessionNotRestored;
+
+        /// <summary>To the menu on the offline local host. The offline notice explains it, unless the player chose it.</summary>
+        void StartOffline()
+        {
+            _startOffline = true;
+            NavigateToMainMenu();
         }
 
         // ──────────────────────────────────────────────
@@ -433,6 +481,8 @@ namespace CosmicShore.Core
         {
             _awaitingPlayerInput = false;   // they acted - this is no longer a parked boot
             if (guestLoginButton) guestLoginButton.interactable = false;
+            // The other ways in wait too: UGS refuses a second sign-in beside this one, which read as a wrong password.
+            if (signInChooser) signInChooser.SetBusy(true);
             ClearStatusMessages();
             ShowLoading(signingInLine, BootStep.SigningIn);
 
@@ -447,8 +497,8 @@ namespace CosmicShore.Core
                     // treat "no session" as a failed attempt, not a success.
                     if (!_facade.IsSignedIn)
                     {
-                        ShowGuestSignInFailed();
                         CSDebug.LogWarning("[AuthScene] Guest login did not produce a session.");
+                        OnGuestSignInFailed();
                         return;
                     }
                 }
@@ -458,8 +508,8 @@ namespace CosmicShore.Core
             catch (OperationCanceledException) { /* scene destroyed */ }
             catch (Exception ex)
             {
-                ShowGuestSignInFailed();
                 CSDebug.LogWarning($"[AuthScene] Guest login failed: {ex}");
+                OnGuestSignInFailed();
             }
             finally
             {
@@ -478,9 +528,11 @@ namespace CosmicShore.Core
 
         void CancelProviderSignIn()
         {
-            _providerCts?.Cancel();
-            _providerCts?.Dispose();
+            // Cleared first: Cancel() can run the cancelled sign-in's own continuation before it returns.
+            var running = _providerCts;
             _providerCts = null;
+            running?.Cancel();
+            running?.Dispose();
         }
 
         /// <summary>
@@ -490,8 +542,8 @@ namespace CosmicShore.Core
         /// </summary>
         async UniTask RunPlatformSignInAsync(SignInProvider provider, bool silent, CancellationToken ct)
         {
-            _awaitingPlayerInput = false;   // a sign-in of our own is under way; the late-sign-in net must not race it
             CancelProviderSignIn();
+            _awaitingPlayerInput = false;   // a sign-in of our own is under way; the late-sign-in net must not race it
             if (authPanel) authPanel.SetActive(true);
             if (usernameSetupPanel) usernameSetupPanel.SetActive(false);
             HideLoading();
@@ -522,14 +574,17 @@ namespace CosmicShore.Core
             {
                 await MainThreadDispatcher.SwitchToMainThreadAsync();
                 if (ct.IsCancellationRequested) return;      // scene leaving
-                if (silent) ShowAuthPanel();                 // Other ways: the chooser
-                return;                                      // Cancel: the chooser already came back
+                // Cancel, or Other ways: back to the chooser, waiting for the player again - unless another sign-in
+                // replaced this one and owns the window now.
+                if (_providerCts == null) ShowAuthPanel();
+                return;
             }
             catch (Exception ex)
             {
                 outcome = new SignInOutcome(SignInStatus.Failed, ex.Message);
             }
             await MainThreadDispatcher.SwitchToMainThreadAsync();
+            if (ct.IsCancellationRequested) return;          // scene leaving
 
             if (outcome.Succeeded && (_facade == null || _facade.IsSignedIn))
             {
@@ -553,6 +608,19 @@ namespace CosmicShore.Core
             ParkForPlayerInput($"{provider} sign-in did not finish");
         }
 
+        /// <summary>No network, or a second failure in a row: the game starts offline rather than keeping the player at
+        /// a button that cannot work. A first failure with a network up says so and lets them try again.</summary>
+        void OnGuestSignInFailed()
+        {
+            _guestFailures++;
+            if (IsOffline || _guestFailures >= GuestFailuresBeforeOffline)
+            {
+                StartOffline();
+                return;
+            }
+            ShowGuestSignInFailed();
+        }
+
         void ShowGuestSignInFailed()
         {
             HideLoading();
@@ -570,9 +638,12 @@ namespace CosmicShore.Core
         async UniTask HandlePostAuthFlowAsync(CancellationToken ct)
         {
             ShowLoading(loadingProfileLine, BootStep.LoadingProfile);
+            // The profile wait below has its own timeout; the sign-in's safety timeout only backs it up from here.
+            _safetyDeadline = Mathf.Max(_safetyDeadline, Time.realtimeSinceStartup + playerDataTimeout + 5f);
 
-            // Wait for PlayerDataService to initialize, with a timeout.
-            if (_playerDataService != null && !_playerDataService.IsInitialized)
+            // Wait for the signed-in player's own profile, with a timeout. After an offline start the service is already
+            // initialized, but with a stand-in, so IsInitialized alone does not say the profile is theirs.
+            if (_playerDataService != null && !_playerDataService.HoldsSignedInProfile)
             {
                 using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 timeoutCts.CancelAfter(TimeSpan.FromSeconds(playerDataTimeout));
@@ -580,12 +651,12 @@ namespace CosmicShore.Core
                 try
                 {
                     await UniTask.WaitUntil(
-                        () => _playerDataService.IsInitialized,
+                        () => _playerDataService.HoldsSignedInProfile,
                         cancellationToken: timeoutCts.Token);
                 }
                 catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                 {
-                    CSDebug.LogWarning("[AuthScene] PlayerDataService init timed out. Continuing anyway.");
+                    CSDebug.LogWarning("[AuthScene] The player's profile did not load in time. Continuing anyway.");
                 }
             }
 
@@ -600,16 +671,7 @@ namespace CosmicShore.Core
             }
         }
 
-        bool CheckIfUsernameNeeded()
-        {
-            if (_playerDataService == null || !_playerDataService.IsInitialized)
-                return false;
-
-            var profile = _playerDataService.CurrentProfile;
-            return profile == null
-                || string.IsNullOrEmpty(profile.Identity.DisplayName)
-                || profile.Identity.DisplayName.StartsWith("Pilot", StringComparison.Ordinal);
-        }
+        bool CheckIfUsernameNeeded() => _playerDataService != null && _playerDataService.NeedsDisplayName;
 
         // ──────────────────────────────────────────────
         //  Username Setup (button handler)
@@ -623,6 +685,8 @@ namespace CosmicShore.Core
         /// profile save against a scene that was already leaving.
         /// </summary>
         bool _usernameSubmitInFlight;
+
+        void OnUsernameSubmitted(string _) => OnConfirmUsernameClicked();
 
         void OnConfirmUsernameClicked()
         {
@@ -882,12 +946,18 @@ namespace CosmicShore.Core
 
         /// <summary>
         /// For a run with nobody at the keyboard (the mode smoke test, the real-play fidelity run): when the boot is
-        /// parked on the username step, go to the menu without claiming a name, as the scene's safety timeout does for
-        /// a boot that hangs. Returns whether it was parked there. Never called by the game itself.
+        /// parked on the sign-in window, press Play as guest; when it is parked on the username step, go to the menu
+        /// without claiming a name, as the scene's safety timeout does for a boot that hangs. Returns whether the
+        /// username step was skipped, so a caller keeps asking until it is. Never called by the game itself.
         /// </summary>
         public bool SkipUsernameStepUnattended()
         {
             if (!_awaitingPlayerInput) return false;
+            if (!IsAlreadySignedIn())
+            {
+                OnGuestLoginClicked();
+                return false;
+            }
             NavigateToMainMenu();
             return true;
         }
@@ -937,7 +1007,7 @@ namespace CosmicShore.Core
             // because "the player has no network" and "UGS is having a bad day" deserve the
             // attempts.
             bool offlinePreferred = _offlineMode != null && _offlineMode.OfflinePreferred;
-            var plan = PlanBootNetwork(offlinePreferred, IsOffline, _offlineMode?.IsOfflineSession ?? false,
+            var plan = PlanBootNetwork(offlinePreferred, IsOffline || _startOffline, _offlineMode?.IsOfflineSession ?? false,
                                        webToybox: WebToybox.IsBuild);
             bool attemptRelay = plan.AttemptRelay;
 
