@@ -2355,6 +2355,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 211. **Oncorhynchus, Chitala**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (knifefish to the species, sure 3 and 3; salmon sure 2 and 2). Both said pink salmon where it had been written up as a sockeye, so its text was corrected; the shape did not change.
 212. **Xiphophorus, Macrosiphum**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (swordtail sure 3 and 3, aphid sure 2 and 3). Both found the aphid's pipes too fat; they were slimmed by about 40 percent afterwards and not judged again.
 213. **Umbonia, Osteoglossum**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (treehopper sure 3 and 3, both to the species; arowana sure 2 and 2, both said the Asian one where the silver one was meant). Both found the arowana's tail an empty ring; three rays were added afterwards and not judged again.
+214. **Gasterosteus**: ride each in all four elements. Two of two fresh judges named it at the first guess in the first judging, sure 3 and 3, both to the species.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
