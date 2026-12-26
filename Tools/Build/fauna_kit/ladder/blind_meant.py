@@ -204,6 +204,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "polypterus": ("a bichir", ["bichir", "polypterus", "ropefish", "reedfish"], ["gar", "lungfish", "arapaima", "bowfin"]),
  "rupicola": ("a cock-of-the-rock", ["cock-of-the-rock", "cock of the rock", "rupicola"], ["crowned pigeon", "hoopoe", "crested bird"]),
  "ceratogaulus": ("a horned gopher", ["horned gopher", "ceratogaulus", "epigaulus", "mylagaulid"], ["mole", "gopher", "marmot", "badger"]),
+ "alucita": ("a many-plumed moth", ["plumed moth", "plume moth", "alucita", "alucitid", "twenty-plume", "pterophorid"], ["moth", "butterfly", "feather star"]),
+ "duliticola": ("a trilobite beetle", ["trilobite beetle", "duliticola", "platerodrilus", "net-winged beetle larva"], ["trilobite", "beetle larva", "firefly larva", "isopod"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
