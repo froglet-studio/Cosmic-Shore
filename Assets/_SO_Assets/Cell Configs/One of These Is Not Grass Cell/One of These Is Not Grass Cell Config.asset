@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of These Is Not Grass Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of These Is Not Grass
+  Description: It is a sea horse that was never folded up. It is as thin as a straw, it is the colour of the grass and the shape of the grass, and it stands on its tail among the grass with its nose in the air, and when a wave goes over it leans the way the grass is leaning. There are five of them here. The biggest is the father, and he has the eggs stuck in rows all down his front. Come in low through the stems, round the core, up beside him with your eye to his eye, over the tops of the grass, and back down where it parts.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df1043120f3f6633c26fb83654d5b664, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31a04e2d8d09fdcf4847cad19065f70c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 60282200
+    RestlessExitVolume: 60279000
+    FrenzyEnterVolume: 60329600
+    FrenzyExitVolume: 60320000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Used to Be Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Used to Be Me
+  Description: A crab cannot grow, because it is wearing its bones, so once a year it undoes itself along the back and climbs out. All of it comes out, every leg out of every leg, and the eyes out of the eyes, and what is left behind is a whole crab with nobody in it. For a day or two the new one is as soft as butter, and it stands about swelling up and hoping that nobody has noticed. Come in under the lid where the old one is open, round the core, down the inside of an empty leg, and up over the top to meet the owner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d80b31d08115d5c715c466ed43230bc3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a5674f2bcfb060fbcbd998fca40e0c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 57676200
+    RestlessExitVolume: 57673000
+    FrenzyEnterVolume: 57724600
+    FrenzyExitVolume: 57715000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Down the Stairs Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Down the Stairs Like That
+  Description: A woodpecker goes up a tree and has to fly back down to the bottom. A treecreeper goes up a tree and has to fly back down to the bottom. This one walks up, turns round, and walks down again head first, and it finds everything the other two missed. It has pushed the core into a crack in the bark so that it will stay still, and now it is going to hit it. Come in under the beak, go round the core, up along its orange belly between the feet, round the back of the tree, and out past its tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee7bd74bea6a476dba994b2fb1f4a883, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31da52ea99c0ccc8cf72734692403b74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 63967200
+    RestlessExitVolume: 63964000
+    FrenzyEnterVolume: 64016600
+    FrenzyExitVolume: 64007000
