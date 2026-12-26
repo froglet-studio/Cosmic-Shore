@@ -16022,6 +16022,20 @@ And three that are nearly all legs:
 
 They ask for a creature that cannot leave a light alone, for a crowd that turns into one big animal when it is touched, and for a creature that has grown out of every house there is.
 
+And nine more, each with one trick of its own:
+
+- **Do Not Look Up**: a peregrine diving past the core with its wings shut, and the air parting round it.
+- **He Always Reverses In**: a warthog looking out of its burrow with the core between its tusks.
+- **It Can Manage, Thank You**: a click beetle jumping off its back and over the core, in five moments.
+- **Help Yourselves**: a mother caecilian coiled round the core, with nine young eating her skin.
+- **Backwards, and in Yellow Trousers**: a manakin sliding backwards along a branch, three times, towards one who is watching.
+- **Back in the Spring**: a mountain weta frozen solid over the core, with one foot up.
+- **He Has Been Practising**: a turkey at full display with the core for its chest.
+- **Strictly Speaking, It Is Falling**: a flying squirrel spread out flat, with the core against its stomach.
+- **Everybody Sway**: a leaf insect hanging from a twig, among some leaves.
+
+They ask for creatures whose way of living is a trick: falling, jumping without legs, freezing, being eaten a little, or being mistaken for something else.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

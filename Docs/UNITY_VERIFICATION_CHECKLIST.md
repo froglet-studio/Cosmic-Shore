@@ -2947,6 +2947,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Not Look Up, He Always Reverses In, It Can Manage, Thank You, Help Yourselves, Backwards, and in Yellow Trousers, Back in the Spring, He Has Been Practising, Strictly Speaking, It Is Falling and Everybody Sway (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Look Up**: come up from under the core and meet the falcon. Does it look fast?
+2. **He Always Reverses In**: fly between the tusks and round the core. Do you see a face at once?
+3. **It Can Manage, Thank You**: follow the beetle over the core. Is it clear that it is one beetle, five times?
+4. **Help Yourselves**: fly along her back past the young. Can you tell which end is her head?
+5. **Backwards, and in Yellow Trousers**: fly along the branch. Do the three birds read as birds?
+6. **Back in the Spring**: come in between the feelers and under the knees. Is there room?
+7. **He Has Been Practising**: fly up his front and over the fan.
+8. **Strictly Speaking, It Is Falling**: come up from below. Do the trees on both sides leave enough sky?
+9. **Everybody Sway**: fly down her back and through the real leaves behind the core.
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Only Came In for the Light, If You Come In They All Bounce and It Is Not Sharing That (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
