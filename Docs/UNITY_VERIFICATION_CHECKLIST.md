@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Stings Everybody Else, Has Everybody Got a Seat and Nobody Has Cleaned in There (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Stings Everybody Else**: fly in among the arms, round the core and out past the biggest fish. Is there room between the arms?
+2. **Has Everybody Got a Seat**: fly along under the bough, then over the top. Do the nine on her back read as young ones?
+3. **Nobody Has Cleaned in There**: fly in at the door past the bill, round the core, and out of the split at the back.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Saw You First, So They Cannot Eat Each Other and Leave Some and It Grows Back (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

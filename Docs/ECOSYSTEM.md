@@ -14696,6 +14696,14 @@ And three about good manners:
 
 They ask for a creature that turns to look at the nearest pilot, for one that hangs each egg on a stalk out of reach of the others, and for creatures that eat a plant only as fast as it grows.
 
+And three about home and family:
+
+- **It Stings Everybody Else**: four clownfish living in an anemone, with the core for its mouth.
+- **Has Everybody Got a Seat**: an opossum going along a bough with all nine young on her back and her tail round the core.
+- **Nobody Has Cleaned in There**: a hoopoe bringing a grub to the door of an old hollow tree. The core lives inside.
+
+They ask for one creature that can live among the danger prisms of another, for small creatures that ride on a big one and drop off when they are grown, and for a smell that turns bigger creatures away from a nest.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
