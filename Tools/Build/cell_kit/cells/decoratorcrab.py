@@ -229,5 +229,5 @@ FLORA = [
     {"species": "Bladderwrack", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Crab", "Mass"), ("Seahorse", "Time"), ("Octopus", "Charge"), ("Minnow", "Space"))]
+    ("SpiderCrab", "Mass"), ("Seahorse", "Time"), ("Octopus", "Charge"), ("Minnow", "Space"))]
 HIVES = []

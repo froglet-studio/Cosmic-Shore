@@ -15358,6 +15358,14 @@ And three that look worse than they are:
 
 They ask for a creature that is a net, for one that has to be warmed by the core before it can do anything, and for creatures that settle a quarrel by looking.
 
+And three that leave in a hurry:
+
+- **It Is Mostly Leg**: a jerboa in the middle of a hop, with the core for its round body, very long ears and a flag on the end of its tail.
+- **It Has Two Hundred Eyes and No Head**: a scallop standing open with the core in its doorway and a row of eyes along each edge, and the starfish it is leaving because of.
+- **It Did Say Not to Touch**: a bombardier beetle firing, with the core for the bang, and a toad on the wrong end of it.
+
+They ask for a creature that is never where it was going to be, for one that sees all along its edge and has nobody in charge, and for one with a bang in it that pushes away whatever has hold of it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

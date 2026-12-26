@@ -175,5 +175,5 @@ FLORA = [
     {"species": "ReindeerLichen", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Midge", "Time"), ("Grasshopper", "Mass"), ("Mantid", "Charge"), ("Dragonfly", "Space"))]
+    ("Midge", "Time"), ("StalkEyedFly", "Mass"), ("Mantid", "Charge"), ("Dragonfly", "Space"))]
 HIVES = []
