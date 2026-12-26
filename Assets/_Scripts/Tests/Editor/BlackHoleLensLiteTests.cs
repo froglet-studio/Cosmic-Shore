@@ -144,6 +144,38 @@ namespace CosmicShore.Tests
                 prev = v;
             }
         }
+
+        [Test]
+        public void DepthClaims_TheFirstToLetGoNeverUndoesTheOther()
+        {
+            var go = new GameObject("DepthClaimsTestCamera", typeof(Camera));
+            try
+            {
+                var cam = go.GetComponent<Camera>();
+                var data = go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                data.requiresDepthOption = UnityEngine.Rendering.Universal.CameraOverrideOption.Off;
+
+                // a vortex ring goes live, then the camera comes into a LensLite hole's reach
+                BlackHoleLens.DepthClaims.Claim(cam, data);
+                BlackHoleLens.DepthClaims.Claim(cam, data);
+                // the ring ends while the Lite lens still draws: depth must stay on under it
+                BlackHoleLens.DepthClaims.Release(cam);
+                Assert.AreEqual(UnityEngine.Rendering.Universal.CameraOverrideOption.On, data.requiresDepthOption,
+                    "a lens letting go switched the depth texture off under another live lens.");
+                // the Lite lens lets go: the camera's own setting comes back, not the ring's On
+                BlackHoleLens.DepthClaims.Release(cam);
+                Assert.AreEqual(UnityEngine.Rendering.Universal.CameraOverrideOption.Off, data.requiresDepthOption,
+                    "the last lens to let go must restore the camera's own setting.");
+                // a stray release (nothing held) touches nothing
+                BlackHoleLens.DepthClaims.Release(cam);
+                Assert.AreEqual(UnityEngine.Rendering.Universal.CameraOverrideOption.Off, data.requiresDepthOption);
+            }
+            finally
+            {
+                BlackHoleLens.DepthClaims.ResetOnLoad();
+                Object.DestroyImmediate(go);
+            }
+        }
     }
 }
 #endif

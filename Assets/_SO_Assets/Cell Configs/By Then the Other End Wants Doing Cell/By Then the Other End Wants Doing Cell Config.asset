@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: By Then the Other End Wants Doing Cell Config
+  m_EditorClassIdentifier:
+  CellName: By Then the Other End Wants Doing
+  Description: A great iron bridge goes all the way round, in diamonds, on sixteen stone feet, and they are painting it. They have been round before. Behind them it is bright and wet, and in front of them it is dull and flaking, and there is one place where the new paint meets the old and nobody looks at it for long. Fly through the middle where the trains go, out between the struts, and find the seven people with the brushes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54a21fa821ba717482db9cb6c5cb66d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6610991038881e843d8e1e4266ce74a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 38977200
+    RestlessExitVolume: 38974000
+    FrenzyEnterVolume: 39026600
+    FrenzyExitVolume: 39017000

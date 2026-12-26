@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then There Was No Hill Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then There Was No Hill
+  Description: There was a queue for this. The sign said forty minutes from here. The core is in the middle of the loop, and the rails go down and under and up and over it, and there is a bit at the very top where nobody weighs anything at all, and that is where the shoe came off. Ride the rails. They lean before you need them to. The bar came down on everybody's knees with a clunk, and somebody asked if it was meant to do that, and then there was the long hill with the chain going tick, tick, tick, and then there was no hill. It says to hold on. Look at them. The man in the last car has his eyes shut and has paid nine pounds. There is a camera on the bend and there he will be, for ever, on a key ring. Mind the shoe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14e1363a2ca1bc39513db3bf8522d3e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 598bf65df4ca7a72d1f84de2b309932a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 38170200
+    RestlessExitVolume: 38167000
+    FrenzyEnterVolume: 38217600
+    FrenzyExitVolume: 38208000

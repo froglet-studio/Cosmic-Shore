@@ -39,6 +39,10 @@ for d in "$REFDIR"/*.dll; do printf -- '-r:"%s"\n' "$(native "$d")" >> "$OUT/ref
   echo "namespace CosmicShore.Utility {"
   sed -n '/public enum CSLogChannel/,/^    }/p' "$ROOT/Assets/_Scripts/Utility/Foundation/CSDebug.cs"
   echo "}"
+  # The gyroid lattice's block names, out of the assembler that declares them (its class needs the whole prism system).
+  echo "namespace CosmicShore.Gameplay {"
+  sed -n '/public enum GyroidBlockType/,/^    }/p' "$ROOT/Assets/_Scripts/Controller/Assemblers/GyroidAssembler.cs"
+  echo "}"
 } > "$OUT/Generated.cs"
 
 # Every repo source the harness compiles. The driver hashes this same list into the render

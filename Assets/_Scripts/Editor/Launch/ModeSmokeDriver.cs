@@ -206,12 +206,10 @@ namespace CosmicShore.Editor
             }
             if (_skippedName) return;
             var auth = UnityEngine.Object.FindAnyObjectByType<AuthenticationSceneController>();
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-            if (auth && auth.GetType().GetField("_awaitingPlayerInput", flags)?.GetValue(auth) is true)
+            if (auth && auth.SkipUsernameStepUnattended())
             {
                 _skippedName = true;
                 Note("skipped the username step");
-                auth.GetType().GetMethod("NavigateToMainMenu", flags)?.Invoke(auth, null);
             }
         }
 

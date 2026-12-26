@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is Meant to Be a Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is Meant to Be a Dog
+  Description: Somebody is good at balloons. The core has a crowd of animals standing all over it, twisted out of long ones, and each is two or three houses high. There is a dog. There is another dog with a longer neck, which is a giraffe, and one with bigger ears, which is a rabbit. The next is a snake, and that one was easy. One went bang, and it is now four feet and a lot of small pieces. One was let go before the knot was tied, and it is still going round the sky. Fly under the dog and out between the giraffe's knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5a3d6a315de6c44f6e811f9184409e64, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c0e2c4b962e13a8fe3d1ab78a11d0ec6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afb319cb3951280a068f1e3f5d1f40b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 23461200
+    RestlessExitVolume: 23458000
+    FrenzyEnterVolume: 23508600
+    FrenzyExitVolume: 23499000

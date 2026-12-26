@@ -1,124 +1,78 @@
-"""Siphon: a colonial drifting hunter. A float, three swept stems, and from each a curtain of fishing lines.
+"""The Siphon: a man o' war: a clear bladder with a pleated sail along it, a knot of blue under it, and a curtain of coiled lines.
 
-THE REAL ANIMAL (Physalia, Apolemia, Praya): not one animal but a colony: a gas float, a stem of swimming bells, and
-long curtains of fishing tentacles that hang and sweep. A child draws a balloon with a fringe of strings.
-THE HYPERSEA'S: no bell (that is the Nettle and the Medusa). A short float-hub, then three stems swept out sideways
-to radius 40, each dropping four fishing lines straight back with a woven curtain between stem and hem: end-on a
-three-bladed fan, from the side wide curtains. It drifts slowly and eats on every side.
+THE REAL ANIMAL (Physalia physalis): not one animal but a colony: a gas float drawn out to a point, a crimped crest it can raise as a sail, clusters of feeding mouths, and beaded
+fishing lines that hang far below and pull up in tight coils.
+THE HYPERSEA'S: N = 2, the float lies ACROSS the way it drifts, crimped sail ahead and lines streaming behind, which is how it is always drawn from the side. (Until 2026-12-24 it was three stems.)
+
+PRISMS: 1 on the axis, 4 on each side + 1 sting = 10, the count and sizes it always had.
+MOTION: it drifts; the lines ripple long after.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
-core = K.grown("Float", None, [[0, 0, -1.6], [0, 0, -6.0], [0, 0, -11.0], [0, 0, -16.0]], girth=(1.7, 0.6), design="core")
-tail = K.grown("Trail", "Float", [[0, 0, -16.0], [0, 0, -26.0], [0, 0, -36.0], [0, 0, -46.0]], girth=(0.3, 0.08), design="whip",
-               sway={"dir": [0, 1, 0], "amp": 2.0, "waves": 1.0})
-limbs, prisms, webs = [], [], []
+N, LONG = 2, 22.0
+SWAY = {"dir": [0, 1, 0], "amp": 3.0, "waves": 1.2, "pow": 1.3}
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -8.0], [0, 0, -15.0], [0, 0, -LONG]], girth=(1.2, 0.5), design="core", step=2.4)
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 14.0], [0, 0, -LONG - 28.0], [0, 0, -LONG - 42.0]], girth=(0.4, 0.1), design="whip", sway=dict(SWAY, amp=2.0))
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-    stem = K.grown(f"Stem{k}", "Float", [P(1.2, -4.0), P(12.0, -6.0, 0.08), P(26.0, -12.0, 0.14), P(40.0, -20.0, 0.10)],
-                   girth=(0.8, 0.25), design="spar", sway={"dir": "radial", "amp": 2.0, "waves": 0.5})
-    hem = K.grown(f"Hem{k}", f"Stem{k}", [P(12.0, -6.0, 0.08), P(15.0, -18.0, 0.14), P(26.0, -28.0, 0.18), P(38.0, -34.0, 0.12)],
-                  girth=(0.4, 0.12), design="spar", sway={"dir": "radial", "amp": 3.0, "waves": 0.7})
-    limbs += [stem, hem]
-    webs.append({"name": f"Curtain{k}", "a": f"Stem{k}", "b": f"Hem{k}", "across": 6})
-    for j, t in enumerate((0.35, 0.6, 0.85)):
-        root, _ax = K.along(stem, t)
-        r, z = K.rz(root)
-        line = K.grown(f"Line{k}_{j}", f"Stem{k}", [root, P(r + 1.0, z - 6.0, 0.16 - 0.02 * j), P(r + 2.5, z - 13.0, 0.2 - 0.03 * j),
-                                                   P(r + 2.0, z - 20.0, 0.2 - 0.03 * j)],
-                       girth=(0.25, 0.07), design="whip", sway={"dir": "radial", "amp": 3.0, "waves": 1.2})
+    P = lambda r, z, a=a: K.polar(r, a, z)
+    top = K.grown(f"Top{k}", None, [P(0.3, 1.8), P(0.3, 5.4), P(6.0, 5.2), P(12.0, 4.0), P(17.0, 1.8), P(21.0, 0.6), P(25.0, 2.2)], girth=(1.4, 0.8), design="rib", section=2, step=1.9)
+    under = K.grown(f"Under{k}", "Core", [P(0.3, -7.6), P(6.0, -7.2), P(12.0, -5.8), P(17.0, -3.4), P(21.0, -1.6), P(25.0, 2.2)], girth=(1.4, 0.8), design="rib", section=2, step=1.9)
+    pleats = [P(0.3, 5.6), P(0.3, 12.6)]
+    for j in range(1, 11):                                                         # the sail on top, crimped all along
+        r = 1.7 * j
+        pleats.append(P(r, K.rz(K.along(top, 0.18 + 0.056 * j)[0])[1] + (7.4 if j % 2 == 0 else 5.0) * math.cos(r / 13.2)))
+    pleats.append(K.along(top, 0.80)[0])
+    sail = K.grown(f"Sail{k}", f"Top{k}", pleats, girth=(1.1, 0.8), design="rib", section=2, step=1.4)
+    limbs += [top, under, sail]
+    membranes += [K.web(top, under, 4), K.web(sail, top, 2)]
+    for j, (share, long, swing) in enumerate(((0.05, 52.0, 1.0), (0.17, 26.0, 2.0), (0.30, 42.0, 3.0), (0.44, 18.0, 3.0), (0.56, 31.0, 4.0))):    # fishing lines, long and short by turns
+        r0, z0 = K.rz(K.along(under, share)[0])
+        pts, steps = [P(r0, z0)], max(6, round(long / 3.6))
+        for i in range(1, steps + 1):
+            u = i / steps
+            pts.append(P(max(0.4, r0 + swing * u + (1.3 if i % 2 else -1.3) * min(1.0, 2.0 * u)), z0 - long * u))
+        line = K.grown(f"Line{k}_{j}", f"Under{k}", pts, girth=(0.9, 0.35), design="rib", section=2, step=2.1, sway=dict(SWAY, phase=0.4 * j))
         limbs.append(line)
-        at, axis = K.along(line, 0.55)
-        prisms.append({"name": f"Lure{k}_{j}", "spindle": f"Line{k}_{j}", "kind": "health", "at": at, "size": [0.5, 1.2, 3.2], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Trail", "kind": "danger", "role": "stinger", "at": [0, 0, -49.0],
-               "size": [0.5, 0.5, 6.0], "axis": [0, 0, 1]})
-
-
-def _at(name, t):
-    return K.rz(K.along(K.find(limbs, name), t)[0])
-
-
-def squall():
-    """TIME, the squall: mischief. A long streamer flies off the end of every stem, flung out and back, so the slow
-    wall suddenly has a quick bright fringe."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        r, z = _at(f"Stem{k}", 1.0)
-        add.append(K.grown(f"Pennant{k}", f"Stem{k}", [P(r, z, 0.10), P(r + 8.0, z - 3.0, 0.16), P(r + 15.0, z - 8.0, 0.24),
-                                                      P(r + 20.0, z - 15.0, 0.32), P(r + 23.0, z - 22.0, 0.40)],
-                           girth=(0.22, 0.03), design="whip", sway={"dir": [0, 1, 0], "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 0.5 * k}))
-    return {"feeling": "the squall: mischief. A quick bright fringe on a slow wall.", "add": add}
-
-
-def trident():
-    """CHARGE, the trident: a beautiful danger. Every stem ends in one great barbed tine swept forward, thorned on
-    its outer edge, so the drifting fan becomes three raised spears."""
-    add, change = [], {}
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        r, z = _at(f"Stem{k}", 1.0)
-        add.append(K.grown(f"Tine{k}", f"Stem{k}", [P(r, z, 0.10), P(r + 6.0, z + 4.0, 0.08), P(r + 11.0, z + 9.0, 0.04),
-                                                   P(r + 14.0, z + 14.0, -0.02), P(r + 14.5, z + 18.0, -0.08)],
-                           girth=(0.45, 0.04), design="spar", step=2.0,
-                           barbs={"count": 3, "length": [2.2, 0.8], "angle": 55.0, "sides": 1, "dir": K.polar(1.0, a, 0.0), "flutter": 0.1}))
-        change[f"Hem{k}"] = {"step": 2.0}
-    return {"feeling": "the trident: beautiful and dangerous. Three raised spears.", "add": add, "change": change}
-
-
-def citadel():
-    """MASS, the citadel: age. The three stems are braced to one another by heavy arches, and a short broad fan
-    spreads behind the float like a keel."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        nxt = (k + 1) % N
-        p, q = K.along(K.find(limbs, f"Stem{k}"), 0.7)[0], K.along(K.find(limbs, f"Stem{nxt}"), 0.7)[0]
-        r, z = K.rz(p)
-        arch = K.grown(f"Arch{k}", f"Stem{k}", [p, P(r * 0.6, z + 2.0, 1.0471975511965976 + 0.1), q], girth=(0.5, 0.4), design="rib", step=2.0)
-        arch["to_limb"] = f"Stem{nxt}"
-        add.append(arch)
-        add.append(K.grown(f"FanA{k}", "Float", [[0, 0, -15.0], P(6.0, -19.0, 0.7), P(11.0, -21.0, 0.74)], girth=(0.45, 0.25), design="spar", step=2.0))
-        add.append(K.grown(f"FanB{k}", "Float", [[0, 0, -15.0], P(6.0, -19.0, 1.4), P(11.0, -21.0, 1.36)], girth=(0.45, 0.25), design="spar", step=2.0))
-        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
-    return {"feeling": "the citadel: age. Arched and braced, it waits.", "add": add, "membranes": webs}
-
-
-def abyss():
-    """SPACE, the abyss: loneliness. From the outer end of every stem and hem a thread drifts away outward, a wide
-    gap between each, as if the colony were coming apart into the dark."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        for i, (limb, d0, out, drop) in enumerate(((f"Stem{k}", 0.10, 14.0, 22.0), (f"Hem{k}", 0.12, 12.0, 9.0))):
-            r, z = _at(limb, 1.0)
-            add.append(K.grown(f"Drift{k}{i}", limb, [P(r, z, d0), P(r + out * 0.4, z - drop * 0.35, d0 - 0.06), P(r + out * 0.75, z - drop * 0.7, d0 - 0.12),
-                                                      P(r + out, z - drop, d0 - 0.18)],
-                               girth=(0.12, 0.02), design="vein", sway={"dir": [0, 1, 0], "amp": 4.0, "waves": 1.4, "pow": 1.2, "phase": 0.7 * k + i}))
-    return {"feeling": "the abyss: loneliness. A colony coming apart into the dark.", "add": add}
+        if j in (0, 2, 4):
+            prisms += K.plates(line, (0.50,), (0.5, 1.2, 3.2))
+    for j, share in enumerate((0.11, 0.24, 0.37)):                                 # the feeding mouths, a row of bulbs under the float
+        r, z = K.rz(K.along(under, share)[0])
+        limbs.append(K.grown(f"Mouth{k}_{j}", f"Under{k}", [P(r, z), P(r - 1.3, z - 2.6), P(r, z - 5.0), P(r + 1.3, z - 2.6), P(r, z)], girth=(1.2, 1.2), design="rib", section=2, step=1.4))
+    prisms += K.plates(under, (0.62,), (0.5, 1.2, 3.2))
+prisms += K.plates(core, (0.55,), (0.5, 1.2, 3.2))
+prisms.append(K.sting(tail, -LONG - 41.6, 6.0))
+SKIN = ["Sail{k}", "Mouth{k}_0", "Mouth{k}_1", "Mouth{k}_2", "Line{k}_0", "Line{k}_1", "Line{k}_3"]
+FORMS = {
+    "Time": K.form(limbs, N, "the squall: a quick bright fringe on a slow thing.", grow=[("stream", "Top{k}", 0.97, (0.5, 0.0, -1.0), 22.0)]),
+    "Charge": K.form(limbs, N, "the sting you never saw.", grow=[("blade", "Top{k}", 0.86, (0.8, 0.0, 0.8), 9.0)], thorns=["Line{k}_4"], bare=SKIN),
+    "Mass": K.form(limbs, N, "the flagship: full sail, and a town underneath.", grow=[("prop", "Under{k}", 0.70, (0.5, 0.0, -0.9), 8.0)]),
+    "Space": K.form(limbs, N, "the abyss: lines that go down past the light.", grow=[("thread", "Line{k}_4", 0.95, (0.3, 0.0, -1.0), 26.0)]),
+}
 
 
 SPEC = {
     "species": "Siphon",
-    "premise": "A colonial drifter: a float, three stems swept wide, and curtains of fishing lines that sweep the "
-               "water on every side. It is for dread: a slow wall of strings you notice too late.",
+    "premise": "A clear bladder with a pleated sail, a knot of mouths and a curtain of coiled lines. It is for dread: a slow bright thing you notice after you have crossed its strings.",
     "role": "predator",
     "symmetry": N,
     "sway_hz": 0.35,
+    "lead": 13.0,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "Siphonophorae (Physalia, Apolemia, Praya)", "kept": ["a float", "a stem", "curtains of fishing lines", "slow drift"],
-              "changed": ["three stems round the axis: no up", "no swimming bells, so it is not a jelly"],
+    "clade": {"real": "Siphonophorae (Physalia, Apolemia, Praya)", "kept": ["the gas float drawn to a point", "the crimped sail", "clusters of mouths", "coiled fishing lines"],
+              "changed": ["it drifts sail first: no up", "both ends of the float are drawn to a point"],
               "vessel": "no hull is this"},
     "spindles": [core] + limbs + [tail],
-    "membranes": webs,
+    "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": squall(), "Charge": trident(), "Mass": citadel(), "Space": abyss()},
+    "forms": FORMS,
     "possession": {"top_speed": 19.0, "mouth_reach": 44.0, "attack": "whip", "turn_rate": 4.0, "speed_ease": 1.2,
                    "suction": {"shape": "all"}, "body_radius": 22.0, "aim_cone": 180.0,
                    "feel": "It drifts: slow to turn, slow to stop. Hold RT and the curtains eat on every side, far out."},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Know the One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Know the One
+  Description: The basses are at the bottom, because they fell off anywhere else. There are the tenors, and there are the altos, and there is a row at the top that is only there for the high bit. They are ever so keen. They come in the rain. The core is the conductor. She has a stick, and a stand, and a big book with two hundred songs in it. She has written out all of the parts. She has explained about looking up. She has asked them, please, only once, only so that they can say they did it, to try the one on page four. She gives them the note. She lifts the stick. There is a very lovely hush, and drops falling, a long way off. Then all of them open their mouths. It is ribbit. It is always ribbit. It is, she has to say, extremely good.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3fc8ce077845105e5b4397e978baa10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a69428d8794a277d8f6e8dfb1bbb4c03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 342899200
+    RestlessExitVolume: 342896000
+    FrenzyEnterVolume: 342954600
+    FrenzyExitVolume: 342945000

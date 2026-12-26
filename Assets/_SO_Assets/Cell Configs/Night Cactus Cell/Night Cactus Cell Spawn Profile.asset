@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Night Cactus Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f87d496a109b8dff917befa66fcd7586, type: 2}
+  - {fileID: 11400000, guid: dcf279a03502c9b8f79254ffd0da0384, type: 2}
+  - {fileID: 11400000, guid: e2d9707a07e3d1aba8ae6310ee120657, type: 2}
+  - {fileID: 11400000, guid: a6623250d977d3fa1dc4759d4668c157, type: 2}
+  - {fileID: 11400000, guid: 6741c78d64b6962f18bd4cc3a92fefe2, type: 2}
+  - {fileID: 11400000, guid: 5d493acb49a056b21dc41729dc9fdca3, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e6ec358946af996746db843ca0cc96bd, type: 2}
+  - {fileID: 11400000, guid: 07cd7bdd16f0c62ccbef3f7237dfa518, type: 2}
+  - {fileID: 11400000, guid: 18647c80e96b63aeefd3ae19cf2a5374, type: 2}
+  - {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
+  - {fileID: 11400000, guid: 355728831d162d7117aa4bdf96c61bd4, type: 2}
+  - {fileID: 11400000, guid: e90f47d6fb742ea4dfc490cd0ede8f77, type: 2}

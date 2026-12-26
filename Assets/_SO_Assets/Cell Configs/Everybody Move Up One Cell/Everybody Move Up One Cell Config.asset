@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Move Up One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Move Up One
+  Description: It is a very smart bird. It is blue and orange, and people wait all day to see it, with a flask. This is where it lives. It is a tunnel in the mud, and at the end of the tunnel there is a round room, and there is no bed in it. There are only bones. There are seven children in a ring, and it is completely dark, and none of them has washed. A fish comes in. It comes in head first, so that the bones lie flat. The one at the front has it, all of it, down in one go, and then everybody moves up one. That is the rule. Nobody ever told them. It goes round and round like a wheel, all day, a hundred and twenty fish, and it always comes out fair. The core is the middle of the wheel. It has tried to work out who is the greedy one, and there is not one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 934a5653e3f0d48d705c0f172dce250b, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 265716cf5dd1e8b96f5577835665768b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e691e619fc4c909b2bd93bc2ad08b1c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 189053200
+    RestlessExitVolume: 189050000
+    FrenzyEnterVolume: 189108600
+    FrenzyExitVolume: 189099000

@@ -190,7 +190,7 @@ def block():
 # The murmuration flyers (2026-12-06, Garrett: "finish, ship, and merge all of these new creatures"): flock-scale
 # bodies, each paired with a flock behaviour in Tools/Build/murmuration_lab/. Kept as their own tuple, appended here,
 # so other branches adding species to NEW_SPECIES above merge without touching this line.
-MURMURATION_FLYERS = ("murmur", "swift", "silkmoth", "mayfly", "dragonfly", "firefly", "duskbat", "swallow", "locust",
+MURMURATION_FLYERS = ("murmur", "swift", "silkmoth", "mayfly", "dragonfly", "firefly", "duskbat", "swallow", "desertlocust",
                       "hummingbird", "hobby", "albatross", "butterfly", "lacewing", "owl", "egret", "crane", "gull",
                       "cicada", "hornet", "flyingfish", "pterosaur", "puffin", "waxwing")
 NEW_SPECIES = NEW_SPECIES + MURMURATION_FLYERS
@@ -198,9 +198,12 @@ NEW_SPECIES = NEW_SPECIES + MURMURATION_FLYERS
 # appended, so other branches adding species above still merge.
 PREDATOR_PREY = ("starling", "comet", "mote", "pike", "gazelle", "wolf", "spore", "weaver", "krill", "whale",
                  "moth", "bat", "minnow", "eel", "dart", "mantis", "midge", "harrier", "quill", "stooper",
-                 "hopper", "lurker", "ember", "cinder", "lark", "kestrel", "tern", "skua", "wisp", "heron",
+                 "hopper", "trapdoor", "ember", "cinder", "lark", "kestrel", "tern", "skua", "wisp", "heron",
                  "beetle", "wasp", "siskin", "osprey", "salp", "siphon", "daphne", "hydra", "copepod", "arrow")
 NEW_SPECIES = NEW_SPECIES + PREDATOR_PREY
+# Round 15 (2026-12-21): made for a cell that lacked it, by following the skills alone.
+CELL_FILLERS = ("spanish_dancer",)
+NEW_SPECIES = NEW_SPECIES + CELL_FILLERS
 
 
 def main(argv):

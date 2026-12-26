@@ -49,6 +49,18 @@ namespace CosmicShore.Launcher.Tests
             Assert.False(ProcessRunner.IsRunning(null));
         }
 
+        /// <summary>A Hub that closed while its engine was being got ready gets none: nothing is built or started for it.</summary>
+        [Fact]
+        public void AWarmStart_WhoseHostHasClosed_StartsNothing()
+        {
+            var s = new LauncherSettings { Workspace = WorkspaceMode.Managed, ManagedPath = Setup.Temp("no-workspace") };
+            var tools = new Toolchain();
+            var jobs = new LauncherJobs(s, tools, new Workspace(s, tools));
+            Assert.False(jobs.BuildThenPlayDirect(Array.Empty<string>(), latest: true, hostGone: () => true));
+            Assert.Contains("has closed", jobs.Log.AllText());
+            Assert.False(jobs.BuildThenPlayDirect(Array.Empty<string>(), latest: true, hostGone: () => true)); // the build turn was given back
+        }
+
         [Fact]
         public void ACrash_IsWritten_AndReportedOnce()
         {

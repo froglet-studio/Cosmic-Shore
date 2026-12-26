@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Leave It as You Found It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Leave It as You Found It
+  Description: Somebody is moving out, and doing it properly. A letter came saying it was time. So it has switched everything off, cut all its instructions into lengths that will fit in a box, wrapped up the furniture a room at a time and stuck a label on every parcel that says please take. The neighbour has come round with open arms. By tonight there will be a space here, swept, and somebody new. Go out along the row of parcels to the arms at the end, and mind the last few by the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b210925a9debae10107d4a32d50092d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab695434ed4f4f862b97f101b26247bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 39700200
+    RestlessExitVolume: 39697000
+    FrenzyEnterVolume: 39747600
+    FrenzyExitVolume: 39738000

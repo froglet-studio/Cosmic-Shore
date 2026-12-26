@@ -48,7 +48,7 @@ the game uses that the engine lacks) belongs in `Port/src/CosmicShore.Engine` / 
 | `src/CosmicShore.Render` | The OpenGL renderer (GL 3.3 / GL ES 3.0), post stack, uGUI and TMP drawing |
 | `src/CosmicShore.Player` | `CosmicShore.exe`: window, headless mode, scripted input, **control port** |
 | `src/CosmicShore.Mobile` · `src/CosmicShore.Build` | Phone player · `cs-build` (player data, APK/AAB, iOS) |
-| `src/CosmicShore.Launcher` | `Amoebius.exe` (Dear ImGui): play a branch, phone builds, Project Settings, agent chats, GIT, the EDITOR page (TOOLS, DATA, MODELS), FOCUS (only a Claude prompt and the live game: `LauncherApp.Focus.cs`) |
+| `src/CosmicShore.Launcher` | `Amoebius.exe` (Dear ImGui): play a branch, phone builds, Project Settings, agent chats, GIT, the EDITOR page (TOOLS, DATA, MODELS), FOCUS, the new window "Say it. See it." (Theater, Duet, Reel; the engine streamed in over `--link`, every request a turn: `LauncherApp.Focus*.cs`, `docs/NEW_WINDOW.md`) |
 | `src/CosmicShore.AssetTool` | `cs-asset`: edit scenes/prefabs/assets without Unity, plus the JSON the EDITOR page and the `asset_*` MCP tools read (`EditorData.cs`) |
 | `src/CosmicShore.Mcp` | `amoebius-mcp`: this engine as an MCP server for Claude Code |
 | `ProjectSettings/AmoebiusProject.json` | The engine's own Player/Scenes/Quality settings; empty fields inherit Unity's |
@@ -66,7 +66,7 @@ the game uses that the engine lacks) belongs in `Port/src/CosmicShore.Engine` / 
 |---|---|---|---|
 | **Amoebius Agent** (powered by Claude) | the game, as it runs in Amoebius | `Assets/` and the rest of the repo, **never `Port/`** | Amoebius's AGENT page |
 | **Engine development / milestones** | the engine, toward a roadmap checkpoint | `Port/` (this file's rules), **never `Assets/`, `Packages/`, `ProjectSettings/`** | Claude Code at the repo root |
-| **FOCUS** (Koto's way of working, 2026-12-15) | the whole development, from one prompt beside the live game | `Assets/` and `Port/`, each change on its own side of the one rule (separate commits, `unity_isolation_check` before an engine commit) | Amoebius's FOCUS page (`--page focus`) |
+| **FOCUS** (Koto's way of working, 2026-12-15) | the whole development, from one prompt beside the live game | `Assets/` and `Port/`, each change on its own side of the one rule (separate commits, `unity_isolation_check` before an engine commit) | Amoebius's FOCUS page, the new window (`--page focus[:theater|duet|reel]`) |
 | **Tool build** | one FrogletTools tool, made native | `Port/src/CosmicShore.AssetTool`, `Port/tests/CosmicShore.AssetTool.Tests`, `Port/tools/froglet-tools` only | Amoebius's EDITOR > TOOLS > BUILD |
 
 Deny rules on the Claude Code CLI enforce the agent's scope in every mode. Amoebius runs any number of
@@ -141,13 +141,16 @@ curl -s -X POST -d '{"cmd":"do","arg":"click 640,360"}' http://127.0.0.1:47800/
 
 Commands: `state`, `do VERB ARGS`, `wait N`, `screenshot [PATH]`, `find TEXT`,
 `hierarchy [ROOT[:DEPTH]]`, `get OBJ COMP MEMBER`, `set OBJ COMP MEMBER VALUE`, `ui_at X,Y`,
-`dump_ui NAME[:DEPTH]`, `logs [N]`, `scene NAME`, `window show|hide|place X,Y,WxH`, `play MODE [I] [P]`, `join MODE`
-(a party guest's Start), `party [state|invite ID|accept ID|leave]` (the game's own party, `HubParty.cs`; a player
+`dump_ui NAME[:DEPTH]`, `pick X,Y` (the 3D object under a pixel), `logs [N]`, `scene NAME`, `window show|hide|place X,Y,WxH`, `play MODE [I] [P]`, `join MODE`
+(a party guest's Start), `toybox QUERY` (the menu's Toy Box set up and handed over flying: `vessel=Sparrow&charge=5&cell=Yggdra&life=Clawfish:Time&toy=wander`, or
+`toybox options` for every name it takes; `ToyBoxRun.cs`), `party [state|invite ID|accept ID|leave]` (the game's own party, `HubParty.cs`; a player
 started with `--ai-pilot` is an AI seat in a party match, `AiSeat.cs`), `joinparty SESSION [watch]`, `presence`
 (docs/LAUNCHER.md "Join links and the presence file"), `menu`,
 `quit` (`src/CosmicShore.Player/ControlServer.cs`). The port refuses any request that carries an `Origin` header (a
 web page's), and, when `AMOEBIUS_CONTROL_KEY` is set in the player's environment, any request without that key in
 `X-Amoebius-Key`.
+`--link BASE` makes the player an input-output engine for a host window: frames out and input in through two shared-memory
+files (`EngineLink.cs`, the launcher's `EngineLinkClient.cs`; `docs/NEW_WINDOW.md`).
 An unattended run without a port: `--frames N --shot F:out.png --do "F:click X,Y"`
 (`docs/ARCHITECTURE.md` §11.4).
 
@@ -178,6 +181,12 @@ An unattended run without a port: `--frames N --shot F:out.png --do "F:click X,Y
   and GPU rows come from `FrameTimingManager`, which measures the real frame in every run. Judge fps from a
   normal run, or from F3. A normal run passes the real frame time unclamped (`deltaTime` is capped at the
   project's Maximum Allowed Timestep), and there the HUD and F3 agree within a few percent.
+- **Comparing a look with Unity: match the quality preset first.** The game's first-run settings score video memory
+  (`SettingsAutoDetector`), and adaptive performance lowers the preset at xvfb's few fps, so an Amoebius frame at Low
+  (no HDR, a quarter of the cytoplasm snow, a baked sky) beside a Unity frame at High reads as "the renderer is wrong".
+  For a fair frame give the profile's `prefs.json` `gfx.Preset` 3, `gfx.BasePreset` 3 and `gfx.Adaptive` 0. Then run
+  the player with `--check-shaders`: a Shader Graph whose custom function drifted from its GLSL port fails to link and
+  draws nothing (the spindle membrane became dots, 2026-12-21).
 - **Unity injects Reflex before Awake/OnEnable**, with the scene active. Bugs where a value
   "never updates" are often an injection-order gap in the engine, not the game.
 - **The live compile takes whatever `Assets/` is checked out.** Errors, warnings and stack traces

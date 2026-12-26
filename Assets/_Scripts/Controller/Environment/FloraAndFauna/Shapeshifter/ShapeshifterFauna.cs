@@ -265,13 +265,14 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// Frees one crystal it minted as an active lime crystal beside it (Garrett, 2026-12-19: "yes spare crystals
         /// drop as lime"). The <paramref name="nth"/> of a batch sits a little further round a ring, so a handful freed
-        /// at once do not land inside each other. Only the simulating peer frees one.
+        /// at once do not land inside each other. Every peer frees its own copy (a puppet carries what the host last
+        /// published on <see cref="FaunaExtraChannel.ShapeshifterMinted"/>), as every peer drops its own heart.
         /// </summary>
         void FreeMinted(int token, int nth)
         {
             var host = HostCell;
             // a scene unloading takes its crystals with it: nothing is freed into a world that is going
-            if (!host || token < 0 || !IsSimAuthority || !gameObject.scene.isLoaded) return;
+            if (!host || token < 0 || !gameObject.scene.isLoaded) return;
             const float GoldenAngle = 2.39996f;
             float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
             float a = nth * GoldenAngle;
@@ -292,7 +293,8 @@ namespace CosmicShore.Gameplay
         {
             if (_leaving || IsPredationImmune) return false;
             PassHeartOn();
-            FreeAllMinted();   // a colony takes in hearts only, so what it minted drops as lime (Garrett, 2026-12-19)
+            // a colony takes in hearts only, so what it minted drops as lime (Garrett, 2026-12-19): its death frees them
+            // (OnDeath), on every peer
             return Predated(byName, into);
         }
 
@@ -311,10 +313,12 @@ namespace CosmicShore.Gameplay
         public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
 
         /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
-        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand). A cell with no
+        /// flora, or a library with the ecology off, holds a null controller (see <see cref="Ecology"/>): nothing
+        /// to count against, so the meal is not counted.</summary>
         public static void ReportEaten(Cell host, float volume)
         {
-            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco?.Eat(volume);
         }
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
@@ -345,6 +349,7 @@ namespace CosmicShore.Gameplay
             // a shapeshifter of any domain (the many-domain colonies need them); a split's or a colony's child is given its own
             if (bornInAnyDomain && !_domainGiven) domain = (Domains)Random.Range(1, 5);
             if (!_built && !Build()) return;
+            shapes.WarmMurmurations();                        // read the bank off the main thread long before a swarm needs it
             base.Initialize(cell);
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
@@ -655,6 +660,7 @@ namespace CosmicShore.Gameplay
                 Publish(_body.Form, _body.Target, ShapeshifterNetClock.Now - _body.Progress * _changeSeconds, _changeSeconds);
             else
                 Publish(_body.Form, _body.Form, ShapeshifterNetClock.Now, 0f);
+            if (_minted.Count > 0) PublishMinted();
         }
 
         float _changeSeconds;
@@ -672,8 +678,25 @@ namespace CosmicShore.Gameplay
             _replica.EnterPuppet();
         }
 
+        readonly byte[] _mintedBytes = new byte[ShapeshifterMintedWire.MaxSize];
+
+        /// <summary>The authority's minted crystals on the stream (sends nothing when this one is not streamed): call it
+        /// each time the set changes, before a death that should free them.</summary>
+        void PublishMinted()
+        {
+            if (!IsSimAuthority) return;
+            int n = ShapeshifterMintedWire.Write(_minted, _mintedBytes);
+            PublishExtraState(FaunaExtraChannel.ShapeshifterMinted, new System.ReadOnlySpan<byte>(_mintedBytes, 0, n));
+        }
+
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
         {
+            if (channel == FaunaExtraChannel.ShapeshifterMinted)
+            {
+                // a puppet carries what the host's body carries, so its death frees the same crystals
+                if (!_leaving) ShapeshifterMintedWire.TryRead(payload, _minted, ShapeshifterRecipes.Tokens);
+                return;
+            }
             if (channel != FaunaExtraChannel.ShapeshifterForm)
             {
                 base.OnReplicatedExtraState(channel, payload);
@@ -932,7 +955,7 @@ namespace CosmicShore.Gameplay
             {
                 _towardMint -= mintVolume;
                 int t = ShapeshifterRecipes.Token((int)Element, (int)ate);
-                if (t >= 0) _minted.Add(t);
+                if (t >= 0) { _minted.Add(t); PublishMinted(); }
             }
             if (_minted.Count >= MostMinted) _towardMint = Mathf.Min(_towardMint, mintVolume);
         }
@@ -1004,16 +1027,22 @@ namespace CosmicShore.Gameplay
             if (!best) return false;
 
             int got = best.PrismCount;
-            var minted = new List<int>(best._minted);
-            best._minted.Clear();   // they come with it, so its death frees none of them
+            // what it carried comes with it, as far as there is room; the rest stays on it, so its death frees those
+            // as lime on every peer (the set is published before the death, on the same ordered stream)
+            int take = Mathf.Min(best._minted.Count, MostMinted - _minted.Count);
+            var minted = best._minted.GetRange(0, take);
+            best._minted.RemoveRange(0, take);
+            best.PublishMinted();
             // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
-            if (!best.Predated(name, transform)) return false;
-            _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
-            for (int i = 0; i < minted.Count; i++)
+            if (!best.Predated(name, transform))
             {
-                if (_minted.Count < MostMinted) _minted.Add(minted[i]);
-                else FreeMinted(minted[i], i);   // no room to carry it: it drops as lime
+                best._minted.InsertRange(0, minted);
+                best.PublishMinted();
+                return false;
             }
+            _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
+            _minted.AddRange(minted);
+            PublishMinted();
             return true;
         }
 
@@ -1048,6 +1077,7 @@ namespace CosmicShore.Gameplay
             // the child's heart is the last crystal it minted: the domain of what it ate then
             int token = _minted[^1];
             _minted.RemoveAt(_minted.Count - 1);
+            PublishMinted();
             BornFrom(prefab, config, host, transform.position, transform.rotation, (Domains)ShapeshifterRecipes.DomainOf(token), given, Goal);
             return true;
         }
@@ -1250,13 +1280,16 @@ namespace CosmicShore.Gameplay
                 int t = o.Token;
                 bool heartUsed = t >= 0 && s_need[t] > 0;
                 if (heartUsed) s_need[t]--;
-                for (int k = 0; k < o._minted.Count; k++)
+                // a minted crystal the colony needs passes in; a spare stays on the body, so its death frees it as lime
+                // on every peer (published before the death, on the same ordered stream)
+                for (int k = o._minted.Count - 1; k >= 0; k--)
                 {
                     int m = o._minted[k];
-                    if (s_need[m] > 0) s_need[m]--;
-                    else o.FreeMinted(m, k);   // a spare: the colony has no room for it, so it drops as lime
+                    if (s_need[m] <= 0) continue;
+                    s_need[m]--;
+                    o._minted.RemoveAt(k);
                 }
-                o._minted.Clear();
+                o.PublishMinted();
                 // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
                 if (heartUsed) o.PassHeartOn();
                 o.Predated(born.name, born.transform);

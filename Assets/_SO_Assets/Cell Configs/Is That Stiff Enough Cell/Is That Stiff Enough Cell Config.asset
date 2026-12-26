@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is That Stiff Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is That Stiff Enough
+  Description: Turn it upside down over your head, that is how you tell. Not yet. Not yet. It has been ten minutes and it is still milk, and your arm has started to belong to somebody else. Then between one turn and the next it changes its mind. The core is inside the whisk. Eight wires go round it, and everything that they go through has a bubble shut in it that was not there before, and the folds behind them have begun to stay where they are put. Go out between two wires and climb a peak. Stop there. One more minute and it is butter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce2c48414edc66f9a718e4b5364d32d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c979ae1f5a81c2fe3ba355ad3c1671c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 24356200
+    RestlessExitVolume: 24353000
+    FrenzyEnterVolume: 24402600
+    FrenzyExitVolume: 24393000

@@ -79,6 +79,7 @@ Claude sessions. Full text: `Docs/claude/TEAM_WORKFLOW.md`; rules: `Docs/TEAM.md
 - **Claim shared numbers** (enum values, `GameModes` ids, Netcode hashes, GUIDs) only after checking `bleeding-edge`
   AND the in-flight branches.
 - **Leave a trail:** "Affects: <person>'s <area>" in the commit or PR.
+- **Name your person:** every commit ends with a `Co-authored-by:` line for the person you work with (`GIT_RULES.md` 2.6).
 - **`/ship` merges on a GO** into `bleeding-edge` with a merge commit; "PR only" stops at the PR.
 - **Reports** on an area or person come from `python3 Tools/Build/team_report.py`, never from memory.
 - **Hand-offs** go on the swim lanes board, only once your person says yes, and are never assignments. Editor tests
@@ -103,6 +104,7 @@ Each rule's full text, its owner's words and why are in `Docs/claude/LOCKED_RULE
   AIs train in each vessel's own minigames, never in Regatta.
 - AI training serves one plan (LOCKED, Garrett, 2026-11-02): read `Docs/AI_SYSTEM/AI_PLAN.md`; every AI commit says
   `Plan step: <id>`. Froglet Compute is PAUSED (Shombith, 2026-11-06): queue no job, send no run.
+- Only a party game breaks the rules of the HyperSea (LOCKED, Garrett, 2026-12-19); a stress test that fails fixes the system, never adds an exception.
 - A game mode never changes the vessel (LOCKED, Shombith, 2026-10-31): a mode changes track, environment and AI only.
 - Performance never changes the design (LOCKED, Yash, 2026-11-27): fewer prisms, trails, creatures or effects needs a
   person's yes and `Design-approved-by:` in the commit; run `python3 Tools/Build/check_perf_design.py`.

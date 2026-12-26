@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Haldan Was Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Haldan Was Here
+  Description: It is very bad snow. There are a hundred of them, and there is a hump in a field, so they break the top in and climb down. It is dry. It is a bit small. It belongs to somebody, but he has been dead for three thousand years and he has not said anything. They are in here for three days. After that, people came for eight hundred years and looked at the writing on the walls, and took their hats off, and said that it must be a great saga, or a spell. Then somebody worked it out. It says Haldan was here. It says Ingrid is the best looking. It says that this one was done by the man who is best at runes in the whole of the west, and the next one says no it was not, and there is one right up by the roof, and it says this is very high up. The core is the king. It is his tomb. He has had to listen to the lot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bfa623060a74a8d5374e0a625cb498a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b93908d1448b8adeabf94e870bec4977, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 287210200
+    RestlessExitVolume: 287207000
+    FrenzyEnterVolume: 287269600
+    FrenzyExitVolume: 287260000

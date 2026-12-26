@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Did It
+  Description: A cyclops's cave, first thing in the morning. The core is the cyclops. He had company last night, twelve of them, very polite, and they brought wine. They asked what his name was. Nobody had asked him that before. He has a headache now, and he is sitting in the doorway letting the sheep out, and he puts his hand on the back of each one as it goes by and says its name to it. They are all here. They are walking a little low. He has always liked the big ram best, who is generally first and this morning is last, and he is asking him, quite gently, what the matter is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95ae54fe7beb20d5dae3528383532e0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1236b5ac71614314ea5c46cbb83dc7e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 227114200
+    RestlessExitVolume: 227111000
+    FrenzyEnterVolume: 227173600
+    FrenzyExitVolume: 227164000

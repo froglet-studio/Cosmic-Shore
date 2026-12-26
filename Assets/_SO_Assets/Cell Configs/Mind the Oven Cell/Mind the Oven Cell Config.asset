@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Oven Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Oven
+  Description: Walls of gingerbread, a roof of sugared almonds, and candy canes to hold it all up. The core is in the oven, and the whole house is the oven. Go in by the door, since it is always open, round behind the core and out where somebody has bitten through the wall. Then up over the icing, once round the chimney, and home by the breadcrumbs, if there are any left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e02c29dc5da92ab4bdbc87d062474ceb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fbcb5203b614b476e9dc437a2f99ccc6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 103419200
+    RestlessExitVolume: 103416000
+    FrenzyEnterVolume: 103466600
+    FrenzyExitVolume: 103457000

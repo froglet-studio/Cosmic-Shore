@@ -158,7 +158,9 @@ body scale and the variant tuning, so a client that re-rolled its own would buil
 index. `Tools/Build/author_ecology_species_catalog.py` generates it append-only: new configs are
 appended, nothing is reordered, and a deleted config keeps its slot. `--check` is a ship gate and fails
 on a missing config, a hand edit, or a slot that changed against the committed catalog. Run the script
-whenever a config is added. This is what lets a creature from outside the profile (a toy release, a
+whenever a config is added; on a branch with new species run it with `--wait`, which leaves the file
+alone and drops a marker, so two branches never meet in it (`cell_kit/cell.py list` appends the waiting
+ones, and until then a guest releases them locally). This is what lets a creature from outside the profile (a toy release, a
 swapped lava-lamp cell) replicate. The palette index is still carried, because with `SpreadElements` the
 tuning comes from a palette SIBLING.
 
@@ -237,6 +239,12 @@ keeps the latest payload for each channel and sends it to late joiners right aft
   `ShieldBody` (3, 0 bytes; its presence is the state), `HeartPassedOn` (4, 0 bytes; protocol 55): the
   host's `Fauna.PassHeartOn()` puts a creature's own heart away when it passes into another body (a
   shapeshifter merging into a colony, being absorbed, or converting), and every peer puts its copy away.
+- `ShapeshifterMinted` (19, 2 + 1 byte a token; protocol 59, 2026-12-25): the crystals a free shapeshifter minted by
+  eating and still carries (`ShapeshifterMintedWire`). The host publishes the set each time it changes, and BEFORE any
+  death that should free some of them (a swarm merging into a colony leaves only the spares on the body; a pairwise
+  merge leaves only what the eater has no room for), on the same ordered event stream as the death, so every peer's
+  `OnDeath` frees the same lime crystals (Garrett, 2026-12-19: "spare crystals drop as lime"). Collection stays local
+  per peer, as for every heart.
 - **Shipped by S4 (2026-12-13, protocol 53):**
   - `ShapeshifterForm` (16): `ShapeshifterFormState`, 16 bytes - version, epoch, the form it rests at or
     is leaving, the form it is going to, its live prisms, the change's start (server time) and seconds.
@@ -385,6 +393,7 @@ fails on a config turned off without a written reason, or on a flora class this 
 | `PhyllotacticFlora` (Arbor, Coral, Frond, Lantern, Reed, Rosette, Spire, Tendril) | yes | yes | yes | no | yes | grows along the replicated site UP (was the radial on a peer that was not told the bed's normal) |
 | `MandelbulbFlora` (Mandelbulb, Coral Bloom, Watershed, Apollonia) | yes | yes | yes | no | yes | as phyllotactic: the site UP |
 | `AssembledFlora` (gyroid, Schwarz P, quasicrystal) | yes | yes: every colony cycle (octagon, tile, star) births through `TrySpawnOneOffspring` | yes | no | yes: a client's colony cycle is refused by the client gate and releases its claims (wasted work each period, no state left behind). **A replicated daughter rebuilds as a FOUNDER**: her parent's seed growth, adopted octagon centre, tile or heart are set by `ConfigureOffspring` on the server and not carried, so a client colony's seams differ from the host's. That is shape, which is local by the contract; carrying the seed would be the first step of a growth mirror and is not done | none |
+| `FigureFlora` | yes | yes | yes | no | yes | stands in the replicated pose as it is: `Plant` lifts a plant so its crystal clears the ground and gives it a random turn, and a copy that is handed both takes neither again |
 | `BorromeanFlora` | yes | yes | yes | no | yes | **stands in the replicated face**: `Plant` drew `Random.rotationUniform` on every peer, so each showed a different face of the same plant |
 | `NestedGyroidFlora` | yes | yes (the colony's open tiles) | yes | no | yes: a replicated plant is pinned, so it founds its own frame where the server's tile stood | **founds the frame at the replicated attitude** (was random per peer); the tile's octagon stays local (shape) |
 | `BreathingCrystalFlora` | yes; `TryBud` → `TrySpawnOneOffspring` | yes | yes | no; the `BreathingCrystals` driver plays each peer's own crystals | yes | the replicated pose is read explicitly, so a server crystal standing at identity is not re-aimed along the site's up |

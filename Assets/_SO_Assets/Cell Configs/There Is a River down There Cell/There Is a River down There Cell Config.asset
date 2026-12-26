@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a River down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a River down There
+  Description: You go down and down, and the light is a green plate a long way over your head. There is nothing here at all, it is only clear. And then you see it, and you stop, and you check the little dial. There is a river. It is going along between its banks, at the bottom of the water, with a bit of mist on it. There are trees. They have dropped some leaves. You think, I had better not fall in. So you go to the edge, very slowly, and you put your hand in the river, and your hand goes, and it comes back. It is only where the sweet water sits on top of the salt. They do not care to mix. The core is a diver who has forgotten what she came down for. She has got nine minutes. She would like to walk along the bank for a bit and find out who lives there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da60cb9bfa9817ef1d892b830f48f1a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6942e558128847da06de2a690739b1ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 159277200
+    RestlessExitVolume: 159274000
+    FrenzyEnterVolume: 159332600
+    FrenzyExitVolume: 159323000

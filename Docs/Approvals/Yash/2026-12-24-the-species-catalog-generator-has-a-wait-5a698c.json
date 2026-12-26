@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-24-the-species-catalog-generator-has-a-wait-5a698c",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T22:03:10+00:00",
+  "area": "Ecology: cells, flora and fauna",
+  "summary": "The species catalog generator has a --wait mode. A branch with new species now drops a marker per species and leaves EcologySpeciesCatalog.asset alone; cell_kit/cell.py list appends them in one small PR after a batch. Slots stay append-only and no C# changed. Until it is listed, a guest's Spawn Matrix releases a new species only on the guest's own machine.",
+  "branch": "claude/species-wait",
+  "commit": "7e1f8a183"
+}

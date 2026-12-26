@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Broody All Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Broody All Week
+  Description: It gets like this in the spring. You go in the evening and it is by the well, and in the morning it is on the other side of the wood, and it has got its back to you, and you have to ask it to turn round. Politely. And there is a lady in there, and you do not want to bother her either. And this week it will not get up. She has banged on the floor with a broom. She has been out on the step, she has said, I have got things to do, I have got a prince at four. And it only fluffs itself up. It has found something. We do not know what it thinks it is. It is round, and it is warm, and it was just lying there. And it has got both its feet round it, and it is making a noise like a very big door. Fly in between the knees, round the light, up under the floor, and past the window. She waved. She is not so bad. She says it can stay until it hatches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73c48f319956b7df007e433a215c056e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a2f2112c9f3bff20b291c29db4912de, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 42489200
+    RestlessExitVolume: 42486000
+    FrenzyEnterVolume: 42537600
+    FrenzyExitVolume: 42528000

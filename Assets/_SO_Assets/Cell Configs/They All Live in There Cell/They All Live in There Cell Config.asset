@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Live in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Live in There
+  Description: The inside of a wireless, at one minute to six. It is just as you thought when you were four. They all live in there. The band has the gallery over the valves, where it is warm. The rain is kept in a tray, for the plays, with a pair of coconut shells for the horses. The core reads the news. He is wearing a dinner jacket, because there are standards, and no trousers, because it is the wireless. In one minute somebody very large is going to turn the knob, and they will all have to be somewhere else at once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 003ea64781353ee0d81f60abf0665e85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 951c93f16044358078789c720a00d05b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 225906200
+    RestlessExitVolume: 225903000
+    FrenzyEnterVolume: 225965600
+    FrenzyExitVolume: 225956000

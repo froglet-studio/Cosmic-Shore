@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted to Fix the Toilet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted to Fix the Toilet
+  Description: It kept backing up. So he said, I will just take up a tile and find the pipe, it will be a week. He had two sons with him, and a bucket. Under the tile was a floor. Under that floor there was another one, with a pattern on it, and under that there was a room, with a jar in it as big as a man. They sent the smallest boy down on a rope. He said, there is a stair. That was fourteen years ago. They have been through the monks, and the soldiers, and some people that nobody has got a name for, and they have carried it all out in the back of the car, under a blanket, so that his wife would not find out. She has found out. The core is the pipe. It was a hand's width to the left of where he began. It is a very good museum now, and there are two toilets in it, and they both work.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d7e4da601574eeb2a8fcd536de850f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91b9dba8d9cf1fca06d4f7054b33418a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 26600
+    FrenzyExit: 26000
+    RestlessEnterVolume: 320519200
+    RestlessExitVolume: 320516000
+    FrenzyEnterVolume: 320572600
+    FrenzyExitVolume: 320563000

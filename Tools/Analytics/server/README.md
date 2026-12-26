@@ -41,7 +41,7 @@ shut down on 2026-11-23 (Shombith): the last import ran, then the personal API k
 The importer (`import_posthog.py`, the `import-posthog` command) was removed with them, since there is no project left
 to read; it is in git history before that commit. The events themselves stay in `events.db` and its backups.
 
-## Updates (nightly, by itself)
+## Updates (nightly, by itself, or from GitHub Actions)
 
 `self-update.sh`, installed as `/usr/local/bin/froglet-analytics-update` and run by `froglet-analytics-update.timer`
 at 04:20 UTC: it fetches the branch the server follows (`/var/lib/froglet-analytics/branch`), switches to
@@ -49,6 +49,17 @@ at 04:20 UTC: it fetches the branch the server follows (`/var/lib/froglet-analyt
 only if they pass (a failure keeps the running code and is retried the next night). Log:
 `journalctl -u froglet-analytics-update`; run it now: `sudo froglet-analytics-update`. Checked in a sandbox through
 up to date, update, failing tests (kept the old code), merged branch (moved to bleeding-edge) and deleted branch.
+
+**From GitHub Actions, no terminal** (Shombith, 2026-12-23). The Cosmic-Shore workflow **Analytics update**
+(`.github/workflows/analytics-update.yml`) runs on every merge into `bleeding-edge` that changes this server, the
+console or `Docs/Analytics/EVENT_SCHEMA.json`, and by hand from Actions > Analytics update > Run workflow. It sends
+`POST /v1/update` with the repository secret `ANALYTICS_ADMIN_KEY` (a key in `admin_keys`); the server only writes
+`/var/lib/froglet-analytics/update-requested`, and the systemd unit `froglet-analytics-update.path` runs the same
+self-update as root (tests first). The job then waits until `/healthz`'s `commit` changes. The VM needs no GitHub
+token: Cosmic-Shore is public, and a refused token falls back to fetching without it (the `froglet-analytics-vm` token
+expired in 2026-12 and the old script stopped updating). `self-update.sh` installs the path unit itself, so a VM set
+up before it gets it at its first update on the new code.
+
 
 ## Pieces
 

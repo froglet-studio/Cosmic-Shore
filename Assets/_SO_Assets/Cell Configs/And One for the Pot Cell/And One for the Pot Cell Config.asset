@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And One for the Pot Cell Config
+  m_EditorClassIdentifier:
+  CellName: And One for the Pot
+  Description: There is one for each person, and there is one for the pot. Nobody has ever asked the pot. It is very hot, and it is very dark, and everything is unrolling. The leaves came a long way in a chest. They were squashed flat, on a slow boat, with a tiger painted on the outside, and they had each gone up as small as they could go. Now there is all this water, and they have found that they still have their edges. One of them has got its stalk back. The core is the one for the pot. He was the last in, off the end of the spoon. He is a very big leaf, and he is rather a strong one, and he would like to be in the first cup, please, before the milk. Up there somebody has lifted the lid, and has said that it wants another minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9f8faa2959290849974a263da2305f4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a5d97af0bb0131fc27f7f6f3ec86c03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 287580200
+    RestlessExitVolume: 287577000
+    FrenzyEnterVolume: 287676600
+    FrenzyExitVolume: 287667000

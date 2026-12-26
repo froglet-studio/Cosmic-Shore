@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Six or Is It Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Six or Is It Seven
+  Description: They were delivered on a Monday. There is a slip to sign. It says six on the slip, and the man counted them, and there were six. Then he blinked, and there were seven. He has not moved. They have not moved either. It is only that the tops of the boxes turned out to be the undersides, and the corners that stuck out now go in, and he is not looking down on a heap of them any more. He is standing underneath. If he holds on to one with his eyes, and does not blink, he can keep it a box. But then he starts to think about the one next to it. He has been here since Monday. He has signed for six, and crossed it out, and signed for seven. The core is a ball that somebody left on top of the pile. It would like to know, before it rolls off, which way that is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fabf83d84cc38f5918326f7f2706012d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7120970034982e9ffa22f0a53779b9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 124364200
+    RestlessExitVolume: 124361000
+    FrenzyEnterVolume: 124501600
+    FrenzyExitVolume: 124492000

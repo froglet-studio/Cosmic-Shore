@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Game;
 using CosmicShore.Gameplay;
@@ -301,7 +302,9 @@ namespace CosmicShore.Gameplay
                 if (ComputeWaitsForHostConfig(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig,
                         hasPin: false, _hostConfigWaitExpired))
                     return null;
-                if (!IntensityChoiceReady) return null;
+                if (!IntensityChoiceReady || !WorldChoiceReady) return null;
+                var world = PickedWorldConfig();
+                if (world) return world;
 
                 switch (cellTypeChoiceOptions)
                 {
@@ -831,19 +834,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// While the brood is penned, does a creature that DETECTS prey inside the pen go to full
-        /// aggression? Off by default. Cleave turns it on: the cage is meant to be intimidating,
-        /// so flying in does not merely put your trail on the menu - it sends the whole penned
-        /// population berserk (Frenzy → CellAggressionLevel.Level2: any-colour steering, friendly
-        /// avoidance off, danger-immune, fastest cadence and widest consume radius) until you
-        /// leave and the mass you laid is gone.
-        ///
-        /// This is a confinement response, not a new fundamental: it only raises the SAME phase
-        /// floor a mode could set by hand, and only while a pen exists.
-        /// </summary>
-        public bool ContainmentIntruderFrenzy { get; set; }
-
-        /// <summary>
         /// True when the pen currently holds edible mass - i.e. somebody flew in and laid trail.
         /// Sampled on the PHASE tick (not per frame) through the canonical spatial index
         /// (Docs/SPATIAL_INDEX.md), never a physics query, and only while a pen exists.
@@ -1039,21 +1029,6 @@ namespace CosmicShore.Gameplay
             }
         }
         bool _nucleusIsControlZone = true;
-
-        /// <summary>
-        /// Minimum phase this cell may sit at, or null for "no floor" (the default -
-        /// every cell that does not opt in behaves exactly as before). The volume ladder
-        /// still runs every tick; the floor only ever RAISES the result, so a mode can
-        /// escalate its ecology on its own scored signal without the phase compute
-        /// becoming a mode concern.
-        ///
-        /// Cleave drives it from race progress: the leader passing 25% of the cage
-        /// target floors the cell at Restless (fauna hunt the opposing-colour centroid),
-        /// 50% floors it at Frenzy (any-colour steering, no friendly avoidance,
-        /// danger-immune). This is NOT a decay/growth oscillator - it is monotonic in an
-        /// ACTIVE player force (mass destroyed) and never removes a prism.
-        /// </summary>
-        public CellPhase? ModePhaseFloor { get; set; }
 
         /// <summary>
         /// Staged fauna release: a species may seed only when its
@@ -1627,20 +1602,9 @@ namespace CosmicShore.Gameplay
             PhaseExemptHull(out int hullPrisms, out float hullVolume);
             float volume = Mathf.Max(0f, LiveVolume - hullVolume);
             int count = Mathf.Max(0, LiveBlockCount - hullPrisms);
-            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), count, phase, in thresholds);
+            var newPhase = CellPhaseRules.Compute(volume, count, phase, in thresholds);
 
-            // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
-            // ladder is unchanged - the floor can only raise the answer, never lower it,
-            // so volume remains the spine and the floor is pure escalation on top.
-            if (ModePhaseFloor.HasValue && newPhase < ModePhaseFloor.Value)
-                newPhase = ModePhaseFloor.Value;
-
-            // A penned population that detects an intruder's mass goes berserk (see
-            // ContainmentIntruderFrenzy). Same ladder, same floor mechanism - just driven by the
-            // pen instead of by the mode's progress.
-            if (ContainmentIntruderFrenzy && FaunaContainmentRadius > 0f &&
-                newPhase < CellPhase.Frenzy && HasPreyInsideFaunaContainment)
-                newPhase = CellPhase.Frenzy;
+            // No floor, no forced Frenzy: only a party game breaks the rules of the HyperSea (Garrett, 2026-12-19).
 
             ApplyAuthoritativePhaseAndDomain(newPhase, DominantDomain);
             EnsureNucleusControlTint();
@@ -1666,7 +1630,7 @@ namespace CosmicShore.Gameplay
             return t.WithUniformFrenzyRules();
         }
 
-        /// <summary>The live hull of every Ark whose centre is in this cell, as of each Ark's last integrity scan.</summary>
+        /// <summary>The live Ark hull prisms bound to this cell, as of each Ark's last integrity scan.</summary>
         void PhaseExemptHull(out int prisms, out float volume)
         {
             prisms = 0;
@@ -1674,10 +1638,10 @@ namespace CosmicShore.Gameplay
             var arks = Ark.Live;
             for (int i = 0; i < arks.Count; i++)
             {
-                var ark = arks[i];
-                if (!ark || FindCellContaining(ark.Position) != this) continue;
-                prisms += ark.AliveCount;
-                volume += ark.AliveVolume;
+                if (!arks[i]) continue;
+                arks[i].HullIn(this, out int p, out float v);
+                prisms += p;
+                volume += v;
             }
         }
 
@@ -2323,6 +2287,21 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A mode that can be played in any world waits for the host's pick the same way (Cell.World.cs).
+            if (!WorldChoiceReady)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Ecology, $"[Cell {ID}] config choice deferred until the match's " +
+                    "world is received. Retrying on OnInitializeGame.");
+                return;
+            }
+
+            var picked = PickedWorldConfig();
+            if (picked)
+            {
+                LatchConfig(picked);
+                return;
+            }
+
             int hostIndex = TakeHostConfigIndex();
             var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
@@ -2333,7 +2312,12 @@ namespace CosmicShore.Gameplay
                 _ => 0
             };
 
-            runtime.Config = CellConfigs[index];
+            LatchConfig(CellConfigs[index]);
+        }
+
+        void LatchConfig(CellConfigDataSO assigned)
+        {
+            runtime.Config = assigned;
 
             // Seed the fauna release gate from the biome BEFORE any spawner can tick. A mode
             // that seals its cell (Cleave) must not depend on its controller's OnNetworkSpawn
@@ -2341,7 +2325,6 @@ namespace CosmicShore.Gameplay
             // StartSpawnerForMode by construction, so the seal is in place from the first tick.
             // Mode writes (Cell.FaunaReleaseTier) always win afterwards, and RestartSpawnerForMode
             // does not come back through here, so a release is never silently re-sealed.
-            var assigned = CellConfigs[index];
             if (assigned && assigned.SpawnProfile)
                 FaunaReleaseTier = assigned.SpawnProfile.InitialFaunaReleaseTier;
 
@@ -2518,6 +2501,9 @@ namespace CosmicShore.Gameplay
         void SpawnVisuals(bool spawnEnvironment = true)
         {
             if (!cellConfigData) return;
+
+            // The sky is the whole screen's, so only the world being flown sets it, never one beside it.
+            if (!IsSatellite && Application.isPlaying) PlatformRenderApplier.ShowCellSky(this, cellConfigData.Sky);
 
             // Every spawn here is guarded for repeat Initialize passes (the lazy-init nudge in
             // InitilizePostFirstCellItem, then OnInitializeGame). The fields hold ONE of each and
@@ -3722,6 +3708,7 @@ namespace CosmicShore.Gameplay
 
             // sharedMesh on an instance only repoints THIS filter (doesn't mutate the prefab asset).
             mf.sharedMesh = _pendingNucleusMesh;
+            if (nucleus.TryGetComponent(out NucleusMotion motion)) motion.HideParts();
             // The mesh is already world-sized, so render at unit scale - overrides the prefab's base
             // scale and any world-radius request (which targeted the original sphere mesh's bounds).
             nucleus.transform.localScale = Vector3.one;

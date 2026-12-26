@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Chips Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Chips Again
+  Description: It is a small green bag and it hangs under the liver and it waits. All day long the liver drips a thin bitter juice into it, and the bag takes the water out, a bit at a time, until what is left is so strong that nobody else will hold it. Then somebody has chips. Word comes along the blood that there is fat on the way, and the whole bag squeezes. Fly up the neck with it. The neck is a corkscrew so that the bag cannot be emptied by bending over to do your shoes. Up at the end are the chips. Fat will not mix with water, it goes about in big round drops with its back to everybody, and all the juice does is get in between, the way washing up liquid does, until the big drops are small ones and the small ones are nothing much. Then it goes home and waits. It is usually Friday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 342900ad35cfb5b94ef183639865e79a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9453b80b6949a13f83b97cbd9d493eb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 37109200
+    RestlessExitVolume: 37106000
+    FrenzyEnterVolume: 37156600
+    FrenzyExitVolume: 37147000

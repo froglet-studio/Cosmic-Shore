@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Small One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Small One
+  Description: There is a field, and there are cows in it, and none of them has been told. Under the field there is a cave, and in the cave there is a machine like an onion, as high as a church. It goes in rings. The one on the inside is for seeing things turn, and the next one is for things that stop, and then there is one for the things that do not stop for anything. Two very small crumbs come round, one each way, ever so fast, and they have been round eleven thousand times since you started reading this. They do not want to meet. Then they do. It all goes out in a spray, in curls, and they take a picture. They have got a great many pictures. They have had them up on the wall for years, looking for one that is not right. It was four thousand people. They found it on a Wednesday. It was the small one, at the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d534b67ef2cbfb68c3e2f405e152157e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6352a9455ff0c483b2205d696a9f683a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 321350200
+    RestlessExitVolume: 321347000
+    FrenzyEnterVolume: 321409600
+    FrenzyExitVolume: 321400000

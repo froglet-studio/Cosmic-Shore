@@ -67,26 +67,24 @@ namespace CosmicShore.Content
 
         public int AssetCount => _guidToPath.Count;
 
+        /// <summary>Set while a boot reads its pictures and models on other threads; null reads them where they are asked for.</summary>
+        public ReadAhead Ahead { get; set; }
+
         public AssetDatabase(string projectRoot)
         {
             ProjectRoot = System.IO.Path.GetFullPath(projectRoot);
             AssetsRoot = System.IO.Path.Combine(ProjectRoot, "Assets");
             if (!Directory.Exists(AssetsRoot))
                 throw new DirectoryNotFoundException($"No Assets/ folder under {ProjectRoot}");
-            Scan(AssetsRoot);
+            var roots = new List<string> { AssetsRoot };
             var packages = System.IO.Path.Combine(ProjectRoot, "Packages");
-            if (Directory.Exists(packages)) Scan(packages);
-        }
-
-        void Scan(string root)
-        {
-            foreach (var meta in Directory.EnumerateFiles(root, "*.meta", SearchOption.AllDirectories))
+            if (Directory.Exists(packages)) roots.Add(packages);
+            foreach (var meta in MetaIndex.Read(ProjectRoot, roots))
             {
-                string guid = ReadGuid(meta);
-                if (guid == null) continue;
-                string asset = meta.Substring(0, meta.Length - 5);
-                _guidToPath[guid] = asset;
-                _pathToGuid[asset] = guid;
+                _guidToPath[meta.Guid] = meta.Asset;
+                _pathToGuid[meta.Asset] = meta.Guid;
+                if (meta.Order != 0) _executionOrders[meta.Guid] = meta.Order;
+                else _executionOrders.Remove(meta.Guid); // a guid two metas claim: the last one read holds it, order included
             }
         }
 
@@ -121,46 +119,14 @@ namespace CosmicShore.Content
             return guid != null && _bakedScripts.TryGetValue(guid, out var id) ? id : null;
         }
 
-        Dictionary<string, int> _executionOrders;
+        readonly Dictionary<string, int> _executionOrders = new(StringComparer.Ordinal);
 
         /// <summary>
         /// Script guid -> the <c>executionOrder</c> its .meta sets (Unity's Script Execution Order
         /// settings live there, under MonoImporter), for every script that sets a non-zero one.
         /// Packaged player data ships the script metas, so this works in both forms.
         /// </summary>
-        public IReadOnlyDictionary<string, int> ScriptExecutionOrders()
-        {
-            if (_executionOrders != null) return _executionOrders;
-            var map = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (var (guid, path) in _guidToPath)
-            {
-                if (!path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)) continue;
-                try
-                {
-                    foreach (var line in File.ReadLines(path + ".meta"))
-                    {
-                        var t = line.TrimStart();
-                        if (!t.StartsWith("executionOrder:", StringComparison.Ordinal)) continue;
-                        if (int.TryParse(t.Substring("executionOrder:".Length).Trim(), out int n) && n != 0) map[guid] = n;
-                        break;
-                    }
-                }
-                catch (IOException) { }
-            }
-            return _executionOrders = map;
-        }
-
-        static string ReadGuid(string metaPath)
-        {
-            using var reader = new StreamReader(metaPath);
-            for (int n = 0; n < 4; n++)
-            {
-                var line = reader.ReadLine();
-                if (line == null) break;
-                if (line.StartsWith("guid: ", StringComparison.Ordinal)) return line.Substring(6).Trim();
-            }
-            return null;
-        }
+        public IReadOnlyDictionary<string, int> ScriptExecutionOrders() => _executionOrders;
 
         /// <summary>Walks up from <paramref name="start"/> to find the Unity project root (the folder holding Assets/ and ProjectSettings/).</summary>
         public static string FindProjectRoot(string start = null)
@@ -272,7 +238,8 @@ namespace CosmicShore.Content
                     if (model == null) Console.Error.WriteLine($"[content] {ProjectRelative(path)} not imported: {error}");
                     return model;
                 }
-                return Models.FbxModelImporter.Import(path, settings, guid);
+                return Models.FbxModelImporter.Import(Ahead?.Model(guid, path) ?? Models.FbxScene.Load(path),
+                    System.IO.Path.GetFileNameWithoutExtension(path), settings, path, guid);
             }
             catch (Exception e)
             {

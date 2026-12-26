@@ -278,6 +278,38 @@ namespace CosmicShore.Player
             _pendingRelease.Clear();
         }
 
+        // ── a host's link (EngineLink: the Amoebius window draws the frame and sends the person's input) ──
+
+        System.Numerics.Vector2? _lastLinkPos;
+
+        /// <summary>A key from the host's link, by the Input System's <see cref="EKey"/> value.</summary>
+        public void LinkKey(int key, bool down)
+        {
+            if (key <= 0 || key > Keyboard.KeyCount) return;
+            var c = _keyboard[(EKey)key];
+            if (down) Press(c); else Release(c);
+        }
+
+        /// <summary>A mouse button from the host's link: 0 left, 1 right, 2 middle.</summary>
+        public void LinkMouseButton(int button, bool down)
+        {
+            ButtonControl c = button switch { 0 => _mouse.leftButton, 1 => _mouse.rightButton, 2 => _mouse.middleButton, _ => null };
+            if (c == null) return;
+            if (down) Press(c); else Release(c);
+        }
+
+        /// <summary>The pointer from the host's link, in frame pixels with a top-left origin (the frame the link sends).</summary>
+        public void LinkMouseAt(float x, float y, bool first)
+        {
+            float fh = CosmicShore.Engine.Screen.height > 0 ? CosmicShore.Engine.Screen.height : _window.FramebufferSize.Y;
+            _mouse.position.SetRaw(new EVector2(x, fh - y));
+            if (!first && _lastLinkPos is { } last) _delta += new System.Numerics.Vector2(x - last.X, -(y - last.Y));
+            _lastLinkPos = new System.Numerics.Vector2(x, y);
+        }
+
+        /// <summary>Wheel notches from the host's link (Unity reports a notch as 120).</summary>
+        public void LinkScroll(float dx, float dy) => _scroll += new System.Numerics.Vector2(dx, dy) * 120f;
+
         void Press(ButtonControl c)
         {
             _pendingRelease.Remove(c);
