@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked** (2026-12-25), three cells:
+
+- **They Built It So That the Others Would Come**: An aeroplane made of straw on a runway in the jungle, with a tower made of sticks and a man in it with half a coconut on each ear. Everybody is looking up.
+- **Nobody Has Thought About Stopping**: Twelve people on water skis behind one boat, standing on each other, with somebody's little sister on the top with a flag.
+- **They Are Not Birds, I Asked**: A thorny tree in a dry stony country with forty goats standing in the top of it, and the man whose goats they are sitting underneath with a pot of tea.
+
 **Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing** (2026-12-25), three cells:
 
 - **Somebody Very Big Was Thirsty**: Stone jars as tall as a person, standing about on a grassy hill, and nobody knows who made them. The hill has a nose, and he is holding one more jar on his stomach.

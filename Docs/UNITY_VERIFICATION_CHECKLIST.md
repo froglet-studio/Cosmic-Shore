@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Built It So That the Others Would Come**: Come in to land between the fires, go through the tower, and look for the real one going straight over on the far side.
+2. **Nobody Has Thought About Stopping**: Follow the wake up behind them, go over the top of the flag, down the rope to the boat, and round the lake to the jumps.
+3. **They Are Not Birds, I Asked**: Go up through the middle of the tree among the goats, and come out at the top beside the highest one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing". Never run in Unity. Toy Box, Cell Selector.
