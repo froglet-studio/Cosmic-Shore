@@ -173,7 +173,7 @@ SHOTS = {
     "far": look(X * -1060 + Y * 380 - Z * 330, X * -500, 102, Y),
     "gate": look((Z * math.cos(2.6) + Y * math.sin(2.6)) * 900 + X * 520, X * 220, 104, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Drop", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
