@@ -2443,15 +2443,6 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 3. **Whatever You Do Do Not Stop**: fly along behind it through the rings, under its feet and up past its chin.
 4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
-## 🔴 Everybody Had the Same Idea, Perfectly Happy Up Here and Whatever You Do Do Not Stop (2026-12-25)
-
-Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
-
-1. **Everybody Had the Same Idea**: fly down beside one bird from its splash to its bill, then out between the fish. Do they read as birds diving?
-2. **Perfectly Happy Up Here**: fly in under its chin, between its arms and up over the sail.
-3. **Whatever You Do Do Not Stop**: fly along behind it through the rings, under its feet and up past its chin.
-4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
-
 ## 🔴 Do Not Tell Her It Is Heavy, He Has Not Flapped All Day and Pretend to Be a Sponge (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
