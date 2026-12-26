@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Milk, You Will Get Wet, You Can Still See the Numbers** (2026-12-25), three cells:
+
+- **It Was Milk**: There was one thing to remember, so it was written on a note. Then there was a note to say where that one was, and another to say where that was, and now they go all the way round the sky, each one with an arrow pointing to the next.
+- **You Will Get Wet**: It said so on the board, and there was a picture. A log flume goes right round the core with people sitting in hollow logs, up a chain to the top of the sky and then down. At the bottom the log in front has just gone in, and the water has gone up on both sides.
+- **You Can Still See the Numbers**: A very big paint-by-numbers picture goes round the core like a brim. Two people have done nearly half of it, and the other half is still white with all the numbers showing. On the back is what they painted when nobody gave them any numbers.
+
 **A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing** (2026-12-25), three cells:
 
 - **A Hundred Today**: The core has been iced and there are a hundred candles on it, because that is how many it is. Everybody is helping to blow them out. One side has been done, with a curl of smoke going up from every candle, and on the other side they are all still burning. One has lit itself again.
