@@ -356,6 +356,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "recurvirostra": ("avocet", "recurvirostra"),
  "phorusrhacos": ("terror bird", "phorusrhac", "phorusrhacid", "titanis", "kelenken"),
  "platybelodon": ("platybelodon", "shovel-tusk", "shovel-jaw", "gomphothere", "amebelodon"),
+ "rhynchocyon": ("elephant shrew", "sengi", "rhynchocyon"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

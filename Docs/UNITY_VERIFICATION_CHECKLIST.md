@@ -2364,6 +2364,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 220. **Rynchops**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 3 and 2). It had been dropped after three judgings in flight with the bill at the heart; standing, facing out, it passed in the first.
 221. **Recurvirostra, Phorusrhacos**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging of this pose (avocet sure 3 and 3, terror bird sure 2 and 2). Both had been dropped after failing bill to bill. The terror bird's jaw was closed on to its throat and one line taken off the avocet's wing afterwards, not judged again.
 222. **Platybelodon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2). It had been dropped after three judgings in an older pose.
+223. **Rhynchocyon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2) on the second drawing; on the first, one of two said aardvark. Both found the ears hard to read.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
