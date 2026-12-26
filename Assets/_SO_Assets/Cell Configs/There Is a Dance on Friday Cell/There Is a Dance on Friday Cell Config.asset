@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Dance on Friday Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Dance on Friday
+  Description: You take your blanket and your flask, and you get the train, and it is a penny. There are fifteen thousand people in here every night. They have got a street with a name, and a barber, and a church, and a sign that says no music after nine. You find your number and it is a bunk. There is a lady above you called Mrs Pratt. When it is bad, up there, the chalk comes down a bit, just a bit, like flour, and everybody goes quiet, and then somebody says well, that was not for us. And on Friday they push back the tea urn. There is a man with an accordion and a boy who can play the spoons. The core is the lamp. It went out one time, all of it, the whole lot, in the middle of a waltz. Nobody stopped. You could hear all the feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d70160016f44788050e48365bd43958, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 90b94aad941ca2dd44d0164f3ef0b94c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 188225200
+    RestlessExitVolume: 188222000
+    FrenzyEnterVolume: 188290600
+    FrenzyExitVolume: 188281000

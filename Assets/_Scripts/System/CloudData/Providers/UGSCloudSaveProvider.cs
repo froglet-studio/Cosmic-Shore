@@ -81,22 +81,23 @@ namespace CosmicShore.Core
             }
         }
 
-        static string LockKey(string key)
+        static string CurrentPlayerId()
         {
-            string playerId;
-            try { playerId = AuthenticationService.Instance?.PlayerId ?? ""; }
-            catch { playerId = ""; }
-            return playerId + "/" + key;
+            try { return AuthenticationService.Instance?.PlayerId ?? ""; }
+            catch { return ""; }
         }
 
-        static void RememberLock(string key, string writeLock)
+        static string LockKey(string playerId, string key) => playerId + "/" + key;
+
+        // The player is the one who was signed in when the request STARTED: by the time it answers another may be.
+        static void RememberLock(string playerId, string key, string writeLock)
         {
-            if (string.IsNullOrEmpty(writeLock)) _writeLocks.Remove(LockKey(key));
-            else _writeLocks[LockKey(key)] = writeLock;
+            if (string.IsNullOrEmpty(writeLock)) _writeLocks.Remove(LockKey(playerId, key));
+            else _writeLocks[LockKey(playerId, key)] = writeLock;
         }
 
-        static string KnownLock(string key) =>
-            _writeLocks.TryGetValue(LockKey(key), out var writeLock) ? writeLock : null;
+        static string KnownLock(string playerId, string key) =>
+            _writeLocks.TryGetValue(LockKey(playerId, key), out var writeLock) ? writeLock : null;
 
         public async Task<T> LoadAsync<T>(string key, CancellationToken ct = default) where T : class, new()
         {
@@ -112,6 +113,7 @@ namespace CosmicShore.Core
                 return new CloudLoadResult<T>(CloudLoadStatus.Failed);
             }
 
+            string playerId = CurrentPlayerId();
             try
             {
                 var keys = new HashSet<string> { key };
@@ -128,13 +130,13 @@ namespace CosmicShore.Core
 
                 if (!result.TryGetValue(key, out var item))
                 {
-                    RememberLock(key, null);   // nothing stored: the next save creates it, lock-free
+                    RememberLock(playerId, key, null);   // nothing stored: the next save creates it, lock-free
                     return new CloudLoadResult<T>(CloudLoadStatus.Missing);   // the cloud answered: no such key
                 }
 
                 // The lock of the version this build now holds. Remembered even when the value
                 // cannot be read below, because the repository blocks writes in that case anyway.
-                RememberLock(key, item.WriteLock);
+                RememberLock(playerId, key, item.WriteLock);
 
                 // Primary path: the UGS SDK deserializes via Newtonsoft, so
                 // Dictionary<,> fields round-trip correctly.
@@ -190,6 +192,7 @@ namespace CosmicShore.Core
         {
             if (!IsAvailable) return false;
 
+            string playerId = CurrentPlayerId();
             try
             {
                 // The options argument is passed EXPLICITLY. Omitting it does not select an
@@ -200,7 +203,7 @@ namespace CosmicShore.Core
                     .DeleteAsync(key, new PlayerDeleteOptions()).AsMainThread();
                 ct.ThrowIfCancellationRequested();
                 _failedKeys.Remove(key);
-                RememberLock(key, null);
+                RememberLock(playerId, key, null);
                 return true;
             }
             catch (OperationCanceledException) { return false; }
@@ -209,7 +212,7 @@ namespace CosmicShore.Core
                 // Never existed - the caller wanted it gone, and it is. The PUBLIC exception with
                 // its typed Reason, not the internal HTTP one: an internal type is not part of the
                 // package's contract and can be renamed by a patch release.
-                RememberLock(key, null);
+                RememberLock(playerId, key, null);
                 return true;
             }
             catch (Exception e)
@@ -231,6 +234,9 @@ namespace CosmicShore.Core
                 return CloudSaveOutcome.Unavailable;
             }
 
+            // The record belongs to this player. The retries below last up to 14 s, long enough to delete an account
+            // and sign in to another, and the next attempt would have written it into that account.
+            string playerId = CurrentPlayerId();
             bool alreadyFailing = _failedKeys.Contains(key);
             Exception last = null;
 
@@ -240,19 +246,20 @@ namespace CosmicShore.Core
                 {
                     try { await Task.Delay(RetryBackoffMs[attempt - 1], ct); }
                     catch (OperationCanceledException) { return CloudSaveOutcome.Failed; }
+                    if (!IsAvailable || CurrentPlayerId() != playerId) return CloudSaveOutcome.Unavailable;
                 }
 
                 try
                 {
                     // Read the lock per attempt: a retry after a blip must send the same lock, and
                     // a load that ran meanwhile may have moved it on.
-                    var payload = new Dictionary<string, CloudSaveItem> { { key, new CloudSaveItem(data, KnownLock(key)) } };
+                    var payload = new Dictionary<string, CloudSaveItem> { { key, new CloudSaveItem(data, KnownLock(playerId, key)) } };
                     // The options argument is explicit for the same reason as DeleteAsync: the
                     // option-less overload is the deprecated one.
                     var newLocks = await CloudSaveService.Instance.Data.Player
                         .SaveAsync(payload, new PlayerSaveOptions()).AsMainThread();
                     if (newLocks != null && newLocks.TryGetValue(key, out var newLock))
-                        RememberLock(key, newLock);
+                        RememberLock(playerId, key, newLock);
 
                     if (alreadyFailing)
                     {

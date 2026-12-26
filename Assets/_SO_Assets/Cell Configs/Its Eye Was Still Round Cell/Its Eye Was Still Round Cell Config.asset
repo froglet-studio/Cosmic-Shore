@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Its Eye Was Still Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: Its Eye Was Still Round
+  Description: The dog found it. The dog has never been given any credit. A piece of the cliff had come down in the night, and there was a head in it, as long as a door, and it was smiling. It had two hundred teeth. It had an eye with a ring of little bones round it, like a daisy. The girl was twelve, and she had a hammer, and a bonnet, and nobody at home had any money. She dug for a year. It went on, and on, ribs, and ribs, and paddles made of a hundred pebbles, and some very clever men came down from London in the wrong shoes, and stood in front of it, and said that it was a crocodile. She said that it was not. It is in a museum now. There is a card, and the card has a man's name on it. The core is the eye. It remembers who was looking when it was opened.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdd82bdcf3d5760d25a668f06c7405c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a19bbe02bb2c8281f976a7c53e079600, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 226873200
+    RestlessExitVolume: 226870000
+    FrenzyEnterVolume: 226931600
+    FrenzyExitVolume: 226922000

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using CosmicShore.Core;
 using CosmicShore.ScriptableObjects;
 using Cysharp.Threading.Tasks;
@@ -49,6 +50,9 @@ namespace CosmicShore.UI
         Button _primary;
         bool _busy;
         bool _done;
+        /// <summary>The frame the panel was built: the Enter that opened it must not also press its main button.</summary>
+        int _builtFrame;
+        readonly List<Selectable> _buttons = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => s_open = null;
@@ -86,10 +90,12 @@ namespace CosmicShore.UI
 
         void Update()
         {
+            if (_done) return;
             var kb = Keyboard.current;
             bool back = (kb != null && kb.escapeKey.wasPressedThisFrame) || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
             if (back && !_busy) { if (_mode == Mode.Create) ShowFace(Mode.SignIn); else Finish(false); return; }
-            if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) && !_busy)
+            if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) && !_busy
+                && Time.frameCount != _builtFrame && !ButtonHasFocus())
                 Primary();
             if (kb != null && kb.tabKey.wasPressedThisFrame && _username && _password)
             {
@@ -97,6 +103,15 @@ namespace CosmicShore.UI
                 EventSystem.current?.SetSelectedGameObject(next.gameObject);
                 next.ActivateInputField();
             }
+        }
+
+        /// <summary>A button with focus answers Enter itself. Pressing the main one too signed in while Create account or
+        /// Cancel was the button chosen.</summary>
+        static bool ButtonHasFocus()
+        {
+            var events = EventSystem.current;
+            var selected = events ? events.currentSelectedGameObject : null;
+            return selected && selected.TryGetComponent(out Button _);
         }
 
         void Finish(bool succeeded)
@@ -178,6 +193,8 @@ namespace CosmicShore.UI
 
         void BuildPanel()
         {
+            _builtFrame = Time.frameCount;
+            _buttons.Clear();
             var panel = _panel = NewPanel(transform);
             bool signIn = _mode == Mode.SignIn, create = _mode == Mode.Create;
             string eyebrow = signIn ? _words.SignInEyebrow : create ? _words.CreateEyebrow : _words.LinkEyebrow;
@@ -209,8 +226,34 @@ namespace CosmicShore.UI
                 AddButton(row, _words.CancelLabel, false, () => { if (!_busy) Finish(false); });
             }
 
+            KeepFocusInside();
             EventSystem.current?.SetSelectedGameObject(_username.gameObject);
             _username.ActivateInputField();
+        }
+
+        /// <summary>
+        /// Links the panel's own controls to each other. Unity's automatic navigation finds every control on screen, so a
+        /// pad or the arrow keys walked onto Play as guest BEHIND this window and pressed it.
+        /// </summary>
+        void KeepFocusInside()
+        {
+            var fields = new List<Selectable> { _username, _password };
+            if (_confirm) fields.Add(_confirm);
+            for (int i = 0; i < fields.Count; i++)
+                fields[i].navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = i > 0 ? fields[i - 1] : null,
+                    selectOnDown = i < fields.Count - 1 ? fields[i + 1] : _buttons.Count > 0 ? _buttons[0] : null,
+                };
+            for (int i = 0; i < _buttons.Count; i++)
+                _buttons[i].navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = fields[^1],
+                    selectOnLeft = i > 0 ? _buttons[i - 1] : null,
+                    selectOnRight = i < _buttons.Count - 1 ? _buttons[i + 1] : null,
+                };
         }
 
         static void EnsureEventSystem()
@@ -395,6 +438,7 @@ namespace CosmicShore.UI
             fill.raycastTarget = true;
             button.onClick.AddListener(() => onClick?.Invoke());
             r.gameObject.SetActive(!string.IsNullOrEmpty(label));
+            if (r.gameObject.activeSelf) _buttons.Add(button);
             return button;
         }
 
