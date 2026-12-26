@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Never Met Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Never Met
+  Description: This is the bottom of the Admiral's ship. It went eleven times round the world, and it saw off two fleets and a whale, and then something about as long as your finger moved in. There are eight of them now. Each one has its own tunnel, and digs it with its head, and paints the walls white behind it. They go on side by side for years, bending when the next one bends, and they never break through. Nobody knows how they can tell. It may be that they listen. They have lived a finger apart for all their lives and they have never once met. The one in the red tunnel taps, some evenings. The one in the yellow tunnel waits a bit, and taps back. The core is a cannonball. It has nothing to say about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49118c6a802f99b22bd88eafebaffcc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a7546f932713436b97995a75ade0833, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 407867200
+    RestlessExitVolume: 407864000
+    FrenzyEnterVolume: 407921600
+    FrenzyExitVolume: 407912000

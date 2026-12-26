@@ -102,14 +102,14 @@ def build(w):
             h = rows * course + 11 + 19 * z
             for o, s in faces:
                 m = max(3, 6 - z)
-                for j in range(m):
-                    w.plate(d * (base + h) + o * q + s * ((j + 0.5) / m - 0.5) * 2 * q, d, s, (30, 16, 2 * q / m * 0.92), stone)
+                for j in range(m):                              # each side stops short of the next one's end
+                    w.plate(d * (base + h) + o * q + s * (((j + 0.5) / m - 0.5) * (2 * q - 30) + 15), d, s, (28, 16, (2 * q - 30) / m * 0.94), stone)
         w.part = "step"
         for o, s in faces:                                      # and steps down to the ground
             for z in range(3):
                 for q in (-1, 0, 1):
-                    p = T.ground(d, W.unit(o * (A + 24 + 30 * z) + s * q * 36), math.hypot(A + 24 + 30 * z, q * 36), 24 - 6 * z)
-                    w.plate(p, W.unit(p), s, (26, 12, 33), stone)
+                    p = T.ground(d, W.unit(o * (A + 24 + 30 * z) + s * q * 36), math.hypot(A + 24 + 30 * z, q * 36), 31 - 6 * z)
+                    w.plate(p, W.unit(p), s, (25, 11, 31), stone)
         for z in range(4):
             o = W.unit(x * math.cos(z * math.pi / 2 + 0.42) + y * math.sin(z * math.pi / 2 + 0.42))
             b = T.ground(d, o, A * 1.4 + 74, 2)

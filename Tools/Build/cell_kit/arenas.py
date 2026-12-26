@@ -228,8 +228,11 @@ def room_at(job):
     return [min(room.distance(p) for p in track(turned(formation(n), t), r)) for n, (r, t) in enumerate(ring, 1)]
 
 
-def check():
-    """The shipped library against the shipped layouts: every number re-measured exactly, nothing searched again."""
+def check(keys=None):
+    """The shipped library against the shipped layouts: every number re-measured exactly, nothing searched again.
+
+    A cell that waits to be listed has no starts to re-measure, so those are searched for, which is slow. With `keys` only the
+    waiting cells among them are, so a check split into parts does not search for all of them in every part."""
     text = read_library()
     if text is None:
         return [f"{LIBRARY} is missing"]
@@ -238,7 +241,8 @@ def check():
     for m, layout in layouts():
         ring = shipped_starts(text, m)
         if not ring and m.KEY in cell.waiting.folders():
-            later.append((m, layout))
+            if not keys or m.KEY in keys:
+                later.append((m, layout))
             continue
         if not ring or len(ring) != PILOTS:
             bad.append(f"{m.NAME}: not in {LIBRARY} with starts for 1 to {PILOTS} pilots (cell.py write {m.KEY})")

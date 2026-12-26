@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Nearly Had It That Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Nearly Had It That Time
+  Description: He pushes it up, and it rolls down. That is the arrangement. The core is the stone. It has been going up this hill for three thousand years with the same man behind it, and it has got to know him quite well. He talks. He had a brother. He does not care for olives. It takes most of the day, and near the top there is a window, and you can see the sea. Then he puts his hand up to shade his eyes, which is his mistake, every time, and off it goes. It is very sorry. It bounces. There is a groove now. The snails have learned what time to be out of it. He is coming down after it, with his hands in his pockets, and he is whistling. Nobody has asked the stone. It could stop at the top. It has thought about it. Then what would they talk about.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db46d78917fe8fcec11c1e3f41ed9ef5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c32506545e8f8ecbe414d972a88b57fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 345230200
+    RestlessExitVolume: 345227000
+    FrenzyEnterVolume: 345281600
+    FrenzyExitVolume: 345272000

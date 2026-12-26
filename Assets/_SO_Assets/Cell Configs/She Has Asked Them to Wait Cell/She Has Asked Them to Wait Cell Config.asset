@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Asked Them to Wait Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Asked Them to Wait
+  Description: It says in the book that there has to be a dragon. The core is the dragon. He carried her off on a Monday, over the hills, with a good deal of roaring, and he put her down in here and stood in front of the door. She said, what do we do now. He did not know. It does not say. She found the board under some bones. She is very good. He is getting better. He has the green ones, and he breathes on them for luck, and he has set fire to two so far. The knights began to come on Thursday. They have all got a horse and a speech. She came to the door, and she said that it was very kind of them, and could they please wait, because it was her move. There are four of them out there now. They have started to compare swords. She is about to take his last one, and he has not seen it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ab8fb12812cf04954f3b4f15c6e64ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c7f3be6844683f1c8e3d3bc515cdf0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 292212200
+    RestlessExitVolume: 292209000
+    FrenzyEnterVolume: 292266600
+    FrenzyExitVolume: 292257000

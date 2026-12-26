@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Five for the Lot Cell Config
+  m_EditorClassIdentifier:
+  CellName: Five for the Lot
+  Description: Cars are parked in rings right round the core with their boots open, and everything that was in the loft is out on tables behind them. There are lamps and clocks and a rocking horse, a pile of chairs, boxes of books nobody has read, and three of the same bread machine. Great bunches of balloons are tied up here and there so you can find your way back. Everybody is walking round slowly with their hands behind them. Go down an aisle, and do not look interested.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7cc83d3e19ebd1ee73a298281b0832f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 443f167aa64b1328b6dd28ece029e360, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 31608200
+    RestlessExitVolume: 31605000
+    FrenzyEnterVolume: 31656600
+    FrenzyExitVolume: 31647000

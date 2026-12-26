@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Never Written Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Never Written Back
+  Description: It has gone to a lot of trouble. There is the brown fur, and the yellow collar, and the shiny place on the back where the wings would be folded, and it has even got the smell right. The bee flies in with his hat in his hand and says all the things that he has been practising. After a while he flies off again, a bit puzzled, with two lumps of yellow stuck on his forehead, and goes and says it all to another one. Further north there are no such bees at all and it has to manage by itself. It still puts on the fur. Fly in under the hood, over the collar, round the core, and down the furry side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 116c6f8c406afebe781e2238d1295749, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e7006a5f27b4a5c4aa9d0c0be40c736, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 39567200
+    RestlessExitVolume: 39564000
+    FrenzyEnterVolume: 39614600
+    FrenzyExitVolume: 39605000

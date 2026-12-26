@@ -89,13 +89,16 @@ def build(w):
             n = -W.unit(end) if high else W.unit(end)          # out of the roof, or out of the floor
             u, v = W.tangent_pair(n)
             w.part = "druse"                                   # a skirt of small ones round each foot
-            for m in range(4 if r < 30 else 7):
-                f = math.tau * m / (4 if r < 30 else 7) + i
+            for m in range(7 if r < 30 else 11):
+                f = math.tau * m / (7 if r < 30 else 11) + i
                 o = u * math.cos(f) + v * math.sin(f)
-                base = end + o * (r + 30)
-                base = W.unit(base) * np.linalg.norm(end)
+                base = end + o * (r + 42) + n * 12
+                base = W.unit(base) * (np.linalg.norm(end) + (-14 if high else 14))
                 tall = rng.uniform(46, 112)
-                crystal(w, base, base + W.unit(n + o * 0.55) * tall, 13, W.TEAMS[(i + 1 + m % 2) % 3], sides=4, mark=0)
+                lean = W.unit(n + o * 0.55)                    # solid: panes this small would only clip each other away
+                thick, hue = 17 + 7 * (m % 3), W.TEAMS[(i + 1 + m % 2) % 3]
+                w.add(base + lean * tall * 0.42, W.frame(lean, o), (thick, thick, tall * 0.80), hue)
+                w.add(base + lean * tall * 0.93, W.frame(lean, o), (thick * 0.55, thick * 0.55, tall * 0.20), hue)
             if high:
                 w.part = "roof"
                 for m, (a, b) in enumerate(W.sunflower(26, 17.5) if hasattr(W, "sunflower") else [(17.5 * math.sqrt(k + 0.5) * math.cos(2.39996 * k), 17.5 * math.sqrt(k + 0.5) * math.sin(2.39996 * k)) for k in range(26)]):
