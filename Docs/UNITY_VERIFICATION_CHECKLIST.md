@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Is a Hundred and Ninety Before Lunch**: Fly down the inside of the shed under the roof, past the shearers and through the fleeces, then out over the slides and round to compare the two sides
+2. **It Is Always Dark Just Ahead of Him**: Start in the lit half and follow the street between the houses and under the lamps until you catch up with the lamplighter, then go on into the dark
+3. **Do Not Stop for Petrol in the Daytime**: Come down over the lorries along the road, turn off between two rows of trees under the blossom, and look out for the bees
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started". Never run in Unity. Toy Box, Cell Selector.

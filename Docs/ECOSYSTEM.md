@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime** (2026-12-25), three cells:
+
+- **That Is a Hundred and Ninety Before Lunch**: A long tin shed that goes all the way round the world, with thirty-four people bent over in a row, each taking the coat off a sheep. Orange fleeces fly through the air and land on tables. One side of the world is full of sheep with their coats on, and the other side is full of sheep without
+- **It Is Always Dark Just Ahead of Him**: One street that winds round the whole town from one end to the other, with a lamplighter half way along it. Everything behind the lamplighter is lit up orange and everything in front is still dark. Children follow behind as far as the corner, and there are cats on the roofs
+- **Do Not Stop for Petrol in the Daytime**: Four lorries stacked with beehives driving round a road in the night, with rows and rows of almond trees in flower on both sides, and beekeepers in veils taking the lids off
+
 **It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started** (2026-12-25), three cells:
 
 - **It Was Only Twelve Seconds**: The first aeroplane, very large, made of orange cloth, sticks and wires, just off the ground over a cold beach. One brother is lying on the wing and the other is running along beside it, with five people and a camera behind. Round the back, among the dunes, are other people's ideas, one with six wings and one that is mostly an umbrella
