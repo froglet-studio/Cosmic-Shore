@@ -15998,6 +15998,14 @@ And three who would rather not:
 
 They ask for a creature that jumps first and learns to fly a good deal later, for one that has somebody frightening painted on its edges, and for a father that will not let go.
 
+And three that made their own arrangements:
+
+- **One of These Is Not Grass**: a meadow of eelgrass round the core, and five pipefish standing in it being eelgrass.
+- **It Did the Corners Last**: a bagworm leaning out of its house of sticks, with the core indoors.
+- **The Nose Is for the Weather**: a saiga over the core with its great nose let down on one side, taking the dust out of the air.
+
+They ask for a creature that stands with the plants and does what they do, for one that builds its house round itself and wears it, and for one that has a machine for weather on the front of its face.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 One of These Is Not Grass, It Did the Corners Last and The Nose Is for the Weather (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One of These Is Not Grass**: come in low through the stems, round the core, and up beside the big pipefish to its eye.
+2. **It Did the Corners Last**: come in through the gap in the front wall, round the core, and up inside to the caterpillar. Is there room to fly inside the house?
+3. **The Nose Is for the Weather**: come in with the dust, up a nostril, and out over the bridge between the eyes. Does it read as a saiga and not as an elephant?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The First Step Is a Hundred Metres, There Is a Snake on Each Corner and He Is Staying Exactly Where He Is (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
