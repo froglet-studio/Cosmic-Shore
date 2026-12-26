@@ -320,6 +320,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "chrysocyon": ("maned wolf", "fox", "wolf", "wolves", "jackal"),
  "afghanhound": ("afghan hound", "saluki", "borzoi"),
  "connochaetes": ("wildebeest", "gnu"),
+ "bulldog": ("bulldog",),
+ "dilophosaurus": ("dilophosaurus",),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

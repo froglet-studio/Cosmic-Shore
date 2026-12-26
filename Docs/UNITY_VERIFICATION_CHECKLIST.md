@@ -2341,6 +2341,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 197. **Porker**: ride each in all four elements. Porker in the Fauna Possession Lab: the corkscrew tail stays a corkscrew as it wags, and the ears do not cross the face.
 198. **Scottie, Chrysocyon**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (Scottish terrier; maned wolf).
 199. **AfghanHound, Connochaetes**: ride each in all four elements. Two of two fresh judges named both at the first guess (Afghan hound; blue wildebeest).
+200. **Bulldog, Dilophosaurus**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (English bulldog; Dilophosaurus). Afterwards the crests were made a fifth lower, because both said they could pass for a frill.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
