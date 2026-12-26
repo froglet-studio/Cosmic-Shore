@@ -14186,16 +14186,13 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
-**It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze** (2026-12-25), three cells:
+**The Starfish Has Plenty of Time** (2026-12-25), one cell:
 
-- **It Always Does the Least It Can**: Eight bent wires dipped in soap, and the skin on each takes the smallest shape there is: a waist between two rings, a spiral slide, a saddle, a cube that goes in to a little square in the middle. These are the real shapes that soap makes.
 - **The Starfish Has Plenty of Time**: Under the sea ice, very cold salt water drips from the roof and makes itself a pipe of ice on the way down. Eleven of these fingers hang here. Where one has touched the floor the floor freezes, and the starfish are leaving.
-- **Somebody Is Going to Sneeze**: Five pyramids of fifteen people stand round the core, and a sixth has just fallen down. In one of them somebody in the second row is about to sneeze.
 
-**One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side** (2026-12-25), three cells:
+**One Push, and Then Leave It Alone, Nearly Done on This Side** (2026-12-25), two cells:
 
 - **One Push, and Then Leave It Alone**: Four drawings made by a pen on a pendulum, each a little smaller at every swing, so that they are ribbons winding in to a small hole. One is a shell, one a knot, one the inside of a rose, and one has a kink in it because of the cat.
-- **It Has Been Doing That Since Lunch**: Three giant desk toys stand round the core, each a row of five balls on strings, with one or two swung up and the marks of the swing left in the air.
 - **Nearly Done on This Side**: The core is a lake of melted rock with a broken black skin and crooked bright cracks. Five fountains go up and over, people look down from a cliff that runs all the way round, and one has a sausage on a very long stick.
 
 **Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One** (2026-12-25), three cells:
@@ -14210,9 +14207,8 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **All of It Was Picked This Morning**: A market on a canal that runs right round the core, with houses on legs leaning over it. There are boats of melons, flowers, noodles and fruit, and an old man selling hats who is wearing all of them.
 - **It Is Not That One Either**: A baggage belt goes right round the core and nearly every bag on it is the same bag. There is a cello, a pushchair, a case that has burst and is leaving a trail of socks, and a child who has got on.
 
-**The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off** (2026-12-25), three cells:
+**Forward, Forward, Too Late, Somebody Only Had to Brush It Off** (2026-12-25), two cells:
 
-- **The Size of Golf Balls**: Huge hailstones are coming down all round the core, and some have been cut in half to show the rings of ice inside, one for every trip up through the storm. Somebody is walking home with a saucepan on their head, and the car had only been washed this morning.
 - **Forward, Forward, Too Late**: A white-water river winds down four times round the core with its banks turned in, so you can see the whole way from the middle. There are three rafts. One is doing well, one has gone in backwards, and one is empty with its crew swimming after it.
 - **Somebody Only Had to Brush It Off**: Seven great roses made of stone blades have been dug out of the sand, each in its own pit. Every petal has pale rings, one for each time it rained. An old lady with a brush has nearly finished a petal.
 
@@ -14240,9 +14236,8 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **Here Comes the Next One**: Five long tubes of cloud roll over the core one behind the other, wound out of ropes of mist. They are hollow. The first is ragged and nearly done, and the last is the smoothest.
 - **What the Sea Left Standing**: Sixteen pillars stand in the sea where there was once a cliff, with the same layers of rock running through them all. One pair still has a bridge across the top, two have a hole through them, and one came down last winter.
 
-**It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It** (2026-12-25), three cells:
+**And the Cups Are Still There, Nobody Has Ever Caught It** (2026-12-25), two cells:
 
-- **It Has Got the Other Sock**: This is the inside of a tumble dryer. The drum goes all the way round the core, and the shirts and trousers and towels are carried up one side of it and then let go and fall down the other. There are thirteen socks.
 - **And the Cups Are Still There**: A long table goes round the core, laid for twenty-four. Somebody in a cape has just pulled the cloth off it, and the cloth is on its way across the sky in one long wave. Everything is still where it was, except for one cup.
 - **Nobody Has Ever Caught It**: Once a year they let a big round cheese go at the top of the hill and run after it. The hill is the core, so it has no bottom, and the people are coming down it head over heels. The cheese has come all the way round and is just behind them.
 

@@ -3183,23 +3183,20 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
-## 🔴 It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze (2026-12-25)
+## 🔴 The Starfish Has Plenty of Time (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "It Always Does the Least It Can, The Starfish Has Plenty of Time, Somebody Is Going to Sneeze". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "The Starfish Has Plenty of Time". Never run in Unity. Toy Box, Cell Selector.
 
-1. **It Always Does the Least It Can**: Fly through the waist and down the slide without popping anything.
-2. **The Starfish Has Plenty of Time**: Fly up between the fingers, and up the inside of a big one.
-3. **Somebody Is Going to Sneeze**: Fly in between the arms and legs, and round the top of each one where the small one is waving.
-4. Frame rate in each with the plants grown.
+1. **The Starfish Has Plenty of Time**: Fly up between the fingers, and up the inside of a big one.
+2. Frame rate in each with the plants grown.
 
-## 🔴 One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side (2026-12-25)
+## 🔴 One Push, and Then Leave It Alone, Nearly Done on This Side (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "One Push, and Then Leave It Alone, Nearly Done on This Side". Never run in Unity. Toy Box, Cell Selector.
 
 1. **One Push, and Then Leave It Alone**: Fly in at the wide end of a drawing and out through the small hole in the middle.
-2. **It Has Been Doing That Since Lunch**: Fly along under a row and out through the gap before it shuts.
-3. **Nearly Done on This Side**: Fly along the bright cracks between the rafts, up with a fountain and over, and past the sausage.
-4. Frame rate in each with the plants grown.
+2. **Nearly Done on This Side**: Fly along the bright cracks between the rafts, up with a fountain and over, and past the sausage.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One (2026-12-25)
 
@@ -3219,14 +3216,13 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **It Is Not That One Either**: Fly along the belt with the bags, and out through the rubber strips.
 4. Frame rate in each with the plants grown.
 
-## 🔴 The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off (2026-12-25)
+## 🔴 Forward, Forward, Too Late, Somebody Only Had to Brush It Off (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "Forward, Forward, Too Late, Somebody Only Had to Brush It Off". Never run in Unity. Toy Box, Cell Selector.
 
-1. **The Size of Golf Balls**: Fly down with the hailstones, in and out of them, and look at the ones that show their rings.
-2. **Forward, Forward, Too Late**: Get between the banks at the top and run the whole river, round the boulders, to the bottom.
-3. **Somebody Only Had to Brush It Off**: Fly in between the blades to the middle of a rose, and out by another side.
-4. Frame rate in each with the plants grown.
+1. **Forward, Forward, Too Late**: Get between the banks at the top and run the whole river, round the boulders, to the bottom.
+2. **Somebody Only Had to Brush It Off**: Fly in between the blades to the middle of a rose, and out by another side.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning (2026-12-25)
 
@@ -3264,14 +3260,13 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **What the Sea Left Standing**: Go through the arch, under the bridge, and in and out between the pillars where the spray is.
 4. Frame rate in each with the plants grown.
 
-## 🔴 It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It (2026-12-25)
+## 🔴 And the Cups Are Still There, Nobody Has Ever Caught It (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "And the Cups Are Still There, Nobody Has Ever Caught It". Never run in Unity. Toy Box, Cell Selector.
 
-1. **It Has Got the Other Sock**: Go in by the round door and round with the washing, and find the jumper that has shrunk.
-2. **And the Cups Are Still There**: Fly along under the cloth while it is in the air, and then down the middle of the table.
-3. **Nobody Has Ever Caught It**: Follow the track from the arch, get past the runners, and look back.
-4. Frame rate in each with the plants grown.
+1. **And the Cups Are Still There**: Fly along under the cloth while it is in the air, and then down the middle of the table.
+2. **Nobody Has Ever Caught It**: Follow the track from the arch, get past the runners, and look back.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 It Was Milk, You Will Get Wet, You Can Still See the Numbers (2026-12-25)
 
