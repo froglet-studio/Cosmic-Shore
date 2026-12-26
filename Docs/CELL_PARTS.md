@@ -279,7 +279,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -455,6 +455,13 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Undercroft | tall arches standing in black water | cisterns, crypts, tunnels, moats |
 | Moonroad | the open sea, a low moon and its road on the water | boats, fishing, islands, swimmers |
 | Heavysea | great swells one before another under torn cloud | storms, lighthouses, wrecks, whales that fight |
+| Longgrass | long grass from down inside it, a moon behind | beetles, mice, foxes, anything small in a field |
+| Wildflowers | the same grass in flower | bees, moths, single flowers |
+| Rushes | straight stems far over your head, mist at their feet | ponds, frogs, wading birds |
+| Cloudtops | the tops of the clouds by moonlight | fliers, balloons, things that fall slowly |
+| Thunderhead | towers of cloud lit from behind | storms, hail, lightning |
+| Movement | great toothed wheels, turning slowly | clockwork, engines, mills |
+| Clockface | clocks that do not agree | waiting, being late, anything done by the minute |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -471,6 +478,8 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **Rows make a room.** Shelves (`_Shelf...`), arches (`_Arch...`) and the sea (`_Sea...`), 2026-12-26: one shape drawn small and many
   times, in rows that bend round the cell, reads at once and leaves the middle to the world. A few warm ones among the many (a gilt
   spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
+- **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
+  below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,

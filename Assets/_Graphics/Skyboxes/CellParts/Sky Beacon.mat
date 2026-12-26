@@ -43,6 +43,11 @@ Material:
     - _CellEdgeSharpness: 18.95
     - _CellOverlayScale: 12.1
     - _CellOverlayStrength: 0
+    - _CloudGlow: 0.35
+    - _CloudHeight: -0.25
+    - _CloudRise: 0.3
+    - _CloudScale: 3
+    - _CloudStrength: 0
     - _CoreBrightness: 1.6
     - _CoreHaloSize: 0.22
     - _CoreSize: 0.012
@@ -63,6 +68,13 @@ Material:
     - _GalacticNoiseScale: 13.4
     - _GalacticNoiseStrength: 0.876
     - _GalacticWidth: 0.14
+    - _GrassBloom: 0
+    - _GrassCount: 46
+    - _GrassHeight: -0.5
+    - _GrassLean: 1.2
+    - _GrassRise: 1
+    - _GrassSeed: 1
+    - _GrassStrength: 0
     - _HaloCount: 1
     - _HaloSize: 0.4
     - _HaloStrength: 0
@@ -114,6 +126,11 @@ Material:
     - _TrunkStrength: 0
     - _TrunkWidth: 0.8
     - _TwinkleSpeed: 1.06
+    - _WheelCount: 9
+    - _WheelFace: 0
+    - _WheelSeed: 1
+    - _WheelSize: 0.8
+    - _WheelStrength: 0
     m_Colors:
     - _AmbientColor: {r: 0.03, g: 0.025, b: 0.08, a: 1}
     - _AndromedaDirection: {r: -0.5, g: 0.35, b: 0.8, a: 0}
@@ -122,6 +139,7 @@ Material:
     - _AtmosphereColor: {r: 0, g: 0.02679205, b: 1, a: 1}
     - _CanvasDirection: {r: 0, g: 1, b: 0, a: 0}
     - _CellOverlayColor: {r: 0, g: 0.050716996, b: 0.70440245, a: 1}
+    - _CloudDirection: {r: -0.6, g: 0.3, b: 0.7, a: 0}
     - _CoreColor: {r: 0.9811321, g: 0.76181436, b: 0.39800632, a: 1}
     - _CoreDirection: {r: -0.75, g: 0.31, b: -0.32, a: 0}
     - _CoreHaloColor: {r: 0.754717, g: 0.53432167, b: 0.32514533, a: 1}
@@ -142,5 +160,6 @@ Material:
     - _StarColorHot: {r: 0.82665706, g: 0.88082502, b: 1, a: 1}
     - _StarColorWarm: {r: 1, g: 0.8962439, b: 0.6651851, a: 1}
     - _StarColorWhite: {r: 1, g: 0.9776916, b: 0.9452769, a: 1}
+    - _WheelDirection: {r: -0.6, g: 0.1, b: 0.7, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

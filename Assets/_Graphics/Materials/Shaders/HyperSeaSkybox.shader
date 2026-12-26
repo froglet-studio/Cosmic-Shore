@@ -69,7 +69,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _AtmosphereHeight ("Atmosphere Height Bias", Range(-1, 1)) = -0.3
         _AtmosphereFalloff ("Atmosphere Falloff", Range(0.5, 8)) = 2.5
 
-        // Fourteen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
+        // Seventeen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
         // They draw in colours the sky already has, so a colour set repaints them with the rest.
         [Header(Curtains)]
         _CurtainStrength ("Curtain Strength", Range(0, 3)) = 0
@@ -160,6 +160,31 @@ Shader "CosmicShore/HyperSeaSkybox"
         _ShelfTop ("Shelves Top", Range(-0.5, 8)) = 1.1
         _ShelfJars ("Jars (0 is books)", Range(0, 1)) = 0
         _ShelfSeed ("Shelves Seed", Range(0, 50)) = 1
+
+        [Header(Clouds)]
+        _CloudDirection ("Lit From", Vector) = (-0.6, 0.3, 0.7, 0)
+        _CloudStrength ("Clouds Strength", Range(0, 3)) = 0
+        _CloudHeight ("Clouds Floor Height", Range(-1, 1)) = -0.25
+        _CloudRise ("Clouds Height", Range(0.02, 2)) = 0.3
+        _CloudScale ("Clouds Scale", Range(0.5, 10)) = 3
+        _CloudGlow ("Light Along The Tops", Range(0, 2)) = 0.35
+
+        [Header(Wheels)]
+        _WheelDirection ("First Wheel Direction", Vector) = (-0.6, 0.1, 0.7, 0)
+        _WheelStrength ("Wheels Strength", Range(0, 3)) = 0
+        _WheelCount ("Wheels", Range(1, 9)) = 9
+        _WheelSize ("First Wheel Size (radians)", Range(0.1, 1.5)) = 0.8
+        _WheelFace ("Clock Faces (0 is toothed wheels)", Range(0, 1)) = 0
+        _WheelSeed ("Wheels Seed", Range(0, 50)) = 1
+
+        [Header(Tall Grass)]
+        _GrassStrength ("Grass Strength", Range(0, 3)) = 0
+        _GrassCount ("Blades In The Nearest Stand", Range(8, 160)) = 46
+        _GrassRise ("Grass Height", Range(0.1, 4)) = 1
+        _GrassHeight ("Ground Height", Range(-2, 1)) = -0.5
+        _GrassLean ("Grass Lean", Range(0, 1.4)) = 1.2
+        _GrassBloom ("Share In Flower", Range(0, 1)) = 0
+        _GrassSeed ("Grass Seed", Range(0, 50)) = 1
 
         [Header(Rings Of Light)]
         _HaloDirection ("Rings Centre Direction", Vector) = (0.4, 0.5, 0.75, 0)
@@ -317,6 +342,25 @@ Shader "CosmicShore/HyperSeaSkybox"
     float _SeaScale;
     float _SeaGlint;
     float4 _SeaDirection;
+    float _CloudStrength;
+    float _CloudHeight;
+    float _CloudRise;
+    float _CloudScale;
+    float _CloudGlow;
+    float _WheelStrength;
+    float _WheelCount;
+    float _WheelSize;
+    float _WheelFace;
+    float _WheelSeed;
+    float _GrassStrength;
+    float _GrassCount;
+    float _GrassRise;
+    float _GrassHeight;
+    float _GrassLean;
+    float _GrassBloom;
+    float _GrassSeed;
+    float4 _CloudDirection;
+    float4 _WheelDirection;
 
     half _DriftSpeed;
 
@@ -1431,6 +1475,163 @@ Shader "CosmicShore/HyperSeaSkybox"
     }
 
     // ================================================================
+    // CLOUDS
+    // Four banks of heaped cloud one behind another, lit along their tops from one side.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeClouds(float3 dir)
+    {
+        if (_CloudStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(float3(dir.x, 0.0, dir.z)), 0.02);
+        float u = _CloudHeight - dir.y / level;
+        float rise = max(_CloudRise, 0.01);
+        if (u < -0.01 - 1.1 * rise) return half4(0.0, 0.0, 0.0, 1.0);
+        float3 flatly = float3(dir.x, 0.0, dir.z) / level;
+        float lit = exp((dot(dir, normalize(_CloudDirection.xyz)) - 1.0) * 2.2);
+        half3 light = half3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        // The nearest bank first
+        for (float k = 0.0; k < 4.0; k += 1.0)
+        {
+            float far = 1.0 - k / 3.0;
+            float size = _CloudScale * (1.0 + 0.55 * k);
+            float heap = valueNoise(flatly * (size * 0.55) + 13.0 * k + 2.0);
+            float puff = abs(2.0 * valueNoise(float3(flatly.x * 1.7, u * 1.1, flatly.z * 1.7) * size + 5.0 * k) - 1.0);
+            float curl = abs(2.0 * valueNoise(float3(flatly.x * 4.6, u * 3.4, flatly.z * 4.6) * size + 9.0 * k) - 1.0);
+            float wisp = abs(2.0 * valueNoise(float3(flatly.x * 11.0, u * 9.0, flatly.z * 11.0) * size + 3.0 * k) - 1.0);
+            float deep = rise * (1.25 * smoothstep(0.25, 0.85, heap) - 0.72 * far + 0.30 * puff + 0.13 * curl + 0.05 * wisp - 0.25) + u;
+            float cover = smoothstep(0.0, 0.012 + 0.02 * rise, deep);
+            deep = max(deep, 0.0) / rise;
+            float edge = exp(-deep * 9.0);
+            float bulge = 0.35 + 0.65 * (0.55 * puff + 0.30 * curl + 0.15 * wisp);
+            float cool = bulge * (0.03 + 0.10 * (1.0 - far) + 0.34 * edge * (0.35 + 0.65 * lit)) * exp(-deep * 0.5);
+            float warm = _CloudGlow * lit * lit * bulge * bulge * (0.10 + 0.55 * edge);
+            light += (_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * (cover * show);
+            show *= 1.0 - cover;
+        }
+        return half4(light * _CloudStrength, lerp(1.0, show, saturate(_CloudStrength)));
+    }
+
+    // ================================================================
+    // WHEELS
+    // Great toothed wheels turning before one another, or the faces of clocks.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    float wheelHand(float at, float far, float len, float wide, float fine)
+    {
+        float body = 1.0 - smoothstep(wide - fine, wide + fine, abs(sin(at)) * far * (1.0 + 1.5 * far / len));
+        return cos(at) > 0.0 ? body * (1.0 - smoothstep(len - fine, len + fine, far)) : 0.0;
+    }
+
+    half4 computeWheels(float3 dir, float time)
+    {
+        if (_WheelStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float ink = 0.0;
+        float warm = 0.0;
+        float show = 1.0;
+        // The nearest wheel first
+        for (float k = 0.0; k < 9.0; k += 1.0)
+        {
+            if (k >= _WheelCount) break;
+            float3 roll = hash33(float3(k * 2.3 + 1.0, _WheelSeed + 4.0, k * 1.9 + 3.0));
+            float3 at = normalize(k < 0.5 ? _WheelDirection.xyz : roll - 0.5);
+            float size = _WheelSize * (k < 0.5 ? 1.0 : 0.30 + 0.60 * hash31(float3(k * 4.1 + 2.0, 6.0, _WheelSeed + 1.0)));
+            float far = acos(max(-1.0, min(1.0, dot(dir, at)))) / size;
+            if (far > 1.1) continue;
+            float3 side = normalize(cross(at, abs(at.y) < 0.9 ? float3(0.0, 1.0, 0.0) : float3(1.0, 0.0, 0.0)));
+            float turn = atan2(dot(dir, cross(side, at)), dot(dir, side) + 1e-7);
+            float fine = 0.0012 / size;
+            // Each turns against the one before it, the small ones faster
+            float spin = turn + time * 0.02 * (k - 2.0 * floor(k * 0.5) < 0.5 ? 1.0 : -1.0) / size;
+            float t = spin / 6.2831853 * floor(14.5 + 60.0 * size);
+            float saw = abs(t - floor(t) - 0.5) * 2.0;
+            float rim = 0.92 + 0.08 * smoothstep(0.35, 0.65, saw) * (1.0 - _WheelFace);
+            float arms = floor(4.0 + 3.99 * roll.y);
+            float q = spin / 6.2831853 * arms;
+            q = abs(q - floor(q) - 0.5) * 6.2831853 / arms;
+            float spoke = 1.0 - smoothstep(0.045 - fine, 0.045 + fine, abs(sin(min(q, 1.5707))) * far);
+            float body = 1.0 - smoothstep(rim - fine, rim + fine, far);
+            float gear = max(max(smoothstep(0.74 - fine, 0.74 + fine, far), 1.0 - smoothstep(0.20 - fine, 0.20 + fine, far)), spoke) * smoothstep(0.07 - fine, 0.07 + fine, far);
+            float cut = 0.40 * exp(-abs(far - rim) * size / 0.004) + 0.30 * exp(-abs(far - 0.74) * size / 0.003) + 0.26 * exp(-abs(far - 0.20) * size / 0.003)
+                + 0.26 * exp(-abs(far - 0.07) * size / 0.002) + 0.12 * exp(-abs(far - 0.83) * size / 0.002);
+            float gearInk = (0.035 + 0.05 * (1.0 - far) + cut) * gear;
+            // A clock's face: twelve strokes, sixty dots and two hands
+            float h = turn / 6.2831853 * 12.0;
+            h = abs(h - floor(h) - 0.5) * 0.5235988 * far;
+            float g = turn / 6.2831853 * 60.0 + 0.5;
+            g = abs(g - floor(g) - 0.5) * 0.10471976 * far;
+            float a = floor(roll.x * 144.0) / 144.0 * 6.2831853 + time * 0.0087;
+            float marks = far > 0.70 && far < 0.84 ? 1.0 - smoothstep(0.018 - fine, 0.018 + fine, h) : (far > 0.875 && far < 0.90 ? 1.0 - smoothstep(0.005, 0.005 + fine, g) : 0.0);
+            float hands = max(max(wheelHand(turn - a * 12.0, far, 0.74, 0.030, fine), wheelHand(turn - a, far, 0.48, 0.045, fine)), 1.0 - smoothstep(0.05 - fine, 0.05 + fine, far));
+            float faceInk = 0.02 + 0.03 * exp(-far * 2.0) + 0.40 * exp(-abs(far - rim) * size / 0.005) + 0.22 * exp(-abs(far - 0.92) * size / 0.002);
+            ink += lerp(gearInk, faceInk * (1.0 - max(marks, hands)), _WheelFace) * body * show;
+            warm += _WheelFace * body * show * (0.16 * marks + 0.20 * hands);
+            show *= 1.0 - body * lerp(gear, 1.0, _WheelFace);
+        }
+        return half4((_CellOverlayColor.rgb * ink + _CoreColor.rgb * warm) * _WheelStrength, lerp(1.0, show, saturate(_WheelStrength)));
+    }
+
+    // ================================================================
+    // TALL GRASS
+    // Three stands of blades one behind another right round, seen from down among them, some with a flower.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeGrass(float3 dir, float time)
+    {
+        if (_GrassStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(float3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level - _GrassHeight;
+        if (slope > 1.35 * _GrassRise) return half4(0.0, 0.0, 0.0, 1.0);
+        float around = atan2(dir.z, dir.x) / 6.2831853 + 0.5;
+        float cool = 0.0;
+        float warm = 0.0;
+        float show = 1.0;
+        // The nearest stand first
+        for (float k = 0.0; k < 3.0; k += 1.0)
+        {
+            float far = k / 2.0;
+            float many = floor(_GrassCount * (1.0 + 0.9 * k) + 0.5);
+            float lot = 6.2831853 / many;
+            float p = around * many;
+            float spot = floor(p);
+            float soft = 0.0006 / lot / level;
+            float row = k * 3.0 + _GrassSeed;
+            // A blade leans over its neighbours
+            for (float n = -1.0; n < 1.5; n += 1.0)
+            {
+                float blade = spot + n - many * floor((spot + n) / many) + 0.5;
+                float tall = _GrassRise * (0.35 + 0.65 * hash31(float3(blade, row, 5.0))) * (1.0 - 0.30 * far);
+                float t = max(slope / tall, 0.0);
+                float lean = (hash31(float3(blade, row, 9.0)) - 0.5) * 2.0 * _GrassLean + 0.10 * sin(time * 0.7 + blade * 1.7);
+                float x = p - spot - 0.5 - n - (hash31(float3(blade, row, 13.0)) - 0.5) * 0.6 - lean * t * t;
+                float bloom = hash31(float3(blade, row, 17.0)) < _GrassBloom ? 1.0 : 0.0;
+                float wide = max((0.15 + 0.10 * hash31(float3(blade, row, 21.0))) * (1.0 - 0.65 * bloom) * (1.0 - t * t * (1.0 - 0.6 * bloom)), 0.0);
+                float cover = t < 1.0 ? 1.0 - smoothstep(wide - soft, wide + soft, abs(x)) : 0.0;
+                float ink = 0.02 + 0.05 * far + 0.22 * exp(-max(wide - abs(x), 0.0) * lot * level / 0.0016) + 0.10 * exp(-abs(x) * lot * level / 0.0016);
+                ink *= 0.12 + 0.88 * min(t, 1.0);
+                // The flower: petals round an eye
+                float across = x * lot;
+                float up = slope - tall;
+                float r = sqrt(across * across + up * up) / (lot * (0.42 + 0.30 * hash31(float3(blade, row, 25.0))));
+                float petal = 0.72 + 0.28 * abs(cos(atan2(up, across + 1e-6) * 2.5 + 6.0 * hash31(float3(blade, row, 29.0))));
+                float head = bloom * (1.0 - smoothstep(petal - 0.03, petal + 0.03, r));
+                float hue = (0.015 + 0.07 * exp(-abs(r - petal) * 9.0) + 0.025 * r) * head * (1.0 - 0.45 * far);
+                cool += (ink * cover * (1.0 - head) + 0.25 * hue) * show;
+                warm += (hue + 0.18 * exp(-r * r * 22.0) * head) * show;
+                show *= 1.0 - max(cover, head);
+            }
+        }
+        // The ground they stand in
+        float ground = 1.0 - smoothstep(-0.05 * _GrassRise, 0.12 * _GrassRise, slope);
+        cool += ground * show * 0.008;
+        show *= 1.0 - ground;
+        return half4((_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * _GrassStrength, lerp(1.0, show, saturate(_GrassStrength)));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1477,10 +1678,12 @@ Shader "CosmicShore/HyperSeaSkybox"
         half4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
 
-        // 13. Rings of light, the far hills, then the sea, the rooftops, the trunks, the rock, arches, shelves, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // 13. Rings of light, the far hills, then clouds, the sea, the rooftops, the trunks, the rock, arches, shelves, wheels, tall grass, a tent and a stage's curtains, each before the last - only in a cell's own sky
         color += computeHalos(dir);
         half4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
+        half4 clouds = computeClouds(dir);
+        color = color * clouds.w + clouds.rgb;
         half4 sea = computeSea(dir);
         color = color * sea.w + sea.rgb;
         half4 town = computeTown(dir);
@@ -1493,6 +1696,10 @@ Shader "CosmicShore/HyperSeaSkybox"
         color = color * arches.w + arches.rgb;
         half4 shelves = computeShelves(dir);
         color = color * shelves.w + shelves.rgb;
+        half4 wheels = computeWheels(dir, time);
+        color = color * wheels.w + wheels.rgb;
+        half4 grass = computeGrass(dir, time);
+        color = color * grass.w + grass.rgb;
         half4 canvas = computeCanvas(dir);
         color = color * canvas.w + canvas.rgb;
         half4 drapes = computeDrapes(dir);

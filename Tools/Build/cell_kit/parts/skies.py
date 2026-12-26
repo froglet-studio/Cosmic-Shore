@@ -239,6 +239,24 @@ SKIES = {
                  "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
     # great swells, and torn cloud over them
     "Heavysea": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.05, "_SeaRise": 0.30, "_SeaScale": 0.8, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_NebulaStrength": 0.35, "_NebulaScale": 1.2},
+    # ---- small animals, fliers and machines ----
+    # down in the long grass, with the moon coming through it
+    "Longgrass": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 46.0, "_GrassRise": 1.0, "_GrassHeight": -0.55, "_GrassLean": 1.2, "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10,
+               "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # the same, in flower
+    "Wildflowers": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 30.0, "_GrassRise": 0.75, "_GrassHeight": -0.5, "_GrassLean": 0.8, "_GrassBloom": 0.45, "_GrassSeed": 5.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # straight stems far over your head, a mist at the foot of them
+    "Rushes": {**ALONE, "_GrassStrength": 1.0, "_GrassCount": 62.0, "_GrassRise": 2.2, "_GrassHeight": -0.7, "_GrassLean": 0.5, "_GrassSeed": 9.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": -0.2, "_AtmosphereFalloff": 4.0,
+               "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # over the top of the cloud on a clear night
+    "Cloudtops": {**ALONE, "_CloudStrength": 1.0, "_CloudHeight": -0.25, "_CloudRise": 0.22, "_CloudScale": 3.2, "_CloudGlow": 0.35, "_CloudDirection": (-0.60, 0.30, 0.70), "_CoreBrightness": 0.7, "_CoreSize": 0.004,
+                  "_CoreHaloSize": 0.10, "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # towers of cloud with a light somewhere behind them
+    "Thunderhead": {**ALONE, "_CloudStrength": 1.0, "_CloudHeight": -0.25, "_CloudRise": 0.85, "_CloudScale": 1.9, "_CloudGlow": 0.8, "_CloudDirection": (-0.60, 0.10, 0.70), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # inside the works of a watch
+    "Movement": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 9.0, "_WheelSize": 0.85, "_WheelSeed": 3.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # half a dozen clocks, and none of them agree
+    "Clockface": {**ALONE, "_WheelStrength": 1.0, "_WheelCount": 7.0, "_WheelSize": 0.62, "_WheelFace": 1.0, "_WheelSeed": 28.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
 }
 
 

@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection"}
 
 
 def numbers(name=None):
@@ -504,12 +504,143 @@ def _sea(m, d):
     return light, show
 
 
+def _clouds(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_CloudStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    u = m["_CloudHeight"] - d[:, 1] / level
+    on = np.flatnonzero(u > -0.01 - 1.1 * m["_CloudRise"])
+    u, e, lamp = u[on], d[on], unit(m["_CloudDirection"])
+    f = np.stack([e[:, 0], np.zeros(len(e)), e[:, 2]], -1) / level[on][:, None]
+    facing = e @ lamp
+    lit = np.exp((facing - 1) * 2.2)
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    # the nearest bank first
+    for k in range(4):
+        far = 1 - k / 3
+        size = m["_CloudScale"] * (1.0 + 0.55 * k)
+        heap = noise(f * size * 0.55 + 13.0 * k + 2.0)
+        puff = np.abs(2 * noise(np.stack([f[:, 0] * size * 1.7, u * size * 1.1, f[:, 2] * size * 1.7], -1) + 5.0 * k) - 1)
+        curl = np.abs(2 * noise(np.stack([f[:, 0] * size * 4.6, u * size * 3.4, f[:, 2] * size * 4.6], -1) + 9.0 * k) - 1)
+        wisp = np.abs(2 * noise(np.stack([f[:, 0] * size * 11.0, u * size * 9.0, f[:, 2] * size * 11.0], -1) + 3.0 * k) - 1)
+        top = m["_CloudRise"] * (1.25 * step(0.25, 0.85, heap) - 0.45 * far * 1.6 + 0.30 * puff + 0.13 * curl + 0.05 * wisp - 0.25)
+        deep = top + u
+        cover = step(0.0, 0.012 + 0.02 * m["_CloudRise"], deep)
+        deep = np.maximum(deep, 0) / m["_CloudRise"]
+        edge = np.exp(-deep * 9)
+        round_ = 0.35 + 0.65 * (0.55 * puff + 0.30 * curl + 0.15 * wisp)
+        cool = round_ * (0.03 + 0.10 * (1 - far) + 0.34 * edge * (0.35 + 0.65 * lit)) * np.exp(-deep * 0.5)
+        warm = m["_CloudGlow"] * lit * lit * round_ * round_ * (0.10 + 0.55 * edge)
+        glow += (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]) * (cover * seen)[:, None]
+        seen = seen * (1 - cover)
+    light[on] = glow * m["_CloudStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_CloudStrength"], 1.0)
+    return light, show
+
+
+def _wheels(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_WheelStrength"] < 0.001:
+        return light, show
+    face, ink, warm, seen = m["_WheelFace"], np.zeros(len(d)), np.zeros(len(d)), np.ones(len(d))
+    for k in range(int(min(m["_WheelCount"], 9))):
+        roll = hash33(np.array([[k * 2.3 + 1.0, m["_WheelSeed"] + 4.0, k * 1.9 + 3.0]]))[0]
+        at = unit(np.asarray(m["_WheelDirection"], float)) if k == 0 else unit(roll - 0.5)
+        size = m["_WheelSize"] * (1.0 if k == 0 else 0.30 + 0.60 * hash31(np.array([[k * 4.1 + 2.0, 6.0, m["_WheelSeed"] + 1.0]]))[0])
+        far = np.arccos(np.clip(d @ at, -1, 1)) / size
+        side = unit(np.cross(at, (0.0, 1.0, 0.0) if abs(at[1]) < 0.9 else (1.0, 0.0, 0.0)))
+        turn = np.arctan2(d @ np.cross(side, at), d @ side)
+        fine = 0.0012 / size
+        teeth = np.floor(14 + 60 * size + 0.5)
+        saw = np.abs(np.mod(turn / 6.2831853 * teeth, 1.0) - 0.5) * 2
+        rim = 0.92 + 0.08 * step(0.35, 0.65, saw) * (1 - face)
+        arms = np.floor(4 + 3.99 * roll[1])
+        q = np.mod(turn / 6.2831853 * arms, 1.0) - 0.5
+        off = np.abs(q) * 6.2831853 / arms * np.maximum(far, 0.05)
+        spoke = 1 - step(0.045 - fine, 0.045 + fine, np.abs(np.sin(np.minimum(np.abs(q) * 6.2831853 / arms, 1.5707))) * far)
+        body = 1 - step(rim - fine, rim + fine, far)
+        gear = np.maximum(np.maximum(step(0.74 - fine, 0.74 + fine, far), 1 - step(0.20 - fine, 0.20 + fine, far)), spoke) * step(0.07 - fine, 0.07 + fine, far)
+        line = lambda x, w: np.exp(-np.abs(x) * size / w)
+        cut = 0.40 * line(far - rim, 0.004) + 0.30 * line(far - 0.74, 0.003) + 0.26 * line(far - 0.20, 0.003) + 0.26 * line(far - 0.07, 0.002) + 0.12 * line(far - 0.83, 0.002)
+        gear_ink = (0.035 + 0.05 * (1 - far) + cut) * gear
+        # a clock's face: twelve strokes, sixty dots, two hands and nothing behind them
+        hour = (np.mod(turn / 6.2831853 * 12, 1.0) - 0.5) * 0.5235988 * far
+        minute = (np.mod(turn / 6.2831853 * 60 + 0.5, 1.0) - 0.5) * 0.10471976 * far
+        hand = lambda a, long, wide: (1 - step(wide - fine, wide + fine, np.abs(np.sin(turn - a)) * far * (1 + 1.5 * far / long))) * (1 - step(long - fine, long + fine, far)) * (np.cos(turn - a) > 0)
+        a = np.floor(roll[0] * 144) / 144 * 6.2831853
+        marks = np.maximum((1 - step(0.018 - fine, 0.018 + fine, np.abs(hour))) * (far > 0.70) * (far < 0.84), (1 - step(0.005, 0.005 + fine, np.abs(minute))) * (far > 0.875) * (far < 0.90))
+        hands = np.maximum(np.maximum(hand(a * 12, 0.74, 0.030), hand(a, 0.48, 0.045)), 1 - step(0.05 - fine, 0.05 + fine, far))
+        face_ink = 0.02 + 0.03 * np.exp(-far * 2) + 0.40 * line(far - rim, 0.005) + 0.22 * line(far - 0.92, 0.002)
+        solid = body * (gear * (1 - face) + face)
+        ink += (gear_ink * (1 - face) + face_ink * face * (1 - np.maximum(marks, hands))) * body * seen
+        warm += face * body * seen * (0.16 * marks + 0.20 * hands)
+        seen = seen * (1 - solid)
+    s = m["_WheelStrength"]
+    return s * (ink[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (seen - 1) * min(s, 1.0)
+
+
+def _grass(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_GrassStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_GrassHeight"]
+    on = np.flatnonzero(slope <= 1.35 * m["_GrassRise"])
+    e, level, slope = d[on], level[on], slope[on]
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    cool, warm, seen = np.zeros(len(e)), np.zeros(len(e)), np.ones(len(e))
+    # the nearest stand first
+    for k in range(3):
+        far = k / 2
+        many = np.floor(m["_GrassCount"] * (1 + 0.9 * k) + 0.5)
+        lot, p = 6.2831853 / many, around * many
+        spot = np.floor(p)
+        for n in (-1, 0, 1):
+            blade = spot + n - many * np.floor((spot + n) / many) + 0.5
+            roll = lambda j: hash31(np.stack([blade, np.full_like(blade, k * 3.0 + m["_GrassSeed"]), np.zeros_like(blade) + j], -1))
+            tall = m["_GrassRise"] * (0.35 + 0.65 * roll(5.0)) * (1 - 0.30 * far)
+            t = np.maximum(slope / tall, 0)
+            lean = (roll(9.0) - 0.5) * 2 * m["_GrassLean"]
+            x = p - spot - 0.5 - n - (roll(13.0) - 0.5) * 0.6 - lean * t * t
+            soft = 0.0006 / lot / level
+            bloom = (roll(17.0) < m["_GrassBloom"]) * 1.0
+            wide = np.maximum((0.15 + 0.10 * roll(21.0)) * (1 - 0.65 * bloom) * (1 - t * t * (1 - 0.6 * bloom)), 0)
+            cover = (1 - step(wide - soft, wide + soft, np.abs(x))) * (t < 1)
+            rib = np.exp(-np.abs(x) * lot * level / 0.0016)
+            edge = np.exp(-np.maximum(wide - np.abs(x), 0) * lot * level / 0.0016)
+            ink = (0.02 + 0.05 * far + 0.22 * edge + 0.10 * rib) * (0.12 + 0.88 * np.minimum(t, 1))
+            # the flower: petals round an eye
+            size = lot * (0.42 + 0.30 * roll(25.0))
+            dx, dy = (x) * lot, slope - tall
+            r = np.sqrt(dx * dx + dy * dy) / size
+            petal = 0.72 + 0.28 * np.abs(np.cos(np.arctan2(dy, dx + 1e-6) * 2.5 + 6.0 * roll(29.0)))
+            head = bloom * (1 - step(petal - 0.03, petal + 0.03, r))
+            hue = (0.015 + 0.07 * np.exp(-np.abs(r - petal) * 9) + 0.025 * r) * head * (1 - 0.45 * far)
+            eye = 0.18 * np.exp(-r * r * 22) * head
+            whole_ = np.maximum(cover, head)
+            cool += (ink * cover * (1 - head) + 0.25 * hue) * seen
+            warm += (hue + eye) * seen
+            seen = seen * (1 - whole_)
+    # the ground they stand in
+    floor = 1 - step(-0.05 * m["_GrassRise"], 0.12 * m["_GrassRise"], slope)
+    cool = cool + floor * seen * 0.008
+    seen = seen * (1 - floor)
+    s = m["_GrassStrength"]
+    light[on] = s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"])
+    show[on] = 1 + (seen - 1) * min(s, 1.0)
+    return light, show
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_ridges, _sea, _town, _trunks, _rock, _arches, _shelf, _canvas, _drapes):
+    for before in (_ridges, _clouds, _sea, _town, _trunks, _rock, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky
