@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is** (2026-12-25), three cells:
+
+- **Follow the Arrows and Hope**: Giant concrete arrows across a desert, each with a light on a tower beside it. They are there so that a small open plane full of letters can find its way across the country at night.
+- **Mind His Foot**: A giant sitting in a cliff, looking after the river, with his hands on his knees. It took ninety years to carve him. People are walking about on his feet and up the stairs at each side.
+- **You Will Never Guess What It Is**: A whole palace wrapped in silver cloth and tied up with orange rope, like a parcel. Climbers are still coming down the front of it. It is only for two weeks.
+
 **Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat** (2026-12-25), three cells:
 
 - **Your Roof Is My Garden**: Hundreds of concrete boxes piled up any way beside a harbour, like somebody's toy bricks. Every box is a house, and the roof of each one is the garden of whoever lives on top.

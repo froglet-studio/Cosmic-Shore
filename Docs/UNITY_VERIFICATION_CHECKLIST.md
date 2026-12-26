@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Follow the Arrows and Hope**: Follow the plane from one arrow to the next, close to the ground, all the way round. Look out for the one who came down in the fog.
+2. **Mind His Foot**: Come in by boat to his toes, go up between his knees, and stop in front of his face. Then follow the stairs down.
+3. **You Will Never Guess What It Is**: Go in at the front where the cloth is open, and fly along between the cloth and the wall. Then come up over the top.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat". Never run in Unity. Toy Box, Cell Selector.
