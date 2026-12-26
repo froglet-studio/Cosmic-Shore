@@ -241,7 +241,7 @@ SHOTS = {
     "lamp": eye(-X * 60 - Z * 830 + UP * 100, X * 520 - Z * 700 + UP * 260, UP, 96),
     "bolt": eye(X * 330 + Z * 720 + UP * 330, BOLTS[0] * 1080 - UP * 160, UP, 100),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Steam", "cytoplasm": ("Ring", "clumps"), "sky": "Hush"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Puzzle", "cytoplasm": ("Ring", "clumps"), "sky": "Window"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

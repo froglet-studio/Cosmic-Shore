@@ -235,7 +235,7 @@ SHOTS = {
     "tea": eye(X * 60 + Z * 970 - UP * 250, -X * 130 + Z * 720 - UP * 510, UP, 88),
     "above": eye(UP * 900 + Z * 260, UP * 0, Z, 104),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Mudflat", "cytoplasm": ("Ash", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Shattered", "membrane": "Mudflat", "cytoplasm": ("Ash", "even"), "sky": "Skylights"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

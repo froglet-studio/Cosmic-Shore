@@ -234,7 +234,7 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Stairwell", "membrane": "Cutlery", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
-    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
+    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Calla", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Cattail", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},
 ]

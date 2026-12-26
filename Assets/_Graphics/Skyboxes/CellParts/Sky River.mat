@@ -62,6 +62,10 @@ Material:
     - _RidgeRise: 0.12
     - _RidgeScale: 3
     - _RidgeStrength: 0
+    - _RockCount: 1
+    - _RockOpen: 0.6
+    - _RockSeed: 1
+    - _RockStrength: 0
     - _ShaftFalloff: 2
     - _ShaftScale: 6
     - _ShaftStrength: 0
@@ -75,6 +79,10 @@ Material:
     - _StarConcentration: 2
     - _StarDensity: 67.3
     - _StarGalacticBoost: 0.14
+    - _TrunkCount: 12
+    - _TrunkSeed: 1
+    - _TrunkStrength: 0
+    - _TrunkWidth: 0.8
     - _TwinkleSpeed: 1.06
     m_Colors:
     - _AmbientColor: {r: 0.03, g: 0.025, b: 0.08, a: 1}
@@ -94,6 +102,7 @@ Material:
     - _NebulaColor1: {r: 0.023529422, g: 0.027056675, b: 0.5176471, a: 1}
     - _NebulaColor2: {r: 0.04, g: 0.25, b: 0.55, a: 1}
     - _NebulaColor3: {r: 0.2126609, g: 0.078431375, b: 0.5019608, a: 1}
+    - _RockDirection: {r: -0.6, g: 0.35, b: 0.7, a: 0}
     - _ShaftDirection: {r: 0.2, g: 1, b: 0.1, a: 0}
     - _SisterDirection: {r: 0.6, g: 0.3, b: 0.7, a: 0}
     - _StarColorCool: {r: 1, g: 0.7014107, b: 0.5370987, a: 1}

@@ -4,6 +4,7 @@ The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Pyth
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
     python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -405,6 +406,13 @@ ABOUT = {
     "Moonring": "a small moon with a ring round it",
     "Raindrop": "rings going out from one drop",
     "Grooves": "the whole sky a gramophone record",
+    "Woodland": "old trees with mist between them",
+    "Redwoods": "a few trunks as wide as houses",
+    "Saplings": "hundreds of thin stems, a low moon behind",
+    "Cavemouth": "deep in a cave, stars outside its mouth",
+    "Skylights": "a cavern roof fallen in, in seven places",
+    "Icecave": "northern lights through the way out",
+    "Lookout": "mountains and a lake from a cave's mouth",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -903,6 +911,18 @@ def main(argv):
                 with open(path, "rb") as fh:
                     hidden = covered(world.decode(fh.read()))
                 print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+        return 0
+    if argv == ["twins"]:
+        import cell
+        same_look = collections.defaultdict(list)
+        for m in cell.cells(()):
+            parts = getattr(m, "PARTS", None) or {}
+            if parts.get("membrane"):  # a cell with no wall of its own is a room, and hides all three
+                same_look[tuple(parts.get(k, "shared") for k in ("nucleus", "membrane", "sky"))].append(m.KEY)
+        twins = sorted((look_, keys) for look_, keys in same_look.items() if len(keys) > 1)
+        for look_, keys in twins:
+            print(f"  {' / '.join(look_):<40}{' '.join(keys)}")
+        print(f"{sum(len(keys) - 1 for _, keys in twins)} cells wear what another cell wears")
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()
