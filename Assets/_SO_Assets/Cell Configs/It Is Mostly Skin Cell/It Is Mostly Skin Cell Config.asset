@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly Skin Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly Skin
+  Description: It has skin from its chin to its hands, and from its hands to its feet, and from its feet to the end of its tail, and in between its fingers in case any had been missed. It climbs to the top of a tree and lets go. A hundred and fifty metres later it arrives at another tree. The small round one goes too, holding on to the front, and has never been told that this is unusual. Come up from the treetops, go round the core, slip out past an elbow, over the top of the kite, and down along the tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f20841e6de30c2de987692870b913a4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14f56191c3eabc9237d036b02954de92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 36614200
+    RestlessExitVolume: 36611000
+    FrenzyEnterVolume: 36668600
+    FrenzyExitVolume: 36659000
