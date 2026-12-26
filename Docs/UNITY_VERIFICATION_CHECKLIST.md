@@ -2366,6 +2366,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 222. **Platybelodon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2). It had been dropped after three judgings in an older pose.
 223. **Rhynchocyon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2) on the second drawing; on the first, one of two said aardvark. Both found the ears hard to read.
 224. **Arsinoitherium**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 3 and 2). It had been dropped in an older pose. Both found the feet or horn plates the vaguest part.
+225. **Ouranosaurus, Oviraptor**: ride each in all four elements. Two of two fresh judges named both at the first guess (all sure 2). Both had been dropped in an older pose. Weak spots they named: the Oviraptor's crest does not show as one, and the Ouranosaurus's four legs look alike.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
