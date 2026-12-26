@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Other Half Must Be Somewhere**: Go straight up the flat side past the tents, over the top and down the round side, and then all the way round to find the other half.
+2. **He Wanted Somewhere Quiet**: Follow the steps round and up between the puffins, go behind the huts along the ledge, and over the top.
+3. **It Is a Bit Breezy Out There**: Come in low over the waves and between the legs, round the pipe, then up past the edge of the deck and between the helicopter and the tower.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End". Never run in Unity. Toy Box, Cell Selector.

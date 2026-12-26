@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There** (2026-12-25), three cells:
+
+- **The Other Half Must Be Somewhere**: A round mountain that has been cut straight down the middle, with a flat side as high as a town. There are three tents hanging on it by a rope with people going to bed in them. Its skin is coming off in layers at the back. The other half is lying round the far side of the world, where nobody has looked.
+- **He Wanted Somewhere Quiet**: A very steep rock in the sea with six hundred steps going round it to a ledge with six stone huts on it, like beehives. It is covered in puffins, who are not quiet, and three of the men have got their fingers in their ears. There is another rock with no room left on it at all.
+- **It Is a Bit Breezy Out There**: A drilling platform on four striped legs in very high waves. It has a tower with a pipe going all the way down, a flame on the end of a long arm, and rooms like boxes. A helicopter is having a fourth go at landing, and four hats have already gone.
+
 **Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End** (2026-12-25), three cells:
 
 - **Do Not Drop Your Keys**: A pale flat reef with a perfectly round hole in the middle of it, going straight down. There are long stone teeth under the edge from when it was a dry cave, and five divers on a rope. Everything that anybody has ever dropped is at the bottom, and it is quite tidy.
