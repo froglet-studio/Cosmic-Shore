@@ -15414,6 +15414,14 @@ And three that go round and come back, two of them in a hurry:
 
 They ask for a creature that comes home to one place and wears the ground there to its own shape, for one that takes its height from the wind and pays nothing for it, and for one so fast that its legs are in all their places at once.
 
+And three that hunt in the dark, each without chasing anything:
+
+- **She Throws It**: a net-casting spider hanging head down, holding her net open by its corners with the core in it.
+- **It Is Not a Branch After Nine**: a potoo on a stump with its mouth wide open and the core inside, and its eyes open too.
+- **It Will Be Along in a Minute**: a velvet worm curled round one side of the core, with the glue it has just squirted tangled all round the other.
+
+They ask for a creature that carries its web in its hands and throws it, for one that hides by being the next piece of whatever it is sitting on, and for one that ties up its dinner from across the room and walks over in its own time.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

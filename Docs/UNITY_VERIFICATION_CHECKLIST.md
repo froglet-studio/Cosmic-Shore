@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Throws It, It Is Not a Branch After Nine and It Will Be Along in a Minute (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Throws It**: fly in over the edge of the net and out between two of her feet. Are the meshes and the way out easy to tell apart?
+2. **It Is Not a Branch After Nine**: does it read as a bird with its mouth open, and is there room to fly round behind the core?
+3. **It Will Be Along in a Minute**: does the glue read as glue, and can you get through the tangle?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Always Comes Back to the Same Place, It Has Not Been Down Since Tuesday and It Can Fly, It Cannot Be Bothered (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
