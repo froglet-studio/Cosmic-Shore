@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Makes Its Own Weather Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Makes Its Own Weather
+  Description: It has not been opened since it was put there. It is just some moss, and some ferns, and a handful of dirt off the garden, and a cork. And that was sixty years ago. And it has been getting on with it. It breathes out, and then it breathes that in again. And in the afternoon there is a cloud, up at the top, by the cork. And at tea time it rains. It is always the same rain. It is the same rain that it was in the first week, it has been round thousands of times, and they all know it by name. And there is a wood in there now. It has got a path. And they think that this is the whole of it, and who is to say. And every so often there is an enormous eye. And they have got a hymn about that. Fly in through the glass, round the light, up into the neck, and out past the cork. Do put it back. They will only feel the draught.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4944567a0b5c703ee4a9d76d3ae95d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6e860fb73cfb88a09182587dbda1664, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 49242200
+    RestlessExitVolume: 49239000
+    FrenzyEnterVolume: 49290600
+    FrenzyExitVolume: 49281000

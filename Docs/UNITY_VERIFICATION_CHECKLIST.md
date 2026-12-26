@@ -36341,6 +36341,24 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Ten forests, Do Not Even Sneeze to Forty Buckets (2026-12-26, `claude/forest-cells-103`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{icestorm,twowoods,trestle,floodedforest,nighteyes,sawmill,beeswarm,avalanche,bottlewood,sapbuckets}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the ten builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Do Not Even Sneeze: in under the first hoop, round the core, along under all of them, and out through the fringe.
+- [ ] One of Us Is the Wrong Way Up: in along the middle, round the core, up among one lot of tree tops, and down among the other.
+- [ ] All the Way Down with No Brakes: in under the rails, round the core, through the legs, and down along behind the last log.
+- [ ] It Comes Up Forty Feet: in under the boat, round the core, in and out of the trees, and up through the roof.
+- [ ] There Is Nobody Here: in between the two big trees, round the core, along in front of everybody, and out over the top.
+- [ ] Halfway to Being a Wardrobe: in over the log, round the core, through under the saw, and out along the planks.
+- [ ] She Will Know It When She Sees It: in under the bough, round the core, in through the bees, and out where it is thin.
+- [ ] It Was Only a Small Hello: in along under the curl, round the core, up through the spray, and out past the goat.
+- [ ] It Makes Its Own Weather: in through the glass, round the core, up into the neck, and out past the cork.
+- [ ] Forty Buckets: in under the drip, round the core, down along the fork, and in between two pancakes.
+
 ## 🔴 Twelve forests, I Have Done This Before to It Was a Lovely Lawn (2026-12-26, `claude/forest-cells-102`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wrongbit,oneleaf,slackline,touchwood,underthecap,bigbaby,logroll,foxcrow,honeyarm,bigteeth,fallingapple,molehills}.py`.
