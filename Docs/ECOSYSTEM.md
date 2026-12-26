@@ -15966,6 +15966,14 @@ And three that would rather do it their own way:
 
 They ask for a creature that is safe only while it keeps perfectly still, for a creature that has one way to get about and prefers another, and for one that plays its own chest like a drum.
 
+And three with their own idea of which way to go:
+
+- **It Came Down the Stairs Like That**: a nuthatch coming down a tree head first, with the core wedged in the bark for it to hammer at.
+- **Everybody Has the Right of Way**: whirligig beetles going round and round the core on the top of a pond.
+- **It Is Not Carrying That**: a llama that has been given the core to carry, and has sat down.
+
+They ask for a creature that is at home the wrong way up, for one that watches two worlds at once, and for one that knows what it can carry and will not be talked round.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
