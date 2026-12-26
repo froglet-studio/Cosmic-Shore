@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground** (2026-12-25), three cells:
+
+- **There Is Another One Round the Outside**: A fort in the shape of a star, with a moat round it in the shape of a bigger star. It has six points so that every wall has another wall to look along it. Nobody ever attacked it, except the sheep.
+- **It Has Been Low Tide Since Nineteen Seventy**: Nine fishing ships stand on their keels in the sand, a long way from what is left of their sea. The piers go out over nothing, the cranes have their hooks down, and the lines in the sand are the years it left in.
+- **Thirteen Times Round and Then the Ground**: A pole taller than the church, and four people coming down off the top of it by their feet, on ropes that unwind. It takes thirteen turns. The fifth one stays up there and plays the flute.
+
 **It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt** (2026-12-25), three cells:
 
 - **It Curls Up and Waits**: A canal goes round a town, and eight footbridges cross it. Each is eight pieces long and rolls itself up when a boat comes, and each has got a little further than the last, from lying flat to a shut wheel holding its own tail.

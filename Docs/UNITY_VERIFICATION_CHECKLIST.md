@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Another One Round the Outside**: Go down into the moat between the two stars and round the points under the guns. Then come up a street from one of the points to the church in the middle.
+2. **It Has Been Low Tide Since Nineteen Seventy**: Start at the end of a pier beside the person looking out for the water, and go down across the lines in the sand between the ships, where the camels are lying in the shade.
+3. **Thirteen Times Round and Then the Ground**: Begin at the very top with the flute player, then go down round the pole with the flyers, wider at every turn, and out under them over the dancers and the crowd.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt". Never run in Unity. Toy Box, Cell Selector.
