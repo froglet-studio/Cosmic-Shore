@@ -286,6 +286,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "merops": ("bee-eater", "bee eater", "merops"),
  "delphinapterus": ("beluga", "white whale"),
  "pachycephalosaurus": ("pachycephalosaurus", "pachycephalosaur", "stegoceras"),
+ "threskiornis": ("ibis",),
+ "tapirus": ("tapir",),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
