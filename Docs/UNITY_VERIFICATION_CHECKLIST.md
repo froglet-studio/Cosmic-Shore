@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Look Both Ways, and Up, He Is Not Waving at You, It Floats, but It Does Not Steer (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Look Both Ways, and Up, He Is Not Waving at You, It Floats, but It Does Not Steer". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Look Both Ways, and Up**: Come up the queue of traffic to the barrier, then turn and go in at the back of the aeroplane, right up the middle between the seats.
+2. **He Is Not Waving at You**: Go along the line from tower to tower, in between the arms, and find the man on each one with the telescope.
+3. **It Floats, but It Does Not Steer**: Come in low over the water between the pumpkins, round the buoy, and out past everybody's aunts.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That". Never run in Unity. Toy Box, Cell Selector.

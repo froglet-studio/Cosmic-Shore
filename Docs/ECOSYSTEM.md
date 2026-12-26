@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Look Both Ways, and Up, He Is Not Waving at You, It Floats, but It Does Not Steer** (2026-12-25), three cells:
+
+- **Look Both Ways, and Up**: A main road that goes straight across the only runway, with a barrier down at each side, and a very big aeroplane going past in between.
+- **He Is Not Waving at You**: A dozen towers over the hills with great wooden arms on top, each copying the one before, until the ninth, where somebody has got it wrong.
+- **It Floats, but It Does Not Steer**: A lake with sixteen people on it, racing in giant pumpkins that they grew themselves and hollowed out.
+
 **It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That** (2026-12-25), three cells:
 
 - **It Is a Boat Until You Pull the Stick**: A flying boat as big as a house just coming up off the water in a harbour, with four engines, two floors, and everybody still having dinner.
