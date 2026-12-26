@@ -15214,6 +15214,22 @@ And three about effort, and doing without it:
 
 They ask for a creature that picks up what it has found and carries it home whole, for air that rises over the core so wide wings can stay up for nothing, and for a creature that takes on the form of the plant it sits beside until it moves.
 
+And three about where water stops:
+
+- **Everybody Had the Same Idea**: nine gannets going into the sea at once, every one pointed at the core, and the fish leaving underneath.
+- **Perfectly Happy Up Here**: a mudskipper propped on its elbows over the core with its sail up, a long way from the sea.
+- **Whatever You Do Do Not Stop**: a basilisk lizard running across a pond on its back legs. The core is the next step.
+
+They ask for hunters that all go for one place the moment one of them does, for a creature of the water that can spend a while out of it, and for one that can cross what would drown it as long as it keeps its speed up.
+
+And three about where water stops:
+
+- **Everybody Had the Same Idea**: nine gannets going into the sea at once, every one pointed at the core, and the fish leaving underneath.
+- **Perfectly Happy Up Here**: a mudskipper propped on its elbows over the core with its sail up, a long way from the sea.
+- **Whatever You Do Do Not Stop**: a basilisk lizard running across a pond on its back legs. The core is the next step.
+
+They ask for hunters that all go for one place the moment one of them does, for a creature of the water that can spend a while out of it, and for one that can cross what would drown it as long as it keeps its speed up.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
