@@ -4195,6 +4195,25 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: He Does It in Stripes and 13 more small worlds (waiting to be listed)
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **He Does It in Stripes**: Fly in through one wheel, along the turning blades and out through the other. Do the clippings get in the way?
+2. **It Depends What You Mean by Now**: Go between the layers, from the back plate to the front rule. Is there room to turn between them?
+3. **It Was Probably a Lorry**: Go in at the torn sheet, along the inside of the drum, and round with the gold line. Can you follow it to the big one?
+4. **We Never Got That Letter**: Fly down inside a falling strip, turning the way that it turns. Can you tell that it was one page?
+5. **And It Has Gone Very Quiet**: Fly in beside the dart that is still in the air. Does the board read at once?
+6. **That Noise Is Quite Normal**: Go in past the fan and along the outside of the hot part to the back. Is it too tight behind the fan?
+7. **Bag First, Then You**: Go between two arms and under the hub to the toothed wheel. Does it read as a turnstile?
+8. **You Can Peel the Stickers Off**: Go in where five little cubes are missing, round the core, and out through the gap under the top. Can you get out again?
+9. **There Is Room to Grow**: Fly round just under the edge until you find the hook. Do the holes between the stitches show?
+10. **Have You Turned It Off**: Follow the hose from the nozzle back to the split, then fly through the water. Do you lose it on the way?
+11. **It Has Its Own Seat on the Bus**: Fly in at the bell and round the inside of the pipe as far as you fit. How far do you get?
+12. **This Is the Forty-First Go**: Go along the underside of the board between the wheels, then down the steps. Does it look as if it is turning over?
+13. **Just Behind the Ears**: Go in at a window in the glass, round the core, and out through the mist. Is the window big enough?
+14. **One Is Always a Bit Higher**: Fly in between the two open shells and look into each cup. Do they read as castanets?
+
 ## 🔴 Cell kit: Sorry, It Is Always Cold and 19 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
