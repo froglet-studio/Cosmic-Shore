@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Makes Its Own Weather**: Go in under the legs of the top tower through the rain and straight up the inside and out through the cloud. Then follow the clouds over to the next one, and end up at the pond.
+2. **He Has Gone Back for His Hat**: Fly along the wire from the end he nearly got to, past the birds and past him, to the hat. Then look down, and go round under the wire through the ropes that hold it still.
+3. **He Has Run Out of Flat**: Come at it head on past the clocks, go along the side of it and through the diamonds in the flame, and then stay between the two walls of dust all the way round.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 One Breath Each, Every One of Them Has Got a Hat On, Pull (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "One Breath Each, Every One of Them Has Got a Hat On, Pull". Never run in Unity. Toy Box, Cell Selector.

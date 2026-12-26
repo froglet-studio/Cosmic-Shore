@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
+
+- **It Makes Its Own Weather**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.
+- **He Has Gone Back for His Hat**: A wire between two towers, and one person on it with a long bending pole, who was nearly across. Everybody in the square has their face up. The hat is on the other tower.
+- **He Has Run Out of Flat**: A car with a jet engine in it, going for the record on a dried-up salt lake that goes right round the world. The bang is spreading out behind it, and so is a wall of dust that has got all the way round to the front.
+
 **One Breath Each, Every One of Them Has Got a Hat On, Pull** (2026-12-25), three cells:
 
 - **One Breath Each**: The bottom of the sea, with round pieces of the top of it overhead and a boat on each. Twenty women are going up and down between the two with a hook and a net and no air at all. An octopus is watching them do it.
