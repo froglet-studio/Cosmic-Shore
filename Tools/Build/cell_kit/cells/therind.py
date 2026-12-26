@@ -12,6 +12,7 @@ KEY = "therind"
 SEED = 2734
 NAME = "Do Not Cut That Bit Off, They Live There"
 DESCRIPTION = "It was milk on Monday. Then somebody put it in a cellar and they came in by themselves, off the walls and off the man. First a yeast, which ate the sour. Then it was fit for the ones that make it orange, who also live between toes, and that is why. Then the white ones came up like a wood in the snow, and there were mites who came to graze in it, and every week a man turns it over and brushes it, and has no idea. It is a whole country, and it goes very well with a pear."
+SUBJECT = "The rind of a ripe cheese, with yeast, bacteria, mould and cheese mites living on it."
 ORIGIN = {
     "maker": "whoever came in off the walls",
     "today": "eleven weeks",

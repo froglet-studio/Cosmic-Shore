@@ -85,7 +85,13 @@ def says(path, text):
     name = re.search(r'(?m)^NAME = (["\'])(.+?)\1', text)
     about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
     told = re.search(r'(?m)^DESCRIPTION = (["\'])(.+?)\1$', text)
-    return name.group(2) if name else path, " ".join(about.group(1).split()) if about else "", told.group(2) if told else ""
+    return name.group(2) if name else path, " ".join(filter(None, (" ".join(about.group(1).split()) if about else "", plainly(text)))), told.group(2) if told else ""
+
+
+def plainly(text):
+    """What a cell is in textbook words, from its SUBJECT line. A story told round its subject never names it, so no other story finds it."""
+    plain = re.search(r'(?m)^SUBJECT = (["\'])(.+?)\1$', text)
+    return plain.group(2) if plain else ""
 
 
 def stems(text):
@@ -123,6 +129,11 @@ def nearest(mine, others, count=3):
     return sorted(found, reverse=True)[:count]
 
 
+def tell(found):
+    for score, _key, name, about, shared in found:
+        print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
+
+
 def near(files):
     """For each cell file, finished or only its first line, NAME and DESCRIPTION, the three cells most like it, and whether its key or its name is gone already."""
     known = {}
@@ -149,6 +160,12 @@ def near(files):
             word = [w for w in set(stems(name)) if w in said and seen[w] <= RARE]
             if k != key and word:
                 print(f"  READ  named after a rare word of yours, {' '.join(word)}: {name}: {about[:110]}")
-        for score, _key, name, about, shared in nearest(mine, {k: v for k, v in known.items() if k != key}):
-            print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
+        others = {k: v for k, v in known.items() if k != key}
+        tell(nearest(mine, others))
+        plain = plainly(text)
+        if plain:
+            print(f"  in plain words: {plain[:120]}")
+            tell(nearest(("", plain, ""), others))
+        else:
+            print('  Give it a line SUBJECT = "..." that says in textbook words what it is, and run this again: a story hides its subject.')
     return 0

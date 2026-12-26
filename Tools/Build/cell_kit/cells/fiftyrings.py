@@ -12,6 +12,7 @@ KEY = "fiftyrings"
 SEED = 2727
 NAME = "It Can Be Everywhere at Once Until You Ask"
 DESCRIPTION = "There is a ring of wire so cold that the current goes round it both ways at once. Not one and then the other. Both. Put fifty of those side by side and let them lean on each other, and they are in every arrangement that there could be, all at the same time, and the wrong answers go up where the right ones go down, until there is hardly anything left but the right one. Then you look, and it is only ever one thing. If somebody shuts a door in the street it has to start again."
+SUBJECT = "A quantum computer, superconducting qubits in superposition, hung under a golden dilution refrigerator chandelier."
 ORIGIN = {
     "maker": "somebody who built a refrigerator like a chandelier",
     "today": "not decided",

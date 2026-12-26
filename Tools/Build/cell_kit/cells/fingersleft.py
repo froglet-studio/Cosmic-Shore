@@ -13,6 +13,7 @@ KEY = "fingersleft"
 SEED = 2735
 NAME = "There Was a Paddle and They Let Go of the Bits in Between"
 DESCRIPTION = "You did not grow fingers. You had a paddle, and then somebody drew four lines on it, and everybody who was standing on a line was asked if they would mind. They did not burst or make a mess. They packed. They folded up their own rope and cut it into lengths, and put it all in small bags, and left the bags out for the ones next door, and there were your fingers. A duck asks them not to. It happened to the end of your tail as well, on about a Thursday."
+SUBJECT = "An embryo's hand, fingers forming from a paddle as the cells of the webs between them die by apoptosis, and a duck's webbed foot."
 ORIGIN = {
     "maker": "somebody with a pencil, and four lines",
     "today": "about the seventh week, on a Thursday",

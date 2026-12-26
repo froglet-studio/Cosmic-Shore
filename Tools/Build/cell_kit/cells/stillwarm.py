@@ -12,6 +12,7 @@ KEY = "stillwarm"
 SEED = 2728
 NAME = "There Was Summer in It and They Have Only Now Let It Out"
 DESCRIPTION = "It was a fern as high as a house, and there were dragonflies as big as gulls, and nobody had learned yet how to eat wood. So it fell in the bog, and the next one fell on it. Then there was mud, and a sea, and a mile of rock. The green went, and the water was pressed out, and it lay there and was black. Somebody has just split a piece of it with a spade. There is the leaf, with all its ribs. He puts the other half on the fire, and out comes an afternoon."
+SUBJECT = "A fossil fern leaf in a lump of coal, burning on a fire, from a carboniferous swamp forest."
 ORIGIN = {
     "maker": "a warm wet summer, before there was anybody to say so",
     "today": "on the fire",

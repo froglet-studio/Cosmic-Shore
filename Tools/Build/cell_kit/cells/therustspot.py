@@ -12,6 +12,7 @@ KEY = "therustspot"
 SEED = 2737
 NAME = "It Would Rather Be Earth Again"
 DESCRIPTION = "It took a great fire to make it stop being earth, and it has been trying to get back ever since. All it wants is a drop of water. In the middle of the drop it gives itself away, a bit at a time, and there is a pit, and round the edge of the drop, where there is more air, somebody is taking what it gives. So there is a current, going round and round in a wet spot on a gate, and nobody is using it. It swells up and lifts the paint and lets in the next drop. All the reds in the desert are that. Mars is that."
+SUBJECT = "Rust, a drop of water on iron corroding it like a small battery, with a pit in the middle and a ring of rust."
 ORIGIN = {
     "maker": "one drop of rain",
     "today": "since about Tuesday",

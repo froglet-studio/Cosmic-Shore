@@ -12,6 +12,7 @@ KEY = "itknowsyouturned"
 SEED = 2720
 NAME = "It Knows You Have Turned It Over and It Will Turn Over Too"
 DESCRIPTION = "There is a chip in your telephone, and in the chip there is a weight, on springs, and the weight has fingers, and the fingers stand between other fingers and do not touch. The whole of it would sit on the end of a pin. Tilt it, and the weight slides over by less than the width of one atom of anything you can think of, and the gaps on one side get smaller and the gaps on the other get larger. It counts what is in the gaps. Then it turns the picture the right way up, and you were lying on your side, and you did not want it to."
+SUBJECT = "The gyroscope and accelerometer in a telephone, a tiny silicon weight on springs with comb fingers that feels when it is turned."
 ORIGIN = {
     "maker": "acid, eating round a pattern",
     "today": "noticing",

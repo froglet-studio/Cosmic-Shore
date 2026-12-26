@@ -12,6 +12,7 @@ KEY = "northissouth"
 SEED = 2724
 NAME = "North Is Going to Be Down There for a While"
 DESCRIPTION = "Two thousand miles under your feet there is a sea of iron as wide as Mars, going round in great slow screws, and that is all that is telling the compass. Now and then it stumbles. The lines tangle, and there is a north in Brazil and another off Ireland, and for a thousand years nobody could say. Then it settles, and it has settled upside down. It is all written in the floor of the sea, in stripes, this way, that way, this way. The pigeons will not like it. The needle will turn round in your hand very slowly, over about forty grandmothers."
+SUBJECT = "The Earth's magnetic field reversing, north and south poles changing places, with a compass and stripes on the sea floor."
 ORIGIN = {
     "maker": "a sea of iron, going round",
     "today": "between norths",

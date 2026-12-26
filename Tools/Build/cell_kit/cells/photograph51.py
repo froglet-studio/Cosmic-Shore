@@ -13,6 +13,7 @@ KEY = "photograph51"
 SEED = 2719
 NAME = "It Is Only a Smudge in the Shape of an X"
 DESCRIPTION = "There is a damp thread in the middle of the dark, finer than a hair, and a thin beam goes into it and is thrown out all round in cones. Where they land on the film there are spots, and the spots make a cross, with a gap on each arm where the fourth one ought to be. She sat and looked at it. A cross means that it winds, like a stair. The big black smears at top and bottom are how far apart the steps are. The missing ones mean that there are two. It took sixty hours to take, and she wrote the number on it, which was fifty one."
+SUBJECT = "The X-ray photograph of DNA, Photograph 51, a cross of spots from a double helix, taken by Rosalind Franklin."
 ORIGIN = {
     "maker": "a thin beam, and sixty hours",
     "today": "drying",

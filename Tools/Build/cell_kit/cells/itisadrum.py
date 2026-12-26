@@ -13,6 +13,7 @@ KEY = "itisadrum"
 SEED = 2722
 NAME = "Lie Still, It Is Only a Big Magnet With a Drum in It"
 DESCRIPTION = "You are mostly water, and each bit of the water is a small spinning top, and as a rule they point wherever they like. Slide into the tube, and they all turn and stand in line. Then there is a knock, and they all fall over, and one by one they get up again, and the ones in fat get up quicker than the ones in water. Each of them hums while it does it. All that the machine does is knock and listen, knock and listen, one slice after another. That is what the noise is. Somebody will ask what music you would like, and you will not hear it."
+SUBJECT = "An MRI scanner that shows which part of the brain is working, its coils banging, and the person inside it."
 ORIGIN = {
     "maker": "a very big cold magnet, and somebody knocking",
     "today": "slice nine of thirty",

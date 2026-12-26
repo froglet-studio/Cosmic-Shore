@@ -13,6 +13,7 @@ KEY = "itgetsbigger"
 SEED = 2744
 NAME = "It Is the Only One That Gets Bigger"
 DESCRIPTION = "Everything else gets smaller when it is cold. It is only good manners. But when this goes hard they all have to stand at arm's length, with one hand each to four others, and it takes up more room than when they were jostling. So it floats, and the pond has a lid, and the fish are all right. And it is why there are fields. It got into a crack in a rock in October, and it shoved. It is as strong as a hundred cars. It got into the pipe in the loft as well, and nobody will know about that until it is warmer."
+SUBJECT = "Water expanding when it freezes, the open six-sided lattice of ice bursting a water pipe."
 ORIGIN = {
     "maker": "a cold night, and nobody lagging the last bit",
     "today": "it is still hard, so nobody knows",

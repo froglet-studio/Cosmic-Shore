@@ -13,6 +13,7 @@ KEY = "letitgo"
 SEED = 2730
 NAME = "They Carry Four Each and They Do Not Like to Let Go"
 DESCRIPTION = "There is a red one with a dent in both sides, and in it there are nearly three hundred million of the same thing, four hands folded round four bits of rust. In the lung the first hand takes hold of some air, and the other three feel it, and open. Then it goes all the way down to a toe that is running for a bus. It is warm there and a bit sour. The hands do not like it, and one lets go, and then they all do. A baby that is not born yet has better hands than its mother, and that is how it gets any."
+SUBJECT = "Haemoglobin in a red blood cell, a disc with a dent on both sides, four iron haems carrying oxygen from lung to toe."
 ORIGIN = {
     "maker": "a red cell, for a hundred and twenty days, and then another one",
     "today": "somewhere about the ankle",

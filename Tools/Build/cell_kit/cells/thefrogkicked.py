@@ -13,6 +13,7 @@ KEY = "thefrogkicked"
 SEED = 2721
 NAME = "The Frog Was Dead and It Kicked Him"
 DESCRIPTION = "A disc of silver, a disc of zinc, and a piece of card that has been in salt water. And then again, and again, as high as it will go before it falls over. He put a wet finger on the top and a wet finger on the bottom and it bit him, and it went on biting him. Until then it had only ever come out of the sky, or off a cat, and gone at once. This one stayed. It had begun with a friend of his and a frog's leg, and they had not been able to agree whose electricity it was. It was not the frog's."
+SUBJECT = "The first battery, Volta's pile of zinc and copper discs, and Galvani's twitching frog legs."
 ORIGIN = {
     "maker": "a disagreement about a frog",
     "today": "still biting",

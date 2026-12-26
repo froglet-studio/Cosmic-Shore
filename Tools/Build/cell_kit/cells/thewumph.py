@@ -13,6 +13,7 @@ KEY = "thewumph"
 SEED = 2738
 NAME = "Nobody Heard It Except the Hill"
 DESCRIPTION = "The snow that fell in November got cold from above and warm from below, and it stopped holding hands. It turned into little cups, like a layer of sugar. Then it snowed on top of that all the way through January, a good thick slab, and it lay there, and it was quite all right so long as nobody asked it. A hare crossed it. A fox crossed it. Then somebody stepped on a thin bit by a rock, and one cup broke, and the one beside it, faster than you could run, and it went wumph. And there was a line right across the top of the hill."
+SUBJECT = "An avalanche starting, a slab of snow on a weak layer of cup crystals, depth hoar, collapsing under a skier."
 ORIGIN = {
     "maker": "November",
     "today": "twenty past ten, in the sun",

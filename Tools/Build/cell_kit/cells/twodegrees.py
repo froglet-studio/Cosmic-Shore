@@ -13,6 +13,7 @@ KEY = "twodegrees"
 SEED = 2739
 NAME = "Two Degrees Either Way and We Should Have to Stop"
 DESCRIPTION = "There is a small person at the bottom of the brain with a thermometer, who has never once been thanked. A bit too warm, and all the little doors in the skin are opened and the taps are turned on. A bit too cold, and the doors are shut, and every hair is told to stand up, as if you still had fur, and the muscles are set to shivering, which is work for no reason but the heat. Two degrees either way and we should have to stop. When you are ill it puts the needle up on purpose, and you ask for a blanket."
+SUBJECT = "The body's thermostat, the hypothalamus keeping its temperature at thirty-seven degrees by sweating, shivering and goosebumps."
 ORIGIN = {
     "maker": "a small person with a thermometer",
     "today": "thirty-seven, as it was yesterday",

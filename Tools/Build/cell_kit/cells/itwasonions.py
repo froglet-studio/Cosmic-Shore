@@ -13,6 +13,7 @@ KEY = "itwasonions"
 SEED = 2736
 NAME = "It Is Only Onions"
 DESCRIPTION = "It has three coats. The bottom one is slime, to make it stick. Then there is water, with salt in, and on the top there is a very thin skin of oil, so that it does not dry. Every four seconds the lid comes down and does all three again, from the outside corner to the inside, where there is a drain, and the drain goes down your nose, which is why that runs as well. There is one kind for grit and one for onions. And there is another kind, which has got something in it to make you feel better, and nobody else has that one."
+SUBJECT = "An eye crying, eyelid, lashes, tear gland and tear film, tears draining into the nose, and an onion being cut."
 ORIGIN = {
     "maker": "a tap that turns itself on",
     "today": "soup, probably",

@@ -13,6 +13,7 @@ KEY = "leapsecond"
 SEED = 2731
 NAME = "Today Was a Very Little Longer Than Yesterday"
 DESCRIPTION = "It is not a very good top. It has a sea on it that slops about, and the moon has hold of the sea, and every time it goes round it rubs. It used to do it in twenty two hours. There are corals that wrote that down, a thin line for each day and a thick one for the year, and there are four hundred in a year. There is a man in Paris whose job it is. When it gets too far behind he puts one more second into the last minute of the year, and nobody ever does anything with it."
+SUBJECT = "The Earth's rotation slowing because of the tides and the moon, day length, fossil coral growth lines and leap seconds."
 ORIGIN = {
     "maker": "a moon with hold of the sea",
     "today": "the last minute of the year",

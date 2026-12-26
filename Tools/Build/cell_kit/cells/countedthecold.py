@@ -13,6 +13,7 @@ KEY = "countedthecold"
 SEED = 2729
 NAME = "It Counted the Cold Days, and That Was Enough of Them"
 DESCRIPTION = "A seed that comes up in October looks at the sun and it looks just like March. So it does not trust the sun. It has a string wound on a reel, and on the string there is one word, and the word is don't. While that can be read there will be no flowers. Each cold day winds the string up a little tighter, and one warm day at Christmas does not undo it. After about forty there is no reading it any more. Then the days get long, and something is made in the leaves and sent up the stalk, and it says now."
+SUBJECT = "Vernalisation, a winter plant counting cold days before it flowers, a gene wound up on spools and silenced."
 ORIGIN = {
     "maker": "a seed that does not trust the sun",
     "today": "the last cold morning",

@@ -13,6 +13,7 @@ KEY = "oneofthemisolder"
 SEED = 2726
 NAME = "One of Them Went Out and Came Back Younger Than the Other"
 DESCRIPTION = "They had the same birthday. One stayed at home with the dog. One went out to a star and back, nearly as fast as there is, and there was a clock in the kitchen and a clock in the ship and there was nothing wrong with either. The one in the ship ticked just as it always had. It was only that there were fewer of them. When the door opened there was a person of thirty with a bag, and a person of sixty with a stick, and a very old dog, no, that was another dog. They have both had all of the time that there was."
+SUBJECT = "The twin paradox of relativity, one twin travels near the speed of light in a rocket and comes back younger."
 ORIGIN = {
     "maker": "going very nearly as fast as there is",
     "today": "the door has just opened",

@@ -13,6 +13,7 @@ KEY = "fivesides"
 SEED = 2732
 NAME = "Nobody Has Asked for Their Prize Back"
 DESCRIPTION = "You cannot do a floor in fives. There are always gaps. So when a man in Washington melted some aluminium and cooled it very fast, and shone a light through, and got ten spots in a ring, his boss gave him a school book to read. He was asked to leave. It is a crystal, but it never does the same thing twice, all the way down. It took them two years to print it and nearly thirty to give him the prize. There is some in a frying pan. There was one in a stone that had come from outside, before any of us."
+SUBJECT = "A quasicrystal of aluminium with fivefold symmetry, its electron diffraction pattern of ten spots, and Penrose tiles."
 ORIGIN = {
     "maker": "some aluminium that was cooled too fast to think about it",
     "today": "two years before anybody would print it",

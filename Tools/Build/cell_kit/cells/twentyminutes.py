@@ -12,6 +12,7 @@ KEY = "twentyminutes"
 SEED = 2745
 NAME = "By Tomorrow Night There Would Be More of Them Than Us"
 DESCRIPTION = "It gets a bit longer. It has one long loop to copy out, and it begins on the next copy before it has done with this one, so that its granddaughter is already begun. Then it puts a belt on, round the middle, and pulls it in, and there are two. Neither of them is the old one. It takes twenty minutes. If there was enough to eat then by tomorrow night they would weigh as much as the world. There never is enough to eat. There is one scar on it, at the end, and if you count those you can tell who is older after all."
+SUBJECT = "A bacterium dividing in two, binary fission, copying its loop of DNA, with a ring pulling tight round its middle."
 ORIGIN = {
     "maker": "its mother, who is also it",
     "today": "minute nineteen",

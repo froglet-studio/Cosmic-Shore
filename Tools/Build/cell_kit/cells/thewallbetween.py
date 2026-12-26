@@ -13,6 +13,7 @@ KEY = "thewallbetween"
 SEED = 2741
 NAME = "The Small One Pushes Harder"
 DESCRIPTION = "Blow one and it is round, because that is the least there can be of it. Let two of them touch and they will not stay two. They share a wall, and all three walls meet at the same angle, always, and no one has to tell them. If they are the same size then the wall is flat. If one is smaller it pushes harder, which you would not think, and the wall bulges into the big one. A man in Belgium worked it all out after he had gone blind. He had his son and his wife's brothers to look, and tell him what it was like."
+SUBJECT = "A double soap bubble, two bubbles of soap film joined by one curved wall, Plateau's laws."
 ORIGIN = {
     "maker": "somebody with a bent wire and some washing-up liquid",
     "today": "now, and not for long",

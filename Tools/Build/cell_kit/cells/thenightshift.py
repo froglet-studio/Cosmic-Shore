@@ -13,6 +13,7 @@ KEY = "thenightshift"
 SEED = 2742
 NAME = "Somebody Comes In at Night and Hoses It Down"
 DESCRIPTION = "All day long you think, and it makes a mess. There is nowhere to put it, because there are no drains in there, and for a long time nobody could make out where it went. Then somebody looked at one that was asleep. When you go to sleep they all shrink a bit, and there are lanes between them that were not there before, and the water comes in down the outside of the pipes, in time with your heart, and goes through all the lanes and takes out the rubbish. That is what it is for. So when you cannot think straight, it is only that nobody has been round."
+SUBJECT = "The brain being washed in sleep, spinal fluid flowing along the blood vessels and carrying away waste, the glymphatic system."
 ORIGIN = {
     "maker": "everything that you thought about yesterday",
     "today": "ten past three in the morning",

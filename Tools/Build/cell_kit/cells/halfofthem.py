@@ -12,6 +12,7 @@ KEY = "halfofthem"
 SEED = 2723
 NAME = "Half of Them Will Have Gone and Nobody Can Say Which"
 DESCRIPTION = "It is a small clear crystal out of some very old sand, and when it was made it shut a few heavy atoms up inside it. They are not going to last. Now and then one goes off, all by itself, for no reason that there is, and it is something else, and it will be something else again, down fourteen stairs, and it stops at lead. You can't say which will go next. You can say when half will have gone. So somebody counts the ones that are left and the ones that are lead. This one says four thousand million years and four hundred million more, and that is before there was a proper floor."
+SUBJECT = "Radioactive decay in a zircon crystal, uranium turning to lead, used as a clock for the age of rocks."
 ORIGIN = {
     "maker": "some melted rock, when there was hardly any other kind",
     "today": "four thousand million and something",

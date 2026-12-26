@@ -12,6 +12,7 @@ KEY = "oneheartplease"
 SEED = 2717
 NAME = "One Heart, Please, and Can It Be Ready by Friday"
 DESCRIPTION = "There is a nozzle, and it goes to and fro, and it leaves behind it a thread of jelly with live cells in it, and on top of that another. First there is only a ring on a plate, and then a cup, and then there are two rooms with a wall between them and holes for the pipes. It sags a little, so it is being printed in a bath of something softer that holds it up. Nobody has told the cells anything. About the fourth day, one of them twitches, and the one next to it does it too, and then they are all doing it."
+SUBJECT = "A human heart being 3D printed, cells and gel from a nozzle on to a scaffold."
 ORIGIN = {
     "maker": "a nozzle, going to and fro",
     "today": "nearly at the top",

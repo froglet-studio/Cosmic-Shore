@@ -13,6 +13,7 @@ KEY = "aroundthecorner"
 SEED = 2725
 NAME = "You Can Hear Them and You Cannot See Them, and Here Is Why"
 DESCRIPTION = "Somebody is talking on the other side of the wall, and there is a door. The voice comes through the door in long slow waves, as long as you are, and a wave that long takes no notice of a corner. It opens like a fan, and it is in the whole of your room. The light came to the same door in waves so short that a thousand of them would sit on a pin, and it went straight on across the carpet in the shape of a door. So you know who it is, and what they said about you, and you have not been seen."
+SUBJECT = "Diffraction of sound waves round a corner through an open door, while light goes straight on."
 ORIGIN = {
     "maker": "somebody saying your name in the next room",
     "today": "coming round the door",

@@ -13,6 +13,7 @@ KEY = "nomouth"
 SEED = 2716
 NAME = "It Has No Mouth and It Has Never Seen the Sun"
 DESCRIPTION = "Two miles down there is a crack, and out of it comes water hot enough to melt lead, black as soot, building itself chimneys as it cools. Round the chimneys there are white tubes as tall as a door, with a red plume out of the top of each. There is no mouth on it anywhere, and no stomach. The red plume picks up the smell of bad eggs, and inside there is a town of very small lodgers who can make a dinner out of that. The rest of us are all living on the sun, one way or another. These have not heard of it."
+SUBJECT = "A hydrothermal vent on the ocean floor, a black smoker chimney, with giant tube worms that have no mouth and live on bacteria."
 ORIGIN = {
     "maker": "a crack two miles down",
     "today": "smelling of bad eggs",

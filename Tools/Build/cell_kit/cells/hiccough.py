@@ -13,6 +13,7 @@ KEY = "hiccough"
 SEED = 2740
 NAME = "It Is a Message From a Tadpole"
 DESCRIPTION = "A tadpole has lungs and it has gills. When it wants to use the gills it pulls in a mouthful, and slams a small door shut, so that the water does not go down the wrong way. You have got the door, and you have got the order, and you have not got the gills. So now and then, when you have had soup, the sheet under your lungs gives a great tug all by itself, and the door goes bang. Nobody knows how to make it stop. You could try being frightened. There was a man in Iowa who did it for sixty-eight years."
+SUBJECT = "A hiccup, the diaphragm jerking and the glottis slamming shut, a reflex left over from the gills of a tadpole."
 ORIGIN = {
     "maker": "a tadpole, a very long time ago",
     "today": "laughing, with soup",

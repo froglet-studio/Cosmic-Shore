@@ -32,6 +32,10 @@ subject, from 0.20 read that cell and look at its picture, and under that the su
 (Give or Take a Moon already is one). Run it once more on the finished file, before `write`: a strange attractor passed on its opening line and was found on its full text, where the words weather and butterfly were (They Set Off Together, 0.33). It also says `TAKEN` when the key or the name is gone already, and names any cell called after a rare word of yours, however low the score. Its score is about words, not looks: a planet covered in small
 paper windmills (0.22) and one great windmill with the core for its pin are two places, and both stay.
 
+**Say in textbook words what it is, too.** A line `SUBJECT = "..."` after DESCRIPTION ("A protein folding: a long chain of amino acids, coils called helices, flat arrows in a sheet"). Our stories go round their subject and never
+name it, so two stories about one thing share no words: a string that folds into a key scored 0.18 against The Fold and was drawn, flown and written; its textbook line scored 0.39. Two hundred oars scored 0.16 against The Pull, and 0.57 in plain
+words. `near` scores the SUBJECT line by itself under "in plain words", and later stories are held against it. Nobody plays it: it is for the next session.
+
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
