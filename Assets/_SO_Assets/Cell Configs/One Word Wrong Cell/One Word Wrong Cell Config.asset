@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Word Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Word Wrong
+  Description: There is one letter wrong. It is somewhere in a book of three thousand million letters, and there is a copy of the book in every room of the house. You cannot read it all. So you write out the line that you are looking for on a bit of thread, and you give the thread to somebody small with scissors, and in they go. They open the ladder a little way and hold up the thread. No. They shut it and go along a bit. They open it and hold up the thread. No. It is dark, and they do not get bored. Yes. Every letter. Snip, and snip. Now, quickly, before it is mended wrong again, has somebody got the right word? It is just outside. It has been waiting all this time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9efce1dbfd665559aab7daf44f937fa6, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2196fc84d9d5bbef38908270d1d7d530, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbb820c0072c82d679188d81c6e5e4a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 7333200
+    RestlessExitVolume: 7330000
+    FrenzyEnterVolume: 7380600
+    FrenzyExitVolume: 7371000

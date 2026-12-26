@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Died Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Died
+  Description: It is called love-lies-bleeding. It is about four feet high and it stands by the back door, and somebody looked at it one morning, in about 1600, before breakfast, and said that. And everybody has gone along with it ever since. It has long red ropes, and they come out of the top and they fall all the way down, and they lie on the path, and they go on a bit. And I grant you that at dusk it does look as if there has been something. But it is a grain. You can make porridge of it. The Aztecs did, they were very fond of it. It is having a perfectly nice time. It has got more flowers than anybody in the street, and it simply has nowhere to put them. Fly in through the curtain, round the light with the ropes going by, and out at the back where it is all stalks. You may get some on you. It is only pollen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a732313012d4e47dd0be8e4cde9a7bf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf5c7afad0e378f1d3d6d5e25538feaf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 14400
+    FrenzyExit: 13800
+    RestlessEnterVolume: 61245200
+    RestlessExitVolume: 61242000
+    FrenzyEnterVolume: 61292600
+    FrenzyExitVolume: 61283000

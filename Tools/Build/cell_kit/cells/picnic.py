@@ -152,7 +152,7 @@ def build(w):
     w.part = "grass"
     for k in range(90):
         a = k * W.GOLDEN + 0.4
-        r = 880 + 90 * ((k * 0.618) % 1)
+        r = 880 + 90 * ((k * 0.7549) % 1)
         foot = P(r * math.cos(a), FLOOR_ - 40, r * math.sin(a))
         if any(np.linalg.norm(foot + U * 150 - np.array(s["pos"])) < 330 for s in SHOTS.values()) or foot @ G > 760 and abs(foot @ S) < 640:
             continue
