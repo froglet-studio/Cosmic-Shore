@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Met in the Hedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Met in the Hedge
+  Description: She was a birch. He was an oak, and he was not supposed to be there, he was dropped by a jay. They were either side of a gate and for eleven years they did not say anything. It was very windy one night and he leaned over, and he has always said that it was the wind. And she did not lean away. So they went up together. You cannot do it quickly. You go round a bit, and then you wait for them to go round a bit. The gate has gone. Somebody did come with a saw once, for the one, only you cannot do the one. And at the top nobody can say which leaves are whose, and in October hers go first, and he keeps his on until the spring, in case she is cold. Fly in between the two of them, round the light, up the way that they went, round and round, and out through the leaves. They will not mind. They have forgotten that you are here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70deb2e51a1d3c0e90ab601e9157e817, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8240410493be72c44da0b887e228fec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 24853200
+    RestlessExitVolume: 24850000
+    FrenzyEnterVolume: 24900600
+    FrenzyExitVolume: 24891000

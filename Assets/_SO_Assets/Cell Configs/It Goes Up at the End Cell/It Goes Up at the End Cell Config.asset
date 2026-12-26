@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Up at the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Up at the End
+  Description: Dum. Dum. Da-da dum. No. Start again, he came in early. He always does it, that one, the short one with the bushy bit, he sees the bar coming and he gets excited. It is not a hard tune. It is only as long as from the gate to the pond. The oaks do the low part, and the ones with a branch across are to be done quickly and holding hands, and where there is a gap you breathe. You must breathe. They lost a chestnut that way. And there is a robin sitting on the top line in the last bar, and nobody knows if he is meant to be there, and they have always done him. It is much better with him. Fly in under the clef, round the light, along the wires with a tree for every note, and up. It goes up at the end. You have to go up on your toes for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2afe20d7faa11dedd6ab74cf04f54df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 089fb6ddb21c4ea29ee5296ac9954186, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 6442200
+    RestlessExitVolume: 6439000
+    FrenzyEnterVolume: 6488600
+    FrenzyExitVolume: 6479000

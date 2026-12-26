@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Out of Flowers Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Out of Flowers
+  Description: He had left it late. It was ten to six and the lady was putting the buckets in, and there was one carnation, and it had been trodden on. And he said, have you got anything. Have you got anything at all. And she looked at him for a bit. She has been doing this for a long time. And she went out the back with the big shears and he heard something fall over. She did it up lovely. She did it in the paper, she put some toadstools in for a bit of colour, she curled the ribbon on the scissors. He could not get it on the bus. And now he has rung the bell, and all that you can see of him is his shoes. Fly in over the top, round the light, down between the trunks, and out through the bow. There is an owl in it. Do not say about the owl. They want cutting at an angle, and they want a lot of water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3cb5dbca191e49d0e160c79383831c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbd62508601be9e3863c6e436d2500f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 15341200
+    RestlessExitVolume: 15338000
+    FrenzyEnterVolume: 15387600
+    FrenzyExitVolume: 15378000

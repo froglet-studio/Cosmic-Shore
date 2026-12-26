@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Going Next Door but One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Going Next Door but One
+  Description: To you. To me. No, to you. It is going next door but one. It was a present. It has been in the ground at Mrs Abara's for ninety years and she has got a smaller house now, so they dug all round it on Thursday, and they did it up in sacks, and it came up like a tooth. There are twelve of them under there. Eleven of them are carrying and one of them has just got his hands up. And nobody can see anything but knees, so there is a lady walking in front, backwards, saying left a bit. And the tree has never been anywhere. It is having a lovely time. It can see the sea. Fly in where the sack has split, round the light, down among all the roots, and out under the bottom of it between the legs. And if you have got a minute, put a hand up. No, nearer the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa52ac0037cf5f2cf5a3eca8c56f1fbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39ad03b905f12cdd0bd56727c52232f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 56303200
+    RestlessExitVolume: 56300000
+    FrenzyEnterVolume: 56349600
+    FrenzyExitVolume: 56340000

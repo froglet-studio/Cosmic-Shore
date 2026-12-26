@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wants a Flick Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wants a Flick
+  Description: You open it with a flick. That is the whole thing. If you have to use both hands you should not have one. It goes frrp, and there is a wood. There are two mountains and a lot of pines, and there is the moon, and he painted it in an afternoon and went for his tea. And she has had it out at every wedding since. And she fans, and there is a bit of a breeze, and it smells of trees. Everybody says so. Somebody always looks round for the window. And when the speeches have gone on for long enough, she shuts it, frrp, and for a second there is nobody in the room who can remember what he was saying. There was a wood, and then there was not. Fly in from the front, round the light, along the folds between the pines, and out over the top of the mountains. Frrp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74adbbcabacabe4fef0f345c0844acc4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56141a59baa24872cc30e26aecc8c1c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 19645200
+    RestlessExitVolume: 19642000
+    FrenzyEnterVolume: 19691600
+    FrenzyExitVolume: 19682000

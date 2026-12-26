@@ -37939,6 +37939,31 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Seventeen forests, Quick, Be a Tree to They Were Out of Flowers (2026-12-26, `claude/forest-cells-106`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birdtree,housetree,treemove,cubewood,stavewood,twotrees,plugwood,fanwood,dustpan,doorwreath,icecreamwood,broccoli,weighwood,charmwood,kebabwood,drey,bunchwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seventeen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Quick, Be a Tree: in under the lowest leaves, only they are not leaves, and round the light, up through the middle of it with your elbows in, and out with the ones who are leaving.
+- [ ] We Have Decided to Keep It: in at the front, there is no front, round the light, up past the bath, and out through the roof with the rest of it.
+- [ ] It Is Going Next Door but One: in where the sack has split, round the light, down among all the roots, and out under the bottom of it between the legs.
+- [ ] He Has Got One Side Done: in where a square is missing, round the light, out along the crack while the top is half turned, and off over the pines.
+- [ ] It Goes Up at the End: in under the clef, round the light, along the wires with a tree for every note, and up.
+- [ ] They Met in the Hedge: in between the two of them, round the light, up the way that they went, round and round, and out through the leaves.
+- [ ] Who Had the Plug Last: in over the edge, round the light, down and round and down and round with your feet up, and out where it all comes out.
+- [ ] It Only Wants a Flick: in from the front, round the light, along the folds between the pines, and out over the top of the mountains.
+- [ ] Lift Your Feet Up: in over the edge of it, round the light, over the top of the heap, and out before the brush.
+- [ ] It Stays Up Until Twelfth Night: in through the ring, round the light, all the way round it with the leaves going past, and out by the robin.
+- [ ] That One Is Pistachio: in at the bite, round the light, up between the scoops, and out past the log.
+- [ ] Here Comes the Aeroplane: in at the bite, round the light, up between the bobbles, and out along the fork.
+- [ ] The Robin Has Not Moved: in under the beam, round the light, down over the tops of the pines, and across to see the bird.
+- [ ] He Gives Her Another One Every Birthday: in through the links, round the light, out along the key, and see if you can find the door that it goes to.
+- [ ] Turn It Before It Catches: in over the smoke, round the light, along the skewer, and down between the bars.
+- [ ] Wake Me When There Are Nuts: in at the top, round the light, along under the tail where it is warm, and out through the twigs without making them click.
+- [ ] They Were Out of Flowers: in over the top, round the light, down between the trunks, and out through the bow.
+
 ## 🔴 Seventeen forests, Mind the Cottage to They Have Been Talking About You (2026-12-26, `claude/forest-cells-105`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{woodroll,mobiuswood,knottree,sampler,willowden,chairoplane,alphorn,toboggan,potbound,woodplane,seasonwheel,handscroll,treeconveyor,huskies,bamboochute,hollowlog,underthewood}.py`.

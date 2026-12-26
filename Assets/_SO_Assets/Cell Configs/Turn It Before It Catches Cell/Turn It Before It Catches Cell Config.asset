@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Turn It Before It Catches Cell Config
+  m_EditorClassIdentifier:
+  CellName: Turn It Before It Catches
+  Description: He said he would do it. He has got the apron. And there was not anything in, there was half a pepper, so he went up the garden with a skewer, and he was gone for a bit, and he came back with a wood on it. A whole one. A round one. And she said, what is that. And he said, that is the vegetarian. There is a toadstool, there is a nice bit of log, there is another wood, and he did think about the cottage, he had the cottage in his hand, and then somebody opened a window. And in the middle there is one tomato, and it is far too hot. It is always the tomato. Fly in over the smoke, round the light, along the skewer, and down between the bars. Mind, it has got to be turned. Somebody turn it. It is black on that side. No, that is just the bark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d480a205d306f3cae7d75df8b680783a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa12918a6d8a0c217cffb434d5181535, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 36195200
+    RestlessExitVolume: 36192000
+    FrenzyEnterVolume: 36241600
+    FrenzyExitVolume: 36232000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Gives Her Another One Every Birthday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Gives Her Another One Every Birthday
+  Description: The first one was the pine. She was one, she tried to eat it. Then it was the acorn, and then the toadstool, and he has never once told her what it is all for, he only says, you wait. And she has worn it in the bath. She has worn it up a drainpipe. She got the owl when she was six and it looks just like him. And this year it was a key, a very small one, and he said, that is the last one, that is all of it now, you can go in whenever you like. And she looked at it. She laid it out flat on the bed and she looked at the whole lot together. It was a wood. It had got a cottage in it. There was somebody in there with the kettle on. Fly in through the links, round the light, out along the key, and see if you can find the door that it goes to. She has put her shoes on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f2a699e4efb5fb87d85a2ce6fe98fd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18c33d3582782a735b465c58be75cb7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 12947200
+    RestlessExitVolume: 12944000
+    FrenzyEnterVolume: 12993600
+    FrenzyExitVolume: 12984000
