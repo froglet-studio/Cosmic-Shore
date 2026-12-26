@@ -16,7 +16,7 @@ KEY = "sailfish"
 SEED = 1054
 NAME = "It Is Not for the Wind"
 DESCRIPTION = "The fastest fish there is has stopped, and put its sail up, and gone right over the core like an arch. That is how it herds. The sail makes a wall, and the sardines stay on their side of it. Fly along the back between the spines of the sail, then down the bill to where the sardines are changing their minds."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Koi", "membrane": "Fishbones", "cytoplasm": ("Drop", "layers"), "sky": "River"}
 ORIGIN = {
     "maker": "a living sailfish and the sardines that it is pushing about",
     "today": "a creature can chase its food, and never fence it in",

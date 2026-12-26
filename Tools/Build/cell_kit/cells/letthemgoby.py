@@ -122,7 +122,7 @@ SHOTS = {
     "caught": eye([940, 260, 560], [300, 0, 200], 104),
     "comb": eye([330, 960, -520], [0, 300, -200], 104),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Circuit", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Molecule", "membrane": "Circuit", "cytoplasm": ("Solution", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Spirogyra", "element": "Space", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.7},
     {"species": "Hibiscus", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

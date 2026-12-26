@@ -259,7 +259,7 @@ SHOTS = {
     "bay": look(W.unit(RAFTS[4] + RAFTS[1] * 0.7) * 660, RAFTS[4] * 730, 106, RAFTS[4]),
     "far": look(eye(3.6, 1060, -420), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Kelp", "cytoplasm": ("Quayside", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

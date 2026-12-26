@@ -236,12 +236,12 @@ SHOTS = {
     "under": eye(-UP * 800 + A * 620 + S * 420, -UP * 300 - A * 60, 100),
     "eggs": eye(-A * 620 + UP * 560 + S * 640, -A * 740 + S * 120, 94),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Drizzle", "cytoplasm": ("Pond", "layers"), "sky": "Well"}
+PARTS = {"nucleus": "Crabs", "membrane": "Frogs", "cytoplasm": ("Pond", "layers"), "sky": "Well"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "WaterHyacinth", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.3},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Copepod", "Time"), ("Daphne", "Charge"), ("Polliwog", "Mass"), ("Minnow", "Space"))]

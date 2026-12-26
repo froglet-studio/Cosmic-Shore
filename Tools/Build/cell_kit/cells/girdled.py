@@ -15,7 +15,7 @@ KEY = "girdled"
 SEED = 479
 NAME = "Hold That Thought"
 DESCRIPTION = "A small armoured lizard has curled into a ring round the core and taken hold of its own tail. Fly right round the inside where it is soft, or outside over the rows of spikes, and out through its folded legs into the cracks in the rock."
-PARTS = {"nucleus": "Basalt", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Marchers", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "River"}
 ORIGIN = {
     "maker": "a living lizard, surprised on a warm rock",
     "today": "a creature is the same shape to whatever attacks it, from any side",

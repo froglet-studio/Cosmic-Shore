@@ -16,7 +16,7 @@ KEY = "antlionpit"
 SEED = 829
 NAME = "Do Come In"
 DESCRIPTION = "An ant lion has dug a pit in dry sand, as steep as sand will stand, and is sitting at the bottom of it with its jaws open round the core. All of it is under the sand but the head. Fly round the rim, down the slope past the ant, who is not going up as fast as it is walking, and in between the jaws. It throws sand."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cactus", "membrane": "Cilia", "cytoplasm": ("Foragers", "streams"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living ant lion, sitting still for as long as it takes",
     "today": "a hunter goes after what it wants",

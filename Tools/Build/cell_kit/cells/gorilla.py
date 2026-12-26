@@ -16,7 +16,7 @@ KEY = "gorilla"
 SEED = 619
 NAME = "This Is a Good One"
 DESCRIPTION = "A gorilla has found out what noise the core makes. One fist has just come down on it and the other is on its way, and you can see the sound going out in rings. Fly up one arm, over the shoulders and round behind the head, and get down the other arm before it lands."
-PARTS = {"nucleus": "Shattered", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Jaws", "membrane": "Canopy", "cytoplasm": ("Feeding", "even"), "sky": "Tissue"}
 ORIGIN = {
     "maker": "a living gorilla with a new drum",
     "today": "nothing in a cell makes a noise on purpose",

@@ -175,7 +175,7 @@ SHOTS = {
     "camp": eye(on(1010, HERE - 1.62, 430), on(780, HERE - 1.0, 100), 98, AXIS),
     "far side": eye([260, 560, 940], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Dust", "rings"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Atom", "membrane": "Constellation", "cytoplasm": ("Dust", "rings"), "sky": "Lanterns"}
 FLORA = [
     {"species": "BarrelCactus", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "SpiralAloe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

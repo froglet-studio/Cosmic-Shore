@@ -293,7 +293,7 @@ SHOTS = {
     "asleep": eye(at(0.72, 3.85) * 960, BUNK * 830, AXIS, 88),
     "up": eye(HATCH * 560 - _x * 330, HATCH * 1100, _x, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Coin", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Coin", "clumps"), "sky": "Harbour"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

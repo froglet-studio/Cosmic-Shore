@@ -192,7 +192,7 @@ SHOTS = {
     "north": eye((640, -330, 900), (0, 0, 640), 92),
     "belly": eye((380, 330, 480), (0, 0, 640), 100),
 }
-PARTS = {"nucleus": "Ladder", "membrane": "Labyrinths", "cytoplasm": ("Dust", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Ladder", "membrane": "Compasses", "cytoplasm": ("Dust", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Navicula", "element": "Space", "count": 5, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

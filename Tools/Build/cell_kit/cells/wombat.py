@@ -16,7 +16,7 @@ KEY = "wombat"
 SEED = 1108
 NAME = "That One Is Not Square"
 DESCRIPTION = "A wombat leaves its messages in cubes, so that they stay where it put them and do not roll off the rock. It does a hundred a night. It stacks them where they will be noticed. It has never once had a round one, and it has come back to have another look at it. The core is the round one. Fly in over the stack, go round behind, and mind the wombat, which is made of bone at that end."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Moon", "membrane": "Hands", "cytoplasm": ("Tracks", "clumps"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living wombat on its own rock, in its own time",
     "today": "a creature leaves a round world as round as it found it",
