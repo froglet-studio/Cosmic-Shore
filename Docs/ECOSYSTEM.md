@@ -15974,6 +15974,14 @@ And three with their own idea of which way to go:
 
 They ask for a creature that is at home the wrong way up, for one that watches two worlds at once, and for one that knows what it can carry and will not be talked round.
 
+And three that are not finished being what they are:
+
+- **It Is Wearing Its Dinner**: a blue dragon floating on its back under the top of the sea, with the core for the bubble it swallowed.
+- **It Is Mostly Skin**: a colugo in the middle of a jump over the forest, with every bit of skin pulled out flat and the core holding on underneath.
+- **He Is Going to Be a Mother**: a ribbon eel that has gone once round the core to see who is on the other side.
+
+They ask for a creature that puts on the weapons of whatever it eats, for one that is all sail and carries its young on the way, and for one that takes turns at being each.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

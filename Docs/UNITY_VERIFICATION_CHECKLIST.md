@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Wearing Its Dinner, It Is Mostly Skin and He Is Going to Be a Mother (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Wearing Its Dinner**: come in between two of its hands, round the bubble, and out along one finger to the tip. Do the hands read as hands?
+2. **It Is Mostly Skin**: come up from the treetops, round the core, slip out past an elbow and over the top of the kite. Is there room at the elbow?
+3. **He Is Going to Be a Mother**: follow the yellow fin from the hole, all the way round the core, and in between the two leaves on his nose.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Came Down the Stairs Like That, Everybody Has the Right of Way and It Is Not Carrying That (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
