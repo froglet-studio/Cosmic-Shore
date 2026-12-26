@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Will Hear About It Shortly, It Does Not Look Like This at Home and They Are Only Comparing (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Will Hear About It Shortly**: fly up the tail, along the back, down the neck, and home between the legs. Does it read as one animal all the way?
+2. **It Does Not Look Like This at Home**: go in at the corner of the mouth, behind the core, and out over the top. Is there room behind the core?
+3. **They Are Only Comparing**: go between the two lips, round the core, and down one throat. Do they read as two open mouths?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is a Vegetarian, It Does Its Thinking With the Outside and He Would Like You to See His Feet (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

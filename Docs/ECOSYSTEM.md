@@ -15502,6 +15502,14 @@ And three with one part far too big:
 
 They ask for a creature with terrible claws that uses them for leaves, for one that settles things with the outside of its head, and for one that is judged by its feet and holds them up.
 
+And three that are much larger or odder than they need to be:
+
+- **It Will Hear About It Shortly**: a diplodocus standing right over the core, head on the ground at one end of the cell and tail at the other, and somebody has trodden on the tail.
+- **It Does Not Look Like This at Home**: the face of a blobfish that has been brought up to the top, all slid down, with the core for its nose.
+- **They Are Only Comparing**: two fringeheads with their mouths open at each other like umbrellas, the core between them, and the shell they both want underneath.
+
+They ask for a creature so long that it takes a while to hear from its own tail, for one that is kept in shape by where it lives, and for one that settles a fight by whose mouth is wider.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
