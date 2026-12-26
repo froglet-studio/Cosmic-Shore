@@ -15,7 +15,7 @@ KEY = "cuttlefish"
 SEED = 461
 NAME = "Look Into My Eyes"
 DESCRIPTION = "A cuttlefish has wrapped itself round the core and is holding it still in eight banded arms while the stripes run down its back. Fly the ripples of the fin that goes right round it, along the bands, and in past an eye shaped like a W."
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Ammonites", "cytoplasm": ("Ring", "layers"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living cuttlefish, which has very nearly got its lunch to come to it",
     "today": "a hunter wins by being faster",

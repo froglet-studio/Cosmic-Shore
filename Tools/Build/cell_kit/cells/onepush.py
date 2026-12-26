@@ -177,7 +177,7 @@ SHOTS = {
     "through": look(by(3, 1000, 330, 250), by(3, 640), 98, sheet(3)[2]),
     "cat": look(pen(3, 18.0) + sheet(3)[0] * -150 + sheet(3)[1] * 170 + sheet(3)[2] * 60, pen(3, 18.0) - sheet(3)[0] * 40, 88, sheet(3)[2]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Lampions", "cytoplasm": ("Splinter", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},

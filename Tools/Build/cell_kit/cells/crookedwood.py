@@ -109,7 +109,7 @@ SHOTS = {
     "low": {"pos": (W.unit(D0 - S0 * 0.62 + NORTH * 0.10) * 640).tolist(), "target": (W.unit(D0 + S0 * 0.10) * 560).tolist(), "fov": 98},
     "masts": {"pos": (D0 * 780 - S0 * 420 + NORTH * 60).tolist(), "target": (D0 * 740).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 14, "cap": 21, "sites": W.BED, "scale": 1.0},
     {"species": "FallFern", "element": "Space", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},

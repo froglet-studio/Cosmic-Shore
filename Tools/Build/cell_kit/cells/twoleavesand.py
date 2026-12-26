@@ -237,7 +237,7 @@ SHOTS = {
     "valley2": look(_v[1] * (ground(_v[1]) + 110), W.unit(_v[1] - W.tangent_pair(_v[1])[1] * 0.5) * 690, 106, _v[1]),
     "row": look(W.unit(_t[2] + _f * 0.42) * 850, W.unit(_t[2] - _f * 0.1) * 720, 104, _t[2]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Leaf", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Leaf", "layers"), "sky": "Currents"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

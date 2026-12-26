@@ -202,7 +202,7 @@ SHOTS = {
     "shelves": eye(X * 640 + Z * 40 + UP * 60, X * 260 - Z * 900 + UP * 60, UP, 112),
     "back": eye(-X * 560 - Z * 420 + UP * 60, X * 500 - Z * 860, UP, 112),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Columns", "cytoplasm": ("Leaf", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Columns", "cytoplasm": ("Button", "layers"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

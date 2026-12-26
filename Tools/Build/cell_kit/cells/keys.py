@@ -107,7 +107,7 @@ SHOTS = {
     "under": {"pos": (D0 * 540 + Y0 * 330).tolist(), "target": (D0 * 900 - Y0 * 40).tolist(), "fov": 98},
     "above": {"pos": (D0 * 960 + X0 * 520 + Y0 * 200).tolist(), "target": (D0 * 620 + X0 * 80).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Samara", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Turbine", "membrane": "Tendrils", "cytoplasm": ("Samara", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.9},
     {"species": "LanternCap", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

@@ -231,7 +231,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Kelp", "cytoplasm": ("Spark", "streams"), "sky": "River"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Cattail", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.55},

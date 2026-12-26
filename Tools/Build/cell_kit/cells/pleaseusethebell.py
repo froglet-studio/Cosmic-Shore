@@ -323,7 +323,7 @@ SHOTS = {
     "clock": eye(-Z * 0 + UP * -520 + X * 60, Z * 900 - UP * 190, UP, 104),
     "below": eye(-UP * 640 + Z * 200, -UP * 900 - Z * 640, UP, 112),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Key", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -167,7 +167,7 @@ SHOTS = {
     "rust": {"pos": P(-880, -160, -640).tolist(), "target": P(-200, -60, -100).tolist(), "fov": 96},
     "top": {"pos": P(-560, 960, 250).tolist(), "target": P(0, 180, 0).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Druse", "membrane": "Tendrils", "cytoplasm": ("Rain", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.5},

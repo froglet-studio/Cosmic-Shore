@@ -247,7 +247,7 @@ SHOTS = {
     "drawers": front(DRAWERS[2], 5.1, 760, 440, 960, 0),
     "hole": front(HOLE, 2.2 + math.pi, 600, 480, 940, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Grain", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Grain", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

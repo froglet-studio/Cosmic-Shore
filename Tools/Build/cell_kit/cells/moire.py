@@ -180,7 +180,7 @@ SHOTS = {
     "bent": front(3, 310, 80),
     "tunnel": look(_T(0, 0.12), _T(0, 0.55), 96),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Clockwork", "cytoplasm": ("Splinter", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

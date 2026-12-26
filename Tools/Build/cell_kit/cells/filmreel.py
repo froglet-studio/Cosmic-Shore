@@ -248,7 +248,7 @@ SHOTS = {
     "projector": {"pos": (_D * 690 + W.tangent_pair(_D)[1] * 330 - W.tangent_pair(_D)[0] * 60).tolist(), "target": (_D * 590 + W.tangent_pair(_D)[0] * 120).tolist(), "fov": 90, "up": _D.tolist()},
     "along": beside(5, 0.5, 95, 30, 100),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

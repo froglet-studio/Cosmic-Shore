@@ -145,7 +145,7 @@ SHOTS = {
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "up": eye(Z * 700 - UP * 260, UP * 900 + X * 80, UP, 110),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Ripples", "cytoplasm": ("Rain", "even"), "sky": "River"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -213,7 +213,7 @@ SHOTS = {
     "tea": look(TEA * 0.82 + Y * 90 + Z * 130, TEA + Y * 40, 88, Y),
     "beam": look(Y * 1090 + X * 60, X * 0, 104, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Splinter", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "AirPlant", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

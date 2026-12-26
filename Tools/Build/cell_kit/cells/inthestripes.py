@@ -175,7 +175,7 @@ SHOTS = {
     "reel": eye(at(120, 640, -640), at(60, 0, 0), 100),
     "side": eye(at(1110, 60, -120), at(0, -40, 0), 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Canopy", "cytoplasm": ("Spore", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Gears", "membrane": "Canopy", "cytoplasm": ("Spore", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

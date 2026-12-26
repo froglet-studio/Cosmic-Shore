@@ -137,7 +137,7 @@ SHOTS = {
     "mother": {"pos": (A * 1060 - GA * 420).tolist(), "target": (A * 990 + GA * 100).tolist(), "fov": 80},
     "between": {"pos": (W.unit(A + SHEETS[int(np.argsort(-(SHEETS @ A))[1])]) * 800 + GA * 250).tolist(), "target": (A * 700 - GA * 200).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Mudflat", "cytoplasm": ("Splinter", "clumps"), "sky": "Marbling"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 18, "cap": 26, "sites": W.LEDGE, "scale": 1.4},
     {"species": "ShelfStair", "element": "Time", "count": 12, "cap": 18, "sites": W.LEDGE, "scale": 1.0},

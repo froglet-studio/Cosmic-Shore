@@ -183,7 +183,7 @@ SHOTS = {
     "under": look(BIG * 500 + W.tangent_pair(BIG)[1] * 330, BIG * 680 - W.tangent_pair(BIG)[1] * 60, 102, BIG),
     "field": look(on(4.6, -0.75) * 640, on(5.6, -0.6) * 500, 98, on(4.6, -0.75)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Snowflake", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

@@ -15,7 +15,7 @@ KEY = "starfish"
 SEED = 463
 NAME = "It Can Wait"
 DESCRIPTION = "A starfish has all five arms round the core and hundreds of small feet on it, and is waiting for it to open. Fly between the arms and the core along the rows of feet, out over the knobbled back, and down among the mussels that are next."
-PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Bubbles", "streams"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living starfish, two hours into its lunch",
     "today": "a creature that cannot eat a thing at once gives up on it",

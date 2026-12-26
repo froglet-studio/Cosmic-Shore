@@ -223,7 +223,7 @@ SHOTS = {
     "plait": by(7, 120, 60, 330),
     "line": by(2, 380, -40, 170),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Helix", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Stitches", "cytoplasm": ("Helix", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

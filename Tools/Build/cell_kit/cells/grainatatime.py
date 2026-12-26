@@ -201,7 +201,7 @@ SHOTS = {
     "nose": fly(SHIPS[9][0] - 0.62, SHIPS[9][1] + 0.05, 590, SHIPS[9][0], SHIPS[9][1], 680, 92),
     "low": fly(5.0, 0.0, 520, 5.7, 0.05, 560, 108),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Dust", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Dust", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

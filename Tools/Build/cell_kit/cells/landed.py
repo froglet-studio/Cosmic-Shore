@@ -197,7 +197,7 @@ SHOTS = {
     "between": eye(at(OPEN + 1.55, 0.05, 776), at(OPEN + 2.3, 0.75, 760), 104),
     "nerve": eye(at(OPEN + 0.35, -0.75, 1120), at(OPEN + 2.0, -1.45, 640), 100),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Drop", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Rod", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

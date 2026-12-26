@@ -142,7 +142,7 @@ SHOTS = {
     "tent": {"pos": at(1.0, 0.0, 800).tolist(), "target": at(1.6, 0.0, 820).tolist(), "fov": 96},
     "oast": {"pos": (AXIS * 700 + UA * 420).tolist(), "target": (AXIS * 640).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Tendrils", "cytoplasm": ("Bee", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Poppy", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},

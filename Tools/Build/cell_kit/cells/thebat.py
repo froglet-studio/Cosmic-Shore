@@ -17,7 +17,7 @@ KEY = "thebat"
 SEED = 157
 NAME = "Lights Out"
 DESCRIPTION = "A great bat hangs asleep with its wings wrapped round the core. Slip in where the wings nearly meet, circle the light behind the thin skin, and leave under the scalloped hem."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living bat that came home at dawn and shut the light away so that the colony could sleep",
     "today": "creatures keep no hours: the cell is the same all day",

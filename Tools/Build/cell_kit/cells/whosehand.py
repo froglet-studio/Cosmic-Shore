@@ -204,7 +204,7 @@ SHOTS = {
     "last": by(24, 60, 270, 0, 90),
     "office": look(Y * 760 - W.unit(way(0.02) - Y * (way(0.02) @ Y)) * 460, Y * 560, 88, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Pawprints", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

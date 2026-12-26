@@ -184,7 +184,7 @@ SHOTS = {
     "through": eye(C[-1] + W.unit(C[-1] - C[-2]) * 150, C[-3], 96, W.unit(C[-1])),
     "spines": eye(C[8] + W.unit(C[8]) * (R[8] + 190) + AXIS * -120, C[6], 86),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Swirl", "cytoplasm": ("Ring", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Trumpet", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},

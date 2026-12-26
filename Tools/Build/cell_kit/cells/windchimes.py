@@ -142,7 +142,7 @@ SHOTS = {
     "above": {"pos": P(430, 990, 330).tolist(), "target": P(-30, 330, 0).tolist(), "fov": 108},
     "between": {"pos": P(-560, -330, -760).tolist(), "target": P(0, 30, 0).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Score", "cytoplasm": ("Leaf", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FallFern", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

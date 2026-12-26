@@ -15,7 +15,7 @@ KEY = "dolphins"
 SEED = 389
 NAME = "Clean Over"
 DESCRIPTION = "A dolphin has jumped the core, with her calf beside her and a third one following. Fly the same leap, out of the splash they came from, along her back past the fin, and down with her to the flat water on the other side."
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Splash", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Elder"}
 ORIGIN = {
     "maker": "three living dolphins, and nobody making them do it",
     "today": "everything in a cell moves in order to eat or not to be eaten",

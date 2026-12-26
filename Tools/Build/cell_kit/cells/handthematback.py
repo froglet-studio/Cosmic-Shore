@@ -198,7 +198,7 @@ SHOTS = {
     "bottom": look(slide(0.999) * 1.05 + Y * 210 - frame(0.999)[1] * 180, slide(0.999) + frame(0.999)[1] * 260, 94, Y),
     "above": look(Y * 1130 + X * 260, Y * 200, 92, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Samara", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Roots", "cytoplasm": ("Samara", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

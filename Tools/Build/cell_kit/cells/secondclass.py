@@ -237,7 +237,7 @@ SHOTS = {
     "heap": eye(-UP * 470 + X * 160, -UP * 1000 + Z * 260, Z, 120),
     "falling": eye(X * 60 - Z * 480 + UP * 420, -Z * 1000 + X * 100 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Leaf", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Clockwork", "cytoplasm": ("Key", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
