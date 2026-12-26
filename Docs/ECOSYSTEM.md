@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards** (2026-12-25), three cells:
+
+- **Nothing Has Happened for an Hour and It Is Very Exciting**: A village cricket match on a round striped green, with the bowler, the batsman and the fielders standing very far apart, and everybody else asleep in deckchairs round the rope. There is a pavilion with a clock, a scoreboard, a village with a church behind, and one big purple cloud coming
+- **It Is Not How Far, It Is How Straight**: A field with hills all round it where somebody in a skirt has just thrown a whole tree, shown at each point as it turns over in the air. Around that are a hammer going round, a stone, a dancer over two swords, thirty pipers in a block, and a crowd with umbrellas
+- **You Have to Do the Red Ones Backwards**: A river that winds down round the whole world from the top to the bottom, with striped poles hanging over it on wires in pairs, and small boats trying to get between them. Mothers with towels are running along the banks
+
 **The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending** (2026-12-25), three cells:
 
 - **The Shop at the Top Has Run Out of Tea**: A steep mountain in the dark with a path of steps winding round it to a little temple and a bell, with an orange lantern every few steps and people climbing all the way up. The sun is just coming up on one side, and on the other side the shadow of the mountain is a perfect purple triangle

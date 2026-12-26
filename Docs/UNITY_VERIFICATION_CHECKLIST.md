@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Has Happened for an Hour and It Is Very Exciting**: Run in with the bowler, follow the ball down to the bat, go round over the sleepers and then up into the rain under the cloud
+2. **It Is Not How Far, It Is How Straight**: Follow the tree over and over through the air, go round with the hammer, and come back along the rows of pipers
+3. **You Have to Do the Red Ones Backwards**: Start at the top and go down the river between every pair of poles, over the boats, all the way to the bottom
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending". Never run in Unity. Toy Box, Cell Selector.
