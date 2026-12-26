@@ -231,7 +231,7 @@ namespace CosmicShore.UI
         /// <summary>A box that clips the picture inside it (for <see cref="ShowCover"/>); returns the picture.</summary>
         public static Image CoverBox(RectTransform box)
         {
-            box.gameObject.AddComponent<RectMask2D>();
+            box.gameObject.AddComponent<KitRectMask2D>();
             var pic = Node("Picture", box);
             var img = pic.gameObject.AddComponent<Image>();
             img.raycastTarget = false;

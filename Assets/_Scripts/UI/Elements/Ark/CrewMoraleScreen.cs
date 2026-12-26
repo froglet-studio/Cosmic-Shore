@@ -281,7 +281,7 @@ namespace CosmicShore.UI
             var p = _screen.Panel;
             float w = VoyagePickScreen.PanelWidth, tw = w - 2f * Pad;
             var picture = At("Scene", p, 0f, 0f, w, SceneHeight);
-            picture.gameObject.AddComponent<RectMask2D>();
+            picture.gameObject.AddComponent<KitRectMask2D>();
             _scene = At("Render", picture, 0f, 0f, w, SceneHeight).gameObject.AddComponent<RawImage>();
             _scene.raycastTarget = false;
             _portrait = VoyageKit.CoverBox(At("Portrait", picture, 0f, 0f, w, SceneHeight));

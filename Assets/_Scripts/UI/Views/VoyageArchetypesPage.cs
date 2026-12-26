@@ -124,7 +124,7 @@ namespace CosmicShore.UI
             for (int i = 0; i < Thumbs; i++)
             {
                 var box = At("Thumb" + i, c.Root, 16f + i * (ThumbWidth + 8f), 124f, ThumbWidth, ThumbHeight);
-                box.gameObject.AddComponent<RectMask2D>();
+                box.gameObject.AddComponent<KitRectMask2D>();
                 view.Thumbs.Add((box, VoyageSeats.HullBox(box), box.gameObject.AddComponent<CanvasGroup>()));
             }
             view.More = _screen.Text(c.Root, "More", 16f + Thumbs * (ThumbWidth + 8f), 138f, 40f, 20f, 13f, _kit.Sub);
@@ -155,7 +155,7 @@ namespace CosmicShore.UI
             for (int i = 0; i < PrimaryShown; i++)
             {
                 var box = At("Vessel" + i, _primaryRow, i * (PrimaryWidth + 14f), 0f, PrimaryWidth, PrimaryHeight);
-                box.gameObject.AddComponent<RectMask2D>();
+                box.gameObject.AddComponent<KitRectMask2D>();
                 var hull = VoyageSeats.HullBox(box);
                 var group = box.gameObject.AddComponent<CanvasGroup>();
                 var name = _screen.Text(_primaryRow, "Name" + i, i * (PrimaryWidth + 14f), PrimaryHeight + 6f, PrimaryWidth, 22f, 16f, _kit.Light);

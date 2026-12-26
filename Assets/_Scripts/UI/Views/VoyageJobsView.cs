@@ -818,7 +818,7 @@ namespace CosmicShore.UI
             var le = host.AddComponent<LayoutElement>();
             le.preferredHeight = height;
             le.minHeight = height;
-            host.AddComponent<RectMask2D>();
+            host.AddComponent<KitRectMask2D>();
             return rt;
         }
 
@@ -836,7 +836,7 @@ namespace CosmicShore.UI
             rt.pivot = edge ? new Vector2(0.5f, 0f) : new Vector2(0.5f, 0.5f);
             rt.offsetMin = edge ? Vector2.zero : new Vector2(0f, edgeHeight + edgeGap);
             rt.offsetMax = edge ? new Vector2(0f, edgeHeight) : Vector2.zero;
-            host.AddComponent<RectMask2D>();
+            host.AddComponent<KitRectMask2D>();
             return rt;
         }
 

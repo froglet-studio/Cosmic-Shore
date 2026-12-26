@@ -140,7 +140,7 @@ namespace CosmicShore.UI
             rt.pivot = column.pivot;
             rt.anchoredPosition = column.anchoredPosition;
             rt.sizeDelta = column.sizeDelta;
-            go.AddComponent<RectMask2D>();
+            go.AddComponent<KitRectMask2D>();
             var card = go.AddComponent<VoyageOpenCard>();
             card._root = rt;
             card._font = font;

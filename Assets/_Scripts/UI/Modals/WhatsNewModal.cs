@@ -219,7 +219,7 @@ namespace CosmicShore.UI
             // The picture, its foot fading into the window.
             var hero = VoyageKit.Node("Picture", win);
             VoyageKit.At(hero, x, 44f, w, HeroH);
-            var mask = hero.gameObject.AddComponent<RectMask2D>();
+            var mask = hero.gameObject.AddComponent<KitRectMask2D>();
             mask.softness = new Vector2Int(0, 120);
             var sea = VoyageKit.Node("Sea", hero);
             VoyageKit.Stretch(sea);

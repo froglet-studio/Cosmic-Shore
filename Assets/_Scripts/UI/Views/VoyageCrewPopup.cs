@@ -119,7 +119,7 @@ namespace CosmicShore.UI
         {
             // Six tiles show at once (the board's six columns); a larger crew scrolls sideways.
             _strip = At("Crew", Pad, StripY, Width - 2f * Pad, StripHeight, c);
-            _strip.gameObject.AddComponent<RectMask2D>();
+            _strip.gameObject.AddComponent<KitRectMask2D>();
             var hit = VoyageKit.Block(_strip, VoyageKit.Clear, hit: true);
             hit.raycastTarget = true;
             var scroll = _strip.gameObject.AddComponent<ScrollRect>();
@@ -223,7 +223,7 @@ namespace CosmicShore.UI
             // The place: the pilot's scene (the Ark for the escort), 620 x 330, inside a faint line.
             var picture = At("Place", Pad, JobY, PictureWidth, JobHeight, c);
             VoyageKit.Block(picture, VoyageKit.Fade(_kit.Popup, 0.6f));
-            picture.gameObject.AddComponent<RectMask2D>();
+            picture.gameObject.AddComponent<KitRectMask2D>();
             _picture = VoyageKit.CoverBox(At("Picture", 0f, 0f, PictureWidth, JobHeight, picture));
             var sceneRt = At("Scene", 0f, 0f, PictureWidth, JobHeight, picture);
             _scene = sceneRt.gameObject.AddComponent<RawImage>();
