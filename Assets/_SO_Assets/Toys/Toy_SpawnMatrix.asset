@@ -2613,6 +2613,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 41376b82553d36a1af07211288f61177, type: 2}
     - {fileID: 11400000, guid: 1acac8d66a35f9e2ee36836aa4e30318, type: 2}
     - {fileID: 11400000, guid: 38697a4cee593af5869227ca24de4fbd, type: 2}
+  - Name: Balistoides
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0eb33a1d88c7899e3c451a6796ee8e3a, type: 2}
+    - {fileID: 11400000, guid: 2ba861240d5a7f4411ea2985da3b1aa5, type: 2}
+    - {fileID: 11400000, guid: 91305b9951aac53a1f8e820f694ca45b, type: 2}
+    - {fileID: 11400000, guid: ba00e3e1c2eb72a3b9a5396f08af8f61, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4573,6 +4579,8 @@ MonoBehaviour:
     Description: "A Kentrosaurus: plates in front, spikes behind, and a tail that knows where you are."
   - Species: Cucumaria
     Description: "A sea apple: ten trees for a mouth, licked clean one at a time, and four rows of feet that hold on to nothing."
+  - Species: Balistoides
+    Description: "A clown triggerfish: half of it is spots, the other half was not told, and its first spine is up and locked."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
