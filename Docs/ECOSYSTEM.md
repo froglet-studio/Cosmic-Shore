@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot** (2026-12-25), three cells:
+
+- **Not Running, Walking Quickly**: A race for waiters, right round the world, down a street of cafes. Each one has a tray with a full glass and a bottle on it, held up in one hand. Running is not allowed, and neither is the other hand.
+- **They Put the Thumb on His Nose**: A park by a lake, with the first full size dinosaurs that anybody ever made. They had only a few bones to go by, so he stands on all fours, and the spare spike went on the end of his nose. There is a dinner party going on inside him.
+- **Nobody Has Asked the Parrot**: Nine logs tied together with rope, with a hut and a sail, somewhere in the middle of the biggest ocean. The biggest fish there is has come up underneath, to have a look. The parrot is at the top of the mast.
+
 **It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It** (2026-12-25), three cells:
 
 - **It Did Not Even Slow Down**: A mail train going through a small station at full speed with the net out, and thirty people inside it sorting letters on the way.

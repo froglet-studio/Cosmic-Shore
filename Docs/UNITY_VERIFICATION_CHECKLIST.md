@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Not Running, Walking Quickly, They Put the Thumb on His Nose, Nobody Has Asked the Parrot". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Not Running, Walking Quickly**: Fly down the street at the height of the trays, against the race, and see if you can get to the back of it without spilling anybody.
+2. **They Put the Thumb on His Nose**: Go in under his tail, between his legs, and up over the ladder to the table along his back. Then go round the lake and meet the other ones they weren't sure about.
+3. **Nobody Has Asked the Parrot**: Come in over the swell towards the face on the sail, then go down past the edge of the logs and swim under the raft beside the shark.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It". Never run in Unity. Toy Box, Cell Selector.
