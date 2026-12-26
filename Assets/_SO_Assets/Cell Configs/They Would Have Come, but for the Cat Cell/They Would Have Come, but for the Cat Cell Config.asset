@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Have Come, but for the Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Have Come, but for the Cat
+  Description: The rats had eaten the barley. Nobody said that they had not. So a man went out to the barns with a paper, and read it to them, in a loud voice, and told them to be in court on the Tuesday. On the Tuesday there were no rats. The judge was going to find them guilty. But they had been given a lawyer, a young one, it was his first big case, and he stood up. He said that his clients lived in a great many different villages, and that one man shouting in one barn was not enough. So it was read out in all of the churches. They still did not come. He said that some of them were very old, and some were very small, and that it was a long way, and they were getting ready. The judge gave them more time. They did not come. Then he said this. He said that if you order somebody to come to court then you have to see that they can get there safely, or they need not. And had anybody seen what was sitting in the road. He said, will the people of this town promise, and pay for it if they are wrong, that not one of their cats will touch my clients on the way here, or on the way back. The people of the town talked about it for a bit. They could not promise. He was famous after that. The core is the cat. It has not done anything. It is only sitting here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1786a5d038fa205c71cd36104a7bdae4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12df5cafb199815ecd25437b97897c0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 144809200
+    RestlessExitVolume: 144806000
+    FrenzyEnterVolume: 144946600
+    FrenzyExitVolume: 144937000

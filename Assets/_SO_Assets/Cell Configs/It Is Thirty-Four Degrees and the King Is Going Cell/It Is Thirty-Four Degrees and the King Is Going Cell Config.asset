@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Thirty-Four Degrees and the King Is Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Thirty-Four Degrees and the King Is Going
+  Description: It always starts with the ears. There are forty famous people in here, and they were all very like, and that was on Monday. The opera singer has been holding the same note since 1962, and now it is running down her front. The pirate has got two hooks. That is not a hook, that is his other hand. The man who went to the moon is looking at his boots, because that is where his chin is. The night watchman has got one fan. He goes round and gives them each a minute. He knows that he ought to start with the queens, but he goes to the cook first, because nobody ever comes to see the cook. The ropes are up, and the little cards are out, and it is quite hard to say who they are about. Two gentlemen on the end have been shaking hands for sixty years and now they can not stop. The core is the king. His crown is over one ear, and then it was over the other, and he has never once let go of his expression. He is not melting. He is leaning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5ca4ae1185fbdafedce4dbaea7e3aa1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87a993eedcb84127a72b4693d8390c74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 110701200
+    RestlessExitVolume: 110698000
+    FrenzyEnterVolume: 110767600
+    FrenzyExitVolume: 110758000

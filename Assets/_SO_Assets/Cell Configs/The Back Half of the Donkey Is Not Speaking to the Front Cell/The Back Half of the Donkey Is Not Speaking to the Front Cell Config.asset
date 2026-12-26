@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Back Half of the Donkey Is Not Speaking to the Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Back Half of the Donkey Is Not Speaking to the Front
+  Description: It has gone very well so far. One of the kings has been sick, but he did it in the gold. There are nine angels, because nine people's mothers rang up. All of the shepherds have got a tea towel on, and one of the tea towels has got a recipe on it for scones, and he has been reading it out. The sheep are the little ones. They were told to sit still and be sheep, and one of them has laid an egg. The innkeeper has only the one line. He is supposed to say that there is no room. But he looked at her, and it was his best friend, and he said, yes, come in, there is plenty. So now nobody knows what happens. The teacher is behind the curtain with the book, and she is whispering it, louder and louder. There are a hundred and forty mothers and fathers on very small chairs. The core is the star. It is cardboard. It has got silver paper on it, and it is on a string, and it is a boy called Leonard with his arms and legs out. He has not got a line. He has just seen his gran. He has been told that whatever he does he is not to wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8494bfed11ea8a82dbfc1d9c75acb4fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45e727e5099b6b2a6b29168e9f0b5008, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 102565200
+    RestlessExitVolume: 102562000
+    FrenzyEnterVolume: 102617600
+    FrenzyExitVolume: 102608000

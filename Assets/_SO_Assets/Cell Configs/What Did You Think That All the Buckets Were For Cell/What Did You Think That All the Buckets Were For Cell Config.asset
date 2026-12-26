@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Did You Think That All the Buckets Were For Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Did You Think That All the Buckets Were For
+  Description: One night in August they saw a falling star, and they took it as a yes. So they started to dig. There were ten or twelve of them, and one of them sold insurance. They had a hammer and a pick and some buckets, and they dug in the side of the hill, in fours, all night, and played loud music so that the people next door would not hear. Not one of them had ever built anything. They did it for sixteen years. They told nobody. They did not ask if they could, because the answer would have been no. Then somebody fell out with somebody, and one morning there were three policemen at the door and a man from the court, and they said, show us this temple or we will blow up the hill. So a man opened a very small door, and they went along a passage, and they went in. There is a hall of water and a hall of mirrors and a hall of the earth. There are eight pillars covered in gold. There is a ceiling of coloured glass that is one of the biggest in the world, and every bit of it was carried down past the sofa. The policemen did not say anything for a while. One of them was crying. The man from the court went upstairs to use the telephone, and asked how you go about keeping it. The core is the ceiling, and all of the bits that were left over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5190e97425853d85aa856b5873d051d6, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 791f4c7c6b6376db88a0a7b09884bd5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a970379a7ad55cabed6cdad69b326ea6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 170377200
+    RestlessExitVolume: 170374000
+    FrenzyEnterVolume: 170443600
+    FrenzyExitVolume: 170434000

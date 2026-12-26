@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Him, but It Is Very Like Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Him, but It Is Very Like
+  Description: They did it without any mortar. You put down a ring of stones, and then you put a ring on it that is a little bit smaller, and you keep on for thirty-three rings, and you hope, and at the top there is a gap as big as a hat, and you put the last one in, and you go outside and you put a hill on it. It has been here for three thousand years, and it has not moved. If you stand in the middle and you stamp then it stamps back. There was a gold flower on every stone. There were four hundred. They have all been picked except for the high ones. There is a chariot. There is a helmet made out of the teeth of forty boars. There are jars with an octopus on that goes the whole of the way round and shakes hands with itself. Shepherds kept sheep in here for a bit. The sheep did not like the echo. The core is his face. They took a sheet of gold, and they laid it on him, and they tapped it with a small hammer until it was him, and they shut his eyes. A man came and dug it up and sent a telegram to a king. He said that he had looked at the face of the one from the poem. It is not that one. It is somebody three hundred years earlier, with the same ears. He has never said so. He read the poem, and he thought that he came out of it rather well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3ab9eaca3625b299131de58a9d89408, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74c19c647488bdde325f8d9db0c47b83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bf58dd7b0433335d4fd76df613a7cbe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 26500
+    FrenzyExit: 25900
+    RestlessEnterVolume: 416566200
+    RestlessExitVolume: 416563000
+    FrenzyEnterVolume: 416618600
+    FrenzyExitVolume: 416609000

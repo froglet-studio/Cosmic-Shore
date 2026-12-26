@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: To Whoever Finds This, Hello from Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: To Whoever Finds This, Hello from Everybody
+  Description: There was a bit of room left on it. So somebody said that they ought to put a letter in, and they had six weeks to do it, and it had to be from everybody. They made a record out of gold. It has got hello on it in fifty-five languages. One of them says, have you eaten yet. It has got a whale, and rain, and somebody laughing, and a train, and a kiss, and the kiss took ages, because it kept on not sounding like one. It has got a very old tune on a flute, and Bach, and a man with a guitar who was poor and blind and had nowhere to sleep, and now he is the furthest away of anybody. It has got an hour of a woman who was thinking, with wires on her head. She was meant to think about history, and she did, and then at the end she thought about somebody she had just that week decided to marry. There is a needle in the box, and a drawing of how to do it. It will be forty thousand years before it is near anything. They knew that nobody would find it. They did not leave it off for that. The core is where it was posted from.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 54b62c7343e68f4cf1f4c183ed230525, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74d250b1c0930ea9c5080e68a937e731, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ecbddbe55b4ab66c6fc0d9695b06896b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 28529200
+    RestlessExitVolume: 28526000
+    FrenzyEnterVolume: 28599600
+    FrenzyExitVolume: 28590000

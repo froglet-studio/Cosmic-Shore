@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would You Pass the Salt, Please, Over His Tail Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would You Pass the Salt, Please, Over His Tail
+  Description: There were some bones, and a man called Waterhouse Hawkins said that he would show everybody what they had looked like. He used thirty tons of clay, and six hundred bricks, and a hundred feet of iron hoop. Nobody knew. They had found some teeth, and a bone like a spike, and they thought that it must have gone on its nose. So he put it on the nose. Then he sent out the invitations. They were written on the wing of a pterodactyl. Twenty-one gentlemen came, in the snow, and they climbed up a little ladder, and there was a table inside the dinosaur, with a white cloth on, and they had dinner in it. There were seven courses. There was mock turtle soup, and there was a pigeon pie. The most important one sat in the head, because he was the one with the brains. They got very jolly. They made up a song about how the jolly old beast was not deceased, and they roared it, so loudly, all of them together, that people in the park thought that it was a herd. Later on somebody found a whole one. It was not a spike for its nose. It was its thumb. The core is the dinosaur. It has twenty-one gentlemen in it and it does not mind. It would like somebody to look at its hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70f607629e88628aa288c7c2b54c22a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c32145c96fb2cc6f3eadb02d8225f90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 115046200
+    RestlessExitVolume: 115043000
+    FrenzyEnterVolume: 115149600
+    FrenzyExitVolume: 115140000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You May Come Out When You Have Chosen Somebody Cell Config
+  m_EditorClassIdentifier:
+  CellName: You May Come Out When You Have Chosen Somebody
+  Description: There were eighteen of them, in red hats, and they had come to choose a pope. It ought to have taken about a week. After a year and a half people in the town began to notice how much they were eating. So the people locked the door. The eighteen old men did not seem to mind. So then they were only given bread and water, through a hole. They still could not agree. Nine of them could not stand the other nine. Then somebody said, as a joke, they think, that it would be easier for the Holy Ghost to get in if there was not so much roof, and everybody looked at each other, and went and got ladders. They took off every tile. It rained. You can still see the holes in the floor where the old men put their tents up, indoors, and they wrote letters home from there, and put at the top, from the palace with no roof on. One of them was let out, because he was ill, and one of them only said that he was. It took two years and nine months. In the end they picked somebody who was not there. He was not even a priest, and he was in Syria, and nobody had asked him. The first thing that he did was to make a rule about locking the door. The core is the one who is winning. He is wet, and he is very happy to wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d248d1b44c9bb92d8370775afe7a128b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f3a4a21c09f0e7e2a7f1d070f9cbff1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 107946200
+    RestlessExitVolume: 107943000
+    FrenzyEnterVolume: 108083600
+    FrenzyExitVolume: 108074000

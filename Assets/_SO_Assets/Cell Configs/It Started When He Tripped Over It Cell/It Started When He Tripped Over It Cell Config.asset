@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Started When He Tripped Over It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Started When He Tripped Over It
+  Description: He had a very long round. It was twenty miles, on foot, every day, and you have to think about something, so he thought about a palace. He was forty-three. One day he tripped over a stone and he nearly went right down the hill. He looked at it to see what it was that had done that to him, and it was such an odd shape, and so beautiful, that he put it in his pocket. The next day he went back and there were more. After that he took a basket, and after that he took a wheelbarrow. He did it at night, with a candle on his hat. He had never built anything. He had never been anywhere. He had only read the postcards. So it has got a temple out of one of them and a mosque out of another one, and there is a Swiss chalet, and three giants, who are holding up nothing much, and a deer, and an octopus, and there is a stair that goes up and has a look and comes down again. His wife said that people were laughing. He said yes. It took him ten thousand days, and thirty-three years. He wrote it on the wall, so that nobody would have to ask. There is a place in it for the wheelbarrow. It has got its own room, and a poem. The core is the stone that he tripped over. It is on a stand by itself. He never did say sorry to it, but he says good morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12a3dd47e5cf4dda97625a2bc088687f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02ab58d54837b894cdccf9b0c064ebb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d26b416d22f48fd955dec360fb37fe7a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14200
+    RestlessExit: 14000
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 147141200
+    RestlessExitVolume: 147138000
+    FrenzyEnterVolume: 147205600
+    FrenzyExitVolume: 147196000

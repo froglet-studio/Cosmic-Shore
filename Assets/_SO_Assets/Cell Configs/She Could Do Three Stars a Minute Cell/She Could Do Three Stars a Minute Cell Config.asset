@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Could Do Three Stars a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Could Do Three Stars a Minute
+  Description: The telescope took photographs, all night, every night that there was no cloud, and each one was a sheet of glass, and it had hundreds of stars on it. Each star had been spread out, by a prism, into a small grey smudge with lines across. Somebody had to look at them. The professor had some young men for that, and he shouted at them that his cook could do it better. So he asked his cook. She was very good indeed. She found ten exploding stars and the shape of a horse's head. Then he got some more ladies in, at twenty-five cents an hour, with a magnifying glass each. One of them could not hear much, and she could do three stars in a minute. She did not measure them. She just looked, and said a letter, and her friend wrote it down, and she was nearly always right. She did a quarter of a million. It had been A, B, C to begin with, but she put them in order of how hot they were, and so they came out as O, B, A, F, G, K, M, and it is still like that, all over the world, and people who are learning it say, Oh, be a fine girl, kiss me. One of the others found out how to measure how far away everything is. That was in her lunch hour, more or less. The core is a star, spread out so that you can read it. It is a G. So is ours.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c7ce786a24404022262f7d2b15cac1e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf8a88bbd9a4ecba968bc1b303c7a58c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03de7199a3714d6e6945b96d7155c911, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 148619200
+    RestlessExitVolume: 148616000
+    FrenzyEnterVolume: 148671600
+    FrenzyExitVolume: 148662000

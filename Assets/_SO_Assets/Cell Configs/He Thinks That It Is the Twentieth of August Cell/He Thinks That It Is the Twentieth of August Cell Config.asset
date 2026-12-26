@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks That It Is the Twentieth of August Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks That It Is the Twentieth of August
+  Description: He was twenty-three, and he was supposed to be looking at a glacier. He thought that he would stay for a fortnight. Then he had a better idea. He gave his watch to a friend, at the top of the hole, and he said, do not tell me what time it is, whatever I say. And he went down, and they pulled up the ladder. He had a tent, and a camp bed, and a little lamp, and a telephone with a wire that went all the way up. When he woke up he rang them and said good morning. They never said a word about it. They wrote down the time and it was ten o'clock at night. It was just below freezing and it dripped. His feet were always wet. He read a book, and he had one record, and he thought about things, and he talked to a spider. When he wanted to know how long two minutes was, he counted up to a hundred and twenty, out loud, and it took him five. Then one day they rang him up, and they said that it was finished. He said, it cannot be, it is only the twentieth of August. He had been saving up his cheese. It was the fourteenth of September. He had lost twenty-five days, and nobody could tell him where they were. He had gone to bed and got up quite properly the whole time, once every day, and he had never known. The core is his tent. The light is on. He has just said good morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 12db21bdfb0103b212a5ec39683529f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbc1db3e2fcd39a875c5dd64cce01b94, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 119499200
+    RestlessExitVolume: 119496000
+    FrenzyEnterVolume: 119558600
+    FrenzyExitVolume: 119549000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Moon Has Asked for Five Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Moon Has Asked for Five Minutes
+  Description: He was a magician, and he had a theatre. One day the handle on his camera stuck, in the street, for about a minute, and he unstuck it, and went on. When he looked at the film a bus turned into a hearse. He sat very still for some time. After that he sold his shoes. He built a house all made of glass, for the light, at the end of the vegetables, and he painted everything in it grey, because colours came out wrong, grey trees, grey cakes, grey ladies. He did the trap doors himself. He was in it himself, he was the professor, and the king, and the devil, and quite often he was seven people at the same table, all with the same nose. This is the biggest one that he ever did. It is about some astronomers who go to the moon in a shell. They get there. It gets the moon in the eye. That took all morning. The moon is a man called Monsieur something with plaster on his face, and they put him in a chair on rails, and pushed the chair at the camera, because the camera would not move. Then they stopped the handle. Then they stuck the rocket on. The core is the moon. He has been told that he can blink when it is over. Everybody in the world has seen this picture. He was paid a franc, and his lunch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26594d596f2979597b01e62767a9631f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 352372cbf34e93769b08dbb7e8b928b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 77717200
+    RestlessExitVolume: 77714000
+    FrenzyEnterVolume: 77783600
+    FrenzyExitVolume: 77774000

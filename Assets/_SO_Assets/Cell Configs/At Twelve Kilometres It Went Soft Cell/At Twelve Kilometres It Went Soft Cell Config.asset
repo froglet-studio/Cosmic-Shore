@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: At Twelve Kilometres It Went Soft Cell Config
+  m_EditorClassIdentifier:
+  CellName: At Twelve Kilometres It Went Soft
+  Description: They were not looking for anything. That was the good thing about it. Other people had been to the Moon, so they thought that they would go the other way. They began on a Sunday in May, with a drill as long as a street, and the hole was only as wide as a dinner plate. It took them nineteen years. They went down through all of the kinds of rock that they knew about, and out of the bottom of those. Everybody had said that after four miles there would be a different sort of rock, and there was not. It was the same rock, all broken up, and it was full of hot water that had nowhere to go. They found some very small fossils, four miles down, two billion years old, not even squashed. The mud came up fizzing. Then at twelve kilometres it was a hundred and eighty degrees, and the rock stopped being like rock and was more like toffee, and whenever they pulled the drill out the hole began to shut behind it. So that was that. A story went about that they had let down a microphone and heard people shouting. They had not. They did listen, and it goes tick. There is a lid on it now, a rusty one, with twelve bolts, and you could step over it and not notice. The core is the end of the drill. It is still a third of the way to the next thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2b038a6faaa70e618224c73be78fc583, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64c357a177c312dc00a40f29e9fff5b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 745492a45efa72d109d466663b1b432a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 163612200
+    RestlessExitVolume: 163609000
+    FrenzyEnterVolume: 163748600
+    FrenzyExitVolume: 163739000

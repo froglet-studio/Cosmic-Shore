@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Clothes Go Up and the Men Go Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Clothes Go Up and the Men Go Down
+  Description: There are no cupboards. You get a chain, and it goes up over a wheel in the roof and comes down again, and it has a hook on it and a number. You hang up everything that you came in, and you pull, and it all goes up to where it is warm, and there it stays until you come back. So there are four hundred men up there with nobody in them. When there is a draught they all turn round to look. You can tell who is down the hole by looking up. 212 is a wedding suit. He got the day wrong. 90 is somebody who hangs up a very good hat and nothing else, and nobody likes to ask. 88 has been up there since 1961. It only wants somebody to pull the chain, and there have been four new managers, and every one of them has been shown it, and every one of them has gone home and had a think. The tabby had her kittens in the pocket of 31. He came home in a towel for six weeks. The core is the soap. It came on a cart. It was square to begin with. It does the backs of six hundred men a day, and it was pale green, and by a quarter past two you would not know it. Everybody has to do the back of the man in front, and then turn round. Two of them have not spoken since a football match in 1974, and they do each other's backs beautifully.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 348d6dcdfbb8e7c305448bb0b0f02dc0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eaf1006af61209a9befd229d53ef3e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 192342200
+    RestlessExitVolume: 192339000
+    FrenzyEnterVolume: 192439600
+    FrenzyExitVolume: 192430000

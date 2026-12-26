@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Sent the Bell to Siberia Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Sent the Bell to Siberia
+  Description: Something had happened to the prince, he was eight, and somebody ran up the tower and rang the bell. It was a very good bell. Everybody came. They were so angry about it that a lot of things got broken, and some people. When the soldiers had finished with the town they went up the tower as well. They threw the bell down in front of the church. They gave it twelve lashes. They took out its tongue. They cut one of its ears off, that is the loop on the top that you hang it by, because that was what they did to people. Then they sent it to Siberia for ever. The town had to pull it. There was no road, for a lot of it. It took them a year, and it weighs as much as four horses. When they got there the man at the gate had a book, and he had to write down everybody who came in, and what for. He looked at it for a bit. He wrote it down. It was the first one in the book. It was there for three hundred years, and it got a small tower, and it rang the hours, they said that it did not sound sorry. In the end the town asked if it could come home, and it did, on a steam boat, with flowers on, and the whole town was on the bank, and when they rang it nobody could say anything. The core is the bell. It would do it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01c12ea44cae38b35f14f99c67644251, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 360f948740a881a40f4260a26b553ffe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 94042200
+    RestlessExitVolume: 94039000
+    FrenzyEnterVolume: 94101600
+    FrenzyExitVolume: 94092000

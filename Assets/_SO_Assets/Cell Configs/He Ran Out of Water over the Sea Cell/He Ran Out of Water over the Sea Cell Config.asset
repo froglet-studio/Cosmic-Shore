@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Ran Out of Water over the Sea Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Ran Out of Water over the Sea
+  Description: It has wings as wide as an airliner has, and it weighs about as much as a big dog. It is made of tubes, and foam, and piano wire, and the sort of film that you wrap round a sandwich. It has not got an engine. It has got him. There was a prize for anybody who could get across the Channel by pedalling. He was good on a bicycle. They told him two hours. They gave him water for two hours. It took nearly three. The wind got up. It was in his face. The radio stopped, so he had to nod for yes and shake his head for no, and there were people in the boats doing the same thing back. The film all steamed up, inside. He could not see how high he was. It was sometimes six inches. After two hours the water had gone, and he had a cramp in one leg, and then he got one in the other one, and he made the sign that they had agreed for, I am giving up. So a boat came in under him with a rod to hook on. He had to go up a bit to let them. And up there, it was calmer. So he shook his head. He pedalled it for another fifty minutes. He says that he was only doing the next one. He came down on the beach and he could not get out, he had forgotten how to stop his legs. The core is him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63e2b57e6aed1905b359693e688d2739, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74785668e0c22abc0ea4da45d64c6f83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 64947200
+    RestlessExitVolume: 64944000
+    FrenzyEnterVolume: 65005600
+    FrenzyExitVolume: 64996000

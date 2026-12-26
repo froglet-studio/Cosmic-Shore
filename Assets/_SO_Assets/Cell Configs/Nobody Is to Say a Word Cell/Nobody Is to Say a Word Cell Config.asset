@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Say a Word Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Say a Word
+  Description: It is one piece of stone. It is as tall as eight giraffes, and it came from Egypt, and it had been standing round the back for fifteen hundred years. The pope wanted it at the front. They asked everybody how you would move a thing like that, and five hundred people came with ideas, and one of them had brought a model made of lead. So they gave it to him. He had seventy-five horses, and forty big wheels, and a trumpet that meant pull, and a bell that meant stop. He was so worried that he kept some horses saddled at the gate, for running away on. And because nobody would be able to hear the bell, there was a rule. Nobody watching is to say one word. They had put up a gallows, so that people would remember it. It got half way. It was leaning up there on its ropes, and it stopped, and the ropes had begun to smoke. There were thousands of people, and not a sound. And then a sailor, who knew about ropes, shouted, Water on the ropes. So they threw water on them, and they went tight, and up it went. That is what people say. They say that he was not hanged, he was given a job, for ever, bringing the palm leaves. It may not be true. The core is the brass ball off the top. Everyone knew that it had Julius Caesar in it. They opened it, and it had some dust in, and a bit of rust.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd295ad806583dfa0aa5f7658d6ab2a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 714d881121f5f205811d559eccd27610, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 122737200
+    RestlessExitVolume: 122734000
+    FrenzyEnterVolume: 122874600
+    FrenzyExitVolume: 122865000

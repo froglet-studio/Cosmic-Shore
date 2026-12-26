@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Ever Seen the Back of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Ever Seen the Back of It
+  Description: It only ever shows you the one side. It always has. It was very polite about it, but it had never once turned round, and people had been wondering for about two hundred thousand years. Somebody had said that it might be flat. So they threw a camera round it. It took twenty-nine pictures, on real film, and then it washed them itself, in a little bath, in space, and hung them up to dry. Then it held them up to a light and it read them out, one line at a time, over the radio, from three hundred thousand miles away, like somebody reading a knitting pattern down the telephone. They told all of the ships in the Black Sea to turn off their radios. Everybody is in the hut. Nobody has sat down. There is a needle, and it goes across, and it goes back, and there is a bit more. It is quite different from the front. It has hardly got any seas on at all. They had thought of some names already, on the way up, just in case. The cat has gone to sleep on the warm bit. The core is the picture. It has got about as far down as here. In a minute they will know something that nobody in the whole world has ever known, and one of them has gone outside, to have a look at the front, and tell it that they know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b6153d6e57e9bbdd91b23a46f443c9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f69bda28bb581ab9d04ed0b657ac23d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 175603200
+    RestlessExitVolume: 175600000
+    FrenzyEnterVolume: 175672600
+    FrenzyExitVolume: 175663000

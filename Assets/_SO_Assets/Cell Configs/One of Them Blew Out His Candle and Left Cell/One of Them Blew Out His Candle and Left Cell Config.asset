@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Blew Out His Candle and Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Blew Out His Candle and Left
+  Description: The prince liked it here. It was only meant to be for the summer. He had built it in the middle of nowhere, with a hundred and twenty-six rooms, and he had a theatre, and another one for puppets, and an orchestra, and he did not see why anybody would want to go home. It was November. They had not seen their wives since May, there was not room for wives, he had said so. So they went to the man who wrote the music, and asked him if he could have a word. He did not have a word. He wrote something. It goes along like all of the others until you think that it has finished, and then there is a slow bit. The first oboe plays a few notes by himself, and stops, and leans over, and blows out his candle, and picks up his oboe, and goes. Then the second horn. Then the bassoon. The prince sat there. One after another they tiptoed off, and it got darker, and thinner, and he could hear their shoes on the stairs. At the end there were two violins, very quiet, with two candles, and one of them was the man who wrote it. Then there were none. The prince stood up. He said, well, if they are all going then we had better go too. The coaches were at the door in the morning. The core is the last violin. It has about nine notes left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3738ac307736c50db0cd565e1b10b2a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cff685fa6d9e0bbab555f70f87eba5ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 91278200
+    RestlessExitVolume: 91275000
+    FrenzyEnterVolume: 91348600
+    FrenzyExitVolume: 91339000

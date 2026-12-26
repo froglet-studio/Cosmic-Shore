@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said That They Would Rather Not Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said That They Would Rather Not Look
+  Description: He taught sums. He had heard about a toy that somebody was selling in Holland, a tube with some glass in it, and he had made a better one, and he put it out of the window. He looked at the moon, and it was not smooth. It had mountains on it, with the sun just catching the tops. He looked at the milk, all the way across the sky, and it was stars. Then he looked at Jupiter. There were three little stars next to it, in a row. The next night they were on the other side. He thought, that is funny. Then there were two. Then there were four. He drew it every night, on the back of a letter. They were going round it. They were not going round us at all, they had never even heard of us. So he ran and got everybody. There were some professors, and he said, look, just put your eye there. One of them said that he did not need to look, because it could not be so. One of them said that it would give him a headache. Later on that one died, and Galileo said that he hoped he had seen them on his way past. In the end they told him that he had to say he was wrong, and he was an old man, and he said it. They all went on going round. The core is Jupiter. It is quite big. It has got more than ninety of them now, and nobody has asked it anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89d988e09a40b02de761f99151c04e71, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9636b393d967cc29141ef9dcabff70a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c3e7a58e4bcf1656af51b08c27c7fa6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 107838200
+    RestlessExitVolume: 107835000
+    FrenzyEnterVolume: 107908600
+    FrenzyExitVolume: 107899000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said Not to Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said Not to Stop
+  Description: She had eight rooms to begin with. She had a great deal of money, more than she could ever spend, and she did not have anybody to talk to, so she hired sixteen carpenters and she told them to begin. She did not have a plan. She drew it on a tablecloth or on the back of an envelope, and in the morning she gave it to the man in charge. They worked in the day and they worked in the night, and at Christmas, and they did not stop for years and years. If a room was in the way they built round it. If it was wrong they did not take it down, they put another one on top. There are a hundred and sixty rooms now, and forty-seven fireplaces, and one shower. There is a staircase that goes up seven steps and then down eleven. There is one that goes up to the ceiling, and stops. There is a door on the second floor that opens on to nothing, and a window in the floor. She was paying them twice what anybody else did, and she was always very nice. People said that she was frightened of ghosts. But she had a bad knee, and the steps are all two inches high, and I think that she just liked the noise. The core is the first eight rooms. They are still in there somewhere, and nobody has seen the kitchen since April.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7944d6c91e0351f1cced16dbc88c9f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c04e3b3539809b486ce6104d06e406e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 165448200
+    RestlessExitVolume: 165445000
+    FrenzyEnterVolume: 165508600
+    FrenzyExitVolume: 165499000

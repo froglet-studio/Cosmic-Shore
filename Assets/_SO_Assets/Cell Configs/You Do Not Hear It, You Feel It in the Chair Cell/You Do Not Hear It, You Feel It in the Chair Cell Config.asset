@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Not Hear It, You Feel It in the Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Not Hear It, You Feel It in the Chair
+  Description: The biggest fiddle that anybody had made was the double bass, and a man in Paris who made fiddles thought that it could be bigger. So he made one that is twice as tall as he was. It has got three strings, as thick as a finger. Nobody can reach the top of it. So he put on seven pedals and seven levers, and you stand on a box and pull and push, and up above you seven steel fingers come down on the strings. It takes one to do that and it is a good idea to have another one for the bow. He made three. It goes down so low that at the bottom you can not say that it is a note. You do not hear it. You feel it in the chair, and then in your front teeth, and all of the glasses on the piano start going round. A man who wrote music for four hundred people at once came to see it, and he said that every city should have one. No city did, it would not go through the door. There are only a few of them now, and people write something for it now and again, and then it all goes quiet, and the player gets up on the box. The core is inside, in the dark, where the sound is. In the woods outside of Paris there was an elephant, in a small zoo, and at about ten past nine it put its head up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6172e298c9bdf11e3397f839dd3171be, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c1c9c45bddb8fb6b1c44e4e106e859a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74844afecd99fbb462c5d25c5944d021, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 130894200
+    RestlessExitVolume: 130891000
+    FrenzyEnterVolume: 130960600
+    FrenzyExitVolume: 130951000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Only Do It When You Had Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Only Do It When You Had Gone
+  Description: She was sixteen, and the day before the wedding she said that she would rather not. So he went a long way away. He was five feet tall and he weighed about as much as a big dog, and he began to cut up the ground. It is all old coral there. He cut a block as heavy as a lorry and stood it on its end. Then he did another one. He did that for twenty-eight years, and he did it all on his own, with a lantern, and if anybody came to watch he stopped and sat down and waited for them to go home. There is a gate that weighs nine tons, and you can push it open with one finger. There is a table in the shape of a heart. There is a bed, and a bath, and a small chair for a child, and a telescope made out of stone, and the Moon, and Saturn. When he did not like his neighbours he put the whole thing on a truck and moved it ten miles. Some boys once hid and watched, and they said that the stones went up like balloons. People asked him how he did it. He said that it was not difficult if you knew how. He had it all ready, every day, in case she came. Somebody did ask her, in the end, and she said that she was not interested. The core is the last one. He is just putting it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c555536bbdfc0d5aabc106df615cf95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5b48d1ac0a14802f07411f642c1c43c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 139269200
+    RestlessExitVolume: 139266000
+    FrenzyEnterVolume: 139339600
+    FrenzyExitVolume: 139330000

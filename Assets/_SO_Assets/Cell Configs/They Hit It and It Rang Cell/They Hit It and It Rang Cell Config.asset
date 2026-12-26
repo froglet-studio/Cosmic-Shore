@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Hit It and It Rang Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Hit It and It Rang
+  Description: It was only so that they could see what would happen. They had finished with that bit of the rocket, and they pointed it at the moon, and let go. They had left a little box there to listen. They thought that it would go thud. It went bong. It went on going bong for an hour. A man in Houston took his headphones off and looked at them. It is because it is so dry, they say, and there is nothing in there to soak it up, and nobody has ever said that it is hollow. Well, he was asleep. He has got the whole place to himself and he likes it quiet. All the hills are inside out in here. There was a bit of a bump, and a leg came through the ceiling, and then it began. He has got a finger in each ear. He thinks that it has nearly stopped. He has thought so four times. The core is the Man in the Moon. He would like it written down that he has never thrown anything at them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 13f3a4bca9fb8a3f124a29e64f4dc606, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1080ace75397554abe1d86377f38b85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f7c9d4684297f91d903e35a4d1042df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 199556200
+    RestlessExitVolume: 199553000
+    FrenzyEnterVolume: 199693600
+    FrenzyExitVolume: 199684000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked for One That Had Gone Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked for One That Had Gone Off
+  Description: They had found the stuff by accident, on a dish by a window, and it could make people better. The trouble was that it made about as much in a year as you could get on a spoon. They gave it to a policeman, and it worked, and then they had not got any more. So they grew it in everything that they could think of. They grew it in baths. They grew it in milk churns, and biscuit tins, and six hundred bedpans, which are just the right shape. They wrote to the army and said, wherever you go, please send us some dirt. It came from all over the world in little bags. And there was a woman at the laboratory called Mary, and every morning she went round the shops and she asked for the worst one that they had. The greengrocer thought that it was a very sad story. They called her Mouldy Mary, and I do not think that she minded. One day there was a melon. It had a sort of a golden fur on it, and it smelt all right. They cut off the furry bit, and they ate the rest. The core is that melon. It made two hundred times as much as the one on the dish. Nearly all of the medicine in the whole world has come from that one furry bit. If you have ever had the pink one, off a spoon, then you have had some of the melon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b27d6fd21cd3cc36a0540bfeabaa5f5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b690888016369283d7633fd4319236d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 114146200
+    RestlessExitVolume: 114143000
+    FrenzyEnterVolume: 114222600
+    FrenzyExitVolume: 114213000

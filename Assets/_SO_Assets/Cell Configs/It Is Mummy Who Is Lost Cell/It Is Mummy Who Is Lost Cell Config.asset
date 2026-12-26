@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mummy Who Is Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mummy Who Is Lost
+  Description: You come in by the gloves. After that there is no way of telling. There is a floor that is only hats. There is a floor with forty beds on it, all made, and a man asleep in one, and nobody likes to say. The stairs go up by themselves, and the other stairs go down by themselves, and a lady has been standing on one of them since lunch with a lamp, trying to get to Refunds. There is a brass band. There is a smell of scent and wet coat. There is a voice in the ceiling. Would the mother of a small boy in a red hat please come to the front desk. The core is the small boy. He is four. He has had a biscuit, and a go in the lift, and a policeman's helmet on, and he is being very patient with everybody. They keep on asking him if he is lost. He is not lost. He is here. He has been here the whole time. He was by the gloves, and he was holding her hand, and he looked round, and it was the hand of a dummy. It is Mummy who is lost. He hopes that somebody is looking after her. She does not like the dark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb9b525af0a7ad3271d06d2991f4cf4e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b810e502026b906ede0c68762c264d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 231492200
+    RestlessExitVolume: 231489000
+    FrenzyEnterVolume: 231558600
+    FrenzyExitVolume: 231549000

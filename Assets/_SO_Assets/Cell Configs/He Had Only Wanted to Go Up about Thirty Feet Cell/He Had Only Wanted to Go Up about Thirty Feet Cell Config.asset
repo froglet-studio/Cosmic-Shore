@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Wanted to Go Up about Thirty Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Wanted to Go Up about Thirty Feet
+  Description: He drove a lorry. He had always wanted to fly, and his eyes were not good enough. So he bought a chair, for the garden, a nice one with arms, and forty-two weather balloons, and tied it all to the bumper of the car. He took sandwiches, and something to drink, and a camera, and an air gun, because the plan was to float about over the back fence for an hour or two and have his lunch, and then shoot one or two of the balloons and come down. When they cut the rope he went up like a lift. He did not stop at thirty feet. He stopped at sixteen thousand. He did not like to shoot anything after that, in case it tipped. So he sat there, and it was very cold, and very quiet. He forgot about the camera. A pilot coming in to land told the tower that he had just gone past a man in a chair, and there was a bit of a silence. In the end he did shoot some, and then he dropped the gun, and he came down very slowly over somebody's garden, and got caught in the wires, and put the lights out all over that part of town. A policeman was waiting. Somebody asked him why he had done it. He said, well, a man can't just sit there. The core is the biggest balloon. He was right about the sandwiches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13b08388902cfe792484bfaaf5115574, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59e0ded6d9bdf1396a5ed0dffb6ed170, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 28900
+    FrenzyExit: 28300
+    RestlessEnterVolume: 70697200
+    RestlessExitVolume: 70694000
+    FrenzyEnterVolume: 70756600
+    FrenzyExitVolume: 70747000

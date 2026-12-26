@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is There Room for One More Behind Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is There Room for One More Behind Here
+  Description: From the front it is a hunt. There is a lion, and a castle, and a ship, and nine ladies took eleven years over it. This is the back. It is all knots. The lion is the wrong way round and he has got a long green thread coming out of his ear that goes all the way to the ship. Somebody ran out of red. Lord Pettifer came in here at six, because he wished to hear what the King would say about him. There was somebody here already. He was a spy. He moved up. Then there was a boy who had broken a vase, and a man who was not supposed to be in this castle at all, and a cook, who has only come in for a sit down. They are all standing flat against the wall with their feet turned out. You can see the shoes from the front, in a row. The King has been looking at them for some time. He has not said anything about Lord Pettifer. He would like to see how many it holds. The core is Lord Pettifer. He says ssh. He would like you to breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1bdc177acdbed8415624f605a81a0e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f44a88891ca891c36078ab97ea3bc6b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 26700
+    FrenzyExit: 26100
+    RestlessEnterVolume: 111767200
+    RestlessExitVolume: 111764000
+    FrenzyEnterVolume: 111820600
+    FrenzyExitVolume: 111811000

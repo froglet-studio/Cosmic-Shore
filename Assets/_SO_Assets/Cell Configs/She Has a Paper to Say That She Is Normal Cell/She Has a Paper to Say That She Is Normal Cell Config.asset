@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has a Paper to Say That She Is Normal Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has a Paper to Say That She Is Normal
+  Description: Everybody knew that a witch weighed nothing. She had to, or how would the broom get off the ground. So if somebody did not like you, they said that you looked light. In most towns they had a man with a pair of scales, and he had his thumb on it, and you paid him, or your neighbour did. In Oudewater they had a weigh house for the cheese. It was a big one. It was a very good pair of scales, and people came from all over for it, because the man there did not have a thumb. And someone thought of that. They walked for weeks, some of them, from Germany, and from Hungary. They took off their shoes. They stood on it, in a long shirt, with their hair down, and he put the iron weights on the other side, one at a time, and he looked at the pointer, and he said how much it was. Then he looked at them, and he said, well, that is what I would have thought. And a clerk wrote it down, on a paper with a stamp on. It said that this person weighs the right amount for their size. You could take it home, and show it to people. In all of the years that they did it, not one person was too light. You can still have it done. The core is the weigh master. He is only doing the cheese, and then he will be with you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7ea078379fa211a7c8f98fb86a65bc9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49646074834385afe967d1ca13315086, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 146247200
+    RestlessExitVolume: 146244000
+    FrenzyEnterVolume: 146384600
+    FrenzyExitVolume: 146375000
