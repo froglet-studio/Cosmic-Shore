@@ -265,7 +265,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Cutlery", "cytoplasm": ("Leaf", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Windings", "membrane": "Cutlery", "cytoplasm": ("Leaf", "clumps"), "sky": "Nave"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

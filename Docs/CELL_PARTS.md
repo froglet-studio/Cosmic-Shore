@@ -225,7 +225,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Wheat | ears of wheat with awns | lean as gusts go over | fields, birds, grass |
 | Geckos | geckos climbing, toes spread | still | lizards, warm forests, caves |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
