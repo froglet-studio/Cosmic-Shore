@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Looked Bigger on the Map, It Is a Black One with a Basket, Full Ones Up, Empty Ones Down** (2026-12-25), three cells:
+
+- **It Looked Bigger on the Map**: A big ship with a flat deck, on a rough sea, and an aeroplane coming in to land on it with its hook down. There are four wires across the deck to catch, more aeroplanes parked with their wings folded, people in coloured shirts waving, a tower at the side, and six smaller ships round the world
+- **It Is a Black One with a Basket**: Hundreds of bicycles parked in rings, some of them on a second floor, round a station clock, with one person in the middle holding up a key. Some have a bush growing in them. A station with two trains is on the far side
+- **Full Ones Up, Empty Ones Down**: A village street with two lines of people passing buckets, blue full ones going up from the river and orange empty ones coming back. At the top of the street the roof of the bakery is on fire, with the baker on it holding a wet sack, and a bell is ringing in the tower
+
 **From Down There It Is Just Walking, It Is Only Till the Next Lake, As if You Were Pushing a Cloud** (2026-12-25), three cells:
 
 - **From Down There It Is Just Walking**: A field seen from above, with about two hundred people carrying trombones, tubas, drums and clarinets, standing where they make a picture of a ship. Orange players are the hull and mast, purple ones the cabin and funnel, blue ones the sea and the smoke, and they all have wide flat hats. There are two stands of people, a leader up a ladder, and round the back an anchor already marked out for the next picture
