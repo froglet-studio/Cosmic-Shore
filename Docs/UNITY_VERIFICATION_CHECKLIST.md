@@ -6346,6 +6346,53 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: You Will Never Need a Fifth and 41 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **You Will Never Need a Fifth**: Come in by the hole that is not coloured yet. Can you find two countries the same colour side by side?
+2. **It Was Right, They Just Never Built It**: Stand in the middle of the stacks, then find the handle.
+3. **He Knows Where the Goats Are**: Fly round all three doors. Which one has the car behind it, and would you change?
+4. **One Square at a Time**: Follow the tape to the little machine. What is on the square that it is looking at?
+5. **That Is My Birthday as Well**: Follow the gold string from one end to the other. Who are they?
+6. **He Has Nearly Caught It**: Start with the biggest runner and follow the track in. Does he catch it?
+7. **She Dropped the Lot and Counted**: Fly along the floor. Is it mostly the needles over a gap, or the ones that missed?
+8. **Anything but Itself**: Go in through the wheels and find the one that sends you back.
+9. **There Is Always a Bit That Sticks Up**: Fly over the hair until you find the bit that sticks up.
+10. **Two Is Fine**: Pick a sun and follow its road. Then find the house with three shadows.
+11. **She Went Through It or She Went Past It**: Fly along the wires. Which rings do they go through?
+12. **All He Had Was a Stick**: Find the well with the sun in the bottom, then the stick with a shadow.
+13. **He Did Not Seem to Mind**: Look underneath him. What is he sitting on?
+14. **It Is Only Holding On by One Corner**: Fly under the tooth. What is pushing it?
+15. **You Each Get Your Own One**: Follow the light in at the front of the drop and out again.
+16. **He Has Gone Out Without His Towel**: Find the crown. Then find what he forgot.
+17. **It All Used to Be One Piece**: Find two coasts that would fit.
+18. **It Was a Spoon When I Gave It to You**: Fly from the handle down to the part that is not a spoon any more.
+19. **He Meant to Do That**: Follow the cat down. When are his feet underneath him?
+20. **He Has Not Noticed Yet**: Fly up to him. Is he falling or floating?
+21. **It Is Feeling Its Way Down**: Fly down with the lightning. What is reaching up for it?
+22. **Every Bit of It Has Got All of It**: Fly to a broken piece. What can you see in it?
+23. **The One in Front Knows the Way**: Follow the one in front. Who is that?
+24. **In Case It Comes in Handy**: Go across the bridge with what is being handed over.
+25. **It Was Not the Pigeons**: Fly into the horn. Can you find the pigeons?
+26. **That Was One of a Set**: Fly round the rim of the glass. Where does it bend most?
+27. **It Is Not That They Do Not Like Us**: Sit on a currant. Which way are the others going?
+28. **It Only Says It If Nobody Else Does**: Follow the wire from the box to where it screws in.
+29. **Somebody Is Holding the Door Open**: Go down the pipe and through the narrow place.
+30. **Good Morning, Good Morning, Good Morning**: Go to where all six beams meet.
+31. **Six Is as Many as You Can Get Under a Finger**: Get down among the dots. Can you find a letter?
+32. **It Would Have Got There in Time**: Follow the message along the wire from the key to the clicker.
+33. **It Is Always Just Over There**: Fly towards the water. Is it still there?
+34. **Shouting Does Not Help**: Look at what the red light does, and then the violet.
+35. **He Looked at It for Three Months First**: Go in at the top of the stone. Where do you come out?
+36. **You Always Get a Mouthful**: Go up the tube and down the other side.
+37. **The Best Way to See Inside Two Watches**: Go to the middle, where they met, and follow one curl out.
+38. **It Only Stops for the Blue Ones**: Follow a blue one, then a red one. Which gets lost?
+39. **He Said That He Would Not Need a Hat**: Get in under a parasol. What is it keeping the sun off?
+40. **It Just Keeps On Coming**: Follow the thread down to where it is being made.
+41. **It Has Got a Slow Puncture**: Go to the edge and find a pair that has been split up.
+42. **You Can't Stir It Back**: Follow the milk round. Could you put it back?
+
 ## 🔴 Cell kit: Two Hundred Million of Us and One Door and 42 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
