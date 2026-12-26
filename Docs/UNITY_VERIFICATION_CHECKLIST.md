@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If It Holds Them It Will Hold You**: Fly in at one end, over the elephants, and under the pointed arches of both towers, then drop down below the road and between the boats.
+2. **Everybody Is Moving, Including the Church**: Start in front of the church, turn, and fly back down the whole line of houses, in between the wires, then round the hole that made them go.
+3. **The Horse Knows Where They Are**: Fly low over the waves, in front of the horses, then round behind them and into a net, and out again before it closes.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down". Never run in Unity. Toy Box, Cell Selector.

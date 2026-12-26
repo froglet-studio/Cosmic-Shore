@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are** (2026-12-25), three cells:
+
+- **If It Holds Them It Will Hold You**: A road hung on wires between two stone towers, high over a river, with twenty-one elephants walking across it to show everybody that it is safe.
+- **Everybody Is Moving, Including the Church**: A town that has been put on wheels and is going two miles down the road, church first, with the smoke still coming out of the chimneys.
+- **The Horse Knows Where They Are**: Shrimp fishers in yellow coats, each up on a great big horse, walking through the waves with a net behind.
+
 **They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down** (2026-12-25), three cells:
 
 - **They Are Waiting for It to Let Go**: A ship which was only meant to be there for the summer, held fast by the ice until it feels like letting go. The crew are playing football with goals made out of oars. The penguins have come to see what the noise is, and the dogs have houses made of snow.
