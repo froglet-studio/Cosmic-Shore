@@ -2283,6 +2283,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 741999e399fed20cee5b223482795e4f, type: 2}
     - {fileID: 11400000, guid: 3db1d42bf2e2fc7bf98a88bdeeac5eb9, type: 2}
     - {fileID: 11400000, guid: 9272497ba3ac0f5bf152edc7d0677437, type: 2}
+  - Name: Physeter
+    ElementConfigs:
+    - {fileID: 11400000, guid: 19272467f8609efa02cac4fa5010d7de, type: 2}
+    - {fileID: 11400000, guid: bbf41a340173df022ccba708a5495616, type: 2}
+    - {fileID: 11400000, guid: 51f5eb5777f339fdfab8218ee9aa977b, type: 2}
+    - {fileID: 11400000, guid: 54703cfdc368c6c4fb407db177eebbfd, type: 2}
+  - Name: Nemichthys
+    ElementConfigs:
+    - {fileID: 11400000, guid: 51ebd9e047e3dfb25a41986e309f0790, type: 2}
+    - {fileID: 11400000, guid: 9433825f101b57a4074569cab3f5ec52, type: 2}
+    - {fileID: 11400000, guid: ca89ababa3680746c83508c4bc2b9821, type: 2}
+    - {fileID: 11400000, guid: 94b1653244587592ed2e80f029e8f614, type: 2}
+  - Name: Myrmecobius
+    ElementConfigs:
+    - {fileID: 11400000, guid: 435f147bfbfa751ef33fd32878a1e2c3, type: 2}
+    - {fileID: 11400000, guid: f19c12a517e917939878496948331483, type: 2}
+    - {fileID: 11400000, guid: 3165ff583fad3fdde4f15c612d9d5994, type: 2}
+    - {fileID: 11400000, guid: a90d2a7920b0f3e33eed76db6607accc, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4133,6 +4151,12 @@ MonoBehaviour:
     Description: "The thresher shark: two notched tail blades, each longer than the rest of it. It stops, and the tail arrives."
   - Species: Argusianus
     Description: "The great argus: a plain bird that opens two fans of eye-spotted feathers and trails two long plumes."
+  - Species: Physeter
+    Description: "The sperm whale: a square block of a head, a thin toothed jaw down the middle of it, and a broad fluke. One third of it is forehead."
+  - Species: Nemichthys
+    Description: "The snipe eel: a thread with an enormous eye and a beak whose tips curl away from each other. It has never once closed."
+  - Species: Myrmecobius
+    Description: "The numbat: a pointed face, pale bars over the hind half only, and a tail like a bottle brush. It has an appointment."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
