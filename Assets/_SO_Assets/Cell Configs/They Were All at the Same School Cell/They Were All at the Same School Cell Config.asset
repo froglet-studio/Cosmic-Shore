@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All at the Same School Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All at the Same School
+  Description: Nobody has got any room, and nobody is making a fuss. They are lying head to tail, very neatly, in their best oil, the way they were put. The core is in the third place along. There was somebody there. Nobody has said anything about that either. Over the top the lid is going back, all in one curl, round and round the key, with a noise like a small saw, and there is a light coming in, and the shadow of a fork. Fly along between two of them, from a tail to a head and round. They used to do this in the sea, you know. There were nine million of them, all turning at once, and nobody ever bumped into anybody. It is not so different. Budge up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c9677505f47a21c0d00d2f8ec50e773, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44d59c4cd6e51f22d03f5f0683f58d58, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 27158200
+    RestlessExitVolume: 27155000
+    FrenzyEnterVolume: 27206600
+    FrenzyExitVolume: 27197000

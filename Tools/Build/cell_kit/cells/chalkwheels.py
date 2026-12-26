@@ -181,5 +181,5 @@ FLORA = [
     {"species": "Anemone", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Mass"), ("Salp", "Time"), ("Wisp", "Space"), ("Spore", "Charge"), ("Glasscud", "Time"))]
+    ("Krill", "Charge"), ("Trilobite", "Mass"), ("Scallop", "Space"), ("Ammon", "Time"))]
 HIVES = []
