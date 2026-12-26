@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Moth in the Bear Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Moth in the Bear
+  Description: Upstairs there are forty things in glass boxes. Down here there are four million. Nobody ever threw anything away. There is a giraffe that would not go through the door, so it is in two halves, and they are kept on different floors because of the look on its face. There are drawers of beetles, every one with a pin and a very small label. There are eggs. There is a whale, hanging up, with nothing on. There is a dodo that somebody made out of a swan and a lot of hope, and an extremely old sandwich that was on a shelf when they came to write the list, and so it is on the list. Everything has a label tied to its foot. The young man who does the labels has been told that he must on no account tie one to Mr Fairweather, who sits very still. The core is the bear. He was shot by an earl, and stuffed by somebody who had never seen a bear but who had once been told about one. He has been very brave about it. Something has been tickling since about Easter. He would give anything to be able to scratch his ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4fa064dfbbfd1f2f6fbfe052f21d433, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb88446de244663c170a8712014fbcdf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 67978200
+    RestlessExitVolume: 67975000
+    FrenzyEnterVolume: 68030600
+    FrenzyExitVolume: 68021000

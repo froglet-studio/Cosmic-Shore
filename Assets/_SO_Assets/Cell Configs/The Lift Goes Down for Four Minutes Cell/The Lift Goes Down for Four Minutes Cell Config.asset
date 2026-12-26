@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Lift Goes Down for Four Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Lift Goes Down for Four Minutes
+  Description: A hundred and twenty men get in and somebody pulls the gate across. Then the floor goes away. It is dark, and your ears go pop, and pop, and pop, and it goes on for long enough to think of all the things that you left on. That is only the first lift. At the bottom the rock is too hot to put your hand on. They have to pipe down ice, tons of it, all day, or everybody would be cooked. And what is it all for? It is for that. No, there. It is that line. It is about as thick as a pencil. It goes along the wall, up a bit, down a bit, for forty miles. It used to be a beach. Somebody drew that line three thousand million years ago, with a river, and there was not one living thing with an eye to look at it. So they go after it with drills, and they sing on the way, because the drum is slow to start and it is a long time to stand next to a person. The core is the drum. It has got three miles of rope on it. It has never once let go. It thinks about it, though, every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89d988e09a40b02de761f99151c04e71, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 611a4f536fda3018ff9fce350f524704, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6601d9ca2717132965bc3f8f6270158f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 290813200
+    RestlessExitVolume: 290810000
+    FrenzyEnterVolume: 290865600
+    FrenzyExitVolume: 290856000

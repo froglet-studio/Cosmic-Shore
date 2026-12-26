@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Pike in the Post Office Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Pike in the Post Office
+  Description: They needed the water in the city. So they built a wall across the end of the valley, and they gave everybody a new house up the road with a proper bath, and they shut the gate, and it came up over the cabbages. It took a year and a half. Mrs. Tuck stayed until it was in at the door. She had some stamps to count. It is all still down there. There is a bus stop with a timetable. There is a red telephone box with perch in it, and washing line posts, and an orchard with no leaves on, and the church, which has got its spire just under the top so that boats have to know. On a very still night, people say, you can hear the bell. That is not the bell. It is the post office door. It has got a little bell on it, for customers. The core is the pike. He came for the minnows and he has stopped on. He is as long as a bath and he has a look at everybody that comes in over the top of the counter. He has never actually refused anybody. But they have not got any parcels, and he does not see why they are in here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a9eace2f1b13d76c8a7417a9ae6f301, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad009ad0b6ef9b24276145a9e02f7a67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 89325200
+    RestlessExitVolume: 89322000
+    FrenzyEnterVolume: 89380600
+    FrenzyExitVolume: 89371000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: W Hav Run Out of That On Cell Config
+  m_EditorClassIdentifier:
+  CellName: W Hav Run Out of That On
+  Description: All of the letters are made of metal, and they are back to front, and they live in little trays. You get so that you can read like that. Mr. Potts can only read like that, and he has to have a mirror for the menu. It was going very well. Then the mayor did something with a goose. It has to go on the front, and it has to be big, and there are a great many of a certain letter in it. They have used all of them. They have looked on the floor, and down the side of the press, and in the boy. They have used a three the wrong way round. They have asked if it could have been a swan. The press goes up and down all night, like an iron horse that is trying to sit, and the wet sheets hang up on strings, and the cat has walked across the mayor. It is ten to four. The core is the last one. It was at the back of the tray. It has been in every single word that anybody ever shouted, and it is worn quite smooth, and it had thought that it would have a night off. They have all turned round, very slowly, and they are looking at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82b24a9b58d1b8c48d302126f58a656f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ad03c013814558115f289a573b1ba3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 118008200
+    RestlessExitVolume: 118005000
+    FrenzyEnterVolume: 118145600
+    FrenzyExitVolume: 118136000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Looked to See What Is in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Looked to See What Is in It
+  Description: They came on the milk lorry. There was a war on, and somebody said that you could not leave all that up on the walls with the windows shaking, and so they took it down in one night, and they left the frames where they had to, and they drove without any lights. It is very dry in a salt mine. It is always the same. There are eleven thousand paintings, in racks, a mile of them, and there is a man with a torch who says good night to the ones that he likes. There is a lady in a blue hat who follows him about with her eyes. There is a horse who does not. There is a very small one of an egg, and he thinks that it is the best thing that anybody has ever done. They play cards on a crate that has got the most famous person in the world in it. They have had a mouse. The core came last. It took nineteen men and a gun carriage. It is wrapped up in all the blankets from a hotel, with four hundred yards of rope round, and the label has got wet, and all it says now is, This Way Up. They have never liked to look. There is one toe sticking out. It is the size of a sheep. On Sundays somebody dusts it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ba7e6c3065449bef36dd664832b29e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc43b5e8edcb94a1190c822d584c5af9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 191368200
+    RestlessExitVolume: 191365000
+    FrenzyEnterVolume: 191505600
+    FrenzyExitVolume: 191496000

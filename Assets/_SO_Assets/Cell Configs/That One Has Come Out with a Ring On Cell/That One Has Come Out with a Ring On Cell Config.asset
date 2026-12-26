@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Has Come Out with a Ring On Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Has Come Out with a Ring On
+  Description: It is all done by hand. People do not think so, because they are so round, but that is only practice. You start with some dust. There is plenty of that. You roll it up, and you get it hot, and you hit it, and you turn it a bit, and you hit it again, and you go on like that for about four hundred million years. Dolores has the forge now, as her mother did. The stars are the easy part. You cut them out of a sheet, and hang them up by one corner until they are dry. A boy called Len does the moons. He sits on a bucket with a teaspoon. He was told one each, and he does as many as he likes. There was one last week that would not go round at all, and she let it go out as it was, and she has been a little bit sorry ever since. The core is Dolores. She has been hitting the big one since Tuesday, and she must have caught the edge of it, because it has come out with a ring on. She has got her head on one side. She did not mean to do it. She is going to say that she did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 54b62c7343e68f4cf1f4c183ed230525, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8fe8009835a275398fbcc612c4bce70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdf303ee9260cd9f25ffd51a5daf6c64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 94191200
+    RestlessExitVolume: 94188000
+    FrenzyEnterVolume: 94250600
+    FrenzyExitVolume: 94241000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Got On to Have a Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Got On to Have a Look
+  Description: There are sixty thousand of them. They were cut green, and they are hung up in the dark, and they are kept cold so that they do not think about anything until Tuesday. She was asleep in the third row. She is about as big as a dinner plate and she is extremely shy. She came down in the morning to see where the noise was from, and the noise was the sea. She has not said anything to anybody. She has been very careful. She only walks about at night, and she puts each foot down one at a time, and there are eight of them, so it takes a bit. Then the third engineer came in for a banana. They both screamed. He is on a chair. He has been on the chair since ten to four, and the captain is on the ladder, and the cook has brought a saucepan, but he has brought it from quite a long way back. The core is the spider. She would like to say sorry about the noise. She thinks that he may be frightened of something, and she is keeping a look out for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3065466305de361d0828a351d20b1173, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3df05335b5ef88cbfff815d290619f47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 115433200
+    RestlessExitVolume: 115430000
+    FrenzyEnterVolume: 115535600
+    FrenzyExitVolume: 115526000

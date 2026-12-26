@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Front Is Not Speaking to the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Front Is Not Speaking to the Back
+  Description: There is a throne. It is cardboard, and four kings have died on it. There is a ship's wheel, with no ship. There is a snowstorm in a sack, and it is mostly paper, with one button in it that has hit three Hamlets. There is a crocodile, eleven swords that bend, a roast chicken from 1951, and some knights, who are empty, and who are used for keeping umbrellas in. Mr. Abelard looks after them. He has got a book with all of it written down, and he has never lost a thing, apart from the skull. The horse is in the corner. It takes two people to do the horse. They have been the horse for nineteen years, Ronald in front, and Keith. At the matinee on Saturday Keith sneezed. Ronald has not said anything about it. He has not said anything at all. The core is the front of the horse. It has got a very big smile, but that is only painted on. The back of the horse is over there. It would like to say sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ecad648bc87331bfd1880d5c6c66f909, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 400335fce055dc26816fcf29176a5d24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 117735200
+    RestlessExitVolume: 117732000
+    FrenzyEnterVolume: 117801600
+    FrenzyExitVolume: 117792000

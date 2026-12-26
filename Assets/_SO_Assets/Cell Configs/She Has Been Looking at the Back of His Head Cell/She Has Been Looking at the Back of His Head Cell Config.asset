@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Looking at the Back of His Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Looking at the Back of His Head
+  Description: The man who built it did not care for pillars. He said they were dull. So he did people, six of them and then six more, and he put the roof on their heads, and he went home. That was two thousand and four hundred years ago. They are very good at it. You must not nod. You must not shrug. Everybody faces the front. Nobody has ever been introduced. The one on the end by the door has got a pigeon. The one next to her has worked out how many steps there are, by listening. But the fourth one from the left is behind a man with his arm up, and she has been looking at the back of his head for all of that time, and she has thought about it a good deal, and she has come to the conclusion that it is a very nice one. She does not know what the front is like. He has never turned round. If he turned round then we should all know about it. The core is her. Last Thursday there was a small earthquake, and he said oops. It was the first thing that he has ever said. She has gone over it many times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 609555b4cbc955a1a0bfb118ed9c3e18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a7ae4d9c748340e329c73fd89a59afa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 26500
+    FrenzyExit: 25900
+    RestlessEnterVolume: 134856200
+    RestlessExitVolume: 134853000
+    FrenzyEnterVolume: 134915600
+    FrenzyExitVolume: 134906000

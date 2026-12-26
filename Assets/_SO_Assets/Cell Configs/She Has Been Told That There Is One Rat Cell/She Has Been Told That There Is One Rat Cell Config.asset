@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Told That There Is One Rat Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Told That There Is One Rat
+  Description: It is round, and it is tin, and it goes up for eighty feet. When the rain comes on you can not hear yourself think. They let the barley out at the bottom, and then it all begins to move. It goes down in the middle, very slowly, round and round, like a bath, and anything that was lying on top goes with it. There is a spanner going round, and a boot. The farmer opened the little door in the roof on Sunday and put an owl in. He had been told that there was a rat. She thought that was reasonable. She had a look. She can hear a heart beat under a foot of snow, and so she sat on the ladder and shut her eyes and listened, to find out where it was. She opened them again. That was four days ago. She has not told him yet. The core is the owl. There is not one rat. She has counted as far as three hundred and twelve, and there is a choir. She is keeping her face very, very still.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7808e7cca9ba40dd393564b6eef78b83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45fb5c6fbdacb15ab9907e115cc9e0b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 96680200
+    RestlessExitVolume: 96677000
+    FrenzyEnterVolume: 96739600
+    FrenzyExitVolume: 96730000

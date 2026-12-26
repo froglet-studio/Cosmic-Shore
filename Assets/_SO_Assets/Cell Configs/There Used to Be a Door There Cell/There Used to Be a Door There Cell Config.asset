@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Used to Be a Door There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Used to Be a Door There
+  Description: He has walked down this passage every night for four hundred and ten years. He starts at the clock and he goes past the armour, and he turns left at the lady with the ruff, and he goes in at the door. In 1782 somebody bricked up the door. Nobody told him. It is not as if it makes a difference. He goes through it just the same, but he does get bits. There is a good deal of wall in him by now. And then they put in the stairs, so for some of the way he is only there from the knees up. On Fridays there is a party with a guide, who says that this is the coldest part of the castle, and everybody says ooh, and he says ooh as well, as he had not known that. A small girl at the back can see him. She has given him a mint. It has fallen through and he is very touched. The core is him. He is under his sheet. He has come out on this side with his arms up, and he was going to say boo, but it is only you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 13f3a4bca9fb8a3f124a29e64f4dc606, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68c57b66263c30095c4884ae4ae7dcbd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57aa306e4af48374c25b4bea1f28b2bd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 206653200
+    RestlessExitVolume: 206650000
+    FrenzyEnterVolume: 206729600
+    FrenzyExitVolume: 206720000

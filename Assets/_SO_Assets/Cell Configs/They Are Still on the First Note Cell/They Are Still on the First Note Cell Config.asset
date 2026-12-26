@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Still on the First Note Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Still on the First Note
+  Description: It is so low that you do not hear it start. You think that somebody has moved a cupboard. It is forty men in red blankets, sitting in rows with their eyes shut, and they are all singing one note, and it is the lowest one there is. They began on Thursday. Underneath it there are two horns, and each is as long as a bus, and the end of it has to rest on a small boy's shoulder. That is his job. He can feel it in his teeth, and in his socks. When you have been in here for an hour the butter lamps start to look as though they are nodding. The wheels go round. The masks on the wall have stopped being angry and they look as if they are trying to remember a name. Everybody in here is thinking about nothing, very hard, except one novice, who is thinking about dumplings. Then it got lower. They all opened one eye. It was not any of them. It was coming from the door. The core is the yak. He only came in to get out of the wind. He has been waiting all his life for somebody to sing one that he knew.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 027ed234cb78e141436fc5f87409f50c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08eb0593a33475bafc6c3297dddea89c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 28700
+    FrenzyExit: 28100
+    RestlessEnterVolume: 123719200
+    RestlessExitVolume: 123716000
+    FrenzyEnterVolume: 123772600
+    FrenzyExitVolume: 123763000
