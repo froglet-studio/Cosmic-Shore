@@ -651,6 +651,8 @@ named in at least one round):
     and filled between the tusks and past their tips; even then only one new judge of two named it.
   - **Draw what the judges wrongly guessed.** A wrong first guess from two strangers names an animal the wire already draws well. Kerygmachela, the telescope goldfish and the tiger flatworm all began as wrong guesses about other bodies, and two fresh judges each named all three at the first showing.
   - **Vertices are paid per limb, not per length.** Over budget, longer steps save almost nothing. Take limbs out (eleven flaps became eight), or list the second edge of a flap in SKIN to leave it bare in Charge. Webbing the flaps into one sheet is cheaper still, but the row of flaps is gone and so is the animal.
+  - **An animal whose name lives in its fins' softness does not survive the wire (2026-12-26).** A lungfish went through three rounds as a stonefly, a cockroach and a newt: four soft threads are legs. Spriggina, with an open crescent, a filled one and a feather body, was a trilobite each time bar one. Both dropped after three rounds. The stonefly the judges kept seeing was then drawn on purpose.
+  - **A gap down the middle of folded wings makes wing cases.** Web the wings to each other across the midline and the beetle goes away.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)
