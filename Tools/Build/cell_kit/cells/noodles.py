@@ -280,7 +280,7 @@ PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Spoon", "clumps"
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 6, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Ray", "Space", 4), ("Firefly", "Charge", 6), ("Dragonfly", "Time", 5), ("Beetle", "Mass", 4))]

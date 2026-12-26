@@ -192,22 +192,23 @@ def turn_note(w):
     return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
 
 
-STUNTED = 0.25                                # a plant that keeps less than this share of the prisms it has at full size
+STUNTED = 4                                   # a plant that has no more prisms than this when it stops
 
 
 def stunted(m):
     """Plants sized so small that they stop at a prism or two. PhyllotacticFlora will not lay a prism within 1.5 u of another
-    (Claim), and that 1.5 does not shrink with the plant: once a step is shorter, the next one is always refused."""
+    (Claim), and that 1.5 does not shrink with the plant: once a step is shorter, the next one is always refused. A small plant
+    that only ends up with fewer prisms than a large one is no fault: flown for 200 s, those had filled out."""
     out = []
     for f in m.FLORA:
         scale = f.get("scale", 1.0)
         if scale >= 1 or L.figure_table(f["species"]):
             continue
         count = lambda at: len(L.plant(f["species"], f["element"], scale=at).pos)
-        n, whole = count(scale), count(1.0)
-        if n < STUNTED * whole:
-            enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) >= 0.5 * whole)
-            out.append(f"{f['species']} {f['element']} at scale {scale} stops at {n} prisms of {whole}: give it {enough} or more")
+        n = count(scale)
+        if n <= STUNTED < count(1.0):
+            enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) > STUNTED)
+            out.append(f"{f['species']} {f['element']} at scale {scale} stops at {n} prisms: give it {enough} or more")
     return out
 
 

@@ -211,7 +211,7 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Stairwell", "membrane": "Clockwork", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.45},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "RockJasmine", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

@@ -261,7 +261,7 @@ PARTS = {"nucleus": "SeedHead", "membrane": "Ripples", "cytoplasm": ("Boat", "la
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
-    {"species": "GiantKelp", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Swallow", "Space", 5), ("Dragonfly", "Time", 4), ("Firefly", "Charge", 4), ("Ray", "Mass", 3))]

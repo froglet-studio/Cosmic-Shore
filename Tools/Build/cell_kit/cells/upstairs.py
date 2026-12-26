@@ -304,7 +304,7 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Basalt", "membrane": "Swirl", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "TubeWorm", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]
