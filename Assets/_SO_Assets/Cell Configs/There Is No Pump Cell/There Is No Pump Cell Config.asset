@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is No Pump Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is No Pump
+  Description: There is a leaf up there that would like a drink, and it is forty metres up, and there is no pump. Nobody is carrying anything. Every one of these pipes was somebody, and they stood end to end, and took out the walls between them, and then they died on purpose, and left the door open. The core is a drop on its way. It is hanging from the drop above, and that one is hanging from the next, and right at the top the sun takes one off the end, and the whole string moves up. Fly in at the bottom. This one is held open with rings, and that one with a spring, and the old ones have rows of little windows. The other way, in the soft pipes, there is sugar coming down. You can hear it on a hot day. It clicks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fd2bb17eebd6dcf91f4e03a945fb9ef9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca3a520c04f40eade699f25b8a2a5302, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 47408200
+    RestlessExitVolume: 47405000
+    FrenzyEnterVolume: 47455600
+    FrenzyExitVolume: 47446000

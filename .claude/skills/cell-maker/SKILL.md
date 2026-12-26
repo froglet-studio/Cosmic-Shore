@@ -567,6 +567,20 @@ Lessons from the pictures so far:
 - **An arch, repeated, is the cheapest strong road there is**: thirteen staples are 390 prisms and read from every side (`onestapleleft`).
 - **Clear the places the pictures are taken from.** Scattered things land in front of the camera: refuse any within 330 of a shot (`mindknuckles`).
 - **Twelve of one thing, all facing out from the core, read from every side** and leave wide lanes between (`holdinghands`). Use the corners of a twenty-sided solid, turned so that none points at the camera.
+- **A thing everybody has held reads from its outline alone.** The fire extinguisher (`pullthepin`), the stethoscope (`sorrycold`) and the clothes peg (`pegbag`) are known in one look, because each has one part that nothing else has: the squeezed handle, the two ear pieces, the coil. Draw that part first and largest.
+- **A pattern on the wall must not repeat the thing in front of it.** Turn the thing round before you change its colours: the clothes peg vanished behind its own sheet until the camera went to the other side.
+- **A disc is a rim of eight and a middle that does not touch them.** With the middle too wide, 44% of the paper circles (`littlecircles`) were taken away as overlaps, and they read as crosses.
+- **One path through bubbles or beads: make each one bigger than the last, and further from it.** The strings in `cheers` read as rising with nothing moving.
+- **A row of hoops is the best tunnel there is.** Sixty rings along an arch (`onitsown`) read from outside as one spring and from inside as a road, for 1,000 prisms.
+- **Put the clear thing beside the thing that it covers.** The contact lens (`wronglens`) hid the whole eye until it was moved off to one side, still on its way.
+- **From the forests: a closed slab turns into one flat block in the game** (cinnamon bark), so give it open cracks along its grain. A spiral reads only when each arm has one colour and its leaves point along the arm. A face, a pair of lips or a small person round the core reads better than any other flower.
+- **Search for the subject before drawing, all its words in one call**: `cell.py names zip zipper umbrella` takes 20 seconds. A finished zip was thrown away because Undone already is one.
+- **Choose a thing that goes round something.** A tuba, a hose, a hat, a puzzle cube and a turnstile (`ownseat`, `whoturneditoff`, `growintoit`, `peelthestickers`, `oneclick`) each worked on the first or second drawing, because the core sits where the thing already has a middle. A violin failed three times: it is long and thin, so it either wraps the core and stops looking like a violin, or lies beside it and is small.
+- **Take something out.** The whole puzzle cube was a shut box with no core in it. With five of its little cubes missing it became a place, and the first picture looks in at the hole.
+- **The brightest team goes to the part that carries the outline.** The mower's wheels were purple on a dark sky and vanished in the game; the same wheels in gold read at once.
+- **When one team is far too heavy, first move a whole part to the light team, then change thicknesses.** The castanets' floor went from teal to purple in one word; thinning alone had left them three times apart.
+- **Draw what a thing does to the air.** The theremin (`donottouchit`) is a rod and a box; its field lines, pressed in where the hand is, are the cell. The metronome (`youarerushing`) shows one rod in five places of its swing, four of them pale and thin.
+- **A rope is three strands laid round one another**, one of them pale (`headsorheels`, `rope`). A single rod with the same length reads as a pipe.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
