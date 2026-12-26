@@ -35427,6 +35427,20 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Six forests, Waiting for the Weather to He Has Not Been Back for Them (2026-12-26, `claude/forest-cells-93`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birdsnestfungus,lionsmanefungus,veiledlady,jellyear,parrotflower,breeches}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Waiting for the Weather: in over the lip, between the eggs, round the core, and out up the wall.
+- [ ] Has Never Been to a Barber: up under the fringe, between the teeth, round the core, and out through the parting.
+- [ ] Dressed by Six, Gone by Lunch: in through the net, round the core, and up under the hat.
+- [ ] It Heard That: in along the fold, round, and down to the middle.
+- [ ] Nobody Believed the Drawing: in under the wing, round the core, up the neck, and out over the beak.
+- [ ] He Has Not Been Back for Them: up the left leg, round the core, and down the right one.
+
 ## 🔴 Six forests, It Was So Cheerful in July to Would Anybody Like One (2026-12-26, `claude/forest-cells-92`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{snapdragonskull,hotlips,duckorchid,swaddledorchid,ballerinaorchid,slipperwort}.py`.
