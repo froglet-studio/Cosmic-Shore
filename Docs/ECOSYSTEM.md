@@ -15254,6 +15254,14 @@ And three about a face, a coat and a nose, each taken a good deal further than u
 
 They ask for a face whose colours come up brighter as a pilot comes nearer, for shelter that walks, with a space beneath it where the wind does not reach, and for one long blade that both feels for a heartbeat and does what happens next.
 
+And three about one part of an animal that has gone much further than the rest:
+
+- **One of Them Got Out of Hand**: a fiddler crab with the core between the fingers of its enormous claw, and the rest of it at the far end of the arm.
+- **Both Eyes on You**: a flounder lying flat under the core with a floor's worth of spots on its back, both eyes on one side and a fringe that ripples.
+- **It Took Me Twenty Minutes**: a frigatebird with its head back and its wings out, and the core inside its blown-up throat.
+
+They ask for a creature that is lopsided on purpose, for one that takes its colours up from the ground and is found only when it moves, and for something enormous that is kept folded away until the right week.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

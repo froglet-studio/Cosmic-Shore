@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 One of Them Got Out of Hand, Both Eyes on You and It Took Me Twenty Minutes (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One of Them Got Out of Hand**: fly in between the fingers, round the core, and down the arm to the crab. Do you see at once that the claw is his?
+2. **Both Eyes on You**: fly low over it from nose to tail. How long is it before you see the eyes?
+3. **It Took Me Twenty Minutes**: go in between the seams of the balloon and round the core. Is there room? Does the bird behind it read as a bird?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Rude to Stare, Room for One More Under Here and It Does Not Do Hedges (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
