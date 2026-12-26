@@ -175,6 +175,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "stethacanthus": ("a Stethacanthus", ["stethacanthus"], ["shark", "akmonistion"]),
  "upupa": ("a hoopoe", ["hoopoe"], ["cockatoo", "royal flycatcher", "jay", "kingfisher", "hummingbird"]),
  "nyctosaurus": ("a Nyctosaurus", ["nyctosaurus"], ["pteranodon", "pterosaur", "pterodactyl", "tupandactylus", "thalassodromeus"]),
+ "latimeria": ("a coelacanth", ["coelacanth", "latimeria"], ["lobe-finned", "lungfish", "fish", "grouper"]),
+ "parasaurolophus": ("a Parasaurolophus", ["parasaurolophus"], ["hadrosaur", "duck-billed", "lambeosaur", "corythosaurus", "dinosaur"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
