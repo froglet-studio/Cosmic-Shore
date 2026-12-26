@@ -33813,6 +33813,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, What Are You Looking At to There Was Only One on Monday (2026-12-26, `claude/forest-cells-91`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeyorchid,spiralaloe,waterhyacinth}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] What Are You Looking At: in under the brows, round the nose, and out past the tails.
+- [ ] Some of Them Go the Other Way: in along an arm, round and round, down to the core.
+- [ ] There Was Only One on Monday: over the leaves, between the balloons, round the core, and down through the roots.
+
 ## 🔴 Three forests, Is It Real to Better When Nobody Fusses (2026-12-26, `claude/forest-cells-90`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{anthurium,pistachio,hoya}.py`.
