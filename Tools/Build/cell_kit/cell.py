@@ -4,6 +4,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
 
     python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
     python3 Tools/Build/cell_kit/cell.py names mitosis divid chromosome   # only those that say one of these words anywhere, in full
+    python3 Tools/Build/cell_kit/cell.py near <key or file> ...   # the three cells most like yours, whatever words they use: run it on the opening, before you draw
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
@@ -57,6 +58,7 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import everywhere  # noqa: E402
 import subjects  # noqa: E402
 import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
@@ -562,62 +564,18 @@ def names(words=()):
     if words:
         print("looking for: " + ", ".join(words))
     wanted = re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + ")", re.I) if words else None
-    here = "Tools/Build/cell_kit/cells"
-
-    def out(*args):
-        r = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
-        return r.stdout
-
-    def show(ref, paths):
-        """One line a cell, read with a single git call: one call a file took minutes on a slow disk."""
-        got = subprocess.run(("git", "cat-file", "--batch"), cwd=REPO, input="".join(f"{ref}:{p}\n" for p in paths).encode(), capture_output=True).stdout
-        lines, at = [], 0
-        for path in paths:
-            end = got.index(b"\n", at)
-            head = got[at:end].split()
-            size = int(head[2]) if head[-1] != b"missing" else -1
-            line = line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else "")
-            if line:
-                lines.append(line)
-            at = end + 1 + (size + 1 if size >= 0 else 0)
-        return "\n".join(sorted(lines))
 
     def line_of(path, text):
-        name = re.search(r'(?m)^NAME = (["\'])(.+?)\1', text)
-        about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
-        about = " ".join(about.group(1).split()) if about else ""
+        name, about, told = everywhere.says(path, text)
         if wanted is None:
-            return f"  {name.group(2) if name else path:<22} {about[:150]}"
-        told = re.search(r'(?m)^DESCRIPTION = (["\'])(.+?)\1$', text)
-        whole = f"{name.group(2) if name else path:<22} {about} {told.group(2) if told else ''}"
+            return f"  {name:<22} {about[:150]}"
+        whole = f"{name:<22} {about} {told}"
         return f"  {whole}" if wanted.search(whole + " " + os.path.basename(path)) else ""
 
-    out("git", "fetch", "-q", "origin", "bleeding-edge")
-    trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
-    print(f"bleeding-edge, {len(trunk)} cells")
-    print(show("origin/bleeding-edge", trunk))
-    repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
-    pulls, page = [], 1
-    while True:                                             # a hundred to a page, and there have been more: the oldest were left out without a word
-        got = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100&page={page}", "--jq", '.[]|"\\(.number) \\(.title)"').splitlines()
-        pulls += [line.split(" ", 1) for line in got]
-        if len(got) < 100:
-            break
-        page += 1
-    print(f"and {len(pulls)} open pull requests")
-    if pulls:
-        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
-    told_of = set(trunk)                                    # one pull request is often built on another: a cell is told once, under the first that has it
-    for number, title in sorted(pulls, key=lambda pull: int(pull[0])):
-        ref = f"refs/cells/pr{number}"
-        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in told_of]
-        told_of.update(new)
-        found = show(ref, new) if new else ""
-        if found:
-            print(f"#{number} {title}")
-            print(found)
+    for where, told in everywhere.cells():
+        lines = sorted(filter(None, (line_of(path, text) for path, text in told)))
+        if lines or not where.startswith("#"):
+            print("\n".join([where] + lines))
     return 0
 
 
@@ -657,6 +615,8 @@ def main(argv):
         return list_waiting()
     if argv[:1] == ["names"]:
         return names(argv[1:])
+    if argv[:1] == ["near"] and len(argv) > 1:
+        return everywhere.near(argv[1:])
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "muddle":

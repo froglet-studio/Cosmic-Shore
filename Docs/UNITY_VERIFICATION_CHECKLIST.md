@@ -4549,6 +4549,31 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: Do Not Take Your Eye Off It and 19 more small worlds (waiting to be listed)
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **Do Not Take Your Eye Off It**: Fly the loop from the first pale one to the painted one. Is it clear that they are all one boomerang?
+2. **The First One Always Sticks**: Fly along the streets between the studs, then up to the waffle. Is there room between the towers?
+3. **Nobody Speak to Him Yet**: Come up from the water, past the core, and out through the fountain at the top. Can you find the way up?
+4. **Just One More Jump**: Fly under the mat, then out between two springs. Does it feel stretched?
+5. **To Me, To You**: Ride the rope over the top wheel and down to the coil. Do you see the piano?
+6. **Hold On to Something**: Go in behind the sail, round the core, and down to the boat. Does it feel windy?
+7. **Is It Cold in Here or Is It Me**: Go in at the gate and round between the wall and the core. Is it too dark in there?
+8. **One of You Is Not Pushing**: Fly round with the sailors between two bars, then down the hatch to the anchor. Can you spot the one who is standing up straight?
+9. **Somebody Get the Washing In**: Fly into a cup and out again, then under the vane. Do the wind lines get in the way?
+10. **Now Shut Your Eyes**: Fly along the straight wires through all three trees. Can you tell that the trees are flat?
+11. **And Nobody Saw It**: Come up through the net from below and out of the hoop. Does the net feel tight round the core?
+12. **Not in Your Good Shoes**: Run through a gap between the jets, then under the rainbow. Do the jets look like water?
+13. **He Was Nearly Gone**: Go round with the five animals, then look down into the cot. Which animals can you name?
+14. **Room Service for One**: Go in among the soft fingers and find the loop of blood inside one. Is it too crowded?
+15. **One Big Puff**: Fly in at the wide end of a sail and out at the middle. Is there room to turn?
+16. **Somebody Give It a Poke**: Follow the sparks out from one mouth of the coil. Do the three curls make it look as if it spins?
+17. **Take Your Feet Off the Pedals**: Fly in between the spokes and out again, then back to the bear in the basket. Does it feel fast?
+18. **He Is Quite Good, Actually**: Fly straight through the big drum, then along the edge of a cymbal. Can you see that the cymbal is bent into a wave?
+19. **You Only Get as Far as the G**: Follow the bright line from its start to the mitten at the end. Can you keep to it all the way?
+20. **If You Drop It You Have to Sing**: Fly up a rope of cheese to the bread, then find the fork with nothing on it. Is the pot too closed in?
+
 ## 🔴 Cell kit: He Does It in Stripes and 19 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.

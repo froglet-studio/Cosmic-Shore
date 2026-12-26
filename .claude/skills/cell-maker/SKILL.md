@@ -26,6 +26,12 @@ Several people make cells at once, and four were made twice in one day by lookin
 Run it again each time, just before the first line of a new cell: never read a saved copy. A black hole was drawn twice within half an hour from a copy
 an hour old. The later one is dropped, unless the two can be made plainly different (a gramophone became a record player: same core, no shared shape).
 
+**Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. A search by
+word misses a double whose text never names its subject. `near` compares what each cell says of itself, rare words counting for more: at 0.28 or over it is very likely the same
+subject, from 0.20 read that cell and look at its picture, and under that the subject is nearly always free. It found ten doubles that word searches had passed in one thread, and a brass orrery here that was drawn, flown and thrown away
+(Give or Take a Moon already is one). Its score is about words, not looks: a planet covered in small
+paper windmills (0.22) and one great windmill with the core for its pin are two places, and both stay.
+
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
@@ -581,6 +587,12 @@ Lessons from the pictures so far:
 - **When one team is far too heavy, first move a whole part to the light team, then change thicknesses.** The castanets' floor went from teal to purple in one word; thinning alone had left them three times apart.
 - **Draw what a thing does to the air.** The theremin (`donottouchit`) is a rod and a box; its field lines, pressed in where the hand is, are the cell. The metronome (`youarerushing`) shows one rod in five places of its swing, four of them pale and thin.
 - **A rope is three strands laid round one another**, one of them pale (`headsorheels`, `rope`). A single rod with the same length reads as a pipe.
+- **Let the core do something to the thing.** The best of its batch, the trampoline (`onemorejump`), is a flat mat until the core lands in it; the sail (`holdontosomething`) is a flat cloth until the core fills it. Draw the moment when the core pushes hardest.
+- **A path drawn in places needs few and big ones.** Eighteen small boomerangs were confetti; nine larger ones, eight pale and one painted (`itcomesback`), are one throw.
+- **A flat thing is a room when there are three of it.** One flat tree is a drawing; three standing behind one another with straight wires through them all (`standononeleg`) is a place to fly in, along the wires.
+- **A spinning thing is drawn by what it throws.** The arms look the same still or turning. Draw each drop or spark where a straight throw has taken it by now, from where the arm was when it left (`goodshoes`, `givitapoke`), and the curl comes out right by itself.
+- **Try the three teams the other way round before you redraw.** The placenta (`lunchisserved`) was a purple smudge; the same prisms with the tree in gold are a coral.
+- **Leave the way through open.** The drum kit (`nextdoorbangs`) has both skins off its big drum, so the first thing in view is a round gate with the core in it. A made thing with a hole in the middle needs nothing else to say where to fly.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
