@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Squares, All the Way to the Sky**: Go along the line beside the train, with the straw squares running up on both sides. Then turn across them to the edge, over the people who are still at it, and out among the dunes.
+2. **Could You Send Back the Dish**: Drop in over the rim and fly along between the two sides, under the ropes and over the baskets. Go down to the river, and climb from ledge to ledge back up into the light.
+3. **It All Goes Back in the River**: Circle the tower and take the slide down, behind the people on sledges. Go out through one of the gates between its two towers, and follow the blocks down to the hole in the river.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread". Never run in Unity. Toy Box, Cell Selector.

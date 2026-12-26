@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River** (2026-12-25), three cells:
+
+- **Squares, All the Way to the Sky**: A desert on its way to a railway line, and thousands of little walls of straw poked into the sand in squares to hold it still. Beyond the last square the dunes are still loose, and forty people are kneeling there with spades.
+- **Could You Send Back the Dish**: A deep canyon that goes right round the core with a village cut into each side of it, purple on one side and orange on the other. There are ledges, doors and ladders, and ropes over the gap with a basket on each.
+- **It All Goes Back in the River**: A city made of blocks of ice for one month, with lights frozen inside them. A tower stands in the middle, a slide winds down from it past the wall and the five gates, and the river it was cut from is at the bottom.
+
 **Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread** (2026-12-25), three cells:
 
 - **Please Pass on the Outside**: One great rock standing on its own, with a path of planks bolted to the outside of it that goes nearly twice round and up to a tea house on the top. There is a chain to hold, and a stretch that nobody finished, with holes for your toes.
