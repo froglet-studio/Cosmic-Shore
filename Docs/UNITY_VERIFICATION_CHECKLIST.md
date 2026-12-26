@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Eyes Are Made of Stone, It Walks on Its Fingers and It Has Tied Itself Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Eyes Are Made of Stone**: go in where it has not quite closed, round under the plates, and out along the skirt. Can you tell the plates apart?
+2. **It Walks on Its Fingers**: come up between the fingers, past the core, and along a wing. Is there room between the fingers?
+3. **It Has Tied Itself Down**: fly down between the ropes and up into the shells. Are the ropes easy to see coming?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Been Lived in Twice, The Small One Is a Melon and You Made It Jump (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

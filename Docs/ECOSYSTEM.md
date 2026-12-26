@@ -15558,6 +15558,14 @@ And three that wrap something round the core and keep it there:
 
 They ask for a shell somebody else can move into, for a young one that looks nothing like its mother, and for a creature that throws a tree out of its face.
 
+And three from the shore and the sea bed:
+
+- **The Eyes Are Made of Stone**: a chiton picked off its rock and curling up round the core, with eyes set into its eight plates.
+- **It Walks on Its Fingers**: a gurnard on the sea bed, with its fins thrown open like wings and six fingers down to the sand.
+- **It Has Tied Itself Down**: a mussel with the core between its shells, held to the rock by forty ropes it made itself.
+
+They ask for a creature that sees with its armour, for a fish that walks and tastes with its fingers, and for a creature that ties itself down.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
