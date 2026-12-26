@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Each Got Their Own Hole**: Fly low over the pits and dip into one, go round the camels, then climb the side of the volcano and look in at the top
+2. **Somebody Said They Had Measured It**: Go under the blade along the road from the thick end, count the people who are helping, then come out at the bedroom window that the thin end went into
+3. **It Is Nine Miles Long and It Must Not Tear**: Go in between the core and the rollers and run with the paper from the soup end, find the place where it has just torn, then finish at the great roll
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us". Never run in Unity. Toy Box, Cell Selector.

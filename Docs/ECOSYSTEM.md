@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear** (2026-12-25), three cells:
+
+- **They Have Each Got Their Own Hole**: a black volcano planted with vines, each at the bottom of its own pit behind its own small wall
+- **Somebody Said They Had Measured It**: a windmill blade as long as a street, stuck at a corner in a village
+- **It Is Nine Miles Long and It Must Not Tear**: a paper mill bent into a ring, where one sheet goes over and under every roller
+
 **Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us** (2026-12-25), three cells:
 
 - **Nobody Can Get Out**: a market where the shops are boats and so are the customers, jammed in from bank to bank
