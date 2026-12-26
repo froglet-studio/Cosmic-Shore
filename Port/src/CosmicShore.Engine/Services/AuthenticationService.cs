@@ -109,6 +109,7 @@ namespace CosmicShore.Engine.Services
     /// <summary>The codes the game reads (original: Unity.Services.Authentication.AuthenticationErrorCodes).</summary>
     public static class AuthenticationErrorCodes
     {
+        public static readonly int ClientInvalidUserState = 10000;
         public static readonly int InvalidParameters = 10002;
         public static readonly int AccountAlreadyLinked = 10003;
     }

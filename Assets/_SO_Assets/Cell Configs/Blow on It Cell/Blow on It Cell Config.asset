@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Blow on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Blow on It
+  Description: Paper pinwheels on long sticks, planted all over a hill of sand, every one with its corners folded in to a pin and every one going round. The wind comes past in long loose threads. Fly at a wheel from the front, slip into the fold of one sail and out behind it, and follow the wind on to the next.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47f99f2413dd64ddbef2c35398b20637, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4406734f2de9cb7813afd68a3f6e93f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 11112200
+    RestlessExitVolume: 11109000
+    FrenzyEnterVolume: 11161600
+    FrenzyExitVolume: 11152000

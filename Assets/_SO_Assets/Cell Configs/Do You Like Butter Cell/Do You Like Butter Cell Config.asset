@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Like Butter Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Like Butter
+  Description: You have to sit still, and put your chin up. And somebody gets a buttercup, and holds it underneath, and you can feel them breathing. And they have a look. And there is a yellow light on you. And that means you like butter. And I used to lie awake. I thought, how does it know? I had only had it on toast. And they have found out, now. It is the petal, it has got a sort of a mirror in it, with air behind, there is hardly another flower that does it. It throws the sun straight back up. It is for the bees. It says, over here. And it says it to everybody, it does not mind whether you are a bee. But you did not want to know about the mirror. You wanted somebody to come that close, and look at you that hard, and say yes. Fly in over the edge of a petal, round the light, up the shine, and round the chin. It is yes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9f08cf9ceb5da30c08f0b671a3ac13d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a01055f8e8b38164807b7b93f29568af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 48421200
+    RestlessExitVolume: 48418000
+    FrenzyEnterVolume: 48468600
+    FrenzyExitVolume: 48459000

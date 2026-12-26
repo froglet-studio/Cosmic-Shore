@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Slow Enough to Bend Cell Config
+  m_EditorClassIdentifier:
+  CellName: Slow Enough to Bend
+  Description: Six mountain ranges of folded stone, cut clean through by canyons, with the same bright layers bending up and over and down again in every wall. Read them as you fly past, and slip in where the soft layer has worn away.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16b43748645e16828eafd2f64bf54f5c, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d2e776bc2f03eac61be82bef4db7f46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bbd7c54062d0ed620ec1165bb7aaf10, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 37977200
+    RestlessExitVolume: 37974000
+    FrenzyEnterVolume: 38027600
+    FrenzyExitVolume: 38018000

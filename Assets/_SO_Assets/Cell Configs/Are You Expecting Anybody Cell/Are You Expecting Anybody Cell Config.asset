@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Are You Expecting Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: Are You Expecting Anybody
+  Description: Ding. The dog has gone off like a rocket. The core is the thumb, or what is left of it, one small push with the whole weight of the outside behind it, and it went down a wire no thicker than a hair and woke up a coil, and the coil has thrown a hammer at a tube. That is all that it is. It is a very civilised way of shouting. Fly down the inside of the longest one while it is still humming, you will feel it in your teeth. The rings go out through the hall and up the stairs. In a moment the spring will bring the hammer back and it will hit the other one, on the way home, and that will be the dong. Nobody has moved. Everybody is looking at everybody. Turn the telly down. Are you expecting anybody?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6baf6e5fc78d752c53f173f4ad48960e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd0889dac307938da64f35e5652ea465, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 28643200
+    RestlessExitVolume: 28640000
+    FrenzyEnterVolume: 28690600
+    FrenzyExitVolume: 28681000

@@ -85,7 +85,7 @@ def moult(w, at, go, up, size, dom):
         reach = size * 0.30 * math.sin(math.pi * (0.16 + 0.78 * (s - 0.1))) ** 0.8
         for m in (-1, 1):
             out = W.unit(side * m + go * (0.55 + 0.4 * s) + up * 0.22)
-            w.plate(lay(s) + out * reach * 0.56, W.unit(up - side * m * 0.2), out, (size * 0.066, 2.2, reach), W.BLUE if k == 8 else dom)
+            w.plate(lay(s) + out * reach * 0.56, W.unit(up - side * m * 0.2), out, (size * 0.066, 7, reach), W.BLUE if k == 8 else dom)
 
 
 def skin(w, rng):
@@ -97,7 +97,7 @@ def skin(w, rng):
         go = smooth(d)
         if room.free(d * 446 + go * size * 0.4, size * 0.24, 26):
             t = int(3 * (0.5 + 0.499 * band(d)[2]))
-            coat(w, d, go, size, W.BLUE, W.TEAMS[t])
+            coat(w, d, go, size, W.BLUE, W.TEAMS[2])
     room.see()
     n = 0
     for _ in range(700):
@@ -109,7 +109,7 @@ def skin(w, rng):
             a = rng.uniform(0, math.tau)
             go = W.unit(u * math.cos(a) + v * math.sin(a) + d * rng.uniform(-0.7, 0.7))
             up = W.unit(d - go * (d @ go) + np.cross(go, d) * rng.uniform(-0.6, 0.6))
-            moult(w, p, go, up, size, W.TEAMS[n % 3])
+            moult(w, p, go, up, size, W.TEAMS[0])
             room.see()
             n += 1
 
@@ -117,7 +117,7 @@ def skin(w, rng):
 def build(w):
     for i in range(3):
         turn = i * math.tau / 3 + 0.3
-        ridge(w, turn, W.TEAMS[i], W.TEAMS[(i + 1) % 3])
+        ridge(w, turn, W.TEAMS[1], W.TEAMS[2])
         for k in range(9):
             lat = -1.18 + 2.36 * (3 + 6 * k) / 53
             d, north, side = seat(turn, lat)
@@ -139,7 +139,7 @@ SHOTS = {
     "skin": {"pos": [330, 60, -470], "target": [-120, 180, -430], "fov": 84},
     "vane": {"pos": [690, 330, 60], "target": [520, 520, 170], "fov": 80},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Feather", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Parasols", "membrane": "Filings", "cytoplasm": ("Feather", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Quill", "element": "Space", "count": 15, "cap": 15, "sites": W.WATER, "scale": 4.3},
     {"species": "Quill", "element": "Time", "count": 36, "cap": 36, "sites": W.BASKET, "scale": 3.4},

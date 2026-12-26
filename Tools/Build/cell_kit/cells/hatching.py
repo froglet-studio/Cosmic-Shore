@@ -16,7 +16,7 @@ KEY = "hatching"
 SEED = 193
 NAME = "Hatching"
 DESCRIPTION = "A crocodile is coming out of its egg, still wound round the core. Drop in through the broken shell, follow the coil of its tail inside, and leave by the crack."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Pawprints", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living crocodile that buried her eggs round something warm, so they would hatch without her",
     "today": "a new creature simply appears, full made",

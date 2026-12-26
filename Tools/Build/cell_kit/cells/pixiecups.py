@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -107,6 +108,8 @@ def build(w):
         for i in range(2):
             b = T.ground(d, T.round_about(d, i * math.pi + k + 0.8), 156, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, cup=W.TEAMS[0], stalk=W.TEAMS[0], fruit=W.TEAMS[2], lip=W.TEAMS[1], scale=W.TEAMS[1])
 
 
 D0 = STANDS[5]
@@ -117,7 +120,7 @@ SHOTS = {
     "into": {"pos": (D0 * 1080 + O0 * 40).tolist(), "target": (D0 * 560).tolist(), "fov": 88},
     "foot": {"pos": (W.unit(D0 + O0 * 0.6) * 540).tolist(), "target": (D0 * 640).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Tussock", "cytoplasm": ("Spore", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 22, "cap": 30, "sites": W.BED, "scale": 1.0},
     {"species": "Edelweiss", "element": "Mass", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whose Elbow Is That Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whose Elbow Is That
+  Description: There were nine places. They were very good about it. The big ones went in first, and then the others went in the other way round, so that everybody has got somebody's tail to look at. It is snug. Nobody has said anything about the smell. The one by the wall got in last and he would like it known that he can only move his eyes. The core is an olive. It is that sort of tin. It was put in for a treat, and it does not know anybody, and it has got the best place and it feels bad about that. It has said that it would be happy to stand. They all said no, no, you stay there. That was in March. Every so often somebody says, whose elbow is that, and nobody has one. Now there is a noise at the top. It is a sort of a creak. There is a bit of light coming, and it is rolling back, and everybody is trying to look as if they had only just sat down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8eb4649075d58c922248d25d21936c97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d1edaffa4fa145bf77d7f02b22c5413, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 180473200
+    RestlessExitVolume: 180470000
+    FrenzyEnterVolume: 180524600
+    FrenzyExitVolume: 180515000

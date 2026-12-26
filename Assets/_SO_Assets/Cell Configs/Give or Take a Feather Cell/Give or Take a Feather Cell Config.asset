@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Give or Take a Feather Cell Config
+  m_EditorClassIdentifier:
+  CellName: Give or Take a Feather
+  Description: Ten giant balances stand round a chequered world, every beam tipped just as far as the load in its pans says it should be. Iron weights sit in one pan and something else in the other, balls, blocks, a heap of coins or a single feather. Weave between the chains, fly under a pan, and find the two that agree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: beb8a7ba7b6dff76c00eb96a484d4d11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e05d32e6e6a68e75a9b0a0b8376dabf4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 19341200
+    RestlessExitVolume: 19338000
+    FrenzyEnterVolume: 19390600
+    FrenzyExitVolume: 19381000

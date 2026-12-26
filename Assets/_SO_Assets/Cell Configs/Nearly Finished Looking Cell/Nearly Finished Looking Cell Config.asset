@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nearly Finished Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nearly Finished Looking
+  Description: It walked out of a garden one summer to look at a flower, and sat down to do it properly, and ran down. It is still looking. Nothing has gone wrong. Fly in by the little door in its chest, which it left open because the evening was warm, round the core where the works would be, and out through the grille in its back. The key still turns. Nobody has liked to interrupt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2256e65ba5bf6913d92406cb3167ce1d, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0bc75acb85912eeacdea895c7ad23953, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 136efee95be6e39d5aa3eeaab1bce45f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 37473200
+    RestlessExitVolume: 37470000
+    FrenzyEnterVolume: 37519600
+    FrenzyExitVolume: 37510000

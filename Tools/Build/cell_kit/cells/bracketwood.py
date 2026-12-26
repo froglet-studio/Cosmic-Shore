@@ -161,7 +161,7 @@ SHOTS = {
     "hollow": {"pos": (C0 * 1050 + U0 * 8).tolist(), "target": (C0 * 600 + U0 * 20).tolist(), "fov": 88},
     "floor": {"pos": [560, 330, 40], "target": [350, 330, 400], "fov": 84},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Toadstools", "cytoplasm": ("Spore", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "ShelfStair", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": SCALE},
     {"species": "ShelfStair", "element": "Space", "count": 8, "cap": 8, "sites": W.CLIMB, "scale": SCALE / 2},

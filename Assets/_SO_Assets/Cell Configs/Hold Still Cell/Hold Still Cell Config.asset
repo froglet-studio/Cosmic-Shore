@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold Still
+  Description: Inside an old folding camera, in the quarter of a second that the shutter is open. The whole family is on the back wall, upside down, in front of the house. Everyone held still except the dog. It is the only picture that was ever taken of all of them together, and it is the dog that people ask about.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3fc79e2d5edfc9b99608dbff171ad8a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2585d2e1a08b13dd91313338b1589558, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 180441200
+    RestlessExitVolume: 180438000
+    FrenzyEnterVolume: 180510600
+    FrenzyExitVolume: 180501000

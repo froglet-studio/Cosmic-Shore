@@ -3,6 +3,8 @@
 The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
 
     python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
+    python3 Tools/Build/cell_kit/cell.py names mitosis divid chromosome   # only those that say one of these words anywhere, in full
+    python3 Tools/Build/cell_kit/cell.py near <key or file> ...   # the three cells most like yours, whatever words they use: run it on the opening, before you draw
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
@@ -11,6 +13,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py lost [key ...]           # parts that lost a quarter of their prisms to overlaps, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
+    python3 Tools/Build/cell_kit/cell.py casts [key ...]          # who lives where: how common each plant and creature is, and cells with the same cast
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
@@ -35,6 +38,7 @@ branches never conflict. `list` offers every waiting cell everywhere a cell can 
 from __future__ import annotations
 
 import contextlib
+import functools
 import glob
 import hashlib
 import importlib.util
@@ -55,6 +59,8 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import everywhere  # noqa: E402
+import subjects  # noqa: E402
 import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
@@ -70,6 +76,7 @@ WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voy
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
+LONGEST_NAME = 58
 
 
 def guid(key, name):
@@ -164,6 +171,25 @@ def crush_note(w):
 
 
 MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and the wall before the cell fails
+MOST_CRUSHED = 0.75   # and this share to clipping what was laid before it: past here the part is simply not in the world
+
+
+BY_TURN = 0.25        # a part in which every team holds at least this share was handed its colours in rotation
+
+
+def by_turn(w, least=60):
+    """The parts whose prisms are shared out between all three teams. In a crowd of trees, towers or soldiers that is confetti: the eye finds
+    neither the kind of thing nor the one thing. It is only a note, because some parts mean it (a striped tent, three rival swarms)."""
+    teams = {}
+    for tag, dom in zip(w.tag, w.dom):
+        if dom != W.BLUE:
+            teams.setdefault(tag, []).append(dom)
+    return [part for part, d in teams.items() if part and len(d) >= least and min(d.count(t) for t in W.TEAMS) >= BY_TURN * len(d)]
+
+
+def turn_note(w):
+    parts = by_turn(w)
+    return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
 
 
 def problems(m, w, flora, fauna, Lad):
@@ -175,6 +201,9 @@ def problems(m, w, flora, fauna, Lad):
         if lost >= 10 and lost > MOST_LOST * whole and part not in getattr(m, "CUT", ()):
             out.append(f"{lost} of the {whole} prisms of '{part}' do not fit between the core and the wall, so it is not there to see: move it, "
                        f"or name it in CUT if the ball is meant to slice it")
+    for _share, part, n, laid in crushed(w, MOST_CRUSHED):
+        out.append(f"{n} of the {laid} prisms of '{part}' clip what was laid before them and were removed, so it is not there to see: move it, "
+                   f"or lay it first with land.first(w, '{part}') at the end of build")
     C, R, s, _d, _k = w.arrays()
     reach = np.array([W.span(*box) for box in zip(C, R, s)])
     if reach[:, 0].min() < 392 or reach[:, 1].max() > 1200:
@@ -205,6 +234,8 @@ def problems(m, w, flora, fauna, Lad):
         out.append("the volume ladder is out of order")
     if ":" in m.DESCRIPTION or "\n" in m.DESCRIPTION:
         out.append("DESCRIPTION holds a colon or a line break, which breaks its asset")
+    if len(m.NAME) > LONGEST_NAME:
+        out.append(f"NAME is {len(m.NAME)} characters, over {LONGEST_NAME}: the Toy Box looks up no name over 60, and a path that holds it twice nears what Windows allows")
     return out
 
 
@@ -378,7 +409,7 @@ def run(m, check):
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
-    print(crush_note(w), end="")
+    print(crush_note(w) + turn_note(w), end="")
     if len(w.c) > WHOLE:
         print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
               "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
@@ -508,67 +539,60 @@ def atlas(keys):
     return 0
 
 
+@functools.lru_cache(maxsize=1)
+def trunk_base():
+    """Where this branch left bleeding-edge as last fetched."""
+    return subprocess.run(("git", "merge-base", "HEAD", "origin/bleeding-edge"), cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=1)
+def trunk_names():
+    """Every NAME line on bleeding-edge as last fetched, read once for a whole run: it takes git most of a second."""
+    return subprocess.run(("git", "grep", "-E", "^NAME = ", "origin/bleeding-edge", "--", "Tools/Build/cell_kit/cells"),
+                          cwd=REPO, capture_output=True, text=True).stdout.splitlines()
+
+
 def taken(m):
     """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
     def git(*args):
         return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
     path = f"{here}/{m.KEY}.py"
-    base = git("merge-base", "HEAD", trunk).strip()
+    base = trunk_base()
     theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
     ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
     if theirs and base and theirs != ours and not git("ls-tree", base, path):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
-    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+    for line in trunk_names():
         _ref, other, text = line.split(":", 2)
-        if other != path and text.split("=", 1)[1].strip().strip("'\"").lower() == m.NAME.lower():
+        name = text.split("=", 1)[1].strip()[1:-1]
+        if other == path and name != m.NAME and not os.environ.get("CELL_RENAME"):
+            return f"bleeding-edge has {name} under the KEY {m.KEY}: take another KEY, or set CELL_RENAME=1 if this is that cell renamed"
+        if other != path and name.lower() == m.NAME.lower():
             return f"bleeding-edge's {other} is already called {m.NAME}"
     return ""
 
 
-def names():
+def names(words=()):
     """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
-    four cells were made twice in a day by people who looked at the trunk alone."""
-    here = "Tools/Build/cell_kit/cells"
-
-    def out(*args):
-        r = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
-        return r.stdout
-
-    def show(ref, paths):
-        """One line a cell, read with a single git call: one call a file took minutes on a slow disk."""
-        got = subprocess.run(("git", "cat-file", "--batch"), cwd=REPO, input="".join(f"{ref}:{p}\n" for p in paths).encode(), capture_output=True).stdout
-        lines, at = [], 0
-        for path in paths:
-            end = got.index(b"\n", at)
-            head = got[at:end].split()
-            size = int(head[2]) if head[-1] != b"missing" else -1
-            lines.append(line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else ""))
-            at = end + 1 + (size + 1 if size >= 0 else 0)
-        return "\n".join(sorted(lines))
+    four cells were made twice in a day by people who looked at the trunk alone. With words, only the cells that use one of them anywhere in
+    their name, their opening or their description, and all of what each says: a cell of the same thing may well not say so in its first line."""
+    words = subjects.widen(words)                                            # "synapse" also looks for "nerve": see subjects.py
+    if words:
+        print("looking for: " + ", ".join(words))
+    wanted = re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + ")", re.I) if words else None
 
     def line_of(path, text):
-        name = re.search(r'(?m)^NAME = ["\'](.+?)["\']', text)
-        about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
-        return f"  {name.group(1) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
+        name, about, told = everywhere.says(path, text)
+        if wanted is None:
+            return f"  {name:<22} {about[:150]}"
+        whole = f"{name:<22} {about} {told}"
+        return f"  {whole}" if wanted.search(whole + " " + os.path.basename(path)) else ""
 
-    out("git", "fetch", "-q", "origin", "bleeding-edge")
-    trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
-    print(f"bleeding-edge, {len(trunk)} cells")
-    print(show("origin/bleeding-edge", trunk))
-    repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
-    pulls = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100", "--jq", '.[]|"\\(.number) \\(.title)"')
-    pulls = [line.split(" ", 1) for line in pulls.splitlines()]
-    if pulls:
-        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
-    for number, title in pulls:
-        ref = f"refs/cells/pr{number}"
-        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
-        if new:
-            print(f"#{number} {title}")
-            print(show(ref, new))
+    for where, told in everywhere.cells():
+        lines = sorted(filter(None, (line_of(path, text) for path, text in told)))
+        if lines or not where.startswith("#"):
+            print("\n".join([where] + lines))
     return 0
 
 
@@ -606,8 +630,10 @@ def main(argv):
             return 1
     if argv == ["list"]:
         return list_waiting()
-    if argv == ["names"]:
-        return names()
+    if argv[:1] == ["names"]:
+        return names(argv[1:])
+    if argv[:1] == ["near"] and len(argv) > 1:
+        return everywhere.near(argv[1:])
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "muddle":
@@ -621,16 +647,23 @@ def main(argv):
         for share, part, n, laid, m in sorted(found, key=lambda f: -f[0]):
             print(f"{share:.2f}  {m.KEY:<16} {part}: {n} of {laid}")
         return 0
+    if argv and argv[0] == "casts":
+        import casts
+        print(casts.report(cells([]), argv[1:]))
+        return 0
     if argv and argv[0] == "atlas":
         return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
+        out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
+        sheet = os.path.join(out, f"{argv[1]}_sheet.png") if len(argv) > 1 else ""
+        if os.path.exists(sheet):
+            os.remove(sheet)                                                 # a look that fails must not leave the last picture there to be taken for this one
         m = cells(argv[1:2])[0]
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
-        print(crush_note(w), end="")
-        out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
+        print(crush_note(w) + turn_note(w), end="")
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)
@@ -654,11 +687,13 @@ def main(argv):
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
         print("\nWorld library")
-        bad = arenas.check() if check else [] if arenas.write(keys or None) else ["the world library was not written"]
+        bad = arenas.check(keys) if check else [] if arenas.write(keys or None) else ["the world library was not written"]
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
-    print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells")
+    if not check and keys and (note := cell_parts.crowded(keys)):
+        print("\nBackdrops many cells share already (advice)\n" + "\n".join(note))
+    print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells passed")
     return 0 if all(ok) else 1
 
 

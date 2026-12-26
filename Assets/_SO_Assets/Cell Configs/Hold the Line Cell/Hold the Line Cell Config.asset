@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold the Line Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold the Line
+  Description: The road was moved in 1961 and the box was not. The wood has filled in round it, and the core has got in out of the rain. The receiver is off the hook. The door has rusted shut, so go in through a window with nothing left in it, follow the flex round the core, and come out at any other. The ivy has the number.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4ce4afdbdf583a9a11e78487235144d, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39d732ab73b41a71be75de42cf4d66da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f55f7927dee5d758e3c071b32f57c208, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 72415200
+    RestlessExitVolume: 72412000
+    FrenzyEnterVolume: 72462600
+    FrenzyExitVolume: 72453000

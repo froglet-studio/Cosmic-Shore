@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Without Your Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Without Your Shoes
+  Description: The people there have a word for it, and it means the place where you cannot walk with no shoes on. It was flat once. It was the bottom of a sea. The rain has been cutting it from the top, and a river has been cutting it from underneath, and they did not talk to each other about it, and now it is all edges. You could cut a loaf on it. They have sent some very clever people, with ropes and hats, and the clever people did eighty yards in a day and went home and lay down. There is a mother up there, with a baby on her back. She is about as big as a cat. She has got a gap to do, as wide as a street, and it goes down until it is dark. She does it nine times a day. She does it sideways. She has never cut herself once, and she does not have any shoes, and nobody has ever told her what it is called.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d28cb30b2d195320682de76db57a1367, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dfcedd96890f8493325d2815a08b2e20, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 143100200
+    RestlessExitVolume: 143097000
+    FrenzyEnterVolume: 143160600
+    FrenzyExitVolume: 143151000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Taking the Lake Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Taking the Lake Away
+  Description: In the summer it is for swimming in. In January the men come with a horse and a ruler. They draw lines on it, very straight, as if they were going to do sums, and then they get out the saws. They take it away in squares. Each one is as big as a mattress and as heavy as a horse, and it is as clear as a window, with sometimes a leaf in it. Somebody opens up a road of black water, and they push the squares along it with poles, one behind another, all the way to the big shed, and up the ramp they go, and get packed in sawdust. Then in August a man in a hot country far away will put a bit of this lake in a glass. The horse has fallen in once. They have got a special rope for the horse. Nobody has got one for the boy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bcca5bc1600b2078e3103a7985417360, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45bb8cf2f7b9121f466d0cea85edfb53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 62720200
+    RestlessExitVolume: 62717000
+    FrenzyEnterVolume: 62767600
+    FrenzyExitVolume: 62758000

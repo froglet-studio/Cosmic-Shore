@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Warm in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Warm in Here
+  Description: Somebody has been asked a question in front of the whole class. This is one of the places it shows. It is a single long tube with its bottom end in a tangle, and the core is in the tangle. The tube fills with warm salt water and sends it up a corkscrew to the skin, and on the way it takes most of the salt back, because salt is dear. There are three million of these and they have all just gone off at once. Fly in at the slot along the tube, go round and round until you find the corkscrew, and come out under the drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed0c40996973b03bb03d5b46e952775e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f2c57e375254b7ad9d231761db21d1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 13800
+    FrenzyExit: 13200
+    RestlessEnterVolume: 85305200
+    RestlessExitVolume: 85302000
+    FrenzyEnterVolume: 85353600
+    FrenzyExitVolume: 85344000

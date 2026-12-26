@@ -1,0 +1,94 @@
+using UnityEngine;
+
+namespace CosmicShore.Core
+{
+    /// <summary>
+    /// The sky between two worlds, for a corridor that flies from one to the next. Two skies cannot simply be mixed:
+    /// their stars and clouds are laid by different numbers, and numbers half way between make them crawl. So what both
+    /// skies lay alike is mixed all the way, and what they lay differently goes down, changes in the dark, and comes up
+    /// again as the next world's. <c>Docs/CELL_PARTS.md</c>.
+    /// </summary>
+    public static class SkyPassage
+    {
+        /// <summary>A world's sky begins this many membrane radii from its centre: just outside the wall.</summary>
+        public const float Begins = 1.15f;
+
+        /// <summary>The passage lasts this many membrane radii, so it is over well inside the wall.</summary>
+        public const float Length = 0.4f;
+
+        /// <summary>One thing the sky draws: how bright it is, and the numbers that say where and how it is laid.</summary>
+        readonly struct Feature
+        {
+            public readonly int Strength;
+            readonly int[] _numbers, _directions;
+
+            public Feature(string strength, string[] numbers, params string[] directions)
+            {
+                Strength = Shader.PropertyToID(strength);
+                _numbers = System.Array.ConvertAll(numbers, Shader.PropertyToID);
+                _directions = System.Array.ConvertAll(directions, Shader.PropertyToID);
+            }
+
+            public bool LaidAlike(Material a, Material b)
+            {
+                foreach (int id in _numbers)
+                    if (!Mathf.Approximately(a.GetFloat(id), b.GetFloat(id))) return false;
+                foreach (int id in _directions)
+                    if (a.GetVector(id) != b.GetVector(id)) return false;
+                return true;
+            }
+        }
+
+        // The dust lies over the band, the stars and the clouds, so its own shape is part of theirs.
+        static readonly Feature[] Features =
+        {
+            new("_StarBrightness", new[] { "_StarDensity", "_StarBaseProb", "_StarGalacticBoost", "_StarConcentration",
+                "_TwinkleSpeed", "_DustScale", "_DriftSpeed" }, "_GalacticNormal"),
+            new("_GalacticBrightness", new[] { "_GalacticWidth", "_GalacticNoiseScale", "_GalacticNoiseStrength",
+                "_DustScale", "_DriftSpeed" }, "_GalacticNormal"),
+            new("_NebulaStrength", new[] { "_NebulaScale", "_DustScale", "_DriftSpeed" }),
+            new("_CoreBrightness", new[] { "_CoreSize", "_CoreHaloSize" }, "_CoreDirection"),
+            new("_AndromedaBrightness", new[] { "_AndromedaSize" }, "_AndromedaDirection"),
+            new("_CellOverlayStrength", new[] { "_CellOverlayScale", "_CellEdgeSharpness", "_DriftSpeed" }),
+            new("_AtmosphereStrength", new[] { "_AtmosphereHeight", "_AtmosphereFalloff" }),
+            new("_CurtainStrength", new[] { "_CurtainScale", "_CurtainHeight", "_DriftSpeed" }),
+            new("_SisterStrength", new[] { "_SisterCount", "_SisterSize", "_SisterSeed", "_SisterVeins" }, "_SisterDirection", "_CoreDirection"),
+            new("_ShaftStrength", new[] { "_ShaftScale", "_ShaftFalloff", "_DriftSpeed" }, "_ShaftDirection"),
+            new("_CurrentStrength", new[] { "_CurrentScale", "_CurrentLines", "_CurrentWidth", "_DriftSpeed" }),
+            // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
+            new("_AmbientStrength", System.Array.Empty<string>()),
+            new("_DustStrength", System.Array.Empty<string>()),
+        };
+
+        /// <summary>
+        /// How far into a world's sky a camera is: 0 in open water, 1 once well inside. <paramref name="reach"/> is the
+        /// furthest from the centre a sky may begin (half way to the next world), so two worlds never both claim it.
+        /// </summary>
+        public static float Arrival(float distance, float radius, float reach)
+        {
+            if (radius <= 0f) return 0f;
+            float outer = Mathf.Min(radius * Begins, reach);
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(outer, outer - radius * Length, distance));
+        }
+
+        /// <summary>The share of its brightness a feature laid differently keeps at <paramref name="arrival"/>: whole at both ends, none half way.</summary>
+        public static float Light(float arrival) => Mathf.Abs(2f * Mathf.Clamp01(arrival) - 1f);
+
+        /// <summary>Makes <paramref name="into"/> the sky at <paramref name="arrival"/> on the way from one to the other.
+        /// Its colours are copied each time, so a colour set worn on the way is the one drawn.</summary>
+        public static void Blend(Material into, Material from, Material to, float arrival)
+        {
+            var near = arrival < 0.5f ? from : to;
+            if (into.shader != near.shader) into.shader = near.shader;
+            into.CopyPropertiesFromMaterial(near);
+            // A scene may author some other kind of sky: it changes half way, with nothing to dim.
+            if (from.shader != to.shader) return;
+
+            float light = Light(arrival);
+            foreach (var feature in Features)
+                into.SetFloat(feature.Strength, feature.LaidAlike(from, to)
+                    ? Mathf.Lerp(from.GetFloat(feature.Strength), to.GetFloat(feature.Strength), arrival)
+                    : near.GetFloat(feature.Strength) * light);
+        }
+    }
+}

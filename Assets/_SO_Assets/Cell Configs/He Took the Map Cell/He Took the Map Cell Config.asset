@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took the Map Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took the Map
+  Description: It came down through the only gap there was, very neatly, and a man got out and said to wait. Fly in at the open door, round the core, up past the mast between the blades, and away down the tail through all those struts. The blades are still going round, though nobody likes to say how. The leaves in the clearing have been blown into a very good circle. A pair of wagtails have been doing the radio.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0fd4f71b0298dd57a4c32c05dac61e7a, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c187e6e0aa5bbef0f7adb0f734ea485, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3be56bed96041171d8367d44f13793c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 65461200
+    RestlessExitVolume: 65458000
+    FrenzyEnterVolume: 65507600
+    FrenzyExitVolume: 65498000

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -113,6 +114,8 @@ def build(w):
             for r in range(4):                                  # the brush at its tip, feeling for the ground
                 g = W.unit(T.round_about(u, r * math.tau / 4 + e) * 0.55 - u)
                 w.plate(q(1.0) + g * 13, x, g, (2.8, 2.4, 21), W.BLUE if r == 0 else team[a])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, pillar=W.TEAMS[1], leaf=W.TEAMS[0], bough=W.TEAMS[2], **{"hanging root": W.TEAMS[2]})
 
 
 D0 = POSTS[20]
@@ -125,7 +128,7 @@ SHOTS = {
     "roof": {"pos": (W.unit(M0 - G0 * 0.40) * 960).tolist(), "target": (W.unit(M0 + G0 * 0.25) * 800).tolist(), "fov": 84},
     "up": {"pos": (W.unit(M0) * 500).tolist(), "target": (W.unit(M0 + G0 * 0.10) * 780).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Leaf", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Monstera", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},

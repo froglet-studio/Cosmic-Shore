@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import detail
 import world as W
 
 KEY = "metro"
@@ -250,6 +251,8 @@ def build(w):
         w.sow(clear[j] * 448, clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
     for d in [x for x in W.fibonacci(260) if abs(x @ LINES[2][0]) > 0.24 and all(angle(x, m) > a + 0.1 for m, a in MOUTHS)][:44]:
         w.sow(d * (WALL - 8), -d, W.WATER)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, train=W.TEAMS[2], floor=W.TEAMS[1], station=W.TEAMS[1], stair=W.TEAMS[1], rail=W.TEAMS[0], tunnel=W.TEAMS[0])
 
 
 def eye(at, to, up=None, fov=84):
@@ -267,7 +270,7 @@ SHOTS = {
     "passing": eye(_q[0] + _q[3] * 330 + _q[2] * 120 + _q[1] * 190, _q[0] + _q[2] * 40 + _q[1] * 30, _q[2], 84),
     "platform": eye(_t[0] - _t[1] * 470 + _t[3] * 175 + _t[2] * 60, _t[0] - _t[3] * 20 + _t[2] * 30, _t[2], 88),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"membrane": "Circuit", "nucleus": "Rootball", "cytoplasm": ("Dust", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
     {"species": "LanternCap", "element": "Time", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.4},
@@ -276,5 +279,5 @@ FLORA = [
     {"species": "RootCurtain", "element": "Charge", "count": 6, "cap": 8, "sites": W.WATER, "scale": 1.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Centipede", "Time"), ("Centipede", "Charge"), ("Flittermouse", "Mass"), ("Firefly", "Space"), ("Beetle", "Charge"), ("Isopod", "Mass"))]
+    ("Centipede", "Time"), ("Centipede", "Charge"), ("Flittermouse", "Mass"), ("Firefly", "Space"), ("Silkmoth", "Charge"), ("Isopod", "Mass"))]
 HIVES = []

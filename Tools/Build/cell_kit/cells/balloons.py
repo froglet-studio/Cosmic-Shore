@@ -9,6 +9,7 @@ import numpy as np
 
 import detail
 import land
+import setting
 import world as W
 
 KEY = "balloons"
@@ -158,10 +159,23 @@ def quilt(w):
             w.sow(s * 456, s, (W.BED, W.WATER)[i % 4 == 1])
 
 
+def kites(w):
+    """Kites, let out from the ground on the same wind, every one with its tail behind it."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    w.part = "kite"
+    for k, p in enumerate(e.places(46, 100, 250, low=640)):
+        q = W.unit(p)
+        wind = W.unit(np.cross(np.array([0.2, 0.95, 0.24]), q))
+        up = W.unit(q * 0.55 - wind * 0.85)
+        size = min(96, 0.55 * float(e.clear(p)[0]))
+        setting.kite(w, p + up * size * 0.8, W.unit(np.cross(up, np.cross(q, up)) + 0.5 * np.cross(q, wind) * math.sin(k)), up, size, W.TEAMS[k % 3], W.BLUE if k % 2 else W.TEAMS[(k + 1) % 3], k)
+
+
 def build(w):
     for k, p in enumerate(P):
         balloon(w, k, *p)
     quilt(w)
+    kites(w)
     lines(w)
     land.first(w, "flame")
 
@@ -178,7 +192,7 @@ SHOTS = {
     "inside": by(5, 0.1, 0.05, -1.0, 1.2, 96),
     "down": by(8, 1.6, 0.9, 1.0, -1.2, 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Parasols", "membrane": "PaperChains", "cytoplasm": ("Confetti", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.6},

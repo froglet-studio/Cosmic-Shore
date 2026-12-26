@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Tell Him I Am Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Tell Him I Am Out
+  Description: The inside of a tortoise. He has gone in. He can do that. There is a good chair in here, and a lamp, and a shelf with a medal on it. The core is the tortoise. There is a hare at the front door. He would like to talk about the race. He says that he was only resting his eyes. He says that they should do it again, and do it properly, this Saturday, best of three. The tortoise won it once, and it took him until a quarter to nine at night, and he does not intend to win it again. Tell him I am out, he says. There is nobody to tell. Then the hare says that he can hear him breathing. He has been out there for eleven years. The tortoise thinks that is a very long time to be so close to the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d9bf914c2833bd1fcbd85f773155325, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6a88d5fb0d1b9492174074cd4a43e53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 201988200
+    RestlessExitVolume: 201985000
+    FrenzyEnterVolume: 202047600
+    FrenzyExitVolume: 202038000

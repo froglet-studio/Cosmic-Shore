@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Then Three at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Then Three at Once
+  Description: Nothing for an hour, and here they all are. Tall buses with an upstairs come round the inside of a road nose to tail, in threes, with their lights on. Go in at the open platform at the back, up the stairs, along between the seats and out through the front window on the top deck. The people at the stop have been here so long that they have got to know each other. One of the buses is going back to the garage.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 515532f4e0d7bde038c441f5d313cdf3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 770aa558b2750d550f3ee7c5d200b358, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 60947200
+    RestlessExitVolume: 60944000
+    FrenzyEnterVolume: 60995600
+    FrenzyExitVolume: 60986000

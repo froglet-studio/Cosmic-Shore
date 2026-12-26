@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Second Prize Cell Config
+  m_EditorClassIdentifier:
+  CellName: Second Prize
+  Description: It had an umbrella of its own from July. It had its earwigs taken off by hand, at night, with a torch. It was driven to the hall at eleven miles an hour with somebody sitting beside it holding its head, and the judge measured it twice, and went away and came back, and put down a blue card. The one that won was from the next street, and it had a petal missing at the back. Nobody has said anything. Fly in over the pointed tips, spiral down row by row as the petals go, round the core, and look for the card on the moss.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4eee4cef1c837eec6556f413d211af9d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbccd96fbd7d0897f5c5e7c06e7f2dd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 62996200
+    RestlessExitVolume: 62993000
+    FrenzyEnterVolume: 63043600
+    FrenzyExitVolume: 63034000

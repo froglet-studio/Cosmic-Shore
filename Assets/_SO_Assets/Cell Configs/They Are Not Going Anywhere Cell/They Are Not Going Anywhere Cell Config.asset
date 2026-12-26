@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Going Anywhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Going Anywhere
+  Description: It is a house plant. It hangs in a pot in the bathroom window. And it has long strings that come over the edge, and they have leaves on them, and every leaf is a dolphin. It has a nose, and it has a fin on its back, and it is jumping. There are about a hundred of them. And they are all jumping at once, all in the same direction, and they have been in the middle of it for two years. It is extraordinarily silly. A grown man cannot look at it without making the noise. And the plant does not know. That is what gets you. It has never seen the sea. It was trying to have a leaf with a little window on top, to let the light in, somewhere very dry. It has no idea what it has done. Fly round with them, over the fins, under the strings, round the light, and jump when they do. Do not overwater it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d6eb71e7ab15b9173b49ea5d31ae411, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c198aa4d7f6d959a9b57fbe508da621, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a203a40136581449e2241efccf7c4362, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 63050200
+    RestlessExitVolume: 63047000
+    FrenzyEnterVolume: 63096600
+    FrenzyExitVolume: 63087000

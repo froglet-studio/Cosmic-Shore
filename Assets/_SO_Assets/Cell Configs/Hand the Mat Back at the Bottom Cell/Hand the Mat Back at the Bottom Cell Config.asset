@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hand the Mat Back at the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hand the Mat Back at the Bottom
+  Description: Somebody has built a helter skelter with the core inside it. The slide starts at a little turret right up at the top of the sky and comes down round and round and round, getting wider as it goes, with a wall on the outside so that nobody comes off. Everybody is sitting on a mat. One has stopped half way with both feet out and there is a queue behind. One is walking up it, which is not allowed. One has come off the end already and gone a good deal further than the sand. Fly down the slide from the turret to the bottom, or up it, if nobody is looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 028d90ac482326ef54b90f9e5d3cfba8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b511bf0a2f0bbf981e547cf8c0aeba6b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 27218200
+    RestlessExitVolume: 27215000
+    FrenzyEnterVolume: 27265600
+    FrenzyExitVolume: 27256000

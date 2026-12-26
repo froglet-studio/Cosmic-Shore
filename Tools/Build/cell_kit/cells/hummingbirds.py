@@ -16,8 +16,8 @@ KEY = "hummingbirds"
 SEED = 75
 NAME = "Hummingbirds"
 DESCRIPTION = "Four birds hang in the air, every beat of their wings still showing. Fly between the strokes of a wing, thread the rings of air below, and dive down a trumpet to the core."
-PARTS = {"nucleus": "Bud", "membrane": "Plumage", "cytoplasm": ("Petal", "even"),
-         "sky": "Starfield"}
+PARTS = {"nucleus": "Croziers", "membrane": "Plumage", "cytoplasm": ("Butterfly", "even"),
+         "sky": "Aurora"}
 ORIGIN = {
     "maker": "four living birds, seen for the length of one wingbeat, and the vine they feed on",
     "today": "swifts and terns pass through (ECOSYSTEM 21); nothing in the sea can hold still in the air",

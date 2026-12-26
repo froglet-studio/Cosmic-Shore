@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Has Been Round Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Has Been Round Twice
+  Description: A conveyor belt winds round the whole world without an end, and lunch goes by on it one small plate at a time. Rolls, rice and salmon, prawns with their tails up, cones, and one pudding nobody has claimed. The customers sit along it on tall stools. Get on the belt and go round with the plates, or go through the middle of a roll as big as a house.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a598cfb47e3f6a88a547e7bbd183332c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb695b96cc16ffcc20df38eea6ae9bab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 20710200
+    RestlessExitVolume: 20707000
+    FrenzyEnterVolume: 20761600
+    FrenzyExitVolume: 20752000

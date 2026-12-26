@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would Anybody Like One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would Anybody Like One
+  Description: At the very bottom of South America, on a cliff, in a gale, there is a row of little round people an inch high, in orange, holding out a tray. It is a white tray. It has been held out for some thousands of years. Would anybody like one, they say, and nobody can hear them for the wind. It is a sort of sandwich. A bird comes, the seedsnipe, every so often, and eats the tray, and knocks its forehead on the way out, and that is the whole of their social life and they talk about it for weeks. You could just take one. You need not eat it. Fly in over the tray, down into the belly, round the core, and up behind the eyes, and say thank you, it was lovely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dba3c1470ef9f4f9b7feb9fc921b681, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d2c466aa4041952a83a516139701f54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 55659200
+    RestlessExitVolume: 55656000
+    FrenzyEnterVolume: 55706600
+    FrenzyExitVolume: 55697000

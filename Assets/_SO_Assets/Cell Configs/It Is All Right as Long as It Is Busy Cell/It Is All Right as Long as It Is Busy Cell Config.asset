@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Right as Long as It Is Busy Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Right as Long as It Is Busy
+  Description: There. Now it is standing perfectly still. You would think that it had gone to sleep. That is what people say, they say that it is sleeping, and they put a finger to their lips. The core is the top. It has never worked so hard in its life. Everything is going past so fast that it has gone into stripes, and the bricks are a stripe, and the bear is a stripe, and there was a cat. It hums. It is only a very little hum, and it is on one note, and it is quite happy. The trouble is that if it stops to think then it will notice that it is standing on one leg. It has a feeling, now and then, of a sort of lean. It has decided to have a look at that later. The string is over by the door. As long as nobody asks how it does it, it is going to be perfectly all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 064dab59f2603b0697fffd24d0285e0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37a338ae1106791df83e05e49b9ec0ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 138952200
+    RestlessExitVolume: 138949000
+    FrenzyEnterVolume: 139056600
+    FrenzyExitVolume: 139047000

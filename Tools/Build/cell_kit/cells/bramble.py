@@ -20,6 +20,7 @@ ORIGIN = {
     "needs": "a plant whose long shoot takes root where it touches down and starts the next plant there, still joined",
 }
 CROWNS = T.spread(26, 71, jitter=0.55)
+LEAF, CANE, SWEET = W.TEAMS
 
 
 def blossom(w, c, n, r, dom, a0):
@@ -27,7 +28,7 @@ def blossom(w, c, n, r, dom, a0):
     for i in range(5):
         a = a0 + i * math.tau / 5
         g = W.unit(u * math.cos(a) + v * math.sin(a) + n * 0.35)
-        w.plate(c + g * r * 0.62, W.unit(n - g * 0.35), g, (r * 0.66, 2.2, r * 0.78), dom)
+        w.plate(c + g * r * 0.62, W.unit(n - g * 0.35), g, (r * 0.66, 14, r * 0.78), dom)
     w.add(c + n * r * 0.2, W.frame(n, u), (r * 0.30, r * 0.30, r * 0.3), W.BLUE)
 
 
@@ -36,7 +37,7 @@ def berry(w, c, dom, r):
         w.plate(c + d * r, d, W.tangent_pair(d)[0], (r * 0.82, r * 0.5, r * 0.82), dom if i % 6 else W.BLUE)
 
 
-def cane(w, a, b, k, dom, two):
+def cane(w, a, b, k):
     """From the crown a up and over to b, thorns all along, leaves in threes, flowers or fruit where it turns down."""
     g = math.acos(float(np.clip(a @ b, -1, 1)))
     side = W.unit(np.cross(a, b))
@@ -51,39 +52,37 @@ def cane(w, a, b, k, dom, two):
     P, tan, x, y = T.frames(q)
     n = len(q) - 1
     w.part = "cane"
-    fat = lambda t: 1.35 - 0.75 * t
-    for i in range(n):                                             # ridged: two angled strips make a five sided cane
+    fat = lambda t: 3.5 - 1.7 * t
+    for i in range(n):                                             # ridged: five strips make a five sided cane
         c = (q[i] + q[i + 1]) / 2
-        own = dom if i < n * 0.55 else two
-        for m in (-1, 1):
-            f = W.unit(x[i] * 0.62 + y[i] * m)
-            w.plate(c + f * 5.2 * fat(i / n), f, tan[i], (12.5 * fat(i / n), 5, 36.5), own if (i + m) % 9 else W.BLUE)
+        for m in range(5):
+            f = x[i] * math.cos(math.tau * m / 5) + y[i] * math.sin(math.tau * m / 5)
+            w.plate(c + f * 8.0 * fat(i / n), f, tan[i], (10.4 * fat(i / n), 5, 36.5), CANE if i % 5 else W.BLUE)
     w.part = "thorn"
     for i in range(2, n - 1):
         for j in range(1):
             a0 = i * 2.4 + j * math.pi
             o = x[i] * math.cos(a0) + y[i] * math.sin(a0)
             e = W.unit(o - tan[i] * 0.7)
-            w.plate(q[i] + o * 9.5 * fat(i / n) + e * 8, tan[i], e, (4.2, 7.5, 21), dom if i < n * 0.55 else two, W.DANGER)
+            w.plate(q[i] + o * 9.5 * fat(i / n) + e * 16, tan[i], e, (8, 14, 36), CANE, W.DANGER)
     w.part = "leaf"
-    for i in range(3, n - 1, 3):
+    for i in range(5, n - 1, 9):
         o = W.unit(x[i] * math.cos(i * 1.9) + y[i] * math.sin(i * 1.9) + W.unit(q[i]) * 0.5)
         f = W.unit(o + tan[i] * 0.5)
-        c = q[i] + o * 12
-        own = dom if i < n * 0.55 else two
-        w.plate(c + f * 13, W.unit(q[i]), f, (3, 3, 24), own)
+        c = q[i] + o * 11 * fat(i / n)
+        w.plate(c + f * 13, W.unit(q[i]), f, (13, 13, 24), LEAF)
         for j in (-1, 0, 1):
             h = W.unit(f + np.cross(W.unit(q[i]), f) * j * 1.15)
-            T.leaf(w, c + f * 27 + h * 2, h, W.unit(q[i]), 44 if j == 0 else 36, 30, own, fold=0.32, rib=W.BLUE if j == 0 else None)
+            T.leaf(w, c + f * 27 + h * 2, h, W.unit(q[i]), 112 if j == 0 else 92, 76, LEAF, fold=0.32, thick=5.0, rib=W.BLUE if j == 0 else None)
     w.part = "flower" if k % 2 else "fruit"
-    for i in range(int(n * 0.42), int(n * 0.72), 3):
+    for i in range(int(n * 0.42), int(n * 0.72), 4):
         o = W.unit(-W.unit(q[i]) + y[i] * (0.8 if i % 4 else -0.8))
-        c = q[i] + o * 40
-        w.plate(q[i] + o * 20, y[i], o, (3, 3, 22), W.BLUE)
+        c = q[i] + o * 66
+        w.plate(q[i] + o * 40, y[i], o, (6, 6, 34), W.BLUE)
         if k % 2:
-            blossom(w, c, o, 22, two if i < n * 0.55 else dom, i)
+            blossom(w, c, o, 44, SWEET, i)
         else:
-            berry(w, c + o * 5, two if i < n * 0.55 else dom, 13)
+            berry(w, c + o * 16, SWEET, 33)
     m = q[n // 2]
     if k % 3 == 0:
         w.sow(m + W.unit(m) * 14, W.unit(m), W.LEDGE)
@@ -107,20 +106,20 @@ def build(w):
     k = 0
     for i, a in enumerate(CROWNS):                                    # short hops to near crowns, one long leap each
         order = np.argsort(-(CROWNS @ a))
-        for j in (order[1], order[3], order[8 + i % 3]) if i % 2 else (order[1], order[2], order[6]):
+        for j in (order[2], order[8 + i % 3]) if i % 2 else (order[5],):
             pair = tuple(sorted((i, int(j))))
             if pair in done:
                 continue
             done.add(pair)
-            cane(w, a, CROWNS[j], k, W.TEAMS[i % 3], W.TEAMS[int(j) % 3])
+            cane(w, a, CROWNS[j], k)
             k += 1
     for i, d in enumerate(CROWNS):
-        crown(w, d, i, W.TEAMS[i % 3])
+        crown(w, d, i, CANE)
     w.part = "litter"
     for i, d in enumerate(T.spread(150, 72, jitter=0.9)):             # red leaves of last year, face down
         if (CROWNS @ d).max() < 0.985:
             f = T.round_about(d, i * 2.4)
-            T.leaf(w, d * (T.FLOOR + 10) - f * 18, f, W.unit(d + T.round_about(d, i) * 0.3), 40, 30, W.TEAMS[i % 3], fold=-0.3, rib=W.BLUE if i % 3 == 0 else None)
+            T.leaf(w, d * (T.FLOOR + 10) - f * 18, f, W.unit(d + T.round_about(d, i) * 0.3), 84, 62, SWEET, fold=-0.3, rib=W.BLUE if i % 3 == 0 else None)
         if i % 7 == 0:
             w.sow(d * (T.FLOOR + 4), d, W.BED)
 
@@ -131,12 +130,12 @@ B = CROWNS[int(np.argsort(-(CROWNS @ A))[1])]
 M = W.unit(A + B)
 S = W.unit(np.cross(A, B))
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1130, "distance": 0.82, "centreOrigin": True, "fov": 48},
+    "whole": {"pos": (W.unit(M - S * 1.6) * 1165).tolist(), "target": [0, 0, 0], "fov": 104},
     "hoops": {"pos": (W.unit(M + S * .55) * 560).tolist(), "target": (M * 560).tolist(), "fov": 90, "up": M.tolist()},
     "cane": {"pos": (W.unit(A + UA * .35) * 860).tolist(), "target": (W.unit(A - VA * .25) * 760).tolist(), "fov": 80},
     "crown": {"pos": (W.unit(A + VA * .5) * 540).tolist(), "target": (A * 520).tolist(), "fov": 86, "up": A.tolist()},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Burr", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Hedgerow", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.2},
     {"species": "Fiddlehead", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.4},

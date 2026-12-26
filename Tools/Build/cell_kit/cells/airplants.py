@@ -71,7 +71,7 @@ def plant(w, c, axis, size, dom, k, leaves=16):
     w.part = "heel"
     for i in range(6):
         o = x * math.cos(i * math.tau / 6) + y * math.sin(i * math.tau / 6)
-        w.plate(c - axis * 13 + o * 9, W.unit(o - axis * 0.8), W.unit(axis + o * 0.8), (11, 5, 20), W.BLUE)
+        w.plate(c - axis * 13 + o * 18, W.unit(o - axis * 0.8), W.unit(axis + o * 0.8), (11, 5, 20), W.BLUE)
 
 
 def build(w):
@@ -124,7 +124,7 @@ SHOTS = {
     "chain": {"pos": (way(3.4 / CHAIN) + S * 130).tolist(), "target": N.tolist(), "fov": 86},
     "seeds": {"pos": (W.unit(C + S * 300) * 540).tolist(), "target": (W.unit(C - S * 200) * 620).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Pappus", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 18, "cap": 26, "sites": W.WATER, "scale": 0.9},
     {"species": "Rosette", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 1.4},

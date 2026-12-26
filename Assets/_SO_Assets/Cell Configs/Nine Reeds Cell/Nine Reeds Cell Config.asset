@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nine Reeds Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nine Reeds
+  Description: Nine reeds, nine lengths, bound with bark and wax and left hanging where they were cut. The wind still knows the tune. Go up the long one, which is lowest, and down the short one, which is highest, and take the seven between in any order you like. The core has the seat of the player. Every breath goes up in a ribbon, and you can ride that too.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 18f2fcecdaa5dcf043c11537fe7ba0db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cebf11618879ec24cd306ea70a6ce575, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 31546200
+    RestlessExitVolume: 31543000
+    FrenzyEnterVolume: 31592600
+    FrenzyExitVolume: 31583000

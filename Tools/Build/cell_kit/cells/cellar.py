@@ -118,7 +118,7 @@ CASKS = W.fibonacci(9) @ W.frame(AXIS, _x).T                   # standing on the
 def build(w):
     w.part = "barrel"
     for c, axis, up, R, L, ends, t in RACK:
-        barrel(w, c, axis, R, L, W.TEAMS[t], W.TEAMS[(t + 1) % 3], ends, up)
+        barrel(w, c, axis, R, L, W.TEAMS[t], W.BLUE, ends, up)
         side = np.cross(axis, up)
         for e in (-1, 1):                                      # chocks, so that nothing rolls
             for z in (-0.27, 0.27):
@@ -126,9 +126,9 @@ def build(w):
     for k, d in enumerate(CASKS):
         lie = W.unit(np.cross(AXIS + 0.1 * _x, d))
         if k % 3 == 1:                                         # standing on end, open at the top
-            barrel(w, d * 598, d, 112, 290, W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3])
+            barrel(w, d * 598, d, 112, 290, W.TEAMS[k % 3], W.BLUE)
         else:
-            barrel(w, d * 552, lie, 104, 290, W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], (k % 3 == 0, False), d)
+            barrel(w, d * 552, lie, 104, 290, W.TEAMS[k % 3], W.BLUE, (k % 3 == 0, False), d)
         if k % 3 == 0:                                         # and a tap in the end, with what it has dripped
             u = -lie
             q = d * 516 + u * 142
@@ -152,7 +152,7 @@ def build(w):
                 continue
             w.rod([c * 1062 for c in run], 46, 44, 62, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
             for e in (-1, 1):
-                w.rod([c * 1040 + side * e * 14 for c in run], 13, 14, 52, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
+                w.rod([c * 1027 + side * e * 14 for c in run], 13, 14, 86, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
     w.part = "band"
     for lat in (1.27, 0.68, -0.68, -1.27):
         n = int(round(math.tau * math.cos(lat) * 1060 / 60))
@@ -169,7 +169,7 @@ def build(w):
             s = np.cross(AXIS, c)
             for e in (-1, 0, 1):
                 d = W.unit(c + W.unit(s) * e * 0.095)
-                bottle(w, d * 1078, -d, 330.0 - 40 * abs(e), W.TEAMS[(k + e) % 3], W.TEAMS[(k + e + 1) % 3])
+                bottle(w, d * 1078, -d, 330.0 - 40 * abs(e), W.TEAMS[(k + e) % 3], W.BLUE)
             k += 1
     w.part = "mouth"
     for m, a in MOUTHS:
@@ -183,7 +183,7 @@ def build(w):
     rows = 44
     for a in range(rows):
         lat = -math.pi / 2 + math.pi * (a + 0.5) / rows
-        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 84)))
+        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 112)))
         for b in range(n):
             d = at(lat, math.tau * (b + 0.5 * (a % 2)) / n)
             if any(angle(d, m) < r + 0.05 for m, r in MOUTHS):
@@ -225,7 +225,7 @@ SHOTS = {
     "vault": eye(at(0.0, 1.45) * 600, at(0.12, 2.35) * 960, -at(0.05, 2.0), 92),
     "floor": eye(W.unit(CASKS[3] + 0.75 * W.tangent_pair(CASKS[3])[0]) * 720, CASKS[3] * 540, CASKS[3], 88),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Drop", "clumps"), "sky": "Hearth"}
+PARTS = {"membrane": "Masonry", "nucleus": "Tumblers", "cytoplasm": ("Drop", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "LanternCap", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.3},
     {"species": "GlowThreads", "element": "Mass", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},

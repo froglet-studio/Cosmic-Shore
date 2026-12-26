@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Left a Light On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Left a Light On
+  Description: Three empty roads go round the world at night, with a tall lamp every so often and a cone of light standing under each. Hardly anybody is about, only a few people waiting for a bus, walking a dog or looking for something they dropped. Fly from pool to pool along the kerb, or up inside a cone to the lamp, where it is busiest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69bed4ad183be33bf0db3420be0d06f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9ff6b6a6b1b51453b7675e0c407d1ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 22092200
+    RestlessExitVolume: 22089000
+    FrenzyEnterVolume: 22144600
+    FrenzyExitVolume: 22135000

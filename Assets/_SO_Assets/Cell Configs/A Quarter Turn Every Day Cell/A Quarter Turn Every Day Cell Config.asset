@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Quarter Turn Every Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Quarter Turn Every Day
+  Description: There is a man who turns them. That is the job. He goes along the rack with both hands, and he gives each one a quarter of a turn and a very small tip, and he does forty thousand before lunch. It has to be the same quarter and the same tip. It is to make the bits slide down into the neck. It takes six weeks. Then somebody takes the top off, and out go the bits, and in goes the cork, and it is somebody's wedding. They do not have a machine. They did have a machine. The core is a cork, with its wire on and its hat on, waiting. It is under a good deal of pressure and it says that it is absolutely fine. Do not shake anything. Do not sing the high part. There was a tenor in here in 1911 and they are still sweeping up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c96a2c083b747e54aff2139f65ee4c53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9746fd6c6bf16eef554fd15e4b4d6834, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 172137200
+    RestlessExitVolume: 172134000
+    FrenzyEnterVolume: 172213600
+    FrenzyExitVolume: 172204000

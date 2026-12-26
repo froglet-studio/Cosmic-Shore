@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Signed, Sealed Cell Config
+  m_EditorClassIdentifier:
+  CellName: Signed, Sealed
+  Description: The sorting office inside a living cell. Everything the core makes for somebody else comes here first, and is handed along from sac to sac, and has a bit of sugar stuck on it at each. The sugar is the address. Nobody in the building can read. Go in at a rim, between two sacs with one for a floor and one for a ceiling, up through a hole to the next, and leave the way the parcels do, down a road on the far side with something round and important just ahead of you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1808eba8a275f707f78389781b44e315, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc0e2f7a0cc0c0f9a79330cd6f5bfebd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08082a1fcfe309348962bafddeb19d8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15000
+    RestlessExit: 14800
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 69973200
+    RestlessExitVolume: 69970000
+    FrenzyEnterVolume: 70021600
+    FrenzyExitVolume: 70012000

@@ -154,7 +154,7 @@ SHOTS = {
     "mat": {"pos": [-60, -330, 420], "target": [-300, -330, -60], "fov": 84},
     "among": {"pos": [760, 420, 520], "target": [100, 200, -500], "fov": 74},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Splinter", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Pumice", "membrane": "Foam", "cytoplasm": ("Diatom", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "VenusBasket", "element": "Time", "count": 7, "cap": 7, "sites": W.WATER, "scale": 5.0},
     {"species": "Lantern", "element": "Space", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.8},

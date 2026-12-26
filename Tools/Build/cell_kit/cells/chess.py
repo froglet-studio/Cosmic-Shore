@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "chess"
@@ -47,7 +48,7 @@ def square(side, i, j):
     return d, a, np.cross(d, a)
 
 
-def turned(w, base, d, a, H, profile, team, second):
+def turned(w, base, d, a, H, profile, team):
     """A profile spun round: each ring of panels follows the slope of the profile there."""
     b = np.cross(d, a)
     for (h0, r0), (h1, r1) in zip(profile, profile[1:]):
@@ -60,13 +61,12 @@ def turned(w, base, d, a, H, profile, team, second):
             f0, f1 = q / rows, (q + 1) / rows
             ha, hb = h0 + (h1 - h0) * f0, h0 + (h1 - h0) * f1
             ra, rb = r0 + (r1 - r0) * f0, r0 + (r1 - r0) * f1
-            collar = r1 < r0 and h1 - h0 < 0.06 or r1 > r0 and h1 - h0 < 0.09
             for k in range(m):
                 g = math.tau * (k + 0.5) / m
                 o = a * math.cos(g) + b * math.sin(g)
                 t = b * math.cos(g) - a * math.sin(g)
                 go = d * (hb - ha) + o * (rb - ra)
-                w.plate(base + (d * (ha + hb) / 2 + o * (ra + rb) / 2) * H, np.cross(t, go), go, ((ra + rb) * H * math.tan(math.pi / m) * (0.94 if abs(rb - ra) < 0.04 else 0.80), 7, run / rows * 0.92), second if collar else team)
+                w.plate(base + (d * (ha + hb) / 2 + o * (ra + rb) / 2) * H, np.cross(t, go), go, ((ra + rb) * H * math.tan(math.pi / m) * (0.94 if abs(rb - ra) < 0.04 else 0.80), 7, run / rows * 0.92), team)
 
 
 def crown(w, base, d, a, H, kind, team, second):
@@ -121,10 +121,10 @@ def crown(w, base, d, a, H, kind, team, second):
 
 
 def piece(w, base, d, a, kind, H, side):
-    team, second = W.TEAMS[0 if side == 0 else 1], W.TEAMS[2]
+    team = W.TEAMS[0 if side == 0 else 1]                       # one colour to a side, as on any board; only its crown is pale
     w.part = kind
-    turned(w, base, d, a, H, PROFILE[kind], team, second)
-    crown(w, base, d, a, H, kind, team, second)
+    turned(w, base, d, a, H, PROFILE[kind], team)
+    crown(w, base, d, a, H, kind, team, W.BLUE if kind in ("king", "queen") else team)
 
 
 def board(w):
@@ -182,6 +182,14 @@ def taken(w):
         laid += 1
 
 
+def around(w):
+    """And nobody is watching the clock. Everybody's has stopped at a different time."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(26, 150, 290)):
+        f = np.array([math.sin(1.7 * k), math.cos(2.9 * k), math.sin(0.9 * k + 2)])
+        setting.clock(w, p, f, W.unit(p) + 0.3 * f[::-1], 92 + 20 * ((k * 0.618) % 1), W.TEAMS[k % 2], W.TEAMS[2], seed=k)
+
+
 def build(w):
     for n, (f, i, j, kind, side) in enumerate(BOARD):
         d, a, b = square(f, i, j)
@@ -190,6 +198,7 @@ def build(w):
     board(w)
     think(w)
     taken(w)
+    around(w)
 
 
 def by(n, x, y, z, tz, fov=86):
@@ -205,7 +214,7 @@ SHOTS = {
     "knight": by(12, -210, -230, 760, 690),
     "board": by(8, 330, -260, 600, 640, 92),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Tracery", "cytoplasm": ("Dust", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.8},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.5},

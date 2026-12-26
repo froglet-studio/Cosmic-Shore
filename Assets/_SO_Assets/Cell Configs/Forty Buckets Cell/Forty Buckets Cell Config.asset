@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Forty Buckets Cell Config
+  m_EditorClassIdentifier:
+  CellName: Forty Buckets
+  Description: It is only just stopped being winter. And you go round, and you knock in a little tap, and you say excuse me. And it goes, tick. And it goes, tick. And you wait. And you come back, and there is a bucket, and it is water. It looks like water. It tastes as if somebody had once told some water about a pudding. And you boil it, and you boil it, and you sit up all night with it, and you burn all of that wood, and there were forty buckets, and now there is that much. In a jug. And nobody says anything. And then somebody comes out with a plate. And there are three of them, and they are hot, and it goes over the top, and it goes slowly over the edge. And everybody looks at the trees, and says, thank you. And one of them goes, tick. Fly in under the drip, round the light, down along the fork, and in between the second one and the third. Tuck in your scarf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 510bc30971f912a25eda128e62d34f71, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31c5ce9b405bc27232fecb6a0afdb81b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 60011200
+    RestlessExitVolume: 60008000
+    FrenzyEnterVolume: 60058600
+    FrenzyExitVolume: 60049000

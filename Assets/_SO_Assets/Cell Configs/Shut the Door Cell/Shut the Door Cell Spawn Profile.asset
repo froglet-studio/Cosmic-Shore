@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Shut the Door Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 80455ed675ee598be38d8a7ea194f0f8, type: 2}
+  - {fileID: 11400000, guid: 304364f58756855898d8565f33e6bd7b, type: 2}
+  - {fileID: 11400000, guid: f33be021d541fb05a4bdb7e87355c3c9, type: 2}
+  - {fileID: 11400000, guid: f531bf9d27c8a746cac20a36de1abcc2, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: aff71de48920b5a07f2617e0fb4e0bae, type: 2}
+  - {fileID: 11400000, guid: 81f11d910b0182d0ef33f7f1bf266863, type: 2}
+  - {fileID: 11400000, guid: 305c80f2420ad633e1e60fe1e82d8971, type: 2}
+  - {fileID: 11400000, guid: 7db05cf0ca48103d8459acd1e390a1d5, type: 2}
+  - {fileID: 11400000, guid: abdcda0ae53ebf01da0e932276000207, type: 2}

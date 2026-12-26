@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Eggs, and Try Not to Shout Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Eggs, and Try Not to Shout
+  Description: He has been across once already with a pole, and once in a sack, and once with his manager on his back, who has not spoken since. Today he has carried a stove out to the middle, and lit it, and sat down. He is making an omelette. Under him the whole river goes over the edge, all round in a horseshoe, and it makes such a noise that you can lean on it. Fly in behind the water, where there is room between it and the rock and the light comes through. Then up over the lip and along the rope. The boat down there is where he will be sending the omelette, on a string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7642a7ac25e79965f32e42fd45f33a68, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0af2dd72a7fe4c2c76c926d2aa0fc28, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e403749ad7ead430c9069c9c3880ff5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 69294200
+    RestlessExitVolume: 69291000
+    FrenzyEnterVolume: 69341600
+    FrenzyExitVolume: 69332000

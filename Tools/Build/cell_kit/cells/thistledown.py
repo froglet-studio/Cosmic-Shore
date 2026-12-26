@@ -14,7 +14,7 @@ import world as W
 
 KEY = "thistledown"
 SEED = 5
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Pollen", "membrane": "Geese", "cytoplasm": ("Meadow", "streams"), "sky": "Afterglow"}
 NAME = "Thistledown"
 DESCRIPTION = "Six seed heads as wide as your turn. Burst through the bristles to the bright heart, then ride the stream of loose seeds to the next one."
 ORIGIN = {
@@ -74,7 +74,7 @@ def seed(w, at, go, dom, size):
     for k in range(9):
         a = k * math.tau / 9
         o = u * math.cos(a) + v * math.sin(a)
-        w.rod([top + o * 5 * size + (-go) * 2, top + o * 38 * size - go * 17 * size], 2.6, 2.2, 19 * size, dom)
+        w.rod([top + o * 5 * size + (-go) * 2, top + o * 38 * size - go * 17 * size], 3.4, 2.8, 19 * size, dom)
 
 
 def stream(k, t):
@@ -105,17 +105,17 @@ def meadow(w, rng):
             L = tall * (0.65 + 0.35 * rng.random())
             fan = side * (b - 1) * 0.2
             tip = lambda s, L=L, off=off, fan=fan: d * (ground + L * (s - 0.30 * s ** 3)) + off + (go * (0.72 * s * s) + fan * s) * L
-            w.rod([tip(s) for s in np.linspace(0.02, 1, 7)], 6.5, 1.8, L / 3.6, W.BLUE if (n + b) % 3 else W.TEAMS[n % 3], normal=W.unit(d - go * 0.4), taper=lambda s: 1.2 - 0.85 * s)
+            w.rod([tip(s) for s in np.linspace(0.02, 1, 7)], 6.5, 2.4, L / 3.6, W.BLUE if (n + b) % 3 else W.TEAMS[1], normal=W.unit(d - go * 0.4), taper=lambda s: 1.2 - 0.85 * s)
         if n % 11 == 4:
             w.part = "bud"
             H = tall * 1.15 + 40
             top = d * (ground + H) + go * H * 0.22
-            w.rod([d * ground - side * 26, d * (ground + H * 0.5) - side * 15 + go * H * 0.05, top], 5, 5, 16, W.TEAMS[n % 3])
+            w.rod([d * ground - side * 26, d * (ground + H * 0.5) - side * 15 + go * H * 0.05, top], 5, 5, 16, W.TEAMS[0])
             for row, (y, r, m) in enumerate(((6, 9, 6), (15, 13, 8), (26, 11, 8), (37, 6, 5))):
                 for k in range(m):
                     a = (k + 0.5 * (row % 2)) * math.tau / m
                     o = side * math.cos(a) + go * math.sin(a)
-                    w.plate(top + d * y + o * r, W.unit(o + d * 0.2 * (row - 1)), W.unit(d + o * (0.4 - 0.25 * row)), (r * 0.62, 2.2, 12), W.BLUE if row == 3 else W.TEAMS[(n + 1) % 3])
+                    w.plate(top + d * y + o * r, W.unit(o + d * 0.2 * (row - 1)), W.unit(d + o * (0.4 - 0.25 * row)), (r * 0.62, 2.2, 12), W.BLUE if row == 3 else W.TEAMS[1])
 
 
 def drifters(w, rng):
@@ -127,7 +127,7 @@ def drifters(w, rng):
         size = 0.45 + 0.65 * rng.random() ** 2
         p = d * rng.uniform(540, 1110)
         if room.free(p, 58 * size + 16):
-            seed(w, p, W.unit(WIND(d) + 0.35 * d * math.sin(n)), W.TEAMS[n % 3], size)
+            seed(w, p, W.unit(WIND(d) + 0.35 * d * math.sin(n)), W.TEAMS[2], size)
             room.see()
             n += 1
         if n == 62:
@@ -136,7 +136,7 @@ def drifters(w, rng):
 
 def build(w):
     for k, d in enumerate(ROUND):
-        stem(w, d, W.TEAMS[k % 3], k * 1.3)
+        stem(w, d, W.TEAMS[0], k * 1.3)
         w.sow(d * HEAD, d, W.WATER)
         w.sow(d * HEAD + LEAN * 1.0, d, W.BASKET)
     for k in range(6):
@@ -148,7 +148,7 @@ def build(w):
             a = j * W.GOLDEN + k
             off = 62 + 26 * (j % 3)                 # an open lane down the middle, seeds round it
             seed(w, at + (u * math.cos(a) + v * math.sin(a)) * off, W.unit(go + (u * math.sin(a) + v * math.cos(a)) * 0.35),
-                 W.TEAMS[(j + k) % 3], 0.8 + 0.25 * (j % 3))
+                 W.TEAMS[2], 0.8 + 0.25 * (j % 3))
     rng = np.random.default_rng(SEED)
     meadow(w, rng)
     drifters(w, rng)

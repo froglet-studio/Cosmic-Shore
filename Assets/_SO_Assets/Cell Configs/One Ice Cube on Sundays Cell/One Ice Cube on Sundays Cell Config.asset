@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Ice Cube on Sundays Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Ice Cube on Sundays
+  Description: It came from a supermarket. It was by the till, in cellophane, and it had been reduced. She did not want an orchid. It is on the windowsill now, and it has a stick up its back, and a clip, and a card that came with it that says one ice cube on Sundays. One. That is what it lives on. So on Sundays she goes and she gets it an ice cube, and she puts it on the bark, and stands there. It has never said anything. It has been in flower for seven months. It just hangs there in the light with its wings out, all the way along the stem, like something that came to the window one night and could not think of a reason to go. She talks to it a bit. She has told it nearly everything. And it is a very odd thing, but lately, if she is late, it leans. Fly in under the wing, round the light, over the lip, and up along the stem past the buds. Mind the ice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6abcb3741af026a65df05782944f3dd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5cf3db5ebef904a661a8582bd4940a13, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 37628200
+    RestlessExitVolume: 37625000
+    FrenzyEnterVolume: 37676600
+    FrenzyExitVolume: 37667000

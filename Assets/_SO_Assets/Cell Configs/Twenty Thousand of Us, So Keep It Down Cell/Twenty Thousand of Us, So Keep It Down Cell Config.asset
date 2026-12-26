@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twenty Thousand of Us, So Keep It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twenty Thousand of Us, So Keep It Down
+  Description: Up there is a field with a goat in it. That is what the soldiers saw. They rode about on it for a week. They said to each other, there was a town here, you could smell the bread. It was eighteen floors down. Everybody was in it. They had brought the cows. There was a school, and a place for making wine, and a church in the shape of a cross, and a hole all the way down from the top so that you could breathe, and nobody was to drop anything in it. At every corner there was a stone as big as a cartwheel, standing up in a slot, and you could shut it with one finger from the inside, and from the outside you could not shut it, or open it, at all. The baby was the difficulty. The core is the well. It is the only thing in the place that goes the whole way up, so it knows about the weather.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e399ef30e9936ab23be2cf35d3cdf97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6508bef04aabdb14eec4803ed8eaca4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17400
+    RestlessExit: 17200
+    FrenzyEnter: 31700
+    FrenzyExit: 31100
+    RestlessEnterVolume: 240637200
+    RestlessExitVolume: 240634000
+    FrenzyEnterVolume: 240696600
+    FrenzyExitVolume: 240687000

@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 
 KEY = "cenotes"
@@ -117,6 +118,7 @@ def build(w):
         w.plate(x * (FLOOR + 5 * math.cos(a / 46 * math.pi)), W.unit(x + o * 0.13 * math.sin(a / 46 * math.pi)), o, (47, 7, 47), W.BLUE if wave == 0 else LOWER)
         if a < 60 or 210 < a < 250:
             w.sow(x * (FLOOR + 6), x, (W.BED, W.LEDGE)[int(a) % 2])
+    land.first(w, "arch")
 
 
 def eye(at, to, fov=84):
@@ -132,7 +134,7 @@ SHOTS = {
     "hall": eye(_a * 640 - _b * 170 + _s * 40, _b * 700 + _s * 60, 94),
     "up": eye(_a * 530 + _s * 120, _a * 1100 - _s * 60, 92),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.5},
     {"species": "Lotus", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},

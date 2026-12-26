@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -105,6 +106,8 @@ def build(w):
             b = T.ground(d, s, q * 105, 2)
             w.sow(b, b, W.BED)
         blade(w, T.ground(d, -s, 40, 16), W.unit(-s + d * 0.35), W.unit(d + s * 0.35), 120, 42, W.TEAMS[k % 3], k)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, float=W.TEAMS[2], blade=W.TEAMS[0], tooth=W.TEAMS[0], stem=W.TEAMS[1])
 
 
 _ax = W.unit((0.2, 0.95, 0.25))
@@ -116,7 +119,7 @@ SHOTS = {
     "over": {"pos": _at(1.6, 1000, 330), "target": _at(2.2, 640, 40), "fov": 88},
     "out": {"pos": _at(3.4, 520, -60), "target": _at(3.8, 960, 40), "fov": 96},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Ammonites", "cytoplasm": ("Minnow", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "TubeSponge", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

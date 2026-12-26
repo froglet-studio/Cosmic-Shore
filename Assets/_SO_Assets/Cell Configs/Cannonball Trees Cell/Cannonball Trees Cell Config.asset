@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Cannonball Trees Cell Config
+  m_EditorClassIdentifier:
+  CellName: Cannonball Trees
+  Description: Trunks wrapped in their own ropes, and on the ropes hang iron balls the size of houses, with hooded flowers between them. Weave up through the tangle. Some of the balls have fallen and burst, and those you can fly into.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0f81570b261ab91d6759ee6a2ff947f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a299395c8668838abbbd8c99a2755408, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 19600
+    RestlessExit: 19400
+    FrenzyEnter: 33100
+    FrenzyExit: 32500
+    RestlessEnterVolume: 27135200
+    RestlessExitVolume: 27132000
+    FrenzyEnterVolume: 27246600
+    FrenzyExitVolume: 27237000

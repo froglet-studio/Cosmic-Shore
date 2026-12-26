@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Look Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Look Up
+  Description: Everything else in the garden has gone to bed. It has chosen today, in the snow, in the dark end of the year, and now that it is here it has gone shy. It has been told it is beautiful. It says that is very kind of you, and it says it to the ground. If you want to see its face you must get down on your knees in the snow, and put your cheek right on the cold, and look up, and then you will find that it has got freckles, and is very pleased you came. Fly in low, right over the snow, and up into the bowl, through the ring of little horns, round the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec5ad2e25a0be0e191656b22e8c34972, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9413857cebd817ee512fa2e26592a674, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 35932200
+    RestlessExitVolume: 35929000
+    FrenzyEnterVolume: 35979600
+    FrenzyExitVolume: 35970000

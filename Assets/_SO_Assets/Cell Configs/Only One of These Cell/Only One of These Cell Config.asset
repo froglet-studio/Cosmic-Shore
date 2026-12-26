@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Only One of These Cell Config
+  m_EditorClassIdentifier:
+  CellName: Only One of These
+  Description: The tip of a finger, as wide as the world. Its ridges run in rings round three whorls, with a valley between each pair, and sweat stands on the crests. One old scar cuts straight across them all. Ride a valley round and round, or take the scar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c670c4174a4dd8826556583af898e72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3ba870cd08e4ada9ddb63e912cf6182, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 54429200
+    RestlessExitVolume: 54426000
+    FrenzyEnterVolume: 54478600
+    FrenzyExitVolume: 54469000

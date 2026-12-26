@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -127,6 +128,8 @@ def build(w):
                 w.plate(T.ground(d, o, 62 - 15 * j, 11 + 12 * j), W.unit(d + o * (0.7 - 0.6 * j)), np.cross(d, o), (17, 9, 27 - 6 * j), W.TEAMS[k % 3])
         b = T.ground(d, T.round_about(d, k), 112, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, needle=W.TEAMS[0], lip=W.TEAMS[2], scale=W.TEAMS[2], sheath=W.TEAMS[1], nest=W.TEAMS[1], core=W.TEAMS[1])
 
 
 D0 = CONES[1]
@@ -139,7 +142,7 @@ SHOTS = {
     "among": {"pos": (D1 * 800 + O1 * 300).tolist(), "target": (D1 * 720 - O1 * 100).tolist(), "fov": 92},
     "floor": {"pos": (D1 * 530 - O1 * 240).tolist(), "target": (D1 * 600 + O1 * 100).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Brambles", "cytoplasm": ("Needles", "even"), "sky": "Frost"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
     {"species": "LanternCap", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

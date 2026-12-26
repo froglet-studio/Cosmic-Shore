@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Up in the Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Up in the Rain
+  Description: All winter there is a small brown knob on the cedar tree. It is about the size of a golf ball, it has dents in it, and nobody has ever said anything about it at all. And then one night in April it rains. And in the morning you look out, and it has got hold of about sixty long orange arms from somewhere, and they are wet, and they are waving. It looks like something that has come up from the bottom of the sea to see about a job. The dog will not go past it. And it is only going to do this the once. By Saturday it will have dried up, and it will be a knob, and you will bring somebody out especially, and they will look at the knob, and they will look at you. Fly in between the arms, in by a dent, round the light, and out along a tongue to the very end. It is quite soft. It is on its way to see an apple tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8cd697b6b5809895baaa75ab8b59165b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e446e3ff87d7ef853ce9a2fbd716c2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 55780200
+    RestlessExitVolume: 55777000
+    FrenzyEnterVolume: 55827600
+    FrenzyExitVolume: 55818000

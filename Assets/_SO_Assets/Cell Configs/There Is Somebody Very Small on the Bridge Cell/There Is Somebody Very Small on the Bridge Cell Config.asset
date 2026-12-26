@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Somebody Very Small on the Bridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Somebody Very Small on the Bridge
+  Description: You do it with two hands. You let a bit out with this one, and you take a bit in with that one, and so you go along. And there is a mountain. And there is a lot of nothing, and the nothing is mist, and he has not painted it, he has only left it, and that is the hardest part and it took him a week. And there are three pine trees who have known each other for a long time. And there is a waterfall. And there is a bridge, and there is somebody on it, very small, with a stick, he has stopped to look at the waterfall. And he has been looking at it for nine hundred years. And you go on. And there is his house, there is a light on in it, he is expected. And you want to say so. And you can roll it on a bit, to see if he gets there. And you can roll it back. Fly in at the gap, round the light, along the mountains with the river on your left, and out past the red stamp. Do not lick your fingers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a98628f84ac3dc31685d295b232555d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07058b22183b52f4aa1e467887637dac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 24181200
+    RestlessExitVolume: 24178000
+    FrenzyEnterVolume: 24227600
+    FrenzyExitVolume: 24218000

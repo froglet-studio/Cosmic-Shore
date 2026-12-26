@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just a Bit More Off the Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just a Bit More Off the Left
+  Description: Somebody very patient has been at these hedges. There is a peacock with its tail up, a rabbit, a corkscrew you can wind right down, a tower of balls and a ring to jump through, and two enormous pairs of shears still snipping in the air. Low clipped borders loop about between them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88aee4aac29d9a168e9c1109453590a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 911ebacd1351d2ab8cece02960ba9ced, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 17456200
+    RestlessExitVolume: 17453000
+    FrenzyEnterVolume: 17506600
+    FrenzyExitVolume: 17497000

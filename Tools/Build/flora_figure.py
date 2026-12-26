@@ -116,8 +116,12 @@ class Figure:
 
     def settle(self, rounds=14, shrink=0.9):
         """Flush: in a clipping pair the LATER prism yields, by shrinking and at last by leaving."""
+        near = None
         for turn in range(rounds + 6):
-            bad = self.clips()
+            if near is None:          # shrinking moves nothing, so the pairs that can ever meet are found once
+                C, R, s = self.arrays()
+                near = W.near_pairs(C, np.linalg.norm(np.maximum(s, SMALLEST) / 2, axis=1))
+            bad = near[W.overlaps(C, R, np.array(self.s) / 2, near) > 0] if len(near) else near
             if not len(bad):
                 return
             losers = set(np.unique(bad[:, 1]).tolist())
@@ -126,6 +130,7 @@ class Figure:
                     self.s[i] = np.maximum(SMALLEST, self.s[i] * shrink)
             else:
                 self.drop(losers)
+                near = None
 
     def connect(self, reach):
         """Each prism's limb: the shortest-step path from the crystal over neighbours no further than `reach` apart."""

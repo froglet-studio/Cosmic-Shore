@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Good Earring Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Good Earring
+  Description: The bag of a vacuum cleaner, on a Saturday morning, still going round. Everything in here was under something an hour ago. There is a sock, some of a jigsaw, four building bricks, a very small knight, and the spider from behind the sofa, who had been there for two years and has put it in writing. The one in the middle is made of dust, and has ears. One of the good earrings is in here too, and in a minute the noise is going to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49c1220bde0d1f23e7321f21ab18880f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58db724f932360a4c7dd2b490da7d682, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 162338200
+    RestlessExitVolume: 162335000
+    FrenzyEnterVolume: 162403600
+    FrenzyExitVolume: 162394000

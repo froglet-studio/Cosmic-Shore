@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Neither of Them Moves Cell Config
+  m_EditorClassIdentifier:
+  CellName: Neither of Them Moves
+  Description: The ground was too heavy for horses, and an engine that drove onto it went down to its axles and is still there. So nobody drives on it. There is an engine on this side, and an engine on that side, and a wire in between, and a plough on the wire. This one winds it in, and then that one winds it back. The plough is a see-saw with six blades on each end, so it never has to turn round, and the man who steers it only has to change seats. They whistle to each other. One for go, two for stop, and three for lunch. They have been working together for eleven years and have never met, but each of them knows what the other one had on his sandwich, because it is on the wire.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d0b71b2ef9abe687abb132e8c616a1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7d69f42d2934642d9b72ec9cbc076a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 40676200
+    RestlessExitVolume: 40673000
+    FrenzyEnterVolume: 40723600
+    FrenzyExitVolume: 40714000

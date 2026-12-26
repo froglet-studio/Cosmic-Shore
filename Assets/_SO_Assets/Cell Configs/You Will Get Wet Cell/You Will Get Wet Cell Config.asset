@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Get Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Get Wet
+  Description: It said so on the board, in letters as tall as a person, and there was a picture. The water comes down a long trough right round the core, in and out and gently, with people sitting in hollow logs and waving to each other. Then a chain takes them up and up to the very top of the sky, where it goes quiet. Then there is the drop. At the bottom of it the log in front has just gone in, and the water has gone up on both sides higher than the hill. Somebody on the bridge has brought an umbrella. Fly down the drop and through the gap in the splash.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea0ebbe815faa77c9ae46ab0d2c509fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6534263c6805a3f736c8353726d23cb2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 26363200
+    RestlessExitVolume: 26360000
+    FrenzyEnterVolume: 26410600
+    FrenzyExitVolume: 26401000

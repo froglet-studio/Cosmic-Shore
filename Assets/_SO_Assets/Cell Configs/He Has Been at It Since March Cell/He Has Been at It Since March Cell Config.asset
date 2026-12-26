@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been at It Since March Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been at It Since March
+  Description: There are four thousand of them. He started in March. He has done it in his socks. He has not sneezed since Easter. The core is the man, and he has the last one in his hand, and he is about to put it down. They go round and round the whole cave in one long line, in and out, and there is a bridge, and there is a bit that he is rather proud of with stairs. There is somebody coming from the paper. All that has to happen now is nothing. The cat has not seen what the fuss is about. She has been very good, on the whole. She has watched him the whole time, from the ledge, with her front feet together. There is one just by her, at the very beginning, and it is so nicely balanced, and it is so exactly the size of a paw. She only wants to see if it moves. It moves. He has not turned round. He can hear something. It sounds like rain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50eea588531611b5a7004f82e4575199, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 048c3910ad04b07f2f4edab1cdd8977c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 71340200
+    RestlessExitVolume: 71337000
+    FrenzyEnterVolume: 71391600
+    FrenzyExitVolume: 71382000

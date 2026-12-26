@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rent Is Very Reasonable Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rent Is Very Reasonable
+  Description: It hangs in a tree, and it is the size of a football, and it is the ugliest thing you ever saw. It is grey, it has lumps on. It has about four leaves on the top, like a hat somebody has left on a boiler. And if you cut it open, it is a block of flats. It is all rooms. There are corridors, there is a nursery, there is a front door and a back door, and there is a room at the bottom with nothing in it but rubbish. And the ants did not make it. That is what they thought for two hundred years, that ants had got in and made a mess. No. It grows like that. It grows the whole thing, with the doors, on the off chance. And the ants move in, and they do not pay, but they do put the rubbish in the right room, and the plant eats it. And nobody has ever had to have a word with anybody. Fly in at the front, round the hall, up a corridor, and out by the back. Wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e8c8b65d376bbde47d2034986de0e51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2de4d4d893c051c5136e2a2ea8b18e6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 32369200
+    RestlessExitVolume: 32366000
+    FrenzyEnterVolume: 32417600
+    FrenzyExitVolume: 32408000

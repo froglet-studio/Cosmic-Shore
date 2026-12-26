@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -112,6 +113,8 @@ def build(w):
         spruce(w, d * (T.FLOOR + 6), d, 330 + 90 * math.sin(k * 2.2), W.TEAMS[k % 3], k)
         b = T.ground(d, T.round_about(d, k), 90, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, log=W.TEAMS[2], end=W.TEAMS[2], stub=W.TEAMS[2], root=W.TEAMS[1], pole=W.TEAMS[1], spray=W.TEAMS[0], bough=W.TEAMS[0])
 
 
 def look(k, x, h, y, tx, th, fov):
@@ -126,7 +129,7 @@ SHOTS = {
     "inside": look(1, -520, 540, 10, 300, 522, 88),
     "arches": look(2, -560, 560, 14, 200, 520, 88),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Foam", "cytoplasm": ("Spore", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Toadstools", "cytoplasm": ("Needles", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "Fiddlehead", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},

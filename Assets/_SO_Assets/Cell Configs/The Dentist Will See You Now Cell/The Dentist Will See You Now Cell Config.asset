@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dentist Will See You Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dentist Will See You Now
+  Description: It is in the corner, by the magazines. It has been there since the practice opened. It is tall and it is green and it goes straight up, it has yellow edges, and it is in a pot that has got gravel in it and one toffee paper. Nobody waters it. Nobody has ever moved it. It has heard every word that anybody has said in that room, which is mostly nothing, and the noise from next door. It does not wave about. It stands there quite straight with its arms by its sides, being an example. And you sit opposite with your coat on, and after a while you start to look at the bands. They go up, light, dark, light, dark, and you think that if you went in there, in among them, and kept quite still, they might call somebody else. There is a light on inside. It is quite nice in there. Fly in low between the blades, round the light, up where they lean apart, and out over the points. Somebody has been in there since Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a361635c1b80c7e1958d592fbaeac1ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc5a045923746a18a3a202d6496a50b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 63067200
+    RestlessExitVolume: 63064000
+    FrenzyEnterVolume: 63114600
+    FrenzyExitVolume: 63105000

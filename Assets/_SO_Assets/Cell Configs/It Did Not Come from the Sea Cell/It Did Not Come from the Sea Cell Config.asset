@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Come from the Sea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Come from the Sea
+  Description: Ask anybody. They will tell you that divers bring it up. They can see it in their minds, the man with the knife, the bubbles, the coral. It grew on a fence. It is a cucumber that was left too long, and dried, and its skin came off, and what was holding it up all that time turned out to be this. It does not mind about the divers. It would quite like to have been there. Fly in through the net where the skin has come away, along a corridor, round the core, and out at the open end with all the seeds.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 07048bfee7f719745f7155caab5b4e48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 835839de96238210a6ea2f27eb1079ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 59459200
+    RestlessExitVolume: 59456000
+    FrenzyEnterVolume: 59506600
+    FrenzyExitVolume: 59497000

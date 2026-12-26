@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Room Service for One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Room Service for One
+  Description: It is a tree and it is upside down and it is standing in a lake. The core is where the cord comes in. From there it goes out into boughs, and the boughs into twigs, and at the end of every twig there is a soft finger with a loop of blood in it, just under the skin. The lake is hers. The tree is his. The two of them never touch, there is a wall between them as thin as a soap bubble, and everything goes through that wall. Air. Sugar. Some of last night's curry. Come down among the fingers and feel the jets come up through the floor, one from each hole, eighty times a minute. Nobody asked her for any of this. She was only having a sit down. He has just had his elevenses. It is room service, for one, for nine months, and he has never once said thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b1d128a8792cce304f940eab014b478, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 104e904f4cfc645b823788d2ce84cc1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 19895200
+    RestlessExitVolume: 19892000
+    FrenzyEnterVolume: 19942600
+    FrenzyExitVolume: 19933000

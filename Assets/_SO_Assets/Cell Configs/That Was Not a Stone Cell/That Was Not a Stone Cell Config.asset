@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was Not a Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was Not a Stone
+  Description: You have just stepped over it. Do not look round, it will be unbearable. It has two leaves and no stalk and no branches, and it has painted itself the exact brown of the pebbles on either side, cracks and all, and it has been sitting here for forty years going, nothing, nobody, only us stones. It is extremely good at it. Goats have stood on it. And then one afternoon in the autumn it cannot stand it any longer, and it splits down the middle, and up comes a great big shining daisy, hello. And by four o'clock it has gone in again and is saying nothing. Fly in down the crack, round the core, up past the daisy, and see how many of the others you can catch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98894f6d7bb1bc7c2e5ec6a338e5176b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93343180e41b541ca75911edffbb953b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 44904200
+    RestlessExitVolume: 44901000
+    FrenzyEnterVolume: 44951600
+    FrenzyExitVolume: 44942000

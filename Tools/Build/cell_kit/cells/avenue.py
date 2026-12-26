@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -129,6 +130,7 @@ def build(w):
         if i % 4 == 0:
             b = T.ground(d, s, 40, 2)
             w.sow(b, b, W.BED)
+    land.first(w, "root")
 
 
 def V(n, a, h):
@@ -141,7 +143,7 @@ SHOTS = {
     "crossing": {"pos": V(0, -0.62, 130), "target": V(0, 0.05, 90), "fov": 94},
     "roof": {"pos": V(0, 1.3, 560), "target": V(0, 1.75, 230), "fov": 88},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Acorn", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},
     {"species": "Allium", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

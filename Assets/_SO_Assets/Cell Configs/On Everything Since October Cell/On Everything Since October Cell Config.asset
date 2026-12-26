@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: On Everything Since October Cell Config
+  m_EditorClassIdentifier:
+  CellName: On Everything Since October
+  Description: It was the outside of a tree. Then somebody came along with a small curved knife and undid it, and laid it in the sun, and it felt a bit exposed. So it curled up. It curled up and it curled up until there was nothing showing, and it thought, there, that is that. It was in a jar for a while. And then one October somebody put some on a bun. Now it is on the coffee and in the candles, and it is in the soap, and there is a cushion that smells of it, and a car, and by the second week of January nobody can so much as look at it. Fly in at the loose edge and follow it round, and round again, to the core. Straight out through the end. Do not breathe in sharply.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 574efc5c20f4ac9fb36c1ac1743bc7d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99016bd6e90bba1dc6b07fd1b4368805, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 93366200
+    RestlessExitVolume: 93363000
+    FrenzyEnterVolume: 93412600
+    FrenzyExitVolume: 93403000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No Dragons Were Used Cell Config
+  m_EditorClassIdentifier:
+  CellName: No Dragons Were Used
+  Description: It is the pinkest thing in the shop and it is covered in green flames, and small children step back from it. It grows on a cactus that has climbed a tree. The flower opens for one night, as wide as a dinner plate, and a bat comes. After all of that somebody cuts it in half, and it is white, with a thousand little black dots, like a page that has been full stops all the way down, and it tastes a bit like a pear that has had bad news. Fly in over the cut edge, through the dots, round the core, and out between the flames.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e75d59c16ebe039dadb3f695f360de3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ed63e7e2738d8363aa519a14dbc3cb2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 118150200
+    RestlessExitVolume: 118147000
+    FrenzyEnterVolume: 118197600
+    FrenzyExitVolume: 118188000

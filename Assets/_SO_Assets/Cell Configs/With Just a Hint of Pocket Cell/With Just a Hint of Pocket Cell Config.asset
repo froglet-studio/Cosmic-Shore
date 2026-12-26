@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: With Just a Hint of Pocket Cell Config
+  m_EditorClassIdentifier:
+  CellName: With Just a Hint of Pocket
+  Description: You do not gulp it. The core is a moth. He has a napkin, and he has shut one eye. He holds a bit up to the light. He says that this is a Scottish one, from the north side of a hill, and that there was rain. He says nineteen fifty-one. He gets a note of pipe, and a note of dog, and then, a good while after, right at the back, with just a hint of pocket, peppermint. The children do not do it like that. There are three of them, and they are grubs, and they have started at one end and they are going to stop when there is not any more. He has asked them what they think of the sleeve. They said, more. Somebody once hung a small white ball in here to keep him out. He thought about it for a day or two. He says that it goes very well with the lining.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22a26aaacffbf4f63c4001def2a5c4d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0cb9e0f0e7df39b9a94c5d81f95174ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 116032200
+    RestlessExitVolume: 116029000
+    FrenzyEnterVolume: 116098600
+    FrenzyExitVolume: 116089000

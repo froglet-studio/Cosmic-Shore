@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold the Front Page Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold the Front Page
+  Description: Five great presses run at full speed, with one endless sheet of paper racing over and under the rollers. Finished papers flap off the end and away round the world. Follow the sheet up from the reel and over the top, or slip between the drums.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff6349bed90a5ba52980d5d67b5549ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 610d29e5cbfcc84a1608d2c39b42e7e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15200
+    RestlessExit: 15000
+    FrenzyEnter: 26900
+    FrenzyExit: 26300
+    RestlessEnterVolume: 37553200
+    RestlessExitVolume: 37550000
+    FrenzyEnterVolume: 37602600
+    FrenzyExitVolume: 37593000

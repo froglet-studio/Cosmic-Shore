@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Look Into My Eyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Look Into My Eyes
+  Description: A cuttlefish has wrapped itself round the core and is holding it still in eight banded arms while the stripes run down its back. Fly the ripples of the fin that goes right round it, along the bands, and in past an eye shaped like a W.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6ea8928b2f5f03b747709c8a4dd30c7b, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c02a7404dd569789038abd21d396e6d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59b3042bbd00625d07136b8084f8e692, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 47653200
+    RestlessExitVolume: 47650000
+    FrenzyEnterVolume: 47702600
+    FrenzyExitVolume: 47693000

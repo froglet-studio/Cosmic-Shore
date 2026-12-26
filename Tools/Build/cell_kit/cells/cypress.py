@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -81,8 +82,8 @@ def tree(w, d, k, s, dom):
             g = W.unit(path[j] - path[j - 1])
             for z in (-1, 1):
                 for m in range(2):
-                    h = W.unit(q * z + g * (0.35 + 0.45 * m))
-                    w.plate(path[j] - g * 15 * m + h * 25, d, h, (12, 3, 40), W.BLUE if (i * 3 + j + m + z) % 19 == 0 else dom)
+                    h = W.unit(q * z + g * 0.55)
+                    w.plate(path[j] - g * 16 * m + h * 33, d, h, (12.5, 3.4, 44), W.BLUE if (i * 3 + j + m + z) % 19 == 0 else dom)
         if i % 2 == 0 and i < 12:
             beard(w, path[4] - d * 7, 120 + 70 * rng.random(), T.after(dom, 2), k + i)
         if i % 5 == 1:
@@ -119,6 +120,8 @@ def build(w):
     for k, d in enumerate(TREES):
         tree(w, d, k, SIZE[k], DOMS[k])
     water(w)
+    # by what a thing is, not by which tree it belongs to: bark, needles, and all that stands in the water
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[1], spray=W.TEAMS[0], ring=W.TEAMS[0], knee=W.TEAMS[2], beard=W.TEAMS[2])
 
 
 D0 = TREES[4]
@@ -129,7 +132,7 @@ SHOTS = {
     "surface": {"pos": T.ground(D0, O0, 420, 230).tolist(), "target": (D0 * 640).tolist(), "fov": 90},
     "moss": {"pos": (D0 * 800 + O0 * 290).tolist(), "target": (D0 * 830).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Rootball", "membrane": "Drizzle", "cytoplasm": ("Needles", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Papyrus", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

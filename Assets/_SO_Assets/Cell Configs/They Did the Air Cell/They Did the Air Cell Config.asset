@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did the Air Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did the Air
+  Description: They look like stones. They would like you to know that they have heard that one. Each of them is a sort of cushion, and on the top of the cushion there is a film of slime about as thick as a stamp, and that is them, that is all of them. A bit of mud comes down. They climb up through it and start again. They do a millimetre in a good year. For three thousand million years there was nobody else, there was only this, and it was green, and the water was warm, and all along the top of it there were bubbles. It was just something that they gave off. They did not want it. It went up. After a while there was enough of it to turn the sky blue. The core is a bubble. Take a deep breath. That was them. They do not need thanking, but nobody ever has.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e41dcf04956e5eb04b94909f8f87b002, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a4ea3d631f13a3ec01a8b02caf3d07e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17000
+    RestlessExit: 16800
+    FrenzyEnter: 29700
+    FrenzyExit: 29100
+    RestlessEnterVolume: 247032200
+    RestlessExitVolume: 247029000
+    FrenzyEnterVolume: 247095600
+    FrenzyExitVolume: 247086000

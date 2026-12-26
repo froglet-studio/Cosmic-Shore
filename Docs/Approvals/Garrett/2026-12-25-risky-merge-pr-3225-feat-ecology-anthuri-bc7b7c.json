@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-25-risky-merge-pr-3225-feat-ecology-anthuri-bc7b7c",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-25T19:24:33+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3225 (feat(ecology): anthurium, cocoa, lavender and water hyacinth) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/wild-flora-50",
+  "pr": 3225,
+  "commit": "fab5008d1",
+  "paths": [
+    ".claude/skills/flora/SKILL.md",
+    "Assets/_Prefabs/FloraAndFauna/AnthuriumFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/AnthuriumFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/ArtichokeFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/ArtichokeFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/BanksiaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/BanksiaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/BromeliadFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/BromeliadFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/ChollaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/ChollaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/CocoaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/CocoaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/ColumbineFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/ColumbineFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/CyclamenFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/CyclamenFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/DaffodilFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/DaffodilFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/DahliaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/DahliaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/DesertRoseFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/DesertRoseFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/FuchsiaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/FuchsiaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/HibiscusFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/HibiscusFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/HonestyFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/HonestyFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/HopsFlora.prefab"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}

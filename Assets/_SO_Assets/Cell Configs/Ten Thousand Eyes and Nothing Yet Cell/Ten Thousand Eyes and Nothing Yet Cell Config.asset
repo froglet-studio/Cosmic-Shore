@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Ten Thousand Eyes and Nothing Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Ten Thousand Eyes and Nothing Yet
+  Description: Hold up your thumb. A hundred thousand million of them went through it just then, and did not notice it. They come from the middle of the sun and they go through the world as if it was not there. So somebody dug a hole a mile down, where it is quiet, and filled it with the cleanest water there has ever been, and put ten thousand glass eyes round the walls, and turned the light off. Then they waited. Now and again, about as often as you sneeze, one of them does hit something, and there is a small blue ring on the wall for a hundred millionth of a second. That is it. That is all there is. Find the ring and fly back down the light to where it started. The two in the boat are polishing. One of them has dropped the cloth. It is not a hard job but you must not breathe on anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d896f9524d54c25b3581aa646c39e4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9db4cbbcdd34790e542e9372fa2e8fad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 19190200
+    RestlessExitVolume: 19187000
+    FrenzyEnterVolume: 19237600
+    FrenzyExitVolume: 19228000

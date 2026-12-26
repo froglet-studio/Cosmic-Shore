@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Its Own Seat on the Bus Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Its Own Seat on the Bus
+  Description: Oom. Wait for it. Pah. No, that is somebody else, you only do the oom. The core sits in the middle of sixteen feet of pipe, with its cheeks out. It goes in at a cup no bigger than an egg, and round, and down through the four pistons where it can be sent the long way if the tune wants to go lower, and round again, and it gets wider all the time, so slowly that you never see it, until it is a room, and then it opens, and it is the whole sky. Fly in at the big end, against the wind, and see how far you get. Nobody chose it. All the trumpets had gone, and he was tall. He is thirty-four now and he carries it up the stairs himself. It has its own seat on the bus. And when it stops, everyone suddenly notices that there was a floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3dcb3e02300a1f14391174e85b977b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6044a545710ae63782a12f13efc1e56f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 29863200
+    RestlessExitVolume: 29860000
+    FrenzyEnterVolume: 29912600
+    FrenzyExitVolume: 29903000

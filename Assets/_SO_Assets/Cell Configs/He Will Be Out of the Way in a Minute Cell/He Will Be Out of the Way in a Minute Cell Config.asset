@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Be Out of the Way in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Be Out of the Way in a Minute
+  Description: He only wanted to get past. He was going along in the way that he does, and he looked round, and it was all quiet. The birds had stopped. Every single person that there is was looking at him. They were in fields, and on roofs, and in the road, and they had cardboard glasses on. The core is the moon. He is in front of the sun. He did not know. You cannot see it from where he is, it is just behind him and it is terribly warm, and he had thought that it was only that he was blushing. He has said sorry. He has said that he will be out of the way in a minute. And nobody was cross. They were crying, some of them. An old man had taken his hat off. Down on the ground, under all of the trees, there were hundreds of tiny suns with a bite out of them. He has gone a bit slower, just at the end. He thinks that it may have been for him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e52f4c52f24ec998bd4402f3ebb20b1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ec62d639f746537bd629fea319764d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 77890200
+    RestlessExitVolume: 77887000
+    FrenzyEnterVolume: 77962600
+    FrenzyExitVolume: 77953000

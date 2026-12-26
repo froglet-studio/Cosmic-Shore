@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Before the Bluebells Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Before the Bluebells
+  Description: It ate nuts until it was a ball, wove a bigger ball out of honeysuckle bark, got in, pulled its tail up over its nose and turned itself down. It is as cold as the wood is. Its heart goes once every few seconds, and if you put your ear to it you can hear it snore. The core is what is keeping it going. Fly round inside the tail, over the paws, and out past the ears, and do it quietly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23d7a55ae37cd52541c3a4ea2b03cbee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f080111b5ca0a7fca0a1a033cc2599c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 40809200
+    RestlessExitVolume: 40806000
+    FrenzyEnterVolume: 40858600
+    FrenzyExitVolume: 40849000

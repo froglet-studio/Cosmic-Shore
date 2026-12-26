@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -93,6 +94,8 @@ def build(w):
         o = T.round_about(UP, j * 1.7 + 0.4)
         c = trunk_path(0.35 + 0.13 * j)
         w.sow(c + o * 92, W.unit(o + UP * 0.4), W.CLIMB)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, bough=W.TEAMS[1], leaf=W.TEAMS[0], root=W.TEAMS[2], trunk=W.TEAMS[2])
 
 
 SHOTS = {
@@ -101,7 +104,7 @@ SHOTS = {
     "bough": {"pos": (W.unit(X + UP * 0.35) * 800).tolist(), "target": (W.unit(X * 0.4 + Y + UP * 0.1) * 880).tolist(), "fov": 90},
     "fist": {"pos": (W.unit(X - UP * 0.4 + Y * .2) * 690).tolist(), "target": (W.unit(X * .4 - UP + Y * .3) * 480).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Samara", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Antlers", "membrane": "Canopy", "cytoplasm": ("Samara", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "LeafSpray", "element": "Time", "count": 14, "cap": 18, "sites": W.LEDGE, "scale": 0.9},
     {"species": "BeardLichen", "element": "Time", "count": 16, "cap": 24, "sites": W.LEDGE, "scale": 0.8},

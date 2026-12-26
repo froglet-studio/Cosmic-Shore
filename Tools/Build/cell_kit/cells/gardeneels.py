@@ -17,7 +17,7 @@ KEY = "gardeneels"
 SEED = 91
 NAME = "Garden Eels"
 DESCRIPTION = "Hundreds of eels sway out of the sand with their faces to the current. Slalom them flat out, then follow the shadow of the great ray, where every one of them has ducked."
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Tussock", "cytoplasm": ("Jelly", "streams"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living colony that feeds on what the current brings past the core",
     "today": "a plant stands still when a vessel passes",
@@ -168,6 +168,8 @@ def build(w):
     B.plots(w, W.LEDGE, 8, parts=("wing",))
     B.plots(w, W.BASKET, 9, air=(620, 800))
     B.plots(w, W.WATER, 9, air=(820, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, eel=W.TEAMS[2], wing=W.TEAMS[1], back=W.TEAMS[1], belly=W.TEAMS[1], face=W.TEAMS[1], tail=W.TEAMS[1], plankton=W.TEAMS[1], ripple=W.TEAMS[0], burrow=W.TEAMS[0])
     room.open_starts(w)
 
 

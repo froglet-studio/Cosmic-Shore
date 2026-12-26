@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "comets"
@@ -144,12 +145,28 @@ def star(w):
             w.sow(W.unit(p + b * 0.12) * 452, W.unit(p + b * 0.12), (W.BED, W.WATER)[k % 4 == 1])
 
 
+def shower(w):
+    """The dust each one leaves behind it, met again every year: a shower of meteors, all out of one place in the sky."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 360)
+    from_ = np.array([-1500.0, 1300.0, 500.0])
+    for shot in SHOTS.values():                                              # not across a camera
+        if "pos" in shot:
+            p, q = np.array(shot["pos"]), np.array(shot["target"])
+            e.more += [p + W.unit(q - p) * t for t in (0, 60, 130, 200)]
+    for k, L in enumerate(e.lines(64, lambda p: p - from_, 520, 56, 165, 120)):
+        w.part = "meteor"
+        setting.meteor(w, L, 20 + 10 * (k % 3), W.TEAMS[1] if k % 3 else W.TEAMS[2], W.BLUE)
+
+
 def build(w):
     for k, h in enumerate(HEADS):
         head(w, k, *h)
         tails(w, k, *h)
     star(w)
     roads(w)
+    shower(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, dust=W.TEAMS[2], ice=W.TEAMS[0], road=W.TEAMS[1], flare=W.TEAMS[1], ion=W.TEAMS[1])
 
 
 def by(k, a, b, c, ta, tb, tc, fov=86):
@@ -166,7 +183,7 @@ SHOTS = {
     "tail": by(6, 470, -60, 60, 0, 0, 0, 92),
     "dust": by(4, 330, -430, 170, 120, -40, 0, 90),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Linked", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 8, "cap": 11, "sites": W.BED, "scale": 0.9},
     {"species": "RockJasmine", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.4},

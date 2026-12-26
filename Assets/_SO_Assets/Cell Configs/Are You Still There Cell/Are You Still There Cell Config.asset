@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Are You Still There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Are You Still There
+  Description: Somebody on one side of the ocean has said something, and is waiting. It has gone down the beach, into the sea and over the edge, and it is about here, in the dark, four miles down, in a thread of glass as thick as a hair. Round the glass there is copper. Round the copper there is steel, twice. Round the steel there is tar and string, and a crab. Fly in along the threads with the light, past the end of each coat, and round the core to the other side. The answer will be along in a minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87e96768644168ce2db3f7069c9fd7fc, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e30639ee2d543562d47d15d87e27088, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5eca6c7b353711a2b0d325d32cf1e68d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 120602200
+    RestlessExitVolume: 120599000
+    FrenzyEnterVolume: 120648600
+    FrenzyExitVolume: 120639000

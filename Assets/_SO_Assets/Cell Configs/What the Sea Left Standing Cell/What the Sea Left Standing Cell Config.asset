@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What the Sea Left Standing Cell Config
+  m_EditorClassIdentifier:
+  CellName: What the Sea Left Standing
+  Description: There was a cliff here once. The sea has been taking it away for ten thousand years, and it has had the soft parts and left the hard ones, so now there are only pillars, standing in the water by themselves with the old layers still running through them, all at the same height, from one to the next. Two have a hole right through them. Two still have a bridge across the top. One came down last winter and lies in blocks. The surf goes round the foot of every one, and the seabirds have taken all the ledges. Fly through the arch and in and out between the pillars, low, where the spray is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5ec71ba4f005f016a12a47862548d63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 946e113683dbab5ae52f87311a93178f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 46530200
+    RestlessExitVolume: 46527000
+    FrenzyEnterVolume: 46577600
+    FrenzyExitVolume: 46568000

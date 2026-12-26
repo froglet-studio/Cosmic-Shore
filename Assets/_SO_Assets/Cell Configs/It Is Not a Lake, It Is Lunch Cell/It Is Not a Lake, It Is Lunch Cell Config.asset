@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Lake, It Is Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Lake, It Is Lunch
+  Description: You would think that they grew in water, because of the advertisement. They do not. They grow in a bog, quite low down, and all year long it is dry and nobody comes. Then for one day somebody opens a gate, and lets the river in. A machine goes up and down and tells the bushes that it is over, and the berries let go, and up they come, because there is a bit of air in every one. Millions of them. Then two men put on very long trousers, and walk round the outside with a rope, and pull it in, and it is the reddest thing you ever saw. A pipe is sucking them up at the corner. Bernard has lost a boot. If you drop one it bounces, and that is how they tell a good one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 905b38600ddb5d02439e7db1cbb6a9b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4495827e2435680af82b1efcaa3ec18c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 50275200
+    RestlessExitVolume: 50272000
+    FrenzyEnterVolume: 50322600
+    FrenzyExitVolume: 50313000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Thinks It Is Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Thinks It Is Dinner
+  Description: She is the size of a small car and she is made of jellyfish. She has to eat a great many, because they are mostly water, and she cries the salt out as she goes. If it is round and pale and has bits hanging off it she shuts her eyes and swallows. The core is round and pale. Fly along the ridges on her back, under a flipper as it comes down, and out through the bits hanging off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cba5dd403d3280ae1915e7fd103e0128, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 327a4e3872379c1d48aabbbd2f613090, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 26022200
+    RestlessExitVolume: 26019000
+    FrenzyEnterVolume: 26071600
+    FrenzyExitVolume: 26062000

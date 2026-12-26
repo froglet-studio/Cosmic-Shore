@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Told the Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Told the Horse
+  Description: They dug it for two thousand years, and then they stopped, because you can get it in a shop. So there was a hole. It was a very big hole, shaped like a bell, with stripes. Somebody said, what about a big wheel. Now there is a big wheel. There is a lake with rowing boats, and a mini golf, and a man who hires out blankets, because it is always eleven degrees. Children go round and lick the walls. You are not supposed to, but it is a very old wall and it has been licked before. The core is the horse. He went down when he was four, and he turned the winch, and he went round and round and the salt went up. They forgot to say that it had finished. He has seen the wheel going round. He would like to know who is doing it, and whether they get an apple.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 30a2c001ff28c35038fb527991428ea9, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ff51fb770df956bc195d5fad14bf1c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d272bd7c74d361efdb84f1502c551e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 143958200
+    RestlessExitVolume: 143955000
+    FrenzyEnterVolume: 144017600
+    FrenzyExitVolume: 144008000

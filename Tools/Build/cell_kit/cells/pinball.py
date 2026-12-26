@@ -214,6 +214,8 @@ def build(w):
     ramps(w)
     balls(w)
     table(w)
+    cap, bat, rail = W.TEAMS
+    detail.paint(w, cap=cap, bumper=cap, flipper=bat, sling=bat, target=bat, field=bat, trail=rail, wire=rail, hoop=rail, ball=rail)
 
 
 def ride(k, s, up0, side, ahead, fov=90, back=0):
@@ -235,7 +237,7 @@ SHOTS = {
     "ramp": ride(1, 0.30, 10, 0, 150, 98),
     "ball": ride(2, 0.80, 130, 170, 120, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Ring", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},

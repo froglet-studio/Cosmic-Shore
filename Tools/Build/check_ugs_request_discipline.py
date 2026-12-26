@@ -70,6 +70,12 @@ ALLOW = {
         "UgsRequestPolicy.IsLobbyPatcherStaleIndex and only adds a pre-rendered-string match",
     ("Assets/_Scripts/Controller/Multiplayer/ClientPlayerVesselInitializer.cs", "R3"):
         "a Netcode roster-pull poll (RequestRosterFromHost_ServerRpc), not a UGS request",
+    ("Assets/_Scripts/Controller/Party/Services/LobbyPropertyWriter.cs", "R1"):
+        "the raw save is the `Save` test seam's default value; its only caller is SaveAsync, "
+        "which invokes it inside _policy.ExecuteAsync",
+    ("Assets/_Scripts/Controller/Party/MultiplayerAutoPilot.cs", "R3"):
+        "the automatic test player re-pressing JOIN like a person would; each press is "
+        "PartyInviteController.JoinPartyAsync, which runs its UGS calls through the policy",
 }
 
 

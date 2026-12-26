@@ -209,7 +209,7 @@ SHOTS = {
     "mouth": {"pos": [860, -430, 60], "target": [800, 60, 0], "fov": 78},
 }
 
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Spore", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Swarm", "clumps"), "sky": "Pleats"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 9, "cap": 14, "sites": W.BASKET, "scale": 0.8},
     {"species": "GiantKelp", "element": "Space", "count": 7, "cap": 12, "sites": W.BASKET, "scale": 4.0},

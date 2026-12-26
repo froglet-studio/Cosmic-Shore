@@ -16,7 +16,7 @@ KEY = "penguin"
 SEED = 163
 NAME = "Midwinter"
 DESCRIPTION = "A great penguin stands through the winter with the core for its egg. Slip in through the fold of its coat, circle the warm room inside, and come out among the huddle."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Geese", "cytoplasm": ("Krill", "streams"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living bird that took the core for its egg, and the colony that closed in round it against the wind",
     "today": "a creature's young start as sparks and nobody looks after them",

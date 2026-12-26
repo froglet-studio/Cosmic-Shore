@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in a Ditch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in a Ditch
+  Description: I was looking for my glove. And I got down on my hands and knees in the ditch, and there was an angel. It was white, and it had wings, up, like that, and its arms out, and a very good frock, right down to the ground. It was two inches high. And I did not say anything, because you do not, do you, you do not know what the form is. And I had a look along the ditch, and there were about forty. And I thought, well, that is a lot, for a ditch. Somebody must be in a great deal of trouble. And it turns out it is an orchid. It is trying to look like something nice to a moth. And the moth cannot see it at all, it is dark, he goes by the smell. So nobody knows who it is for. I found the glove. I have never been so careful getting up. Fly in between the arms, round the light, up behind the wings, and mind the hem.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc776bd520425b89d5a9e6a519ed931f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 401ccb52ceeb35a95119b9b498e8f6d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 45411200
+    RestlessExitVolume: 45408000
+    FrenzyEnterVolume: 45458600
+    FrenzyExitVolume: 45449000

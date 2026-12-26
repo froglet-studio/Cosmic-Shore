@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 
 KEY = "stepwell"
@@ -115,6 +116,7 @@ def build(w):
                 for k, x in enumerate(P[1:-1]):
                     go = W.unit(P[k + 2] - P[k])
                     w.plate(x, W.unit(x), go, (15, 15, 15) if k % 2 else (7, 7, 48), COLOUR[(i + 2) % 3] if k % 2 else W.BLUE)
+    land.first(w, "door", "kiosk")
 
 
 def eye(at, to, fov=84):

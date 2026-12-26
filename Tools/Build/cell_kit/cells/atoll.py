@@ -44,7 +44,7 @@ def passes(k, a):
 
 def reefs(w):
     for k in range(6):
-        own, other = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+        own, other = W.TEAMS[2], W.TEAMS[0]                      # by what it is: sunlit edge and sand gold, water cyan, coral purple
         w.part = "crest"                                        # the edge the surf breaks on: two heavy rows, broken by the passes
         n = round(math.tau * SIZE[k] * SEA / 36)
         for row, (back, high, wide) in enumerate(((0.0, 868, 26), (0.036, 860, 24), (0.070, 850, 22))):
@@ -72,7 +72,7 @@ def reefs(w):
                 w.rod(pts, 24, 5, 38, W.BLUE, normal=lambda c, k=k: c - HEARTS[k] * (c @ HEARTS[k]))
             else:                                               # a fin stands on edge, thick at the top where the coral lives
                 side = lambda c, k=k: np.cross(HEARTS[k], c)
-                w.rod(pts, 44, 9, 38, lambda i, n, own=own, other=other, j=j: other if (i + j) % 5 == 0 else own, normal=side, taper=lambda t: 1.15 - 0.45 * t)
+                w.rod(pts, 44, 9, 38, W.TEAMS[1], normal=side, taper=lambda t: 1.15 - 0.45 * t)
         w.part = "lagoon"                                       # the floor in rings, falling towards the hole
         hole = 0.105
         for q in range(5):
@@ -87,7 +87,7 @@ def reefs(w):
         for i in range(12):
             a = math.tau * i / 12
             pts = [at(k, a + 0.5 * t, hole * (1 - 0.2 * math.sin(math.pi * t)) + 0.10 * max(0, t - 0.6) ** 1.5, 752 - 200 * t) for t in np.linspace(0, 1, 12)]
-            w.rod(pts, 24, 6, 36, W.BLUE if i % 3 == 0 else W.TEAMS[(k + 2) % 3], normal=lambda c, k=k: c - HEARTS[k] * (c @ HEARTS[k]))
+            w.rod(pts, 24, 6, 36, W.BLUE if i % 3 == 0 else W.TEAMS[0], normal=lambda c, k=k: c - HEARTS[k] * (c @ HEARTS[k]))
         c0 = HEARTS[k]
         for i in range(4):
             w.sow(at(k, math.tau * i / 4 + k, SIZE[k] * 0.62, 822), W.unit(at(k, math.tau * i / 4 + k, SIZE[k] * 0.62, 822)), W.WATER)
@@ -108,7 +108,7 @@ def tables(w):
             size = rng.uniform(38, 62)
             c = foot + out * (size + 32) + up * 16
             u, v = W.tangent_pair(up)
-            own = W.TEAMS[(k + 1 + i % 2) % 3]
+            own = W.TEAMS[1]
             w.rod([foot + out * 26 - up * 12, foot + out * (size * 0.5 + 30) - up * 6, c - up * 8], 14, 12, 22, own, normal=up)
             for ring, (r, wide) in enumerate(((0.98, 0.20), (0.70, 0.28), (0.36, 0.30))):
                 n = max(6, round(math.tau * size * r / 27))
@@ -145,11 +145,11 @@ def sea(w):
                 if q == 0:                                      # the breaker: a face, and a lip thrown forward over it
                     if j % 11 > 8:
                         continue
-                    w.plate(c * 893, W.unit(back - c * 0.4), g, (28, 6, l * SEA * 0.88), W.TEAMS[(near + 2) % 3])
+                    w.plate(c * 893, W.unit(back - c * 0.4), g, (28, 6, l * SEA * 0.88), W.TEAMS[0])
                     w.plate(c * 914 - back * 15, W.unit(c + back * 0.4), g, (22, 5, l * SEA * 0.84), W.BLUE)
                 elif (j // 9 + q) % 4:                          # farther out the crests are long, low and broken
                     lean = W.unit(c + back * 0.35)
-                    w.plate(c * (SEA + 4), lean, g, (20 if q < 3 else 15, 5, l * SEA * 0.88), W.BLUE if q != 3 else W.TEAMS[(near + 2) % 3])
+                    w.plate(c * (SEA + 4), lean, g, (20 if q < 3 else 15, 5, l * SEA * 0.88), W.BLUE if q != 3 else W.TEAMS[0])
 
 
 def islets(w):
@@ -167,7 +167,7 @@ def islets(w):
                     a = a0 + x
                     c = at(k, a, rim(k, a) - 0.045 - 0.030 * row - 0.8 * x * x, 885 + 9 * row - 60 * x * x)
                     q = at(k, a + 0.01, rim(k, a + 0.01) - 0.045 - 0.030 * row, 885)
-                    w.plate(c, c, q - at(k, a, rim(k, a) - 0.045 - 0.030 * row, 885), (22, 6, 0.095 * rim(k, a) * 885 * 0.88), W.TEAMS[(k + 2) % 3] if row != 1 else W.BLUE)
+                    w.plate(c, c, q - at(k, a, rim(k, a) - 0.045 - 0.030 * row, 885), (22, 6, 0.095 * rim(k, a) * 885 * 0.88), W.TEAMS[2] if row != 1 else W.BLUE)
             p = at(k, a0, rim(k, a0) - 0.075, 910)
             w.sow(p, W.unit(p), W.CLIMB)
 
@@ -178,7 +178,7 @@ def bed(w):
     f = detail.wander(SEED + 5, 2.0)
     for k, run in enumerate(detail.streams(f, 0.078, longest=70, shortest=8, tries=1100, seed=SEED)):
         near = int((np.array(HEARTS) @ run[len(run) // 2]).argmax())
-        w.rod(run * (BED - 2), 18, 5, 39, W.BLUE if k % 3 == 1 else W.TEAMS[(near + k % 2) % 3], normal=lambda c: c)
+        w.rod(run * (BED - 2), 18, 5, 39, W.BLUE if k % 3 == 1 else W.TEAMS[2], normal=lambda c: c)
         if k % 3 == 0:
             d = run[len(run) // 2]
             w.sow(d * (BED + 8), d, W.BED)
@@ -204,7 +204,7 @@ SHOTS = {
     "hole": seen(4, 0.5, 0.20, 890, 0.5, 0.0, 700, 88),
     "hall": seen(1, 2.6, 0.24, 500, 0.6, 0.12, 720, 94),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Minnow", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Wreck", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},
     {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.8},

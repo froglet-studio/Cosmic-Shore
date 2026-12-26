@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Have You Turned It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Have You Turned It Off
+  Description: No. You are standing on it. The core has a hundred feet of hose round it and not one of those feet will lie flat, it remembers the hook that it lived on all winter and it wants to be that shape again. There is a bend that has folded up like a drinking straw, there, and behind that it is fat and cross and it is getting fatter. It has found somewhere else to come out. It is a very small hole. Fly through what is coming out of it, it goes right across the lawn and it has got all of the colours in it, and the children have come running, and the dog is biting it. At the other end of all this a man is looking down the nozzle with one eye. Have you turned it off? No. Hold on. I will just move my foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a3c6f34a97f579b3c7a788d773a3315e, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68f77be48530ad6b546c6ad3fac99d1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b063e51051924614c8ce5dc06971d7db, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 24664200
+    RestlessExitVolume: 24661000
+    FrenzyEnterVolume: 24711600
+    FrenzyExitVolume: 24702000

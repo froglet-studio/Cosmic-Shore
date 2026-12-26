@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been There Since Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been There Since Tuesday
+  Description: Most of this world is sea, and it is a long way deeper than the land. The land is down at the bottom of seven round holes in it, behind tall banks, with tulips in rows and a farmhouse and a path. Ships go by overhead. In one of the banks there is a leak, and a small boy has put a finger in it and is waiting for somebody to come. Drop over the edge of a bank from the sea to the tulips, and go and see how he is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 249f1dac47049528d1d271f346e1b149, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdb63073eaef8881f2865dd50cd8d079, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 53480200
+    RestlessExitVolume: 53477000
+    FrenzyEnterVolume: 53526600
+    FrenzyExitVolume: 53517000

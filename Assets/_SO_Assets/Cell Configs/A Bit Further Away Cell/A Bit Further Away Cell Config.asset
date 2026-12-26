@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Bit Further Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Bit Further Away
+  Description: They said it was very good, and could it perhaps be very good in the garden. Then they said the shed. Fly down the neck, in along the keys, round the bow at the bottom, and up out of the bell past the core, which is the note. It is only the one so far, but it is a good one, and it has been going since Tuesday. All of the owls have moved in closer. One of them has started to nod.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2ac1d9ca69c3e5702944528728d044f, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b481a12043a7b4eeb6e25ade52ec1355, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94c5b91392edd0081614f31469eadce7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 38302200
+    RestlessExitVolume: 38299000
+    FrenzyEnterVolume: 38348600
+    FrenzyExitVolume: 38339000

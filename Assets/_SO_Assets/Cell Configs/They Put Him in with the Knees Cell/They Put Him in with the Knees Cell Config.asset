@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put Him in with the Knees Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put Him in with the Knees
+  Description: They needed the room upstairs. There were six million of them, and it was done at night, with carts, and it was done with respect. But the man who did the stacking was a tidy man. He put the skulls with the skulls. He put the long bones with the long bones, ends out. He made patterns. There are stripes, and there is a very nice heart. The core was somebody. He had a hat, and he kept it. He has got a good place, with a view, and he does not complain. It is only that he would like to know where the rest of him is. He thinks that the left knee may be four rows down, because it aches when it is going to rain. The lady next to him says, is that yours, I thought that it was mine. They have worked out between them that they have five elbows. On Sundays they all sing. It is mostly the high part.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 431834444ef021db30383edb831c7412, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7112641b24642981519064db04a5e333, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0673f145c730599f2efe65bb58e51d70, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 135806200
+    RestlessExitVolume: 135803000
+    FrenzyEnterVolume: 135878600
+    FrenzyExitVolume: 135869000

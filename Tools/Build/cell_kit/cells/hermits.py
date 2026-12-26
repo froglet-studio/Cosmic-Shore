@@ -10,13 +10,14 @@ import numpy as np
 import bodies as B
 import detail as D
 import room
+import setting
 import world as W
 
 KEY = "hermits"
 SEED = 139
 NAME = "Next in Line"
 DESCRIPTION = "A giant hermit crab has taken the core for its shell, and the rest are queueing by size for the one it left. Weave between its legs, then follow the line down to the smallest."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Ammonites", "cytoplasm": ("Tideline", "streams"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a line of living hermit crabs, all changing houses on the same day",
     "today": "a creature's body is its own for life, and what the dead leave is only eaten",
@@ -167,6 +168,21 @@ def small(w, d, go, G, team, kind):
     w.sow(at(-60, 0, -14), up, W.LEDGE)
 
 
+def meadow(w):
+    """The sea grass they live in, all lying one way with the tide."""
+    e = setting.Empty(w, sph(-0.66, 0.30, 1235), 420)
+    for k, d in enumerate(W.fibonacci(118)):
+        c = d * 1130
+        tide = W.unit(np.cross(S, d) + 0.35 * S)
+        tall = 330 + 190 * ((k * 0.618) % 1)
+        tips = [c - d * tall * t * 0.9 + tide * tall * 0.4 * t * t for t in (0.2, 0.5, 0.8, 1.0)]
+        if min(e.clear(np.array(tips))) < 74 or not e.open(np.array(tips)).all():
+            continue
+        e.more += tips
+        w.part = "sea grass"
+        setting.seagrass(w, c, -d, tide, tall, SHELL, LEG, k, 5)
+
+
 def build(w):
     house(w)
     giant(w)
@@ -207,6 +223,7 @@ def build(w):
     B.plots(w, W.BASKET, 9, air=(680, 1050))
     B.plots(w, W.WATER, 9, air=(620, 1060))
     B.plots(w, W.BED, 3, air=(430, 470))
+    meadow(w)
     room.open_starts(w)
 
 

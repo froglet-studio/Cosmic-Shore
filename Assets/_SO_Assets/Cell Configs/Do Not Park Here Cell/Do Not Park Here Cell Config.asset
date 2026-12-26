@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Park Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Park Here
+  Description: It is a lovely tree. It is the only shade for miles. And there are these things hanging down out of it on long strings, dozens of them, as big as your leg, and they weigh as much as a small dog and nobody has ever said what they are for. You cannot eat them. The hippo eats them. They just hang there, turning a little, over the one nice flat place. And every year somebody drives up, and gets out, and says well this is perfect, and spreads a blanket. The tree does not do it on purpose. It gives it a lot of thought, though. Fly in at the slit and follow it round and up, past the core, out by the rope, and do not hang about underneath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32f324edbb5ecd20aef527b6f137d3ec, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7815498ea885a4f1f3fdb6f6ab50030d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5665d10eca1cb7790b800c9bf59ff587, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 14700
+    FrenzyExit: 14100
+    RestlessEnterVolume: 104116200
+    RestlessExitVolume: 104113000
+    FrenzyEnterVolume: 104162600
+    FrenzyExitVolume: 104153000

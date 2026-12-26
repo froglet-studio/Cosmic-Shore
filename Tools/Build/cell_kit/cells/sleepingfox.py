@@ -9,6 +9,7 @@ import numpy as np
 
 import bodies as B
 import detail as D
+import land
 import room
 import world as W
 
@@ -16,7 +17,7 @@ KEY = "sleepingfox"
 SEED = 131
 NAME = "Fast Asleep"
 DESCRIPTION = "A great fox sleeps curled round the core, nose under its tail. Fly the long curve of its back, slip between brush and chin, and drop into the warm middle."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Tussock", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living fox that found the core still warm on a cold night and lay down round it",
     "today": "creatures never rest: they swim or graze until they die",
@@ -176,6 +177,7 @@ def build(w):
     B.plots(w, W.BASKET, 6, air=(700, 1050))
     B.plots(w, W.WATER, 9, air=(620, 1060))
     room.open_starts(w)
+    land.first(w, "eye")
 
 
 SHOTS = {

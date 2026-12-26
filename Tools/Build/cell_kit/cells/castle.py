@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "castle"
@@ -215,6 +216,8 @@ def build(w):
                 wall(w, pole, lat, l0, l1, foot, top, team, trim, k % 3 == r % 3)
                 n += 1
     yards(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, tower=W.TEAMS[0], wall=W.TEAMS[1], keep=W.TEAMS[1], yard=W.TEAMS[2], roof=W.TEAMS[2], gate=W.TEAMS[2], walk=W.TEAMS[2], teeth=W.TEAMS[2], bridge=W.TEAMS[2], flag=W.TEAMS[2])
     land.first(w, "gate")
 
 
@@ -230,7 +233,7 @@ SHOTS = {
     "bridge": eye(1, 1.60, 1.15, 640, 1.30, 1.57, 560),
     "over": eye(-1, 1.0, 2.0, 1040, 0.25, 2.0, 640, 90),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Masonry", "cytoplasm": ("Splinter", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.3},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.5},

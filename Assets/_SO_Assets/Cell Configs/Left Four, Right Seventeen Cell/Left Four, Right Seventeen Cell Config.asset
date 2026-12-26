@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Left Four, Right Seventeen Cell Config
+  m_EditorClassIdentifier:
+  CellName: Left Four, Right Seventeen
+  Description: Somebody is listening to you through a glass. They have got their ear flat against the door, and they are holding their breath, and so are the other two. There are four wheels in here, all on one pin, and the core is the pin. Each wheel has one notch cut in the edge. Three of the notches are lined up already. There is an arm above them that would like nothing more than to fall in. Fly through the notches from the front to the back, and see how far round the last one has to go. It is a bit more to the left. You could tell them. It is somebody's birthday, by the way. It is always somebody's birthday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae65658d268afba690c84cc861694f85, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 62d33d2ca0137999ff87d419f96a8c2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0ef979bdeec255e60e81eda37b72b1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 41601200
+    RestlessExitVolume: 41598000
+    FrenzyEnterVolume: 41648600
+    FrenzyExitVolume: 41639000

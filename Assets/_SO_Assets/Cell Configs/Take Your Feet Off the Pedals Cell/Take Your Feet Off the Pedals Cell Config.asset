@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Take Your Feet Off the Pedals Cell Config
+  m_EditorClassIdentifier:
+  CellName: Take Your Feet Off the Pedals
+  Description: It has three wheels, so it cannot fall over. That is what it says on the box. The core is in the middle of the big one, and the big one has the pedals bolted straight to it, so when the wheel goes round the pedals go round, and when the wheel goes round very fast the pedals go round very fast, and there is no arguing with them. So you take your feet off. You hold them out at the sides. That is the only thing you can do, and it is wonderful. Go in between the spokes and out again. The streamers are straight out behind. The bell is ringing by itself. There is no brake, there was never any brake, there is a hedge. The bear in the basket at the back is facing the wrong way and is the only one who can see Granny running. Do not look at the pond. Take your feet off the pedals.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dff016f239e6dce9f4ce3bd27d208488, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b9cf0ff38b02415ae5b3b9de9b4d4ec4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11fdb9d8b2eb0858a914009f56a71f65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 64428200
+    RestlessExitVolume: 64425000
+    FrenzyEnterVolume: 64475600
+    FrenzyExitVolume: 64466000

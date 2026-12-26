@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wore Gloves for Everything Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wore Gloves for Everything Else
+  Description: It was a very good job. He came in by the roof. He did the alarm, and he did the dog, who had a chop, and he did the safe in four minutes with his ear. He never touched a thing. He was so pleased with it that he had a glass of their milk, and he took his glove off, because you cannot enjoy a glass of milk in a glove. The core is the eye of the inspector. It is only as big as that through the glass. It has been looking at this for some time. It has gone all the way along that line, and round the middle, and out again, and there is a little scar just there, where he once had an argument with a tin of peaches. There is nobody else in the world who has this. The inspector thinks that it is one of the loveliest things that they have ever seen. It seems a pity to send him to prison. It says here that he washed up the plate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26dacb2db1bccaf103f5da1a1659653c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36e41e1b1c35be8c08d3dbbb935d4782, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 122274200
+    RestlessExitVolume: 122271000
+    FrenzyEnterVolume: 122331600
+    FrenzyExitVolume: 122322000

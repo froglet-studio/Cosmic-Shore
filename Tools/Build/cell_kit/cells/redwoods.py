@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -166,6 +167,8 @@ def build(w):
         fallen(w, TREES[i], TREES[j], W.TEAMS[k], k)
     for k, d in enumerate(TREES):
         sprouts(w, d, k)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, bark=W.TEAMS[1], bough=W.TEAMS[0], sprout=W.TEAMS[0], root=W.TEAMS[2], log=W.TEAMS[2], **{"break": W.TEAMS[2]})
 
 
 A, B = TREES[LOGS[0][0]], TREES[LOGS[0][1]]
@@ -179,7 +182,7 @@ SHOTS = {
     "log": {"pos": (W.unit(M - A * .35 + N0 * .9) * 690).tolist(), "target": (W.unit(M + N0 * .25) * 520).tolist(), "fov": 84},
     "climb": {"pos": (E * 480).tolist(), "target": (E * 900).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Splinter", "even"), "sky": "River"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Canopy", "cytoplasm": ("Splinter", "even"), "sky": "Shafts"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 24, "cap": 36, "sites": W.BED, "scale": 1.7},
     {"species": "Frond", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 0.6},

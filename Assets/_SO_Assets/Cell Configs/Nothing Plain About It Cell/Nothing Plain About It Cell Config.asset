@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing Plain About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing Plain About It
+  Description: People say its name when they mean ordinary. It is an orchid. It climbs forty feet up another tree and it opens one flower, for one morning, once, and there was only ever one small bee in the world that knew what to do about it, and that bee does not travel. So everybody else has to go round before lunch, to every flower, with a splinter of wood, and do it by hand. It was a boy of twelve who worked out how. Then you wait nine months. Then you wait again. Fly in along the narrow petals, down the frilled trumpet, round the core, and out past the beans.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f5c2b750dcbb29c1611f3ae5bb80381, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57398e68eb8878aac9310fe4e2c50c59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 56825200
+    RestlessExitVolume: 56822000
+    FrenzyEnterVolume: 56871600
+    FrenzyExitVolume: 56862000

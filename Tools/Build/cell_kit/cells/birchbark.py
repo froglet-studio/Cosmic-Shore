@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -96,6 +97,8 @@ def build(w):
         g = T.round_about(c, k * 2.1)
         scroll(w, c * (560 + 90 * (k % 4)), W.unit(g + c * 0.35), c, 72, 190, W.TEAMS[(k + 1) % 3], k + 60)
         w.sow(c * (T.FLOOR + 2), c, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, scroll=W.TEAMS[2], loose=W.TEAMS[0], trunk=W.TEAMS[1], crown=W.TEAMS[0], ribbon=W.TEAMS[0])
 
 
 D0 = TREES[3]
@@ -106,7 +109,7 @@ SHOTS = {
     "trunk": {"pos": (D0 * 640 + O0 * 330 + np.cross(D0, O0) * 150).tolist(), "target": (D0 * 680).tolist(), "fov": 84},
     "wood": {"pos": (W.unit(D0 + O0 * 0.7) * 700).tolist(), "target": (W.unit(D0 - O0 * 0.3) * 700).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Croziers", "membrane": "Woodgrain", "cytoplasm": ("Leaf", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "GreatCap", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Haircap", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},

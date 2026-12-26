@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -119,6 +120,8 @@ def build(w):
             w.part = "silt"
             for z in (-1, 0, 1):
                 w.plate(T.ground(d, o, 34 * z, 13 + 3 * (z == 0)), d, o, (15, 6, 30), W.TEAMS[(j // 2) % 3])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, silk=W.TEAMS[1], bough=W.TEAMS[2], trunk=W.TEAMS[2], hem=W.TEAMS[0], line=W.TEAMS[0], silt=W.TEAMS[0], parcel=W.TEAMS[0])
 
 
 F = T.spread(N, 619, jitter=0.4)
@@ -133,7 +136,7 @@ SHOTS = {
     "inside": {"pos": (D0 * 690 - O0 * 60).tolist(), "target": (D0 * 1000 + O0 * 40).tolist(), "fov": 96},
     "hem": {"pos": (D0 * 500 + O0 * 250).tolist(), "target": (D0 * 800).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Antlers", "membrane": "Webs", "cytoplasm": ("Dust", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Cattail", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

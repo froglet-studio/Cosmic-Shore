@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is on the Ice Lolly Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is on the Ice Lolly
+  Description: There is one tall tower and a field of mirrors all round it, and every mirror is tilted by exactly the right amount to throw its piece of the sun at the top of the tower. No two are tilted alike. That is a hundred and six suns in one spot, and it glows. Fly up the inside of the cone of light. One mirror, near the edge, has been knocked by a ladder, and a boy is standing on the dark side of the tower wondering why his ice lolly has gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5860f7910f28ffd99a64e10bf361be0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27156b6eaa7acd214e75277001f110bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 25087200
+    RestlessExitVolume: 25084000
+    FrenzyEnterVolume: 25135600
+    FrenzyExitVolume: 25126000

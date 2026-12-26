@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "typewriter"
@@ -19,23 +20,13 @@ ORIGIN = {
     "today": "every creature acts for itself and leaves its trail wherever it goes (ECOSYSTEM 41.3.3)",
     "needs": "a shared page, and turns",
 }
+KEYS, INK, BRASS = W.JADE, W.RUBY, W.GOLD                        # one colour to a material; steel, paper and rims stay pale
 F = W.frame([0.30, 0.86, 0.42], [0.92, -0.14, -0.37])
 UP, X, Z = F[:, 1], F[:, 0], F[:, 2]
 
 
 def at(lat, lon, r=1.0):
     return (UP * math.sin(lat) + (X * math.cos(lon) + Z * math.sin(lon)) * math.cos(lat)) * r
-
-
-def round_plate(w, c, n, R, team, rings=2, thick=6):
-    a, b = W.tangent_pair(n)
-    for j in range(rings):
-        q = R * (j + 0.5) / rings
-        m = max(4, round(math.tau * q / (R * 0.95)))
-        for g in range(m):
-            e = math.tau * (g + 0.5 * (j % 2)) / m
-            o = a * math.cos(e) + b * math.sin(e)
-            w.plate(c + o * q, n, np.cross(n, o), (R / rings * 0.92, thick, math.tau * q / m * 0.84), team)
 
 
 def keys(w):
@@ -52,17 +43,29 @@ def keys(w):
             north = np.cross(d, east)
             tilt = W.unit(d + north * 0.18)
             w.part = "key"
-            round_plate(w, d * r, tilt, 25, W.BLUE if down else W.TEAMS[j % 3], 1, 7)
+            for q, long in ((-1, 38), (0, 52), (1, 38)):         # the cap: three bars that fill its round rim
+                w.plate(d * r + W.unit(np.cross(tilt, east)) * q * 17.5, tilt, east, (16.5, 7, long), INK if down else KEYS)
             m = 9
             a, b = W.tangent_pair(tilt)
             for g in range(m):
                 e = math.tau * g / m
                 o = a * math.cos(e) + b * math.sin(e)
-                w.plate(d * r + o * 32, o, np.cross(tilt, o), (13, 6, math.tau * 32 / m * 0.88), W.TEAMS[(j + 1) % 3])
+                w.plate(d * r + o * 32, o, np.cross(tilt, o), (13, 6, math.tau * 32 / m * 0.88), W.BLUE)
             w.part = "lever"
             w.plate(d * ((r + 446) / 2 - 3), east, d, (10, 7, r - 460), W.BLUE)
             if (k + 2 * j) % 9 == 0:
                 w.sow(W.unit(d + north * 0.085 + east * 0.02) * 455, d, (W.BED, W.CLIMB, W.WATER)[j % 3])
+
+
+def casing(w):
+    """The body under the keys: plates between the rows, with a slot left along each row for its levers."""
+    w.part = "casing"
+    for j in range(18):
+        lat = -1.395 + 0.15 * j                             # rows of keys lie midway between two of these
+        n = max(5, round(math.tau * math.cos(lat) * 450 / 74))
+        for k in range(n):
+            d = at(lat, math.tau * (k + 0.5 * (j // 2 % 2)) / n)
+            w.plate(d * 450, d, np.cross(UP, d), (56, 6, math.tau * math.cos(lat) * 450 / n * 0.94), W.BLUE)
 
 
 HUB = UP * 640
@@ -84,7 +87,7 @@ def bars(w):
             way = W.unit(o * math.cos(lean) + UP * math.sin(lean))
         foot = HUB + o * R_IN
         L = 330
-        team = W.TEAMS[k % 3] if not strike else W.BLUE
+        team = W.BLUE if strike else INK
         nn = np.cross(side, way)
         w.part = "bar"
         for q in range(6):
@@ -93,8 +96,8 @@ def bars(w):
         w.part = "type"
         head = foot + way * (L + 14)
         for s in (-1, 1):
-            w.plate(head + nn * s * 14, nn, way, (24, 14, 25), W.TEAMS[(k + 1) % 3])
-        w.plate(foot - o * 14, o, UP, (20, 9, 40), W.TEAMS[(k + 1) % 3])
+            w.plate(head + nn * s * 14, nn, way, (24, 14, 25), INK if strike else W.BLUE)
+        w.plate(foot - o * 14, side, UP, (20, 6, 40), BRASS)
         if k % 6 == 0:
             w.sow(head + way * 20, way, W.BASKET)
     w.part = "segment"
@@ -103,7 +106,7 @@ def bars(w):
         for g in range(m):
             e = math.pi * (g + 0.5) / m
             o = X * math.cos(e) - Z * math.sin(e)
-            w.plate(HUB - UP * (34 + 16 * q) + o * r, UP, np.cross(UP, o), (18, 10, math.pi * r / m * 0.92), W.BLUE if q else W.TEAMS[2])
+            w.plate(HUB - UP * (34 + 16 * q) + o * r, UP, np.cross(UP, o), (18, 10, math.pi * r / m * 0.92), W.BLUE if q else BRASS)
 
 
 AXLE = UP * 870 + Z * 250
@@ -121,14 +124,14 @@ def roller(w):
             o = UP * math.cos(e) + Z * math.sin(e)
             c = AXLE + X * x + o * R
             if np.linalg.norm(c) < 1160:
-                w.plate(c, o, X, (2 * R * math.tan(math.pi / m) * 0.94, 7, 2 * half / 16 * 0.94), W.TEAMS[1] if j not in (0, 15) else W.TEAMS[2])
+                w.plate(c, o, X, (2 * R * math.tan(math.pi / m) * 0.94, 7, 2 * half / 16 * 0.94), KEYS if j not in (0, 15) else BRASS)
     for s in (-1, 1):                                            # knobs
         for g in range(12):
             e = math.tau * (g + 0.5) / 12
             o = UP * math.cos(e) + Z * math.sin(e)
             c = AXLE + X * s * (half + 38) + o * 62
             if np.linalg.norm(c) < 1165:
-                w.plate(c, o, X, (29, 10, 44), W.TEAMS[2] if g % 2 else W.BLUE)
+                w.plate(c, o, X, (29, 10, 44), BRASS if g % 2 else W.BLUE)
     rng = np.random.default_rng(SEED + 2)
     path = [(R + 7, -0.9 + 0.30 * q) for q in range(9)]          # round the roller, then away behind it
     pts = [AXLE + (UP * math.cos(e) + Z * math.sin(e)) * r for r, e in path]
@@ -152,7 +155,7 @@ def roller(w):
                 while y < 20:
                     t = rng.uniform(8, 19)
                     if rng.random() < 0.8:
-                        w.plate(p + X * (y + t / 2) - nn * 7, nn, X, (12, 5, t), W.TEAMS[0])
+                        w.plate(p + X * (y + t / 2) - nn * 7, nn, X, (12, 5, t), INK)
                     y += t + 5
 
 
@@ -169,16 +172,16 @@ def ribbon(w):
                     o = X * math.cos(e) + Z * math.sin(e)
                     if j == 1 and g % 4 == 0:
                         continue
-                    w.plate(c + UP * z + o * R, UP, np.cross(UP, o), (24, 6, math.tau * R / m * 0.91), W.TEAMS[2] if j == 2 else W.TEAMS[1])
+                    w.plate(c + UP * z + o * R, UP, np.cross(UP, o), (24, 6, math.tau * R / m * 0.91), BRASS if j == 2 else W.BLUE)
         for j, R in enumerate((50, 62, 74)):
             m = round(math.tau * R / 36)
             for g in range(m):
                 e = math.tau * g / m
                 o = X * math.cos(e) + Z * math.sin(e)
-                w.plate(c + o * R, o, np.cross(UP, o), (38, 4, math.tau * R / m * 0.92), W.TEAMS[0])
+                w.plate(c + o * R, o, np.cross(UP, o), (38, 4, math.tau * R / m * 0.92), INK)
         w.sow(c + UP * 34 + X * 60, UP, W.LEDGE)
     w.part = "ribbon"
-    for lane, tm in ((-10, W.TEAMS[0]), (10, W.TEAMS[1])):
+    for lane, tm in ((-10, INK), (10, W.BLUE)):
         pts, nor = [], []
         for q in range(41):
             f = q / 40
@@ -199,7 +202,7 @@ def frame(w):
         pts = np.array([at(lat, lon, 1090) for lat in np.linspace(-1.35, 0.62, 22)])
         for s in (-1, 1):
             side = W.unit(np.cross(UP, at(0, lon)))
-            w.rod(pts + side * s * 24, 17, 9, 58, W.TEAMS[k % 3], normal=lambda c: c)
+            w.rod(pts + side * s * 24, 17, 9, 58, BRASS, normal=lambda c: c)
         for q in range(1, 21, 2):
             w.plate(pts[q], pts[q], np.cross(UP, at(0, lon)), (11, 6, 34), W.BLUE)
     w.part = "bell"
@@ -212,14 +215,14 @@ def frame(w):
             e = math.tau * (g + 0.5 * (q % 2)) / m
             o = X * math.cos(e) + Z * math.sin(e)
             n = o * math.sin(t) - UP * math.cos(t)
-            w.plate(c + n * 130, n, np.cross(UP, o), (130 * 1.30 / 6 * 0.93, 7, math.tau * R / m * 0.93), W.TEAMS[2] if q < 5 else W.TEAMS[0])
+            w.plate(c + n * 130, n, np.cross(UP, o), (130 * 1.30 / 6 * 0.93, 7, math.tau * R / m * 0.93), BRASS if q < 5 else W.BLUE)
     w.rod([c + UP * 90, c - UP * 20], 9, 9, 40, W.BLUE)
     w.part = "spring"
     pts = []
     for q in range(170):
         e = 0.42 * q
         pts.append(-UP * 760 - X * 420 + X * 3.1 * q * 0.9 + Z * (-330) + (UP * math.cos(e) + Z * math.sin(e)) * 46)
-    w.rod(np.array([p for p in pts if 460 < np.linalg.norm(p) < 1140]), 8, 8, 24, W.TEAMS[0])
+    w.rod(np.array([p for p in pts if 460 < np.linalg.norm(p) < 1140]), 8, 8, 24, W.BLUE)
 
 
 GLYPHS = {"A": ["01110", "10001", "11111", "10001", "10001"], "S": ["11111", "10000", "11111", "00001", "11111"], "E": ["11111", "10000", "11110", "10000", "11111"],
@@ -248,7 +251,7 @@ def letters(w):
                     e = j
                     while e < 5 and row[e] == "1":
                         e += 1
-                    w.plate(c + a * ((j + e) / 2 - 2.5) * 21 + b * (2 - i) * 21, n, a, (19, 13, (e - j) * 21 - 2), W.TEAMS[laid % 3])
+                    w.plate(c + a * ((j + e) / 2 - 2.5) * 21 + b * (2 - i) * 21, n, a, (19, 13, (e - j) * 21 - 2), INK)
                     j = e
                 else:
                     j += 1
@@ -256,12 +259,27 @@ def letters(w):
         laid += 1
 
 
+WHOLE = np.array([math.cos(math.radians(26)) * math.sin(math.radians(30)), math.sin(math.radians(26)), math.cos(math.radians(26)) * math.cos(math.radians(30))])
+
+
+def pages(w):
+    """Everything typed so far, torn off and thrown over a shoulder: sheets turning over in the air, each with its lines on it."""
+    e = setting.Empty(w, WHOLE, 380)
+    rng = np.random.default_rng(SEED + 9)
+    for k, p in enumerate(e.places(48, 92, 225)):
+        n = W.unit(W.unit(p) * (1 if k % 3 else -1) + 0.6 * W.unit(rng.normal(size=3)))
+        size = min(190, 1.45 * float(e.clear(p)[0]))
+        setting.page(w, p, n, W.unit(rng.normal(size=3)), size * 0.78, size * 1.1, INK, bend=0.5 + 0.7 * rng.random(), part="page", seed=k)
+
+
 def build(w):
     bars(w)
     roller(w)
     ribbon(w)
     keys(w)
+    casing(w)
     frame(w)
+    pages(w)
     letters(w)
 
 
@@ -276,7 +294,7 @@ SHOTS = {
     "paper": view(UP * 930 - Z * 120 - X * 330, AXLE + X * 60, 90),
     "ribbon": view(UP * 780 - X * 560 + Z * 260, UP * 800 + X * 40 + Z * 120),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Telegraph", "cytoplasm": ("Dust", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

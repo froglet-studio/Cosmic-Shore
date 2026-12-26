@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whose Idea Was It to Send the Horses Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whose Idea Was It to Send the Horses
+  Description: He had a great fall. Everybody knows that part. The king was told, and the king was very upset, and he said, send all the men. And they said, yes, sir. And he said, and send all the horses. Nobody liked to say anything. So here they all are. The men are not a lot of use, because they are soldiers. But they have at least got thumbs. The core is the egg. He is being very brave, and he has said several times that he can feel his toes, and he has not got toes. The horses have been given the glue. They are doing their best. One of them has got a piece stuck to his hoof, and he has put his other hoof on it to hold it still, and now they are both stuck. One is holding the book. He has it upside down. There is a piece over there that does not seem to go anywhere. It has a bit of sky on it. The egg says, honestly, it only hurts when he laughs, and nobody laughs, and he looks up at the wall, and he says, you do get a lovely view.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae3b33f83eb6103dff0594c20178877d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37bd952d36cc2da815995d32a39c6950, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 268921200
+    RestlessExitVolume: 268918000
+    FrenzyEnterVolume: 268975600
+    FrenzyExitVolume: 268966000

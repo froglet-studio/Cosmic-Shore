@@ -17,7 +17,7 @@ KEY = "longlegs"
 SEED = 85
 NAME = "Long Legs"
 DESCRIPTION = "A flock is asleep on one leg, all the way round the core. Slalom the tall legs under a roof of feathers, climb a neck, and burst out over a hundred folded wings."
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Splash", "membrane": "Geese", "cytoplasm": ("Krill", "even"), "sky": "Neighbour"}
 ORIGIN = {
     "maker": "a living flock that takes the core for a lake and comes down to it at night",
     "today": "birds pass through (Swift, Toucan, Barn Owl); none ever lands",
@@ -200,6 +200,8 @@ def build(w):
     B.first(w, "head", "tail")
     B.plots(w, W.BASKET, 9, parts=("neck", "body"))
     B.plots(w, W.WATER, 9, air=(560, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, body=W.TEAMS[1], flying=W.TEAMS[1], tail=W.TEAMS[1], feather=W.TEAMS[1], neck=W.TEAMS[2], head=W.TEAMS[2], leg=W.TEAMS[0], ripple=W.TEAMS[0], **{"open wing": W.TEAMS[1]})
     room.open_starts(w)
 
 

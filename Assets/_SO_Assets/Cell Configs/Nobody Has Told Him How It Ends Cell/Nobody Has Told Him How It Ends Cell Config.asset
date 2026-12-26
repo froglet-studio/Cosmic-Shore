@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Told Him How It Ends Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Told Him How It Ends
+  Description: It is seventy yards long. It is wool, on linen. There are six hundred people in it, and two hundred horses, and five dogs. The core is the king, and he is in the first yard, on a cushion, having his dinner. It is a very good dinner. Everybody is being nice to him. There is a star with a tail that has come up over the roof, and they are all pointing, and he has said that it is probably a good sign. He has noticed that people from further along do not quite like to look at him. There are some boats being built. He can see them, a little way down. There is somebody at yard thirty with a great many arrows. He asked the horse, and the horse said, how are you enjoying your dinner. The ladies who made it have been very kind. They have not cut the thread. They left the needle in, just there, at the end. So nobody can say for certain that it is finished.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32f324edbb5ecd20aef527b6f137d3ec, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74757d5ba442480dc61a7b8f7ad9110a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 992e61ef240b1ee088e94fd35e8db44e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 174901200
+    RestlessExitVolume: 174898000
+    FrenzyEnterVolume: 174957600
+    FrenzyExitVolume: 174948000

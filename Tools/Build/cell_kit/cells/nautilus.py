@@ -256,6 +256,8 @@ def build(w):
     turrets(w, rng)
     scallops(w, rng)
     bubbles(w, rng)
+    pearl, other, flame = W.TEAMS                           # rust flames on a pale shell, pearl rooms inside it, and its smaller cousins in one colour
+    D.paint(w, shell=flame, thread=flame, wall=pearl, bubble=pearl, mouth=other, ammonite=other, turret=other, scallop=other)
 
 
 SHOTS = {
@@ -265,7 +267,7 @@ SHOTS = {
     "roof": {"pos": [149, 193, 760], "target": [-194, -40, 546], "fov": 74},
     "bed": {"pos": [150, 760, 260], "target": [-420, 330, -260], "fov": 80},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Meander", "membrane": "Ammonites", "cytoplasm": ("Ring", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.2},
     {"species": "Saxifrage", "element": "Space", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.8},

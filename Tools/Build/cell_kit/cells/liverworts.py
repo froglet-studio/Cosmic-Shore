@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -125,6 +126,8 @@ def build(w):
             if i % 5 == 1:
                 b = W.unit(q * T.FLOOR + np.cross(q, g) * 66) * (T.FLOOR + 2)
                 w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, coin=W.TEAMS[0], road=W.TEAMS[0], cup=W.TEAMS[0], stalk=W.TEAMS[1], rib=W.TEAMS[1], finger=W.TEAMS[2], seed=W.TEAMS[2], disc=W.TEAMS[2])
 
 
 D0 = FEET[3]
@@ -135,7 +138,7 @@ SHOTS = {
     "road": {"pos": (W.unit(D0 + O0 * 0.42) * 560).tolist(), "target": (D0 * 480 - O0 * 120).tolist(), "fov": 92},
     "under": {"pos": (D0 * 610 + O0 * 210).tolist(), "target": (D0 * 960 - O0 * 40).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Rain", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Dry Days Only Cell Config
+  m_EditorClassIdentifier:
+  CellName: Dry Days Only
+  Description: Dust, off a horsetail, on a fine morning. Each speck has four ribbons wound round it, and when the air dries they let go and it stands up on them, and when somebody breathes near it they all roll up again and it falls over. It gets about like this. It has been doing it since before there were flowers. Fly out along a ribbon to the spoon at the end, across to somebody who has not quite uncurled, and under the shields they all fell out of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f04d95ebd000d86b1bf07c3731ae4090, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3a18ede90f3f8f55cec0718808a18806, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62d08282c73b8bb89dc6322f038b22b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 38632200
+    RestlessExitVolume: 38629000
+    FrenzyEnterVolume: 38679600
+    FrenzyExitVolume: 38670000

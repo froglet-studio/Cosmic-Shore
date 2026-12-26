@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -173,6 +174,8 @@ def build(w):
                 w.rod([p + s * q * 27 + W.unit(p) * 36 for p in path], 7, 5, 36, roof, normal=W.unit)
             if m > 12:
                 lamp(w, path[m // 2] - W.unit(path[m // 2]) * 4, W.unit(path[m // 2]), dom, 22) if np.linalg.norm(path[m // 2]) > 500 else None
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[1], root=W.TEAMS[1], strut=W.TEAMS[1], leaf=W.TEAMS[0], roof=W.TEAMS[0], floor=W.TEAMS[2], wall=W.TEAMS[2], stair=W.TEAMS[2], plank=W.TEAMS[2], rail=W.TEAMS[2], cord=W.TEAMS[2], lamp=W.TEAMS[2])
 
 
 D0 = T.spread(N, 641, jitter=0.25)[4]
@@ -185,7 +188,7 @@ SHOTS = {
     "door": {"pos": (D0 * 670 + O0 * 260).tolist(), "target": (D0 * 640).tolist(), "fov": 84},
     "village": {"pos": (D0 * 900 - O0 * 330).tolist(), "target": (D0 * 560 - O0 * 700).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Woodgrain", "cytoplasm": ("Leaf", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Frond", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

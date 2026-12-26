@@ -10,6 +10,7 @@ import numpy as np
 
 import bodies as B
 import detail as D
+import land
 import room
 import world as W
 
@@ -17,7 +18,7 @@ KEY = "thecall"
 SEED = 111
 NAME = "The Call"
 DESCRIPTION = "The core is the glowing throat of a giant tree frog. Ride its call out through ring after ring, loop the great hands, and find the small frogs that answer."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Bulrushes", "cytoplasm": ("Pond", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living frog that found a light just the size of its own voice and has been singing with it ever since",
     "today": "a creature makes no sound that does anything",
@@ -217,6 +218,7 @@ def build(w):
     B.plots(w, W.BASKET, 9, air=(620, 860))
     B.plots(w, W.WATER, 9, air=(620, 1060))
     room.open_starts(w)
+    land.first(w, "eye", "nostril", "lip")
 
 
 SHOTS = {

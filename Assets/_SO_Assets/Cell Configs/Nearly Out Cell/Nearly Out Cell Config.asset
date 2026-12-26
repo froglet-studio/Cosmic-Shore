@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nearly Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nearly Out
+  Description: The inside of a block of marble. It came down from the mountain on a cart, and six people walked round it and said that there was nothing in it. The core is what is in it. She has been here since before there was anybody to ask. She has a hand free, and a shoulder, and most of an ear, and she can hear him now, tap, tap, and then the long quiet while he stands back and scratches his head. He talks to her. He thinks that he is making it up as he goes along. She has started to lean, very slightly, to the left, so that he will go round that knot in the stone and not through it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80b5271f498aa17cb4f3bbf330777519, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5071d31b4a48c59b48a77fcdadd0946, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 312142200
+    RestlessExitVolume: 312139000
+    FrenzyEnterVolume: 312208600
+    FrenzyExitVolume: 312199000

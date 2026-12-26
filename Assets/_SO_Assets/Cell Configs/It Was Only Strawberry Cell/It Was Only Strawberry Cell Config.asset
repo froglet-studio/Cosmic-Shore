@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Strawberry Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Strawberry
+  Description: The inside of a jam jar, at a picnic, with the lid on. The core is a wasp. He has been in a great many jars, and his rule is to look at the lid on the way in, and he did, and it was off. It is on now. There are seven holes in it, done with a fork by somebody kind. There is a spoon, which is no help. The label is on the outside, so that in here it says something foreign. There is a face at the glass, with an eye on it as big as a pond, and it has been there for some time. He would sting it, but it is on the other side. What he would like to make clear is that it was only strawberry. He does not even care for strawberry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d3bfac65f171d207b0ceb8779797e8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ff7f7a3ff57a5d300b7702f34d81d82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 111281200
+    RestlessExitVolume: 111278000
+    FrenzyEnterVolume: 111346600
+    FrenzyExitVolume: 111337000

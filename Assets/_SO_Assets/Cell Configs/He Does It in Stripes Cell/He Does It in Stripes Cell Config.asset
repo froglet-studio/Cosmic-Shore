@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does It in Stripes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does It in Stripes
+  Description: Up, and turn, and down, and turn. It has to be straight, because of next door. The core is the axle of an old mower, the sort that you push, and six blades go round it in a long slow twist, so that only one point of one of them is ever cutting anything, and it sounds like scissors running. Fly in through the reel, between one blade and the next, you will have to go round with it a bit. In front of you the grass is up to here and there are daisies in it. Behind you there is a stripe. It is a very good stripe. Everything that was in it is in the air, and it smells green, and that is the grass shouting. There is a hedgehog who comes at night to look at the edges. Do not walk on it. Not for an hour. Go round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec1eba375137ab383b6ae4a1a73d1a8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32059a5af5af2b2b91b22f3e2c218bf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 53593200
+    RestlessExitVolume: 53590000
+    FrenzyEnterVolume: 53640600
+    FrenzyExitVolume: 53631000

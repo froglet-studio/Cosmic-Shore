@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Take Two and Lie Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Take Two and Lie Down
+  Description: Take two, with water, and lie down. It says so on the box, and then it says a great many other things in very small writing, folded sixteen times, that nobody will ever fold up again. The core is the headache. It is all right. They are on their way. Fly along the row, from bubble to bubble. Every tablet has got a room of its own with a round glass roof, and a line down the middle in case you only want half. Some of the rooms are empty, and the silver is torn, with the edges all pointing out, and somebody left in a hurry. It is Tuesday on the back. It ought to be Thursday. They do not know where you hurt. They never do. They just go everywhere, and one of them is bound to find it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2451af5e13b51dc21c732a0c7d6c165b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65ea362ebe415522162dbda51370b6e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 34293200
+    RestlessExitVolume: 34290000
+    FrenzyEnterVolume: 34341600
+    FrenzyExitVolume: 34332000

@@ -15,8 +15,8 @@ KEY = "phages"
 SEED = 19
 NAME = "Phages"
 DESCRIPTION = "Six phages have landed on the core and are pouring their thread into it. Weave between their legs, spiral up a sprung tail, and dive through the open faces of the head to see the coil inside."
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Spore", "clumps"),
-         "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Filings", "cytoplasm": ("Spore", "clumps"),
+         "sky": "Hush"}
 ORIGIN = {
     "maker": "six living phages that landed on the core to turn it into more of themselves",
     "today": "a parasite rides or grazes a host (the fauna's feeding rules) and a swarm grows by eating; nothing feeds on the core",
@@ -189,6 +189,8 @@ def build(w):
             o = u * math.cos(a) + v * math.sin(a)
             w.plate(d * 435 + o * 8, o, d + o * 0.45, (7, 3.5, 26), W.BLUE if g % 3 else W.TEAMS[g // 3 % 3])
     torn(w)
+    head_, legs_, thread_ = W.TEAMS
+    D.paint(w, face=head_, edge=head_, tail=legs_, plate=legs_, leg=legs_, gate=legs_, thread=thread_, ladder=thread_)
 
 
 def torn(w):

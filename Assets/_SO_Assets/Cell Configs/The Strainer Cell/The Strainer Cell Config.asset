@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Strainer Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Strainer
+  Description: The filter in a kidney. One pipe splits into six loops wound round the core, and cells hold them with fingers that mesh like a zip. Ride a loop right round, or fly between the pipes and the core, then out down the drain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ba673d772f78afd34625af5fb55f7ad8, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 17c22f16d87796e933efca52bb6b781a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d4c89aa663b45231104d3979783b1f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17700
+    RestlessExit: 17500
+    FrenzyEnter: 32400
+    FrenzyExit: 31800
+    RestlessEnterVolume: 70553200
+    RestlessExitVolume: 70550000
+    FrenzyEnterVolume: 70609600
+    FrenzyExitVolume: 70600000

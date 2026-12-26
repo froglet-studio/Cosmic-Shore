@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Us Is the Wrong Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Us Is the Wrong Way Up
+  Description: This is the wood. It is a perfectly ordinary wood. It has a floor, and the trees come up out of it, and there is a man, and he has got a dog. And he looked up, one morning, and there was a man. And he had a dog. And they were on the ceiling. And they both said, are you all right up there? And they both said, I am not up here. And there is a cottage, and the smoke comes down out of it. And there is a very old lady with a swing, and it is hanging up. And they have had meetings. They have thrown a ball, to see what it would do, and it went half way, and it stopped, and it has got quite hot. That is it there. And you will have to choose, you know, when you come in, you will have to come in one way up or the other. And one of them is going to say, there you are, you see. Fly in along the middle, round the light, up among the tops of these ones, and then down among the tops of those. Nobody will mind. They will both think that you are showing off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 013f7a607a2b487ca72f4cce1c4d1d57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01e61395cf6ba9352f11af3e13ba7899, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 55667200
+    RestlessExitVolume: 55664000
+    FrenzyEnterVolume: 55713600
+    FrenzyExitVolume: 55704000

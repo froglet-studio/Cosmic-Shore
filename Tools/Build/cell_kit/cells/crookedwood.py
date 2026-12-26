@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -94,6 +95,8 @@ def build(w):
             continue
         lift = 21 + 12 * max(0, math.sin(9 * float(d @ NORTH) + 3 * math.sin(4 * float(d @ T.round_about(NORTH, 0)))))
         w.plate(d * (T.FLOOR + lift), d, s, (30, 6, 44), W.TEAMS[int(3 * (0.5 + 0.499 * math.sin(3.1 * float(d @ NORTH) + 2 * float(d[0]))))])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell; a pine's bark is dark at the foot and orange above
+    detail.paint(w, trunk=lambda c, _i: W.TEAMS[2] if (c @ c) ** 0.5 > 740 else W.TEAMS[1], needle=W.TEAMS[0], bough=W.TEAMS[2], root=W.TEAMS[2], moss=W.TEAMS[0])
 
 
 _f = T.spread(N, 823, jitter=0.35)
@@ -106,7 +109,7 @@ SHOTS = {
     "low": {"pos": (W.unit(D0 - S0 * 0.62 + NORTH * 0.10) * 640).tolist(), "target": (W.unit(D0 + S0 * 0.10) * 560).tolist(), "fov": 98},
     "masts": {"pos": (D0 * 780 - S0 * 420 + NORTH * 60).tolist(), "target": (D0 * 740).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Woodgrain", "cytoplasm": ("Dust", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 14, "cap": 21, "sites": W.BED, "scale": 1.0},
     {"species": "FallFern", "element": "Space", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},

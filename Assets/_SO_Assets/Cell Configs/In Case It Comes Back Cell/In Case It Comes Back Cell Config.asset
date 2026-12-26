@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In Case It Comes Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: In Case It Comes Back
+  Description: The sea went out one evening, further than usual, and a wood came up where it had been. The keeper has written it down every night since, under Remarks. The glass is cut in rings, each one leaning a little, so that all the light goes the same way. Fly in through the bull's eye, round the core, and out over the rail. The trees have learned to look the other way when it comes round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fec64763f8f804c8968b2b68373be4ba, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: edefdaa59455bb9dfeedd2a7362cf81e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 069b1a5c2ba054e898106d9619c56186, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 85935200
+    RestlessExitVolume: 85932000
+    FrenzyEnterVolume: 85981600
+    FrenzyExitVolume: 85972000

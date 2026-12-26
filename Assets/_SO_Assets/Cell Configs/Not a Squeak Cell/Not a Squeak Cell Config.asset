@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not a Squeak Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not a Squeak
+  Description: Nobody has ever thanked it. It has been round four thousand million times, inside a fan, inside a wall, inside a hospital, and it has never been oiled, and nobody has ever said, listen, that is quiet. Eleven balls walk round in a groove, and each is as round as anything that people have ever made, and a cage goes with them to make sure that they do not meet. The core is where the axle goes. Go round with them, between one ball and the next, and over the top of the cage. Then go back and say thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a3c6f34a97f579b3c7a788d773a3315e, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3c9afcb25b2d2d9e1ebe8f9c3185df3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12db3a5adef4fe41fd62c040220ac954, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 30417200
+    RestlessExitVolume: 30414000
+    FrenzyEnterVolume: 30463600
+    FrenzyExitVolume: 30454000

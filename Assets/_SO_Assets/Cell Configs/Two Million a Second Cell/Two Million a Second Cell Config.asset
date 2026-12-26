@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Million a Second Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Million a Second
+  Description: This is going on in your bones at the moment. The one in the middle is a nurse, and the core is hers. She has a child in every hand. They come to her round and pale, and she feeds them iron until they are red all through. Then each one spits out its own middle, which she eats, and that is why a red cell has a dent in it. After that it goes through the wall to work and never comes home. She lets go of two million of them every second. Fly round the ring of them from youngest to oldest, then squeeze out through the wall and go along with the traffic.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d09723475a609bd6d3f200b8f00d3782, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53a9f01c41b2d3039f6988e394479dd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c07a500b6c45814c20cbc84961f045dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 50916200
+    RestlessExitVolume: 50913000
+    FrenzyEnterVolume: 50964600
+    FrenzyExitVolume: 50955000

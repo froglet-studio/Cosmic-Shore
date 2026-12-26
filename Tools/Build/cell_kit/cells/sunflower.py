@@ -16,8 +16,8 @@ KEY = "sunflower"
 SEED = 34
 NAME = "Sunflower"
 DESCRIPTION = "The core is the seed head of one enormous sunflower. Skim the spiral arms of seeds, slip out between two petals, and fly up the hollow stem behind."
-PARTS = {"nucleus": "SeedHead", "membrane": "Honeycomb", "cytoplasm": ("Samara", "streams"),
-         "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Honeycomb", "cytoplasm": ("Hedgerow", "streams"),
+         "sky": "Marbling"}
 ORIGIN = {
     "maker": "a living sunflower that opened with the core at its heart and is setting seed on it",
     "today": "a plant grows a drawn form from its own crystal (ECOSYSTEM 73); none can take the core for its middle",

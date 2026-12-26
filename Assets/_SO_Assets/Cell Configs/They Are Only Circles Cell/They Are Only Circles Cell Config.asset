@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Circles Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Circles
+  Description: You can check. Put your finger on it, anywhere you like, and go round. You will be sure that you are on your way in to the middle. Everybody is. You go round, and you go round, and you come to your own finger mark. It has not gone anywhere. There are nine circles on this wall, one inside the other, and none of them has ever touched another one, and there is nothing else. All that he did was to put each of the little bricks in a bit crooked. That is enough. You can know that perfectly well, and say it out loud, and look again, and down it goes, round and round like the last of the bath. People have been told, and have gone in anyway, to see where it comes out. The core is at the bottom of it. It has been waiting for a very long time for somebody to arrive.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee18cbddd7803342f626aa6036fa8f99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9c172d5b58031287e7dc9751d29e0ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 81784200
+    RestlessExitVolume: 81781000
+    FrenzyEnterVolume: 81886600
+    FrenzyExitVolume: 81877000

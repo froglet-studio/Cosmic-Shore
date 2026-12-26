@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -88,6 +89,8 @@ def build(w):
     order = sorted(range(18), key=lambda k: k % 3)
     for k in order:
         tree(w, TREES[k], k, W.TEAMS[(k // 3 + k) % 3])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], root=W.TEAMS[1], fork=W.TEAMS[2], spike=W.TEAMS[0])
 
 
 D0 = TREES[0]
@@ -98,7 +101,7 @@ SHOTS = {
     "over": {"pos": (D0 * 1110 + U0 * 440).tolist(), "target": (D0 * 900 - U0 * 300).tolist(), "fov": 76},
     "floor": {"pos": (W.unit(D0 + U0) * 560).tolist(), "target": (W.unit(D0 + V0 * .4) * 690).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Barb", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Fronds", "cytoplasm": ("Barb", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 26, "cap": 38, "sites": W.BED, "scale": 1.7},
     {"species": "Saxifrage", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.7},

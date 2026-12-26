@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sermon Is Short Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sermon Is Short
+  Description: He has a striped pulpit, and a striped roof over it in case of rain, and he stands up in there very straight with his hands on the edge and looks at everybody. The ferns have come. The snails have come, and they came last week to be sure of a place. It is quiet. He looks as if he is going to say something. He has looked like that since the ninth of April. It is widely thought to be the best one he has ever given. Fly in under the roof, down inside the stripes, round the core, and out over the turned back edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9c33d904582917c409d435328f0982d1, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e114ce7034c0e7a8b1b0cf617650b158, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 099f51fd26c0cad5b0bc1500ff02be9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 80457200
+    RestlessExitVolume: 80454000
+    FrenzyEnterVolume: 80504600
+    FrenzyExitVolume: 80495000

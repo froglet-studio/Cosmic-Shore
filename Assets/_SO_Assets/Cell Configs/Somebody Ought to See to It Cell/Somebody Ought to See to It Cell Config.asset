@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Ought to See to It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Ought to See to It
+  Description: There was a house, and then there was a tree in the house, and then there was only the tree, and the tree had kept the tap. It drips. You would not call it urgent. Fly along the pipe and down past the handle, round the core, which is the next drop, and out of the bucket where a stave has gone. A person was sent for in the spring of 1904.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: acd61d68d2eac5b92a15542ad3d16d63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46f131d11517373f2b92191ccb81a889, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 34151200
+    RestlessExitVolume: 34148000
+    FrenzyEnterVolume: 34198600
+    FrenzyExitVolume: 34189000

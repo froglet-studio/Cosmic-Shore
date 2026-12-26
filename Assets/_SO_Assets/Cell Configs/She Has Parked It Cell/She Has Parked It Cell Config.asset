@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Parked It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Parked It
+  Description: It is a thing trees get. It gets something in a bud, and the bud does not know when to stop, and it goes on and on putting out twigs, hundreds of them, in one place, like somebody who has been asked about their holiday. And it does not hurt the tree. And they call it a witches' broom. And people said it was where they left them. They said, do not cut it down, she will want it on Thursday. And nobody ever saw anybody. But I will tell you what I saw. I saw a pair of legs. And they had stripes on. And there was a hat, it was coming out of the top, and it was going slowly up and down. She was asleep. And there was a cat on the bough, sat up straight, with a face like a person in a car waiting for somebody in a shop. And I said good evening. And it said nothing, but it looked at the time. Fly in at the bottom of the twigs, round the light, up through the brim, and out past the cat. It is fine. She is nearly done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e418d6a76b6cd711425a154229b79ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bdfa29568868bf1f5fc82a6e7c6b19c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 17730200
+    RestlessExitVolume: 17727000
+    FrenzyEnterVolume: 17777600
+    FrenzyExitVolume: 17768000

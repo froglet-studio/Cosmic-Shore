@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "eruption"
@@ -184,6 +185,19 @@ def ground(w):
             w.sow(d * (BASE + 10), d, W.BED if k % 2 else W.CLIMB)
 
 
+def around(w):
+    """Every bird on the mountain, leaving."""
+    e = setting.Empty(w, None)
+    x, y = W.tangent_pair(POLE)
+    away = lambda p: W.unit(p - POLE * (p @ POLE)) * 0.55 + np.cross(POLE, W.unit(p)) + POLE * 0.25 * math.sin(p @ x / 200)
+    for k, L in enumerate(e.lines(26, away, 640, 80, 200, 230)):
+        for i in range(2, len(L) - 2, 4):
+            g = W.unit(L[i + 1] - L[i - 1])
+            u = W.unit(W.unit(L[i]) - g * (W.unit(L[i]) @ g))
+            s = np.cross(u, g)
+            setting.gull(w, L[i] + s * 34 * math.sin(2.3 * i + k) + u * 22 * math.cos(1.7 * i), g, u, 62 + 14 * math.sin(i + k), W.TEAMS[0], W.BLUE)
+
+
 def build(w):
     mountain(w)
     lesser(w)
@@ -198,6 +212,7 @@ def build(w):
         a = math.tau * k / 16 + 0.1
         p = off(POLE, a, flank(0.3 + 0.3 * (k % 2)) + 14, BASE + 10 + (TOP - BASE) * (0.3 + 0.3 * (k % 2)) ** 1.12)
         w.sow(p, W.unit(p - POLE * 560), W.LEDGE)
+    around(w)
 
 
 def seen(a, wide, high, a2, wide2, high2, fov=82):
@@ -212,7 +227,7 @@ SHOTS = {
     "hall": {"pos": off(POLE, 2.0, 165, 500).tolist(), "target": (POLE * 640).tolist(), "fov": 96, "up": POLE.tolist()},
     "fountain": {"pos": off(LESSER[0], 2.2, 330, 560).tolist(), "target": (LESSER[0] * 690).tolist(), "fov": 80, "up": LESSER[0].tolist()},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Ash", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "DragonTree", "element": "Charge", "count": 5, "cap": 7, "sites": W.LEDGE, "scale": 0.8},
     {"species": "Llareta", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

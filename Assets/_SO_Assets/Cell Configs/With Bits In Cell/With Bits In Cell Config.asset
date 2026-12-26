@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: With Bits In Cell Config
+  m_EditorClassIdentifier:
+  CellName: With Bits In
+  Description: Lean on it. The core is under the pointed thing in the middle, the glass one, with ribs, that looks like a church. Half an orange is coming down on it, and it is going to be turned, first that way, and then this way, by somebody still in a dressing gown. There are eleven rooms in it. Every room is full of tiny bags and every bag has a drop in it, and you can fly up into them before the roof of the church does. The juice goes down the outside in between the ribs. The pips cannot get past the teeth, look at them all in a row there with their tails up. It stings if you have cut yourself. Five of these for one small glass, and he drank it standing up, in one go. No, not the smooth one. With bits in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cb0f5ea1367a64f16f82bfbd0c25800, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba0b002d6cc03f2711fc05b608801762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 49409200
+    RestlessExitVolume: 49406000
+    FrenzyEnterVolume: 49456600
+    FrenzyExitVolume: 49447000

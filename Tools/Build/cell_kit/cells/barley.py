@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -126,6 +128,9 @@ def build(w):
         if i % 2:
             b = T.ground(d, T.round_about(d, i), 74, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, grain=W.TEAMS[2], stalk=W.TEAMS[0], blade=W.TEAMS[0], bristle=W.TEAMS[1], nest=W.TEAMS[1], rim=W.TEAMS[1])
+    land.first(w, "grain", "rim")
 
 
 D0 = T.spread(N, 673, jitter=0.55)[26]
@@ -137,7 +142,7 @@ SHOTS = {
     "ears": {"pos": (D0 * 960 - G0 * 260).tolist(), "target": (D0 * 850 + G0 * 300).tolist(), "fov": 92},
     "among": {"pos": (D0 * 520 + G0 * 220).tolist(), "target": (D0 * 640 + G0 * 700 + S0 * 90).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windcups", "membrane": "Telegraph", "cytoplasm": ("Grain", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Poppy", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Poppy", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

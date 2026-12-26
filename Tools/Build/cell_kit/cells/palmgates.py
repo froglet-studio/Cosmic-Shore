@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -112,6 +113,8 @@ def build(w):
                 w.plate(c + h * (j - 2.5) * 19 + x * 23 + h * 8, e + x * 0.18, x + h * 0.5, (11, 3, 40 - 3 * abs(j - 2)), dom)
         b = T.ground(d, s, 170 + 90 * (i % 4) / 3, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaflet=W.TEAMS[0], trunk=W.TEAMS[1], rib=W.TEAMS[2], nut=W.TEAMS[2], drift=W.TEAMS[2])
 
 
 D0, G0 = GATES[0], WAYS[0]
@@ -122,7 +125,7 @@ SHOTS = {
     "crown": {"pos": (D0 * 1120 - G0 * 120).tolist(), "target": (D0 * 700 + S0 * 100).tolist(), "fov": 88},
     "road": {"pos": (road(-0.35) * 720).tolist(), "target": (road(0.55) * 640).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Knot", "membrane": "Geese", "cytoplasm": ("Gull", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Heliconia", "element": "Charge", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.1},
     {"species": "BirdOfParadise", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Lovely Up Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Lovely Up Here
+  Description: Down on the core it is raining on a small town, and everybody is out in it with an umbrella. Then there is a lid of cloud. Ten tall buildings go up through it, and on the roofs the sun is out, there are deckchairs and parasols, and nobody has any idea. One or two people have gone out on it in a boat. Drop through a hole in the cloud to go from one to the other. On one roof somebody is watering the flowers, over the edge, and will not be told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81d3ea092e9260880fbad8812cd5912a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b125ea63eaf95e7528c8d2e7da362cb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 97611200
+    RestlessExitVolume: 97608000
+    FrenzyEnterVolume: 97658600
+    FrenzyExitVolume: 97649000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sing the Missing One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sing the Missing One
+  Description: One endless xylophone winds from the top of the world to the bottom, each bar a little shorter than the last and each with its own pipe hanging underneath. Ten beaters are coming down on it, and rings of sound are lifting off the bars they have hit. Fly between the rows with the pipes on either side like organ pipes, or along the bars from the lowest note to the highest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5bd78720259725c5a1585582b7c47de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a78cc8847e25e86abc2b58616b06dc11, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 20870200
+    RestlessExitVolume: 20867000
+    FrenzyEnterVolume: 20919600
+    FrenzyExitVolume: 20910000

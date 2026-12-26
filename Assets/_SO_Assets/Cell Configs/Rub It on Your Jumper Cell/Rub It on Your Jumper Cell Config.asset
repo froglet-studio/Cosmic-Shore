@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Rub It on Your Jumper Cell Config
+  m_EditorClassIdentifier:
+  CellName: Rub It on Your Jumper
+  Description: Do it again. Rub it on your jumper, fast, now hold it over my head, now is it working, is it working? It is working. Two thousand hairs have got up and are leaning on tiptoe to touch the balloon, and none of them could tell you why. If you ask a scientist it takes them a good deal longer and it comes to the same thing. The core is in the balloon. Fly up through the hair from the roots, go round the outside where the ends are feeling about, and go in by the knot, where somebody has tied it very badly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0a4586a7ce98c9955c23267849a69b18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58987db982b85e44912c3ba95da194dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 25975200
+    RestlessExitVolume: 25972000
+    FrenzyEnterVolume: 26021600
+    FrenzyExitVolume: 26012000

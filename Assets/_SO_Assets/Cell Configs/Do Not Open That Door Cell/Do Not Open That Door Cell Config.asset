@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Open That Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Open That Door
+  Description: It is dark in here for a reason. There is one small light on, at the top, and it is shining through a very little picture of a cat, and all of the light has to go through the core to get out. It goes in the right way up and it comes out standing on its head. Everything does that, it is only polite not to mention it. Fly down the light. The cat gets bigger the whole way. At the bottom there is a sheet of paper with nothing on it at all, and it is looking straight up, and it is not going to forget this. Then it goes in the bath, and you rock it, and you wait, and first of all there are two eyes. There are others on the line, drying. They are all of the same cat. Somebody is on the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1864b4cc502639635d39d504b408dff6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be296c346e8731d22d94e5795d0286ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 28026200
+    RestlessExitVolume: 28023000
+    FrenzyEnterVolume: 28073600
+    FrenzyExitVolume: 28064000

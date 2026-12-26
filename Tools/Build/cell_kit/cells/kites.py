@@ -63,7 +63,7 @@ def tail(w, start, i, long, team, bows=True):
             c, along = pts[k], W.unit(pts[k] - pts[k - 1])
             up = W.unit(c)
             for s in (-1, 1):
-                w.plate(c + s * np.cross(along, up) * 17, up, W.unit(np.cross(along, up) + 0.5 * s * along), (15, 4, 22), W.TEAMS[(k // 2 + i) % 3])
+                w.plate(c + s * np.cross(along, up) * 17, up, W.unit(np.cross(along, up) + 0.5 * s * along), (15, 4, 22), W.BLUE)
 
 
 def diamond(w, i, t, size, a, b):
@@ -87,9 +87,9 @@ def diamond(w, i, t, size, a, b):
                     w.plate(c + x * u + y * v - n * belly * (u / wide) ** 2, tilt, along - n * (along @ x) * 2 * belly * u / wide ** 2,
                             (wide * abs(tip) / edge / hoops * 0.92, 5, edge * g / m * 0.93), a if (sx > 0) == (tip > 0) else b)
     w.part = "spar"
-    w.rod([c - n * 14 + y * low, c - n * 14 + y * top], 8, 8, 60, W.BLUE)
-    w.rod([c - n * (14 + size * 0.22) + x * -size * 0.9, c - n * 14, c - n * (14 + size * 0.22) + x * size * 0.9], 8, 8, 60, W.BLUE)
-    tail(w, c + y * low, i, 300, b)
+    w.rod([c - n * 22 + y * low, c - n * 22 + y * top], 8, 8, 60, W.BLUE)
+    w.rod([c - n * (33 + size * 0.22) + x * -size * 0.9, c - n * 33, c - n * (33 + size * 0.22) + x * size * 0.9], 8, 8, 60, W.BLUE)
+    tail(w, c + y * low, i, 300, a)
 
 
 def box(w, i, t, size, a, b):
@@ -98,15 +98,15 @@ def box(w, i, t, size, a, b):
     c = p + y * size * 0.45
     w.part = "box"
     e1, e2 = W.unit(x + n), W.unit(x - n)
-    for s, team in ((-1, a), (1, b)):
+    for s, team in ((-1, a), (1, a)):
         for face, along in ((e1, e2), (-e1, e2), (e2, e1), (-e2, e1)):
-            for row in (-1, 1):
+            for row in (-1, 1):                                  # the cloth, with a white hem at the open ends
                 for k in (-1, 0, 1):
-                    w.plate(c + y * (s * size * 0.72 + row * size * 0.125) + face * size * 0.5 + along * k * size * 0.31, face, y, (size * 0.29, 5, size * 0.235), team)
+                    w.plate(c + y * (s * size * 0.72 + row * size * 0.125) + face * size * 0.5 + along * k * size * 0.31, face, y, (size * 0.29, 5, size * 0.235), W.BLUE if row == s else team)
     w.part = "spar"
     for s1 in (-1, 1):
         for s2 in (-1, 1):
-            q = c + (e1 * s1 + e2 * s2) * size * 0.47
+            q = c + (e1 * s1 + e2 * s2) * (size * 0.5 - 13)
             w.rod([q - y * size * 1.02, q + y * size * 1.02], 8, 8, 58, W.BLUE)
 
 
@@ -129,7 +129,7 @@ def wing(w, i, t, size, a, b):
         if k % 2 == 0:
             w.rod([q - out * 8, p], 3, 3, 70, W.BLUE)
     for s in (-1, 1):
-        tail(w, c + x * s * size * 0.8, i + s, 210, b, False)
+        tail(w, c + x * s * size * 0.8, i + s, 210, a, False)
 
 
 def dragon(w, i, a, b):
@@ -144,7 +144,7 @@ def dragon(w, i, a, b):
         y = np.cross(x, ahead)
         sway = x * 34 * math.sin(k * 0.55)
         r = 33 + 20 * math.sin(math.pi * (k + 3) / (count + 5))
-        team = a if (k // 3) % 2 else b
+        team = a if k % 4 else b
         for j in range(8):
             g = math.tau * (j + 0.5) / 8
             o = x * math.cos(g) + y * math.sin(g)
@@ -163,7 +163,7 @@ def dragon(w, i, a, b):
         h = 52 - 6.5 * k
         for s, tilt in ((1, 0.16), (-1, -0.42)):
             for u in (-1, 0, 1):
-                w.plate(c + ahead * v + y * s * (30 - 3 * k + tilt * s * v * 0.8) + x * u * h * 0.66, y, ahead, (h * 0.60, 7, 19), a if s > 0 else b)
+                w.plate(c + ahead * v + y * s * (30 - 3 * k + tilt * s * v * 0.8) + x * u * h * 0.66, y, ahead, (h * 0.60, 7, 19), a)
     for s in (-1, 1):
         w.plate(c + ahead * 22 + x * s * 34 + y * 47, W.unit(ahead + x * s * 0.6), y, (24, 9, 24), W.BLUE)
         w.rod([c + x * s * 26 + y * 36, c + x * s * 58 + y * 74 - ahead * 48, c + x * s * 50 + y * 104 - ahead * 104], 9, 8, 36, W.BLUE)
@@ -174,24 +174,24 @@ def dragon(w, i, a, b):
 def strings(w):
     for i, (_lat, _lon, kind) in enumerate(LINES):
         w.part = "string"
-        a, b = W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3]
+        a, b = W.TEAMS[i % 3], W.BLUE                            # a kite is one colour and white, and so is all that flies with it
         last = {"dragon": 0.24, "wings": 0.93, "boxes": 0.95, "diamonds": 0.95}[kind]
         w.rod([line_at(i, t) for t in np.linspace(0.02, last, 26)], 4, 4, 42, W.BLUE)
         if kind == "diamonds":
-            for t, size in ((0.34, 84), (0.60, 112), (0.92, 150)):
+            for t, size in ((0.26, 74), (0.42, 92), (0.58, 112), (0.75, 134), (0.94, 158)):
                 diamond(w, i, t, size, a, b)
         elif kind == "boxes":
-            for t, size in ((0.32, 96), (0.58, 122), (0.88, 150)):
+            for t, size in ((0.28, 88), (0.46, 108), (0.66, 130), (0.90, 156)):
                 box(w, i, t, size, a, b)
         elif kind == "wings":
-            for t, size in ((0.42, 112), (0.88, 172)):
+            for t, size in ((0.36, 104), (0.62, 138), (0.92, 180)):
                 wing(w, i, t, size, a, b)
         else:
             dragon(w, i, a, b)
 
 
 def ground(w):
-    """The field: grass laid over by the wind in long swathes, a colour to a swathe, and a reel at the foot of every line."""
+    """The field: grass laid over by the wind in long swathes, pale but for a few, and a reel at the foot of every line."""
     w.part = "swathe"
     bands = 25
     for j in range(bands):
@@ -204,7 +204,7 @@ def ground(w):
                 continue
             wind = W.unit(np.cross(AXIS, d))
             lift = 6 * math.sin(4 * lon + 0.8 * j)
-            w.plate(d * (447 + lift), W.unit(d - 0.30 * wind), wind, (20, 5, 42), W.TEAMS[(j // 2) % 3])
+            w.plate(d * (447 + lift), W.unit(d - 0.30 * wind), wind, (20, 5, 42), W.TEAMS[(j // 4) % 3] if j % 4 == 2 else W.BLUE)
             if (k * 5 + j * 3) % 31 == 0:
                 w.sow(d * 455, d, W.BED if k % 2 else W.LEDGE)
     w.part = "reel"
@@ -242,7 +242,7 @@ SHOTS = {
     "boxes": on(6, 0.50, 260, -90, -60, 0.2),
     "wings": on(3, 0.70, 330, 90, -90, 0.15),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windcups", "membrane": "Bunting", "cytoplasm": ("Dart", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.7},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.8},

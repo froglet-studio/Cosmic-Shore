@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Having an Argument About a Branch Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Having an Argument About a Branch
+  Description: That one is his. He has had it since the rains. She has got one foot on it, and she says that she is only resting. Nine hundred others have got something to say about this. They have been out all night, and they are full of figs, and they would like to get to sleep, but you cannot sleep with that going on, so everybody is having a scream about it. It is a very nice day. When it gets hot they undo one wing and fan themselves with it, like somebody's aunt in a theatre. The little ones are inside the other wing, hanging on, and there is a lump, and sometimes the lump looks out. Somebody has a mango. He has it in both feet and he is eating it down, or up. The core is the one at the end, who has just seen you. As far as she is concerned you are hanging from the floor. You must be very strong. Have you come about the branch?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d90e2ab2b798397695e9403e71e55a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e21d7725c28a0c790bf02cc3669236f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 110004200
+    RestlessExitVolume: 110001000
+    FrenzyEnterVolume: 110106600
+    FrenzyExitVolume: 110097000

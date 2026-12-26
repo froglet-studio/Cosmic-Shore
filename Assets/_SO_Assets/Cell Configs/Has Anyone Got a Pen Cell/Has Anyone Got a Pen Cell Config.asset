@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anyone Got a Pen Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anyone Got a Pen
+  Description: It was going so well. It has been in a coat pocket, a car door and the bottom of a bag, it has been chewed, and it has written two miles of shopping lists and one letter that mattered. The core is the ball. It is held in a brass cup and it has never once stopped rolling, and every turn it takes a little ink down with it and leaves it on the page. Come up one of the channels, over the ball and out along the line that it has just written. There is about a word and a half left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca98e555614ff91954b947aed8f78a03, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00694880c64e91771f8340c018d252fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 52362200
+    RestlessExitVolume: 52359000
+    FrenzyEnterVolume: 52409600
+    FrenzyExitVolume: 52400000

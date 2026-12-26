@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Never Seen One Herself Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Never Seen One Herself
+  Description: There are nine boats. There are always more when it is sunny. She can see the undersides of all of them, and a good many lines coming down, and a thing on a wire that goes ping. The core is the monster. She has lived in this lake for one thousand five hundred years, and in all that time she has never once seen anybody. She has heard about them. Her aunt saw one. It was a long way off, in bad light, and it was standing up on its hind legs. Her aunt was never quite the same. There are people who say that it was only a log. She does not say that she believes in them. She does not say that she does not. She keeps an open mind. But every now and then, on a still evening, she puts her head up, just for a moment, to look. And every time there is the most terrible screaming, and a splash, and when she has got the water out of her eyes there is nothing there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1de605ac7e60c7e9c365919127e7b9f3, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5edaa5490e7b7b13176584270edd7f88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7b5f66ed4a9724eefd1da89d2870eba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 45496200
+    RestlessExitVolume: 45493000
+    FrenzyEnterVolume: 45557600
+    FrenzyExitVolume: 45548000

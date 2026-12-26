@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wait for the Music Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wait for the Music
+  Description: The inside of a very large birthday cake. He has been in here since two o'clock with a stool, a flask and an alarm clock, and was told to jump out when he heard the music. There has been some music. It may not have been the music. Somebody has already cut a slice, so now they can all see him, and he can see the fork. There is a mouse in the sponge who was here first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 909bb54f04dc90956edc8900a801e873, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8bf850ca81706023fd1ee8f5b8cec84b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 104234200
+    RestlessExitVolume: 104231000
+    FrenzyEnterVolume: 104298600
+    FrenzyExitVolume: 104289000

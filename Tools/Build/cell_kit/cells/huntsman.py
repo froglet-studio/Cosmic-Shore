@@ -9,13 +9,14 @@ import numpy as np
 
 import bodies as B
 import detail as D
+import setting
 import world as W
 
 KEY = "huntsman"
 SEED = 74
 NAME = "Huntsman"
 DESCRIPTION = "She stands over the core with her young on her back and waits. Weave the eight legs, look up at eight eyes, and slip into a leg at the knee if you dare."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Dust", "clumps"),
+PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Dust", "clumps"),
          "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living spider that hunts on foot, standing guard over her eggs",
@@ -230,6 +231,16 @@ def bark(w):
             w.plate(d * 437, d, np.cross(d, W.unit(TOP + 0.4 * _S)), (8, 6, 25), W.BLUE if k % 4 == 0 else W.TEAMS[int(3 * (0.5 + 0.49 * math.sin(5 * d[0] + 4 * d[2])))])
 
 
+def around(w):
+    """What she is waiting for: moths, round the light, with no idea."""
+    e = setting.Empty(w, np.array(SHOTS["whole"]["pos"]), 380)
+    for k, p in enumerate(e.places(34, 125, 270)):
+        up = W.unit(p)
+        a, b = W.tangent_pair(up)
+        g = W.unit(a * math.cos(1.3 * k) + b * math.sin(1.3 * k) + 0.4 * up * math.sin(k))
+        setting.moth(w, p, g, up, 135 + 40 * ((k * 0.618) % 1), W.TEAMS[1 if k % 3 else 0], W.TEAMS[2], 0.7 * math.sin(2.1 * k))
+
+
 def build(w):
     FEET.clear()
     body(w)
@@ -243,6 +254,7 @@ def build(w):
     B.plots(w, W.LEDGE, 6, ('thigh', 'abdomen'), apart=95)
     a, b, c = W.TEAMS
     D.paint(w, shin=c, thigh=b, carapace=b, abdomen=a, peel=a, foot=b, palp=c, sac=a, young=c, knee=a, bristle=c)
+    around(w)
 
 
 SHOTS = {

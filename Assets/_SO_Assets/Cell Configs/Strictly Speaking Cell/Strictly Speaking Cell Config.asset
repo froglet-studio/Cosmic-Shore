@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Strictly Speaking Cell Config
+  m_EditorClassIdentifier:
+  CellName: Strictly Speaking
+  Description: Strictly speaking it is a fruit. It will tell you so. It has told the lettuce, and it has told the cucumber, who is also a fruit and has the manners not to go on about it, and it has been to court. The judge said that it was a vegetable. The judge said that nobody has ever had it with custard. It has taken this very well. It is sitting here cut in half on the board, in the salad, being right. Fly in at any one of the five wet rooms, in between the seeds that hang there, through the wall into the next, and round the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c9eb4abec1c9977838081f7b8e2ee5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f46bc7aacd3142037d0b6738feeac0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 44263200
+    RestlessExitVolume: 44260000
+    FrenzyEnterVolume: 44310600
+    FrenzyExitVolume: 44301000

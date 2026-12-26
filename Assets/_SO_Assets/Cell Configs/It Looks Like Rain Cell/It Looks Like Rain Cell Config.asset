@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looks Like Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looks Like Rain
+  Description: They do all have names. The flat grey one at the bottom that sits on the hills is one, and then there are the fat white ones, and if you look they are all quite flat underneath, and all at the same height, as if they were standing on a sheet of glass. Above that there is the one that is like the back of a mackerel, and a mackerel sky means rain. And at the very top are the thin ones with hooks on, that are only ice, and they are called mares' tails, and those mean rain as well. Then there is the big one, that starts at the bottom and goes up through all of the others until it hits the top of the sky, and then it can only go sideways. You do not have to know the name for that one. Fly up it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d5ebc69b07eee0701d8913c93ddbe25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f4b57ca483371e25acdd5a0b82ebf7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 32738200
+    RestlessExitVolume: 32735000
+    FrenzyEnterVolume: 32785600
+    FrenzyExitVolume: 32776000

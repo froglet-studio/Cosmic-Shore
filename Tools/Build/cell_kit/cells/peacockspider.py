@@ -10,13 +10,14 @@ import numpy as np
 import bodies as B
 import detail as D
 import room
+import setting
 import world as W
 
 KEY = "peacockspider"
 SEED = 211
 NAME = "The Dance"
 DESCRIPTION = "A spider no bigger than a grain of rice, dancing for his life. His fan stands up round the core. Slip through the slits between its bands, round his two raised legs, and under the four eyes that watch to see if it worked."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Webs", "cytoplasm": ("Sprig", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "a living spider that has raised its fan, on a leaf some tree let fall",
     "today": "creatures find each other by being near",
@@ -201,6 +202,13 @@ def heath(w):
         n += 1
 
 
+def around(w):
+    """Gum blossom, come down out of a tree that he has never seen the top of."""
+    e = setting.Empty(w, Z, 420)
+    for k, p in enumerate(e.places(30, 115, 280)):
+        setting.blossom(w, p, W.unit(np.array([math.sin(1.9 * k), math.cos(2.7 * k), math.sin(0.8 * k + 1)])), 92 + 34 * ((k * 0.618) % 1), W.TEAMS[1 if k % 3 else 0], W.TEAMS[2])
+
+
 def build(w):
     spider(w)
     legs(w)
@@ -212,6 +220,7 @@ def build(w):
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1050))
     B.plots(w, W.LEDGE, 5, air=(640, 1080))
+    around(w)
     room.open_starts(w)
 
 

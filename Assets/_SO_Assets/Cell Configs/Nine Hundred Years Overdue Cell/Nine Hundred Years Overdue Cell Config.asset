@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nine Hundred Years Overdue Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nine Hundred Years Overdue
+  Description: A library in a cave. It is the oldest one there is, and it is open until five. The core is the librarian. She has known every book in here since it was wet. There was one gap on one shelf, on the left, low down, and she has looked at it every day for nine hundred years. A man has just come in. He has a beard, and a helmet, and a boat outside. He has got a book under his arm. He says that he is sorry. He says that it was very good. He took it to read on the way, and then there was a good deal of weather, and one thing led to another. She has worked out what he owes. It is on that bit of paper. It has gone all the way round the room, and it is still coming out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2b8b0337a92259ee8c9ec4e6fe440bf0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37addef666d0a5ee00739857ee9464ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 319466200
+    RestlessExitVolume: 319463000
+    FrenzyEnterVolume: 319526600
+    FrenzyExitVolume: 319517000

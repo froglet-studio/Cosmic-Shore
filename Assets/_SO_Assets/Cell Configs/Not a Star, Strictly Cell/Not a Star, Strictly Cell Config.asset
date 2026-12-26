@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not a Star, Strictly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not a Star, Strictly
+  Description: They sell it in little bottles with a cork in. Every grain has five arms, or six, or seven, and people on their honeymoon say that it is the children of the pole star and the southern cross, and that a snake got them. It is a shell. One single cell made it, one room at a time, wound round and round itself, and put arms on it to hold on to the seaweed in a swell. Then it moved out, and the sea rolled it up here, with a few thousand million others. The core is the first room. Go in by the slice that is missing, or up an arm, which is hollow. You will be in somebody's shoe by the evening.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d89f5ff6e756f2193e114cdc2556fd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08776244c04f40e9ab3fc11d833ef2a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 30789200
+    RestlessExitVolume: 30786000
+    FrenzyEnterVolume: 30836600
+    FrenzyExitVolume: 30827000

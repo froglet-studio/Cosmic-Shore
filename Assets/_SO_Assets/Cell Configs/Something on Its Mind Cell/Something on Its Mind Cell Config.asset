@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Something on Its Mind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Something on Its Mind
+  Description: It was a perfectly ordinary ant. It had a job, it carried things. And then on Tuesday it thought, I should like to climb up something. It had never thought that before. It thought, I should like to go up this stalk, about ten inches, on the north side, and I should like to bite this leaf, hard, just here on the vein, and not let go. And it thought, now that is funny. Whose idea was that. That was three weeks ago. It has not had another idea since, but the idea it had has come up out of the back of its neck, on a stem, and opened, and it is glowing. The other ants have gone round by the other path. Fly in at the bottom between the legs, over its back, up the long stalk, and round and round inside somebody else's bright idea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 41f87404d42998df65abf98234a70d62, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d55d039c2920f01ab90e619578565cb7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6619a26e6d132c4b16b2838587077830, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 74918200
+    RestlessExitVolume: 74915000
+    FrenzyEnterVolume: 74965600
+    FrenzyExitVolume: 74956000

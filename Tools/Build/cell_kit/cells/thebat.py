@@ -9,6 +9,7 @@ import numpy as np
 
 import bodies as B
 import detail as D
+import land
 import room
 import world as W
 
@@ -16,7 +17,7 @@ KEY = "thebat"
 SEED = 157
 NAME = "Lights Out"
 DESCRIPTION = "A great bat hangs asleep with its wings wrapped round the core. Slip in where the wings nearly meet, circle the light behind the thin skin, and leave under the scalloped hem."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Nest", "membrane": "Bats", "cytoplasm": ("Ash", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living bat that came home at dawn and shut the light away so that the colony could sleep",
     "today": "creatures keep no hours: the cell is the same all day",
@@ -196,6 +197,7 @@ def build(w):
     B.plots(w, W.LEDGE, 5, parts=("finger",))
     B.plots(w, W.WATER, 9, air=(620, 1060))
     room.open_starts(w)
+    land.first(w, "eye")
 
 
 SHOTS = {

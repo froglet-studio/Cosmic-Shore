@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All the Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: All the Better
+  Description: The inside of a four-poster, with the curtains drawn. The core is the grandmother, if you ask it. It has the nightcap on and it has the spectacles, and it has been practising the voice. It had not reckoned on the questions. It has done the ears, and it has done the eyes. There is a girl at the end of the bed with a basket, and she has a very straight look, and she has her other hand behind her back. She has got as far as the teeth. In the wardrobe the grandmother has found the poker. It is beginning to think that it might just say that it is not feeling very well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dfcc3cef04b15f042836f2ece278a60, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62726b7cbf4827403ea6467760538087, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 174142200
+    RestlessExitVolume: 174139000
+    FrenzyEnterVolume: 174201600
+    FrenzyExitVolume: 174192000
