@@ -62,6 +62,9 @@ namespace CosmicShore.Core
             new("_TownStrength", new[] { "_TownCount", "_TownRise", "_TownHeight", "_TownRoof", "_TownLit", "_TownSeed" }),
             new("_CanvasStrength", new[] { "_CanvasCount", "_CanvasReach" }, "_CanvasDirection"),
             new("_DrapeStrength", new[] { "_DrapeCount", "_DrapeOpen" }, "_DrapeDirection"),
+            new("_ShelfStrength", new[] { "_ShelfCount", "_ShelfRise", "_ShelfTop", "_ShelfJars", "_ShelfSeed" }),
+            new("_ArchStrength", new[] { "_ArchCount", "_ArchRise", "_ArchTiers", "_ArchHeight", "_ArchMirror" }),
+            new("_SeaStrength", new[] { "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint" }, "_SeaDirection"),
             // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
             new("_AmbientStrength", System.Array.Empty<string>()),
             new("_DustStrength", System.Array.Empty<string>()),

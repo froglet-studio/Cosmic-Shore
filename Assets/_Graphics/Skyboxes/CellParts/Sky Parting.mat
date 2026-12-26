@@ -28,6 +28,12 @@ Material:
     - _AmbientStrength: 0.05
     - _AndromedaBrightness: 0.9
     - _AndromedaSize: 0.24
+    - _ArchCount: 16
+    - _ArchHeight: -0.2
+    - _ArchMirror: 0
+    - _ArchRise: 0.6
+    - _ArchStrength: 0
+    - _ArchTiers: 1
     - _AtmosphereFalloff: 8
     - _AtmosphereHeight: 0.698
     - _AtmosphereStrength: 0
@@ -72,9 +78,20 @@ Material:
     - _RockOpen: 0.6
     - _RockSeed: 1
     - _RockStrength: 0
+    - _SeaGlint: 0.6
+    - _SeaHeight: -0.1
+    - _SeaRise: 0
+    - _SeaScale: 3
+    - _SeaStrength: 0
     - _ShaftFalloff: 2
     - _ShaftScale: 6
     - _ShaftStrength: 0
+    - _ShelfCount: 168
+    - _ShelfJars: 0
+    - _ShelfRise: 0.2
+    - _ShelfSeed: 1
+    - _ShelfStrength: 0
+    - _ShelfTop: 1.1
     - _SisterCount: 5
     - _SisterSeed: 0
     - _SisterSize: 0.2
@@ -118,6 +135,7 @@ Material:
     - _NebulaColor2: {r: 0.04, g: 0.25, b: 0.55, a: 1}
     - _NebulaColor3: {r: 0.2126609, g: 0.078431375, b: 0.5019608, a: 1}
     - _RockDirection: {r: -0.6, g: 0.35, b: 0.7, a: 0}
+    - _SeaDirection: {r: -0.6, g: 0, b: 0.7, a: 0}
     - _ShaftDirection: {r: 0.2, g: 1, b: 0.1, a: 0}
     - _SisterDirection: {r: 0.6, g: 0.3, b: 0.7, a: 0}
     - _StarColorCool: {r: 1, g: 0.7014107, b: 0.5370987, a: 1}

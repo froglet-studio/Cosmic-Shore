@@ -26,7 +26,7 @@ void main(){
 
         // Colours go up as the GPU receives them (Material.GetShaderColor): the plain ones
         // linearised, the [HDR] ones as stored. Vectors are never converted.
-        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection" };
+        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection" };
         static readonly string[] ColorProps =
         {
             "_DeepColor", "_AmbientColor", "_GalacticColor", "_GalacticEmission", "_NebulaColor1", "_NebulaColor2",
@@ -46,6 +46,8 @@ void main(){
             "_TrunkStrength", "_TrunkCount", "_TrunkWidth", "_TrunkSeed", "_RockStrength", "_RockCount", "_RockOpen", "_RockSeed",
             "_TownStrength", "_TownCount", "_TownRise", "_TownHeight", "_TownRoof", "_TownLit", "_TownSeed",
             "_CanvasStrength", "_CanvasCount", "_CanvasReach", "_DrapeStrength", "_DrapeCount", "_DrapeOpen",
+            "_ShelfStrength", "_ShelfCount", "_ShelfRise", "_ShelfTop", "_ShelfJars", "_ShelfSeed", "_ArchStrength", "_ArchCount", "_ArchRise", "_ArchTiers", "_ArchHeight", "_ArchMirror",
+            "_SeaStrength", "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint",
         };
 
         // StaticSkyPanorama.shader's fragment: the direction to the panorama's uv exactly as

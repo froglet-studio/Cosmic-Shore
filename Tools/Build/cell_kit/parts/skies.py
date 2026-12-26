@@ -222,6 +222,23 @@ SKIES = {
     # the same stage, set with painted hills
     "Scenery": {**ALONE, "_DrapeStrength": 1.0, "_DrapeCount": 9.0, "_DrapeOpen": 1.2, "_DrapeDirection": (-0.66, 0.0, 0.75), "_RidgeStrength": 1.0, "_RidgeHeight": -0.30, "_RidgeRise": 0.22, "_RidgeScale": 3.0,
                 "_SisterStrength": 0.6, "_SisterCount": 1.0, "_SisterSize": 0.20, "_SisterDirection": (-0.80, 0.22, 0.50), "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
+    # ---- shelves, arches and the sea ----
+    # a round library, open to the night
+    "Library": {**ALONE, "_ShelfStrength": 1.0, "_ShelfCount": 168.0, "_ShelfRise": 0.20, "_ShelfTop": 1.15, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # jars on every shelf, and something alight in some of them
+    "Pantry": {**ALONE, "_ShelfStrength": 1.0, "_ShelfCount": 96.0, "_ShelfRise": 0.26, "_ShelfTop": 0.85, "_ShelfJars": 1.0, "_ShelfSeed": 4.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # a covered walk round a garden, three deep
+    "Cloister": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 16.0, "_ArchRise": 0.62, "_ArchHeight": -0.28, "_StarBaseProb": 0.03, "_StarBrightness": 0.9, "_AtmosphereStrength": 0.05, "_AtmosphereHeight": -0.1,
+                 "_AtmosphereFalloff": 4.0},
+    # storey on storey of arches and nobody in them
+    "Galleries": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 22.0, "_ArchRise": 0.42, "_ArchTiers": 4.0, "_ArchHeight": -0.75, "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # tall arches standing in still black water
+    "Undercroft": {**ALONE, "_ArchStrength": 1.0, "_ArchCount": 12.0, "_ArchRise": 0.85, "_ArchTiers": 9.0, "_ArchHeight": -0.22, "_ArchMirror": 1.0, "_AtmosphereStrength": 0.06, "_AtmosphereHeight": -0.1, "_AtmosphereFalloff": 6.0},
+    # the open sea on a still night, a low moon and its road
+    "Moonroad": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.12, "_SeaScale": 3.2, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_CoreBrightness": 0.7, "_CoreSize": 0.004, "_CoreHaloSize": 0.10,
+                 "_CoreDirection": (-0.60, 0.30, 0.70), "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_GalacticNormal": (0.0, 0.9191, -0.3939), "_StarBaseProb": 0.03, "_StarBrightness": 0.9},
+    # great swells, and torn cloud over them
+    "Heavysea": {**ALONE, "_SeaStrength": 1.0, "_SeaHeight": -0.05, "_SeaRise": 0.30, "_SeaScale": 0.8, "_SeaGlint": 0.6, "_SeaDirection": (-0.60, 0.0, 0.70), "_NebulaStrength": 0.35, "_NebulaScale": 1.2},
 }
 
 

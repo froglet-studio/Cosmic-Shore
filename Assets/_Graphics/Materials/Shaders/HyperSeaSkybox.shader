@@ -69,7 +69,7 @@ Shader "CosmicShore/HyperSeaSkybox"
         _AtmosphereHeight ("Atmosphere Height Bias", Range(-1, 1)) = -0.3
         _AtmosphereFalloff ("Atmosphere Falloff", Range(0.5, 8)) = 2.5
 
-        // Eleven things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
+        // Fourteen things only a cell's own sky lights (Docs/CELL_PARTS.md). Each is off at a strength of 0, and then costs one test.
         // They draw in colours the sky already has, so a colour set repaints them with the rest.
         [Header(Curtains)]
         _CurtainStrength ("Curtain Strength", Range(0, 3)) = 0
@@ -136,6 +136,30 @@ Shader "CosmicShore/HyperSeaSkybox"
         _DrapeStrength ("Curtains Strength", Range(0, 3)) = 0
         _DrapeCount ("Folds To A Radian", Range(1, 30)) = 7
         _DrapeOpen ("Stage Half Width (radians)", Range(0.1, 3)) = 0.9
+
+        [Header(Open Sea)]
+        _SeaDirection ("Road Of Light Direction", Vector) = (-0.6, 0, 0.7, 0)
+        _SeaStrength ("Sea Strength", Range(0, 3)) = 0
+        _SeaHeight ("Sea Horizon Height", Range(-1, 1)) = -0.1
+        _SeaRise ("Swell Height (0 is a calm)", Range(0, 1)) = 0
+        _SeaScale ("Wave Scale", Range(0.2, 12)) = 3
+        _SeaGlint ("Road Of Light Strength", Range(0, 2)) = 0.6
+
+        [Header(Arches)]
+        _ArchStrength ("Arches Strength", Range(0, 3)) = 0
+        _ArchCount ("Arches In The Nearest Arcade", Range(5, 60)) = 16
+        _ArchRise ("Storey Height", Range(0.1, 2)) = 0.6
+        _ArchTiers ("Storeys", Range(1, 12)) = 1
+        _ArchHeight ("Arches Floor Height", Range(-2, 1)) = -0.2
+        _ArchMirror ("Standing In Water", Range(0, 1)) = 0
+
+        [Header(Shelves)]
+        _ShelfStrength ("Shelves Strength", Range(0, 3)) = 0
+        _ShelfCount ("Things Right Round A Shelf", Range(24, 360)) = 168
+        _ShelfRise ("Shelf Height", Range(0.05, 1)) = 0.2
+        _ShelfTop ("Shelves Top", Range(-0.5, 8)) = 1.1
+        _ShelfJars ("Jars (0 is books)", Range(0, 1)) = 0
+        _ShelfSeed ("Shelves Seed", Range(0, 50)) = 1
 
         [Header(Rings Of Light)]
         _HaloDirection ("Rings Centre Direction", Vector) = (0.4, 0.5, 0.75, 0)
@@ -275,6 +299,24 @@ Shader "CosmicShore/HyperSeaSkybox"
     float _DrapeOpen;
     float4 _CanvasDirection;
     float4 _DrapeDirection;
+    float _ShelfStrength;
+    float _ShelfCount;
+    float _ShelfRise;
+    float _ShelfTop;
+    float _ShelfJars;
+    float _ShelfSeed;
+    float _ArchStrength;
+    float _ArchCount;
+    float _ArchRise;
+    float _ArchTiers;
+    float _ArchHeight;
+    float _ArchMirror;
+    float _SeaStrength;
+    float _SeaHeight;
+    float _SeaRise;
+    float _SeaScale;
+    float _SeaGlint;
+    float4 _SeaDirection;
 
     half _DriftSpeed;
 
@@ -1233,6 +1275,162 @@ Shader "CosmicShore/HyperSeaSkybox"
     }
 
     // ================================================================
+    // THE OPEN SEA
+    // Water to the skyline with a road of light on it, and, with a rise, great swells one before another.
+    // rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeSea(float3 dir)
+    {
+        if (_SeaStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(float3(dir.x, 0.0, dir.z)), 0.02);
+        float u = _SeaHeight - dir.y / level;
+        if (u < -0.002 - _SeaRise) return half4(0.0, 0.0, 0.0, 1.0);
+        float3 flatly = float3(dir.x, 0.0, dir.z) / level;
+        float3 way = float3(_SeaDirection.x, 0.0, _SeaDirection.z) / max(length(float3(_SeaDirection.x, 0.0, _SeaDirection.z)), 1e-4);
+        float down = max(u, 0.0);
+        float away = 1.0 / (down + 0.02);
+        float3 p = flatly * (away * _SeaScale);
+        float aside = (p.x * way.z - p.z * way.x) * 0.45;
+        float ahead = p.x * way.x + p.z * way.z;
+        // Three sizes of wave, each left out where it would be finer than the eye
+        float wave = 0.0;
+        for (float i = 0.0; i < 3.0; i += 1.0)
+        {
+            float s = i < 0.5 ? 1.0 : (i < 1.5 ? 2.7 : 6.9);
+            float n = 1.0 - abs(2.0 * valueNoise(float3(aside * s, 1.0 + 4.0 * i, ahead * s)) - 1.0);
+            float keep = 1.0 - smoothstep(6.0, 30.0, away * _SeaScale * s);
+            wave += (i < 0.5 ? 0.55 : (i < 1.5 ? 0.30 : 0.15)) * (n * keep + 0.45 * (1.0 - keep));
+        }
+        float crest = wave * wave * wave * wave;
+        float facing = dot(flatly, way);
+        float path = exp(-(1.0 - facing) * (14.0 + 60.0 * exp(-down * 6.0)));
+        float fade = exp(-down * 0.9);
+        float cool = 0.012 + (0.60 * crest + 0.04 * exp(-down * 14.0)) * fade + 0.22 * exp(-down / 0.003);
+        float warm = _SeaGlint * path * (smoothstep(0.42, 0.72, wave) * 0.55 + 0.05) * fade;
+        float cover = smoothstep(-0.0008, 0.0008, u);
+        half3 light = (_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * cover;
+        float show = 1.0 - cover;
+        if (_SeaRise > 0.001)
+        {
+            // The furthest swell first
+            for (float k = 0.0; k < 4.0; k += 1.0)
+            {
+                float hump = 1.0 - abs(2.0 * valueNoise(flatly * (6.5 - 1.2 * k) + 3.0 + 7.0 * k) - 1.0);
+                hump = 0.75 * hump * hump + 0.25 * valueNoise(flatly * (17.0 - 3.0 * k) + 11.0 * k);
+                float deep = _SeaRise * (hump * (0.55 + 0.25 * k) - 0.225 * k * k) + u;
+                float over = smoothstep(-0.0008, 0.0008, deep);
+                deep = max(deep, 0.0);
+                float torn = 1.0 - abs(2.0 * valueNoise(float3(flatly.x * 16.0, deep * 34.0 - hump * 9.0, flatly.z * 16.0) + 5.0 * k) - 1.0);
+                float spray = torn * torn * torn;
+                spray *= spray;
+                float foam = 0.012 + 0.03 * k * exp(-deep * 6.0) + 0.34 * exp(-deep / 0.004) + 0.26 * spray * exp(-deep * 7.0) + 0.18 * hump * exp(-deep * 26.0);
+                float gold = _SeaGlint * exp(-(1.0 - facing) * 5.0) * (0.45 * exp(-deep / 0.004) + 0.22 * spray * exp(-deep * 9.0));
+                light = light * (1.0 - over) + (_CellOverlayColor.rgb * foam + _CoreColor.rgb * gold) * over;
+                show *= 1.0 - over;
+            }
+        }
+        return half4(light * _SeaStrength, lerp(1.0, show, saturate(_SeaStrength)));
+    }
+
+    // ================================================================
+    // ARCHES
+    // Three arcades one behind another right round, in as many storeys as asked, on a floor or in still water.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeArches(float3 dir)
+    {
+        if (_ArchStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(float3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level - _ArchHeight;
+        float deep = slope < 0.0 ? 1.0 - 0.55 * _ArchMirror : 1.0;
+        slope = _ArchMirror > 0.01 ? abs(slope) : slope;
+        float around = atan2(dir.z, dir.x) / 6.2831853 + 0.5;
+        float light = 0.0;
+        float show = 1.0;
+        // The nearest arcade first
+        for (float k = 0.0; k < 3.0; k += 1.0)
+        {
+            float far = k / 2.0;
+            float many = floor(_ArchCount * (1.0 + 0.6 * k) + 0.5);
+            float lot = 6.2831853 / many;
+            float rise = _ArchRise * (1.0 - 0.30 * far);
+            float p = around * many + 0.5 * k;
+            float x = (p - floor(p) - 0.5) * lot;
+            float row = floor(slope / rise);
+            float y = slope - row * rise;
+            float wide = 0.36 * lot;
+            float up = max(y - max(rise - wide - 0.16 * lot, 0.1 * rise), 0.0);
+            // How far outside the opening of its arch
+            float outside = sqrt(x * x + up * up) - wide;
+            float wall = smoothstep(-0.0008, 0.0008, outside) * (1.0 - smoothstep(_ArchTiers * rise - 0.0008, _ArchTiers * rise + 0.0008, slope)) * (row < 0.0 ? 0.0 : 1.0);
+            float rim = exp(-max(outside, 0.0) / (0.012 * lot + 0.0015));
+            float band = exp(-abs(outside - 0.085 * lot) / (0.006 * lot + 0.001));
+            float stone = atan2(up, x + 1e-6) * 4.7746483;
+            float joint = up > 0.0 && outside < 0.085 * lot ? exp(-abs(stone - floor(stone + 0.5)) * 0.2 * wide / 0.0015) : 0.0;
+            float ledge = exp(-min(y, abs(rise - y)) / 0.0035);
+            float body = 0.012 + 0.07 * far * far + rim * (0.42 + 0.10 * far) + (0.20 * band + 0.14 * joint + 0.26 * ledge) * (1.0 - 0.4 * far);
+            light += body * wall * show * exp(-abs(slope) * 0.8);
+            show *= 1.0 - wall;
+        }
+        // The floor, where there is no water to see it all again in
+        float ground = 1.0 - smoothstep(-0.0008, 0.0008, slope);
+        float down = max(-slope, 0.0);
+        light += ground * show * (0.010 + 0.30 * exp(-down * 160.0) + 0.05 * exp(-down * 5.0));
+        show *= 1.0 - ground;
+        return half4(_CellOverlayColor.rgb * light * deep * _ArchStrength, lerp(1.0, show * deep, saturate(_ArchStrength)));
+    }
+
+    // ================================================================
+    // SHELVES
+    // Cases of shelves right round and up to a top, full of books or of jars, the sky going on over them.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    half4 computeShelves(float3 dir)
+    {
+        if (_ShelfStrength < 0.001) return half4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(float3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level;
+        if (slope > _ShelfTop + 0.05) return half4(0.0, 0.0, 0.0, 1.0);
+        float many = 12.0 * floor(_ShelfCount / 12.0 + 0.5);
+        float lot = 6.2831853 / many;
+        float p = (atan2(dir.z, dir.x) / 6.2831853 + 0.5) * many;
+        float q = (_ShelfTop - slope) / _ShelfRise;
+        float spot = floor(p);
+        float row = floor(q);
+        float x = p - spot - 0.5;
+        float y = 1.0 - (q - row);
+        float stall = floor(spot / 12.0);
+        float softX = 0.0004 / lot / level;
+        float softY = 0.0008 / _ShelfRise;
+        // What stands on the shelf: a book, or a jar with its lid
+        float tall = (0.52 + 0.33 * hash31(float3(spot + 0.5, row + _ShelfSeed, 3.0))) * (1.0 - 0.20 * _ShelfJars);
+        float broad = 0.36 + 0.13 * hash31(float3(spot + 0.5, row + _ShelfSeed, 7.0)) - 0.05 * _ShelfJars;
+        float neck = max(broad * (1.0 - _ShelfJars * (0.34 * smoothstep(tall - 0.20, tall - 0.12, y) - 0.12 * smoothstep(tall - 0.10, tall - 0.09, y))), 0.05);
+        float some = hash31(float3(spot + 0.5, row + _ShelfSeed, 11.0)) < 0.90 - 0.18 * _ShelfJars ? 1.0 : 0.0;
+        float thing = some * (1.0 - smoothstep(neck - softX, neck + softX, abs(x))) * (1.0 - smoothstep(tall - softY, tall + softY, y));
+        float edge = exp(-max(neck - abs(x), 0.0) * lot * level / 0.0022) + exp(-max(tall - y, 0.0) * _ShelfRise / 0.0022);
+        float band = exp(-abs(y - tall * (0.22 + 0.5 * hash31(float3(spot + 0.5, row + _ShelfSeed, 17.0)))) * _ShelfRise / 0.0020);
+        // The wood: a board under each row and an upright at each end of a case
+        float board = exp(-min(y, 1.0 - y) * _ShelfRise / 0.006);
+        float post = exp(-max(min(p - 12.0 * stall, 12.0 * stall + 12.0 - p) - 0.10, 0.0) * lot * level / 0.003);
+        float fall = exp(-abs(slope) * 0.9) * (0.45 + 0.55 * hash31(float3(stall + 0.5, row + _ShelfSeed, 23.0)));
+        float pale = hash31(float3(spot + 0.5, row + _ShelfSeed, 29.0));
+        float gilt = hash31(float3(spot + 0.5, row + _ShelfSeed, 31.0));
+        float ink = thing * (0.03 + 0.26 * pale * pale + 0.28 * edge + 0.24 * band * (1.0 - _ShelfJars)) + 0.30 * max(board, post);
+        float wide = x / 0.30;
+        float high = (y - 0.30) / 0.22;
+        float jar = gilt < 0.22 ? exp(-(wide * wide + high * high) * 1.6) * 0.26 : 0.0;
+        float book = gilt < 0.14 ? 0.035 + 0.10 * band : 0.0;
+        float warm = thing * lerp(book, jar, _ShelfJars);
+        float cover = 1.0 - smoothstep(_ShelfTop - 0.001, _ShelfTop + 0.001, slope);
+        half3 body = _CellOverlayColor.rgb * (0.006 + ink * fall) + _CoreColor.rgb * (warm * fall);
+        return half4(body * cover * _ShelfStrength, 1.0 - cover * saturate(_ShelfStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -1279,16 +1477,22 @@ Shader "CosmicShore/HyperSeaSkybox"
         half4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
 
-        // 13. Rings of light, the far hills, then the rooftops, the trunks, the rock, a tent and a stage's curtains, each before the last - only in a cell's own sky
+        // 13. Rings of light, the far hills, then the sea, the rooftops, the trunks, the rock, arches, shelves, a tent and a stage's curtains, each before the last - only in a cell's own sky
         color += computeHalos(dir);
         half4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
+        half4 sea = computeSea(dir);
+        color = color * sea.w + sea.rgb;
         half4 town = computeTown(dir);
         color = color * town.w + town.rgb;
         half4 trunks = computeTrunks(dir);
         color = color * trunks.w + trunks.rgb;
         half4 rock = computeRock(dir);
         color = color * rock.w + rock.rgb;
+        half4 arches = computeArches(dir);
+        color = color * arches.w + arches.rgb;
+        half4 shelves = computeShelves(dir);
+        color = color * shelves.w + shelves.rgb;
         half4 canvas = computeCanvas(dir);
         color = color * canvas.w + canvas.rgb;
         half4 drapes = computeDrapes(dir);

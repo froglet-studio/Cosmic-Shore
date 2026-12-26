@@ -279,7 +279,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -448,6 +448,13 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Parasol | one great sunshade seen from under it | beaches, picnics, anything that keeps the sun or the rain off |
 | Curtainup | stage curtains all round, folded and lit from below | theatres, music, magicians, animals that dance |
 | Scenery | painted flats and boards behind a curtain | the back of a stage, pictures, things that are not what they look like |
+| Library | a round library, some spines gilt, the night over the top shelf | books, archives, maps, writing |
+| Pantry | jars on every shelf, a few of them alight | kitchens, cellars, chemists, anything kept in a bottle |
+| Cloister | a covered walk of arches, three deep | churches, palaces, old halls |
+| Galleries | four storeys of arches with nobody in them | castles, stations, towers, big shops |
+| Undercroft | tall arches standing in black water | cisterns, crypts, tunnels, moats |
+| Moonroad | the open sea, a low moon and its road on the water | boats, fishing, islands, swimmers |
+| Heavysea | great swells one before another under torn cloud | storms, lighthouses, wrecks, whales that fight |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -461,6 +468,9 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
 - **A sky can be a built place.** Streets of roofs with lit windows (`_Town...`), a tent roof of striped cloth (`_Canvas...`) and
   stage curtains (`_Drape...`), 2026-12-26. Keep the windows dim: at 0.4 they are the brightest thing in the cell, at 0.17 they are a town.
+- **Rows make a room.** Shelves (`_Shelf...`), arches (`_Arch...`) and the sea (`_Sea...`), 2026-12-26: one shape drawn small and many
+  times, in rows that bend round the cell, reads at once and leaves the middle to the world. A few warm ones among the many (a gilt
+  spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,

@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection"}
 
 
 def numbers(name=None):
@@ -377,12 +377,139 @@ def _drapes(m, d):
     return (cloth * cover * m["_DrapeStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_DrapeStrength"], 1.0)
 
 
+def _shelf(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_ShelfStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    on = np.flatnonzero(d[:, 1] / level <= m["_ShelfTop"] + 0.05)
+    e, level, jars, seed = d[on], level[on], m["_ShelfJars"], m["_ShelfSeed"]
+    slope = e[:, 1] / level
+    many = 12 * np.floor(m["_ShelfCount"] / 12 + 0.5)
+    lot, rise = 6.2831853 / many, m["_ShelfRise"]
+    p, q = (np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5) * many, (m["_ShelfTop"] - slope) / rise
+    spot, row = np.floor(p), np.floor(q)
+    x, y = p - spot - 0.5, 1 - (q - row)
+    here = lambda n: hash31(np.stack([spot + 0.5, row + seed, np.zeros_like(p) + n], -1))
+    case = np.floor(spot / 12)
+    sx, sy = 0.0004 / lot / level, 0.0008 / rise
+    # what stands on the shelf: a book, or a jar with its lid
+    tall = (0.52 + 0.33 * here(3.0)) * (1 - 0.20 * jars)
+    broad = 0.36 + 0.13 * here(7.0) - 0.05 * jars
+    neck = np.maximum(broad * (1 - jars * (0.34 * step(tall - 0.20, tall - 0.12, y) - 0.12 * step(tall - 0.10, tall - 0.09, y))), 0.05)
+    some = (here(11.0) < 0.90 - 0.18 * jars) * 1.0
+    thing = some * (1 - step(neck - sx, neck + sx, np.abs(x))) * (1 - step(tall - sy, tall + sy, y))
+    edge = np.exp(-np.maximum(neck - np.abs(x), 0) * lot * level / 0.0022) + np.exp(-np.maximum(tall - y, 0) * rise / 0.0022)
+    band = np.exp(-np.abs(y - tall * (0.22 + 0.5 * here(17.0))) * rise / 0.0020)
+    # the wood: a board under each row and an upright at each end of a case
+    board = np.exp(-np.minimum(y, 1 - y) * rise / 0.006)
+    post = np.exp(-np.maximum(np.minimum(p - 12 * case, 12 * case + 12 - p) - 0.10, 0) * lot * level / 0.003)
+    fall = np.exp(-np.abs(slope) * 0.9) * (0.45 + 0.55 * hash31(np.stack([case + 0.5, row + seed, np.zeros_like(p) + 23.0], -1)))
+    pale = here(29.0)
+    ink = thing * (0.03 + 0.26 * pale * pale + 0.28 * edge + 0.24 * band * (1 - jars)) + 0.30 * np.maximum(board, post)
+    gilt = here(31.0)
+    warm = thing * (jars * (gilt < 0.22) * np.exp(-((x / 0.30) ** 2 + ((y - 0.30) / 0.22) ** 2) * 1.6) * 0.26 + (1 - jars) * (gilt < 0.14) * (0.035 + 0.10 * band))
+    cover = 1 - step(m["_ShelfTop"] - 0.001, m["_ShelfTop"] + 0.001, slope)
+    light[on] = ((0.006 + ink * fall)[:, None] * m["_CellOverlayColor"] + (warm * fall)[:, None] * m["_CoreColor"]) * cover[:, None] * m["_ShelfStrength"]
+    show[on] = 1 - cover * min(m["_ShelfStrength"], 1.0)
+    return light, show
+
+
+def _arches(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_ArchStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_ArchHeight"]
+    deep = np.where(slope < 0, 1 - 0.55 * m["_ArchMirror"], 1.0)
+    slope = np.where((m["_ArchMirror"] > 0.01) & (slope < 0), -slope, slope)
+    around = np.arctan2(d[:, 2], d[:, 0]) / 6.2831853 + 0.5
+    glow, seen = np.zeros(len(d)), np.ones(len(d))
+    for k in range(3):
+        far, many = k / 2, np.floor(m["_ArchCount"] * (1 + 0.6 * k) + 0.5)
+        lot, rise = 6.2831853 / many, m["_ArchRise"] * (1 - 0.30 * far)
+        p = around * many + 0.5 * k
+        x, q = (p - np.floor(p) - 0.5) * lot, slope / rise
+        row = np.floor(q)
+        y, half = (q - row) * rise, 0.36 * lot
+        spring = max(rise - half - 0.16 * lot, 0.1 * rise)
+        up = np.maximum(y - spring, 0)
+        # how far outside the opening of this arch
+        out = np.sqrt(x * x + up * up) - half
+        soft = 0.0008
+        wall = step(-soft, soft, out) * (1 - step(m["_ArchTiers"] * rise - soft, m["_ArchTiers"] * rise + soft, slope)) * (row >= 0)
+        rim = np.exp(-np.maximum(out, 0) / (0.012 * lot + 0.0015))
+        ring = np.exp(-np.abs(out - 0.085 * lot) / (0.006 * lot + 0.001))
+        stone = np.arctan2(up, x) * 15 / 3.14159265
+        joint = np.exp(-np.abs(stone - np.floor(stone + 0.5)) * 0.2 * half / 0.0015) * (up > 0) * (out < 0.085 * lot)
+        ledge = np.exp(-np.minimum(y, np.abs(rise - y)) / 0.0035)
+        body = 0.012 + 0.07 * far * far + rim * (0.42 + 0.10 * far) + (0.20 * ring + 0.14 * joint + 0.26 * ledge) * (1 - 0.4 * far)
+        glow += body * wall * seen * np.exp(-np.abs(slope) * 0.8)
+        seen = seen * (1 - wall)
+    # the floor, where there is no water to see it all again in
+    floor = 1 - step(-0.0008, 0.0008, slope)
+    glow = glow + floor * seen * (0.010 + 0.30 * np.exp(-np.maximum(-slope, 0) * 160) + 0.05 * np.exp(-np.maximum(-slope, 0) * 5))
+    seen = seen * (1 - floor)
+    light = (glow * deep * m["_ArchStrength"])[:, None] * m["_CellOverlayColor"]
+    return light, 1 + (seen * deep - 1) * min(m["_ArchStrength"], 1.0)
+
+
+def _sea(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_SeaStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    flat = np.stack([d[:, 0], np.zeros(len(d)), d[:, 2]], -1) / level[:, None]
+    under = m["_SeaHeight"] - d[:, 1] / level
+    on = np.flatnonzero(under > -0.002 - m["_SeaRise"])
+    f, u = flat[on], under[on]
+    way = np.array(m["_SeaDirection"], float)[[0, 2]]
+    way = way / max(np.hypot(*way), 1e-4)
+    away = 1 / (np.maximum(u, 0) + 0.02)
+    p = f * away[:, None] * m["_SeaScale"]
+    lie = lambda s, t: noise(np.stack([(p[:, 0] * way[1] - p[:, 2] * way[0]) * 0.45 * s, np.zeros(len(p)) + t, (p[:, 0] * way[0] + p[:, 2] * way[1]) * s], -1))
+    wave, sum_ = np.zeros(len(on)), 0.0
+    for s, w, t in ((1.0, 0.55, 1.0), (2.7, 0.30, 5.0), (6.9, 0.15, 9.0)):
+        n = 1 - np.abs(2 * lie(s, t) - 1)
+        keep = 1 - step(6.0, 30.0, away * m["_SeaScale"] * s)
+        wave += w * (n * keep + 0.45 * (1 - keep))
+    crest = wave ** 4
+    cos = f[:, 0] * way[0] + f[:, 2] * way[1]
+    path = np.exp(-(1 - cos) * (14 + 60 * np.exp(-np.maximum(u, 0) * 6)))
+    fade = np.exp(-np.maximum(u, 0) * 0.9)
+    cool = 0.012 + (0.60 * crest + 0.04 * np.exp(-np.maximum(u, 0) * 14)) * fade + 0.22 * np.exp(-np.maximum(u, 0) / 0.003)
+    warm = m["_SeaGlint"] * path * (step(0.42, 0.72, wave) * 0.55 + 0.05) * fade
+    cover = step(-0.0008, 0.0008, u)
+    glow = (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]) * cover[:, None]
+    seen = 1 - cover
+    # great swells one before another, the nearest last
+    if m["_SeaRise"] > 0.001:
+        for k in range(4):
+            hump = 1 - np.abs(2 * noise(f * (6.5 - 1.2 * k) + 3.0 + 7.0 * k) - 1)
+            hump = 0.75 * hump * hump + 0.25 * noise(f * (17.0 - 3.0 * k) + 11.0 * k)
+            line = m["_SeaRise"] * (hump * (0.55 + 0.25 * k) - 0.30 * k * k * 0.75)
+            deep = line + u
+            over = step(-0.0008, 0.0008, deep)
+            deep = np.maximum(deep, 0)
+            torn = 1 - np.abs(2 * noise(np.stack([f[:, 0] * 16, deep * 34 - hump * 9, f[:, 2] * 16], -1) + 5.0 * k) - 1)
+            foam = 0.012 + 0.03 * k * np.exp(-deep * 6) + 0.34 * np.exp(-deep / 0.004) + 0.26 * torn ** 6 * np.exp(-deep * 7) + 0.18 * hump * np.exp(-deep * 26)
+            gold = m["_SeaGlint"] * np.exp(-(1 - cos) * 5) * (0.45 * np.exp(-deep / 0.004) + 0.22 * torn ** 6 * np.exp(-deep * 9))
+            glow = glow * (1 - over)[:, None] + (foam[:, None] * m["_CellOverlayColor"] + gold[:, None] * m["_CoreColor"]) * over[:, None]
+            seen = seen * (1 - over)
+    light[on] = glow * m["_SeaStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_SeaStrength"], 1.0)
+    return light, show
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_ridges, _town, _trunks, _rock, _canvas, _drapes):
+    for before in (_ridges, _sea, _town, _trunks, _rock, _arches, _shelf, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky
