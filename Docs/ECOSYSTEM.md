@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon** (2026-12-25), three cells:
+
+- **They Found the Road With a Stick**: A road cut down through very deep snow, all the way round the world. The walls are in layers with one layer to a storm, there are three buses along the bottom, a machine throwing the last of it over the side, and flags on top where somebody felt for the road.
+- **It Has Only One Chance to Unfold**: A space telescope half way through opening, with a mirror of eighteen six-sided pieces and one wing still coming round, a small mirror out in front on three long legs, and a sunshade of five sheets each pulled out flat.
+- **It Goes In as a Brick and Comes Out as a Ribbon**: A steel works wound round the core. A bucket tips, a thick red hot brick goes in, and thirteen pairs of rollers make it wider and thinner until a man at the end is rolling it up.
+
 **The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind** (2026-12-25), three cells:
 
 - **The Client Is Not in a Hurry**: A cathedral of nine tall towers like dripped sand, some finished and some only up to the knees, with cranes growing out of them and scaffolding on nearly everything. Inside, every pillar is a tree that branches and branches again to hold up the roof.

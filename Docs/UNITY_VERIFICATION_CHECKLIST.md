@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Found the Road With a Stick**: Go along the bottom between the walls, over a bus and through the plume, then up over the edge to where the flags are.
+2. **It Has Only One Chance to Unfold**: Come in past the small mirror, turn in front of the big one, go through the gap where the wing has not closed, and then slide between two of the sheets.
+3. **It Goes In as a Brick and Comes Out as a Ribbon**: Follow the steel in from the bucket, under one set of rollers after another, down to the coil.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind". Never run in Unity. Toy Box, Cell Selector.
