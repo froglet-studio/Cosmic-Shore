@@ -269,7 +269,7 @@ SHOTS = {
     "football": eye((-Z * 0.9 - X * 0.5 + UP * 0.2) * 900, UP * 0, UP, 88),
     "gifts": eye(-X * 560 + UP * 330 + Z * 200, -X * 560 - UP * 640 - Z * 100, UP, 112),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Dart", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Pawprints", "cytoplasm": ("Dart", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

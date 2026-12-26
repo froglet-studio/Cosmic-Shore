@@ -237,7 +237,7 @@ SHOTS = {
     "pegs": eye(-X * 560 - Z * 560 + UP * 420, X * 300 + Z * 300 - UP * 60, UP, 116),
     "lid": eye(Z * 600 + X * 560 - UP * 500, UP * 660 - X * 420, UP, 116),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Wicker", "cytoplasm": ("Ash", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Pawprints", "cytoplasm": ("Ash", "even"), "sky": "Hush"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

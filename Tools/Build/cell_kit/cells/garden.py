@@ -258,7 +258,7 @@ SHOTS = {
     "scales": {"pos": (FRAME @ np.array([-150.0, 690, 120])).tolist(), "target": (FRAME @ np.array([60.0, 380, 0])).tolist(), "fov": 84, "up": FRAME[:, 0].tolist()},
     "under": ride(5.0, 0, -90, 5.5, 60, -20, 86),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Wicker", "cytoplasm": ("Butterfly", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Meander", "membrane": "Pinwheels", "cytoplasm": ("Butterfly", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Conifer", "element": "Space", "count": 6, "cap": 8, "sites": W.BASKET, "scale": 1.4},
     {"species": "Haircap", "element": "Space", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.8},

@@ -115,6 +115,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Rigging | shrouds with ratlines, stays from head to head | still | ships, tents, harbours, ropes |
 | Score | ribbons of written music | still | instruments, dances, clocks |
 | Tracery | the stone of tall windows, the glass gone | still | old buildings, knights, glass |
+| Clockwork | trains of thin wheels, tooth in gap | each wheel turns against its neighbours | machines, clocks, sums, puzzles |
+| Pinwheels | paper pinwheels | spin, each at its own pace | wind, fairs, summer |
+| Butterflies | butterflies in drifts | open and close their wings | flowers, gardens |
+| Lampions | strings of paper lanterns | swing from the string | parties, evenings, crowds |
+| Flames | tongues of flame in outline | lick to and fro | hearths, kitchens, fire |
+| Lightning | forked lightning, caught | still | storms, nerves, anything about to go off |
+| Steam | wisps that rise and roll over | still | kettles, baths, hot springs, soup |
+| Pawprints | the tracks of something that walked right round | still | animals, lost things, long walks |
+| Ammonites | ribbed ammonites lying as they settled | still | sea beds, rock, shells, deep time |
+| Labyrinths | round mazes, one way in | still | puzzles, queues, burrows, offices |
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,

@@ -269,7 +269,7 @@ SHOTS = {
     "tail": eye(T[34] + UP * 330 + S * 110, T[8], 96),
     "avenue": eye(-A * 700 + S * 640 - UP * 560, A * 500 + S * 330 - UP * 520, 100),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Bubbles", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Labyrinths", "cytoplasm": ("Bubbles", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

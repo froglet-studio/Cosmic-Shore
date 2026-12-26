@@ -226,7 +226,7 @@ SHOTS = {
     "crew": look(-Y * 720 + X * 420 + Z * 120, -Y * 420 + X * 160 + Z * 60, 98, X),
     "rope": look(X * 470 + Y * 890, Y * 760, 96, Y),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Steam", "cytoplasm": ("Ash", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Hoodia", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

@@ -217,7 +217,7 @@ SHOTS = {
     "far": along(300),
     "end": look(at(len(PATH) - 6) * 860, at(len(PATH) - 3) * 690, 94, at(len(PATH) - 6)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Splinter", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Ivy", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

@@ -158,7 +158,7 @@ SHOTS = {
     "turning": face(3, 340, 560, 470, 150),
     "behind": face(4, -480, 420, 260, 90),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Clockwork", "cytoplasm": ("Splinter", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

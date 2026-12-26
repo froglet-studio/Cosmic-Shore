@@ -262,7 +262,7 @@ SHOTS = {
     "wet": look(HOLES[1] * 560 + W.tangent_pair(HOLES[1])[0] * 160, HOLES[1] * 500 - W.tangent_pair(HOLES[1])[0] * 260, 92, HOLES[1]),
     "boat": look(W.unit(H @ np.array((0.55, 0.45, -0.70))) * 910 + axes(0)[1] * 250 + axes(0)[2] * 120, W.unit(H @ np.array((0.55, 0.45, -0.70))) * 780, 88, H @ np.array((0.55, 0.45, -0.70))),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Gull", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Gull", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Foxglove", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

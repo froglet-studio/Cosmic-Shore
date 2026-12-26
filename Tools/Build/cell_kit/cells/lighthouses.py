@@ -195,7 +195,7 @@ SHOTS = {
     "lamp": at(4, -90, 170, 90, 60, 0, 0),
     "sea": at(6, 210, 260, -300, -40, -60, -180),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Foam", "cytoplasm": ("Gull", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Basalt", "membrane": "Lampions", "cytoplasm": ("Gull", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Coral", "element": "Time", "count": 10, "cap": 14, "sites": W.WATER, "scale": 1.2},

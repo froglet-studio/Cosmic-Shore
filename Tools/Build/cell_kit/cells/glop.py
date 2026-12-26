@@ -219,7 +219,7 @@ SHOTS = {
     "gone": by(STAGE.index(3), 2.2, 300, 420, 150),
     "round": by(STAGE.index(2), 0.2, 170, 430, 100),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Bubbles", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Steam", "cytoplasm": ("Bubbles", "clumps"), "sky": "Gauze"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

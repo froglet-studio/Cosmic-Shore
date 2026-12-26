@@ -223,7 +223,7 @@ SHOTS = {
     "over": eye(-X * 700 + UP * 640, X * 300, UP, 108),
     "below": eye(-UP * 660 + X * 260, -X * 400 - UP * 800, UP, 116),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Wicker", "cytoplasm": ("Snowflake", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Gears", "membrane": "Clockwork", "cytoplasm": ("Snowflake", "clumps"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

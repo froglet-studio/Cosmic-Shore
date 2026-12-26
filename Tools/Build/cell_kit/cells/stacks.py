@@ -209,7 +209,7 @@ SHOTS = {
     "shelf": eye(0.62, 1.3, 660, 0.33, 1.5, 640, 84),
     "over": eye(-0.1, 4.0, 1010, 0.15, 4.7, 700, 90),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Wicker", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Clockwork", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.35},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

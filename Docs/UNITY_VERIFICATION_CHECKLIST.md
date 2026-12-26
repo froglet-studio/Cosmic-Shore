@@ -82,6 +82,11 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Ten walls that move or tell a story, on 213 cells (`claude/cell-parts-10`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new wall (`grep -l '"Clockwork"' Tools/Build/cell_kit/cells/*.py` finds them): Clockwork, Pinwheels, Butterflies, Lampions, Flames, Lightning, Steam, Pawprints, Ammonites, Labyrinths.
+- [ ] Clockwork turns with the teeth in the gaps and no jump every twelve seconds. Pinwheels, Butterflies, Lampions, Flames and Geese move smoothly too.
+
 ### 🔴 Ten walls for made places and gardens, on 350 cells (`claude/cell-parts-9`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: a cell with each new wall (`grep -l '"Geese"' Tools/Build/cell_kit/cells/*.py` finds them): Trellis, PaperChains, Rails, Telegraph, Fronds, Brambles, Geese, Rigging, Score, Tracery. The wall reads from the middle and never hides the world in front of it.

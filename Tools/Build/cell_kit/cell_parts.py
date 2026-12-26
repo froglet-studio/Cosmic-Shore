@@ -137,6 +137,10 @@ ABOUT = {
     "Telegraph": "telegraph poles and their wires", "Fronds": "fern fronds in clumps", "Brambles": "arching canes with thorns",
     "Geese": "skeins of geese going over", "Rigging": "shrouds, ratlines and stays", "Score": "ribbons of written music",
     "Tracery": "the stone of tall windows, the glass gone",
+    "Clockwork": "trains of thin wheels, turning", "Pinwheels": "paper pinwheels, turning", "Butterflies": "butterflies opening and closing",
+    "Lampions": "strings of paper lanterns, swinging", "Flames": "tongues of flame in outline", "Lightning": "forked lightning, caught",
+    "Steam": "wisps that rise and roll over", "Pawprints": "the tracks of something that walked round", "Ammonites": "ribbed ammonites lying as they settled",
+    "Labyrinths": "round mazes scratched on the wall",
     "Confetti": "a pinch of cut paper", "Dart": "a paper plane", "Star": "a five-pointed star", "Note": "a quaver",
     "Button": "a coat button", "Whelk": "a turret shell", "Bee": "a bee", "Spark": "a four-armed glint",
     "Bubbles": "three bubbles going up", "Rain": "a handful of rain", "Jelly": "a small jellyfish", "Tadpole": "a tadpole in mid-stroke",
@@ -577,7 +581,8 @@ def wearers():
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
 QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
-         "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery", "Constellation", "Webs",
+         "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
+         "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
          "Stitches", "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 

@@ -225,7 +225,7 @@ SHOTS = {
     "butler": eye(at(0.0, 1.92) * 900, at(-0.02, 2.68) * 800, UP, 88),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Wicker", "cytoplasm": ("Ash", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Shattered", "membrane": "Lightning", "cytoplasm": ("Ash", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -258,7 +258,7 @@ SHOTS = {
     "monk": look(at(1.75 + 0.12, 760, 190)[0], at(1.75, 1000, -10)[0], 80),
     "edge": look(at(5.0, 1110, 90)[0], at(5.35, 860, 0)[0], 94),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Pinwheels", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Tendril", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

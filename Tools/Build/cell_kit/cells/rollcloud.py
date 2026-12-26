@@ -173,7 +173,7 @@ SHOTS = {
     "gap": along(4, 1.1 * 4 - 0.55, 60, 10, 0.55, 96),
     "worn": along(0, 2.0, 270, 90, 0.4),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Cilia", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Feather", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

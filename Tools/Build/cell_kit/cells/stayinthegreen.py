@@ -191,7 +191,7 @@ SHOTS = {
     "beside": look(at(0.50, -2.6, 0.6), at(0.55, 0.1, -0.1), 98, bed(0.5)[1]),
     "spray": look(at(0.90, -0.1, 0.0), at(0.98, 0.0, 0.0), 108, bed(0.92)[1]),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Cilia", "cytoplasm": ("Gull", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Gull", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Sargassum", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "GiantKelp", "element": "Mass", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.35},

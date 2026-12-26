@@ -15,7 +15,7 @@ KEY = "bloodstream"
 SEED = 1628
 NAME = "The Bloodstream"
 DESCRIPTION = "Race round the artery among tumbling red cells and through three valves that open one way. Leave by a fine vessel where the cells go in single file, or by the tear in the wall, where threads have caught a crowd of them."
-PARTS = {"nucleus": "Ladder", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Ladder", "membrane": "Flames", "cytoplasm": ("Spore", "streams"), "sky": "Coal"}
 ORIGIN = {
     "maker": "a giant's own body, alive: the core is its heart and this is the great vessel round it",
     "today": "the world lays the vessels and the cells in them stand still",

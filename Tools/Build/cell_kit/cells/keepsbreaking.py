@@ -172,7 +172,7 @@ SHOTS = {
     "blade": eye(at(1.0, 1020, 420), at(1.4, 200, 380), 104),
     "under": eye(-AX * 1080 + T * 260, AX * -100, 108, T),
 }
-PARTS = {"nucleus": "Gears", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Gears", "membrane": "Labyrinths", "cytoplasm": ("Splinter", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

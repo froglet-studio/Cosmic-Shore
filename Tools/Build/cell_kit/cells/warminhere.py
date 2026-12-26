@@ -138,7 +138,7 @@ SHOTS = {
     "slot": eye(Z * 860 + X * 520 + UP * 420, UP * 260, 100),
     "back": eye(-Z * 1040 + X * 380 + UP * 120, UP * 60, 104),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Ring", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Lightning", "cytoplasm": ("Ring", "even"), "sky": "Murk"}
 FLORA = [
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

@@ -1152,6 +1152,249 @@ def tracery():
     return pen.done(34, bold=1.5)
 
 
+def outward(s):
+    return s if M.volume(s) > 0 else s[:, ::-1]
+
+
+def clockwork():
+    """Trains of thin wheels, tooth in gap, each turning against its neighbours."""
+    rng = np.random.default_rng(163)
+    teeth, spokes = 20, 5
+    a = np.arange(24) * 2 * math.pi / 24
+    parts = [M.tube(np.column_stack([84 * np.cos(a), 84 * np.sin(a), 0 * a]), 9, 8, up=(0, 0, 1), sides=3, closed=True)]
+    for t in np.arange(teeth) * 2 * math.pi / teeth:
+        c = np.array([math.cos(t), math.sin(t), 0])
+        parts.append(M.strut(c * 86, c * 104, 11, 8, up=(0, 0, 1), sides=3))
+    for t in np.arange(spokes) * 2 * math.pi / spokes:
+        c = np.array([math.cos(t), math.sin(t), 0])
+        parts.append(M.strut(c * 12, c * 82, 7, 7, up=(0, 0, 1), sides=3))
+    b = np.arange(8) * math.pi / 4
+    parts.append(M.tube(np.column_stack([15 * np.cos(b), 15 * np.sin(b), 0 * b]), 8, 8, up=(0, 0, 1), sides=3, closed=True))
+    spots, frame, size, way = [], [], [], []
+    for p in M.relaxed(30, 163, rounds=14, jitter=0.7):
+        k = rng.uniform(0.45, 1.25)
+        step = 2 * 95 * k / RADIUS                             # centres so far apart that teeth sit in gaps
+        d, hand, on = p, 1, 0.0
+        w = heading(p, rng.uniform(0, 6.28))
+        for i in range(int(rng.integers(2, 6))):
+            if any(math.acos(np.clip(d @ q, -1, 1)) < 1.03 * 95 * (k + s[0]) / RADIUS and abs(math.acos(np.clip(d @ q, -1, 1)) - step) > 1e-6 for q, s in zip(spots, size)):
+                break
+            y = W.unit(w - d * (w @ d))
+            x = np.cross(y, d)                                 # x, y, z = d; the train leaves along y
+            turn0 = on if i else 0.0
+            c, s = math.cos(turn0), math.sin(turn0)
+            spots.append(d)
+            frame.append(np.column_stack([x * c + y * s, y * c - x * s, d]))
+            size.append([k, k, k])
+            way.append(hand)
+            nxt = W.unit(d * math.cos(step) + y * math.sin(step))
+            back = W.unit(d - nxt * (d @ nxt))
+            bend = rng.uniform(-1.0, 1.0)
+            w = W.unit(-back * math.cos(bend) + np.cross(nxt, -back) * math.sin(bend))
+            # tooth of this wheel along y at angle pi/2 - turn0; the next must show a gap to it
+            here = (math.pi / 2 - turn0) % (2 * math.pi / teeth)
+            yy = W.unit(w - nxt * (w @ nxt))
+            xx = np.cross(yy, nxt)
+            there = math.atan2(back @ yy, back @ xx)
+            on = there + here - math.pi / teeth
+            d, hand = nxt, -hand
+    way = np.array(way)
+
+    def turn(phase):
+        return np.column_stack([np.zeros((len(way), 2)), way * phase * 2 * math.pi / spokes])
+    return M.join(*parts), np.array(spots) * RADIUS, np.array(frame), np.array(size), turn
+
+
+def pinwheels():
+    """Paper pinwheels, every one catching the wind at its own moment."""
+    rng = np.random.default_rng(167)
+    sails = []
+    for a in np.arange(6) * math.pi / 3:
+        c, s = math.cos(a), math.sin(a)
+        R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+        sail = M.sheet(lambda u, q: [6 + 66 * u, (q + 1) * 17 * u * (1.25 - u) * 1.6, -(q + 1) * 13 * u * (1.2 - u)], (0.04, 0.5, 1), (-1, 1), 3.0)
+        sails.append(M.place(outward(sail), R))
+    v, t = M.icosphere(0)
+    d = M.relaxed(300, 167, rounds=10, jitter=0.9)
+    d = d[thicket(d, 167) > -0.45]
+    n = len(d)
+    speed = rng.choice([1, 2, 2, 3], n)
+
+    def turn(phase):
+        a = 2 * math.pi * phase
+        return np.column_stack([np.zeros((n, 2)), speed * a + 0.5 * np.sin(a + d[:, 0] * 5)])
+    return (M.join(*sails, outward(v[t] * 9.0)), d * RADIUS, spun(seated(d + 0.22 * rng.normal(size=d.shape)), rng.uniform(0, 6.28, n)),
+            np.repeat(rng.uniform(0.6, 1.35, (n, 1)), 3, 1), turn)
+
+
+def butterflies():
+    """Butterflies resting in drifts, opening and closing their wings, never quite together."""
+    rng = np.random.default_rng(173)
+    fore = M.sheet(lambda s, q: [2 + 52 * s, 9 + 27 * s + q * 25 * math.sin(math.pi * (0.10 + 0.62 * s)), 0], (0, 0.5, 1), (-1, 1), 2.6)
+    hind = M.sheet(lambda s, q: [2 + 40 * s, -9 - 22 * s + q * 19 * math.sin(math.pi * (0.12 + 0.66 * s)), 0], (0, 0.5, 1), (-1, 1), 2.6)
+    piece = M.join(outward(fore), outward(hind), M.spike((0, -26, 0), (0, 26, 0), 3.6, 4, shoulder=0.6), M.spike((0, 24, 0), (13, 47, 0), 1.6, 3))
+    d = M.relaxed(620, 173, rounds=4, jitter=1.0)
+    d = d[thicket(d, 173) + 0.3 * rng.normal(size=len(d)) > 0.12]
+    R = spun(seated(d), rng.uniform(0, 6.28, len(d)))
+    n, k, own = len(d), rng.uniform(0.6, 1.15, len(d)), rng.uniform(0, 6.28, len(d))
+    beats = rng.choice([2, 3], n)
+    other = R * np.array([-1, 1, -1])                          # the other wing is this one turned over the body
+
+    def turn(phase):
+        shut = 0.62 + 0.52 * np.sin(beats * 2 * math.pi * phase + own)
+        return np.concatenate([np.column_stack([0 * shut, shut, 0 * shut]), np.column_stack([0 * shut, -shut, 0 * shut])])
+    return piece, np.vstack([d, d]) * RADIUS, np.concatenate([R, other]), np.repeat(np.r_[k, k][:, None], 3, 1), turn
+
+
+def lampions():
+    """Strings of paper lanterns from hook to hook, each swinging from the string."""
+    v, t = M.icosphere(1)
+    e = sorted({(min(a, b), max(a, b)) for tri in t for a, b in zip(tri, np.roll(tri, -1))})
+    rng = np.random.default_rng(179)
+    at, along, size = [], [], []
+    for a, b in e:
+        if rng.random() < 0.45:
+            continue
+        x, y = (v[a], v[b]) if (v[b] - v[a]) @ np.cross(SKY_UP, v[a] + v[b]) < 0 else (v[b], v[a])
+        sag = np.cross(W.unit(x + y), y - x)
+        s = np.linspace(0, 1, 40)[:, None]
+        line = W.resample(W.unit(x * (1 - s) + y * s + sag * 0.9 * s * (1 - s)) * RADIUS, 74)
+        for p, q in zip(line, line[1:]):
+            at.append((p + q) / 2)
+            along.append(q - p)
+            size.append([1, np.linalg.norm(q - p) / 74, 1])
+    ribs = []
+    for r, h in ((9, 20), (21, 31), (23, 44), (17, 57), (8, 64)):      # a lantern drawn in its hoops
+        ribs.append(M.place(M.loop(7, r), None, (0, 0, 0))[:, [2, 0, 1]] + np.array([-h, 0, 0]))
+    lamp = outward(M.skin(ribs))
+    piece = M.join(M.strut((0, -37.5, 0), (0, 37.5, 0), 5.0, sides=3, up=(0, 0, 1)), M.strut((0, 0, 0), (-21, 0, 0), 3.4, sides=3, up=(0, 0, 1)), lamp,
+                   M.spike((-63, 0, 0), (-88, 0, 0), 3.4, 3))
+    d, own = W.unit(np.array(at)), rng.uniform(0, 1.2, len(at))
+
+    def turn(phase):
+        a = 2 * math.pi * 2 * phase + own - d[:, 0] * 5
+        return np.column_stack([np.zeros(len(own)), 0.26 * np.sin(a), np.zeros(len(own))])
+    return piece, np.array(at), seated(np.array(at), np.array(along)), np.array(size), turn
+
+
+def flames():
+    """Tongues of flame in outline, one inside another, licking up all round."""
+    rng = np.random.default_rng(181)
+    fire = [(-22, 0), (-46, 22), (-56, 56), (-50, 92), (-60, 134), (-34, 112), (-24, 92), (-26, 136), (-10, 178), (-14, 232), (18, 190), (30, 146), (28, 108),
+            (44, 126), (48, 160), (60, 118), (58, 66), (46, 24), (22, 0)]
+    heart = [(-10, 8), (-26, 36), (-20, 66), (-2, 88), (-2, 118), (18, 84), (26, 50), (12, 8)]
+    rings = [M.tube(np.array([(x, y, 0.0) for x, y in line]), w, w, up=(0, 0, 1), sides=3, closed=True) for line, w in ((fire, 7.0), (heart, 5.5))]
+    d = M.relaxed(300, 181, rounds=12, jitter=0.9)
+    d = d[(thicket(d, 181) + 0.3 * rng.normal(size=len(d)) > -0.05) & (np.abs(d[:, 1]) < 0.95)]
+    n = len(d)
+    flip = rng.choice([-1.0, 1.0], n)
+    R = seated(d, np.broadcast_to(SKY_UP, d.shape) + 0.10 * rng.normal(size=d.shape)) * np.stack([flip, np.ones(n), flip], 1)[:, None, :]
+    k, own = rng.uniform(0.45, 1.25, n), rng.uniform(0, 6.28, n)
+
+    def turn(phase):
+        a = 2 * math.pi * phase
+        return np.column_stack([np.zeros((n, 2)), 0.10 * np.sin(3 * a + own) + 0.06 * np.sin(5 * a + 2 * own)])
+    return M.join(*rings), d * RADIUS, R, np.column_stack([k, k * rng.uniform(0.8, 1.2, n), k]), turn
+
+
+def lightning():
+    """Forked lightning, caught: long broken strokes that split and split again."""
+    rng = np.random.default_rng(191)
+    pen = Pen()
+
+    def stroke(q, w, n, width, depth):
+        line, aim = [q], w
+        for i in range(n):
+            w = W.unit(aim + 0.85 * rng.normal() * np.cross(q, aim))
+            q = W.unit(q + w * rng.uniform(0.022, 0.05))
+            aim = W.unit(aim - q * (aim @ q))
+            line.append(q)
+            if depth and i > 1 and rng.random() < 0.30:
+                side = rng.choice([-1, 1]) * rng.uniform(0.5, 1.0)
+                stroke(q, W.unit(aim * math.cos(side) + np.cross(q, aim) * math.sin(side)), max(3, int((n - i) * 0.6)), width * 0.6, depth - 1)
+        pen.world(line, lambda s: width * (1.1 - 0.75 * s))
+
+    for p in M.relaxed(34, 191, rounds=20, jitter=0.6):
+        stroke(p, W.unit(heading(p, rng.uniform(0, 6.28)) * 0.5 - (SKY_UP - p * (p @ SKY_UP))), int(rng.integers(14, 24)), 21.0, 3)
+    return pen.done(60)
+
+
+def steam():
+    """Steam off something hot: wisps that rise, waver and roll over at the top."""
+    rng = np.random.default_rng(193)
+    pen = Pen()
+    for p in M.relaxed(34, 193, rounds=14, jitter=0.8):
+        for k in range(int(rng.integers(2, 5))):
+            pen.sheet(p, SKY_UP if abs(p[1]) < 0.93 else heading(p, 0.5))
+            h, hand, start, x0 = rng.uniform(0.20, 0.38), rng.choice([-1, 1]), rng.uniform(0, 6.28), 0.052 * (k - 1) + 0.01 * rng.normal()
+            s = np.linspace(0, 1, 22)
+            x, y = x0 + 0.020 * np.sin(7 * s + start) * (0.3 + s), h * (s - 0.5)
+            a, r = np.linspace(0, 4.6, 16), np.linspace(0.034, 0.010, 16)
+            c = np.array([x[-1] + hand * 0.034, y[-1]])
+            curl = np.column_stack([c[0] - hand * r * np.cos(a), c[1] + r * np.sin(a)])
+            pen.line(np.vstack([np.column_stack([x, y]), curl[1:]]), lambda s: 4.0 + 9.0 * math.sin(math.pi * min(1.0, s * 1.05)) ** 0.7)
+    return pen.done(30)
+
+
+def pawprints():
+    """The tracks of something that walked all round the world in the night, and of something smaller that followed."""
+    rng = np.random.default_rng(197)
+    v, t = M.icosphere(0)
+    ball = lambda r, at: outward(v[t] * np.asarray(r, float) + np.asarray(at, float))
+    paw = M.join(ball((20, 16, 5), (0, -9, 0)), *(ball((7, 10.5, 4.5), (x, y, 0)) for x, y in ((-22, 9), (-8.5, 21), (8.5, 21), (22, 9))))
+    at, along, size = [], [], []
+    for i, p in enumerate(M.relaxed(11, 197, rounds=14, jitter=0.6)):
+        k = (1.5, 0.75, 1.1)[i % 3]
+        q, w, bend = p, heading(p, rng.uniform(0, 6.28)), 0.0
+        for step in range(int(rng.integers(38, 66) / k ** 0.5)):
+            bend = 0.86 * bend + 0.075 * rng.normal()
+            w = W.unit(w + np.cross(q, w) * bend)
+            q = W.unit(q + w * 0.047 * k)
+            w = W.unit(w - q * (w @ q))
+            side = np.cross(w, q) * (1 if step % 2 else -1)
+            at.append(W.unit(q + side * 0.021 * k))
+            along.append(w + side * 0.12)
+            size.append(k)
+    at = np.array(at)
+    return paw, at * RADIUS, seated(at, np.array(along)), np.repeat(np.array(size)[:, None], 3, 1), STILL(len(at))
+
+
+def ammonites():
+    """A sea bed on its side: ammonites of every age, ribbed, lying as they settled."""
+    rng = np.random.default_rng(199)
+    a = np.linspace(0, 2 * math.pi * 2.6, 44)
+    r = 9 * np.exp(0.148 * a)
+    coil = np.column_stack([r * np.cos(a), r * np.sin(a), 0 * a])
+    parts = [M.tube(coil, 9, 7, up=(0, 0, 1), sides=3, taper=lambda s: 0.45 + 0.75 * s)]
+    for b in np.arange(2 * math.pi * 1.5, 2 * math.pi * 2.6, 0.36):    # ribs, from each whorl in to the one before
+        out, inn = 9 * math.exp(0.148 * b), 9 * math.exp(0.148 * (b - 2 * math.pi))
+        parts.append(M.strut((out * math.cos(b), out * math.sin(b), 0), (inn * math.cos(b - 0.22), inn * math.sin(b - 0.22), 0), 5, 5, up=(0, 0, 1), sides=3))
+    d = M.relaxed(300, 199, rounds=9, jitter=1.0)
+    d = d[thicket(d, 199) + 0.3 * rng.normal(size=len(d)) > -0.15]
+    n = len(d)
+    k = 0.45 + 1.15 * rng.random(n) ** 2.2
+    return M.join(*parts), d * RADIUS, spun(seated(d + 0.10 * rng.normal(size=d.shape)), rng.uniform(0, 6.28, n)), np.repeat(k[:, None], 3, 1), STILL(n)
+
+
+def labyrinths():
+    """Round mazes scratched on the wall, each with one way in and one way to the middle."""
+    rng = np.random.default_rng(211)
+    pen = Pen()
+    for p, rings in zip(M.relaxed(15, 211, rounds=30, jitter=0.4), [7, 5, 6, 8, 5] * 3):
+        pen.sheet(p, heading(p, rng.uniform(0, 6.28)))
+        gap = 0.040
+        doors = rng.uniform(0, 6.28, rings + 1)
+        for k in range(1, rings + 1):
+            r, half = gap * k, 0.55 * gap / (gap * k)
+            a = np.linspace(doors[k] + half, doors[k] + 2 * math.pi - half, 12 + 7 * k)
+            pen.line(np.column_stack([r * np.cos(a), r * np.sin(a)]), 8.5 if k == rings else 6.0)
+            if k > 1:                                          # a wall across each passage, off to one side of the door
+                for side in (1, -1)[:1 + (k > 4)]:
+                    b = doors[k] + side * rng.uniform(1.4 / k, 2.6)
+                    pen.line([[r * math.cos(b), r * math.sin(b)], [(r - gap) * math.cos(b), (r - gap) * math.sin(b)]], 6.0)
+    return pen.done(30)
+
+
 MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripples": ripples, "Canopy": canopy, "Fangs": fangs,
              "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots, "Columns": columns, "Strata": strata,
              "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage,
@@ -1161,7 +1404,9 @@ MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripple
              "Contours": contours, "Crazing": crazing, "Orbits": orbits, "Swirl": swirl, "Filings": filings, "Tendrils": tendrils,
              "Tussock": tussock, "Spillikins": spillikins, "Drizzle": drizzle, "Lace": lace,
              "Trellis": trellis, "PaperChains": paperchains, "Rails": rails, "Telegraph": telegraph, "Fronds": fronds,
-             "Brambles": brambles, "Geese": geese, "Rigging": rigging, "Score": score, "Tracery": tracery}
+             "Brambles": brambles, "Geese": geese, "Rigging": rigging, "Score": score, "Tracery": tracery,
+             "Clockwork": clockwork, "Pinwheels": pinwheels, "Butterflies": butterflies, "Lampions": lampions, "Flames": flames,
+             "Lightning": lightning, "Steam": steam, "Pawprints": pawprints, "Ammonites": ammonites, "Labyrinths": labyrinths}
 
 
 def breath(n, d, phase, amount=0.10):
