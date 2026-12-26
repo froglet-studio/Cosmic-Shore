@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Eats Salad Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Eats Salad
+  Description: It has three horns, a beak like a parrot's and a collar the size of a door, with a pair of big painted eyes on the collar in case the real ones were not enough. All of this belongs to somebody who eats ferns. The core is on the end of its nose. Fly up between the horns, round the edge of the collar, and down past an eye. Do not take its fern.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2390145bda2a0a815acecbc14269cea3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 779ecbd8305d4bcf428ddd4fb5ebbf13, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 26021200
+    RestlessExitVolume: 26018000
+    FrenzyEnterVolume: 26072600
+    FrenzyExitVolume: 26063000
