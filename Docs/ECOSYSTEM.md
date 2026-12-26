@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Is That All of It, It All Came Out of There, Lane Four Has a Seal in It** (2026-12-25), three cells:
+
+- **Is That All of It**: They paste the world on in strips, like peeling an orange backwards. Eight are on. One is half on, and it has most of the sea in it, and there are three to go. A dozen little ones are hung up to dry, and one of them has got two Australias. Nobody has noticed.
+- **It All Came Out of There**: Everything that was in the house is out on the grass, in the same places, with the carpets down and the lamps on. It has all got to go in the van. It did last time. The piano has got as far as the ramp, with four people under it and a cat on the top.
+- **Lane Four Has a Seal in It**: They built a pool in the sea, so that you could swim in the sea without being in the sea. It has eight lanes, and there is a seal in one of them who has been told, and was very polite about it. Now and then a wave comes over the wall to see how it is going.
+
 **Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six** (2026-12-25), three cells:
 
 - **Yours Is the Third Drawer Up**: A hotel that is one very large chest of drawers, bent round until the ends met. Every room is a drawer. You get in, and somebody pushes you shut. It is quite comfortable, but it is best not to sneeze, or everybody has to say bless you. The feet are other guests.

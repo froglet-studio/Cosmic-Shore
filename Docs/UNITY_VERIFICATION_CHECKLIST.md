@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Is That All of It, It All Came Out of There, Lane Four Has a Seal in It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is That All of It, It All Came Out of There, Lane Four Has a Seal in It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is That All of It**: Go under the strip of paper that is hanging off, round the world inside its brass ring, and out among the little ones on their strings.
+2. **It All Came Out of There**: Fly through the rooms, which have not got any walls, over the bath with the duck in it, past the piano, and straight into the back of the van.
+3. **Lane Four Has a Seal in It**: Go down a lane with the swimmers, round the seal, out under the wave while it is still standing up, and back along the beach in front of the little huts.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six". Never run in Unity. Toy Box, Cell Selector.
