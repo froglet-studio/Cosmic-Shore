@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Come in the Night for the Salt Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 0c895ac6cbb2557f3efab324c5a5b791, type: 2}
+  - {fileID: 11400000, guid: 811d556b72f01e058073bd7583cb58ef, type: 2}
+  - {fileID: 11400000, guid: 9369afbc7fb0db863a5eac8584c5647b, type: 2}
+  - {fileID: 11400000, guid: 7bb4acd31089f0466026368ed3136a3b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 1441701cf3134f294b9bab6aa8427577, type: 2}
+  - {fileID: 11400000, guid: 4778bd0aa6d07a9d5e9b4871f9319d10, type: 2}
+  - {fileID: 11400000, guid: 759d765e88c7f514db881b15d788975f, type: 2}
+  - {fileID: 11400000, guid: 7a91cc3a128679fae2c5818a289d9b57, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+  - {fileID: 11400000, guid: 97927517be81216b81ac18945da47330, type: 2}

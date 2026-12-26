@@ -12109,6 +12109,34 @@
    "src": [
     "Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673"
    ]
+  },
+  {
+   "id": "qa.bughunt-1223-editor",
+   "name": "Editor checks for the 2026-12-24 bug hunt: black-hole depth, Hangar moves, shapeshifter graze",
+   "area": "qa",
+   "is": "Run in the Unity editor what the bug hunt could only compile outside Unity.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Not compiled or played in Unity (no editor on the branch). 1) EditMode tests DepthClaims_TheFirstToLetGoNeverUndoesTheOther and HangarAbilityKindsTests pass. 2) A Goby's vortex rings end beside a lens-lite black hole: what is in front of the hole stays unbent, and each camera's depth texture returns to its own setting once no hole is near. 3) Hangar > Abilities: Goby Dart, Jacks Danger Share, Starling's card picks, Swordfish Energize and Quickdraw play a move, not a glow. 4) A colony grazing in a cell with no flora throws nothing. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md \"Bug hunt\"."
+   },
+   "src": [
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/BLACK_HOLE.md §5.1; branch claude/bughunt-1223"
+   ]
+  },
+  {
+   "id": "qa.ecosync-e8-e10",
+   "name": "Multiplayer: ecology sync hand tests E8-E10 (late joiner and a jousted kaiju, a guest's swarm kill)",
+   "area": "qa",
+   "is": "Two-player MPPM runs for two open ecology-sync bugs found in code review, and one fixed crash.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Not reproduced yet; found by reading the code on 2026-12-24. E8: P1 jousts a member off the kaiju, then P2 joins; expected bug, P2 never sees the carried member (its fix needs a protocol bump). E9: P2 (guest) shoots a swarm member; expected bug, P2 alone sees an extra egg laid and a second member die. E10: a colony grazing in a cell with no flora throws nothing (fixed). Steps: Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; bugs: Docs/Multiplayer/BUGS.md. Send the logs with the editor's Send to Claude, then \"read my multiplayer logs\"."
+   },
+   "src": [
+    "Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; Docs/Multiplayer/BUGS.md; Docs/MULTIPLAYER_START_HERE.md §5.2 #9"
+   ]
   }
  ],
  "genes": {

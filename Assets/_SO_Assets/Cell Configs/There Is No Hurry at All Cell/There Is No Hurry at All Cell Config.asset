@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is No Hurry at All Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is No Hurry at All
+  Description: You leave your shoes with a man. You leave your watch with him too. Then there is a small door, and then there is another small door, and then it is all warm. There is one great round stone, and it is hot right the way through, and you lie down on it. That is all that you have to do. Up over you there is a roof like half an orange, and somebody has cut stars in it, hundreds of them, and put a bottle end in each one. The sun comes in at them in sticks. The sticks go across the floor, ever so slowly, and people tell the time by them, and then forget to. Water runs somewhere. There is a big man with a bag of soap, and he makes it into a cloud and drops the cloud on you. You had come in to think about something. It was quite important. It will be in your shoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c58c8d863c6efe3b7d733dcff11a15cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2ea7e5c15d6c346d85ac5f48dc83776, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 105295200
+    RestlessExitVolume: 105292000
+    FrenzyEnterVolume: 105360600
+    FrenzyExitVolume: 105351000
