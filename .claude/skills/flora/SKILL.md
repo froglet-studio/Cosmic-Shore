@@ -849,6 +849,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Check the name in the plural and the singular.** Fiddleheads was drawn, judged and tested before anybody saw that Fiddlehead was already in the game. List every `*Flora.prefab` and read it first.
 * **Look a plant up under its other names too.** A lily of the valley was drawn, judged and put in before anybody saw that Muguet, its French name, was already in the game. Search the one-line descriptions in `Tools/Build/*_figures.py` for the shape ("round bells"), not only the names.
 * **A thing people know, with a plant in it, is named at once.** Teapot, boot, barrow, bicycle, boat, well and jar all passed first time, sure 3 of 3: draw the thing plainly and let the flowers be few and tall. Draw glass as thin staves and hoops, so the inside shows.
+* **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
+* **Rings round a thing are Saturn's.** An iceberg in rings of water was a floating island, or a planet. In a flat square of waves it was an iceberg to both judges.
+* **A round foot under a round top is a glass.** A twister with a neat skirt of dust was a sundae. Ragged dust and a real lean cured it.
 * **One subject at a time.** An egg with ferns inside was a terrarium. The empty egg with its cap beside it was an egg. Put the greenery at the foot.
 * **A ring of round things round a round thing is a flower.** A rock pool with boulders was a coral dish, then a daisy, however solid the boulders were. It was dropped.
 * **The best subjects have a hole where the crystal goes.** An orb web's hub, a whale's ribs, a nest and the way through an arch were each named by both judges, most of them sure 3 of 3. Look for the hole first, then draw the thing round it.

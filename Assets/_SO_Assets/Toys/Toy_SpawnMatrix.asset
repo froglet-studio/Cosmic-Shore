@@ -5648,6 +5648,54 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 62ecb378fe501245f64eda99e0e172d0, type: 2}
     - {fileID: 11400000, guid: 20644e0977d1917b1b09e36f423944f3, type: 2}
     - {fileID: 11400000, guid: 4bc23fa555692910c9b1a159c386fc7f, type: 2}
+  - Name: DesertIsle
+    ElementConfigs:
+    - {fileID: 11400000, guid: e5d0ecc52759531269c304756be70ed6, type: 2}
+    - {fileID: 11400000, guid: 86583e731799246b1b285b640d426fae, type: 2}
+    - {fileID: 11400000, guid: eee0afe2730246297a01a961edb7c848, type: 2}
+    - {fileID: 11400000, guid: 38baaa00930468fb5e37a6560abdf79c, type: 2}
+  - Name: BreakingWave
+    ElementConfigs:
+    - {fileID: 11400000, guid: 24635b4da11d0fdfa9a5d3d43cdd4fbe, type: 2}
+    - {fileID: 11400000, guid: 9767beedae7043c2a60bc8e299c7c85a, type: 2}
+    - {fileID: 11400000, guid: eecebad109f93cdab0f8b2a0869d996b, type: 2}
+    - {fileID: 11400000, guid: e81786c52284162c67bf2ef60f225237, type: 2}
+  - Name: Volcano
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8e3df93d9741e3d223f34916cdd5d13e, type: 2}
+    - {fileID: 11400000, guid: f0392901091a77f5ea2c0260cc532dea, type: 2}
+    - {fileID: 11400000, guid: e336c97065ee349455c1d6414fc03571, type: 2}
+    - {fileID: 11400000, guid: 65894873cfeaf6bb6733ab95d101b221, type: 2}
+  - Name: Whirlpool
+    ElementConfigs:
+    - {fileID: 11400000, guid: 82d0af2d9b7bfb91dd4f76c261c19c5d, type: 2}
+    - {fileID: 11400000, guid: 3c9ad04447ee0dbe51b90633179b3e81, type: 2}
+    - {fileID: 11400000, guid: b11aac5524f9980fde3fba311adef4ab, type: 2}
+    - {fileID: 11400000, guid: c7d3dac3e0f0ca186bd6cfde037aad35, type: 2}
+  - Name: CrescentMoon
+    ElementConfigs:
+    - {fileID: 11400000, guid: f7115a71d09f1844f5aceb2b157dcc87, type: 2}
+    - {fileID: 11400000, guid: 1f312b7b5efd1d270eb742d27079b644, type: 2}
+    - {fileID: 11400000, guid: 8bfe9308d287b1e7f102ea189cdf8571, type: 2}
+    - {fileID: 11400000, guid: 701a66011923ab1f4fee04784b22e5f1, type: 2}
+  - Name: Rainbow
+    ElementConfigs:
+    - {fileID: 11400000, guid: f9464e43434773da0eddd8fd4a458de3, type: 2}
+    - {fileID: 11400000, guid: 8fbe65f67865cb8a8fc3b308a342d20a, type: 2}
+    - {fileID: 11400000, guid: d2056fd7a14cf331ca5eaa18c96804df, type: 2}
+    - {fileID: 11400000, guid: 64f15f0f4de5637ad03715317df5b715, type: 2}
+  - Name: Twister
+    ElementConfigs:
+    - {fileID: 11400000, guid: 106787be02be095b8c8787bbb5556241, type: 2}
+    - {fileID: 11400000, guid: 477f6a54ee915431471641a4cfcd1cf6, type: 2}
+    - {fileID: 11400000, guid: ed6058cef92a78a41eef8164a74948e1, type: 2}
+    - {fileID: 11400000, guid: 062e83aeed9385d68706c8ce2a77043c, type: 2}
+  - Name: Iceberg
+    ElementConfigs:
+    - {fileID: 11400000, guid: 21529c022e263d260b29e498ff295d85, type: 2}
+    - {fileID: 11400000, guid: 66c20415dc2704d006e9017abda7d82f, type: 2}
+    - {fileID: 11400000, guid: f4ba78907f0319104bd6da601bdc2efb, type: 2}
+    - {fileID: 11400000, guid: c1366eaa769cf55547f5bb05faf8f785, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7563,6 +7611,22 @@ MonoBehaviour:
     Description: "Something left in a hurry and did not shut the door. Each element is its own plant."
   - Species: Dripstone
     Description: "It grows by one drop at a time, from both ends, and has never missed. Each element is its own plant."
+  - Species: DesertIsle
+    Description: "Take one thing with you. No, not that. Each element is its own plant."
+  - Species: BreakingWave
+    Description: "It has been about to for ages. Each element is its own plant."
+  - Species: Volcano
+    Description: "It is only clearing its throat. Each element is its own plant."
+  - Species: Whirlpool
+    Description: "Everything comes round again, a little lower. Each element is its own plant."
+  - Species: CrescentMoon
+    Description: "It is all there. It is only turned a little away. Each element is its own plant."
+  - Species: Rainbow
+    Description: "Every colour it has is the same colour. It is not bothered. Each element is its own plant."
+  - Species: Twister
+    Description: "Quite calm in the middle. It says so to everybody. Each element is its own plant."
+  - Species: Iceberg
+    Description: "You were told about the rest of it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

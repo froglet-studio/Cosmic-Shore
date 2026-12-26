@@ -4910,6 +4910,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 DesertIsle, BreakingWave, Volcano, Rainbow, Twister, Iceberg, Whirlpool, CrescentMoon (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BreakingWave**: fly along inside the curl from end to end. Does the foam at the lip get in the way?
+2. **Twister**: fly up the funnel. Can you leave between two ribbons, and is there room at the narrow end to turn back?
+3. **Iceberg**: find the cave under the water line and reach the crystal through it. Is it large enough to find without being told?
+4. **Volcano**: the crystal sits below the crater. Can it be reached through the broken side?
+5. **Rainbow**: five bands in one team's colour. Does it still read as a rainbow in all four elements?
+6. **Whirlpool**, **DesertIsle**, **CrescentMoon**: are the flat sheets of sea and cloud too easy to hit from below?
+
 ## 🔴 Dripstone, HatchedEgg, VineHeart, Waterfall (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
