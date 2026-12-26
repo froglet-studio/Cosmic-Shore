@@ -3794,6 +3794,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c34bf87c59ceaa2eb777db7956d634c3, type: 2}
     - {fileID: 11400000, guid: b700bc0fb7ca69bba208423d8486d16f, type: 2}
     - {fileID: 11400000, guid: 63b3a37c68abe2e9ba012e2a94f7e656, type: 2}
+  - Name: Asterionella
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3c27a24dd0de80aff71c9e23efbfa75f, type: 2}
+    - {fileID: 11400000, guid: eda431f3cf71fe56233632e7f7984e3e, type: 2}
+    - {fileID: 11400000, guid: be4e2c8d46c508f039ca17c4b38545f5, type: 2}
+    - {fileID: 11400000, guid: 5ce6950bfe64669cdc0c402bb5c49729, type: 2}
+  - Name: Chaetoceros
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5f22dd8ed644342b99aa32c9387b0880, type: 2}
+    - {fileID: 11400000, guid: eed937fa820fbfcea1e907a2b017e4eb, type: 2}
+    - {fileID: 11400000, guid: bd78e950d49de13789b72b01e1c01ae6, type: 2}
+    - {fileID: 11400000, guid: cb7d007b897ed8a94559817459b82c7d, type: 2}
+  - Name: Staurastrum
+    ElementConfigs:
+    - {fileID: 11400000, guid: c828bdaf7a86dacf1608e15032a8a269, type: 2}
+    - {fileID: 11400000, guid: 7e4c826ee7f868b3f618fc63ed41c6f4, type: 2}
+    - {fileID: 11400000, guid: 0e447335070cd6d07ed23d08e456945f, type: 2}
+    - {fileID: 11400000, guid: af467cea610ae03a4212afde31a4d6a6, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5091,6 +5109,12 @@ MonoBehaviour:
     Description: "It lives in a vase, and has put a vase in the vase. You see where this is going. Each element is its own plant."
   - Species: Globigerina
     Description: "It outgrows a room and builds a bigger one next to it. Most of the sea floor is its old rooms. Each element is its own plant."
+  - Species: Asterionella
+    Description: "A staircase of glass with no wall to hold it up. Each step is somebody. Each element is its own plant."
+  - Species: Chaetoceros
+    Description: "A string of small glass drums, and hairs ten times longer than it needs. It says they help it float. Each element is its own plant."
+  - Species: Staurastrum
+    Description: "Two stars, back to back, sharing one waist. When it wants company it lets go. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

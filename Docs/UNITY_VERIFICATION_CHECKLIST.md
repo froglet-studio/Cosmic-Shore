@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Glasswork: Asterionella, Chaetoceros, Staurastrum (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Asterionella**: about 920 prisms, twenty-five rods 72 units long climbing round a hub like a spiral stair, 175 units across. Can a vessel fly between two turns of the stair? Does the hub hold together as it grows, or do rods seem to float?
+2. **Chaetoceros**: about 780 prisms, seven drums in a slow curve with thirty-two long thin hairs, 330 units tall. Are the hairs seen in time at speed? Do the gaps between the drums show?
+3. **Staurastrum**: about 640 prisms, two three-armed stars joined at a waist, 220 units across. Does the waist read from a distance, and is the crystal inside it reachable?
+
 ## 🔴 A drop of water: Spirogyra, Dinobryon, Globigerina (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
