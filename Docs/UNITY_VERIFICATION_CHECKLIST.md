@@ -39615,6 +39615,76 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Sixteen forests, I Am Only Telling You What He Said to On. Off. On. (2026-12-26, `claude/forest-cells-112`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{worldtree,watertree,tuletree,batroost,monarchwood,bottletree,iceapple,treeparade,coinlog,treesit,ringplanting,upsidemaples,tallhedge,pitchtree,poleclimb,fireflytrees}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the sixteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] I Am Only Telling You What He Said: in where the trunk divides, once round the light, up with the squirrel to the big bird, and then all the way down to the teeth.
+- [ ] Somebody Has Left the Tree On: in at the hole with the water, out over the light with it, down on to the grass, and round through the sheep.
+- [ ] If You Stand Here It Is an Elephant: in at the fold, once round the light, up past the elephant, over the top, and down the back of the crocodile.
+- [ ] Keep Your Voice Down, They Were Out All Night: in low, come up between two of them, slide under the big wing, round the light, and out over the top branch.
+- [ ] None of Them Has Been Here Before: in with the last of them, down the long line, round between the trees, and wait at the light.
+- [ ] There Is One in the Third Bottle Along: in by the kitchen door, up between the bottles, once round the light, and out over the top.
+- [ ] It Has Left Without Its Coat: in where the side has cracked, once round the light, and out through the hole in the bottom.
+- [ ] Sorry, Could We Just Get This Wood Past: in over the road, go along with them between the leaves, once round, and up out of it by the walnut.
+- [ ] Do Not Take One Out: in along the top of it, with the rows, right round the light to the thin end.
+- [ ] It Was Only Going to Be a Week: in with the helicopter, but not so close, once round the light, along under the shelf, and down the trunk as far as you dare.
+- [ ] It Was Only to See How Far Apart They Like to Be: in over the rim, down the steps of it, round the light, and out through the gap where one did not take.
+- [ ] They Have All Noticed: in under the pots, round between them, up through the hooks, and out over the wire.
+- [ ] They Said That They Would Be Back to Cut It: in along the road, up the side that has been done, once round by the light, and over the top.
+- [ ] If It Hits the Tree It Is Four: in over the rope, across the grass, up with the ball, and into the leaves.
+- [ ] First One to Ring the Bell: in between them, straight up past the light, ring one, ring the other, and then down.
+- [ ] On. Off. On.: in with the boat, low, round the light between the two lots of trees, and out up the middle.
+
+## 🔴 Fourteen forests, You Have to Stand in Exactly the Right Place to They Have Tied It Up for the Snow (2026-12-26, `claude/forest-cells-111`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{heartstump,guitarwood,rustship,smilewood,moonseeds,walltree,raintree,seastump,canopyraft,ownsitself,shadowwood,cabertoss,chapeloak,snowropes}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the fourteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Have to Stand in Exactly the Right Place: in through the split at the bottom, once round the light, and go straight up.
+- [ ] He Does Not Like Aeroplanes: in low across the plain, once round the light, along the neck, and then go up.
+- [ ] The Crew Are All Trees: in over the rail, down in the hold with the light and the roots, under the branches, and out at one of the rust holes.
+- [ ] It Only Does It in October: in along the road, straight up the hill, along the smile from one end to the other, and out through an eye.
+- [ ] Nobody Wrote Down Where They Put Them: in with the little ship and follow it round.
+- [ ] Everybody Knew That Tree: in along the wall, down the hill as fast as you like, through the branches, and up the other side.
+- [ ] Do Not Tell Them About the Tree: in with the cloud, through the leaves, down with the drips, and once round by all the basins.
+- [ ] Somebody Put It in Upside Down: in at the gap in the posts, under the roots, up between the fingers, and round on the wet sand before it comes back in.
+- [ ] They Have Put a Boat on the Trees: in over the leaves, up a rope, right round under the airship, and drop through the hole in the net.
+- [ ] It Has Got It in Writing: in under the arm, along what it says, round the seal, and up the feather.
+- [ ] They Are All Going to Be Something: in past the lamp, close, and look at your own one on the wall.
+- [ ] It Is Not About How Far: in over his head, up along the trunk, over the top with it, and come down at twelve o'clock.
+- [ ] There Is a Chapel Upstairs: in at the bottom step, twice round with the stair, in at the top door, once past the light, and out by the bell.
+- [ ] They Have Tied It Up for the Snow: in between two of them, any two, go round under the pole, and come up along a line to the very top.
+
+## 🔴 Fourteen forests, Everybody Who Can Whistle, Sit at the Front to She Could Walk Home, Then (2026-12-26, `claude/forest-cells-110`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{logphoto,bambooday,treevillage,firsttogo,abbeywood,flatswood,hangingtree,basketwood,elbowoak,fellover,unbuttoned,uprightlog,lakewood,deadpan,arrestedtree,shoetree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the sixteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Everybody Who Can Whistle, Sit at the Front: in past the boots, over the rings, once round the light, and out at the top where the bark is.
+- [ ] Even the Ones in Pots: in between them, up the inside, once round the light, and out through the tassels, and do not ask them how long.
+- [ ] It Is a Long Way to Go for the Spoon: in along a bridge with the lamps going by, hop over the baker, once round the light, down through the ropes, and have a look for the spoon.
+- [ ] Well, Somebody Had to Go First: in under the stalk, down along the middle, once round the light where she has curled up a bit at the edges, and out off the tip.
+- [ ] They Have Been Standing Since the Second Hymn: in at the west door, up between the rows, once round the light, through the window where the glass was, and take your hat off.
+- [ ] The Fourth Floor Has Had Another One: up the outside, in and out of the balconies, through at three, once round the light, and off the roof.
+- [ ] It Has Not Noticed Yet: in off the sea, under the toes, once round the light, up between them, and out over the top through the leaves.
+- [ ] He Says That He Just Talks to Them: in through any of the holes, they were all left there on purpose, once round the light, up inside, and out through the top where it goes back to being trees.
+- [ ] It Has Put Its Elbows on the Table: in under one, there is a lot of room, mind the moss, once round the light, and out by whichever elbow you like.
+- [ ] It Fell Over and Carried On: along it, all the way round the light, in and out of the fourteen, and out past the roots.
+- [ ] It Got Rather Warm: in at the front, where it is nice and cool, once round the light, up by the collar, and out through the leaves.
+- [ ] Do Not Tie Him Up: in over the edge of the mountain, down to the water, once round the light in between the splinters, and out along his wake.
+- [ ] The Lake Came Up and Nobody Told the Trees: in along the top past the poles, down through the skin of the water, once round the light with the trout, and up again where the hole is.
+- [ ] The River Said It Would Not Be Long: in between the two big dunes, low, over the white, once round the light, in and out of their arms, and out up the long edge where the sand is smoking.
+- [ ] I Was Not Going Anywhere: in under the chains, between the legs of it, once round the light, and out through the top, where they did not think of putting one.
+- [ ] She Could Walk Home, Then: in under the toes, mind the laces, once round the light, up through the boughs, and out along the road.
+
 ## 🔴 Fifteen forests, Sorry, I Have Put It Back to Somebody Put Some Music On (2026-12-26, `claude/forest-cells-109`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{stonewood,flatforest,leapfrogwood,drunkwood,oldestwood,cherryweek,onlytree,treeline,halfhaircut,deeproot,archwalk,rocksplit,postoak,orangetub,loopwood}.py`.
