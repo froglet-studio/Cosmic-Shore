@@ -16,7 +16,7 @@ KEY = "clownfish"
 SEED = 967
 NAME = "It Stings Everybody Else"
 DESCRIPTION = "An anemone looks like a flower and stings like a nettle, and these four live in it. They were very careful to begin with, a touch at a time, until it stopped noticing them. The core is where dinner goes in. Fly down among the arms as they do, round the core, out past the biggest one, who runs the place, and under the skirt."
-PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Eelgrass", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living anemone and four clownfish",
     "today": "a plant or a creature treats everything that touches it the same way",

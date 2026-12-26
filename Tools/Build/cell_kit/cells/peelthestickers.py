@@ -135,7 +135,7 @@ SHOTS = {
     "below": eye(world([560, -760, 640]), [0, 0, 0], 116),
     "corner": eye(world([-1090, 160, 200]), world([0, 60, 0]), 110),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Foam", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Foam", "cytoplasm": ("Playroom", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -187,7 +187,7 @@ SHOTS = {
     "rim": down(480, 1130, 515, 700, 0.12, 88),
     "side": down(765, 760, 790, 700, 0.0, 90),
 }
-PARTS = {"nucleus": "Ziggurat", "membrane": "Shoal", "cytoplasm": ("Grain", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Shoal", "cytoplasm": ("Drought", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.8},

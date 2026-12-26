@@ -16,7 +16,7 @@ KEY = "sawfly"
 SEED = 1182
 NAME = "They All Do It at Once"
 DESCRIPTION = "They were having their dinner. They sit in a row along the edge of the leaf and eat it from the outside in, and nobody pushes. Then something came too close, and up went all fourteen tails together, bent over like a row of coat hooks. They do not know what it was. They do not know what they are going to do next, either, but whatever it is they will all be doing it. Go round the leaf, in and out of the tails, and through the hole past the core."
-PARTS = {"nucleus": "Flutter", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Flutter", "membrane": "Veins", "cytoplasm": ("Foragers", "clumps"), "sky": "River"}
 ORIGIN = {
     "maker": "living sawfly grubs on a birch leaf",
     "today": "a creature decides for itself",

@@ -258,7 +258,7 @@ SHOTS = {
     "soldier": eye(at(-0.12, 4.35) * 850, SOLDIER * 680, AXIS, 88),
     "up": eye(at(0.02, 0.2) * 620, AXIS * 1050 + _x * 200, _x, 100),
 }
-PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Snowflake", "clumps"), "sky": "Nave"}
+PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Laundry", "clumps"), "sky": "Nave"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

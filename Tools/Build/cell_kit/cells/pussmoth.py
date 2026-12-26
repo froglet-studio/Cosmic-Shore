@@ -16,7 +16,7 @@ KEY = "pussmoth"
 SEED = 1158
 NAME = "This Face Is for Visitors"
 DESCRIPTION = "Something came too near. It has pulled in its head until its neck stands up round it in a ring, and the ring is red, and there are two black eyes on it, and all at once there is a large round face where there was a small green caterpillar. It has also put up its tail, which is in two parts, and is waving them. If that does not do it, it will spit. It is so far doing it. You are to be frightened. Go in through the face, past the core, down the long back, and up between the two whips."
-PARTS = {"nucleus": "Flutter", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Flutter", "membrane": "Veins", "cytoplasm": ("Foragers", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living puss moth caterpillar on a willow twig",
     "today": "a face is what a creature looks out of",

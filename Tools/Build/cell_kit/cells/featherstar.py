@@ -16,7 +16,7 @@ KEY = "featherstar"
 SEED = 751
 NAME = "It Got Up and Left"
 DESCRIPTION = "A feather star has let go of the reef and is swimming, five arms up and five arms down and then the other way about. The core is in the middle of it. Fly out along an arm with the feathers closing on both sides of you, round the curl at the tip, and back in down the next. It has only ever been mistaken for a flower."
-PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Aquarium"}
+PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Eelgrass", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living feather star and a current that had started bringing the wrong things",
     "today": "a plant is planted and stays there",

@@ -16,7 +16,7 @@ KEY = "salps"
 SEED = 1110
 NAME = "They Are All the Same One"
 DESCRIPTION = "A salp is a clear barrel that swims by swallowing the sea at one end and letting it out of the other. When it wants company it makes some, out of itself, one after another, and they stay holding on. The big ones came first. There are dozens of them here and they are all the same person. The core is something they are going round. Fly along the chain, or in at the front of one and out of the back."
-PARTS = {"nucleus": "Jellies", "membrane": "Germs", "cytoplasm": ("Drop", "even"), "sky": "Aquarium"}
+PARTS = {"nucleus": "Jellies", "membrane": "Germs", "cytoplasm": ("Eelgrass", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living chain of salps, a day after it was one salp",
     "today": "a creature is one creature",

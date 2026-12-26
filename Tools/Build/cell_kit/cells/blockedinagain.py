@@ -230,7 +230,7 @@ SHOTS = {
     "digging": on(0.215, 190, 0.50, 0.212, 105, 0.22, 86),
     "behind": on(PLOUGH[2] - 0.075, 215, -0.05, PLOUGH[2], 120, 0.10, 92),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Wicker", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Druse", "membrane": "Wicker", "cytoplasm": ("Snowday", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Willow", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

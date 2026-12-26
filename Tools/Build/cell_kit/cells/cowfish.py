@@ -16,7 +16,7 @@ KEY = "cowfish"
 SEED = 1091
 NAME = "It Came in the Box"
 DESCRIPTION = "It is square. It has horns in front and horns behind, a small round mouth that is always about to ask something, and only the ends of it stick out. The box is bone and does not bend, so it gets about by waving a very small fin very fast. The core is inside. Go in through one of the six-sided windows and out by another."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Eelgrass", "streams"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "living cowfish over a coral garden",
     "today": "a creature is its bones and what goes round them",

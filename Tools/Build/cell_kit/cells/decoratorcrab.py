@@ -16,7 +16,7 @@ KEY = "decoratorcrab"
 SEED = 1088
 NAME = "Does It Need One More Thing"
 DESCRIPTION = "This crab is wearing most of a reef. It has sponges, an anemone, two kinds of weed and somebody's old shell, and it stuck on every one of them itself, with its own hands, so as not to be noticed. In its left claw is something new. The core is under the shell, where the crab is. Fly in under the legs, look at the crab, then go up and round the garden."
-PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Eelgrass", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living decorator crab and the reef on its back",
     "today": "plants grow on the ground or the wall of a cell",

@@ -185,7 +185,7 @@ SHOTS = {
     "among": down(330, 640, 365, 620, -0.5, 92),
     "over": down(420, 1050, 455, 640, 0.3, 84),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Drought", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.6},
     {"species": "PricklyPear", "element": "Charge", "count": 8, "cap": 11, "sites": W.BED, "scale": 0.6},

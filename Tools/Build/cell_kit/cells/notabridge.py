@@ -356,7 +356,7 @@ SHOTS = {
     "gate": look(at_(math.tau * 0.21 / 3 + 0.46, 30, DECK + 270), at_(math.tau * 0.21 / 3, 0, DECK + 130), 104, dirs(0.6)[0]),
     "far": look(at_(3.9, -620, 820), at_(3.9, 0, 0), 104, UP),
 }
-PARTS = {"nucleus": "Village", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Village", "membrane": "Ripples", "cytoplasm": ("Bathtime", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

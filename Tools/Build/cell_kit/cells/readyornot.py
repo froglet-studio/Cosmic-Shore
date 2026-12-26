@@ -284,7 +284,7 @@ SHOTS = {
     "elephant": eye(at(0.0, 1.98) * 860, at(-0.10, 2.70) * 890, UP, 92),
     "back": eye(X * 620 - Z * 100 + UP * 160, -Z * 900 - UP * 20, UP, 112),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Watchers", "cytoplasm": ("Leaf", "even"), "sky": "River"}
+PARTS = {"nucleus": "Masks", "membrane": "Watchers", "cytoplasm": ("Vespers", "even"), "sky": "River"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "BirdOfParadise", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

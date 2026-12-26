@@ -483,6 +483,105 @@ def scallop():
     return M.join(outward(M.sheet(fan, (0.12, 1), us, 0.45)), M.strut((-1.4, 0.1, -2.7), (1.4, 0.1, -2.7), 0.7, sides=3))
 
 
+TURN = 2 * math.pi
+
+
+def cut(points, thick=0.9):
+    """A flat shape from its outline of (x, z), star-shaped about its middle."""
+    return outward(M.slab(np.array(points, float), thick))
+
+
+def mirrored(half):
+    """An outline from its right half, top to bottom."""
+    return half + [(-x, z) for x, z in half[::-1] if x]
+
+
+def duckling():
+    """A bath duck."""
+    return M.join(outward(M.skin([M.loop(6, a, b) + np.array([0, y, z]) for z, a, b, y in ((3.0, 0.5, 0.4, -0.3), (1.8, 1.9, 1.4, -0.4), (-1.0, 2.2, 1.6, -0.5), (-3.2, 1.0, 0.8, 0.4), (-4.4, 0.2, 0.2, 1.5))])),
+                  ball((1.35, 1.35, 1.35), (0, 2.2, 1.7)), outward(M.spike((0, 2.0, 2.7), (0, 1.8, 4.2), 0.6, 3)))
+
+
+def gingerbread():
+    """A gingerbread man, arms out."""
+    return M.join(cut(mirrored([(0.7, 1.6), (3.6, 2.2), (4.0, 0.9), (1.5, -0.2), (1.6, -1.6), (2.9, -4.6), (1.3, -5.1), (0, -2.6)])), cut([(1.8 * math.cos(a), 3.1 + 1.8 * math.sin(a)) for a in np.arange(5) * TURN / 5]))
+
+
+def mitten():
+    """A mitten, dropped, cuff last."""
+    return M.join(cut([(-1.8, -2.6), (-2.1, 1.0), (-1.7, 3.6), (0, 4.6), (1.6, 3.6), (2.0, 1.0), (1.7, -2.6)], 1.3), cut([(1.4, -0.8), (3.4, 1.2), (3.9, 2.4), (2.9, 2.9), (1.4, 1.4)], 1.2), cut([(-2.2, -4.4), (-2.2, -2.8), (2.2, -2.8), (2.2, -4.4)], 1.7))
+
+
+def brick():
+    """A toy brick, four studs up."""
+    at = lambda x0, x1, y0, y1, z0, z1: outward(M.skin([np.array([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]) for y in (y0, y1)]))
+    return M.join(at(-3.0, 3.0, -1.2, 1.0, -2.0, 2.0), *(at(x - 0.6, x + 0.6, 0.9, 1.7, z - 0.6, z + 0.6) for x in (-1.5, 1.5) for z in (-1.0, 1.0)))
+
+
+def pawn():
+    """A pawn off a chess board."""
+    return M.join(outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-4.2, 2.3), (-3.2, 2.3), (-2.4, 1.2), (1.0, 0.7), (1.6, 1.4), (2.0, 0.6))])), ball((1.5, 1.5, 1.5), (0, 0, 3.1)))
+
+
+def cherries():
+    """Two cherries on one stalk."""
+    return M.join(ball((1.8, 1.8, 1.8), (-2.2, 0, -2.4)), ball((1.8, 1.8, 1.8), (2.2, 0, -1.6)), M.tube([(-2.2, 0, -0.9), (-1.2, 0, 2.2), (0.3, 0, 4.2)], 0.4, sides=3), M.tube([(2.2, 0, -0.2), (1.6, 0, 2.2), (0.3, 0, 4.2)], 0.4, sides=3))
+
+
+def pip():
+    """A pip, fat end last."""
+    return outward(M.skin([M.loop(6, r, r * 0.5) + np.array([0, 0, z]) for z, r in ((4.4, 0.1), (1.6, 1.4), (-0.8, 2.1), (-2.6, 1.5), (-3.3, 0.4))]))
+
+
+def amphora():
+    """A jar with two handles."""
+    side = lambda e: M.tube([(e * 0.8, 0, 4.2), (e * 2.4, 0, 3.8), (e * 2.2, 0, 1.6)], 0.5, sides=3)
+    return M.join(outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-5.0, 0.4), (-2.6, 1.3), (1.2, 2.4), (2.8, 0.9), (4.9, 1.3))])), side(1), side(-1))
+
+
+def candle():
+    """A candle, burning."""
+    return M.join(outward(M.skin([M.loop(6, 1.1) + np.array([0, 0, z]) for z in (-4.8, 1.6)])), M.strut((0, 0, 1.5), (0, 0, 2.5), 0.3, sides=3), outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((2.4, 0.25), (3.3, 0.95), (5.9, 0.08))])),
+                  outward(M.skin([M.loop(6, r) + np.array([0, 0, z]) for z, r in ((-5.2, 2.3), (-4.6, 2.5))])))
+
+
+def seahorse():
+    """A seahorse, tail curled."""
+    line = [(-1.9, 0, 3.9), (-0.2, 0, 4.4), (0.6, 0, 3.0), (0.1, 0, 1.2), (1.0, 0, -0.8), (0.9, 0, -2.9), (-0.3, 0, -4.5), (-1.6, 0, -4.2), (-1.4, 0, -3.1)]
+    girth = (0.35, 0.95, 0.8, 1.25, 1.5, 0.95, 0.6, 0.42, 0.25)
+    return M.join(M.tube(line, 1.5, 1.3, up=(0, 1, 0), sides=4, taper=lambda t: girth[int(round(t * 8))]), cut([(-0.8, 0.2), (-2.4, 1.0), (-2.2, -0.8)], 0.3))
+
+
+def sock():
+    """An odd sock."""
+    return M.join(M.tube([(-1.2, 0, 4.6), (-1.2, 0, 1.0), (-1.0, 0, -1.8), (0.4, 0, -3.4), (3.4, 0, -3.6)], 2.4, 1.2, up=(0, 1, 0), sides=6), cut([(-2.7, 4.2), (-2.7, 5.6), (0.3, 5.6), (0.3, 4.2)], 1.7))
+
+
+def emmet():
+    """An ant, head first."""
+    legs = [M.strut((-3.0, -0.2, z + 1.4 * b), (3.0, -0.2, z + 1.4 * b * k), 0.3, sides=3) for z, b, k in ((0.9, 1, 1), (0.3, 0.3, -1), (-0.6, -1, 1))]
+    return M.join(outward(M.skin([M.loop(4, r) + np.array([0, 0, z]) for z, r in ((-4.8, 0.3), (-3.2, 1.4), (-1.2, 0.35), (0.3, 0.9), (1.6, 0.35), (2.8, 1.15), (4.0, 0.4))])), *legs)
+
+
+def tumbler():
+    """A tumbleweed: two hoops of dry stalk, one through the other."""
+    a = np.arange(6) * TURN / 6
+    x, y, z = 4.4 * np.cos(a), 4.4 * np.sin(a), 0.7 * np.sin(2 * a)
+    return M.join(M.tube(np.column_stack([x, z, y]), 0.45, sides=3, closed=True), M.tube(np.column_stack([z, x * 0.6 - y * 0.75, x * 0.75 + y * 0.6]) * 0.93, 0.45, sides=3, closed=True))
+
+
+def pumpkin():
+    """A small pumpkin with its stalk on."""
+    a = np.arange(10) * TURN / 10
+    row = lambda r, z: np.column_stack([r * np.where(np.arange(10) % 2, 0.80, 1.0) * np.cos(a), r * np.where(np.arange(10) % 2, 0.80, 1.0) * np.sin(a), 0 * a + z])
+    return M.join(outward(M.skin([row(1.1, -2.4), row(3.3, 0.0), row(1.1, 2.2)])), M.tube([(0, 0, 1.9), (0.1, 0, 3.4), (1.0, 0, 4.3)], 0.8, sides=4))
+
+
+def snowman():
+    """A snowman, three balls and a carrot."""
+    return M.join(ball((2.5, 2.5, 2.3), (0, 0, -2.6)), ball((1.8, 1.8, 1.7), (0, 0, 0.7)), ball((1.25, 1.25, 1.25), (0, 0, 3.2)), outward(M.spike((0, 1.0, 3.2), (0, 3.0, 3.0), 0.35, 3)))
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
           "Drop": drop, "Ash": ash, "Burr": burr,
@@ -491,7 +590,8 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Key": key, "Coin": coin, "Spoon": spoon, "Bolt": bolt, "Boat": boat,
           "Diatom": diatom, "Needles": needles, "Krill": krill, "Salt": salt, "Sherd": sherd, "Bone": bone, "Shaving": shaving,
           "Copepod": copepod, "Acorn": acorn, "Sprig": sprig,
-          "Fly": fly, "Eggshell": eggshell, "Tooth": tooth, "Fishbone": fishbone, "Toadcap": toadcap, "Ladybird": ladybird, "Dragonfly": dragonfly, "Trio": trio, "Umbrella": umbrella, "Envelope": envelope, "Balloon": balloon, "Teacup": teacup, "Paw": paw, "Scallop": scallop}
+          "Fly": fly, "Eggshell": eggshell, "Tooth": tooth, "Fishbone": fishbone, "Toadcap": toadcap, "Ladybird": ladybird, "Dragonfly": dragonfly, "Trio": trio, "Umbrella": umbrella, "Envelope": envelope, "Balloon": balloon, "Teacup": teacup, "Paw": paw, "Scallop": scallop,
+          "Duckling": duckling, "Gingerbread": gingerbread, "Mitten": mitten, "Brick": brick, "Pawn": pawn, "Cherries": cherries, "Pip": pip, "Amphora": amphora, "Candle": candle, "Seahorse": seahorse, "Sock": sock, "Emmet": emmet, "Tumbleweed": tumbler, "Pumpkin": pumpkin, "Snowman": snowman}
 
 
 def mesh(name):
@@ -512,7 +612,8 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Cobweb": ("Pappus", "Fly", 4), "Hatchery": ("Feather", "Eggshell", 3), "Feeding": ("Fishbone", "Tooth", 3), "Quayside": ("Rain", "Fishbone", 6),
          "Toadwood": ("Spore", "Toadcap", 4), "Lawn": ("Sprig", "Ladybird", 5), "Reedbed": ("Drop", "Dragonfly", 5), "Solution": ("Bubbles", "Trio", 2),
          "Downpour": ("Rain", "Umbrella", 7), "Mailroom": ("Confetti", "Envelope", 3), "Fairground": ("Confetti", "Balloon", 5), "Teatime": ("Petal", "Teacup", 5),
-         "Tracks": ("Grain", "Paw", 4), "Seabed": ("Grain", "Scallop", 4)}
+         "Tracks": ("Grain", "Paw", 4), "Seabed": ("Grain", "Scallop", 4),
+         "Bathtime": ("Bubbles", "Duckling", 4), "Bakery": ("Salt", "Gingerbread", 4), "Snowday": ("Snowflake", "Mitten", 6), "Playroom": ("Confetti", "Brick", 3), "Endgame": ("Coin", "Pawn", 3), "Cordial": ("Drop", "Cherries", 3), "Harvest": ("Leaf", "Pumpkin", 5), "Slicing": ("Drop", "Pip", 2), "Tomb": ("Sherd", "Amphora", 4), "Vespers": ("Ash", "Candle", 5), "Eelgrass": ("Bubbles", "Seahorse", 5), "Laundry": ("Bubbles", "Sock", 4), "Foragers": ("Leaf", "Emmet", 2), "Drought": ("Grain", "Tumbleweed", 5), "Snowmen": ("Snowflake", "Snowman", 6)}
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
 FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide

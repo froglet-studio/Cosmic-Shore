@@ -116,7 +116,7 @@ SHOTS = {
     "lee": {"pos": (D0 * 620 - V0 * 260).tolist(), "target": (D0 * 780).tolist(), "fov": 84},
     "plume": {"pos": (D0 * 850 + V0 * 215 + np.cross(D0, V0) * 60).tolist(), "target": (D0 * 780 + V0 * 60).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Antlers", "membrane": "Drizzle", "cytoplasm": ("Snowflake", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Antlers", "membrane": "Drizzle", "cytoplasm": ("Snowmen", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.7},
     {"species": "FrostFlower", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

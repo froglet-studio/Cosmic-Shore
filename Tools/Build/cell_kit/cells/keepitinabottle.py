@@ -125,7 +125,7 @@ SHOTS = {
     "beach": eye(np.array([420.0, -260.0, 1000.0]), np.array([-120.0, -560.0, 0.0]), 106),
     "behind": eye(-AX * 1060 + UP * 420, UP * 0, 112),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Grain", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "boxercrab"
 SEED = 1192
 NAME = "It Will Use Them"
 DESCRIPTION = "It is the size of a button and it is not frightened of anybody, because it has got hold of two sea anemones. It has one in each claw and it holds them by the waist. They sting. Come any nearer and it will wave them at you, and if you still come nearer it will wave them again. It has not worked out what to do about eating, with its hands full. Come in between the two of them, past the core, over the crab, and mind the ends."
-PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Eelgrass", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living boxer crab and the two anemones it carries",
     "today": "a creature fights with what it has grown",

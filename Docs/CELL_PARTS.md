@@ -235,7 +235,7 @@ Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
-Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, and `Dust` for the shared one.
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
@@ -288,6 +288,21 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Teatime | petals in the tea things | Petal, one in 5 a Teacup |
 | Tracks | dust, with paw prints in it | Grain, one in 4 a Paw |
 | Seabed | sand and scallop shells | Grain, one in 4 a Scallop |
+| Bathtime | bubbles and bath ducks | Bubbles, one in 4 a Duckling |
+| Bakery | sugar and gingerbread men | Salt, one in 4 a Gingerbread |
+| Snowday | snow and lost mittens | Snowflake, one in 6 a Mitten |
+| Playroom | scraps and toy bricks | Confetti, one in 3 a Brick |
+| Endgame | draughts and pawns | Coin, one in 3 a Pawn |
+| Cordial | juice and cherries | Drop, one in 3 a Cherries |
+| Harvest | leaves and small pumpkins | Leaf, one in 5 a Pumpkin |
+| Slicing | juice and pips | Drop, one in 2 a Pip |
+| Tomb | sherds and whole jars | Sherd, one in 4 an Amphora |
+| Vespers | soot and candles | Ash, one in 5 a Candle |
+| Eelgrass | bubbles and seahorses | Bubbles, one in 5 a Seahorse |
+| Laundry | suds and odd socks | Bubbles, one in 4 a Sock |
+| Foragers | cut leaves and ants | Leaf, one in 2 an Emmet |
+| Drought | dust and tumbleweeds | Grain, one in 5 a Tumbleweed |
+| Snowmen | snow and snowmen | Snowflake, one in 6 a Snowman |
 
 | Sky | What it is | Good for |
 |---|---|---|
