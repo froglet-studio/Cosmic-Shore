@@ -273,7 +273,7 @@ SHOTS = {
     "inn": shot(PITCH[0][2][0], 330, 210, 300, 60, 80),
     "pool": shot(POOLS[2], 300, -260, 250, 60, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Contours", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Palm", "element": "Mass", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

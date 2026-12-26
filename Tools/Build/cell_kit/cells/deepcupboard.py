@@ -235,7 +235,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "door": eye(Z * 860 - X * 160, at(-0.08, 2.64) * 1000, UP, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Honeycomb", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Masks", "membrane": "Honeycomb", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

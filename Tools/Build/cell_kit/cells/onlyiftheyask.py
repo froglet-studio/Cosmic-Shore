@@ -299,7 +299,7 @@ SHOTS = {
     "over": look(ISLES[26][0] * 900 - W.tangent_pair(ISLES[26][0])[1] * 200, ISLES[26][0] * 480, 104, W.tangent_pair(ISLES[26][0])[1]),
     "far": look(eye(3.6, 880, -420), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Village", "membrane": "Shoal", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -203,7 +203,7 @@ SHOTS = {
     "spring": eye(X * 560 + Z * 560 - UP * 560, -UP * 480 - X * 60 - Z * 60, UP, 112),
     "back": eye(-X * 560 - Z * 560 + UP * 330, X * 300 + Z * 300 - UP * 60, UP, 116),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Ring", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Masks", "membrane": "Honeycomb", "cytoplasm": ("Ring", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

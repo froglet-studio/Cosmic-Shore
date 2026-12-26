@@ -61,6 +61,18 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Lamp": "the lens out of a lighthouse, going round",
+    "Village": "houses, steeples and lanes, right round the ball",
+    "Waterwheel": "a waterwheel turning between its trestles",
+    "Flotilla": "three fleets sailing past each other",
+    "Feast": "six places laid, a glass at every corner",
+    "Icebloom": "snow crystals edge to edge, no two alike",
+    "Ziggurat": "six step pyramids back to back",
+    "Vault": "the ribs and rose windows of a round church",
+    "Railway": "three round railways with a train on each",
+    "Balloons": "hot air balloons, all let go at once",
+    "Pomegranate": "a pomegranate torn open on its seeds",
+    "Masks": "six faces in six moods",
     "Pendulums": "rows of pendulums, each a little faster than the last",
     "Weathercocks": "weathercocks swinging to one wind",
     "Sunflowers": "sunflowers turning to a sun that goes round them",

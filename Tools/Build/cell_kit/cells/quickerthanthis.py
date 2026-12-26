@@ -266,7 +266,7 @@ SHOTS = {
     "rim": look(at(1.16, FROM + 1.2, 760), at(0.72, FROM + 1.7, 730), 102, UP),
     "witness": look(at(1.62, FROM + 0.12, 730), at(0.92, FROM, 760), 96, at(1.5, FROM, 1)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Ash", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Balloons", "membrane": "Strata", "cytoplasm": ("Ash", "clumps"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

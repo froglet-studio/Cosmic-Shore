@@ -369,7 +369,7 @@ SHOTS = {
     "crates": look(-UP * 800 + S1 * 330 + S2 * 260, -UP * 540, 104, -UP),
     "far": look(-S1 * 820 - UP * 420 - S2 * 600, UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Ring", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Railway", "membrane": "Beads", "cytoplasm": ("Ring", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

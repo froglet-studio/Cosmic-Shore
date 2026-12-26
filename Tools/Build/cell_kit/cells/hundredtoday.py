@@ -184,7 +184,7 @@ SHOTS = {
     "again": look(CANDLES[AGAIN] * 770 + W.tangent_pair(CANDLES[AGAIN])[0] * 230, CANDLES[AGAIN] * 640, 86, Y),
     "guests": look(X * 560 + Y * 90 + Z * 20, X * 900 + Y * 180, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Dust", "layers"), "sky": "Coal"}
+PARTS = {"nucleus": "Balloons", "membrane": "Score", "cytoplasm": ("Dust", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

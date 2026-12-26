@@ -251,7 +251,7 @@ SHOTS = {
     "boot": look(END(4) + way(4)[2] * 260 + way(4)[1] * 160, END(4), 86, way(4)[0]),
     "hat": look(END(8) + way(8)[2] * 300 - way(8)[1] * 130, END(8) - way(8)[0] * 90, 88, way(8)[0]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Balloons", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Willow", "element": "Space", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

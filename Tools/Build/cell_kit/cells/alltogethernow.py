@@ -360,7 +360,7 @@ SHOTS = {
     "lunch": look(W.unit(UP * 0.35 + S1 * math.cos(2.05) + S2 * math.sin(2.05)) * 640, W.unit(UP * 0.8 + S1 * math.cos(2.8) + S2 * math.sin(2.8)) * 540, 104, UP),
     "far": look(-S1 * 800 + UP * 120 - S2 * 760, UP * 90, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Weathercocks", "cytoplasm": ("Splinter", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Village", "membrane": "Weathercocks", "cytoplasm": ("Splinter", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

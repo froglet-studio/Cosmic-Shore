@@ -259,7 +259,7 @@ SHOTS = {
     "light": look(HOLES[25] * 560 + W.tangent_pair(HOLES[25])[0] * 40, HOLES[25] * 740, 112, W.tangent_pair(HOLES[25])[0]),
     "church": look(HOLES[6] * 1010 + W.tangent_pair(HOLES[6])[0] * 260, HOLES[6] * 820, 98, HOLES[6]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Village", "membrane": "Kelp", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

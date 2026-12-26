@@ -305,7 +305,7 @@ SHOTS = {
     "thunder": look(eye(2.95, 560, -230), eye(2.5, 640, -270), 98, Y),
     "curtain": look(eye(4.6, 620, -100), eye(5.5, 950, -60), 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Grain", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Vault", "membrane": "Strata", "cytoplasm": ("Grain", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -97,7 +97,7 @@ SHOTS = {
     "between": {"pos": (D0 * 860 + X0 * 215 - Y0 * 120).tolist(), "target": (D0 * 590 + Y0 * 40).tolist(), "fov": 96},
     "under": {"pos": (D0 * 470 + X0 * 460).tolist(), "target": (D0 * 620).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Butterfly", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Veins", "cytoplasm": ("Butterfly", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Clover", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

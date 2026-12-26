@@ -221,7 +221,7 @@ SHOTS = {
     "china": look(X * 860 + Y * 420, Y * 60, 84, Y),
     "trail": look(at(0.05, -200, 420)[0], at(0.75, 40, 0)[0], 90, at(0.4, 0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Spore", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Feast", "membrane": "Labyrinths", "cytoplasm": ("Spore", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

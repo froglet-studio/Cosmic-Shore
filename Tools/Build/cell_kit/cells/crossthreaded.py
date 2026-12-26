@@ -145,7 +145,7 @@ SHOTS = {
     "pipes": eye([820, 330, -620], [260, 120, 60], 104),
     "above": eye([-420, 1000, -330], [0, 200, 40], 106),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Snowflake", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Stitches", "cytoplasm": ("Snowflake", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

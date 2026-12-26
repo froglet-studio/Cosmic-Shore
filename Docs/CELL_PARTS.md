@@ -78,13 +78,29 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Auger | a water screw climbing in a cage of staves | drills, taps, corkscrews, wells |
 | MusicBox | a pinned drum and its steel comb | music, instruments, songs |
 | Moire | two balls of slanted wire, turning opposite ways: a third pattern moves where they cross | nets, cages, magnets, weaving |
+| Lamp | the lens out of a lighthouse, four bull's-eyes going round | lights, lamps, beacons, ships at night |
+| Village | houses, steeples and lanes, right round the ball | towns, streets, islands, moving house |
+| Waterwheel | a waterwheel turning between its trestles | mills, rivers, fountains, washing |
+| Flotilla | three fleets sailing past each other | boats, harbours, regattas |
+| Feast | six places laid, a glass at every corner | kitchens, picnics, anything to eat |
+| Icebloom | snow crystals edge to edge, no two alike | winter, glaciers, frost |
+| Ziggurat | six step pyramids back to back | deserts, monuments, old cities |
+| Vault | the ribs and rose windows of a round church | churches, theatres, halls |
+| Railway | three round railways, a train on each | trains, roads, belts, pipes |
+| Balloons | hot air balloons, all let go at once | parties, fairs, things that float |
+| Pomegranate | a pomegranate torn open on its seeds | fruit, pods, cones, vegetables |
+| Masks | six faces in six moods | people, jokes, being looked at |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
 glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
 600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
 
-**Eighteen of them move**: the last ten above, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**A thing with a name beats a pattern.** A village, a laid table, a church's ribs are known at a glance and belong to one kind of cell; a lattice belongs to all of
+them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
+its ribs, or as many small copies standing out from the middle.
+
+**Twenty-two of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
@@ -319,7 +335,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (`parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/places.py` for a place or a made thing, `parts/working.py` when it moves), `parts/walls.py` (`parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

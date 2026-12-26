@@ -183,7 +183,7 @@ SHOTS = {
     "runner": eye(_e * 1110 + _g * 260 - UP * 200, [0, -110, 0], 106),
     "gap": eye(ring(1.2)[0] * 900 - UP * 330, [0, 60, 0], 110),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Brollies", "cytoplasm": ("Butterfly", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Brollies", "cytoplasm": ("Butterfly", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

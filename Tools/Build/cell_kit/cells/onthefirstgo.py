@@ -357,7 +357,7 @@ SHOTS = {
     "stern": look(lie(-LONG - 170, 110, -230), lie(-LONG + 90, 90, 0), 106, Y),
     "far": look(eye(3.9, 980, 480), Y * 330, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cranes", "cytoplasm": ("Petal", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Cranes", "cytoplasm": ("Petal", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
