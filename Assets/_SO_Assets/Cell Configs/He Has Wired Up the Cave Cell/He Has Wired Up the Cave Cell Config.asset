@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Wired Up the Cave Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Wired Up the Cave
+  Description: His little boy bumped his head. It went bong. The little boy cried, and his father stood there with his mouth open, and then he went away and did some sums. It took him three years. He went all over the cave with a small hammer, and he hit everything, and he wrote down what it said. He wanted thirty-seven that were in tune. He found two. So he took a file to the other ones. Then he put a rubber hammer beside each, and he ran a wire from the hammer all the way back to here, and he sat down. When he plays it, it does not come from anywhere. It comes out of the dark, very soft, from right over there, and then from behind you. The core is the note. They play it at weddings. People do not know where to look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d574642220639e36888743a7ce0b0003, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6a8e053dde276c761cd8da9f42be807, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15700
+    RestlessExit: 15500
+    FrenzyEnter: 28200
+    FrenzyExit: 27600
+    RestlessEnterVolume: 150011200
+    RestlessExitVolume: 150008000
+    FrenzyEnterVolume: 150148600
+    FrenzyExitVolume: 150139000

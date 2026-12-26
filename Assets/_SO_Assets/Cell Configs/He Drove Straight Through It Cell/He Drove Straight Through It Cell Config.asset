@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Drove Straight Through It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Drove Straight Through It
+  Description: There is a machine with teeth on the front. It is as big as a bus, and it goes through the salt in the dark, and he sits on it and eats a sandwich. He is after the red. It is good for turnips. He was looking out for the red, and he had gone about half a mile, and he stopped to change a tooth. He got down, and he turned round, and he put his lamp up. It was all over the walls. It had gone round, and round again, and folded up on itself and come out of its own middle, orange and white and purple, for the whole of the way that he had come. It was a sea once. It had lain flat, one summer on top of another. Then something had leaned on it, ever so slowly, for longer than there have been fish. He did not say much when he got home. He said that they had got the wallpaper in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 62cf1659c58a4ef934ca78c365b49823, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5ca9395ba911828053c6e559f2f5d9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13200
+    RestlessExit: 13000
+    FrenzyEnter: 27800
+    FrenzyExit: 27200
+    RestlessEnterVolume: 121442200
+    RestlessExitVolume: 121439000
+    FrenzyEnterVolume: 121495600
+    FrenzyExitVolume: 121486000

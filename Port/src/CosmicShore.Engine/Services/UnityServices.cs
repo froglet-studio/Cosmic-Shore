@@ -93,6 +93,7 @@ namespace CosmicShore.Engine.Services
         public const int TransportError = 1;
         public const int Timeout = 2;
         public const int ServiceUnavailable = 3;
+        public const int TooManyRequests = 50;
     }
 }
 

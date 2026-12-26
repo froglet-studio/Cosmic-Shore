@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Shower Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Shower
+  Description: It came on ever so suddenly. And the mouse ran for it, and there was already a frog. And the frog said, there is plenty of room, although he did not move. And then there was the snail, who had in fact brought his own, and everybody thought that but nobody said it. And they are all looking at the rain. And one of them says, it is only a shower. And one of them says, the garden needs it. And then there is quite a long time. And then there was a sort of a plop, and a plop, and a plop, and it was the toad. And he is a good deal bigger than was mentioned. And he said, budge up. And now the mouse is standing on one leg, and there is a drip that goes exactly down the back of the frog. And nobody can go first now, because it would look rude. Fly in out of the wet, round the light, up into the gills, and out down a drip. It has stopped, you know. It stopped ages ago.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2740fc993398646e541959932cba1a53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e04c82b5bf619fff9c31cb5d88ff7d6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 51381200
+    RestlessExitVolume: 51378000
+    FrenzyEnterVolume: 51427600
+    FrenzyExitVolume: 51418000
