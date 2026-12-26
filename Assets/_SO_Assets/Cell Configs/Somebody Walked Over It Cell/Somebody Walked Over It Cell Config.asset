@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Walked Over It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Walked Over It
+  Description: It was a door, or a note in a song, or somebody has just walked over the place where you will be buried. Nobody knows. But every hair on your arm has stood up. The core is the root of one of them. There is a tiny muscle tied to the side of it, and it has pulled, and up came the hair, and up came the skin round it in a little hill. All the others have done the same. It was meant to make you look bigger, when you had fur. You have not had any for quite some time. Go up beside the hair, out over the hill, and look at them all, standing up. It is very sweet. They are trying to help.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 395627c63a83baa7034d1e1c2ef3fea4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc30a9585e84e2065123e2ba2a3da077, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 14400
+    FrenzyExit: 13800
+    RestlessEnterVolume: 30397200
+    RestlessExitVolume: 30394000
+    FrenzyEnterVolume: 30445600
+    FrenzyExitVolume: 30436000

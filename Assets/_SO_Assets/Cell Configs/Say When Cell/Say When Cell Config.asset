@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Say When Cell Config
+  m_EditorClassIdentifier:
+  CellName: Say When
+  Description: A person you have never met is standing very close to you with something the size of a table leg. They have asked if you would like some. You have said yes. Now it is up to you to stop them. The core is a peppercorn. There are two hundred others above it, all leaning, and below it there is an iron cone with teeth going one way inside an iron ring with teeth going the other. Go down with it, round between the teeth, and out at the bottom as dust. You could say when at any time. You are waiting for a polite moment. There has not been one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 430bbf14b4499d42ad340636225c3939, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9d58b521dd447d1da09246c5f6a29ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 38132200
+    RestlessExitVolume: 38129000
+    FrenzyEnterVolume: 38178600
+    FrenzyExitVolume: 38169000
