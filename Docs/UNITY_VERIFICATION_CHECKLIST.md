@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Get Low**: Fly in at the small end, keep low inside the wave, and come out through the spray.
+2. **That Is Just His Hat**: Fly low round the rims and look down into the middles.
+3. **I Can Do a Bigger One**: Fly between the faces and the bubbles, and through the one that has a hole.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either". Never run in Unity. Toy Box, Cell Selector.

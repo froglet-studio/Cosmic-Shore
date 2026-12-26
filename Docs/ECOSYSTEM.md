@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One** (2026-12-25), three cells:
+
+- **Everybody Get Low**: One wave goes twice round the core, no higher than a sofa where it starts and a hundred metres round where it ends, and it curls right over so there is a long room inside it. Eleven surfers are in there, and the last few have fallen off.
+- **That Is Just His Hat**: Quicksand. In ten places the ground goes slowly round and down, and something is sinking in the middle of each: a grand piano, a knight, a bus stop with somebody still waiting, a car, a clock, and in one of them just a hat.
+- **I Can Do a Bigger One**: Nine big faces in a ring are blowing bubble gum, one bubble has gone off all over a fringe, and one has another bubble inside it. The core is the biggest bubble, and the girl who is blowing it is underneath.
+
 **It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either** (2026-12-25), three cells:
 
 - **It Was Only a Small Shout**: There was a winter's worth of snow on top of the core until somebody at the bottom shouted hello. Now it has cracked right round in great blocks, and one rolling front is coming down on every side at once with nine skiers in front of it.
