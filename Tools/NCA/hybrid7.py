@@ -165,6 +165,8 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
         rollbacks = st.get("rollbacks", 0)
         if os.path.isfile(os.path.join(out_dir, "opt.pt")):
             opt.load_state_dict(torch.load(os.path.join(out_dir, "opt.pt")))
+            for g in opt.param_groups:     # the saved lr already carries the drop; replaying the schedule would drop it twice
+                g["lr"] = g["initial_lr"] = cfg.lr
         for _ in range(start):
             sched.step()
         log = list(np.load(os.path.join(out_dir, "loss.npy")))[:start + 1]
