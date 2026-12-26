@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Had the Plug Last Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Had the Plug Last
+  Description: There was a gurgle. That was about lunchtime. And Mrs Tarrant said, is that us. And it was a very slow turn to begin with, it was rather nice, you got a bit of sun and then you got a bit of shade. And then people started to go past that you had said goodbye to. And then the pond went. And the thing is that there is a plug. There it is. It is on the chain, on the side, where it always is, and all it wants is for one person to reach over and put it in, and every single person in this wood thought that somebody else had done it. The bottom field is in the pipes by now. You can hear it. You can hear the sheep. Fly in over the edge, round the light, down and round and down and round with your feet up, and out where it all comes out. Hold your nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e03f77c5da66a36f2f4e0a04a500595b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00254717d567989a9c2d12fba5580d42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 29146200
+    RestlessExitVolume: 29143000
+    FrenzyEnterVolume: 29192600
+    FrenzyExitVolume: 29183000
