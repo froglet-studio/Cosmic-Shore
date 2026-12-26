@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Next Bend Is on Thursday**: Fly along beside the trailers from the back to the front, then go on down the road to the cloud of dust that is somebody coming.
+2. **It Has Only Ever Been to the Other Side**: Dive between the waves and follow the chain along the bottom, then up out of the water beside the ferry and on to the road.
+3. **It Has Been Told to Move Back a Bit**: Come in from the sea over the cliff, go along the rails between the chairs, then climb round the tower to the top.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt". Never run in Unity. Toy Box, Cell Selector.

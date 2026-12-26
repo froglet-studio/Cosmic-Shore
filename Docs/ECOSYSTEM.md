@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit** (2026-12-25), three cells:
+
+- **The Next Bend Is on Thursday**: A red desert with one road going right round it, and one lorry with four trailers on the road. There are flat-topped mountains, wind pumps, kangaroos, and a pub with nothing on either side of it.
+- **It Has Only Ever Been to the Other Side**: A wide river with a ferry in the middle of it that pulls itself across on a chain. You can see right down between the waves to the bottom, where the chain lies, and there are fish going past it.
+- **It Has Been Told to Move Back a Bit**: A striped lighthouse standing on beams and rollers on a long piece of railway, being pushed away from the edge of a cliff by five men, while people watch from chairs. There is a round pond where it used to be.
+
 **Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt** (2026-12-25), three cells:
 
 - **Hello, Is Anybody There**: A radio dish as wide as a valley, held up on posts over a green country of hills like eggs. Three towers stand round it with a cabin hung between them on wires, and two people are walking about on it in shoes like dinner plates.
