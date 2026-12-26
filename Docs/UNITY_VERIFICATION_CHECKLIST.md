@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Do Not Eat It, Nearly All Legs and Worth a Nibble (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Do Not Eat It**: join the line of ants and fly along the road under the leaves, down to the garden.
+2. **Nearly All Legs**: fly in and out of the legs and count them. Can you see the purple line inside each one?
+3. **Worth a Nibble**: fly in under her chin and between her flippers. Does it read as a manatee?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was the Bubble That Did It, Never Needed a Jaw and With Her Own Bill (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -14680,6 +14680,14 @@ And three of animals with one very good tool:
 
 They ask for a creature that throws a bubble which bursts a moment later and pushes everything away, for one that fastens on to something bigger and rides along, and for one that joins two living plants with a thread.
 
+And three about what animals do with their dinner:
+
+- **They Do Not Eat It**: leafcutter ants on the road home, round and round the core, each with a piece of leaf held up like a sail, down to the mushroom garden at the bottom.
+- **Nearly All Legs**: a sea spider with the core for a body. It has no room for a stomach, so it keeps that in its legs, and you can see it there.
+- **Worth a Nibble**: a manatee holding the core in her flippers and trying it with her lips, with her calf above.
+
+They ask for creatures that cut one plant to feed another, for one that is nearly all limb and can lose any of them and go on, and for one that takes hold of a new thing and feels it all over before deciding.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
