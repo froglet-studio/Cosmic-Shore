@@ -49,9 +49,9 @@ for k, a in enumerate(K.angles(N)):
     limbs += [crown, bill, lamp, side, lead, hem]
     membranes.append(K.web(lead, hem, 6))
     rods = []          # the fan: four rods a side, spread wide
-    for j, b in enumerate((0.10, 0.34, 0.58, 0.82)):
-        L = 25.0 - 1.2 * j
-        rods.append(rib(f"Rod{k}_{j}", "Core", [P(0.3 + 0.3 * j, -LONG + 0.6 + 0.4 * j), P(0.4 + 0.5 * L * math.sin(b), -LONG - 0.5 * L * math.cos(b)), P(0.4 + L * math.sin(b), -LONG - L * math.cos(b))], (0.9, 1.0), 2.2, sway=SWING))
+    for j, b in enumerate((0.05, 0.16, 0.27, 0.38)):
+        L = 26.0 - 1.8 * j
+        rods.append(rib(f"Rod{k}_{j}", "Core", [P(0.3 + 0.32 * j, -LONG + 0.6 + 0.4 * j), P(0.4 + 0.5 * j + 0.5 * L * math.sin(b), -LONG - 0.5 * L * math.cos(b)), P(0.4 + 0.5 * j + L * math.sin(b), -LONG - L * math.cos(b))], (0.9, 1.0), 2.2, sway=SWING))
     limbs += rods
     membranes += [K.web(rods[j], rods[j + 1], 3) for j in range(3)]
     for n, f0 in enumerate((0.80, 0.90)):          # the dark band along the end

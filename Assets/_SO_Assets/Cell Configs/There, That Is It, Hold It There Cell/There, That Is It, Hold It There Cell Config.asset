@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There, That Is It, Hold It There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There, That Is It, Hold It There
+  Description: Somebody has got their sleeves rolled up and somebody else is turning. It goes under a bit at a time, all the way round, and nobody says anything, because you have to watch. The core is in the middle of the tube. It is very quiet in here. There are old patches on it from other summers, and some of those are yours. Nothing. Nothing. A bit more. And there it is, one thin line of bubbles, as straight as a string, coming out of a place where you can see nothing at all. Fly up it. Put your finger on it. No, there. That is it, hold it there, do not let go, where is the chalk. Nobody has got the chalk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7ab86013b442de98b49aec704b355b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35fb03a7eb807b25ec3fb0c7144a75ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 32420200
+    RestlessExitVolume: 32417000
+    FrenzyEnterVolume: 32467600
+    FrenzyExitVolume: 32458000
