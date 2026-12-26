@@ -2751,6 +2751,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b7edd43c35c62a744cb601eca81af8dd, type: 2}
     - {fileID: 11400000, guid: c2e2e07314bb8e0051833aeb2e0acaef, type: 2}
     - {fileID: 11400000, guid: 2433ab5137313575c78c6d9599511cfa, type: 2}
+  - Name: Triturus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3949b2f3a28fd22aeb84f0621e9cc483, type: 2}
+    - {fileID: 11400000, guid: 2d96518eef0b059e6f210af1185ad049, type: 2}
+    - {fileID: 11400000, guid: 1ca285949be55fe8ea318a5cc9ddf562, type: 2}
+    - {fileID: 11400000, guid: c72d5128fe91a4ec61fa990654f25b0d, type: 2}
+  - Name: Calopteryx
+    ElementConfigs:
+    - {fileID: 11400000, guid: e019a84da7fffe51cfa5c079cf919588, type: 2}
+    - {fileID: 11400000, guid: 9f8ce090198e907e51f2633020137a72, type: 2}
+    - {fileID: 11400000, guid: 3da60e170493d1ff390e9831bc959ee5, type: 2}
+    - {fileID: 11400000, guid: 54d26cff56716a8a316ac5cfcf67c0ec, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4757,6 +4769,10 @@ MonoBehaviour:
     Description: "a robber fly: two great round eyes, a stiff beak, a furry ringed body and one pair of narrow wings"
   - Species: Chelodina
     Description: "a snake-necked turtle: a neat oval shell laid out in plates, a bare neck as long as the shell, a small flat face and four clawed feet"
+  - Species: Triturus
+    Description: "a great crested newt: a tall ragged crest, a gap at the hips, a deep blade of a tail, and four thin legs with long fingers"
+  - Species: Calopteryx
+    Description: "a damselfly: an eye at each end of a short bar, four narrow wings on stalks with a dark band, and a body like a pin"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

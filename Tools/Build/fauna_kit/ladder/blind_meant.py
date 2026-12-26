@@ -236,6 +236,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "laphria": ("robber fly", "robberfly", "asilid"),
  "anhinga": ("anhinga", "darter", "snakebird", "snake-bird"),
  "chelodina": ("snake-necked turtle", "snake necked turtle", "long-necked turtle", "long necked turtle", "chelodina"),
+ "triturus": ("newt", "triturus"),
+ "calopteryx": ("damselfly", "demoiselle", "calopteryx"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
