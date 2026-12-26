@@ -3027,6 +3027,31 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 45. **Kangaroo, Ostrich, Earwig, Weevil, Longhorn, Silverfish**: ride each. Do both of the kangaroo's hind feet push together, do the ostrich's plumes lift with its stride, do the earwig's pincers open and close without crossing, and can you still see the longhorn's feelers from a hundred units?
 46. **StickInsect, MoleCricket, Polliwog** (a tadpole), **Backswimmer, Scutiger** (a house centipede): ride each. Does the wave run up the Scutiger's limbs without them crossing, do the Backswimmer's oars pull and then rest, and does the Polliwog's head hold still while its tail works?
 48. **Siskin, Wasp** (a mud dauber), **Trapdoor** (a trapdoor spider), **DesertLocust**: ride each. Does the wasp's pod dip on its thin waist without parting from it, do the locust's fans beat a little after its vanes, and is it clear in the Spawn Matrix that DesertLocust and Locust are two different fauna?
+49. **Duskbat** (a long-eared bat, redrawn from the old sketch), **Solifuge** (a camel spider), **Chelifer** (a pseudoscorpion): ride each in all four elements. Do the bat's ears move on their own while the wings beat, do the Solifuge's two jaws work by turns, and do the Chelifer's pincers read as pincers from a hundred units?
+50. **Flounder, Sturgeon, Triops** (a tadpole shrimp): ride each in all four elements. Does a wave run down the Flounder's frill while its body stays still, do the Sturgeon's plates stay on its flank as it bends, and do the Triops's two threads trail without crossing the sting?
+51. **Guitarfish, Cockroach, Tarsier**: ride each in all four elements. Does the Guitarfish swim with its tail while the disc stays still, do the Cockroach's long feelers sweep without crossing its limbs, and do the Tarsier's two lamps read as eyes from 200 units?
+52. **Archaeopteryx, Diplocaulus, Dobsonfly**: ride each in all four elements. Do the Archaeopteryx's feathers stay in a fan as the wing beats, does the Diplocaulus's crescent stay stiff while the body bends, and do the Dobsonfly's four wings beat out of step without tearing through the body?
+53. **Kestrel, Lemur, Salamander** (redrawn in part, same prism counts): is the Kestrel's tail a narrow falcon's tail, does the Lemur's tail bend as one line with bands, and is the Salamander's broad front skinned over and joined to its shoulders?
+54. **Opabinia, Hallucigenia, Marrella** (Cambrian sea animals): ride each in all four elements. Does a wave run along the Opabinia's lobes, do the Hallucigenia's spines stay stiff while its limbs step, and does the Marrella's fringe beat inside horns that hold still?
+55. **Goose, Cordylus** (an armadillo girdled lizard): ride each in all four elements. Does the Goose beat from the shoulder while its neck stays still, do the wingtip feathers stay joined to the wing, and do the Cordylus's rows of tiles follow its body as it bends without crossing?
+56. **Gharial, Catfish, Kabuto** (a Japanese rhinoceros beetle): ride each in all four elements. Does the Gharial's tail do the swimming while its snout stays straight, do the Catfish's whiskers feel about without crossing its face, and does the Kabuto walk with three limbs down at a time?
+57. **Lyrebird, Stegosaur, Dungbeetle** (a dung beetle with its ball): ride each in all four elements. Does the Lyrebird's tail follow late without its two curls crossing, do the Stegosaur's four spikes stay spread as the tail swings, and does the Dungbeetle's ball stay round and joined to its hind legs?
+58. **Ichthyosaur, Wobbegong, Waterscorpion**: ride each in all four elements. Does the Ichthyosaur swim with its tail while its front stays stiff, do the Wobbegong's tassels drift without crossing its face, and do the Waterscorpion's knives open and shut without passing through its face?
+59. **Mosasaur, Cephalaspis, Gulper**: ride each in all four elements. Does the Mosasaur's tail do the swimming while its jaws ride steady, does the Cephalaspis's shield stay stiff while its back half swings, and does the Gulper's crystal sit clear inside the open jaws?
+60. **Orthocone, Cowfish, Shieldbug**: ride each in all four elements. Does the Orthocone's shell stay straight while its arms move one by one, does the Cowfish's box stay stiff between a whirring pair of fins and a sculling tail, and do the Shieldbug's six legs step in threes?
+61. **SeaAngel, Microraptor, SlipperLobster**: ride each in all four elements. Do the SeaAngel's bands stay inside its flaps through a whole stroke, do the Microraptor's front and back pairs beat a little apart without crossing, and does the SlipperLobster's back curl as one piece with its fan?
+62. **Tully, Paddlefish, Remora**: ride each in all four elements. Does the Tully's claw stay on the end of its trunk while the trunk bends, does the Paddlefish's paddle stay in line with its body, and can you see the slats of the Remora's sucker through its body from both sides?
+63. **StalkEyedFly, ViolinBeetle, Bocydium**: ride each in all four elements. Do the fly's stalks stay level while its wings blur, do the beetle's wide edges stay in one flat sheet, and do the Bocydium's globes keep clear of its wings?
+64. **Spoonwing, MoonMoth, Nightjar**: ride each and turn hard. Do the ribbons, tails and flags follow a beat behind without passing through the body, and do the bars stay inside the spoons and flags?
+65. **HornWeaver, Walliserops, Gurnard**: ride each in all four elements. Do the spider's horns stay rigid on its shield, does the trilobite's fork hold steady while its ribs ripple, and do the Gurnard's fans ripple as one sheet with the edge staying joined to the rays?
+66. **Pipa** (a Surinam toad), **Harlequin** (a long-armed beetle), **VampireSquid**: ride each in all four elements. Do the Pipa's fourteen pits stay in its back as it kicks, do the Harlequin's long arms reach without passing through its feelers, and does the VampireSquid's cloak open and close as one sheet?
+67. **Fulgora** (a peanut-headed lanternfly), **Quetzal**, **Cassida** (a tortoise beetle): ride each in all four elements. Do the Fulgora's eyes stay in the middle of its back wings, does the wave run down both of the Quetzal's plumes without their edges coming apart, and does the Cassida's rim look clear while its toes patter?
+68. **Colugo** (a gliding kite of skin), **Matamata** (a leaf-like turtle), **Snakefly**: ride each in all four elements. Does the Colugo's sheet stay in one piece at its four corners while it ripples, do the Matamata's flaps drift without crossing its shell, and does the Snakefly's neck stay straight while its wings beat?
+69. **Lacewing** (wings redrawn as an open net): ride it in all four elements. Do the zigzag veins stay between the edges of each wing as it beats?
+70. **CombJelly** (a sea gooseberry): ride it in all four elements. Do its combs stay on the egg, and do its two long lines stream behind without crossing?
+71. **SpiderCrab, Ichneumon, FlyingFrog, GiraffeWeevil**: ride each in all four elements. Do the crab's ten limbs stay apart as they step? Does the wasp's long drill trail straight behind, with the sting at its very end? Do the frog's four webbed feet stay open? Does the weevil's box follow its neck without a gap?
+72. **BigfinSquid, BlanketOctopus, VampireSquid**: ride each in all four elements. Do the bigfin's ten threads stay apart as it turns? Do both cloaks ripple as one sheet, with no split down the middle? (The vampire squid's cloak was split until this change.)
+73. **SpinyLobster, YetiCrab, Echidna, OrchidMantis**: ride each in all four elements. Do the lobster's whips stay clear of its fan? Does the hair on the crab's arms follow the arm and not come loose? Do the echidna's spines read as spines and not as extra limbs? Do the mantis's four petals keep off its body as they rock?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -35669,6 +35694,105 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Three forests, What Are You Looking At to There Was Only One on Monday (2026-12-26, `claude/forest-cells-91`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeyorchid,spiralaloe,waterhyacinth}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] What Are You Looking At: in under the brows, round the nose, and out past the tails.
+- [ ] Some of Them Go the Other Way: in along an arm, round and round, down to the core.
+- [ ] There Was Only One on Monday: over the leaves, between the balloons, round the core, and down through the roots.
+
+## 🔴 Three forests, Is It Real to Better When Nobody Fusses (2026-12-26, `claude/forest-cells-90`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{anthurium,pistachio,hoya}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Is It Real: down the spike, round the core in its dish, and out over the point.
+- [ ] Every Bowl Has One: in at the smile, round the core, and out by the hinge.
+- [ ] Better When Nobody Fusses: in between the stars, round the core, and out again.
+
+## 🔴 Three forests, Behind the Paper Bags to On Everything Since October (2026-12-26, `claude/forest-cells-89`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sproutingpotato,kangaroopaw,cinnamon}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Behind the Paper Bags: in where the peel has come away, round the core, and up along the longest shoot.
+- [ ] How Do You Do: in between the fingers, round the core, and down the wrist.
+- [ ] On Everything Since October: in at the loose edge, round twice to the core, and straight out through the end.
+
+## 🔴 Three forests, Good for Tall Glasses to Do Not Park Here (2026-12-26, `claude/forest-cells-88`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bottlebrush,hornedmelon,sausagetree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Good for Tall Glasses: in where the birds have parted the bristles, round the core, and out at the leafy end.
+- [ ] Nobody Has Ever Bought Two: in over the cut edge, between the sacs, and round the core.
+- [ ] Do Not Park Here: in at the slit, round and up past the core, and out by the rope.
+
+## 🔴 Three forests, You Can Go in the Morning to Stand Well Back (2026-12-25, `claude/forest-cells-87`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{parachuteflower,laceflower,squirtingcucumber}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Can Go in the Morning: in under the roof, down the neck, round the core, and out by the window.
+- [ ] Gone by Breakfast: in through the lace, round the core, and out between two petals.
+- [ ] Stand Well Back: along the jet, in at the hole where the stalk was, and round the core.
+
+## 🔴 Three forests, That Was Not a Stone to A Hundred and Forty-Nine to Go (2026-12-25, `claude/forest-cells-86`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingstone,ghostpipe,saffron}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] That Was Not a Stone: in down the crack, round the core, and up past the daisy.
+- [ ] It Does Not Need the Light On: in up under the bell, round the core, and out between any two petals.
+- [ ] A Hundred and Forty-Nine to Go: in between two of the petals, round the core, and out along a red thread to the end.
+
+## 🔴 Three forests, It Did Warn You to Only When It Rains (2026-12-25, `claude/forest-cells-85`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bittermelon,batflower,skeletonflower}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Did Warn You: in between the three curls, past the red seeds, round the core, and out over the warts.
+- [ ] Not Until Dark: in under the wings, through the whiskers, round the core, and up between the two wings.
+- [ ] Only When It Rains: in through any petal, round the core, and out through another.
+
+## 🔴 Three forests, Ladies First to It Is Not Celery (2026-12-25, `claude/forest-cells-84`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{okra,seaholly,fennel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Ladies First: through the middle of the slices, in where the side is cut, round the core between the seeds, and out at the top.
+- [ ] Nobody Else Dressed Up: in between two points of the ruff, up over the edge, through the gaps in the thimble, and round the core.
+- [ ] It Is Not Celery: in where the coat has come open, round the core, up one of the pipes, and out through the hair.
+
+## 🔴 Three forests, Too Many Fingers to One House on the Canal (2026-12-25, `claude/forest-cells-83`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{citronhand,flamelily,tulipmania}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Too Many Fingers: in between any two fingers, round the core, across the palm, and out.
+- [ ] No Need to Call Anyone: in under the petals, between the long spokes, round the core, and up through the middle of the flames.
+- [ ] One House on the Canal: in where the petal has dropped, up the red flames, round the core, and out over the rim.
 
 ## 🔴 Three forests, Mostly Room to Look Closer (2026-12-25, `claude/forest-cells-82`, NOT RUN IN EDITOR)
 
