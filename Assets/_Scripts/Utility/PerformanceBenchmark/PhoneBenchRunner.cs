@@ -314,6 +314,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         {
             Time.timeScale = 1f;
             BenchFlags.RestoreAll();
+            GraphicsBenchSwitch.Restore();
             if (EcologyFreezeSwitch.IsFrozen) EcologyFreezeSwitch.Release();
             try
             {

@@ -2,6 +2,22 @@
   "about": "The phone bench's batch queue (Docs/perf/PHONE_BENCH.md section 4). Each item is one APK and one job; phone_bench.py runs every item whose status is 'queued', simulation first. kind 'build': a development APK of a branch (built on Gbox by androidbuild.ps1). kind 'device-bench': ProvenWinDeviceBenchBuilder's shader A/B APK from proven-win spec files (past and new shader wins in one batch).",
   "items": [
     {
+      "id": "fold8-baseline-1226",
+      "kind": "build",
+      "branch": "claude/project-thread-9ee1rx",
+      "job": "Tools/Perf/phone_bench/fold8_default.json",
+      "status": "queued",
+      "note": "the baseline on bleeding-edge of 2026-12-26 (TrailDiagnostics fix ef21b4190d in): S2/SkimRace/S5/Switchback"
+    },
+    {
+      "id": "fold8-gpu-settings",
+      "kind": "build",
+      "branch": "claude/project-thread-9ee1rx",
+      "job": "Tools/Perf/phone_bench/fold8_gpu_settings.json",
+      "status": "queued",
+      "note": "Action 2 of the 2026-12-24 sweep: S2 GPU ms as shipped, at render scale 70%, on the Medium preset (baked sky), with MSAA off; same APK as fold8-baseline-1226"
+    },
+    {
       "id": "fold8-rebaseline",
       "kind": "build",
       "branch": "claude/phone-bench-rebaseline",

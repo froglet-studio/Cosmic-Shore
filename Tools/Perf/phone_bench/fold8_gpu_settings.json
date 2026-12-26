@@ -1,0 +1,39 @@
+{
+  "name": "fold8-gpu-settings",
+  "step": 0,
+  "timeScale": 1.0,
+  "timeoutSeconds": 2100,
+  "budget": {
+    "targetFps": 60,
+    "p95FrameMs": 20.0
+  },
+  "steps": [
+    {
+      "kind": "menu",
+      "label": "S2",
+      "settleSeconds": 510,
+      "captureSeconds": 15,
+      "freeze": true,
+      "ab": [
+        {
+          "a": "gfxbench scale70",
+          "b": "gfxbench shipped",
+          "seconds": 20,
+          "rounds": 4
+        },
+        {
+          "a": "gfxbench medium",
+          "b": "gfxbench shipped",
+          "seconds": 20,
+          "rounds": 4
+        },
+        {
+          "a": "gfxbench msaa-off",
+          "b": "gfxbench shipped",
+          "seconds": 20,
+          "rounds": 4
+        }
+      ]
+    }
+  ]
+}

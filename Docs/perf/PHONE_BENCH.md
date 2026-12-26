@@ -51,6 +51,17 @@ accepted once, no PIN on the lock screen while benching (or unlock it before plu
 Liberation, Switchback I2; budget p95 frame <= 20 ms against a 60 fps target. Edit the job or add items to the queue;
 never ask a person to play a scenario for a number.
 
+`Tools/Perf/phone_bench/fold8_gpu_settings.json` reads the four GPU settings of the 2026-12-24 sweep (its Action 2) in
+one grown S2 world: as shipped, render scale 70%, the Medium preset (baked sky) and MSAA off, each an A/B against
+`gfxbench shipped`. `gfxbench` (`GraphicsBenchSwitch`) never saves, so the phone keeps its own settings. The report's
+"each arm by itself" table gives each setting's GPU ms with the screen size, render scale and AA it was drawn with.
+
+**Which code runs.** Each item names its own `branch` for the APK, but the QUEUE is `queue.json` of the checkout
+`phone_bench.py` runs from (the build worktree), and the simulation runs whatever that worktree has checked out.
+`androidbuild.ps1` moves that worktree to the item's branch at every build. So a queue change on a branch is seen only
+once the worktree is on that branch; put a new item id beside a new build, because state is kept by id and an APK is
+reused by branch name.
+
 ## 5. Before the Fold 8
 
 The only phone data is Yash's Galaxy M36 (Mali-G68, Vulkan, 2340x1080, Quality Medium), one session on 2026-11-02

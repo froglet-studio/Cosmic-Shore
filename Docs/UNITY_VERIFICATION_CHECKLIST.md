@@ -868,6 +868,18 @@ back at a scene exit (B53) is dropped without an error. `ProtocolVersion` 43 -> 
 4. An AI-flown guest hull (hand the hull to the AI on the guest) fires its abilities on every peer as before.
 
 ---
+### 🔴 Phone bench GPU settings job (`claude/project-thread-9ee1rx`, 2026-12-26, Garrett) — REFCOMPILE ONLY, NOT RUN IN UNITY OR ON A PHONE
+
+`gfxbench scale70 | medium | msaa-off | shipped` (`GraphicsBenchSwitch`, dev builds) and the queue item
+`fold8-gpu-settings` (`Tools/Perf/phone_bench/fold8_gpu_settings.json`).
+
+**Needs Gbox, then the phone (no play testing):**
+1. The simulation of `fold8-gpu-settings` ends `ok` with three A/Bs, and "each arm by itself" names a different render
+   scale, preset or AA for each change.
+2. After `gfxbench medium` then `gfxbench shipped`, the procedural sky and the saved quality level are back, and the
+   settings panel still shows the saved values.
+3. `GraphicsBenchSwitchTests` pass.
+
 ### 🔴 Unattended phone bench + spindle LOD switch (`claude/spindle-lod-phone-ab`, 2026-12-10, Garrett) — REFCOMPILE CLEAN FOR THE CHANGED FILES, THE FIRST COMMIT BUILT INTO AN ANDROID DEV APK, THE RUNNER NOT YET RUN
 
 `PhoneBenchRunner` (dev builds) runs one step of a pushed job unattended and quits; `PhoneBenchSimLauncher` runs the

@@ -267,6 +267,15 @@ def sim_job(job_path, project, outdir):
 
 
 # ── the report: frame budget + every A/B in the batch ───────────────────────────
+def arm_level(ab, arm):
+    """One arm's own level over its recordings (a delta alone cannot say what a setting costs): its GPU and CPU ms,
+    and what its command answered (gfxbench names the screen, render scale and AA there)."""
+    recs = [r for r in ab.get("recordings") or [] if r.get("arm") == arm]
+    mean = lambda k: sum(r.get(k) or 0 for r in recs) / len(recs) if recs else None
+    return {"command": ab.get("commandA" if arm == "A" else "commandB"), "gpuMs": mean("avgGpuMs"),
+            "cpuBusyMs": mean("avgBusyCpuMs"), "answer": recs[0].get("commandResult") if recs else None}
+
+
 def summarize(outdir, budget):
     rows, abs_ = [], []
     for res_path in sorted(glob.glob(os.path.join(outdir, "phone_bench_step*.json"))):
@@ -291,7 +300,8 @@ def summarize(outdir, budget):
                              "gpuDelta": r.get("gpuDelta"), "gpuSE": r.get("gpuStdErr"),
                              "cpuBusyDelta": r.get("cpuBusyDelta"), "cpuSE": r.get("cpuBusyStdErr"),
                              "frameDelta": r.get("frameDelta"), "frameSE": r.get("frameStdErr"),
-                             "completed": r.get("completed"), "summary": r.get("summary")})
+                             "completed": r.get("completed"), "summary": r.get("summary"),
+                             "arms": [arm_level(r, "A"), arm_level(r, "B")]})
     return {"steps": rows, "ab": abs_, "allOk": all(r["ok"] for r in rows) and bool(rows),
             "budgetPass": all(r["pass"] for r in rows) and bool(rows)}
 
@@ -324,6 +334,9 @@ def write_report(item_id, sim_dir, dev_dir, budget):
                 lines.append(f"| {a['label']}: {a['a']} -> {a['b']} | {fmt(a['gpuDelta'],3)} ± {fmt(a['gpuSE'],3)} | "
                              f"{fmt(a['cpuBusyDelta'],3)} ± {fmt(a['cpuSE'],3)} | {fmt(a['frameDelta'],3)} ± {fmt(a['frameSE'],3)} | "
                              f"{a['summary'] or ('incomplete' if not a['completed'] else '')} |")
+            lines += ["", "| each arm by itself | GPU ms | CPU busy ms | drawn with |", "|---|---|---|---|"]
+            for arm in (arm for a in s["ab"] for arm in a["arms"]):
+                lines.append(f"| {arm['command']} | {fmt(arm['gpuMs'])} | {fmt(arm['cpuBusyMs'])} | {arm['answer'] or '-'} |")
         lines.append("")
     path = os.path.join(LOGS, item_id, "REPORT.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
