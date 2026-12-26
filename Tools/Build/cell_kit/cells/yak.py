@@ -16,7 +16,7 @@ KEY = "yak"
 SEED = 1059
 NAME = "Room for One More Under Here"
 DESCRIPTION = "It is blowing hard, and a yak has stood still so that something can come in under it. The hair hangs down all the way round like curtains, and on this side they are parted. Go in and round the core where it is warm. Then come out, go up the shaggy shoulder, and take the horns one at a time."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Firs", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living yak on a high pass, and the small birds that ride on it",
     "today": "shelter is a place, and it stays where it is",

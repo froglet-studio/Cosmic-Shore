@@ -15,7 +15,7 @@ KEY = "lightworks"
 SEED = 1779
 NAME = "The Light Works"
 DESCRIPTION = "You are inside a leaf, where light is made into sugar, and the core is the sugar. Drop down the gold shaft of a stack, slip out between two discs, wind up the ramp and cross the bridge to the next. The light comes from one side."
-PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Ladder", "membrane": "Germs", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the leaf, one sheet of skin folded on itself until it holds as much light as it can",
     "today": "the world lays the stacks; the plants on them grow and are eaten like any others",

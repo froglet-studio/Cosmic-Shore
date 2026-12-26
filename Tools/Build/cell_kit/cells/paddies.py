@@ -152,7 +152,7 @@ SHOTS = {
     "above": by(2, 4.0, 0.5, 430, 620, 88),
     "valley": by(4, 1.2, 0.72, 70, 720, 92),
 }
-PARTS = {"nucleus": "Agate", "membrane": "Fronds", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Agate", "membrane": "Fronds", "cytoplasm": ("Tomb", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.7},
     {"species": "Calla", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

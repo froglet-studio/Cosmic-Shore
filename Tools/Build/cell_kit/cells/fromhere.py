@@ -222,7 +222,7 @@ SHOTS = {
     "five": through(4),
     "beside": aside(1, -0.9),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Rigging", "cytoplasm": ("Splinter", "streams"), "sky": "Currents"}
+PARTS = {"nucleus": "Atom", "membrane": "Rigging", "cytoplasm": ("Splinter", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

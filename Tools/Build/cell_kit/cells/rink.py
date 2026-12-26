@@ -251,7 +251,7 @@ SHOTS = {
     "jump": look(JUMPS[0][0] * 900 + np.cross(JUMPS[0][0], JUMPS[0][1]) * 480, JUMPS[0][0] * 760, 86),
     "lanterns": look(POLES[0] * 880 + H[:, 1] * 90, POLES[1] * 700, 88),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Snowday", "disc"), "sky": "Dawn"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

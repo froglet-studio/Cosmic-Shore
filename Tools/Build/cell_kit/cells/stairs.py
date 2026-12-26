@@ -120,7 +120,7 @@ SHOTS = {
     "climb": eye(_a * 560 - _s * 40, _a * 1050 + _s * 60, 98),
     "bridge": eye(_m * 900 + _s * 170, _m * 770 - _s * 120, 96),
 }
-PARTS = {"nucleus": "Meander", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "cytoplasm": ("Leaf", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GhostBells", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 0.6},

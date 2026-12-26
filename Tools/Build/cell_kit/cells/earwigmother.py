@@ -16,7 +16,7 @@ KEY = "earwigmother"
 SEED = 683
 NAME = "She Has Never Been in Anybody's Ear"
 DESCRIPTION = "An earwig is minding her eggs, and has bent right over backward to put her pincers round the biggest one, which is the core. Fly in between the pincers before they close, up over her back, and down to the nest, where she is counting. She has heard what people say."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Clutch", "membrane": "Veins", "cytoplasm": ("Hatchery", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living earwig, a damp place under a stone, and a rumour about a thousand years old",
     "today": "eggs are left where they are laid",

@@ -218,7 +218,7 @@ SHOTS = {
     "spine": eye(BACK * 560 - AXIS * 500, BACK * 1050 + AXIS * 200, _y, 96),
     "mouth": eye(AXIS * 470, AXIS * 1110, BACK, 100),
 }
-PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Dust", "clumps"), "sky": "Stormfront"}
 FLORA = [
     {"species": "GhostBells", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},
     {"species": "StarMoss", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

@@ -231,7 +231,7 @@ SHOTS = {
     "lolly": look(BOY * 640 + W.unit(np.cross(BOY, Y)) * 230 - Y * 60, BOY * 545, 92, BOY),
     "town": look(-Y * 900 + X * 520, -Y * 480, 96, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Splinter", "layers"), "sky": "Barometer"}
+PARTS = {"nucleus": "Lamp", "membrane": "Roots", "cytoplasm": ("Splinter", "layers"), "sky": "Barometer"}
 FLORA = [
     {"species": "QuiverTree", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.32},
     {"species": "Hoodia", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.32},

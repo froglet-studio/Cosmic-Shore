@@ -13,7 +13,7 @@ KEY = "spirogyra"
 SEED = 1889
 NAME = "Spirogyra"
 DESCRIPTION = "Two glass threads run side by side round the core, a toothed ribbon winding through every room. Fly one lap down the middle of a tube and watch the threads reach for each other, join, and leave a row of banded eggs."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Lilypads", "cytoplasm": ("Plankton", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Reels", "membrane": "Lilypads", "cytoplasm": ("Plankton", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the weed itself, which is alive and grows by dividing its rooms",
     "today": "the world lays both threads whole, every room at its own moment",

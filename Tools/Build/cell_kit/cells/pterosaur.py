@@ -16,7 +16,7 @@ KEY = "pterosaur"
 SEED = 1039
 NAME = "It Could Also Fly"
 DESCRIPTION = "The largest thing that ever flew spent a good deal of its time walking about. It folded its wings up behind it like two umbrellas and went on all fours, looking for something small enough to swallow. The core is just under it. Fly between its legs, round the core, up between the folded wings, and along the bill to the very end."
-PARTS = {"nucleus": "DesertRose", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living pterosaur, and ferns from the same week",
     "today": "what flies does not walk, and what walks does not fly",

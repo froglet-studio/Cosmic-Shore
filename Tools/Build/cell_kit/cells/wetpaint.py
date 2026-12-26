@@ -206,7 +206,7 @@ SHOTS = {
     "tube": eye(T * 520, T * 880, line(T, 1.0), 96),
     "cat": front(EASELS[3], 2.09, 760, 430, 735, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Rime"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "Morel", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.1},

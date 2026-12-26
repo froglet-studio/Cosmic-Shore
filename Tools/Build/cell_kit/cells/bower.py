@@ -17,7 +17,7 @@ KEY = "bower"
 SEED = 419
 NAME = "Anything Blue"
 DESCRIPTION = "A bowerbird has built its avenue round the core, which is the bluest thing it has ever found, and set out the rest of its collection by size. Fly through between the walls, up over the stick tips, and low across the blue things on the mat."
-PARTS = {"nucleus": "Shattered", "membrane": "Canopy", "cytoplasm": ("Petal", "layers"), "sky": "Shafts"}
+PARTS = {"nucleus": "Plumes", "membrane": "Canopy", "cytoplasm": ("Petal", "layers"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living bowerbird, over six weeks, starting again twice",
     "today": "things of one colour are only ever together by chance",

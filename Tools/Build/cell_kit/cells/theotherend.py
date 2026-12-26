@@ -293,7 +293,7 @@ SHOTS = {
     "fork": eye(at(0.0, 4.9) * 640 + AXIS * 640, at(0.62, 4.05) * 660, AXIS, 92),
     "under": eye(at(-0.75, 0.3) * 760, at(-0.6, 1.4) * 760, AXIS, 102),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Spoon", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Spoon", "even"), "sky": "Parting"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

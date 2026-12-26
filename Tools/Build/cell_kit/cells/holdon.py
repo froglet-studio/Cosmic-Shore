@@ -203,7 +203,7 @@ SHOTS = {
     "tips": eye(on(0, 0.66, 150, 560), on(0, 0.95, -20, 560), 98, along(0, 0.7)),
     "back": eye(on(1, 0.22, 60, 1130), on(1, 0.85, 0, 960), 96, along(1, 0.3)),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Molecule", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Haircap", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},

@@ -133,7 +133,7 @@ SHOTS = {
     "inside it": eye([300, 420, -640], [-60, 60, 420], 108),
     "behind": eye([420, 330, 1000], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Constellation", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Molecule", "membrane": "Constellation", "cytoplasm": ("Solution", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

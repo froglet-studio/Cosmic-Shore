@@ -338,7 +338,7 @@ SHOTS = {
     "cat": look(-Z * 660 + X * 240 + Y * 230, -Z * 575, 100, -Z),
     "far": look(-X * 860 - Y * 460 + Z * 260, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Petal", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Kelp", "cytoplasm": ("Petal", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
