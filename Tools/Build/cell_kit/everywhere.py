@@ -129,6 +129,22 @@ def nearest(mine, others, count=3):
     return sorted(found, reverse=True)[:count]
 
 
+def alike(plain, others, count=6):
+    """[(weight, key, name, about, the words they share)]: the cells whose first line or SUBJECT holds the most, and the rarest, of these textbook words.
+
+    Not a score between 0 and 1 like `nearest`: a story of a hundred words round one telling word hides it there. "The inside of a phone's battery" came
+    nowhere near "Inside a lithium battery" (0.13), and a second battery was drawn.
+    """
+    said = {key: set(stems(about)) for key, (_name, about, _told) in others.items()}
+    common = collections.Counter(w for words in said.values() for w in words)
+    mine, found = set(stems(plain)), []
+    for key, words in said.items():
+        shared = sorted(mine & words, key=lambda w: common[w])
+        if shared:
+            found.append((sum(math.log(len(others) / common[w]) ** 2 for w in shared) / 10, key, others[key][0], others[key][1], shared))    # squared: one rare word beats three common ones
+    return sorted(found, reverse=True)[:count]
+
+
 def tell(found):
     for score, _key, name, about, shared in found:
         print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
@@ -164,8 +180,9 @@ def near(files):
         tell(nearest(mine, others))
         plain = plainly(text)
         if plain:
-            print(f"  in plain words: {plain[:120]}")
-            tell(nearest(("", plain, ""), others))
+            print(f"  in plain words: {plain[:120]}\n  read each of these, whatever its place: they say most of those words themselves")
+            for weight, _key, name, about, shared in alike(plain, others):
+                print(f"        {weight:4.1f} {name}: {about[:130]} [{' '.join(shared[:5])}]")
         else:
             print('  Give it a line SUBJECT = "..." that says in textbook words what it is, and run this again: a story hides its subject.')
     return 0

@@ -1,4 +1,4 @@
-"""It came down off a rose, and it is a very small hook, and somebody is about to shout.
+"""It came off a field in June, and it is a very small hook, and somebody is about to shout.
 """
 import math
 

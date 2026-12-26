@@ -14,7 +14,7 @@ NAME = "It Keeps It Hot and It Keeps It Cold and How Does It Know"
 DESCRIPTION = "It is a bottle inside another bottle, and between them there is nothing. They have taken a good deal of trouble over the nothing. Warmth can go along a thing, and it can go round in the air, but it cannot get across where there is not anybody to pass it to. There is one way left, which is to shine, so they made it like a looking glass, and it goes back in. So the tea from this morning thinks that it is still this morning. It has a tartan coat on and a cup for a hat, and it has been to the seaside eleven times, and it has never seen the sea."
 SUBJECT = "A vacuum flask, a silvered bottle inside another with nothing between them, keeping the tea hot on a picnic."
 ORIGIN = {
-    "maker": "a professor in Edinburgh, who never got a penny for it",
+    "maker": "a professor in London, who never got a penny for it",
     "today": "it has been to the seaside eleven times",
     "needs": "a blanket, and somebody to say that it is brightening up",
 }
