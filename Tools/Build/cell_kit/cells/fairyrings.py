@@ -156,7 +156,7 @@ SHOTS = {
     "tower": {"pos": [470, 215, 120], "target": [560, -60, -60], "fov": 88},
     "lap": {"pos": [170, 505, 190], "target": [-120, 520, 60], "fov": 88},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Fronds", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Fronds", "cytoplasm": ("Understorey", "clumps"), "sky": "Veil"}
 FLORA = [
     {"species": "Pagoda", "element": "Time", "count": 6, "cap": 6, "sites": W.BASKET, "scale": TOWER},
     {"species": "LanternCap", "element": "Time", "count": 30, "cap": 30, "sites": W.WATER, "scale": 2.2},

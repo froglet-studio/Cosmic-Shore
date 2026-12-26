@@ -203,7 +203,7 @@ SHOTS = {
     "root": eye((345, 20, -940), (370, 10, -420), 108, (0, 1, 0)),
     "door": eye((330, -760, 330), (-160, 300, 130), 104),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Mudflat", "cytoplasm": ("Rod", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Mudflat", "cytoplasm": ("Rod", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Mass", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

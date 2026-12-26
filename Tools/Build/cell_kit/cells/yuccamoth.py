@@ -189,7 +189,7 @@ SHOTS = {
     "above": {"pos": P(420, 860, 540).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(60, -60, 1104).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Butterflies", "cytoplasm": ("Pappus", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Pollen", "membrane": "Butterflies", "cytoplasm": ("Meadow", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Hoodia", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Lithops", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

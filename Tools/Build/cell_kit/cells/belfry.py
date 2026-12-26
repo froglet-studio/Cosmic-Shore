@@ -105,7 +105,7 @@ SHOTS = {
     "under": eye(_a * 545 + _s * 60, _a * 1000 - _s * 60, 98),
     "between": eye(W.unit(_a + _b + 0.5 * _s) * 720, W.unit(_a - 0.3 * _b) * 800, 96),
 }
-PARTS = {"nucleus": "Druse", "cytoplasm": ("Ring", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Druse", "cytoplasm": ("Birdsong", "layers"), "sky": "Spiral"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.2},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.8},

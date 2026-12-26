@@ -121,7 +121,7 @@ SHOTS = {
     "nest": {"pos": (D0 * 1010 - G0 * 230).tolist(), "target": (D0 * 745 + G0 * 50).tolist(), "fov": 84},
     "stems": {"pos": (_way(2.0, 560)).tolist(), "target": (H_[2] * 800).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Nest", "membrane": "Ripples", "cytoplasm": ("Pappus", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Nest", "membrane": "Bulrushes", "cytoplasm": ("Pappus", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 10, "cap": 14, "sites": W.WATER, "scale": 0.7},
     {"species": "Cattail", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},

@@ -219,7 +219,7 @@ SHOTS = {
     "under": by(2, 1.0, 300, 60, 1.6, 0, 150, 92),
     "over": by(3, 2.0, 420, 420, 2.0, 0, 170, 84),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "PaperChains", "cytoplasm": ("Coin", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Swings", "membrane": "PaperChains", "cytoplasm": ("Coin", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

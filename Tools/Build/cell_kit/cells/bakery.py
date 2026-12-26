@@ -305,7 +305,7 @@ SHOTS = {
     "slices": eye(_s * 700 - _go * 560 + np.cross(_s, _go) * 170, _s * 650, _s, 72),
     "basket": eye(_b * 640 + _bu * 420 + _bv * 60, _b * 610, _b, 82),
 }
-PARTS = {"nucleus": "Knot", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Knot", "cytoplasm": ("Kitchen", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

@@ -142,7 +142,7 @@ SHOTS = {
     "row": eye(X * -1110 + Y * 60, X * 300, 104),
     "back": eye(-Z * 1090 + Y * 200, Y * 0, 114),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "River"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
