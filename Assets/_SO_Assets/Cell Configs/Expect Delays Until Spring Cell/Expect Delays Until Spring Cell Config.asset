@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Expect Delays Until Spring Cell Config
+  m_EditorClassIdentifier:
+  CellName: Expect Delays Until Spring
+  Description: One road goes round the world, and all of it is being dug up. Follow the cones down the one lane that is open, past a hole with the pipes showing, two great diggers with their buckets in the air, a roller, a lorry tipping out gravel and a machine laying a black ribbon of road, and past everybody who has stopped to lean on a shovel. At the far end is the queue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9381500ff3a2d3de092313f31e568c09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b42e46ae53855edb800f67c74265ef4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 16972200
+    RestlessExitVolume: 16969000
+    FrenzyEnterVolume: 17020600
+    FrenzyExitVolume: 17011000

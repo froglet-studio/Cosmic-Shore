@@ -413,6 +413,42 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
 
+## Made things and machines
+
+Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026-12-25, all seen in the real game.
+
+- **Work it out from the law that makes it**, and it reads at once: magnet lines walked step by step along a field, a flower drawn by two
+  toothed wheels, a skate ramp that is a quarter of a circle. Drawn by eye, the same things look like tangles.
+- **Bigger and fewer.** Eighteen bicycles were a knot of tubes; eight, a third larger and spaced out, were bicycles. Two cabins to a cable
+  span hid the mountain, one showed both.
+- **Give the line to fly the shape of the thing's own work**: down a half pipe, along a cable, in at a snake's jaws, round a disc with the flow.
+- **Show it at several moments.** Four bowling lanes before, at and after the hit tell more than four alike.
+- **One colour to a machine, a second for its trim.** Colour that changes from tile to tile hides the outline.
+- A head or a face in tiles: a half pipe for each jaw and a ring for an eye. Flat boards set at angles read as splinters.
+- Crossing strands need height between them: let a line climb about 19 units each time it goes round.
+- Panels round a waist or a bend overlap and are trimmed. Make them 0.86 to 0.90 of the gap wide and long, and check `cell.py lost`.
+- All three teams need volume. A two-colour subject fails `write`; put the third colour where the two meet.
+- When the picture of the whole is blocked by something near the camera, turn the camera before you change the cell.
+- **A flat cut-out is the cheapest way to an animal, a ship or a castle.** Write its outline as points, and `land.slices(outline, n)` gives the
+  upright strips to lay. About 25 strips read well (weathervanes, pop-up books). Give each layer one colour.
+- Too small once it is seen in place? `land.grow(w, start, pivot, f)` enlarges everything laid since `start` about its foot. Things on the
+  ground usually wanted 1.3 to 1.4.
+- **A crack or a seam is a line, so lay it as one.** Tiles recoloured along it came out as scattered dashes; a rod run through the points where
+  two pieces are equally near, laid first so the tiles are trimmed to it, came out as gold.
+- For something natural and worn, move the whole surface with slow noise and let the colour fade in from the end the light is on. Fast noise
+  moves single tiles, and the shape turns to rubble.
+- **Strokes that cross trim each other to crumbs.** Lay a drawing (crop circles) stroke by stroke and stop each one a few units short of any
+  already laid. The gap reads as one line passing under the other.
+- **Clear the ground round the drawing.** Corn cut low inside the figure showed the rings from the cockpit; tall corn between them hid it.
+- Put the maker beside its work, not above it. Ships moved about 25 degrees off, each with one narrow beam, uncovered what they were drawing.
+- **Lay a flat face as a wall, in courses, one face at a time.** Nine Tenths' icebergs, sown evenly in all directions and then pressed on
+  to their flat faces, were a heap of loose tiles. Laid in rows on each plane, keeping a tile only where it is inside all the other planes, they were
+  cut ice, and with one colour to a face the edges drew themselves.
+- **Ask a real law for the shape.** Electron clouds, strange attractors and curves made of themselves needed no taste to look right: work the
+  rule out, resample the path or the surface evenly, and give each half of it a colour. The ground can show the same law in a second way.
+- **Give a cell of ground things one form in the air.** Stone circles, wheels and town roofs left the upper half of the sky bare until a second
+  ring of stones hung there, one wheel went round the world, a moon sat over the roofs.
+- **Look for the name in every open branch, not only in trunk.** Two threads made a gold-mended bowl called Mended on the same night.
 - **From the landscapes thread, 2026-12-25** (cells in its open pull requests):
   - A form worked out from a real law reads as real with no explanation: curls in a magnetic field, equal-pressure lines, flow round a ball, balances tipped by their loads, Penrose tiles.
   - Two layers of thin bars a little apart and nearly alike make bands that shift as the pilot moves (`moire`).

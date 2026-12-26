@@ -3000,6 +3000,753 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hand the Mat Back at the Bottom**: Fly down the slide from the turret to the bottom without going over the side.
+2. **He Has Caught the Tree Again**: Fly in through a loop and out along the line, and see what is on the end.
+3. **One of Us Is Still Clean**: Fly in between the boards and find the one who has not been hit.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It All Leads Back to the Same Man**: Start at any question mark and follow the string until you get to him.
+2. **The Net Is Over There**: Fly out of the cannon, through all five hoops, and out through the hole.
+3. **Somebody Lives Downstairs**: Fly over and under one row of hops, and then find the broom.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Slipped on the Last Loop**: Follow one line all the way round, and then find the place where it slipped.
+2. **The Music Always Stops at the Same Person**: Fly in through the tear, go between two layers, and come out at the bow.
+3. **It Has Got Away from Them**: Fly along the hose from the tap to the end and out through the water, then look for the bin.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The One at the Back Is Slowing Down**: Fly between the poles under the plates and decide which one you would run to.
+2. **Nobody Will Say Whose Hand It Is**: Follow the paper from the machine to the last sheet, and find the one that went through upside down.
+3. **I Thought It Would Stop at the Bottom**: Fly along a path until you catch the ball, and then go up to the top and see who is next.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Mostly Air**: Fly round inside the threads and find the one with a bite out of it.
+2. **Who Is Leading This**: Fly along beside them and find the person who has sat down for a minute.
+3. **That One Is Meant to Be a Dog**: Fly under the dog and out between the giraffe's knees.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is There Any More Gravy**: Fly up the hill that the gravy boat is pouring into, then go over the edge and find the dog.
+2. **It Caught the Edge**: Fly the line of the ball and go over every net.
+3. **There Is a Queue Behind You**: Look at the pool from underneath, where it is nothing but legs.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Shoes Off, Please, You Missed a Bit, and Another Bottle Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shoes Off, Please, You Missed a Bit, and Another Bottle Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Shoes Off, Please**: Fly through the people while they are still in the air.
+2. **You Missed a Bit**: Fly down beside a rope and look for the square.
+3. **Another Bottle Top**: Fly over the edge of the beach and look up from below.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Harder, Harder, How Low Can You Go, and What Happens at the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Harder, Harder, How Low Can You Go, and What Happens at the Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Harder, Harder**: Fly down the ice behind a stone and into the middle of the rings.
+2. **How Low Can You Go**: Fly the line from the high end and see how far you get.
+3. **What Happens at the Top**: Fly up with the boxes, over, and down again.
+4. Frame rate in each with the plants grown.
+
+## 🔴 That Was My Chair, It Will Only Crease Again, and Ready or Not (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Was My Chair, It Will Only Crease Again, and Ready or Not". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Was My Chair**: Fly round between the chairs and the runners, then turn over and do the same on the other side.
+2. **It Will Only Crease Again**: Fly along the flat part until you catch up with the iron, then go on into the folds.
+3. **Ready or Not**: Fly round and find all nine.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Wants to Stop First, Neither of Them Is Going to Go, and Five for the Lot (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An audience, a cycle track and a car boot sale". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Wants to Stop First**: Fly along just in front of the hands and find the folded arms.
+2. **Neither of Them Is Going to Go**: Ride low on the orange line, then swing up the bank to the two who have stopped.
+3. **Five for the Lot**: Go down an aisle between the tables, then out to the rocking horse.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Did Not Look This High from Down There, I Had Just Cleared That, and Somebody Has to Go First (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A diving tower, snow ploughs and wires from tower to tower". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Look This High from Down There**: Fly up the ladder past the queue and stand at the end of the top board.
+2. **I Had Just Cleared That**: Fly along the bottom of the road between the snow walls, then under a wave.
+3. **Somebody Has to Go First**: Get on a wire at the top of a tower and follow it down to the next.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Nearly Lines Up, Every One a Winner, and It Is in Here Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Wallpaper, a hoopla stall and a needle in a haystack". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Nearly Lines Up**: Follow the flowers round until the stem jumps, then find the strip that is falling.
+2. **Every One a Winner**: Fly through the rings on their way from one thrower down to the pegs.
+3. **It Is in Here Somewhere**: Follow the purple thread to the eye of the needle and go through it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Rained Once, And Then They Sweep It Up, and He Has Been There Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A desert in flower, a sand picture and tulips below the sea". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Rained Once**: Fly low along one band of colour, then up under one of the great flowers.
+2. **And Then They Sweep It Up**: Fly out over the picture from the core, then find the part that has been swept.
+3. **He Has Been There Since Tuesday**: Go over the edge of a bank from the sea down to the tulips, and find the boy.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Who Was That, All Right, One More Row, and Let Go Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An avalanche, a hoop of bubble wrap and twelve trapezes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was That**: Fly round just in front of the cloud with the skiers, then up to the summit.
+2. **All Right, One More Row**: Fly low along a row of bubbles, over and under, and find the finger.
+3. **Let Go Now**: Go in between the ropes of one trapeze and out into the gap where the flyers are.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Lovely Up Here, Start Again from One, and Ten Paces from the Dead Tree (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sun above the clouds, counting sheep and a treasure map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Lovely Up Here**: Drop through one of the holes in the cloud, from the sun into the rain.
+2. **Start Again from One**: Fly along the line and jump the gates with them, then find the goat.
+3. **Ten Paces from the Dead Tree**: Follow the dashes from the ship to the X.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Bridge Is Up Again, Ever Since the Island, and The Rest of Him Is Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ten drawbridges, clouds behind an island and a broken giant". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Bridge Is Up Again**: Go between the raised halves of a bridge, where the ships go.
+2. **Ever Since the Island**: Fly down the throat of one curl and into the next, which turns the other way.
+3. **The Rest of Him Is Somewhere**: Go between the legs, then find the head, the hand and the postcards.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Round the Daisy, Do Not Breathe, and The First One Never Counts (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mowing round a daisy, wooden towers and tossed pancakes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Round the Daisy**: Follow the stripes round to the mower, then fly in under the petals.
+2. **Do Not Breathe**: Go through the gaps in the towers without touching them, and find the cat.
+3. **The First One Never Counts**: Fly under the arches the pancakes make, then find the one on the ceiling.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Here It Comes Again, Level Four, I Think, and Not Along the Fold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A stadium wave, a car park and paper chains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Here It Comes Again**: Ride along the wave, then go between the two bowls.
+2. **Level Four, I Think**: Drive up it from the barrier to the top, and find the car that is flashing.
+3. **Not Along the Fold**: Go in and out between the people, under the arms, and find the two empty hands.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Waiting for the Long One, By Then the Other End Wants Doing, and The One with the Funny Wheel (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Falling bricks, a bridge being painted and a supermarket". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Waiting for the Long One**: Fly down the clear slot, then find the long brick in the air.
+2. **By Then the Other End Wants Doing**: Fly through the middle where the trains go, out between the struts, and find the painters.
+3. **The One with the Funny Wheel**: Fly through a trolley, along an aisle and over the top into the next one, and find the trolley that will not go straight.
+4. Frame rate in each with the plants grown.
+
+## 🔴 One More Go, It Was Flat Calm When We Left, and Then Three at Once (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A fruit machine, a yacht race and three buses at once". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One More Go**: Slip in at the end, fly round between the reels and the core, and out past the lever.
+2. **It Was Flat Calm When We Left**: Go along between the sails, inside a round one, under a boom and round a buoy.
+3. **Then Three at Once**: Go in at the platform at the back, up the stairs and out through the front window on the top deck.
+4. Frame rate in each with the plants grown.
+
+## 🔴 With a C, All out of Step but Gerald, and Always the Other One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A proposal in the sky, a marching band and whack-a-mole". Never run in Unity. Toy Box, Cell Selector.
+
+1. **With a C**: Follow the writing round, through the loops of the letters, and read it from the core.
+2. **All out of Step but Gerald**: Go along between the ranks, under the flags, and find him.
+3. **Always the Other One**: Drop through an empty hole and come up by another one.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Making Another One, It Was Only Toast, and Still Going (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A robot assembly line, a fire and three ski jumps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Making Another One**: Follow the belt from the bare plate to the finished arm, then look at the core.
+2. **It Was Only Toast**: Go in at a top window, down past the landings and out of the front door, then find the toaster.
+3. **Still Going**: Go down a run behind the jumper, off the end, and keep level for as long as you can.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Rest Is Done with Sticks, It Says No Bumping, and Shoes Off, and One at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shadow puppets, dodgems and a bouncy castle". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Rest Is Done with Sticks**: Fly between a puppet and its shadow.
+2. **It Says No Bumping**: Drive in between the posts, weave through the poles, and find the man walking across to sort it out.
+3. **Shoes Off, and One at a Time**: Drop down the middle of a tower, go out through an arch and take the slide.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Smallest One Goes Last, Who Took One from the Bottom, and Thirty Pairs of Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Human towers, champagne towers and a paper dragon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Smallest One Goes Last**: Fly up a tower from the crowd to the raised hand, then find the one that is falling.
+2. **Who Took One from the Bottom**: Fly between the stems under a floor of glasses, then go and look at the one with the gap.
+3. **Thirty Pairs of Feet**: Fly in at the mouth over the tongue and come out at the tail.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do What the Buzzard Does, How Is the Weather Up There, and Noses Pinched, and Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hang gliders, stilt walkers and swimmers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do What the Buzzard Does**: Join a wheel at the bottom and climb round it from wing to wing to the buzzard.
+2. **How Is the Weather Up There**: Fly between a pair of striped trousers, then up inside the skirt, which is only hoops.
+3. **Noses Pinched, and Smile**: Follow a leap from one pool to another, then hang above the star and look straight down.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Left a Bit, Left a Bit, There Went the Champion, and Four Backs and One Voice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A paper donkey, sumo and a boat race". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Left a Bit, Left a Bit**: Come up the stream of sweets, go in by the hole and fly round between the sweets and the paper.
+2. **There Went the Champion**: Fly in under a roof between two tassels, pass between the wrestlers, then go out through the flying cushions.
+3. **Four Backs and One Voice**: Skim up a lane beside a boat, go under a bridge, then look down on the race from the middle.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Back by Tuesday, Wish You Were Here, and Turn, and Keep Turning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A moon base, postage stamps and glassblowers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back by Tuesday**: Slip into the biggest dome between the ribs, go round the trees, then fly out toward home.
+2. **Wish You Were Here**: Fly in front of the ship stamp, read the price and the postmark (neither should be mirrored), then go round behind it.
+3. **Turn, and Keep Turning**: Go in at the open end of the big bottle and turn round inside, then look into a furnace mouth.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Got the Postman, Blow on It and And Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Garden sprinklers, paper pinwheels and ribbon gymnasts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Got the Postman**: chase one jet round its spiral until it breaks up and lands, then dash through between two others. Is it easy to see where the water is going?
+2. **Blow on It**: fly at a wheel from the front, slip into the fold of one sail and come out behind. Do they look as if they are turning?
+3. **And Smile**: go down the inside of a spiral to the hand that is making it. Can you tell what each gymnast is doing from the outside?
+4. Frame rate in each with the plants grown.
+
+## 🔴 On Your Guard, I Was Reading That and Everybody Hide (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fencing bouts, coloured glass lamps and a surprise party". Never run in Unity. Toy Box, Cell Selector.
+
+1. **On Your Guard**: fly down a strip between the two points, then in through the mesh of the great mask. Can you tell who is lunging and who is parrying?
+2. **I Was Reading That**: fly up inside a shade, once round the bulb, and look out through the pattern. Does the pattern read from outside as well?
+3. **Everybody Hide**: pick a streamer and fly down the inside of its curl to the popper. Is the confetti fun to weave through, or in the way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Unpick It and Start Again, There Is Always One More Inside and That One Has Been Round Twice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Embroidery hoops, nesting dolls and a sushi belt round the world". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Unpick It and Start Again**: fly up to the house until you can see single stitches, then follow the thread at the unfinished cat through the cloth. Can you still see the pictures from right across the cell?
+2. **There Is Always One More Inside**: fly in at the waist of the biggest doll, once round the one inside, and out under the hat. Is there room at full speed, and do the faces read as faces?
+3. **That One Has Been Round Twice**: ride just above the belt all the way round, then go through the middle of a giant roll. Can you tell the kinds of sushi apart as they pass?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Four Down, Five Letters, Both Clocks Are Right and Nobody Is Watching the Film (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A crossword to fly through, a wormhole and a drive-in cinema". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Four Down, Five Letters**: fly along a word reading it, then turn at a shared letter and read the next. Do the letters read the right way round from the front?
+2. **Both Clocks Are Right**: go in at one mouth, keep with the convoy through the throat, and come out at the other. Is the throat wide enough at full speed?
+3. **Nobody Is Watching the Film**: come in down a projector's beam to its screen, then weave back between the rows. Can you tell what each film is from the back row?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pizza, Not Chips, Expect Delays Until Spring and Pass It Down, Would You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ski slopes, endless roadworks and a salt works". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pizza, Not Chips**: ride a chairlift up, then follow the run down through the gates into the trees. Is it steep enough to feel like skiing?
+2. **Expect Delays Until Spring**: drive the open lane between the cones the whole way round, then drop into a hole beside the pipes. Can you get in and out of the hole?
+3. **Pass It Down, Would You**: fly down a row of cones, past a windmill's sails, and in among the crystals at the far end. Do the crystals look hollow as you pass?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Mostly It Is Pots, It Goes Off Every Hour and Somebody's Turned Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An archaeological dig, giant cuckoo clocks and a class's paper planes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mostly It Is Pots**: drop into each trench in turn, follow the steps to the floor and climb out along the ladder. Is there room to turn round at the bottom?
+2. **It Goes Off Every Hour**: fly the ring between the clocks and the core, then under a clock between its chains and its pendulum. Does each bird read as a bird?
+3. **Somebody's Turned Round**: get behind one plane and follow its line through its loop, then come in low over the desks. Can you follow one line without losing it?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nothing Taller Than Your Boot, Slurp and New Balls, Please (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A frozen tundra, a bowl of noodles and twelve tennis rallies". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Taller Than Your Boot**: join the herd and follow it all the way round, then look down into the split top of a hill. Do the reindeer read as reindeer from inside the herd?
+2. **Slurp**: fly up between the hanging strands to the chopsticks, then dive under the toppings and ride along a hank. Is there room between the noodles and the bowl?
+3. **New Balls, Please**: follow one ball over the net and down to the racket that is waiting for it. Can you tell which ball is really there?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Hold On to Your Hat, Ground Floor to Orbit and It's the Taking Part (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A wind tunnel, a lift to orbit and a sports day". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold On to Your Hat**: go in where the hoops thin out, fly with the smoke past the car and on through the next fan. Is there room between the fan's blades?
+2. **Ground Floor to Orbit**: climb one cable from the quay to the ring, then run the ring between the panels to the next stop. Does it feel like a long way up?
+3. **It's the Taking Part**: run a whole lap of the track under the bunting. Can you tell each race from the next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Eleventh for Take-Off, Can You Hear Me at the Back and Keep Your Arms Inside (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An airport, walls of loudspeakers and a ghost train". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eleventh for Take-Off**: come down the glide path of one runway behind the others, then find the circling stack underneath. Do the planes read as planes from far off?
+2. **Can You Hear Me at the Back**: fly down a tunnel of rings into the loudspeaker it comes from. Is there room to turn away at the end?
+3. **Keep Your Arms Inside**: follow the rails for a whole lap, through the skull and the webs. Can you always see where the track goes next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Did You Shut the Window, Mostly Gaps and Every Room Is the Middle One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A sandstorm, an asteroid belt and a four-dimensional solid". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Did You Shut the Window**: go along the foot of the wall, up over the top and down into the dim part behind. Does it read as one storm rather than as separate balls?
+2. **Mostly Gaps**: fly a whole lap down one of the lanes, then cut across through the rocks. Is there enough to pass close to?
+3. **Every Room Is the Middle One**: follow one coloured ring of rooms from door to door until it leaves through the wall. Can you tell which door comes next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Cut Off Twice a Day, Not the One I Wanted and Somebody Left a Light On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Tidal islands, gumball machines and streetlamps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Cut Off Twice a Day**: follow a road from island to island, then climb the terraces. Do the channels read as water coming in?
+2. **Not the One I Wanted**: go in at the top of a globe where the lid is off, and out of the base by the slide. Is there room between the balls and the glass?
+3. **Somebody Left a Light On**: fly along the kerb from pool to pool, then straight up inside a cone to the lamp. Does the cone read as light?
+4. Frame rate in each with the plants grown.
+
+## 🔴 There Was Never Any Water, That One Was the Wind and No, After You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mirages, an archery field and revolving doors". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Was Never Any Water**: fly between a thing and its two pictures, then up through the slices. Can you tell which of the three is the real one?
+2. **That One Was the Wind**: fly beside one arrow from the bow to the target. Does the arc read as one arrow flying?
+3. **No, After You**: slip into a compartment, go round with whoever is in there and come out on the other side. Is there room between the wings?
+4. Frame rate in each with the plants grown.
+
+## 🔴 At the Bottom of the Deep End, Box, Box, Box and Sing the Missing One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Light on a pool floor, a racing circuit and an endless xylophone". Never run in Unity. Toy Box, Cell Selector.
+
+1. **At the Bottom of the Deep End**: swim up a shaft from the bright net to the wave that made it. Does the net on the floor read as light?
+2. **Box, Box, Box**: join in behind the leader and stay between the kerbs for a whole lap, over and under the bridges. Do the cars read as racing cars from behind?
+3. **Sing the Missing One**: fly between the rows with the pipes on both sides, then along the bars from the lowest note to the highest. Can you find the bar that is missing?
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Was a Lake Once, Stand Well Clear and Mum, Watch This (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A dried-up lake, lightning towers and trampolines". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Lake Once**: drop off a slab into a crack and follow the cracks until you find the pool. Is there room to turn where the cracks meet?
+2. **Stand Well Clear**: fly between two towers under the arc that joins them, then into the cage by its open door. Does the lightning read as lightning when it stands still?
+3. **Mum, Watch This**: fly up beside a jumper, over the top and down again to the bed. Can you see that it is one person and not six?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Something Just Went Through, Give or Take a Feather and Sorry We Missed You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A cloud chamber, balances and conveyor belts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Something Just Went Through**: pick one curl and follow it inward until it runs out, then trace another back to its burst. Can you keep hold of one curl among the rest?
+2. **Give or Take a Feather**: weave between the chains of a balance, fly under a pan, and find the two balances that are level. Can you guess the tilt from the loads?
+3. **Sorry We Missed You**: ride above a belt through its gates, duck under the belts that cross it, then corkscrew down a chute. Is there room between the belts where they cross?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Brightening Up from the West, Round the Rim and It Said Nine Miles at the Last One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A weather map, basketball and crossroads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Brightening Up from the West**: follow one line of pressure all the way round, then ride a wind arrow down into a low. Can you tell a high from a low by its shape?
+2. **Round the Rim**: follow a shot up and over, drop through the ring and out of the bottom of the net. Is there room to go through the net?
+3. **It Said Nine Miles at the Last One**: pick an arm, follow the lane of its colour and see whether you arrive. Can you find the one arm that points the wrong way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Moves When You Do, They Will Settle Down and Oh, Was That Yours (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sliding screens, metronomes and croquet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Moves When You Do**: fly slowly past a screen and watch the bands, then go through the hole in its middle and down a tunnel. Do the bands slide as you move, and is it comfortable to look at?
+2. **They Will Settle Down**: fly from the end where the arms disagree to the end where they agree, then follow a ribbon the same way. Can you see the change without being told?
+3. **Oh, Was That Yours**: start at one peg and follow a track through every hoop in order to the other peg. Is the next hoop always easy to find?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Back to the First One, Upstairs Only and Nobody Remembers Why (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Spinning plates, a drowned town and six climbed mountains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back to the First One**: slide between the poles under the plates, then come up past a leaning rim. Can you tell the slow plates from the fast ones?
+2. **Upstairs Only**: dive through a gap in the waves, fly a street at door height, and come up beside a steeple. Does it feel like two places, above and below?
+3. **Nobody Remembers Why**: follow one rope from the ice to the top, through the cloud, then along the flags to the next summit. Can you follow the rope all the way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 We Are Here Now, Eyes on the Board and Until About Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A seaside pier, paper darts and snowmen". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Are Here Now**: fly under the boards between the legs for a whole lap, then along the top and through the halls. Is there room under the boards?
+2. **Eyes on the Board**: chase one dotted line through its loops to its dart. Can you follow one line where several cross?
+3. **Until About Thursday**: dodge along a stream of snowballs from one snowman to the other, then go in and out of the snow house. Can you find its door?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Twenty Years, Give or Take, The Easiest Way Past and Just a Bit More Off the Left (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pyramids, a wind drawn in ribbons and clipped hedges". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Twenty Years, Give or Take**: go in at a doorway and circle the room inside. Is there room to turn, and can you find the way out?
+2. **The Easiest Way Past**: ride one ribbon past all five shapes and through both fans. Do the curls behind the post read as curls?
+3. **Just a Bit More Off the Left**: wind down a corkscrew, then jump through the big ring. Do the peacock and the rabbit read from far off?
+4. Frame rate in each with the plants grown.
+
+## 🔴 And Another One Inside, Good Drying Day and Far Too Many Beans (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Painted dolls, washing lines and a vegetable patch". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And Another One Inside**: drop down through both hollow heads to the small doll in the middle. Is the way in obvious from outside?
+2. **Good Drying Day**: fly along a line close to the pegs, then through a gap between two sheets. Do the clothes read as clothes at speed?
+3. **Far Too Many Beans**: go up inside a wigwam and out near the top. Is there room between the poles to get out?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Lean and Hold It, Hold the Line, Please and Nobody Since Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ice skates, a telephone exchange and a ghost town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lean and Hold It**: go in at one end of a jump's ribbons and out at the other. Can you see which skate cut which figure?
+2. **Hold the Line, Please**: ride one cord from plug to plug. Can you keep track of it where others cross?
+3. **Nobody Since Thursday**: go in at a door and out through the roof. Is there room to turn inside a shop?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Every Last Ray, No Running by the Pool and Drop One, Start Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A caged star, a water park and a piece of knitting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Last Ray**: slip between the rings where they cross, then fly out through a gap in the shell. Do the rings read as rings from the star's surface?
+2. **No Running by the Pool**: take a chute from the top deck to the splash. Can you stay inside it on the bends?
+3. **Drop One, Start Again**: weave in and out along one row, then go up the ladder. Is the ladder easy to find?
+4. Frame rate in each with the plants grown.
+
+## 🔴 An Island in a Lake on an Island, Two Stones in a Pond and Even the Cheap Seats (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Drowned volcanoes, crossing ripples and stone theatres". Never run in Unity. Toy Box, Cell Selector.
+
+1. **An Island in a Lake on an Island**: go in at the gap, once round the island, and down into the pool. Is there room to turn inside the cliffs?
+2. **Two Stones in a Pond**: follow a still lane from the splash to the rim. Do the still lanes stand out from the crests at speed?
+3. **Even the Cheap Seats**: come in through an arch at the back, down over the rows and across the stage. Are the players easy to see?
+4. Frame rate in each with the plants grown.
+
+## 🔴 All Together in a Minute and Before It Goes Cold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A minute of pendulums and a giant's breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **All Together in a Minute**: fly along one row while it is a wave and one while it is two lines. Do the strings leave a clear way through?
+2. **Before It Goes Cold**: fly up through the falling hoops. Can every vessel get through one, and is each thing on the table easy to name?
+3. Frame rate in each with the plants grown.
+
+## 🔴 Never the Same Floor Twice, Asleep on Its String and It Takes a Week to Start (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A floor that never repeats, giant yo-yos and a refinery". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never the Same Floor Twice**: skim one floor from the rim to the middle and go through the rose. Can you tell the two tiles apart at speed?
+2. **Asleep on Its String**: follow a string down from a finger and go through the gap between the two halves. Is the gap wide enough for every vessel?
+3. **It Takes a Week to Start**: go from the furnace up round the tall column and down between the tanks. Does any pipe catch you out?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Slightly Sour Rain, Thirteen and No More and Any Breath at All (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Stone towers, thirteen solids and wind chimes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Slightly Sour Rain**: follow the river once round between the towers, then fly through the round hole in the widest one. Is there always a clear way on?
+2. **Thirteen and No More**: go in by one door, round the solid in the middle, and out by a door of another shape. Are the doors wide enough at speed?
+3. **Any Breath at All**: go down the inside of one set, round the striker, and out past the sail. Is the space between the tubes comfortable?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Learning the Ropes, Slow Enough to Bend and Seven in the Air (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eight knots, folded mountains and six jugglers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Learning the Ropes**: follow the rope through one knot from end to end. Can you keep your place in it?
+2. **Slow Enough to Bend**: fly a canyon at half height and compare the two walls. Do the layers read as folds at speed?
+3. **Seven in the Air**: go up through the seven-ball fountain and down over the hands. Do the arcs help you see what is moving where?
+4. Frame rate in each with the plants grown.
+
+## 🔴 What the Ice Left, Two Minutes of Night and Hold the Front Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fjords, a total eclipse and the newspaper presses". Never run in Unity. Toy Box, Cell Selector.
+
+1. **What the Ice Left**: fly down the middle of a fjord at low height, then climb out over the snow. Is there room to turn in the narrow parts?
+2. **Two Minutes of Night**: fly into a helmet along its loops, as through a tunnel, and out up its point. Does it read as an eclipse from the wall?
+3. **Hold the Front Page**: follow a sheet up from its reel and over the top. Can you see which way the paper runs?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Under One and Over the Next and Still Wet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Maypoles and painted pots". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Under One and Over the Next**: fly up from between the dancers, inside the ribbons, to the flowers. Is there room between two ribbons?
+2. **Still Wet**: dive into a pot at the lip, circle inside and climb out. Can the key pattern be read as you pass?
+3. Frame rate in each with the plants grown.
+
+## 🔴 Every Way It Went, Give or Take a Moon and Needs a Pencil (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A river delta, a model of the planets and seven cassettes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Way It Went**: fly down a high river, take a fork and drop to the one below. Is it clear which layer you are on?
+2. **Give or Take a Moon**: fly round a tower between the wheels, then along an arm to its planet. Does it read as one machine?
+3. **Needs a Pencil**: go in at a window, past a reel, and follow the tape to the next cassette. Is the way through the window wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 As Little As It Takes, Only From Here and A Good Year (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Soap films, impossible shapes and a vineyard". Never run in Unity. Toy Box, Cell Selector.
+
+1. **As Little As It Takes**: slide through the waist of one, then into a round room and out by another door. Do the films read as thin skins?
+2. **Only From Here**: fly through a ring looking at its shape, then on past it. Does the shape close, and does it come apart?
+3. **A Good Year**: fly along an arch between the leaves and the bunches. Is there enough room to turn?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Two or Three Neighbours, Nothing Touching and One Bump at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Towers grown by a rule, floating poles and toy blocks". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two or Three Neighbours**: follow one of the leaning stairs that the first tower lets go of. Does it read as something walking?
+2. **Nothing Touching**: fly into a ball of poles and out of the other side. Are the thin wires visible in time to avoid them?
+3. **One Bump at a Time**: go in at the castle gate and under the rainbow. Do the bumps still show at speed?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nine Tenths, Once More Round and Topping Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Icebergs, fairground wheels and a half-built town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nine Tenths**: dive through a gap in the pack ice and through the tunnel in a berg. Is it clear which side of the sea you are on?
+2. **Once More Round**: fly through the spokes of a wheel near the hub. Is there room, and do the cabins read as cabins?
+3. **Topping Out**: fly in one side of the steel and out of the other, then round a hanging load. Are the gaps between the floors wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Never Twice the Same, The Longest Day and Hold It Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Paths of chaos, standing stones and four dams". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never Twice the Same**: fly one road from end to end. Can you follow it where it crosses from one eye to the other?
+2. **The Longest Day**: weave through the doorways of the great ring. Are they wide enough at speed?
+3. **Hold It Back**: drop into a lake through the round spillway and find the church. Is there room to fly under the water?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Somewhere in Here, Lean Into It and Out of the Sun (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An atom's cloud, bobsleigh runs and biplanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somewhere in Here**: fly in through one petal and out by the point where they meet. Is the gap at the point wide enough?
+2. **Lean Into It**: ride inside a run from the tower to the bottom. Does the lean of the ice help you steer, and is the gutter wide enough?
+3. **Out of the Sun**: fly between the wings of one, then follow its smoke round a loop. Do the struts leave room?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Open All Night, Mind the Chimneys and From the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Neon signs, rooftops and sheet music". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Open All Night**: fly through the glass of the cocktail, then look down. Do the shapes on the street read as reflections of the signs?
+2. **Mind the Chimneys**: skim the ridges, then drop into a street. Is there room between the houses at speed?
+3. **From the Top**: fly along a stave between two of its lines. Are the notes easy to steer round?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Until Midnight, Forty-Three Quintillion and And So On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Carnival masks, puzzle cubes and shapes made of themselves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Until Midnight**: fly in by one eye of a mask and out by the other. Are the eyes wide enough at speed?
+2. **Forty-Three Quintillion**: fly through the gap of a half turned layer and in among the blocks of the burst cube. Do the plain and the four-tile stickers read as different sides?
+3. **And So On**: fly in at the lowest square of a tree and through the rings of a snowflake. Do the smallest pieces still read as shapes?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Lighter Than Air, Sun Coming Through and Twenty-Four a Second (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Airships, a storm with rainbows and a film". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lighter Than Air**: fly in at the nose of the bare airship and out through the tail, then through a hangar. Is there room past the gas bags?
+2. **Sun Coming Through**: fly under a rainbow, then along the top of it to its end. Do the bands read as a rainbow in every colour set?
+3. **Twenty-Four a Second**: fly beside the film at speed. Does the ball seem to bounce?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Going Up, Down the Plughole and Some Assembly Required (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A building site, whirlpools and a world in layers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Going Up**: fly in at the bottom of a tower and up through the open middle, then out along a crane's arm. Is there room between the beams?
+2. **Down the Plughole**: go in over the rim and ride a thread of water down to the grate. Can you pass a ship in the throat?
+3. **Some Assembly Required**: come in where the slabs are missing, then out along a crack between two of them. Do the layers read as layers?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Before the Tide, Blow Gently and Always Missing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sandcastles, soap bubbles and satellites". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Before the Tide**: fly into a bucket and out again, then round a keep. Does the surf read as a wave coming up the beach?
+2. **Blow Gently**: fly straight through the largest bubble, then in through a wand's hoop. Is there room between the bands?
+3. **Always Missing**: fly between a satellite's wings, then look down at the storm. Does the storm stand out from the sea?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pipework, The Stars with Names and Nobody Saw (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pipes, constellations and crop circles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pipework**: fly in at a broken place and ride the pipe round two bends. Is there room to turn inside?
+2. **The Stars with Names**: fly along the swan from beak to tail, then round the ring of moons. Can you tell the figures from the lines of the chart behind them?
+3. **Nobody Saw**: skim a figure along its outer ring, then climb the beam to the ship. Do the rings read from low down?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Where Stars Begin, Rush Hour and Once Upon a Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pillars of dust, motorways and pop-up books". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Where Stars Begin**: fly in from the wall down a pillar to its head, then to a new star. Do the pillars read as dust and not as brick?
+2. **Rush Hour**: fly along a road under the signs, then down the middle of a ramp. Is there room over the cars?
+3. **Once Upon a Page**: fly in between two layers of a scene and out at the side. Is the gap wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Dearer for It, A Winter of Breaths and Nine Holes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mended pots, a frozen lake and crazy golf". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dearer for It**: fly in through a missing sherd and out by the mouth. Do the gold seams read from far off?
+2. **A Winter of Breaths**: climb beside a stack, or through its rings, to a crack and follow it. Does it feel like being inside ice?
+3. **Nine Holes**: loop the loop, then go under a castle gate and between a mill's legs. Is there room in each?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Old Light, Playtime and Which Way the Wind Blows (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A burst star, a playground and a town of weathervanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Old Light**: fly out from the core through the net, between two fingers, to the blast front. Does it read as one explosion?
+2. **Playtime**: fly through a play tube and between the swings. Are the seats and chains easy to see in time?
+3. **Which Way the Wind Blows**: follow the wind through a windsock and past a vane. Do they all seem to agree on the wind?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Snakes and Ladders, Cable Cars and The Drop (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A board game, a cable car and a parachute drop". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Snakes and Ladders**: fly in at a snake's jaws and down to the tail. Is the tail wide enough to leave by?
+2. **Cable Cars**: fly through a cabin, then through a station along the cable. Is there room beside the cable?
+3. **The Drop**: dive through the crown of a canopy and out between the cords. Are the cords easy to see?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Opposites Attract, Drawing Wheels and Drop In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Magnets, drawing wheels and a skate park". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Opposites Attract**: follow a line from one magnet to another. Is there a way through the crowd of lines close to a pole?
+2. **Drawing Wheels**: ride one line from the pen for a few petals. Can it be followed at speed?
+3. **Drop In**: swing from wall to wall down the pipe, then shoot a tube. Does the largest vessel fit the tube?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Event Horizon, Strike! and Penitentes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A black hole, a strike and snow blades". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Event Horizon**: skim the disc right round, then rise through the halo and out along a jet. Is there room inside the jet?
+2. **Strike!**: follow a ball down a lane and fly through the pins in the air. Do they read as bowling pins?
+3. **Penitentes**: race down an aisle and through a window in one of the tallest blades. Is the window wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Peloton, Playing Fountains and Return to Sender (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A bicycle race, fountains and flying barrels". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Peloton**: fly along the road beside the pack, then through a wheel between the spokes. Can any vessel fit?
+2. **Playing Fountains**: go under the bell of water and back out, then run an arcade. Does the water read as water?
+3. **Return to Sender**: dive through a frame under the arm, then follow a barrel's path to the next engine. Is the path clear?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Eighty-Eight, Seven Gyroscopes and Rice Terraces (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A piano, some gyroscopes and rice terraces". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eighty-Eight**: skim the keys right round, then fly between the hammers and the strings. Is there room for the largest vessel?
+2. **Seven Gyroscopes**: go through all three rings of one and between the spokes. Do the rings read apart from the wheel?
+3. **Rice Terraces**: fly along one terrace between the rows of rice. Does the rice read as rice up close, and does it hold a vessel up?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Glasshouse, The Quarry and Lucky Seven (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A glasshouse, a quarry and some dice". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Glasshouse**: fly the whole walk, once round, without leaving. Do grown plants in the beds block it?
+2. **The Quarry**: go down the benches to a pit floor and under the hoisted block. Is there room between the hoist's legs?
+3. **Lucky Seven**: go in by a pip and out by another. Can the largest vessel fit the smallest die?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Big Top, The Long Line and The Break (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A circus, a power line and a break". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Big Top**: go in under the canvas, through the hoops, and out by the crown. Does the largest vessel fit the crown?
+2. **The Long Line**: follow the wires for five towers, passing under the arms of each. Do the wires read as wires from a tower away?
+3. **The Break**: fly through a ball from end to end, then down a pocket. Can you tell which way each ball is running?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Night Market, Carry the One and Pass It On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A market, a sum and a knock". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Night Market**: fly a street low, under the lanterns. Is there room between the counters? Go inside a great lantern by a gap in its side.
+2. **Carry the One**: thread a rod of beads from top to bottom. Can the largest vessel fit, and do counted beads stand out from idle ones?
+3. **Pass It On**: fly through a row of balls from end to end. Can you tell which ball is swinging?
+4. Frame rate in each with the plants grown. The Night Market is the heaviest, at about 8,000 prisms.
+
+## 🔴 Mill Race, Under Lock and Key and Still Spinning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Water wheels, padlocks and tops". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mill Race**: ride a flume off its end and drop past the buckets, then fly between the spokes. Is there room by the axle?
+2. **Under Lock and Key**: fly a keyhole from front to back. Is it wide enough for the largest vessel?
+3. **Still Spinning**: go into a top by a gap in its side and out by another. Do the curls read as drawn by the points?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Last Piece, Countdown, Down the Stairs and Fanfare (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A jigsaw, a launch, a toy and a band". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Last Piece**: go in by a gap and out by another. Can you tell which floating piece fits where?
+2. **Countdown**: climb the inside of a rocket, in by the open panels low on its side. Is it wide enough?
+3. **Down the Stairs**: fly a spring from one foot to the other. Does the turn at the top fit a vessel?
+4. **Fanfare**: fly down the rings into a bell and turn back out. Is there room?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Great Spans, The Array, The Ballroom and Undone (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Bridges, dishes, lights and a coat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Great Spans**: fly one road from tower to tower. Is there room under the cross beams at full speed?
+2. **The Array**: fly down the rings into a dish. Can a vessel turn out again between the feed and the bowl?
+3. **The Ballroom**: rise through the middle of a chandelier. Is the way up clear?
+4. **Undone**: go in by the open zip and round under the coat. Is it too dark in there to steer?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "A station, a town, a harbour and a camp". Never run in Unity. Toy Box, Cell Selector.
