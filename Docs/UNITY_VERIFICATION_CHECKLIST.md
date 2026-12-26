@@ -3367,7 +3367,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 116. **Tomopteris**: ride each in all four elements. Does the stroke run along its paddles from the tail to the head, do the paddles above and below pass each other cleanly, and do the long whiskers trail wide of them?
 117. **Yi**: ride each in all four elements. Do both skin wings beat without tearing away from the wrist rod or the legs, and do the four ribbons with their paddle tips stay clear of the sting?
 118. **Babirusa, Spinosaurus**: ride each in all four elements. Do the babirusa's tusks stay clear of its brow through a whole trot? Does Spinosaurus's tail paddle stay whole as it sculls, with the sail standing still above it?
-119. **Notonecta**: ride each in all four elements. Do the two oars pull and glide without their hairs crossing the short legs or the body, and do the hairs stay on the oar at full stretch?
+119. (Taken out: the backswimmer was drawn a second time. Nothing to test.)
 120. **Casuarius**: ride each in all four elements. Does the haystack of quills swing after the stride without crossing the legs, and does the helmet sit still on the head?
 121. **Gerris**: ride each in all four elements. Do the four rings stay round and stay at the ends of the legs as it skates, and does it look right with no water under it?
 122. **Remipes, Chlamydoselachus**: ride each in all four elements. Does the wave run up the remipede's oars from tail to head without the oars tangling? Do the shark's back fins stay whole as it winds?
