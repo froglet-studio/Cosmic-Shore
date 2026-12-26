@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door** (2026-12-25), three cells:
+
+- **Nobody Has Come Back for Them**: Great round stones lying about on a beach, cracked all over with yellow in the cracks. Some are still half in the cliff, and one has come open with somebody sitting in it.
+- **Yes, Yes, Yes**: Twenty-three oil pumps with heads like horses, nodding all over a round field, every one at a different place in its nod.
+- **There Is Only One Front Door**: Nine round houses made of earth, every one a plain wall outside and four floors of balconies inside, with a smaller ring in the middle and a hall in the middle of that.
+
 **Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks** (2026-12-25), three cells:
 
 - **Take the Second Exit**: A ball of roads in the air round a town. It has twelve roundabouts, every one has five roads, and every road goes to another roundabout.

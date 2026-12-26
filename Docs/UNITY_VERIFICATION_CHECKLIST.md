@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Come Back for Them**: Weave between the stones along the edge of the sea, look into the open one, and come back under the cliff.
+2. **Yes, Yes, Yes**: Go under a beam as the head comes up, between the legs, and on to the next one while its head is down.
+3. **There Is Only One Front Door**: Drop in over the roof, go round once at the height of the washing, and climb out past the lanterns.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks". Never run in Unity. Toy Box, Cell Selector.
