@@ -1762,7 +1762,9 @@ def seat_card_body(ctx, go, kind):
                     f"    Count: {ref(ctx.c(f'DomainRow/{dname}/Count', 'tmp'))}\n" for dname, dval in DOMAINS)
                 + f"  colorSet: {K.ref(11400000, COLOR_SET, 2)}\n"
                 f"  theme: {K.ref(11400000, K.THEME, 2)}\n"
-                + crew)
+                + crew
+                + "  setByChallengeLine: Set by challenge\n"
+                "  lockedTeamAlpha: 0.4\n")
 
 
 def chevron(parent, key, name, r, glyph):

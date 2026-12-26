@@ -230,7 +230,7 @@ fact:
 | **Briefing** | the card's description + rotating tips | **the objective** — *"Score 20 combat points in 1:30"* |
 | **Objective box** | the mode's win condition + a live counter | **hidden** |
 | **Add AI** | host may seat bots | **gone** — the seat count is the card's minimum, so there is no seat to take |
-| **Intensity / Domain tiles** | pickable | **pinned and dimmed**, because the choice is already made |
+| **Intensity / Domain tiles** | pickable | **pinned and dimmed**, because the choice is already made. On the seat card the teams not flown are dimmed and the role line reads `ConfigureSeatCard.setByChallengeLine` |
 | **Preview** | tap to fly it | **live but look-only** — the arena still plays under AI |
 
 **What is NOT pinned is the mode's end conditions** (above). The controls are locked because the
@@ -255,6 +255,18 @@ Every one of these is **undressed again** when the next ordinary card opens: the
 scene object, so an override applied here has to be handed back. `SetAddAIAvailable` is passed
 `!weekly` rather than only switched off, for exactly that reason — a version that only turned it off
 takes Add AI away from every card after it.
+
+**The lock ends with the challenge's card, on every route** (2026-12-24). Closing the card clears it, a guest drawn
+into a host's lobby clears it, and `OpenForWeeklyChallenge` spends its own arm. Before that, a party GUEST who tapped
+the challenge left the arm standing (their tap returns before `SetSelectedGame`), and the next ordinary card that
+machine hosted opened as the challenge: header, domain and intensity pinned. Held by `WeeklyChallenge_TheLockNeverReachesAnOrdinaryCard`
+and `WeeklyChallenge_AGuestDoesNotCarryItsOwnEarlierLockIntoAHostsLobby`.
+
+**The whole party flies the challenge's domain** (decided 2026-12-26). The host's lobby carries it
+(`LobbySnapshot.ChallengeDomain`, protocol 60), a guest's panel shows the challenge's header and the same locked teams,
+and the host holds every human on it, late joiners included (`ArcadeGameConfigureModal.ChallengeParty.cs`). In a mode
+that cannot end with one team (`NeedsTwoTeams`: Joust, Dog Fight) the challenge seats one AI rival beyond the party.
+A guest's own weekly attempt is neither started nor spent by the host's.
 
 ### Rollover is a period-key comparison, never a timer
 
