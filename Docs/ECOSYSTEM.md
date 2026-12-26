@@ -15958,6 +15958,38 @@ And three that do something odd with their faces:
 
 They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
 
+And three that would rather do it their own way:
+
+- **Nobody Here but Us Branches**: a family of frogmouths pretending to be a branch, with the core sitting in the row and pretending as well.
+- **It Would Rather Walk**: a handfish climbing over the core on its hands, looking cross.
+- **That Noise Is His Chest**: a sage grouse in the middle of his dance, with the core for the middle of his chest.
+
+They ask for a creature that is safe only while it keeps perfectly still, for a creature that has one way to get about and prefers another, and for one that plays its own chest like a drum.
+
+And three with their own idea of which way to go:
+
+- **It Came Down the Stairs Like That**: a nuthatch coming down a tree head first, with the core wedged in the bark for it to hammer at.
+- **Everybody Has the Right of Way**: whirligig beetles going round and round the core on the top of a pond.
+- **It Is Not Carrying That**: a llama that has been given the core to carry, and has sat down.
+
+They ask for a creature that is at home the wrong way up, for one that watches two worlds at once, and for one that knows what it can carry and will not be talked round.
+
+And three that are not finished being what they are:
+
+- **It Is Wearing Its Dinner**: a blue dragon floating on its back under the top of the sea, with the core for the bubble it swallowed.
+- **It Is Mostly Skin**: a colugo in the middle of a jump over the forest, with every bit of skin pulled out flat and the core holding on underneath.
+- **He Is Going to Be a Mother**: a ribbon eel that has gone once round the core to see who is on the other side.
+
+They ask for a creature that puts on the weapons of whatever it eats, for one that is all sail and carries its young on the way, and for one that takes turns at being each.
+
+And three with not very much time:
+
+- **It Could Go at Any Moment**: a grasshopper with the core on its back and both its knees up.
+- **It Had Plans for Tomorrow**: a mayfly on its one evening, with the core between its wings.
+- **It Came with Gears**: a young planthopper with two gear wheels on its hips, which it really has, about to jump over the core.
+
+They ask for a creature that winds itself up first and lets go all at once, for one that has one evening and dances all of it, and for one that grew a machine part and used it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
