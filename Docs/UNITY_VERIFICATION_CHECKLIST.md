@@ -2402,6 +2402,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 258. **Pinto**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the coat: pinto horse (sure 2 and 2). Weak spots: the tail is short, thin and held up, and the muzzle can look like a bent limb.
 259. **Markhor**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 3 and 3).
 260. **Nasua**: ride each in all four elements. Two of two fresh judges named it at the first guess (coati, sure 2 and 2). Weak spot: the ear can look like a small horn.
+261. **Cardinalis**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern cardinal, sure 2 and 2). Weak spot: the beak is a few lines beside the solid mask.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
