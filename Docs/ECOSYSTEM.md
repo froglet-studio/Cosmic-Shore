@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way** (2026-12-25), three cells:
+
+- **The Corner Is Where You Lose the Wheel**: A long sandy race track with seven chariots on it, four horses to each, going round a stone wall with a tall needle and seven dolphins that count the rounds. One chariot has just lost a wheel on the corner. There are five rows of people all the way round, arches behind them, gates at one end, and a town with temples on the far side
+- **It Is Best Out of Three**: Two enormous riders in armour galloping at each other from both ends of a striped fence, with long poles, scarves flying and horses in coloured coats. There are seats up both sides, a royal box, banners, and a camp of striped tents all round the back
+- **They Have the Right of Way**: Hundreds of orange crabs walking down out of a palm forest, over a road and across a beach into the sea. There is a purple bridge built for them over the road, four cars waiting, two people with rakes clearing the way, and houses on legs with people standing on their steps
+
 **It Looked Bigger on the Map, It Is a Black One with a Basket, Full Ones Up, Empty Ones Down** (2026-12-25), three cells:
 
 - **It Looked Bigger on the Map**: A big ship with a flat deck, on a rough sea, and an aeroplane coming in to land on it with its hook down. There are four wires across the deck to catch, more aeroplanes parked with their wings folded, people in coloured shirts waving, a tower at the side, and six smaller ships round the world

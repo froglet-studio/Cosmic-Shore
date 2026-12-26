@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Corner Is Where You Lose the Wheel**: Join the race at the gates and go round with the horses, keep outside the blue one on the corner, then climb over the seats and out through the arches
+2. **It Is Best Out of Three**: Fly along the top of the fence between the two riders just before they meet, then turn up past the royal box and go down over the tents
+3. **They Have the Right of Way**: Start in the trees and go down with the crabs, over the bridge or under it, across the road and out over the water, then turn back with the ones that have had their swim
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Looked Bigger on the Map, It Is a Black One with a Basket, Full Ones Up, Empty Ones Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Looked Bigger on the Map, It Is a Black One with a Basket, Full Ones Up, Empty Ones Down". Never run in Unity. Toy Box, Cell Selector.
