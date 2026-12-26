@@ -263,7 +263,7 @@ SHOTS = {
     "nose": look(at(6.12, 720, 0.1), spot(5.5, 0.0, -40), 104, at(5.8, 1, 0)),
     "rope": look(spot(1.45, -0.62, 130), spot(1.05, -0.28, 30), 96, spot(1.2, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Snowflake", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

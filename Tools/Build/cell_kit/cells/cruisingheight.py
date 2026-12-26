@@ -147,7 +147,7 @@ SHOTS = {
     "along": eye(rd(0.9) * 790 + A * 480, rd(0.9) * 500 - A * 420, 104),
     "back": eye(-A * 1090 + rd(0.6) * 260, A * 40, 110),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Plumage", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Plumage", "cytoplasm": ("Splinter", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

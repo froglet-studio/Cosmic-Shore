@@ -146,7 +146,7 @@ SHOTS = {
     "among": eye(W.unit(_D + _T * 0.24) * 560, W.unit(_D - _N * 0.7) * 620, 104, _D),
     "germs": eye(W.unit(W.fibonacci(38)[22] + _T * 0.42) * 880, W.fibonacci(38)[22] * 1080, 96, _N),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Spore", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Lampions", "cytoplasm": ("Spore", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "PixieCup", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "RockTripe", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

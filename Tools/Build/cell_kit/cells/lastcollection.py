@@ -182,7 +182,7 @@ SHOTS = {
     "card": front(POSTCARDS[1], 4.71, 850, 400, 850, 0),
     "slot": eye(O[0] * 560, O[0] * 1100, O[1], 90),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

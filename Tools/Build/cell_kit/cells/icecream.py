@@ -225,7 +225,7 @@ SHOTS = {
     "ants": {"pos": P(-880, -180, 620).tolist(), "target": P(0, -40, 0).tolist(), "fov": 112},
     "above": {"pos": P(330, 850, -640).tolist(), "target": P(0, 40, 0).tolist(), "fov": 112},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Spoon", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -296,7 +296,7 @@ SHOTS = {
     "crane": look(dirn(1.45, -0.45) * 830, dirn(2.0, 0.05) * 740, 104, dirn(1.8, -0.2)),
     "top": look(eye(2.6, 420, 900), Y * 200, 108, frame(2.6)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

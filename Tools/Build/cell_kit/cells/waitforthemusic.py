@@ -358,7 +358,7 @@ SHOTS = {
     "flask": eye(at(0.30, 3.8) * 850, at(0.03, 4.3) * 560, at(0.0, 4.3), 90),
     "top": eye(OPEN * -640 + AXIS * 860, AXIS * 640 + OPEN * 200, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Note", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

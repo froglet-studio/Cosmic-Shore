@@ -225,7 +225,7 @@ SHOTS = {
     "top": look(rail(0, 0.86)[0] + rail(0, 0.8)[2] * 200 + Y * 60, rail(0, 1.0)[0] + Y * 60, 104, Y),
     "down": look(rail(1, 1.0)[0] + rail(1, 1)[2] * 150 + Y * 90, rail(1, 0.5)[0], 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Leaf", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

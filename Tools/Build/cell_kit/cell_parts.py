@@ -3,6 +3,7 @@
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
+    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -19,6 +20,7 @@ has a collider. Only the look is made here, in the cage's two-tone, out of colou
 from __future__ import annotations
 
 import base64
+import collections
 import hashlib
 import os
 import re
@@ -103,6 +105,16 @@ ABOUT = {
     "Flock": "birds turning together round nothing",
     "Scaffold": "a climbing frame inside two hoops",
     "Ribcage": "the spine and ribs of something very large",
+    "Iris": "six camera irises, each turning in its rim",
+    "Storm": "bands of cloud wound in to an eye, the inner ones faster",
+    "Splash": "six crowns of water and eight drops leaving",
+    "Segments": "an orange with only the skins left, eased apart",
+    "Orrery": "a sun and six worlds on tilted wires, going round",
+    "Ladder": "two strands and their rungs, wound into a ball",
+    "Bronchi": "one stem forking until its tips make a ball",
+    "Stairwell": "two flights of stairs winding round one well",
+    "Nest": "twigs wound round three eggs",
+    "Parasols": "twelve beach umbrellas with their feet together",
     "Girders": "a dome of open girders, some bays never closed",
     "Constellation": "bright knots joined by hairlines, most of the wall empty",
     "Bunting": "strings of pennants, lifting as the wind goes by",
@@ -111,12 +123,41 @@ ABOUT = {
     "Circuit": "tracks on a board, each ending in a pad",
     "Stitches": "a quilter's running stitch",
     "Webs": "orb webs hung in the gaps, trembling",
+    "Contours": "a map's contour lines, every fourth one heavier",
+    "Crazing": "cracked ice, each crack stopping at an older one",
+    "Orbits": "a dozen great hoops, one bead on each",
+    "Swirl": "sixteen lines wound from pole to pole at one slant",
+    "Filings": "iron filings lying along a magnet's pull",
+    "Tendrils": "climbing tendrils that coil on nothing",
+    "Tussock": "tufts of thin grass, far apart, bending together",
+    "Spillikins": "heaps of long thin sticks, as they fell",
+    "Drizzle": "fine straight rain, all one way",
+    "Lace": "crocheted roundels, no two alike",
+    "Trellis": "panels of garden trellis", "PaperChains": "paper chains from hook to hook", "Rails": "railway lines on long curves",
+    "Telegraph": "telegraph poles and their wires", "Fronds": "fern fronds in clumps", "Brambles": "arching canes with thorns",
+    "Geese": "skeins of geese going over", "Rigging": "shrouds, ratlines and stays", "Score": "ribbons of written music",
+    "Tracery": "the stone of tall windows, the glass gone",
+    "Clockwork": "trains of thin wheels, turning", "Pinwheels": "paper pinwheels, turning", "Butterflies": "butterflies opening and closing",
+    "Lampions": "strings of paper lanterns, swinging", "Flames": "tongues of flame in outline", "Lightning": "forked lightning, caught",
+    "Steam": "wisps that rise and roll over", "Pawprints": "the tracks of something that walked round", "Ammonites": "ribbed ammonites lying as they settled",
+    "Labyrinths": "round mazes scratched on the wall",
     "Confetti": "a pinch of cut paper", "Dart": "a paper plane", "Star": "a five-pointed star", "Note": "a quaver",
     "Button": "a coat button", "Whelk": "a turret shell", "Bee": "a bee", "Spark": "a four-armed glint",
+    "Bubbles": "three bubbles going up", "Rain": "a handful of rain", "Jelly": "a small jellyfish", "Tadpole": "a tadpole in mid-stroke",
+    "Rod": "a microbe and its whips", "Gull": "a gull on set wings", "Butterfly": "a butterfly, half shut", "Key": "a door key",
+    "Coin": "a coin in the air", "Spoon": "a spoon", "Bolt": "a bolt with its nut on", "Boat": "a folded paper boat",
     "Horizon": "one level line of light all round", "Dawn": "light from one end of the sky, gone before the other",
     "Smoke": "small wisps with dark between", "Beacon": "one far light in a ring of haze",
     "Edge": "a galaxy edge on, one bright line", "Lanterns": "few stars, near ones", "Shallows": "light on a pool's floor",
     "Leadlight": "a fine hard net over slow colour", "Hush": "one slow swell, for busy worlds",
+    "Coal": "a fire gone to coals, low on one side", "Well": "a little light straight overhead", "Trench": "light only from far below",
+    "Neighbour": "one small galaxy, a long way off", "Pinpricks": "the smallest stars, dim and even", "Afterglow": "a torn band of light nearly gone",
+    "Gauze": "a cloud here and there, black between", "Frost": "a net so faint it is felt more than seen", "Pencil": "very wide cells, drawn in pencil",
+    "Vigil": "two small lights at two ends of the dark",
+    "Aurora": "light hung in folds, right round", "Pleats": "one low hem of light in narrow pleats", "Colony": "other cells, near and far",
+    "Elder": "one other cell, filling a third of the sky", "Moonrise": "one other cell over a level line of light",
+    "Shafts": "light coming down through water", "Upwelling": "light coming up out of the floor", "Currents": "a chart's lines, wide apart",
+    "Marbling": "a chart's lines, crowded close",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -532,7 +573,6 @@ def look(names, folder):
 
 def wearers():
     """How many cells name each part, read from their PARTS lines."""
-    import collections
     import glob
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
@@ -543,13 +583,69 @@ def wearers():
     return worn
 
 
+# parts that never crowd the world in front of them: thin, dark and mostly open
+QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
+         "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
+         "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
+         "Stitches", "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
+
+
+def backdrops():
+    """What each cell stands in front of: {key: (membrane, sky)}, the shared part being None."""
+    import glob
+    out = {}
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        slot = dict(re.findall(r'"(membrane|sky)":\s*"(\w+)"', line[0])) if line else {}
+        out[os.path.basename(path)[:-3]] = (slot.get("membrane"), slot.get("sky"))
+    return out
+
+
+def crowded(keys):
+    """A line for each of these cells whose backdrop too many others share, with rarer quiet parts to try. Advice, not a fault."""
+    every = backdrops()
+    pairs, walls, lights = (collections.Counter(x) for x in (every.values(), *zip(*every.values())))
+    rare = lambda table, worn: ", ".join(sorted((n for n in table if n in QUIET), key=lambda n: worn[n])[:4])
+    return [f"  {k}: {pairs[every[k]]} cells stand before {every[k][0] or 'the shared wall'} and {every[k][1] or 'the shared sky'}. "
+            f"Rarer and as quiet: {rare(MB.MEMBRANES, walls)}; {rare(SK.SKIES, lights)}"
+            for k in keys if k in every and pairs[every[k]] > CROWD]
+
+
+def covered(layout, rays=1500):
+    """How much of the view of the nucleus the cell's own prisms stand in, 0 to 1: rays from the middle, each prism a
+    disc of its broad face's area, everything between the middle and 700 units."""
+    k = np.arange(rays) + .5
+    z, turn = 1 - 2 * k / rays, np.pi * (1 + 5 ** .5) * k
+    ray = np.c_[np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z]
+    at, size = np.asarray(layout["pos"], float), np.sort(np.asarray(layout["size"], float), axis=1)
+    far = np.linalg.norm(at, axis=1)
+    near = (far > 1) & (far < 700)
+    if not near.any():
+        return 0.0
+    width = np.minimum(np.sqrt(size[near, 1] * size[near, 2] / np.pi) / far[near], 1.2)
+    return float((ray @ (at[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
+
+
 def main(argv):
+    if argv[:1] == ["covered"]:
+        import cell
+        import world
+        for m in cell.cells(argv[1].split(",") if argv[1:] else ()):
+            path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    hidden = covered(world.decode(fh.read()))
+                print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+        return 0
     if argv[:1] == ["list"]:
         worn = wearers()
         for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
-            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {ABOUT[n]}" for n in table))
+            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {'quiet  ' if n in QUIET else '       '}{ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
-        print("  the number is how many cells wear it: of two that suit, take the rarer")
+        print("  the number is how many cells wear it: of two that suit, take the rarer. Quiet: dark and open, for a busy world")
+        print("  backdrops worn most: " + ", ".join(f"{w or 'shared'}+{k or 'shared'} {n}" for (w, k), n in collections.Counter(backdrops().values()).most_common(6)))
         return 0
     if argv[:1] == ["look"]:
         names = [n for n in argv[1].split(",") if n] if len(argv) > 1 else []

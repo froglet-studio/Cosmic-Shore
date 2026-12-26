@@ -15,7 +15,7 @@ KEY = "waterflea"
 SEED = 1669
 NAME = "Water Flea"
 DESCRIPTION = "You are inside a glass animal, and the core is her egg. Follow the gut round her back past seven young ones, look out through her single great eye, then leave by the open front, between the combs, under her feathered oars."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Bubbles", "clumps"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the water flea herself, alive, with the cell's core for her egg",
     "today": "the world lays her whole, at the end of a stroke; the drifters she would eat live round her",

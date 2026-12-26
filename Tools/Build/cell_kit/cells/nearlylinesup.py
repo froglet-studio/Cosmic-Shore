@@ -231,7 +231,7 @@ SHOTS = {
     "room": look(at(STEP * 14.6, 40, 210)[0], at(STEP * 11.6, -60, 120)[0], 94, Y),
     "lamp": look(at(STEP * 5, 120, 110)[0], -at(STEP * 5, 0, 700)[0], 92, Y),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Wicker", "cytoplasm": ("Petal", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Windings", "membrane": "Clockwork", "cytoplasm": ("Petal", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

@@ -221,7 +221,7 @@ SHOTS = {
     "valve": by(3, 0.6, 310, 90),
     "end": by(4, 0.02, 300, 130),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Bolt", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
     {"species": "AirPlant", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.6},

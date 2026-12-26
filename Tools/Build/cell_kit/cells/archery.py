@@ -222,7 +222,7 @@ SHOTS = {
     "archer": look(at(3, GAP - 0.42, 150, 190)[0], at(3, GAP + 0.08, 110)[0], 76),
     "over": look(at(5, GAP * 1.1, 520, 330)[0], at(5, GAP * 0.35, 190)[0], 86),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Turbine", "membrane": "Filings", "cytoplasm": ("Feather", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

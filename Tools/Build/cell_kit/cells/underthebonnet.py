@@ -189,7 +189,7 @@ SHOTS = {
     "gears": eye(TRAINS[0] * 520, TRAINS[0] * 850, line(TRAINS[0], 1.0), 90),
     "plug": front(max(PLUGS, key=lambda d: min(angle(d, x) for x in PISTONS)), 0.4, 700, 420, 860, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Girders", "nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "LanternCap", "element": "Charge", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.3},

@@ -15,7 +15,7 @@ KEY = "stagbeetles"
 SEED = 73
 NAME = "Stag Beetles"
 DESCRIPTION = "Two armoured giants are wrestling for the core and neither will let go. Shoot the window between their locked jaws, then run the hall of legs under one belly and out beneath an open wing."
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Samara", "clumps"),
+PARTS = {"nucleus": "Ribcage", "membrane": "Canopy", "cytoplasm": ("Samara", "clumps"),
          "sky": "Hearth"}
 ORIGIN = {
     "maker": "two living beetles in the middle of a fight that neither can win",

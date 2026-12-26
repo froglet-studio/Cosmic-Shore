@@ -297,7 +297,7 @@ SHOTS = {
     "bound": by(DIR((0.95, 0.05, 0.05)), 400, 2.17, 210, 90),
     "home": look(DIR((0.2, -0.25, 1)) * 660, HOME, 84),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Dust", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

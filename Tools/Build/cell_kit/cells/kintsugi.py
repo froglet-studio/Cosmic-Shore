@@ -204,7 +204,7 @@ SHOTS = {
     "vase": by(4, 200, 330, 800, 690, 86),
     "jar": by(3, 240, -330, 800, 680, 86),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Shattered", "membrane": "Tracery", "cytoplasm": ("Dust", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "Orchid", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.7},
     {"species": "Calla", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},

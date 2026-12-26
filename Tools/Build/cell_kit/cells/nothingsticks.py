@@ -245,7 +245,7 @@ SHOTS = {
     "bounce": eye(np.array([0, -900, 760]), np.array([0, 60, 740]), 104, (0, 0, 1)),
     "between": eye(_D * 505 + W.tangent_pair(_D)[0] * 330, _D * 660, 98, _D),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bud", "membrane": "Webs", "cytoplasm": ("Tadpole", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "GiantPad", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.35},
     {"species": "Lotus", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

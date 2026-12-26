@@ -127,7 +127,7 @@ SHOTS = {
     "among": {"pos": (W.unit(D0 + O0 * 0.32) * 850).tolist(), "target": (W.unit(D0 - O0 * 0.3) * 820).tolist(), "fov": 92},
     "foot": {"pos": (W.unit(D0 + O0 * 0.5) * 530).tolist(), "target": (D0 * 700).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Lace", "cytoplasm": ("Petal", "even"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "Allium", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

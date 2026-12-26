@@ -187,7 +187,7 @@ SHOTS = {
     "hunter": by(2, 60, -80, 540, 960, 84),
     "scorpion": by(3, 0, -70, 540, 940, 84),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Dust", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
     {"species": "Blowball", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},

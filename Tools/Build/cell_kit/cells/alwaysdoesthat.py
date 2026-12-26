@@ -252,7 +252,7 @@ SHOTS = {
     "coal": eye(-X * 200 - Z * 760 - UP * 160, -X * 560 - Z * 400 - UP * 580, UP, 100),
     "stairs": eye(-Z * 520 - UP * 260 + X * 60, at(0.10, 4.6) * 1000, UP, 108),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Columns", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Knot", "membrane": "Columns", "cytoplasm": ("Ash", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

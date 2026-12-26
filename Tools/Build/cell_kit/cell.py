@@ -674,6 +674,8 @@ def main(argv):
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
+    if not check and keys and (note := cell_parts.crowded(keys)):
+        print("\nBackdrops many cells share already (advice)\n" + "\n".join(note))
     print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells passed")
     return 0 if all(ok) else 1
 

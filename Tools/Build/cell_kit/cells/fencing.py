@@ -219,7 +219,7 @@ SHOTS = {
     "mask": look(FRONT * 1040 + H[:, 1] * 120 + H[:, 0] * 140, H[:, 1] * 20, 74, H[:, 1]),
     "polite": side(3, 0, 470, 180),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Flames", "cytoplasm": ("Splinter", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.45},

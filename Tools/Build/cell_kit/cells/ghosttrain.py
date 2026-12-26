@@ -408,7 +408,7 @@ SHOTS = {
     "coffins": ride(0.36, 70, 0, 0.05),
     "over": ride(0.60, 260, 120, 0.08, 0, 88),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Webs", "cytoplasm": ("Leaf", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Tendril", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

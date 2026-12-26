@@ -15,7 +15,7 @@ KEY = "hedgehog"
 SEED = 439
 NAME = "Not at Home"
 DESCRIPTION = "A hedgehog has rolled itself up round the core with only its nose and its toes showing. Fly in past the nose to the soft side, or outside, down the partings between the spines, among the leaves that are stuck on them."
-PARTS = {"nucleus": "Cone", "membrane": "Canopy", "cytoplasm": ("Leaf", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Cone", "membrane": "Canopy", "cytoplasm": ("Leaf", "layers"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living hedgehog, that heard something at the edge of the lawn",
     "today": "danger prisms point the same way whatever a creature is doing",

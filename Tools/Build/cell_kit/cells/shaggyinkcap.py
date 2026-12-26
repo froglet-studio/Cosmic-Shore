@@ -218,7 +218,7 @@ SHOTS = {
     "above": {"pos": P(-440, 800, 660).tolist(), "target": P(0, 60, 0).tolist(), "fov": 120},
     "low": {"pos": P(-300, -520, 940).tolist(), "target": P(0, 60, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Tussock", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "InkCap", "element": "Mass", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

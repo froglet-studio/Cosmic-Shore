@@ -163,7 +163,7 @@ SHOTS = {
     "down": eye([120, 1090, 120], [0, 0, 60], 100, up=Z),
     "behind": eye([-560, 180, -960], [0, 40, 0], 110),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Pawprints", "cytoplasm": ("Dust", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "LeafSpray", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

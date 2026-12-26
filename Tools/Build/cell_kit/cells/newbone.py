@@ -155,7 +155,7 @@ SHOTS = {
     "diggers": eye(V * 980 + A * 300, A * 560 - V * 60, 92),
     "outside": eye(-V * 700 - A * 860 + S * 200, A * 100, 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Roots", "cytoplasm": ("Rod", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "ReindeerLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

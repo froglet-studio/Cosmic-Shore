@@ -201,7 +201,7 @@ SHOTS = {
     "spanner": eye(S * 560, S * 950, line(S, 1.0), 84),
     "tape": front(TAPES[0], 0.2, 700, 420, 610, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Girders", "nucleus": "Gears", "cytoplasm": ("Dust", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "Morel", "element": "Charge", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.1},

@@ -37,6 +37,13 @@ Material:
     - _CoreBrightness: 0
     - _CoreHaloSize: 0.303
     - _CoreSize: 0.029
+    - _CurrentLines: 14
+    - _CurrentScale: 1.2
+    - _CurrentStrength: 0
+    - _CurrentWidth: 0.003
+    - _CurtainHeight: 0.05
+    - _CurtainScale: 3
+    - _CurtainStrength: 0
     - _DriftSpeed: 0.1
     - _DustScale: 4.99
     - _DustStrength: 0.945
@@ -46,6 +53,14 @@ Material:
     - _GalacticWidth: 0.047
     - _NebulaScale: 2.5
     - _NebulaStrength: 0.1
+    - _ShaftFalloff: 2
+    - _ShaftScale: 6
+    - _ShaftStrength: 0
+    - _SisterCount: 5
+    - _SisterSeed: 0
+    - _SisterSize: 0.2
+    - _SisterStrength: 0
+    - _SisterVeins: 4.5
     - _StarBaseProb: 0.025
     - _StarBrightness: 0.7
     - _StarConcentration: 2
@@ -69,6 +84,8 @@ Material:
     - _NebulaColor1: {r: 0.023529422, g: 0.027056675, b: 0.5176471, a: 1}
     - _NebulaColor2: {r: 0.04, g: 0.25, b: 0.55, a: 1}
     - _NebulaColor3: {r: 0.2126609, g: 0.078431375, b: 0.5019608, a: 1}
+    - _ShaftDirection: {r: 0.2, g: 1, b: 0.1, a: 0}
+    - _SisterDirection: {r: 0.6, g: 0.3, b: 0.7, a: 0}
     - _StarColorCool: {r: 1, g: 0.7014107, b: 0.5370987, a: 1}
     - _StarColorHot: {r: 0.82665706, g: 0.88082502, b: 1, a: 1}
     - _StarColorWarm: {r: 1, g: 0.8962439, b: 0.6651851, a: 1}

@@ -15,7 +15,7 @@ KEY = "kingfisher"
 SEED = 491
 NAME = "Already Too Late"
 DESCRIPTION = "A kingfisher is coming straight down on the core with its wings shut back, and the fish have just heard about it. Fly down the length of the bird to the tip of its bill, out over the first ripples, and under the water after the fish."
-PARTS = {"nucleus": "Shattered", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Shattered", "membrane": "Kelp", "cytoplasm": ("Tadpole", "streams"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living kingfisher, and a pool that was quite still",
     "today": "a hunter comes at its prey along the ground both of them are on",

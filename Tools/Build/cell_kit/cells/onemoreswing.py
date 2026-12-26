@@ -237,7 +237,7 @@ SHOTS = {
     "wall": eye(at(0.30, 2.0) * 760, at(0.10, 2.75) * 1100, AXIS, 92),
     "out": eye(at(-0.12, 0.05) * 560, HOLE * 1100, AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"membrane": "PaperChains", "nucleus": "Scaffold", "cytoplasm": ("Dust", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

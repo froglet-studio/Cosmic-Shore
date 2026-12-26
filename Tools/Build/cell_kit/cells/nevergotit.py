@@ -161,7 +161,7 @@ SHOTS = {
     "among": eye(at(-930, -60, 330), at(60, 0, 200), 106),
     "up": eye(at(260, -620, 760), at(0, 330, 0), 108),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Gears", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

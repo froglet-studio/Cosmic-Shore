@@ -209,7 +209,7 @@ SHOTS = {
     "through": look(W.unit(np.cross(BIG, Z) + BIG * 0.4) * 860, W.unit(np.cross(BIG, Z) * 0.4 + BIG * 0.5 + Z) * 760, 98, BIG),
     "won": look(np.cross(BIG, Z) * 930 + BIG * 190, np.cross(BIG, Z) * 300 + Z * 620, 94, BIG),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

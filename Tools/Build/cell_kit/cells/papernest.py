@@ -134,7 +134,7 @@ SHOTS = {
     "combs": eye(_x * 930 - _y * 330 + AXIS * 330, AXIS * 60 - _y * 500, 92),
     "door": eye(DOOR * 1340 + _x * 100, DOOR * 600, 74),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Barb", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Nest", "cytoplasm": ("Barb", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.5},
     {"species": "LanternCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.4},

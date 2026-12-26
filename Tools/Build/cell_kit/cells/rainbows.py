@@ -201,7 +201,7 @@ SHOTS = {
     "storm": {"pos": (CLOUDS[2] * 640 + W.tangent_pair(CLOUDS[2])[0] * 390).tolist(), "target": (CLOUDS[2] * 760).tolist(), "fov": 90, "up": CLOUDS[2].tolist()},
     "end": bowed(2, 420, 110, 260, -150),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Rain", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Barley", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
