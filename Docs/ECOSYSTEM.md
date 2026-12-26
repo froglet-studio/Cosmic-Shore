@@ -15934,6 +15934,14 @@ And three that have made room for the core:
 
 They ask for small bright creatures that keep warm by sitting in a row, for a creature so loud that the one it is singing to has to lean back, and for a creature that gets to the top of things by standing up.
 
+And three that have the core in the middle of what they are doing:
+
+- **It Is Doing It for No Reason**: a beluga under the ice blowing rings, each bigger than the last, with the core in the second.
+- **Go Under, It Will Not Notice**: a Japanese spider crab standing over the core on its long banded legs.
+- **He Is Only Saying Good Morning**: a howler monkey at sunrise with his mouth wide open, the core for his throat and his beard standing out all round it.
+
+They ask for a creature that makes something round and pretty, looks at it, and makes another, for a creature that is a very small roof on a very large set of pillars, and for one that shouts in the morning so that nobody has to fight.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

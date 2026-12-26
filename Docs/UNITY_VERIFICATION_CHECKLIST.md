@@ -2906,6 +2906,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Doing It for No Reason, Go Under, It Will Not Notice and He Is Only Saying Good Morning (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Doing It for No Reason**: go through the three rings one after another, with the core in the second. Is there room between the core and its ring?
+2. **Go Under, It Will Not Notice**: go in between two legs, round the core underneath and out between two more. Can you find the crab at the top?
+3. **He Is Only Saying Good Morning**: come up through the beard to the core and in under his chin. Does the face read as shouting?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 There Is Somebody in My Place, She Is Standing Right Next to Him and It Has Never Once Had a Drink (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
