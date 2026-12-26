@@ -3776,6 +3776,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1d1d7f35fe36d905b89a701cdcf242f4, type: 2}
     - {fileID: 11400000, guid: c3927554be737d1919f7360fd79ddaa1, type: 2}
     - {fileID: 11400000, guid: 308a562d6071fe67cae7ed69bcb18dc1, type: 2}
+  - Name: Spirogyra
+    ElementConfigs:
+    - {fileID: 11400000, guid: 18bf765ec0d1a036388438ce7e92dcb4, type: 2}
+    - {fileID: 11400000, guid: dcbabe8c94089bb10805fe396a22b97c, type: 2}
+    - {fileID: 11400000, guid: 28232411a5085a2178109eadd07b3b65, type: 2}
+    - {fileID: 11400000, guid: c5bbc14e47502f01470b68bdf0dae0d0, type: 2}
+  - Name: Dinobryon
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8df0378b7b92d96087b9a8b7b57ae196, type: 2}
+    - {fileID: 11400000, guid: 6f28019fde701e2f84ed23f073cbb96d, type: 2}
+    - {fileID: 11400000, guid: 19ee3697694196896bcf61ab476252d2, type: 2}
+    - {fileID: 11400000, guid: 0dec00327e8f2e5d31a51bdc047de2a7, type: 2}
+  - Name: Globigerina
+    ElementConfigs:
+    - {fileID: 11400000, guid: bb46aedabd24c867da040545a05688ef, type: 2}
+    - {fileID: 11400000, guid: c34bf87c59ceaa2eb777db7956d634c3, type: 2}
+    - {fileID: 11400000, guid: b700bc0fb7ca69bba208423d8486d16f, type: 2}
+    - {fileID: 11400000, guid: 63b3a37c68abe2e9ba012e2a94f7e656, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5067,6 +5085,12 @@ MonoBehaviour:
     Description: "One cell, folded once and cut very carefully with scissors. Each element is its own plant."
   - Species: WaterNet
     Description: "It catches nothing. It is a net made of net, and what it makes is more net. Each element is its own plant."
+  - Species: Spirogyra
+    Description: "Two threads of pond with a spring coiled in each. They have started to build across. Each element is its own plant."
+  - Species: Dinobryon
+    Description: "It lives in a vase, and has put a vase in the vase. You see where this is going. Each element is its own plant."
+  - Species: Globigerina
+    Description: "It outgrows a room and builds a bigger one next to it. Most of the sea floor is its old rooms. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

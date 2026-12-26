@@ -783,6 +783,10 @@ Each of these was wrong in the first picture and right after the change named.
   each face filled the other's gaps. One thick sheet, with arms that fork (`limb()` calling itself), was the star at once.
 * **Fewer, larger discs.** Twenty-four wheels on a globe were a crust; fourteen of the same total area, each dished to the
   globe and set over and under its neighbours, were wheels (`Coccolith`).
+* **A vase needs a closed rim and a thin foot.** Dinobryon's vases with eight separate lip plates were flowers, and with fat feet they were one knobbly branch.
+  One ring of short plates round the top and a foot a quarter as wide as the belly made every one a vase.
+* **What is inside must be wider than what holds it.** Spirogyra's ribbon was lost among the rings of its own walls. Half the rings, thin edges and a ribbon
+  one and a half times as wide, and the thread is glass.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

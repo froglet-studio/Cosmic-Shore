@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 A drop of water: Spirogyra, Dinobryon, Globigerina (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Spirogyra**: about 630 prisms, two clear threads 165 units long joined by three bridges, a ribbon winding up inside each. Can a vessel fly up inside a thread, and between the two past the crystal? Does the ribbon stand out from the thin walls?
+2. **Dinobryon**: about 570 prisms, eleven open vases standing in one another's lips, 160 units wide. Do the thin stems hold the branches on as it grows, and does a branch wither cleanly when its stem is cut?
+3. **Globigerina**: about 550 prisms, five plated bubbles in a spiral with needles up to 30 units long. Are the needles seen in time, or does a pilot fly into them?
+
 ## 🔴 Drifters: Coccolith, Micrasterias, WaterNet (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
