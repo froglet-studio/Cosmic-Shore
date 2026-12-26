@@ -2834,6 +2834,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Odd bodies: MedusasHead, CrestedCactus, Medinilla, Cladonia (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MedusasHead**: about 930 prisms and 125 units wide, but only 20 tall. Do its arms lie on the ground, or float over it?
+2. **CrestedCactus**: the wall curls round the crystal and is open on one side. Can a vessel find the way in?
+3. **Medinilla**: do the chandeliers hang clear of the ground where the plant is sown on a slope?
+4. **Cladonia** (a reindeer lichen; the game already had another plant of that name): about 950 prisms, most of them thin tips. Do the tips still show from 300 units, or does the cushion dissolve?
+
 ## 🔴 Tangles and spires: Bramble, QuakingGrass, Silversword (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -3536,6 +3536,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 17688e8142ef6b136966d4fc4ea753e1, type: 2}
     - {fileID: 11400000, guid: cfec034cdc7022c3ac1dbf690f1db0b7, type: 2}
     - {fileID: 11400000, guid: 3705ab24184b4cc6c1673647d5461c66, type: 2}
+  - Name: MedusasHead
+    ElementConfigs:
+    - {fileID: 11400000, guid: 197ff668da1c9ac0dfcfb368862c2d4e, type: 2}
+    - {fileID: 11400000, guid: b4e7644cb41f85694aeeeb67ea13612b, type: 2}
+    - {fileID: 11400000, guid: ed63c9f566f1ecebd34eb6dfafdf1833, type: 2}
+    - {fileID: 11400000, guid: 7ef16671820a82a949c93de4e9410ddc, type: 2}
+  - Name: CrestedCactus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 56fc2eed30071d17d5dc1e7e9e7f1097, type: 2}
+    - {fileID: 11400000, guid: b2e27649be0b8a46a467d4141e06115b, type: 2}
+    - {fileID: 11400000, guid: 227271f383d57fd060ae39c97f6843f3, type: 2}
+    - {fileID: 11400000, guid: 5a49814c1caa92c669b7197313daf992, type: 2}
+  - Name: Medinilla
+    ElementConfigs:
+    - {fileID: 11400000, guid: c9bd5cdb5a2218b75584427df6206444, type: 2}
+    - {fileID: 11400000, guid: 7dd3d31f81a3efd563759d0c32d03486, type: 2}
+    - {fileID: 11400000, guid: 0d1402b01dc38d31bb1d1834a31ae2b8, type: 2}
+    - {fileID: 11400000, guid: 341da161851f1985b703a2fd7c1e896b, type: 2}
+  - Name: Cladonia
+    ElementConfigs:
+    - {fileID: 11400000, guid: d41e689f8c983dde13b60b5288d8805a, type: 2}
+    - {fileID: 11400000, guid: 66e90e3ad21e85832043fc06e53d20f8, type: 2}
+    - {fileID: 11400000, guid: f8d6f1354b910f0e4f7956e85d727eed, type: 2}
+    - {fileID: 11400000, guid: 420b027a79716339ea3057a3c8de993a, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4747,6 +4771,14 @@ MonoBehaviour:
     Description: "Nothing is wrong. It always shakes like that. Each element is its own plant."
   - Species: Silversword
     Description: "It waits fifty years, flowers once, and does not do it quietly. Each element is its own plant."
+  - Species: MedusasHead
+    Description: "Do not worry about looking at it. It is far more interested in the ground. Each element is its own plant."
+  - Species: CrestedCactus
+    Description: "It was meant to be a column. Something went sideways, beautifully. Each element is its own plant."
+  - Species: Medinilla
+    Description: "Somebody has hung the good chandeliers outside. Each element is its own plant."
+  - Species: Cladonia
+    Description: "Two living things in one coat, and slower than either. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
