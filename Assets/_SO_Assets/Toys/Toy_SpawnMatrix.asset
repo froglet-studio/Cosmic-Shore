@@ -3584,6 +3584,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2f390211683f43556b0abd5c7161f5f3, type: 2}
     - {fileID: 11400000, guid: c81210ec07acd1f15f4d2fab37cbccfe, type: 2}
     - {fileID: 11400000, guid: eb8ebaf5c6b2b1971559865905f79d50, type: 2}
+  - Name: Archimedes
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8af8235d2c3d4c0015372d0414949d1a, type: 2}
+    - {fileID: 11400000, guid: 7ba6aae15be3d082898d66a6cdc5b55e, type: 2}
+    - {fileID: 11400000, guid: c06156a5c5834280d8f83c6e2e020ee9, type: 2}
+    - {fileID: 11400000, guid: 58eadaaa854f405cf6133c0e6ce9395d, type: 2}
+  - Name: Archaeocyath
+    ElementConfigs:
+    - {fileID: 11400000, guid: 52bb09ad141b787c3e63c70e3bd598f1, type: 2}
+    - {fileID: 11400000, guid: 376704c596b07ec0b871a9879c7346c5, type: 2}
+    - {fileID: 11400000, guid: ff9a9f92c446040ca5fb940b07e62fcf, type: 2}
+    - {fileID: 11400000, guid: 5ff11a23167699d05ce0b52d1e985a72, type: 2}
+  - Name: LacePlant
+    ElementConfigs:
+    - {fileID: 11400000, guid: bd2714fbad2b2b53a351f8d05870918d, type: 2}
+    - {fileID: 11400000, guid: 4e70adb0b44ed7002e84dc8de9afac6b, type: 2}
+    - {fileID: 11400000, guid: 3243165886839fc0dcd633753bb5c317, type: 2}
+    - {fileID: 11400000, guid: e8d1ef0909d4611e1ea1842e43ef77ec, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4811,6 +4829,12 @@ MonoBehaviour:
     Description: "It was here before anybody had a front or a back. It never saw the need. Each element is its own plant."
   - Species: Padina
     Description: "A peacock's tail with no peacock on the end. It says it is better this way. Each element is its own plant."
+  - Species: Archimedes
+    Description: "A staircase for something that never had feet. Each element is its own plant."
+  - Species: Archaeocyath
+    Description: "It built the first reef there ever was, and then did not stay to see what moved in. Each element is its own plant."
+  - Species: LacePlant
+    Description: "It left out everything it did not need, and what it did not need was the leaf. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

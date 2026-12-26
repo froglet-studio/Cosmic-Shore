@@ -773,6 +773,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **A name search does not find a twin.** A second Chinese lantern plant got as far as a commit because the first is
   called `PaperLantern`, and a second reindeer lichen was only renamed when the name was taken: a taken name means a taken plant. List `Lifeforms/Figures/*.bytes` and read every name before drawing, and search the drawings'
   docstrings for the plant's common names.
+* **Lace is the cheapest big form there is.** Long lines one way, short bars across them, and nothing in the holes: a
+  corkscrew 93 units tall took 690 prisms (`Archimedes`), and all three lace bodies read on the first drawing. What it
+  needs is a heavier outline than filling (rim 2.6, ribs 1.9, cross bars 1.0 to 1.4) and one surface function
+  `at(i, u)` that every bar takes both its ends from, so the holes stay four-sided however the sheet bends.
+* **Look before you name the drawing file, too.** `lace_figures.py` was already four shipped plants when a new file of
+  that name was written over it. The roster check caught it ("species with no description"); `ls Tools/Build/*_figures.py` first is cheaper.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
