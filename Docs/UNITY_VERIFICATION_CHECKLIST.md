@@ -2809,6 +2809,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 The hedge: SolomonsSeal, Asparagus, GarlicScape, SpindleBerry (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SolomonsSeal**: do the bells hang clear of each other in pairs, with the leaves above the stem and never through it?
+2. **Asparagus**: do the scales lie against the shaft, and does the tip close to a point in all four elements?
+3. **GarlicScape**: does each loop clear its own stem, and can a small vessel fly through it?
+4. **SpindleBerry**: does the cap read as four lobes, with the seed hanging out below it?
+
 ## 🔴 A kitchen garden: BrusselsSprout, Turnip, Cherry, Aubergine (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
