@@ -105,6 +105,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Spillikins | heaps of long thin sticks | still | felled woods, nests, games, needles |
 | Drizzle | fine straight rain, all one way | still | towns, waterfalls, deep water, bells |
 | Lace | crocheted roundels, no two alike | still | flowers, chalk plankton, old things, tea |
+| Trellis | arched panels of garden trellis | still | climbers, fruit, kitchen gardens |
+| PaperChains | paper chains from hook to hook | still | parties, fairs, toys, games |
+| Rails | railway lines on long curves | still | trains, roads, races, anything on wheels |
+| Telegraph | poles over the hills, four wires sagging | still | machines, messages, wide country |
+| Fronds | fern fronds in clumps | still | woods, wet valleys, plants that hunt |
+| Brambles | arching canes, thorns raked back | still | old trees, seed heads, thickets, ruins |
+| Geese | skeins of geese, all bound one way | still | skies, birds, autumn, things that fly |
+| Rigging | shrouds with ratlines, stays from head to head | still | ships, tents, harbours, ropes |
+| Score | ribbons of written music | still | instruments, dances, clocks |
+| Tracery | the stone of tall windows, the glass gone | still | old buildings, knights, glass |
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,

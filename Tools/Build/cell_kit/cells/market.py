@@ -179,7 +179,7 @@ SHOTS = {
     "roofs": by(1, 0.55, -40, 850, 0.8, 0, 560, 90),
     "crossing": by(1, 0.9, 60, 640, 0.75, 0, 800, 96),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Coin", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "PaperChains", "cytoplasm": ("Coin", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Calla", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

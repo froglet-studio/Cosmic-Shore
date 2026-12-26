@@ -242,7 +242,7 @@ SHOTS = {
     "beast": by(4, 160, -430, 60, 200),
     "house": by(5, 250, -360, 80),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Crazing", "cytoplasm": ("Grain", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

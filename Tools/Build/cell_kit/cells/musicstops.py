@@ -191,7 +191,7 @@ SHOTS = {
     "lucky": look((X * math.cos(2.03) + Z * math.sin(2.03)) * 600 + Y * 640, (X * math.cos(2.03) + Z * math.sin(2.03)) * 1010 + Y * 230, 84, Y),
     "ring": look(X * 960 + Y * 520, -X * 300 + Y * 330, 98, Y),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Cilia", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "PaperChains", "cytoplasm": ("Dust", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

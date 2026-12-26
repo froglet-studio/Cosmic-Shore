@@ -205,7 +205,7 @@ SHOTS = {
     "ducks": {"pos": P(900, -430, 560).tolist(), "target": P(0, 0, 0).tolist(), "fov": 114},
     "door": {"pos": P(620, 200, -900).tolist(), "target": P(0, 0, 0).tolist(), "fov": 112},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Bolt", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Rails", "cytoplasm": ("Bolt", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

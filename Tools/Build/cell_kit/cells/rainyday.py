@@ -196,7 +196,7 @@ SHOTS = {
     "street": under(2, 1.9, -1.1, -0.5, 2.2, 84),
     "gone": {"pos": (GONE * 0.86 + W.tangent_pair(W.unit(GONE))[0] * 420).tolist(), "target": GONE.tolist(), "fov": 72, "up": W.unit(GONE).tolist()},
 }
-PARTS = {"nucleus": "Parasols", "membrane": "Veins", "cytoplasm": ("Rain", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Parasols", "membrane": "Drizzle", "cytoplasm": ("Rain", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

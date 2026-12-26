@@ -207,7 +207,7 @@ SHOTS = {
     "top": go(20.5, 90, -60, 17.2, 0, 104),
     "under": go(3.0, -30, 230, 5.4, 60, 100),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Roots", "cytoplasm": ("Boat", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Tracery", "cytoplasm": ("Boat", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Willow", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

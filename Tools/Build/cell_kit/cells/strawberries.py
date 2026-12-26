@@ -149,7 +149,7 @@ SHOTS = {
     "under": {"pos": (D0 * 500 + S0 * 430).tolist(), "target": (D0 * 720 + O0 * 60).tolist(), "fov": 96},
     "bed": {"pos": (D0 * 1050 - O0 * 430).tolist(), "target": (D0 * 620).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Bee", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Splash", "membrane": "Trellis", "cytoplasm": ("Bee", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

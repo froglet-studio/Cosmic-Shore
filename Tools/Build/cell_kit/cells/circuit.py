@@ -273,7 +273,7 @@ SHOTS = {
     "coil": eye(2, 3.4, 5.2, 640, 6, 6, 612, 84),
     "cards": eye(3, 2, 2, 1040, 7, 7, 760, 90),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Filings", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "RockJasmine", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 1.2},

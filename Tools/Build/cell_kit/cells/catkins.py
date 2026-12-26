@@ -113,7 +113,7 @@ SHOTS = {
     "up": {"pos": (STOOLS[0] * 560 + O0 * 190).tolist(), "target": (STOOLS[0] * 940 + O0 * 210).tolist(), "fov": 94},
     "over": {"pos": (W.unit(D0 + O0 * 0.3) * 1150).tolist(), "target": (D0 * 700 - O0 * 60).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Trellis", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},
     {"species": "Gentian", "element": "Space", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

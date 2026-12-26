@@ -171,7 +171,7 @@ SHOTS = {
     "stairs": by(4, 330, 330, 20),
     "ship": by(6, 330, -300, 40),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Circuit", "cytoplasm": ("Spore", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

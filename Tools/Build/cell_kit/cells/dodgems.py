@@ -204,7 +204,7 @@ SHOTS = {
     "mesh": view(3, 0.95, 0.6, 390, 0.10, 0.6, 130),
     "man": view(1, 0.40, 5.25, 125, 0.12, 4.7, 70),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Bolt", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "PaperChains", "cytoplasm": ("Bolt", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

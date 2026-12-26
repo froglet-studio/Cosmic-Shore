@@ -213,7 +213,7 @@ SHOTS = {
     "low": ride(2, 0.63, 8, 14),
     "firs": aside(2, 0.92, 230, 10, 96),
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Orrery", "membrane": "Rails", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

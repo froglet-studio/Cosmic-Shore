@@ -212,7 +212,7 @@ SHOTS = {
     "deck": by(5, -150, 74, 190, 160, 200, 96),
     "masthead": by(3, -190, -120, 520, 220, 40, 92),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Boat", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Rigging", "cytoplasm": ("Boat", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.45},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

@@ -266,7 +266,7 @@ SHOTS = {
     "wall": {"pos": [900, 80, 420], "target": [420, 90, 40], "fov": 82},
     "inside": {"pos": [250, 640, 330], "target": [-480, 330, -120], "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Geese", "cytoplasm": ("Splinter", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Thistledown", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 1.0},
     {"species": "StarMoss", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.6},

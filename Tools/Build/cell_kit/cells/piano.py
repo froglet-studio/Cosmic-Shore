@@ -183,7 +183,7 @@ SHOTS = {
     "strings": by(0.10, 900, 420, 0.20, 660, 160),
     "score": {"pos": (-Z * 980 + B[:, 0] * 260).tolist(), "target": (-Z * 350).tolist(), "fov": 88, "up": B[:, 1].tolist()},
 }
-PARTS = {"nucleus": "Ribcage", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Score", "cytoplasm": ("Ring", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Calla", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

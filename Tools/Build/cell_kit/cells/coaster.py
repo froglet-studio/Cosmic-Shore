@@ -264,7 +264,7 @@ SHOTS = {
     "wheel": wheel_shot(),
     "fair": {"pos": (pitches()[3] * 690 + W.tangent_pair(pitches()[3])[0] * 60).tolist(), "target": (W.unit(pitches()[4] + pitches()[6]) * 520).tolist(), "fov": 90, "up": pitches()[3].tolist()},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Bolt", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "SeedHead", "membrane": "PaperChains", "cytoplasm": ("Bolt", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.8},

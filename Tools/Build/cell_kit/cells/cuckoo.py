@@ -192,7 +192,7 @@ SHOTS = {
     "attic": {"pos": P(-40, 760, -420).tolist(), "target": P(30, 560, 500).tolist(), "fov": 100},
     "weights": {"pos": P(-620, -860, 330).tolist(), "target": P(60, -520, -60).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Gears", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gears", "membrane": "Geese", "cytoplasm": ("Dust", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.7},

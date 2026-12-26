@@ -82,6 +82,11 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Ten walls for made places and gardens, on 350 cells (`claude/cell-parts-9`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new wall (`grep -l '"Geese"' Tools/Build/cell_kit/cells/*.py` finds them): Trellis, PaperChains, Rails, Telegraph, Fronds, Brambles, Geese, Rigging, Score, Tracery. The wall reads from the middle and never hides the world in front of it.
+- [ ] Frame rate in a Fronds cell (7,973 pieces, 223,244 triangles) is the same as in a Veins cell.
+
 ### 🔴 Twelve more motes, on 311 cells (`claude/cell-parts-8`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: a cell with paper boats, one with spoons, one with bubbles (`grep -l '"Boat"' Tools/Build/cell_kit/cells/*.py` finds them). The motes point at the crystal and read as what they are when one passes close.

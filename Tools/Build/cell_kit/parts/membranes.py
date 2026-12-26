@@ -859,6 +859,287 @@ def lace():
     return drawn(lines, wide, 24)
 
 
+class Pen:
+    """Draws on the wall: a sheet laid at p with its own up, points (u, v) in radians across and along it."""
+
+    def __init__(self):
+        self.lines, self.wide = [], []
+
+    def sheet(self, p, up):
+        self.p = W.unit(np.asarray(p, float))
+        self.v = W.unit(up - self.p * (np.asarray(up, float) @ self.p))
+        self.u = np.cross(self.v, self.p)
+        return self
+
+    def at(self, uv):
+        uv = np.atleast_2d(np.asarray(uv, float))
+        return W.unit(self.p + self.u * uv[:, :1] + self.v * uv[:, 1:])
+
+    def line(self, uv, width):
+        self.lines.append(self.at(uv))
+        self.wide.append(width)
+
+    def world(self, points, width):
+        self.lines.append(W.unit(np.asarray(points, float)))
+        self.wide.append(width)
+
+    def done(self, step=30.0, bold=1.0):
+        """`bold` thickens every line: in the game's own light a wall under 6 units wide is lost against a dark sky."""
+        return drawn(self.lines, [(lambda s, w=w: bold * (w(s) if callable(w) else w)) for w in self.wide], step)
+
+
+SKY_UP = np.array([0.05, 1.0, 0.08])
+
+
+def heading(p, a):
+    """A direction on the wall at p, turned a from one side."""
+    x, y = W.tangent_pair(p)
+    return x * math.cos(a) + y * math.sin(a)
+
+
+def trellis():
+    """Panels of garden trellis, laths crossed on the slant, each hung a little out of true."""
+    rng = np.random.default_rng(111)
+    pen = Pen()
+    for p in M.relaxed(22, 111, rounds=20, jitter=0.6):
+        pen.sheet(p, heading(p, rng.uniform(0, 6.28)))
+        w, h = rng.uniform(0.13, 0.19), rng.uniform(0.24, 0.34)
+        top = lambda u: h * (1 + 0.35 * (1 - (u / w) ** 2))    # an arched head
+        for e in (1, -1):
+            pen.line([[e * w, -h], [e * w, h]], 10)
+        pen.line([[-w, -h], [w, -h]], 10)
+        pen.line([[u, top(u)] for u in np.linspace(-w, w, 9)], 10)
+        for e in (1, -1):
+            for c in np.arange(-w - 2 * h, w + 2 * h, 0.072):
+                u = np.linspace(-w, w, 25)
+                v = (u - c) * e if e > 0 else -(u - c)
+                inside = (v > -h) & (v < top(u))
+                if inside.sum() > 2 and rng.random() < 0.93:
+                    pen.line(np.column_stack([u, v])[inside], 5.0)
+    return pen.done(60, bold=1.5)
+
+
+def paperchains():
+    """Paper chains swagged from hook to hook: every other link is seen edge on."""
+    v, t = M.icosphere(1)
+    e = sorted({(min(a, b), max(a, b)) for tri in t for a, b in zip(tri, np.roll(tri, -1))})
+    rng = np.random.default_rng(113)
+    pen = Pen()
+    for a, b in e:
+        if rng.random() < 0.42:
+            continue
+        sag = np.cross(W.unit(v[a] + v[b]), v[b] - v[a]) * rng.choice([-1, 1])
+        s = np.linspace(0, 1, 60)[:, None]
+        line = W.unit(v[a] * (1 - s) + v[b] * s + sag * 1.25 * s * (1 - s))
+        q = W.unit(W.resample(line, 0.044))
+        for k in range(1, len(q) - 1):
+            pen.sheet(q[k], q[k + 1] - q[k - 1])
+            c = np.linspace(0, 2 * math.pi, 8)
+            if k % 2:
+                pen.line(np.column_stack([0.024 * np.cos(c), 0.030 * np.sin(c)]), 6.5)
+            else:
+                pen.line([[0, -0.030], [0, 0.030]], 9.0)
+    return pen.done(24, bold=1.35)
+
+
+def rails():
+    """Railway lines on long curves, sleepers and all, that part and meet and never arrive."""
+    rng = np.random.default_rng(117)
+    pen = Pen()
+    for k, d in enumerate(M.relaxed(9, 117, rounds=20, jitter=0.5)):
+        r = rng.uniform(0.62, 1.35)
+        x, y = W.tangent_pair(d)
+        start, run = rng.uniform(0, 6.28), rng.uniform(3.0, 5.2)
+        a = np.linspace(start, start + run, 90)[:, None]
+        for off in (-0.021, 0.021):
+            pen.world(d * math.cos(r + off) + (x * np.cos(a) + y * np.sin(a)) * math.sin(r + off), 6.0)
+        for a in np.arange(start, start + run, 0.046 / math.sin(r)):
+            q = x * math.cos(a) + y * math.sin(a)
+            pen.world([d * math.cos(r + o) + q * math.sin(r + o) for o in (-0.037, 0.037)], 8.5)
+    return pen.done(70, bold=1.7)
+
+
+def telegraph():
+    """Telegraph poles over the hills, four wires sagging from each to the next."""
+    rng = np.random.default_rng(119)
+    pen = Pen()
+    up = W.unit(SKY_UP)
+    x, y = W.tangent_pair(up)
+    for lat, swing, phase, n in ((-0.78, 0.10, 0.4, 13), (-0.22, 0.16, 2.0, 17), (0.34, 0.15, 4.1, 16), (0.86, 0.08, 1.2, 11)):
+        foot = lambda a: W.unit(up * math.tan(lat + swing * math.sin(2 * a + phase) + 0.05 * math.sin(5 * a)) + x * math.cos(a) + y * math.sin(a))
+        heads = []
+        for a in np.arange(n) * 2 * math.pi / n + rng.uniform(-0.03, 0.03, n):
+            p = foot(a)
+            pen.sheet(p, up + 0.05 * rng.normal(size=3))
+            pen.line([[0, -0.03], [0, 0.20]], lambda s: 11.0 - 4 * s)
+            pins = []
+            for h, half in ((0.178, 0.050), (0.142, 0.040)):
+                pen.line([[-half, h], [half, h]], 7.0)
+                for e in (-1, 1):
+                    pen.line([[e * half * 0.86, h], [e * half * 0.86, h + 0.017]], 9.0)
+                    pins.append(pen.at([e * half * 0.86, h + 0.017])[0])
+            heads.append(pins)
+        for one, two in zip(heads, heads[1:] + heads[:1]):
+            for i in range(4):
+                s = np.linspace(0, 1, 14)[:, None]
+                pen.world(one[i] * (1 - s) + two[i] * s - up * 0.17 * s * (1 - s), 3.4)
+    return pen.done(52, bold=1.7)
+
+
+def fronds():
+    """Fern fronds in clumps, each a rib that arches over and two rows of leaflets that shorten to the tip."""
+    rng = np.random.default_rng(127)
+    pen = Pen()
+    for p in M.relaxed(17, 127, rounds=16, jitter=0.7):
+        turn0 = rng.uniform(0, 6.28)
+        count = int(rng.integers(4, 7))
+        for k in range(count):
+            a = turn0 + (k - (count - 1) / 2) * 0.52 + 0.1 * rng.normal()
+            pen.sheet(p, heading(p, a))
+            long_, bend = rng.uniform(0.30, 0.46), rng.choice([-1, 1]) * rng.uniform(0.5, 1.3)
+            s = np.linspace(0, 1, 24)
+            rib = np.column_stack([bend * long_ * 0.5 * s ** 2.4, long_ * s])
+            pen.line(rib, lambda x: 8.0 - 5 * x)
+            for s0 in np.linspace(0.16, 0.97, 17):
+                i = s0 * 23
+                c = np.array([np.interp(i, np.arange(24), rib[:, j]) for j in (0, 1)])
+                g = rib[min(23, int(i) + 1)] - rib[int(i)]
+                g /= np.linalg.norm(g)
+                n = np.array([-g[1], g[0]])
+                reach = 0.105 * math.sin(math.pi * (0.10 + 0.88 * (1 - s0))) ** 0.8 + 0.006
+                for e in (-1, 1):
+                    q = c + (n * e * 0.88 + g * 0.42) * reach
+                    pen.line([c, (c + q) / 2 + n * e * 0.004, q], lambda x: 9.0 * (1.05 - x))
+    return pen.done(44, bold=1.25)
+
+
+def brambles():
+    """Bramble canes, arching from where they rooted to where they mean to, thorns raked back along them."""
+    rng = np.random.default_rng(131)
+    pen = Pen()
+    for p in M.relaxed(30, 131, rounds=12, jitter=0.9):
+        for _ in range(2):
+            q, w, bend, line = p, heading(p, rng.uniform(0, 6.28)), rng.choice([-1, 1]) * rng.uniform(0.6, 1.5), [p]
+            n = int(rng.integers(46, 78))
+            for i in range(n):
+                w = W.unit(w + np.cross(q, w) * bend * 0.0165 * (0.4 + 1.6 * i / n))
+                q = W.unit(q + w * 0.0165)
+                line.append(q)
+            pen.world(line, lambda s: 11.0 - 7 * s)
+            for i in range(2, n - 1, 3):
+                g = W.unit(line[i + 1] - line[i - 1])
+                n_ = np.cross(line[i], g) * (1 if (i // 3) % 2 else -1)
+                pen.world([line[i], line[i] + n_ * 0.012 - g * 0.002, line[i] + n_ * 0.024 - g * 0.013], lambda s: 9.0 * (1.1 - s))
+    return pen.done(34, bold=1.6)
+
+
+def geese():
+    """Skeins of geese going over, each bird two bent wings and a long neck, all bound the same way."""
+    rng = np.random.default_rng(137)
+    pen = Pen()
+    south = W.unit(np.array([0.72, 0.34, 0.60]))
+    for p in M.relaxed(24, 137, rounds=16, jitter=0.7):
+        if abs(p @ south) > 0.93:
+            continue
+        lead = W.unit(south - p * (south @ p))
+        arms = (int(rng.integers(3, 9)), int(rng.integers(2, 6)))
+        spread = rng.uniform(0.42, 0.62)
+        side = rng.choice([-1, 1])
+        spots = [(0.0, 0.0)] + [(e * side * 0.078 * k * spread, -0.078 * k) for e, m in ((1, arms[0]), (-1, arms[1])) for k in range(1, m + 1)]
+        for u, v in spots:
+            u, v = u + 0.004 * rng.normal(), v + 0.004 * rng.normal()
+            lift, size = rng.uniform(-0.3, 1.0), rng.uniform(1.6, 2.0)
+            pen.sheet(p, lead)
+            bird = lambda pts: [[u + x * size, v + y * size] for x, y in pts]
+            pen.line(bird([(0, -0.009), (0, 0.004), (0, 0.027)]), lambda s: 13.0 - 9 * abs(s - 0.3) / 0.7)
+            for e in (-1, 1):
+                pen.line(bird([(0, 0.002), (e * 0.014, 0.007 + 0.003 * lift), (e * 0.036, -0.004 - 0.006 * lift)]), lambda s: 12.0 * (1.12 - s))
+    return pen.done(18, bold=1.4)
+
+
+def rigging():
+    """A ship's rigging: shrouds drawn up to each masthead with ratlines across, and long stays from head to head."""
+    rng = np.random.default_rng(139)
+    pen = Pen()
+    heads = []
+    for p in M.relaxed(16, 139, rounds=20, jitter=0.5):
+        h = rng.uniform(0.40, 0.56)
+        pen.sheet(p, SKY_UP + 0.18 * rng.normal(size=3) if abs(p[1]) < 0.9 else heading(p, 1.0))
+        foot, top = rng.uniform(0.13, 0.18), 0.014
+        width = lambda v: foot + (top - foot) * v ** 0.86
+        for q in np.linspace(-1, 1, 6):
+            pen.line([[q * width(s), h * (s - 0.5)] for s in np.linspace(0, 1, 9)], 5.6)
+        for s in np.arange(0.05, 0.9, 0.036 / h):
+            pen.line([[q * width(s), h * (s - 0.5) - 0.004 * (1 - q * q)] for q in (-1, 0, 1)], 3.6)
+        for q in np.linspace(-1, 1, 6):                        # a deadeye at the foot of each shroud
+            pen.line([[q * foot, -h * 0.5 - 0.018], [q * foot, -h * 0.5 + 0.006]], 13.0)
+        heads.append(pen.at([0, h * 0.5])[0])
+    heads = np.array(heads)
+    for i, a in enumerate(heads):
+        for j in np.argsort(-(heads @ a))[1:3]:
+            s = np.linspace(0, 1, 20)[:, None]
+            pen.world(a * (1 - s) + heads[j] * s, 4.2)
+    return pen.done(66, bold=1.7)
+
+
+def score():
+    """Ribbons of music: five lines that ripple round the world together, and the notes standing on them."""
+    rng = np.random.default_rng(149)
+    pen = Pen()
+    for d, r, waves in zip(M.relaxed(6, 149, rounds=30, jitter=0.4), (1.45, 1.1, 0.75, 1.3, 0.95, 0.55), (3, 4, 3, 5, 2, 3)):
+        x, y = W.tangent_pair(d)
+        start, run = rng.uniform(0, 6.28), rng.uniform(2.6, 4.4)
+        mid = lambda a: r + 0.075 * math.sin(waves * (a - start) + 1)
+        spot = lambda a, o: d * math.cos(mid(a) + o) + (x * math.cos(a) + y * math.sin(a)) * math.sin(mid(a) + o)
+        arc = np.linspace(start, start + run, 70)
+        gap = 0.0185
+        for k in range(-2, 3):
+            pen.world([spot(a, k * gap) for a in arc], 3.8)
+        for a in (start, start + run):
+            pen.world([spot(a, o) for o in (-2 * gap, 2 * gap)], 8.0)
+        a = start + 0.10 / math.sin(r)
+        while a < start + run - 0.08:
+            o = gap * 0.5 * int(rng.integers(-4, 5))
+            t = 0.011 / math.sin(r)
+            e = 1 if o > 0 else -1
+            pen.world([spot(a - t, o + 0.004), spot(a, o), spot(a + t, o - 0.004)], 21.0)
+            pen.world([spot(a + t * e, o), spot(a + t * e, o - e * 0.062)], 4.6)
+            if rng.random() < 0.4:
+                pen.world([spot(a + t * e, o - e * 0.062), spot(a + t * e + 2.0 * t, o - e * 0.040)], 7.0)
+            a += rng.choice([0.05, 0.07, 0.07, 0.11]) / math.sin(r)
+    return pen.done(38, bold=1.5)
+
+
+def tracery():
+    """The stone of tall windows with the glass long gone: two lancets and a wheel under one pointed arch."""
+    rng = np.random.default_rng(151)
+    pen = Pen()
+
+    def arch(cx, foot, spring, half, width):
+        """An equal-sided pointed arch on two posts."""
+        for e in (-1, 1):
+            a = np.linspace(0, math.pi / 3, 9)
+            pen.line([[cx + e * half, foot], [cx + e * half, spring]], width)
+            pen.line(np.column_stack([cx - e * half + e * 2 * half * np.cos(a), spring + 2 * half * np.sin(a)]), width)
+
+    for p in M.relaxed(20, 151, rounds=24, jitter=0.5):
+        pen.sheet(p, SKY_UP if abs(p[1]) < 0.86 else heading(p, rng.uniform(0, 6.28)))
+        half = rng.uniform(0.085, 0.115)
+        foot, spring = -2.5 * half, 0.55 * half
+        arch(0, foot, spring, half, 10.0)
+        for e in (-1, 1):
+            arch(e * half / 2, foot, spring - 0.35 * half, half / 2, 6.0)
+        c = np.linspace(0, 2 * math.pi, 15)
+        middle, r = spring + 0.72 * half, 0.40 * half
+        pen.line(np.column_stack([r * np.cos(c), middle + r * np.sin(c)]), 6.0)
+        for a in np.arange(6) * math.pi / 3:
+            pen.line([[0, middle], [r * math.cos(a), middle + r * math.sin(a)]], 4.2)
+        pen.line([[-half * 1.12, foot], [half * 1.12, foot]], 12.0)
+        for v in np.linspace(foot, spring - 0.35 * half, 5)[1:]:
+            pen.line([[-half, v], [half, v]], 3.4)
+    return pen.done(34, bold=1.5)
+
+
 MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripples": ripples, "Canopy": canopy, "Fangs": fangs,
              "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots, "Columns": columns, "Strata": strata,
              "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage,
@@ -866,7 +1147,9 @@ MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripple
              "Circuit": circuit, "Stitches": stitches, "Webs": webs,
              # the quiet ones: thin, dark and mostly open, for a world that is busy already
              "Contours": contours, "Crazing": crazing, "Orbits": orbits, "Swirl": swirl, "Filings": filings, "Tendrils": tendrils,
-             "Tussock": tussock, "Spillikins": spillikins, "Drizzle": drizzle, "Lace": lace}
+             "Tussock": tussock, "Spillikins": spillikins, "Drizzle": drizzle, "Lace": lace,
+             "Trellis": trellis, "PaperChains": paperchains, "Rails": rails, "Telegraph": telegraph, "Fronds": fronds,
+             "Brambles": brambles, "Geese": geese, "Rigging": rigging, "Score": score, "Tracery": tracery}
 
 
 def breath(n, d, phase, amount=0.10):

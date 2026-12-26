@@ -264,7 +264,7 @@ SHOTS = {
     "loop": {"pos": (FIGHTS[3][1] * 800 + np.cross(FIGHTS[3][1], FIGHTS[3][0][20] - FIGHTS[3][0][40]) * 0.95).tolist(), "target": (FIGHTS[3][1] * 800).tolist(), "fov": 88, "up": FIGHTS[3][1].tolist()},
     "field": by(5, 0.80, -240, 260, -200, 92),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Flock", "membrane": "Geese", "cytoplasm": ("Ash", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

@@ -264,7 +264,7 @@ SHOTS = {
     "inside": by(4, 10, 20, 70, 330, 100),
     "low": by(3, 300, 260, 110, 150),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Contours", "cytoplasm": ("Splinter", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

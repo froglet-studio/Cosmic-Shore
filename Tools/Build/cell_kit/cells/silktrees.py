@@ -136,7 +136,7 @@ SHOTS = {
     "inside": {"pos": (D0 * 690 - O0 * 60).tolist(), "target": (D0 * 1000 + O0 * 40).tolist(), "fov": 96},
     "hem": {"pos": (D0 * 500 + O0 * 250).tolist(), "target": (D0 * 800).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Webs", "cytoplasm": ("Dust", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Cattail", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

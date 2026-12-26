@@ -155,7 +155,7 @@ SHOTS = {
     "through": by(2, 0, 20, 640, 0, -30, 900, 104),
     "race": by(4, 90, 360, 560, 0, 0, 700, 90),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Boat", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Meander", "membrane": "Drizzle", "cytoplasm": ("Boat", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.7},
     {"species": "Willow", "element": "Mass", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.6},

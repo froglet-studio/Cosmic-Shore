@@ -16,7 +16,7 @@ KEY = "starnose"
 SEED = 181
 NAME = "Twenty-Two Fingers"
 DESCRIPTION = "A star-nosed mole feels its way through the dark with the core for its nose. Run round the ring of fingers, dodge the digging hands, and follow the worms out through the roots."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Bubbles", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Tendrils", "cytoplasm": ("Bubbles", "streams"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living mole that hunts by touch, and grew its fingers out round the core because the core is warm",
     "today": "creatures find each other by distance alone",

@@ -15,7 +15,7 @@ KEY = "somersault"
 SEED = 1744
 NAME = "Somersault"
 DESCRIPTION = "One hydra, shown eight times, turning a single somersault round the core. Fly the ring in its direction and it moves, frame by frame. It is hollow, so dive in at any mouth and ride the bend, then weave out through its arms."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Jelly", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Rigging", "cytoplasm": ("Jelly", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "one hydra walking round a stem, and the ring of weed it walks on",
     "today": "the world lays all eight moments, and the small drifters it hunts live among its arms",

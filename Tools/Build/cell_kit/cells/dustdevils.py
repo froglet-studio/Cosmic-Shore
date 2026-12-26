@@ -144,7 +144,7 @@ SHOTS = {
     "eye": ride(7, 0.10, 0.8, 0.62, 0.95, 0, 0.0, 84),
     "sky": ride(7, 0.80, 1.4, 1.9, 0.86, 3.6, 2.6, 84),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Veins", "cytoplasm": ("Grain", "whorl"), "sky": "Starfield"}
+PARTS = {"nucleus": "Storm", "membrane": "Swirl", "cytoplasm": ("Grain", "whorl"), "sky": "Well"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 8, "cap": 11, "sites": W.LEDGE, "scale": 1.7},
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 3.0},

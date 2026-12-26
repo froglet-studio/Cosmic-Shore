@@ -218,7 +218,7 @@ SHOTS = {
     "pins": shot(2, 240, 0.2, 190, -120, 0.9, 120, 92),
     "dancer": {"pos": (F[:, 1] * 760 + F[:, 0] * 470 + F[:, 2] * 120).tolist(), "target": (F[:, 1] * 740).tolist(), "fov": 72, "up": F[:, 1].tolist()},
 }
-PARTS = {"nucleus": "Gears", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gears", "membrane": "Score", "cytoplasm": ("Ring", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.5},

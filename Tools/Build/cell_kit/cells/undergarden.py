@@ -215,7 +215,7 @@ SHOTS = {
     "onion": {"pos": spot(1, 820, 1.7 + 0.8, 330), "target": spot(1, 890, 0, 0), "fov": 86},
     "ginger": {"pos": spot(5, 700, 0.8, 300), "target": spot(5, 900, 0, 0), "fov": 90},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Fronds", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Morel", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.7},
