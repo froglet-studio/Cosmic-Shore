@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us** (2026-12-25), three cells:
+
+- **Nobody Can Get Out**: a market where the shops are boats and so are the customers, jammed in from bank to bank
+- **There Is Nothing Holding It Up**: a dry stone wall that goes round the world three times, up hill and down, with one gap in it
+- **It Was Not Us**: rings and rings of rings flattened into a wheat field, with somebody looking down at it from above
+
 **He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There** (2026-12-25), three cells:
 
 - **He Has Never Once Hit the Mat**: a street that goes all the way round, with one boy on a bicycle, forty papers in the air and a dog at every gate

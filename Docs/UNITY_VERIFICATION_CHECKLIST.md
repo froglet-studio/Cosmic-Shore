@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Can Get Out**: Go along the gap in the middle of the jam, past the soup, under the bridge where everybody is taking the same picture, then back low between the houses on legs
+2. **There Is Nothing Holding It Up**: Follow the wall over the hills until you come to the gap, wait for the sheep, then go through it yourself
+3. **It Was Not Us**: Start in the middle with the people humming, fly out along one of the arms with the wheat standing on both sides, then go round the back to find the two men with the plank
+4. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There". Never run in Unity. Toy Box, Cell Selector.
