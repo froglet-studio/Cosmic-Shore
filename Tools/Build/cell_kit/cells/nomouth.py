@@ -189,7 +189,7 @@ SHOTS = {
     "chimney": eye([-330, 130, 330], [-60, 230, 800], 108),
     "boat": eye([-120, 480, -960], [-420, 260, -500], 96),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Constellation", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Steam", "cytoplasm": ("Bubbles", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

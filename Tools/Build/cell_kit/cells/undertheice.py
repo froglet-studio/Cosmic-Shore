@@ -215,7 +215,7 @@ SHOTS = {
     "well": eye([330, -250, -1000], [0, -330, -400], 96),
     "lake": eye([-560, -560, -560], [200, -640, 260], 104),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Cilia", "cytoplasm": ("Snowflake", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Crazing", "cytoplasm": ("Snowflake", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
