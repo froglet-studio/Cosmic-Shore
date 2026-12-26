@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On** (2026-12-25), three cells:
+
+- **Nobody Has Told Them It Is Over**: Iron forts standing in the sea on long legs, seven to a set, with thin bridges between them. There are cormorants on some of the roofs, and tomatoes on two.
+- **It Has Never Been in a Hurry Either**: A digging machine as big as a town, with a wheel of eighteen buckets that is taking a slice off a hill, and a belt along its back that puts the hill down again on the other side.
+- **It Goes Down When You Put the Kettle On**: A town of small houses with six great iron cages standing in it. Each cage has a round tank inside that goes up as it fills with gas, and one of them is empty because they took the tank away.
+
 **They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away** (2026-12-25), three cells:
 
 - **They Walked, If You Must Know**: A green island with rows of giant stone figures standing with their backs to the sea. Some are still in the rock where they were cut, some have fallen over, and two are being walked along the road on ropes.

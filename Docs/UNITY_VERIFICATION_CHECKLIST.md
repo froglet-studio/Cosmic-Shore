@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Told Them It Is Over**: Weave between the legs just over the waves, then come up and follow a bridge from one fort to the next.
+2. **It Has Never Been in a Hurry Either**: Fly through the spokes of the wheel, along the belt between the two arms, and down with the earth at the far end.
+3. **It Goes Down When You Put the Kettle On**: Go up through the empty cage from the bottom to the top, then round the outside of a full one between the bars and the tank.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away". Never run in Unity. Toy Box, Cell Selector.
