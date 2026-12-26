@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings** (2026-12-25), three cells:
+
+- **First Class Is the Kitchen**: A village by the sea where every house is made out of old railway carriages. Mostly it is two of them side by side, with a roof across the middle. One row is nine carriages long and all joined up.
+- **The Bit That Fell Off Is Bigger Than Yours**: The biggest bell in the world, sitting on the ground. There was a fire while it was being made, somebody threw cold water on it, and a piece fell out of the side. It has never made a sound. For a while it was a chapel.
+- **You Have to Run in Step or It Swings**: A market square with thousands of round yellow cheeses on it, all in rows. Men in straw hats run about in pairs with eight cheeses on a sledge between them, and a giant pair of scales stands in the middle.
+
 **You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes** (2026-12-25), three cells:
 
 - **You Will Have to Ask the Tide**: An airport on a beach. The three runways are marked with poles, and the sea covers them twice a day, so the timetable goes by the tide. A small plane is just putting its wheels down in the wet.

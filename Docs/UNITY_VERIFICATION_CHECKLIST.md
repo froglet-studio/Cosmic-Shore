@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings". Never run in Unity. Toy Box, Cell Selector.
+
+1. **First Class Is the Kitchen**: Go in at the guard's van and fly all the way through, past the beds and the kitchens and the old seats, and out at the sea end.
+2. **The Bit That Fell Off Is Bigger Than Yours**: Go in through the hole beside the broken piece, look up at the clapper, and then come out again and go round to see how small everybody is.
+3. **You Have to Run in Step or It Swings**: Go along the rows just above the cheeses, stay behind a pair of runners, and follow them round to the scales.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Will Have to Ask the Tide, He Is Not Going Until There Is Enough in the Hat, She Will Dig You Out in Ten Minutes". Never run in Unity. Toy Box, Cell Selector.
