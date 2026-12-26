@@ -239,7 +239,7 @@ SHOTS = {
     "drop": eye(at(HIT + 0.25, 860, 660), at(HIT, 330, 330), 84),
     "litter": eye(at(2.6, 900, -520), at(5.6, 260, -520), 104),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Twilight"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

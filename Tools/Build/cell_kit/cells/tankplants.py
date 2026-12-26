@@ -129,7 +129,7 @@ SHOTS = {
     "side": {"pos": (P0 + D0 * 60 + np.cross(D0, G0) * 380).tolist(), "target": (P0 + D0 * 40).tolist(), "fov": 86},
     "under": {"pos": (D0 * 560 - _o * 330).tolist(), "target": (D0 * 900 + G0 * 80).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Rain", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Rain", "streams"), "sky": "Veil"}
 FLORA = [
     {"species": "CobraLily", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "Cycad", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

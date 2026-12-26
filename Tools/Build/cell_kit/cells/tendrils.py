@@ -126,7 +126,7 @@ SHOTS = {
     "stem": {"pos": (STEMS[0] * 700 - G0 * 240 + S0 * 60).tolist(), "target": (STEMS[0] * 760).tolist(), "fov": 88},
     "over": {"pos": (D0 * 1130 - G0 * 200).tolist(), "target": (D0 * 660 + G0 * 40).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "JugVine", "element": "Time", "count": 10, "cap": 15, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Protea", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

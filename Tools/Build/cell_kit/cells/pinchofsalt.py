@@ -147,7 +147,7 @@ SHOTS = {
     "corner": eye(np.array([4.6, 3.4, 4.2]) * STEP, np.array([1.5, 1.4, 1.5]) * STEP, 92),
     "leaving": eye(_l * 0.80 + W.tangent_pair(W.unit(_l))[0] * 230, _l, 90),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "FrostFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Snowflake", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

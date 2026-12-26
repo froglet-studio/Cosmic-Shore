@@ -158,6 +158,8 @@ ABOUT = {
     "Elder": "one other cell, filling a third of the sky", "Moonrise": "one other cell over a level line of light",
     "Shafts": "light coming down through water", "Upwelling": "light coming up out of the floor", "Currents": "a chart's lines, wide apart",
     "Marbling": "a chart's lines, crowded close",
+    "Drifters": "many small cells a long way off", "Twilight": "the last light, and a curtain over it", "Veil": "one slow veil across lit water",
+    "Window": "light coming in from one side", "Barometer": "a weather map, and one cell over it",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",

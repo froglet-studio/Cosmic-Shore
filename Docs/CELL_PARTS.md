@@ -179,14 +179,21 @@ in each, and the emptiest place still gets some.
 | Upwelling | light coming up out of the floor | vents, roots, cellars, fires |
 | Currents | the lines of a chart, wide apart | rivers, wind, sailing, roads |
 | Marbling | the same lines crowded close | shells, stone, paper, fruit |
+| Drifters | many small cells a long way off, among faint cloud | drops, seeds, bones, bubbles |
+| Twilight | the last of the light, and a curtain over it | things left out at dusk, deserts, single plants |
+| Veil | one slow veil across lit water | orchids, fungi, climbers |
+| Window | a light on one side, and its beams right across | rooms, workshops, orchards |
+| Barometer | a weather map with one cell riding over it | towns, wheels, weather, games |
 
-**The last nine are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
+**The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
 drawn before and after, the shared sky is the same to the last texel. They mix with the older numbers, so a new sky may be a few
 sisters over a Horizon, or shafts through a Murk. Kept from trying them in the game:
 
 - **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
+  Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **They are lost on a cell that is a room.** Where the prisms themselves close the cell (most caves) no sky shows; leave it alone.
 - **A sister cell is a ball**: rim, veins on the near side and the far, a nucleus lit from the core's side. Never a disc.
 

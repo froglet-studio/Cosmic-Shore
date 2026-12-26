@@ -193,7 +193,7 @@ SHOTS = {
     "low": valley(len(_low) - 9, 108),
     "over": look(-X * 860 - Y * 420, -X * 420 + Z * 460, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Dust", "streams"), "sky": "Currents"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Dust", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

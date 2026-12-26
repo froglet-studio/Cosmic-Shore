@@ -308,7 +308,7 @@ SHOTS = {
     "bog": look(dirn(4.6, 0.95) * 760, dirn(4.2, 0.1) * 520, 106, dirn(4.4, 0.6)),
     "sheep": look(dirn(0.55, line(0.55) - 0.75) * 690, dirn(1.05, line(1.05) - 0.12) * 545, 100, dirn(0.8, -0.3)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Pappus", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Pappus", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

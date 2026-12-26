@@ -214,7 +214,7 @@ SHOTS = {
     "up": eye(Z * 700 - X * 260 - UP * 520, UP * 900, UP, 112),
     "back": eye(X * 700 - Z * 100 + UP * 60, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Feather", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Feather", "clumps"), "sky": "Neighbour"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

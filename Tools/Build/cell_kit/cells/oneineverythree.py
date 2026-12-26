@@ -191,7 +191,7 @@ SHOTS = {
     "hook": look(eye(1.35, 1020, 420), eye(0.85, 960, 80), 100, Y),
     "under": look(eye(5.4, 640, -760), eye(5.6, 420, 0), 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Pappus", "even"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
