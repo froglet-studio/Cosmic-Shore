@@ -150,7 +150,7 @@ SHOTS = {
 PARTS = {"nucleus": "Bismuth", "membrane": "Ripples", "cytoplasm": ("Salt", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "FrostFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Snowflake", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Snowflake", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Space", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
 ]

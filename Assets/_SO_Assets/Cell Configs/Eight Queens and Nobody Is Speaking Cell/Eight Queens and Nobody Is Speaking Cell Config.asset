@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eight Queens and Nobody Is Speaking Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eight Queens and Nobody Is Speaking
+  Description: They had better not see each other. A queen can go as far as she likes, straight along or up or down, or cornerways, and if there is another queen at the end of it then there will be trouble. There are eight of them, and there is one board. So you put one there, and one there, and it goes very nicely until you get to the last one, and there is nowhere. You take back the one before. It is nearly always the one before that. There are more than four thousand million ways of putting them down, and only ninety-two of them will do. This is one. They are all standing quite still and looking straight in front of them. You can fly down any of the lines and you will not meet two. They have been like this since 1848, and one of them would very much like to sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 831941557442a6452a5d9d9800181cf6, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a947ec9e6bbc8ada6809da14ea0d4a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3204c5182b0d4fb49fc09d7683ec7b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 20941200
+    RestlessExitVolume: 20938000
+    FrenzyEnterVolume: 20987600
+    FrenzyExitVolume: 20978000

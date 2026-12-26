@@ -157,7 +157,7 @@ FLORA = [
     {"species": "Cycad", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Horsetail", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Stegosaur", "Mass"), ("Dragonfly", "Charge"), ("Archaeopteryx", "Time"), ("Pterosaur", "Space"))]

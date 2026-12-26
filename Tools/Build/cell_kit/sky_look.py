@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection"}
 
 
 def numbers(name=None):
@@ -244,13 +244,62 @@ def _ridges(m, d):
     return light, show
 
 
+def _trunks(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_TrunkStrength"] < 0.001:
+        return light, show
+    on = np.flatnonzero(np.hypot(d[:, 0], d[:, 2]) >= 0.10)
+    e, seed = d[on], m["_TrunkSeed"]
+    level = np.hypot(e[:, 0], e[:, 2])
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    opened, roots = step(0.10, 0.45, level), 1 + 0.7 * step(0.15, 0.75, -e[:, 1])
+    glow, seen = np.zeros(len(e)), np.ones(len(e))
+    for k in range(4):
+        far = k / 3
+        many = np.floor(m["_TrunkCount"] * (1 + 0.7 * k) + 0.5)
+        p = around * many + (noise(e * (1.5, 4.0, 1.5) + k * 11.0) - 0.5) * min(0.30, many * 0.013)
+        spot = np.floor(p)
+        tree = spot - many * np.floor(spot / many)
+        roll = lambda n: hash31(np.stack([tree + 0.5, np.full_like(tree, k * 3.0 + seed), np.full_like(tree, n)], -1))
+        thick = m["_TrunkWidth"] * (0.10 + 0.16 * roll(9.0)) * roots
+        off = p - spot - 0.5 - (roll(13.0) - 0.5) * 0.36
+        soft = 0.0003 * many / level
+        cover = (1 - step(thick - soft, thick + soft, np.abs(off))) * opened * (roll(5.0) >= 0.22)
+        bark = noise(np.stack([tree * 7 + off / thick * 3, e[:, 1] / level * 9, np.full_like(tree, k * 5.0)], -1))
+        body = 0.015 + 0.07 * far * far + np.exp(-np.maximum(thick - off, 0) / thick * 5) * (0.12 + 0.30 * far) + 0.05 * bark * bark
+        glow += body * cover * seen
+        seen = seen * (1 - cover)
+    light[on] = glow[:, None] * m["_CellOverlayColor"] * m["_TrunkStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_TrunkStrength"], 1.0)
+    return light, show
+
+
+def _rock(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    if m["_RockStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    seed, deep = m["_RockSeed"], np.full(len(d), 10.0)
+    for k in range(int(min(np.ceil(m["_RockCount"]), 7))):
+        at = unit(m["_RockDirection"] if k == 0 else hash33(np.array([k * 2.3 + 1, seed + 4, k * 1.9 + 3])) - 0.5)
+        size = m["_RockOpen"] * (1.0 if k == 0 else 0.35 + 0.55 * hash31(np.array([k * 4.1 + 2, 6.0, seed + 1])))
+        deep = np.minimum(deep, np.arccos(np.clip(d @ at, -1, 1)) - size)
+    deep = deep + ((noise(d * 3.2 + seed) - 0.5) * 0.9 + (noise(d * 8.0 + 9.0) - 0.5) * 0.36 + (noise(d * 23.0 + 5.0) - 0.5) * 0.10) * min(m["_RockOpen"], 0.6)
+    cover, deep = step(0.0, 0.006, deep), np.maximum(deep, 0)
+    bed = 1 - np.abs(2 * noise(d * (5.0, 19.0, 5.0) + ((noise(d * 4.0) - 0.5) * 5)[:, None]) - 1)
+    body = 0.012 + 0.03 * bed ** 2 + np.exp(-deep * 3.2) * (0.03 + 0.26 * bed ** 3) + 0.55 * np.exp(-deep * 45)
+    return (body * cover * m["_RockStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_RockStrength"], 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    light, show = _ridges(m, d)
-    return sky * show[:, None] + light
+    for before in (_ridges, _trunks, _rock):
+        light, show = before(m, d)
+        sky = sky * show[:, None] + light
+    return sky
 
 
 def whole(m, d):

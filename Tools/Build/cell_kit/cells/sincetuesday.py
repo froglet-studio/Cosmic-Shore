@@ -263,7 +263,7 @@ PARTS = {"nucleus": "Village", "membrane": "Wicker", "cytoplasm": ("Coin", "stre
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
-    {"species": "Lotus", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Lotus", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Swallow", "Space", 5), ("Crane", "Time", 2), ("Firefly", "Charge", 5), ("Beetle", "Mass", 3))]

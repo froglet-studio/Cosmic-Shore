@@ -178,6 +178,27 @@ SKIES = {
                  "_AtmosphereFalloff": 2.0},
     # the whole sky a gramophone record
     "Grooves": {**ALONE, "_HaloStrength": 0.22, "_HaloCount": 34.0, "_HaloSize": 2.7, "_HaloWidth": 0.0022, "_HaloDirection": (-0.30, 0.90, -0.30)},
+    # standing in a wood of old trees, with mist between the far ones
+    "Woodland": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 13.0, "_TrunkWidth": 0.8, "_TrunkSeed": 1.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 1.6,
+                 "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # few trunks, each as wide as a house
+    "Redwoods": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 6.0, "_TrunkWidth": 1.1, "_TrunkSeed": 7.0, "_ShaftStrength": 0.30, "_ShaftScale": 6.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (-0.3, 1.0, 0.35),
+                 "_AtmosphereStrength": 0.04, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 1.5},
+    # hundreds of thin stems with a low moon behind them
+    "Saplings": {**ALONE, "_TrunkStrength": 1.0, "_TrunkCount": 34.0, "_TrunkWidth": 0.5, "_TrunkSeed": 3.0, "_CoreBrightness": 0.7, "_CoreSize": 0.006, "_CoreHaloSize": 0.30, "_GalacticWidth": 0.14,
+                 "_GalacticBrightness": 0.02, "_CoreDirection": (-0.72, 0.12, 0.68), "_GalacticNormal": (0.0, 0.985, -0.174), "_AtmosphereStrength": 0.05, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 2.5},
+    # deep in a cave, with one great mouth and the stars outside it
+    "Cavemouth": {**ALONE, "_RockStrength": 1.0, "_RockCount": 1.0, "_RockOpen": 0.85, "_RockSeed": 2.0, "_RockDirection": (-0.62, 0.30, 0.72), "_StarBaseProb": 0.08, "_StarBrightness": 1.2,
+                  "_NebulaStrength": 0.22, "_AtmosphereStrength": 0.08, "_AtmosphereHeight": 0.2, "_AtmosphereFalloff": 1.5},
+    # a cavern whose roof has fallen in, in seven places
+    "Skylights": {**ALONE, "_RockStrength": 1.0, "_RockCount": 7.0, "_RockOpen": 0.42, "_RockSeed": 5.0, "_RockDirection": (-0.45, 0.55, 0.70), "_StarBaseProb": 0.05, "_StarBrightness": 1.0,
+                  "_AtmosphereStrength": 0.16, "_AtmosphereHeight": 0.5, "_AtmosphereFalloff": 0.6},
+    # the way out, and the northern lights in it
+    "Icecave": {**ALONE, "_RockStrength": 1.5, "_RockCount": 2.0, "_RockOpen": 0.80, "_RockSeed": 11.0, "_RockDirection": (-0.55, 0.42, 0.72), "_CurtainStrength": 0.45, "_CurtainScale": 2.6, "_CurtainHeight": 0.10,
+                "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
+    # mountains and a lake, from the mouth of a cave above them
+    "Lookout": {**ALONE, "_RockStrength": 1.0, "_RockCount": 1.0, "_RockOpen": 1.15, "_RockSeed": 8.0, "_RockDirection": (-0.66, 0.08, 0.75), "_RidgeStrength": 1.0, "_RidgeHeight": -0.16, "_RidgeRise": 0.24,
+                "_RidgeScale": 2.6, "_RidgeMirror": 0.7, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 4.0, "_StarBaseProb": 0.03, "_StarBrightness": 0.8},
 }
 
 

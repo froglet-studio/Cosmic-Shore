@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Another Side and It Is Not the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Another Side and It Is Not the Back
+  Description: You have got a bit of paper folded up with six sides, and you colour in the front, and you colour in the back. That is all there is of it. Now pinch it in at three of the corners, and it opens up from the middle like a flower, and there is another one. Nobody has coloured that. It was not there. You had both sides in your hand. So you colour it in, and pinch it again, and you have lost the blue. It has gone. You will have to go round to find it. A student in America had cut the edge off his paper because it would not go in his folder, and he was playing about with the strip. In a week nobody was doing any work. They made a committee. They had one with forty-eight. A man in a letter said that he had got the end of his tie caught in one, and that they had not been able to find him since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de301164f6084ed5af289a0532277558, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed956ba09312c4f6e0cd93b957c36c16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 14189200
+    RestlessExitVolume: 14186000
+    FrenzyEnterVolume: 14235600
+    FrenzyExitVolume: 14226000

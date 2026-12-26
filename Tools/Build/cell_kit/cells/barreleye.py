@@ -175,7 +175,7 @@ FLORA = [
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "VenusBasket", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "Radiolarian", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Radiolarian", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.45},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Salp", "Space"), ("Lantern", "Charge"), ("Copepod", "Time"), ("Isopod", "Mass"))]
