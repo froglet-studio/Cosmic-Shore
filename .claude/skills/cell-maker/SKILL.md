@@ -665,6 +665,8 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
+A listed cell's layout is in `Assets/Resources/WorldLayouts` and is loaded only when the cell is entered: the menu references every listed
+cell, and it must never reference a layout. A waiting cell keeps its layout in its own folder. `cell.py` puts it in the right place.
 
 When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and if the cell was listed on this branch, rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
 or its row stays in the list unused.

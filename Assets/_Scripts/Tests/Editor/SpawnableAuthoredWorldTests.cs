@@ -48,6 +48,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void NoListedWorldIsHeldInMemoryByTheMenu()
+        {
+            var held = new List<string>();
+            foreach (var path in AssetDatabase.GetDependencies("Assets/Resources/WorldLibrary.asset", true))
+                if (path.StartsWith("Assets/_SO_Assets/Cell Configs/") && path.EndsWith(".bytes"))
+                    held.Add(path);
+            Assert.That(held, Is.Empty, "a listed world references its layout: python3 Tools/Build/cell_kit/cell.py list moves it");
+        }
+
+        [Test]
         public void AMissingLayoutDoesNotRead() =>
             Assert.IsFalse(SpawnableAuthoredWorld.TryRead(null, out _, out _));
     }

@@ -13997,9 +13997,14 @@ simulation owns).
 `Tools/Build/cell_kit/cells/<key>.py` states the world, the cast and the pictures to take; `cell.py write` makes the
 layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
 In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
-referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
+referenced by its prefab until the cell is listed). The process is the `/cell-maker` skill; the concepts not built yet are
 `cell_kit/lineup.py` and `cell_kit/lineup_next.py`.
 
+- **A listed cell's layout is read when the cell is entered** (2026-12-26). The Cell Selector, the voyage list and the world library
+  reference every listed cell, and each prefab referenced its layout, so the main menu held all of them: 172 MB for 550 cells,
+  351 MB for all 1,298. A listed cell's prefab now names its layout (`layoutKey`); the file is in `Resources/WorldLayouts`, is loaded
+  when the world is built and unloaded once decoded, as `PrismLayoutBake` does for the generated worlds. `cell.py list` moves it there;
+  a waiting cell keeps it beside its config, out of the player build. The files are still 42 bytes a prism in the build.
 - **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
   yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
   416 to 1176 units. The clip test finds nothing in the shipped Garland and Hesperides bakes and finds a planted clash.

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-26-a-listed-cell-s-layout-is-loaded-when-th-5dcc77",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-26T01:04:38+00:00",
+  "area": "how a kit-made cell loads",
+  "summary": "A listed cell's layout is loaded when the cell is entered, from Resources/WorldLayouts, and unloaded once decoded; its prefab names it and no longer references it",
+  "why": "The menu references every listed cell, so it held every layout: 172 MB for 550 cells, 351 MB once all 1,298 are listed",
+  "branch": "claude/world-layouts-on-demand",
+  "commit": "70ce55e53",
+  "paths": [
+    "Assets/Resources/WorldLayouts",
+    "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
+  ]
+}
