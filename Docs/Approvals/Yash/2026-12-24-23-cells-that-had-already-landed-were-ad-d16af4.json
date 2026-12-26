@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-24-23-cells-that-had-already-landed-were-ad-d16af4",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T20:26:42+00:00",
+  "area": "Cell kit",
+  "summary": "23 cells that had already landed were added to the Cell Selector, the voyages, the world library and the species catalog",
+  "why": "New cells now land without touching the shared lists, and one small pull request lists them together. The catalog is only appended to.",
+  "branch": "claude/list-cells-1224b",
+  "lane": "ecology",
+  "commit": "6e9da637f",
+  "paths": [
+    "Assets/Resources/WorldLibrary.asset",
+    "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
+    "Assets/_Scenes/Menu_Main.unity",
+    "Assets/_Scenes/Voyage.unity"
+  ]
+}

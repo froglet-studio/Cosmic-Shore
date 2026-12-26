@@ -235,9 +235,10 @@ namespace CosmicShore.Player
             // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
             // headless run does: closed unanswered, nothing granted (UnattendedBoot).
             // A host's player (--owner) is a person's: they answer the prompts themselves, in the host's slot.
-            if ((Unattended || ArcadeAutoStart.Wanted && Control != null) && HostWindow.Owner == 0 &&
+            if ((Unattended || (ArcadeAutoStart.Wanted || ToyBoxRun.Busy) && Control != null) && HostWindow.Owner == 0 &&
                 !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
+            ToyBoxRun.Tick(_frameIndex);
             HubParty.Tick(_frameIndex);
             AiSeat.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
@@ -308,7 +309,7 @@ namespace CosmicShore.Player
 
         /// <summary>A host's warm player, hidden, with nothing asked of it: no `play` on its way, no screenshot wanted.</summary>
         bool HostHidden => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
-                           && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+                           && !ArcadeAutoStart.Busy && !ToyBoxRun.Busy && Control is not { WantsFrame: true };
 
         /// <summary>The boot is over: the menu came, or it has had <see cref="BootFrames"/> frames (paced while hidden, HostBooting).</summary>
         bool BootDone => ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames;
@@ -350,6 +351,7 @@ namespace CosmicShore.Player
             Screen.width = w;
             Screen.height = h;
             FilmCamera.Apply(_frameIndex);
+            RenderQuality.SolidHulls = FilmCamera.Active;
             if (HostIdle || (HostBooting && !BootDrawDue())) { _frameIndex++; return; }
             // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
             if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }

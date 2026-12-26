@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Shell Grotto Cell Config
+  m_EditorClassIdentifier:
+  CellName: Shell Grotto
+  Description: Eight round rooms joined by passages, every wall set with shells. There are fans, snails, stars and sand dollars. Circle a room close to the wall to read it, then take a passage to the next, set in other colours.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5a3d6a315de6c44f6e811f9184409e64, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 083b8a5f50d2661e6770cf2d8d4ecf8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd157d10c9c1c6a06713670f34d3e9c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 28300
+    FrenzyExit: 27700
+    RestlessEnterVolume: 87542200
+    RestlessExitVolume: 87539000
+    FrenzyEnterVolume: 87606600
+    FrenzyExitVolume: 87597000

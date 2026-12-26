@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Squeeze In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Squeeze In
+  Description: The inside of a photo booth, with the curtain nearly shut. It says one person only, on a small sign that somebody is sitting on. The core is the birthday, in a paper hat, with its tongue out. The giraffe has had to come in twice. The crocodile was told not to smile and is not very good at it, and the penguin at the front cannot see over the stool. There is a strip of four on the wall from the people before. In the last one there is nobody there, only the curtain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6edd266624ce82a8c256e52eea907f7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21a75266b931e20e7d14d4dd694d2d28, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 123975200
+    RestlessExitVolume: 123972000
+    FrenzyEnterVolume: 124039600
+    FrenzyExitVolume: 124030000

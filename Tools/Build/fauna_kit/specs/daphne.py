@@ -1,135 +1,68 @@
-"""The Daphne: a water flea of the HyperSea, a round clear shell that rows with two huge branched oar-arms.
+"""The Daphne: a water flea of the HyperSea: a clear round shell drawn out to a long spine, one great dark lamp, and two huge branched oars.
 
-THE REAL ANIMAL (Daphnia): a child draws a bean-shaped shell, two big forked arms sticking up from the front, and a
-little spine behind. It ROWS: one hard stroke of the antennae, a hop, a sink, another stroke - jerky, never smooth.
-THE HYPERSEA'S: (1) a bean, two forked oars, a spine. (2) a jerky hop-and-sink: pulse motion. (3) no hull is a
-water flea. (4) with no up, N = 2: the two antennae already come as a pair, so they are flung out on opposite sides
-(an end-on bar), each forking into two feathered rami; the bean shell is two woven valves round the axis; the
-tail spine goes straight behind on the axis and carries the sting.
+THE REAL ANIMAL (Daphnia): a glassy round shell ending in a spine, a small beaked face with a single big round lamp in it, eggs showing through, and two enormous forked and feathered arms that row
+it along in hops.
+THE HYPERSEA'S: N = 2: the shell from the front, both oars thrown up and out. (Until 2026-12-24 it was a bow with a small loop on it.)
+
+PRISMS: 2 on each oar (4) + 1 on each edge of the shell (2) + 1 sting = 7, the count and sizes it always had.
+MOTION: hop, sink, hop: the oars sweep down together and the whole body jumps.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 2
-
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -7.0], [0, 0, -13.0], [0, 0, -18.0]], girth=(1.6, 0.6),
-               design="core", sway={"dir": [1, 0, 0], "amp": 0.5, "waves": 0.4})
-spine = K.grown("Spine", "Core", [[0, 0, -18.0], [0, 0, -22.0], [0, 0, -27.0], [0, 0, -31.0]], girth=(0.4, 0.1),
-                design="spar", sway={"dir": [0, 1, 0], "amp": 1.5, "waves": 0.8})
-limbs, prisms, membranes = [], [], []
+N, LONG = 2, 40.0
+ROW = {"dir": [0, 0, 1], "amp": 6.0, "waves": 0.2, "pow": 1.4}
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -14.0], [0, 0, -27.0], [0, 0, -LONG]], girth=(1.3, 0.6), design="core", step=2.8)
+spine = K.grown("Spine", "Core", [[0, 0, -LONG], [0, 0, -LONG - 11.0], [0, 0, -LONG - 22.0]], girth=(1.0, 0.2), design="spar", section=2, step=2.8)
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    Q = lambda r, z, a=a: K.polar(r, a + 90.0, z)          # the shell valves sit across the oars
-    # the shell: two ribs per valve, bowed out to a bean and back to the axis
-    fore = K.grown(f"Valve{k}", "Core", [Q(1.2, -2.5), Q(7.0, -4.5), Q(9.5, -10.0), Q(7.5, -15.5), Q(1.4, -17.5)],
-                   girth=(0.6, 0.3), design="rib", sway={"dir": "radial", "amp": 0.6, "waves": 0.4})
-    hind = K.grown(f"Rim{k}", "Core", [Q(1.2, -3.0), Q(5.0, -5.5), Q(6.5, -10.5), Q(5.0, -14.5), Q(1.2, -17.0)],
-                   girth=(0.5, 0.25), design="rib", sway={"dir": "radial", "amp": 0.6, "waves": 0.4})
-    limbs += [fore, hind]
-    membranes.append({"name": f"Shell{k}", "a": fore["name"], "b": hind["name"], "across": 6})
-    # the great oar: out from beside the crystal, flung wide, the stroke sweeping it back
-    oar = K.grown(f"Oar{k}", "Core", [P(1.4, -2.0), P(9.0, -2.5), P(17.0, -5.0), P(22.0, -8.0)], girth=(0.8, 0.4),
-                  design="spar", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 0.5})
+    U = lambda r, z, h=0.1, a=a: K.lifted(r, a, z, h * r)
+    hood = K.grown(f"Hood{k}", None, [P(0.6, -3.0), P(6.4, -7.0), P(8.0, -2.0), P(7.0, 3.6), P(4.0, 7.6), P(0.3, 9.0)], girth=(1.0, 0.7), design="rib", section=2, step=1.9)
+    lamp = K.grown(f"Lamp{k}", None, [P(0.6, -2.7), P(3.2, -2.6), P(4.2, 0.6), P(2.8, 3.8), P(0.2, 4.8)], girth=(1.8, 1.8), design="rib", section=2, step=1.4)
+    shell = K.grown(f"Shell{k}", "Core", [P(0.6, -7.0), P(8.0, -7.6), P(14.6, -13.0), P(16.4, -21.0), P(13.4, -30.0), P(6.6, -37.0), P(1.4, -LONG - 1.0), P(0.5, -LONG - 8.0)], girth=(1.2, 0.6), design="rib", section=2, step=2.4,
+                     barbs={"count": 16, "length": [1.0, 1.4], "angle": 60.0, "sides": 1, "dir": list(K.polar(1.0, a, 0.0)), "flutter": 0.0})
+    limbs += [hood, lamp, shell]
+    for j, (r, z) in enumerate(((4.6, -17.0), (8.6, -20.6), (5.0, -25.4))):                            # the eggs, seen through the shell
+        ring = [P(r + 2.0 * math.cos(th), z + 2.0 * math.sin(th)) for th in (2 * math.pi * i / 7 for i in range(8))]
+        limbs.append(K.grown(f"Pearl{k}_{j}", "Core", [[0, 0, z], P(0.4 * r, z)] + ring, girth=(0.9, 0.9), design="rib", section=2, step=1.6))
+    oar = K.grown(f"Oar{k}", f"Hood{k}", [K.along(hood, 0.34)[0], P(14.0, -6.0), P(20.0, -4.6), P(25.0, -2.8)], girth=(2.6, 1.8), design="spar", section=2, step=2.2, sway=ROW)
     limbs.append(oar)
-    # two rami fork from its end, feathered with setae
-    for j, (dr, dz) in enumerate([(14.0, 3.0), (11.0, -11.0)]):
-        ram = K.grown(f"Ramus{k}_{j}", oar["name"],
-                      [P(22.0, -8.0), P(22.0 + dr * 0.4, -8.0 + dz * 0.3 - 1.5), P(22.0 + dr * 0.8, -8.0 + dz * 0.75 - 2.0),
-                       P(22.0 + dr, -8.0 + dz - 4.0)],
-                      girth=(0.5, 0.12), design="rachis", strands=2, section=2, step=1.4,
-                      barbs={"count": 8, "length": [3.0, 1.0], "angle": 60.0, "sides": 2, "dir": [0, 0, -1], "flutter": 0.6},
-                      sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 0.6, "phase": 0.4 * j})
-        limbs.append(ram)
-        at, axis = K.along(ram, 0.6)
-        prisms.append({"name": f"Seta{k}_{j}", "spindle": ram["name"], "kind": "health", "at": at,
-                       "size": [0.5, 1.4, 3.0], "axis": axis})
-    at, axis = K.along(fore, 0.55)
-    prisms.append({"name": f"Carapace{k}", "spindle": fore["name"], "kind": "health", "at": at, "size": [0.5, 2.0, 3.0], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Spine", "kind": "danger", "role": "stinger", "at": [0, 0, -34.0],
-               "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
-
-# ---- THE FOUR ELEMENT FORMS (elements.py, /fauna-maker step 6.5): the Daphne's own anatomy for each element ----
-oars = [K.find(limbs, f"Oar{k}") for k in range(N)]
-rami = [[K.find(limbs, f"Ramus{k}_{j}") for j in range(2)] for k in range(N)]
-valves = [K.find(limbs, f"Valve{k}") for k in range(N)]
-RIGHT = 1.5707963267948966
-
-
-def off(base, a, out, across, back):
-    """A point from `base`: `out` along the oar's way, `across` the oars' plane (the same turn on both twins), `back` in z."""
-    o, n = K.polar(1.0, a, 0.0), K.polar(1.0, a + RIGHT, 0.0)
-    return [round(base[0] + o[0] * out + n[0] * across, 6), round(base[1] + o[1] * out + n[1] * across, 6), round(base[2] - back, 6)]
-
-
-def outward(base, d, back):
-    """A point `d` further out from the axis than `base`, on the same bearing, `back` in z."""
-    r = (base[0] ** 2 + base[1] ** 2) ** 0.5
-    return [round(base[0] * (r + d) / r, 6), round(base[1] * (r + d) / r, 6), round(base[2] - back, 6)]
-
-
-def hop():
-    """TIME, the hop: glee. A streamer flies back from the upper ramus of each oar, writing every stroke."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        w = rami[k][0]["path"][-1]
-        add.append(K.grown(f"Stream{k}", rami[k][0]["name"], [w, off(w, a, 2.0, 0.0, 6.5), off(w, a, 3.5, 0.0, 13.5), off(w, a, 4.5, 0.0, 20.0)],
-                           girth=(0.16, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 2.2, "pow": 1.3, "phase": 1.0}))
-    return {"feeling": "the hop: glee. Every stroke flings two streamers behind it.", "add": add}
-
-
-def helmet():
-    """CHARGE, the helmet: as a real water flea grows a spined helmet when hunted, each valve throws out one great
-    spike, swept back, thorns along it."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        w = K.along(valves[k], 0.3)[0]
-        add.append(K.grown(f"Helm{k}", valves[k]["name"], [w, outward(w, 6.0, 1.0), outward(w, 12.0, 3.0), outward(w, 17.0, 6.0), outward(w, 20.0, 10.0)],
-                           girth=(0.5, 0.06), design="spar",
-                           barbs={"count": 6, "length": [2.0, 0.6], "angle": 60.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.2}))
-    return {"feeling": "the helmet: lovely and armed. Each valve throws out one great spike.", "add": add}
-
-
-def keel():
-    """MASS, the keel: braces lock each oar to its valve, and each oar's elbow spreads a short broad paddle."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N)):
-        p, q = K.along(oars[k], 0.45)[0], K.along(valves[k], 0.45)[0]
-        brace = K.grown(f"Brace{k}", oars[k]["name"], [p, [(p[c] + q[c]) / 2 for c in range(3)], q], girth=(0.4, 0.3), design="rib", step=2.0)
-        brace["to_limb"] = valves[k]["name"]
-        add.append(brace)
-        w = K.along(oars[k], 0.7)[0]
-        add.append(K.grown(f"PadA{k}", oars[k]["name"], [w, off(w, a, 0.5, 5.0, 3.0), off(w, a, 1.0, 12.0, 7.0)], girth=(0.5, 0.25), design="spar", step=2.0))
-        add.append(K.grown(f"PadB{k}", oars[k]["name"], [w, off(w, a, 0.5, -5.0, 3.0), off(w, a, 1.0, -12.0, 7.0)], girth=(0.5, 0.25), design="spar", step=2.0))
-        webs.append({"name": f"Paddle{k}", "a": f"PadA{k}", "b": f"PadB{k}", "across": 5})
-    return {"feeling": "the keel: old calm. Braced oars with broad paddles; it rows, unhurried.", "add": add, "membranes": webs}
-
-
-def mote():
-    """SPACE, the mote: threads hang from the outer half of each ramus and drift off across its plane, gaps between."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        for j in range(2):
-            for i, (t, across, back) in enumerate(((0.7, 12.0, 4.0), (1.0, 16.0, 5.0))):
-                w = K.along(rami[k][j], t)[0] if t < 1.0 else rami[k][j]["path"][-1]
-                side = 1.0 if j == 0 else -1.0
-                add.append(K.grown(f"Thread{k}{j}{i}", rami[k][j]["name"], [w, off(w, a, 1.0, side * across * 0.5, back * 0.4), off(w, a, 2.0, side * across, back)],
-                                   girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.0, "waves": 1.3, "pow": 1.2, "phase": 0.7 * i + 0.4 * j}))
-    return {"feeling": "the mote: solitude. A speck in the vast, threads drifting from its oars.", "add": add}
+    for j, pts in enumerate((((31.0, -2.8), (36.0, -3.6), (42.0, -7.0)), ((31.0, -7.4), (37.0, -13.0), (41.0, -21.0)))):   # the fork
+        fork = K.grown(f"Fork{k}_{j}", f"Oar{k}", [K.along(oar, 0.99)[0]] + [P(*q) for q in pts], girth=(1.5, 0.4), design="spar", section=2, step=2.4, sway=ROW)
+        limbs.append(fork)
+        prisms += K.plates(fork, (0.42,), (0.5, 1.4, 3.0))
+        for i in range(5):                                                                           # long bristles, all trailing
+            at, _ = K.along(fork, 0.36 + 0.16 * i)
+            r, z = math.hypot(at[0], at[1]), at[2]
+            limbs.append(K.grown(f"Seta{k}_{j}_{i}", f"Fork{k}_{j}", [at, P(r + 2.4, z - 3.6), P(r + 3.4, z - 9.0)], girth=(0.45, 0.08), design="spar", section=2, step=3.4, sway=ROW))
+    prisms += K.plates(shell, (0.34,), (0.5, 2.0, 3.0))
+membranes += [K.web("Hood0", "Hood1", 3), K.web("Shell0", "Shell1", 5)]
+prisms.append(K.sting(spine, -LONG - 21.8, 5.0))
+SKIN = [f"Pearl{{k}}_{j}" for j in range(3)] + [f"Seta{{k}}_{j}_{i}" for j in range(2) for i in range(5)]
+FORMS = {
+    "Time": K.form(limbs, N, "hop.", grow=[("stream", "Fork{k}_1", 0.97, (0.3, 0.0, -1.0), 24.0)]),
+    "Charge": K.form(limbs, N, "the helmet: it grows one when it is hunted.", grow=[("blade", "Hood{k}", 0.72, (0.4, 0.0, 1.0), 5.0)], thorns=["Oar{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "full of pearls.", grow=[("prop", "Shell{k}", 0.45, (1.0, 0.0, -0.2), 7.0)]),
+    "Space": K.form(limbs, N, "a mote in a whole lake.", grow=[("thread", "Fork{k}_0", 0.97, (0.8, 0.0, -0.3), 26.0)]),
+}
 
 
 SPEC = {
     "species": "Daphne",
-    "premise": "A Daphne: a water flea grown round its Etherion, a clear bean of a shell and two enormous forked oars "
+    "premise": "A Daphne: a water flea grown round its Etherion, a clear round shell with pearls in it and two enormous forked oars "
                "that row it in hops. It is for the jerky, hopping life of the very small.",
     "role": "herbivore",
     "symmetry": N,
     "sway_hz": 0.9,
+    "lead": 13.0,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "Daphnia (water flea)", "kept": ["the bean shell", "two big branched antennae", "the hop-and-sink stroke",
+    "clade": {"real": "Daphnia (water flea)", "kept": ["the clear shell with eggs in it", "two big branched antennae", "the hop-and-sink stroke",
                                                     "the tail spine"],
               "changed": ["the oars flung to opposite sides round the axis: no up", "the spine carries a sting"],
               "vessel": "no hull is a water flea"},
@@ -137,7 +70,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": hop(), "Charge": helmet(), "Mass": keel(), "Space": mote()},
+    "forms": FORMS,
     "possession": {"top_speed": 22.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 7.0,
                    "motion": {"kind": "pulse", "period": 1.2, "kick": 2.0, "glide": 0.45, "glide_turn": 10.0},
                    "feel": "Hop, sink, hop: every stroke of the great oars throws it forward, then it drifts and turns."},

@@ -119,3 +119,139 @@ def along(s, t):
     i = min(39, max(0, int(round(t * 40))))
     a, b = pts[i], pts[i + 1]
     return [round(v, 6) for v in a], [round(b[c] - a[c], 6) for c in range(3)]
+
+
+def plates(limb, shares, size=(0.5, 1.5, 3.2), kind="health"):
+    """Health prisms seated down a limb, one at each share of its length."""
+    out = []
+    for t in shares:
+        at, axis = along(limb, t)
+        out.append({"name": f"{limb['name']}P{int(round(t * 100))}", "spindle": limb["name"], "kind": kind, "at": at, "size": list(size), "axis": axis})
+    return out
+
+
+def web(a, b, across=5):
+    """A membrane between two limbs (the limbs, or their names) that run the same way."""
+    a, b = (x if isinstance(x, str) else x["name"] for x in (a, b))
+    return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across}
+
+
+def sting(limb, z, long=5.0):
+    """The one danger prism, on the axis at the end of `limb`: its front at z."""
+    return {"name": "Sting", "spindle": limb["name"], "kind": "danger", "role": "stinger", "at": [0, 0, round(z - long / 2, 6)],
+            "size": [0.5, 0.5, long], "axis": [0, 0, 1]}
+
+
+# ---- what an element form adds, in one table (each spec's "forms"): see `form` ----
+GROWTHS = {
+    "stream": dict(girth=(0.25, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.0, "waves": 1.8, "pow": 1.3, "phase": 1.0}),
+    "blade": dict(girth=(1.1, 0.08), design="spar", step=1.8, barbs=False, sway={"dir": "radial", "amp": 0.4, "waves": 0.3}),
+    "prop": dict(girth=(1.0, 0.35), design="rib", step=2.0, sway={"dir": "radial", "amp": 0.3, "waves": 0.3}),
+    "thread": dict(girth=(0.14, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.9}),
+}
+
+
+def form(limbs, n, feeling, grow=(), struts=(), thorns=(), bare=(), change=None):
+    """One element form, written as what it grows on EVERY copy of the body (names carry `{k}`):
+
+    grow    (kind of GROWTHS, limb, share down it, (out, along, off the plane), length[, bend along the axis])
+    struts  (limb, share, limb, share): a brace from one to the other
+    thorns  limbs that get a row of thorns on their outer side; `bare`: limbs that lose their sparks
+    """
+    add, changed = [], dict(change or {})
+    for k, a in enumerate(angles(n)):
+        for i, (kind, limb, share, d, long, *bend) in enumerate(grow):
+            host = limb.format(k=k)
+            p0 = along(find(limbs, host), share)[0]
+            size = math.sqrt(sum(v * v for v in d))
+            pts = [p0]
+            for f in (0.35, 0.7, 1.0):
+                step = [polar(d[0] / size * long * f, a, d[1] / size * long * f + (bend[0] if bend else 0.0) * f * f), polar(d[2] / size * long * f, a + math.pi / 2, 0.0)]
+                pts.append([p0[c] + step[0][c] + step[1][c] for c in range(3)])
+            add.append(grown(f"{kind.capitalize()}{i}{k}", host, pts, **GROWTHS[kind]))
+        for i, (one, s, other, t) in enumerate(struts):
+            p, q = along(find(limbs, one.format(k=k)), s)[0], along(find(limbs, other.format(k=k)), t)[0]
+            brace = grown(f"Brace{i}{k}", one.format(k=k), [p, [(p[c] + q[c]) / 2 for c in range(3)], q], girth=(0.45, 0.3), design="rib", step=2.0)
+            brace["to_limb"] = other.format(k=k)
+            add.append(brace)
+        for limb in thorns:
+            changed[limb.format(k=k)] = {"barbs": {"count": 6, "length": [2.0, 1.0], "angle": 62.0, "sides": 1, "dir": [round(v, 6) for v in polar(1.0, a, 0.0)], "flutter": 0.1}}
+        for limb in bare:
+            changed[limb.format(k=k)] = {"barbs": False}
+    out = {"feeling": feeling, "add": add}
+    if changed:
+        out["change"] = changed
+    return out
+
+
+def keel(k, a, parent, outline, depth, **own):
+    """The rib that gives a flat trunk its thickness: the trunk's outline (r, z), turned a quarter and `depth` as deep."""
+    return grown(f"Keel{k}", parent, [polar(r * depth if i else r, a + math.pi / 2, z) for i, (r, z) in enumerate(outline)], **{**dict(girth=(0.4, 0.2), design="rib", section=2, step=2.6), **own})
+
+
+def lifted(r, a, z, h):
+    """`polar`, pushed h off the plane the copy lies in: how a limb arches out of a flat plan. On a two-sided body one
+    side then rises as the other falls, so it is never a line seen edge-on."""
+    p, q = polar(r, a, z), polar(h, a + math.pi / 2, 0.0)
+    return [p[0] + q[0], p[1] + q[1], p[2]]
+
+
+def arch(r, reach, up, down):
+    """How high a jointed limb stands at r of its `reach`: up to a knee about halfway, then down to its foot."""
+    return up * math.sin(math.pi * min(1.0, r / reach)) - down * (r / reach) ** 2
+
+
+def pawed(name, root, shares, joints, a, widths=(1.8, 1.1, 2.4), claws=3, reach=2.6, lift=0.1, girth=(1.1, 0.8), step=2.2, sway=None):
+    """A limb of a beast spread flat like a hide: ONE closed outline round a line of `joints` (r, z), broad where it leaves `root`, slim at the wrist and broad
+    again at the paw. It leaves `root` at shares[0] and comes back at shares[1]. `widths` are half widths at the root, the wrist and the paw; `claws` run
+    `reach` past the paw (0 for a hoof). Returns the outline first, then the claws, each a child of it. Named by both blind readers on the lion and the wolf."""
+    start = rz(along(root, shares[0])[0])
+    line = [start] + [tuple(j) for j in joints]
+    n = len(line) - 1
+    left, right = [], []
+    for i in range(1, n + 1):
+        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, n)]
+        d = math.hypot(r1 - r0, z1 - z0) or 1.0
+        nr, nz = -(z1 - z0) / d, (r1 - r0) / d
+        t = i / (n - 1) if n > 1 else 1.0
+        w = widths[0] + (widths[1] - widths[0]) * min(1.0, t) if i < n else widths[2]
+        left.append((line[i][0] + nr * w, line[i][1] + nz * w))
+        right.append((line[i][0] - nr * w, line[i][1] - nz * w))
+    d = math.hypot(line[n][0] - line[n - 1][0], line[n][1] - line[n - 1][1]) or 1.0
+    ur, uz = (line[n][0] - line[n - 1][0]) / d, (line[n][1] - line[n - 1][1]) / d
+    tip = (line[n][0] + ur * widths[2], line[n][1] + uz * widths[2])
+    U = lambda q: lifted(q[0], a, q[1], lift * q[0])
+    ring = [along(root, shares[0])[0]] + [U(q) for q in left] + [U(tip)] + [U(q) for q in reversed(right)] + [along(root, shares[1])[0]]
+    limb = grown(name, root["name"], ring, girth=girth, design="rib", section=2, step=step, sway=sway)
+    out = [limb]
+    for j in range(claws):
+        m = (j - (claws - 1) / 2) / max(1.0, (claws - 1) / 2) if claws > 1 else 0.0
+        base = (tip[0] - (0.25 * abs(m)) * ur * widths[2] - m * uz * widths[2] * 0.7, tip[1] - (0.25 * abs(m)) * uz * widths[2] + m * ur * widths[2] * 0.7)
+        want = U(base)
+        t = min((s / 200 for s in range(201)), key=lambda s: math.dist(along(limb, s)[0], want))
+        end = (base[0] + ur * reach - m * uz * 0.8, base[1] + uz * reach + m * ur * 0.8)
+        out.append(grown(f"{name}Claw_{j}", name, [along(limb, t)[0], U(end)], girth=(0.6, 0.1), design="spar", section=2, step=1.8, sway=sway))
+    return out
+
+
+def leg(name, parent, share, joints, a, wide=0.8, hook=1.8, lift=0.12, **own):
+    """An insect's limb: one closed thin outline out along `joints` (r, z) and back, joined to `parent` at both ends, with one bent wire for its two hooks.
+    Returns the outline and the hooks. Every insect drawn with it was named by both blind readers."""
+    dress = dict(design="rib", section=2, **own)
+    line = [rz(along(parent, share)[0])] + joints
+    left, right = [], []
+    for i in range(1, len(line)):
+        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, len(line) - 1)]
+        d = math.hypot(r1 - r0, z1 - z0) or 1.0
+        w = wide * (1.0 - 0.6 * i / (len(line) - 1))
+        left.append((line[i][0] - (z1 - z0) / d * w, line[i][1] + (r1 - r0) / d * w))
+        right.append((line[i][0] + (z1 - z0) / d * w, line[i][1] - (r1 - r0) / d * w))
+    U = lambda p: lifted(p[0], a, p[1], lift * p[0])
+    limb = grown(name, parent["name"], [along(parent, share)[0]] + [U(p) for p in left + right[::-1]] + [along(parent, min(1.0, share + 0.05))[0]], girth=(1.0, 0.8), step=1.9, **dress)
+    (r0, z0), (r1, z1) = line[-2], line[-1]
+    d = math.hypot(r1 - r0, z1 - z0)
+    ur, uz = (r1 - r0) / d, (z1 - z0) / d
+    at = min((along(limb, s / 100)[0] for s in range(101)), key=lambda p: math.dist(p, U(line[-1])))
+    hooks = grown(name + "Hook", name, [at, U((r1 + ur * hook - uz * 1.1, z1 + uz * hook + ur * 1.1)), U((r1 + ur * 0.4, z1 + uz * 0.4)), U((r1 + ur * hook + uz * 1.1, z1 + uz * hook - ur * 1.1))],
+                  girth=(0.6, 0.4), step=1.6, **dress)
+    return [limb, hooks]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bit They Leave Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bit They Leave Out
+  Description: People have wondered for a long time what happens to the middles. They are brought here. Fly in through the hole, round the core, which only just fits, and out where a bite has gone, over the crumbs. Then go right round the outside, along the line where the icing stopped. There used to be twelve of them, and there was a box. The rest of the wood had nothing to do with it, and would like you to look at its teeth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4676945709db24446287a19f16222f74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0a21b2b838202b44d8f6db856974152, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 109031200
+    RestlessExitVolume: 109028000
+    FrenzyEnterVolume: 109078600
+    FrenzyExitVolume: 109069000

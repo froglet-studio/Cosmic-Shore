@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Ten Differences Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Ten Differences
+  Description: They are the same. You would say that they were the same. There is a house on the one side, and there is a house on the other, and a boat, and a tree, and a cat on the roof. There are ten differences. It says so underneath. Somebody has found seven of them, in biro, and then their tea was ready. The core is the twins. It is both of them. They have been in this room for the whole of their lives, one on each side, and people come in, and they look from the one to the other, and back, and they screw up their eyes. That is all that anybody has ever wanted to know about them. He has got a chimney and she has not. He has got the bird. Her cat is awake. There are only ten, and there are a thousand things in there that are just alike, and nobody has ever put a ring round one of those. She likes the boat best. So does he. They have never told anybody, because nobody has asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96f073b5b5154da393154dea609a3887, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7bd68189f1cae6e2e1fc4df6b62f303, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 77371200
+    RestlessExitVolume: 77368000
+    FrenzyEnterVolume: 77426600
+    FrenzyExitVolume: 77417000

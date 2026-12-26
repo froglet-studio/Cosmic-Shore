@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not a Nut Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not a Nut
+  Description: Somebody put it in his mouth on Christmas Eve, for a joke, and pulled the lever, and nothing cracked but the lever. He has kept it there ever since, because he was brought up not to speak with his mouth full. Fly in over his bottom teeth, round the core, and out past the hinge of his jaw, and mind the moustache. He would like a walnut, if you see one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bff9299e5fb156b81bb459af54c7a12e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04a01f16bc9559969617351f81b39b38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 61409200
+    RestlessExitVolume: 61406000
+    FrenzyEnterVolume: 61456600
+    FrenzyExitVolume: 61447000

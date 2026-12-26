@@ -461,6 +461,30 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheMintedCrystalsRoundTripSoAGuestFreesTheSameLime()
+        {
+            var sent = new System.Collections.Generic.List<int> { 0, 15, 7, 7 };
+            var bytes = new byte[ShapeshifterMintedWire.MaxSize];
+            int n = ShapeshifterMintedWire.Write(sent, bytes);
+            Assert.AreEqual(6, n);
+            Assert.LessOrEqual(ShapeshifterMintedWire.MaxSize, FaunaExtraState.MaxPayload);
+            var got = new System.Collections.Generic.List<int> { 3 };
+            Assert.IsTrue(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, n), got, ShapeshifterRecipes.Tokens));
+            CollectionAssert.AreEqual(sent, got, "every token survives the wire, in order");
+
+            n = ShapeshifterMintedWire.Write(new int[0], bytes);
+            Assert.IsTrue(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, n), got, ShapeshifterRecipes.Tokens));
+            Assert.AreEqual(0, got.Count, "an empty set clears what the puppet carried");
+
+            bytes[0] = 99;   // another version: refused, and the puppet keeps what it had
+            got.Add(5);
+            Assert.IsFalse(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, 2), got, ShapeshifterRecipes.Tokens));
+            Assert.AreEqual(1, got.Count);
+            Assert.IsFalse(ShapeshifterMintedWire.TryRead(new byte[] { ShapeshifterMintedWire.Version, 3, 1 }, got, ShapeshifterRecipes.Tokens),
+                "a count past its bytes is refused");
+        }
+
+        [Test]
         public void AKaijuTopologyRoundTripsAndTheLargestColonyFitsOneChannel()
         {
             var members = new byte[100];

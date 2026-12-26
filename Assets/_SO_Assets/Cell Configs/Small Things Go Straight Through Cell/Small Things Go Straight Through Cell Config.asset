@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Small Things Go Straight Through Cell Config
+  m_EditorClassIdentifier:
+  CellName: Small Things Go Straight Through
+  Description: The place where the instructions are kept has a wall round it, and a few thousand gates in the wall. This is one, with something large half way through. It is eight of everything, set in a ring. If you are small nobody will stop you. If you are big you need somebody who works there to come and take you in, and they do, about a thousand times a second, and nobody has ever seen a queue. You are small. Go in past the arms, round the core, and out between the bars of the basket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52b544374fc9bd7b1f877fa361ce606c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 66d1f6281939260c7a66412a727c794a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 57261200
+    RestlessExitVolume: 57258000
+    FrenzyEnterVolume: 57310600
+    FrenzyExitVolume: 57301000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Might Be the Same One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Might Be the Same One
+  Description: There is only one tile. It has two bends on it, and that is all. Whoever did the walls had a great pile of them, and did not look, and just stuck each one on whichever way it came to hand. And every bend meets another bend. They always do. So there are paths, and they go in and out and round the backs of each other, and some of them are tiny and go nowhere but home, and some go on, and on, and right round the cave, and you could follow one of those all afternoon. The core is a marble. It got on at the top. It thought that it would just see where this one went. It has passed that corner before, or one very like it. It is not lost. It is only that every time it gets to a bend, it does seem a shame not to go round it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 045046d097137f7b9b02f1754d647be8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55cf506e741dc2feaabdf3f505783e6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 229574200
+    RestlessExitVolume: 229571000
+    FrenzyEnterVolume: 229634600
+    FrenzyExitVolume: 229625000

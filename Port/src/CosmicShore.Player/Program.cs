@@ -144,7 +144,7 @@ namespace CosmicShore.Player
                     }
                     case "--view-model" when i + 1 < args.Length: ModelViewer.Path = args[++i]; break;
                     case "--film-camera" when i + 1 < args.Length:
-                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front or game, with optional :key=value,..., got '{args[i]}'");
+                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front, rise, arena or game, with optional :key=value,..., got '{args[i]}'");
                         break;
                     case "--ugs-relay-check":
                     {
@@ -336,9 +336,10 @@ namespace CosmicShore.Player
                 frameNow = f;
                 script.BeforeTick(f);
                 // A headless --arcade run has nobody to answer the first-run prompts either (UnattendedBoot).
-                if (ArcadeAutoStart.Wanted && train == null && judge == null &&
+                if ((ArcadeAutoStart.Wanted || ToyBoxRun.Busy) && train == null && judge == null &&
                     !SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
                 ArcadeAutoStart.Tick(f);
+                ToyBoxRun.Tick(f);
                 HubParty.Tick(f);
                 AiSeat.Tick(f);
                 control?.BeforeTick(f);

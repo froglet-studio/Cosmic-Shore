@@ -69,6 +69,7 @@ The classes, and which may use Unity (`Shapeshifter/*.cs` is the full list):
 | `ShapeshifterGenome` | no | `Decode` (genome to skin), `Shift` (the turning line), `PaceSeconds` |
 | `ShapeshifterColonyPose` | no | a member's place in its colony at a time; a colony's extent |
 | `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane; `Through` (a merged colony, bar B19) |
+| `ShapeshifterSeats` | no | six seats inside a cell on three crossing circles, and which team each wears (B29) |
 | `ShapeshifterSerpent` | no | a serpent colony's path (the dragon): circle + swell + its own S, every member on the head's trail |
 | `ShapeshifterSchool` | no | how free shapeshifters swim together by size: room, company, speed and agility (`Steer`, `MannerOf`) |
 | `ShapeshifterRecipes` | no | every colony station's crystal (element x domain); `Converge`, `Split`, `Holds` (twin of `ladder/recipes.py`, bar B18) |
@@ -228,7 +229,8 @@ show. After any prefab change, ask for `FrogletTools > Ecology > Validate Lifefo
   artifact's other two verbs are a written proposal (`SHAPESHIFTERS.md` section 6), Garrett's to decide.
 - **Colony with colony.** Two colonies never merge; a colony takes in only free shapeshifters' hearts (not minted
   crystals); a split keeps the largest form and frees the rest (only budding makes two colonies).
-- **A real fauna for every colony** (item 17): the 24 colonies have no species configs, so none converts.
+- **A real fauna for every colony** (item 17): four colonies can be born by name (`NAMED` in `author_shapeshifter_cell.py`, for the
+  cells made for them; `Docs/ECOSYSTEM.md` section 72). None converts, and the rest have no config.
 - **Galaxy rarity** (common at the rim, rare toward the centre) is `galaxy.py` in the lab; no cell reads it.
 - **Shapeshifters in any other cell.** Add the four configs to a cell's spawn profile only with `/ecology`: it changes
   that cell's collider budget and ladder.

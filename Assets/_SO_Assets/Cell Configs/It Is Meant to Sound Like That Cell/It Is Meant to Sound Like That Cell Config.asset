@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Meant to Sound Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Meant to Sound Like That
+  Description: The inside of a set of bagpipes, half way through the slow one. It is all tartan in here. The core is the breath. It was blown in a moment ago by a large man with a red face, and it is holding on to itself with both cheeks. The notes are waiting in a line for the three big pipes, in no hurry, humming. They only know the one note between them, but they have agreed never to stop. Somebody ought to tell the people outside that it is meant to sound like that. Now the wall has begun to lean in on one side. That will be the elbow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1b8816f846ec70bfaaf267cf08e2906, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61355a1e83355f573fe9871b11194a68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 27300
+    FrenzyExit: 26700
+    RestlessEnterVolume: 197161200
+    RestlessExitVolume: 197158000
+    FrenzyEnterVolume: 197220600
+    FrenzyExitVolume: 197211000

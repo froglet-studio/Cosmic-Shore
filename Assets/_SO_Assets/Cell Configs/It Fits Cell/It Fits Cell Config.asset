@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Fits Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Fits
+  Description: She lost it on the stairs at midnight, and they tried it on everybody. Nobody thought to ask the core. Slide in over the heel and down along the sole, round the core with the light coming through the glass, and out by the toe, where it has chipped. Then go under the arch and up the steps, before somebody with a cushion gets here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3aa2f6d6fd0e59156de3006cecfe4b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a38d0988da82d3dd00a9e6b637ff171, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 130561200
+    RestlessExitVolume: 130558000
+    FrenzyEnterVolume: 130608600
+    FrenzyExitVolume: 130599000

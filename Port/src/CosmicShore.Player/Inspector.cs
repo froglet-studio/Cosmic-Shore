@@ -499,6 +499,94 @@ namespace CosmicShore.Player
             Console.WriteLine("[stage] no other vessel");
         }
 
+        static CosmicShore.Gameplay.VesselController LocalVessel() =>
+            CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None)
+                .FirstOrDefault(v => v.VesselStatus?.Player is { IsLocalPilot: true });
+
+        /// <summary>
+        /// "levels space=5 time=0" gives the local pilot's vessel those element levels, in any game, so that a film can show
+        /// a level 5 upgrade where there are rivals (the Toy Box sets its own: <see cref="ToyBoxRun"/>).
+        /// </summary>
+        public static void Levels(string arg)
+        {
+            var petals = LocalVessel()?.VesselStatus?.ResourceSystem;
+            if (!petals) { Console.WriteLine("[levels] no local pilot's vessel yet"); return; }
+            foreach (var pair in arg.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var p = pair.Split('=');
+                if (p.Length == 2 && Enum.TryParse<CosmicShore.Data.Element>(p[0], true, out var element) && int.TryParse(p[1], out int level) && level is >= 0 and <= 15)
+                {
+                    petals.SetElementLevel(element, level / 10f);
+                    Console.WriteLine($"[levels] {element} {level}");
+                }
+                else Console.WriteLine($"[levels] expects ELEMENT=0..15, got '{pair}'");
+            }
+        }
+
+        /// <summary>
+        /// "bring omni 120" puts the nearest omni crystal that many units ahead of the local pilot's nose, and "bring rival 60 4"
+        /// the nearest rival vessel, 4 units to the right and flying the same way, so that a film can show the pickup or the
+        /// overtake when it needs it. A minus sign is behind, or to the left. What happens then is the game's own.
+        /// </summary>
+        public static void Bring(string arg)
+        {
+            var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var pilot = LocalVessel();
+            if (pilot == null) { Console.WriteLine("[bring] no local pilot's vessel yet"); return; }
+            float ahead = Number(a, 1, 120f);
+            var from = pilot.transform;
+            var to = from.position + from.forward * ahead + from.right * Number(a, 2, 0f);
+            if (a.Length > 0 && a[0] == "omni")
+            {
+                var crystal = CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.OmniCrystalImpactor>(FindObjectsSortMode.None)
+                    .Select(o => o.GetComponentInParent<CosmicShore.Gameplay.Crystal>()).Where(c => c != null && c.isActiveAndEnabled)
+                    .OrderBy(c => (c.transform.position - from.position).sqrMagnitude).FirstOrDefault();
+                if (crystal == null) { Console.WriteLine("[bring] no omni crystal here"); return; }
+                crystal.MoveToNewPos(to);
+                Console.WriteLine($"[bring] {crystal.name} is {ahead:0} ahead of {pilot.name}");
+                return;
+            }
+            var mine = pilot.VesselStatus.Domain;
+            var rival = CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None)
+                .Where(v => v != pilot && v.VesselStatus != null && v.VesselStatus.Domain != mine)
+                .OrderBy(v => (v.transform.position - from.position).sqrMagnitude).FirstOrDefault();
+            if (a.Length == 0 || a[0] != "rival" || rival == null) { Console.WriteLine($"[bring] expects 'omni N' or 'rival N' with one in the game, got '{arg}'"); return; }
+            rival.SetPose(new Pose(to, from.rotation));
+            s_rival = rival;
+            Console.WriteLine($"[bring] {rival.name} is {ahead:0} ahead of {pilot.name}");
+        }
+
+        /// <summary>The rival that <see cref="Bring"/> placed last, for <see cref="Straight"/>.</summary>
+        static CosmicShore.Gameplay.VesselController s_rival;
+
+        static float Number(string[] a, int i, float otherwise) =>
+            a.Length > i && float.TryParse(a[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float n) ? n : otherwise;
+
+        /// <summary>
+        /// "straight pilot 240 150" keeps the local pilot's AI on the heading it has now for 240 frames, at 150 units a second
+        /// or more, and "straight rival 240" the rival that <see cref="Bring"/> placed: one clean pass for a film, where two AI
+        /// pilots would turn away from each other. Returns what gives the AI its own target back; null when it cannot fly it.
+        /// </summary>
+        public static Action Straight(string arg, out int frames)
+        {
+            var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            frames = Math.Max(1, (int)Number(a, 1, 240f));
+            var vessel = a.Length == 0 ? null : a[0] == "pilot" ? LocalVessel() : a[0] == "rival" ? s_rival : null;
+            var ai = vessel == null ? null : vessel.VesselStatus?.AIPilot;
+            if (!ai || !ai.AutoPilotEnabled) { Console.WriteLine($"[straight] expects 'pilot N [SPEED]' or 'rival N [SPEED]' (bring it first), flown by an AI, got '{arg}'"); return null; }
+            float speed = Number(a, 2, 0f);
+            var before = ai.ExternalTargetProvider;
+            var transformer = vessel.VesselStatus.VesselTransformer;
+            var far = vessel.transform.position + vessel.transform.forward * 20000f;
+            ai.SetExternalTargetProvider(() =>
+            {
+                if (transformer.TrackedSpeed < speed) transformer.KickSpeed(speed, speed);
+                return far;
+            });
+            Console.WriteLine($"[straight] {a[0]} for {frames} frames, at {transformer.TrackedSpeed:0} units a second or {speed:0}");
+            return () => { if (ai) ai.SetExternalTargetProvider(before); };
+        }
+
         /// <summary>Every vessel: distance from the camera, screen position, and its vision tint.</summary>
         /// <summary>
         /// "autopilot on|off": hands every vessel a person flies to the game's own AI pilot, or takes it back
