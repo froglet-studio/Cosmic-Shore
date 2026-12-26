@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Sorry About Your Window, It Was Bigger Than the Door and It Is Being a Snake at the Moment (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Sorry About Your Window**: come in between the fans, past the core, over the head and out under a wing case. Do the fans read as part of the face?
+2. **It Was Bigger Than the Door**: come in between the claws, past the core and along the back to the spike. Is there room between the claws and the core?
+3. **It Is Being a Snake at the Moment**: go along one arm to the end, round the core, and back down the other. Can you find the eyes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Only Opening a Letter, It Has Never Been Dusted and Some of Them Go Left (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

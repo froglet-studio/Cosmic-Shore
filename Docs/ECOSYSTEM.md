@@ -15590,6 +15590,14 @@ And three from the top of the sea and just under it:
 
 They ask for a creature that finds its dinner by running a finger along the water, for one that wears itself outside its own house, and for a creature that is a crew with a sail.
 
+And three that hold something up on either side of the core:
+
+- **It Is Sorry About Your Window**: a may bug taking off, with the core between its two open fans.
+- **It Was Bigger Than the Door**: a sea scorpion longer than a man, with the core between its claws.
+- **It Is Being a Snake at the Moment**: a mimic octopus with six arms down a hole and two held out in stripes, all the way round the core.
+
+They ask for a creature with a fan on each side of its face, for a jointed creature big enough to be frightened of, and for one that decides what to pretend to be when it sees who is asking.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
