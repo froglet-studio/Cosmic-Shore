@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Rained Since 1971**: Fly with the cloud, through the gap behind a net, and follow its pipe down to the tank.
+2. **It Would Like to Lie Down**: Spiral down one mast between its wires, from the widest ring to the hut, and cross the fields to the next.
+3. **Neither of Them Moves**: Follow the wire low from one engine to the other, past the plough and through the gulls, then climb up the smoke.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On". Never run in Unity. Toy Box, Cell Selector.

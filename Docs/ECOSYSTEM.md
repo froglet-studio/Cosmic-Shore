@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves** (2026-12-25), three cells:
+
+- **It Has Not Rained Since 1971**: Fifteen nets stood up along the ridges of a dry mountain while a cloud goes through them in long rolls. The cloud has a gap in it behind every net, and pipes run down to round tanks and tomatoes. There is a very large beetle standing on its head.
+- **It Would Like to Lie Down**: Four radio masts as thin as ladders, each held up by fifteen wires and sending rings of noise out from the top. Below them are fields with hedges, cows, and a hut at the foot of each mast. Somebody is going up one of them in a lift.
+- **Neither of Them Moves**: Three huge fields ploughed in long lines, with a steam engine on each side of every field and a see-saw plough on a wire between them. The part that has been ploughed is a different colour, and the gulls are behind the plough.
+
 **Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On** (2026-12-25), three cells:
 
 - **Do Not Drop Anything**: A bowl of mesh in a hollow of the hills, and hung over the middle of it, on cables from three towers, a three-cornered bridge with a round room under it.
