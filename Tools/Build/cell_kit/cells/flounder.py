@@ -157,5 +157,5 @@ FLORA = [
     {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Stingray", "Mass"), ("Minnow", "Time"), ("Brittlestar", "Charge"), ("Seahorse", "Space"))]
+    ("Flounder", "Mass"), ("Minnow", "Time"), ("Brittlestar", "Charge"), ("Seahorse", "Space"))]
 HIVES = []
