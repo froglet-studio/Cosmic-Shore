@@ -184,7 +184,7 @@ def build(w):
     w.part = "rosettes"                                         # flat to the cliff, out of the wind
     for i in range(16):
         a = i * W.GOLDEN + 0.4
-        r = 600 + 380 * ((i * 0.618) % 1)
+        r = 600 + 380 * ((i * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g) + 24, g)
         if np.linalg.norm(p) > 1090 or not clear(p, 350):

@@ -176,7 +176,7 @@ def build(w):
             w.rod([t_, t_ + ax * 90], 34, 30, 44, leaf_)
     w.part = "flowers"                                          # which is where they all start, with a nose, every one
     for q in range(16):
-        a, r = q * W.GOLDEN + 1, 480 + 470 * ((q * 0.618) % 1)
+        a, r = q * W.GOLDEN + 1, 480 + 470 * ((q * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         c = P(s, land(s, g) + 70, g)
         if np.linalg.norm(c) < 1080 and clear(c, 260):

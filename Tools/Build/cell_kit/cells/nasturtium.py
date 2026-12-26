@@ -183,7 +183,7 @@ def build(w):
     helmet(top, W.unit(G * 0.9 + 0.2 * U), 170, "great helmets", True)      # and one on top, who can see the whole garden
     w.part = "reserves"                                         # those who are not needed yet
     for q in range(22):
-        a, r = q * W.GOLDEN + 0.4, 520 + 430 * ((q * 0.618) % 1)
+        a, r = q * W.GOLDEN + 0.4, 520 + 430 * ((q * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         lo = land(s, g)
         c = P(s, lo + 90 + 90 * (q % 3), g)

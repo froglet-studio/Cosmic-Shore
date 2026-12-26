@@ -161,13 +161,13 @@ def build(w):
     w.part = "soil"                                             # still coming off it
     for i in range(70):
         a = i * W.GOLDEN
-        p = P(0, -560 - 380 * ((i * 0.618) % 1), 0) + T.round_about(U, a) * (420 + 360 * ((i * 0.377) % 1))
+        p = P(0, -560 - 380 * ((i * 0.7549) % 1), 0) + T.round_about(U, a) * (420 + 360 * ((i * 0.377) % 1))
         if 640 < np.linalg.norm(p) < 1080 and clear(p, 220) and p @ U > land(p @ S, p @ G) + 30:
             w.plate(p, T.round_about(U, i), W.unit(U + 0.3 * T.round_about(U, 2 * i)), (26, 20, 34), leafdark)
     w.part = "bed"                                              # the rest of the row, asleep, only their hair showing
     for q in range(26):
         a = q * W.GOLDEN + 0.3
-        r = 620 + 380 * ((q * 0.618) % 1)
+        r = 620 + 380 * ((q * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g) + 24, g)
         if np.linalg.norm(p) > 1080 or not clear(p, 320):

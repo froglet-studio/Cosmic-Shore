@@ -135,7 +135,7 @@ def cup(w, c, k, up, felt, lining, big=True):
                 w.plate(p + o * L / 2, W.unit((x * math.cos(a) + y * math.sin(a)) - o * ((x * math.cos(a) + y * math.sin(a)) @ o)), o, (26, 12, L), lining)
         w.part = part + " felt"
         for i in range(150):
-            a, v = i * W.GOLDEN, 0.12 + 0.80 * ((i * 0.618) % 1)
+            a, v = i * W.GOLDEN, 0.12 + 0.80 * ((i * 0.7549) % 1)
             o = x * math.cos(a) + y * math.sin(a)
             p = f(a, v) + o * 40
             d = W.unit(o * 0.5 - up * 0.9)

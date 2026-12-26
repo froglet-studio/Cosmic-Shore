@@ -178,7 +178,7 @@ def build(w):
                 T.leaf(w, run[int(z * (len(run) - 1))], W.unit(U + 0.6 * S * (1 if z < 0.5 else -1)), G, 170, 24, leaf_, fold=0.15, thick=11)
     w.part = "reeds"
     for i in range(70):
-        a, r = i * W.GOLDEN, 600 + 400 * ((i * 0.618) % 1)
+        a, r = i * W.GOLDEN, 600 + 400 * ((i * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         foot = P(s, land(s, g) + 30, g)
         h = 260 + 190 * abs(math.sin(2.3 * i))

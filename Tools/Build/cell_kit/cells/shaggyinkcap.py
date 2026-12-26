@@ -182,7 +182,7 @@ def build(w):
         T.sheet(w, g_, AA, VV, lambda i, j, m_=m_: ink if j == m_ - 1 else wig, thick=11, skip=lambda i, j, g_=g_: np.linalg.norm(g_(AA[i], VV[j])) > 1104)
     w.part = "lawn"
     for i in range(70):
-        a, r = i * W.GOLDEN + 0.4, 560 + 440 * ((i * 0.618) % 1)
+        a, r = i * W.GOLDEN + 0.4, 560 + 440 * ((i * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g) + 26, g)
         if np.linalg.norm(p) < 1100 and clear(p, 260):

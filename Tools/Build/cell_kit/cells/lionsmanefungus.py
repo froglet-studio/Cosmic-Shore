@@ -166,7 +166,7 @@ def build(w):
             T.stem(w, run, lambda t: 44 - 10 * t, 7, 50, bark, thick=13)
     w.part = "drips"
     for i in range(54):
-        a, r = i * W.GOLDEN, 480 + 380 * ((i * 0.618) % 1)
+        a, r = i * W.GOLDEN, 480 + 380 * ((i * 0.7549) % 1)
         p = P(r * math.cos(a), -330 - 380 * ((i * 0.377) % 1), r * math.sin(a))
         if 480 < np.linalg.norm(p) < 1080 and clear(p, 210) and p @ U > land(p @ S, p @ G) + 40:
             w.plate(p, T.round_about(U, i), U, (16, 13, 44), leaf_)

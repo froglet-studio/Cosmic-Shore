@@ -167,7 +167,7 @@ def build(w):
     w.part = "leaves"                                           # one each, flat on the sand, hairy
     for i in range(34):
         a = i * W.GOLDEN
-        r = 560 + 440 * ((i * 0.618) % 1)
+        r = 560 + 440 * ((i * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g) + 24, g)
         o = T.round_about(U, 2.1 * i)

@@ -191,7 +191,7 @@ def build(w):
             w.rod(run, 13, 12, 56, leaf_)
     w.part = "rain"
     for i in range(60):
-        a, r = i * W.GOLDEN, 520 + 480 * ((i * 0.618) % 1)
+        a, r = i * W.GOLDEN, 520 + 480 * ((i * 0.7549) % 1)
         p = P(r * math.cos(a), -300 + 900 * ((i * 0.377) % 1), r * math.sin(a))
         if 520 < np.linalg.norm(p) < 1080 and clear(p, 230):
             w.plate(p, T.round_about(U, i), W.unit(U + 0.12 * S), (12, 11, 66), leaf_)

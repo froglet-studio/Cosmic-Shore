@@ -184,7 +184,7 @@ def build(w):
     w.part = "leaves"                                           # like parsley, on the floor
     for i in range(16):
         a = i * W.GOLDEN + 0.3
-        r = 620 + 370 * ((i * 0.618) % 1)
+        r = 620 + 370 * ((i * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g) + 24, g)
         if np.linalg.norm(p) < 1080 and clear(p, 340):

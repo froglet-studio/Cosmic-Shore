@@ -160,7 +160,7 @@ def build(w):
         T.sheet(w, g_, aa, vv, bun, thick=6, skip=lambda i, j, g_=g_: np.linalg.norm(g_(aa[i], vv[j + 1])) > 1104)
         w.part = "others beads"
         for j in range(9):
-            a, v = j * W.GOLDEN, 0.25 + 0.6 * ((j * 0.618) % 1)
+            a, v = j * W.GOLDEN, 0.25 + 0.6 * ((j * 0.7549) % 1)
             p = g_(a, v) + U * 34
             if np.linalg.norm(p) < 1090:
                 w.plate(p, U, T.round_about(U, a), (34, 38, 34), jam)
