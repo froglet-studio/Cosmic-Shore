@@ -202,7 +202,7 @@ SHOTS = {
     "dragon": by(5, 150, -490, 840, 670, 84),
     "whale": by(4, 70, -500, 820, 670, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

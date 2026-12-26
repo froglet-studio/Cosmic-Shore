@@ -239,7 +239,7 @@ SHOTS = {
     "inside": meet(2, 210, 60, 330, 150, 90),
     "half": look(H[:, 1] * 1080 + H[:, 0] * 430 + H[:, 2] * 180, H[:, 1] * 800 + H[:, 0] * 60, 92, H[:, 1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},

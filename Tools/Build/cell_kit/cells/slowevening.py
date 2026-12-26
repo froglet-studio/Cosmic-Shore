@@ -137,7 +137,7 @@ SHOTS = {
     "up": eye(np.array([5, -618, -584.0]), np.array([95, -505, -211.0]), AXIS, 96),
     "lid": eye(AXIS * 560 + _x * 200, AXIS * 1110, _y, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Suds", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "GhostBells", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},
     {"species": "StarMoss", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

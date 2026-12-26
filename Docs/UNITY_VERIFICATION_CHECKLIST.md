@@ -82,6 +82,13 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Ten more nuclei, on 260 cells (`claude/cell-parts-7`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new nucleus (`grep -l '"nucleus": "Iris"' Tools/Build/cell_kit/cells/*.py` finds them). The nucleus reads as what it is, and the holder's colour paints it.
+- [ ] Iris, Storm and Orrery turn smoothly, and prisms laid inside them stay easy to see.
+- [ ] Frame rate in a Bronchi cell (11,652 triangles in the nucleus) is the same as in a Windings cell.
+- [ ] EditMode: `CellPartsTests` green (`ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn` now covers eight).
+
 ### 🔴 Quiet backdrops: ten walls and ten skies, on 225 cells (`claude/cell-parts-6`, 2026-12-26, Garrett) — SIXTEEN CELLS SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: An Island in a Lake on an Island (contour lines, a coal-red glow), The Snowdrop (cracked ice, wisps), The Gramophone (lines wound pole to pole, one cloud), Just One Bite (coiling tendrils). In each the subject stands out as well as it did before Veins and Abyss.

@@ -138,7 +138,7 @@ SHOTS = {
     "tower": eye(0, 0.10, 640, 170, 0.42, 690, 0, 92),
     "crossing": eye(1, -0.32, 660, 120, 0.05, 780, 0, 92),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "GiantKelp", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},
     {"species": "TubeWorm", "element": "Charge", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.8},

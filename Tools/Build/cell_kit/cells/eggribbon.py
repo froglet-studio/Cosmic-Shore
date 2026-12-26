@@ -13,7 +13,7 @@ KEY = "eggribbon"
 SEED = 13
 NAME = "Egg Ribbon"
 DESCRIPTION = "A sea slug laid one ruffled ribbon of eggs round the core, from one pole to the other. Follow the winding hall between its turns, or slip through a tear into the next."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Ring", "layers"),
+PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Ring", "layers"),
          "sky": "Nursery"}
 ORIGIN = {
     "maker": "a giant Spanish Dancer that crawled once from pole to pole, laying as it went",

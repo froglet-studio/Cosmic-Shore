@@ -251,7 +251,7 @@ SHOTS = {
     "lift": by(0.60, 380, 90, 60, 120, 92),
     "sign": look(W.unit(frame(LIFT - 0.06)[0]) * (G0 + 190) - frame(LIFT - 0.06)[3] * 300 - frame(LIFT - 0.06)[1] * 330, W.unit(frame(LIFT - 0.06)[0]) * (G0 + 170) - frame(LIFT - 0.06)[3] * 300, 84, W.unit(frame(LIFT - 0.06)[0])),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

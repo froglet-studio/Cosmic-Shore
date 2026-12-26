@@ -15,7 +15,7 @@ KEY = "stork"
 SEED = 397
 NAME = "Special Delivery"
 DESCRIPTION = "A stork is bringing the core in by night, slung in a cloth from its bill. Fly up the folds of the cloth to the knot, along the long bill to the wings, and down between the chimneys of the town that is waiting for it."
-PARTS = {"nucleus": "Windings", "membrane": "Plumage", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Nest", "membrane": "Plumage", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living stork, and a town that has left its chimneys cold on purpose",
     "today": "a new life starts where its parent stands",

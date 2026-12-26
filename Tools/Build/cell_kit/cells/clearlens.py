@@ -146,7 +146,7 @@ SHOTS = {
     "three quarters": eye(SIDE * 960 + N * 420, -N * 60, 100, N),
     "back": eye(-N * 1080 + SIDE * 260, N * 0, 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Iris", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

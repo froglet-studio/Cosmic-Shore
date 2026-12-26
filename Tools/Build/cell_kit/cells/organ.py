@@ -175,7 +175,7 @@ SHOTS = {
     "up": before(2, 0, 20, 560, 0, 0, 900, 96),
     "trumpets": before(3, 190, 230, 800, -60, 40, 690),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Wicker", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Wicker", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},

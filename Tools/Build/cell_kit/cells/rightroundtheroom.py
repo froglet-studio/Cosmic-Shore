@@ -226,7 +226,7 @@ SHOTS = {
     "small": look(_d * 610 + W.tangent_pair(_d)[1] * 300 + W.tangent_pair(_d)[0] * 130, _d * 560 + W.tangent_pair(_d)[1] * 60, 92, _d),
     "cross": look(-X * 880 + Y * 420 - Z * 330, -Z * 300 + Y * 200, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.28},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.28},

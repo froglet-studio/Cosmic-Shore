@@ -184,7 +184,7 @@ SHOTS = {
     "gutter": near(2, 640, 60, 700, 92),
     "funnel": near(3, 860, 190, 1000),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Fiddlehead", "element": "Time", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.5},

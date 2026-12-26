@@ -119,7 +119,7 @@ SHOTS = {
     "globe": {"pos": (D0 * 850 + O0 * 330).tolist(), "target": (D0 * 780 + O0 * 60).tolist(), "fov": 80},
     "up": {"pos": (D0 * 540 + O0 * 170).tolist(), "target": (D0 * 960).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "FrostFlower", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 0.9},
     {"species": "GreatCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},

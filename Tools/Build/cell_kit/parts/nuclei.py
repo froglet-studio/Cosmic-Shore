@@ -612,6 +612,266 @@ def ribcage():
     return M.join(*out)
 
 
+CUBE = np.array([(x, y, z) for x in (1, -1) for y in (1, -1) for z in (1, -1)]) / math.sqrt(3)
+AXES = np.vstack([np.eye(3), -np.eye(3)])
+
+
+def bead(at, r, level=0):
+    v, t = M.icosphere(level)
+    return v[t] * r + np.asarray(at, float)
+
+
+def polar(theta, a, r=1.0):
+    """A point r from the centre, theta from +z and a round it."""
+    return np.array([math.sin(theta) * math.cos(a), math.sin(theta) * math.sin(a), math.cos(theta)]) * r
+
+
+def iris():
+    """Six camera irises facing six ways, their blades half closed, each turning in its own rim."""
+    t = np.arange(40) * 2 * math.pi / 40
+    rim = math.radians(42)
+    face = [M.tube([polar(rim, a, 0.965) for a in t], 0.05, 0.06, up=lambda q: q, closed=True)]
+    n = 8
+    for k in range(n):
+        def blade(s, q, k=k):                                  # one edge lies along the opening, the other under the rim
+            inner, outer = math.radians(22 + 17 * s ** 2.2), math.radians(41)
+            th = inner + (outer - inner) * (q + 1) / 2
+            return polar(th, k * 2 * math.pi / n + 1.05 * s + 0.42 * (q + 1) / 2, 0.972 - 0.055 * (1 - s))
+        face.append(facing(M.sheet(blade, (0, 0.25, 0.5, 0.75, 1), (-1, 0, 1), 0.012)))
+    face = M.join(*face)
+    still = []                                                 # the frame's bars run between the rims, bowed out to the ball
+    for i in range(8):
+        for j in range(i):
+            if np.linalg.norm(CUBE[i] - CUBE[j]) < 1.2:
+                still.append(M.tube([W.unit(CUBE[i] * (1 - s) + CUBE[j] * s) * 0.985 for s in np.linspace(0, 1, 7)], 0.034, 0.03, up=lambda q: q))
+        still.append(bead(CUBE[i] * 0.96, 0.05))
+    axes = [(e, M.join(M.place(face, W.frame(e)), M.place(face, W.frame(-e)))) for e in np.eye(3)]
+    return M.join(*still), [(None, tuple(e), rate, s) for (e, s), rate in zip(axes, (9, -7, 11))]
+
+
+def storm():
+    """A storm seen from space: bands of cloud wound in to an eye, the inner ones going round faster."""
+    axis = (0, 1, 0)
+
+    def shell(r, bands, wind, width):
+        out = []
+        for k in range(bands):
+            def band(s, q, k=k):
+                th = math.radians(14 + 152 * s)
+                a = 2 * math.pi * k / bands + wind * (s - 0.5)
+                w = width * math.sin(math.pi * (0.06 + 0.88 * s)) ** 0.7
+                p = polar(th + q * w * 0.8, a + q * w, r - 0.03 * r * abs(q))
+                return p[[0, 2, 1]]
+            out.append(facing(M.sheet(band, np.linspace(0, 1, 19), (-1, 0, 1), lambda s, q: 0.012 + 0.03 * r * (1 - abs(q)))))
+        return M.join(*out)
+    still = M.join(*[M.tube([np.array([0.25 * math.cos(b), y, 0.25 * math.sin(b)]) for b in np.arange(28) * math.pi / 14], 0.028, 0.04, up=axis, closed=True)
+                     for y in (0.965, -0.965)])
+    return still, [(None, axis, 5, shell(0.985, 5, 4.2, 0.21)), (None, axis, 9, shell(0.70, 4, 4.6, 0.24)),
+                   (None, axis, 17, shell(0.40, 3, 5.0, 0.32))]
+
+
+def splash():
+    """The instant after something fell in: six crowns of water and eight long drops leaving the middle."""
+    out = [bead((0, 0, 0), 0.17, 1)]
+    for d in AXES:
+        F = W.frame(d)
+        n = 9
+
+        def cup(s, a):
+            r = 0.13 + 0.27 * s ** 1.8
+            return F @ np.array([r * math.cos(a), r * math.sin(a), 0.22 + 0.40 * s])
+
+        for k in range(n):
+            a = 2 * math.pi * k / n
+
+            def panel(u, q, a=a):                              # from one point of the lip to the next, dipping between them
+                return cup(u * (0.74 + 0.26 * q * q), a + math.pi / n * (1 + q))
+            out.append(facing(M.sheet(panel, (0.12, 0.5, 0.8, 1), (-1, 0, 1), 0.016)))
+            lip, way = cup(1, a), W.unit(cup(1, a) - cup(0.9, a))
+            out.append(M.spike(lip - way * 0.03, lip + way * (0.09 + 0.05 * (k % 2)), 0.022, 4))
+            out.append(bead(lip + way * (0.17 + 0.08 * (k % 2)), 0.026 + 0.012 * (k % 2)))
+        out.append(M.tube([d * 0.16, d * 0.45, d * 0.70], 0.075, sides=6, taper=lambda t: 1.2 - 0.95 * t))
+        out.append(bead(d * 0.915, 0.085, 1))
+    for d in CUBE:
+        out.append(M.tube([d * r for r in (0.15, 0.4, 0.62, 0.72)], 0.055, sides=5, taper=lambda t: 1.1 - 0.95 * t))
+        out.append(M.spike(d * 0.86, d * 0.70, 0.045, 6))
+        out.append(bead(d * 0.885, 0.06, 1))
+    return M.join(*out)
+
+
+def segments():
+    """An orange with nothing left but the skins: nine segments eased apart, their pips still in."""
+    out, n = [], 9
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        away = np.array([math.cos(a), 0, math.sin(a)]) * 0.115
+        half = math.pi / n * 0.84
+        side = []
+        for e in (1, -1):
+            b = a + e * half
+            u = np.array([math.cos(b), 0, math.sin(b)])
+            arc = [u * 0.87 * math.sin(th) + np.array([0, 0.985 * math.cos(th), 0]) for th in np.linspace(0.05, math.pi - 0.05, 17)]
+            back = [u * 0.05 + np.array([0, y, 0]) for y in np.linspace(-0.80, 0.80, 7)]
+            out.append(M.tube(np.array(arc + back) + away, 0.030, sides=4, closed=True, up=np.cross(u, (0, 1, 0))))
+            side.append(np.array(arc) + away)
+            if k == 0:                                         # one still has its skins on
+                face = lambda s, q, u=u: u * (0.05 + (0.87 * math.sin(math.pi * s) - 0.05) * (q + 1) / 2) + np.array([0, 0.96 * math.cos(math.pi * s), 0]) + away
+                out.append(facing(M.sheet(face, np.linspace(0.05, 0.95, 11), (-1, 1), 0.012)))
+        for i in (3, 5, 7, 9, 11, 13):                         # threads across the back
+            m = W.unit((side[0][i] + side[1][i]) / 2) * np.linalg.norm(side[0][i])
+            out.append(M.tube([side[0][i], m, side[1][i]], 0.016, sides=3, up=lambda q: q))
+        u = np.array([math.cos(a), 0, math.sin(a)])
+        for y, r in ((0.16, 0.34), (-0.18, 0.32)):
+            at = u * r + np.array([0, y, 0]) + away
+            out.append(M.join(M.spike(at, at + np.array([0, 0.11, 0]), 0.034, 5), M.spike(at, at - np.array([0, 0.055, 0]), 0.034, 5)))
+        for i in range(2, 15, 2):                              # the juice cells point in from the rind
+            p = (side[0][i] + side[1][i]) / 2
+            out.append(M.spike(p, p + (away * 3 - p) * 0.30, 0.020, 3))
+    return M.join(*out)
+
+
+def orrery():
+    """A sun and six worlds, each on its own tilted wire, the near ones hurrying."""
+    t = np.arange(48) * 2 * math.pi / 48
+    hoop = lambda r, w: M.tube(np.column_stack([np.cos(t), np.sin(t), 0 * t]) * r, w, w * 1.3, up=(0, 0, 1), closed=True)
+    v, f = M.icosphere(1)
+    still = [v[f] * 0.13] + [M.spike(d * 0.12, d * 0.235, 0.034, 4) for d in v[:12]]
+    still += [M.place(hoop(0.982, 0.030), W.frame(d)) for d in ((1, 0.15, 0.2), (-0.1, 0.2, 1), (0.15, 1, -0.2))]
+    parts = []
+    for i, (r, size, rate, tilt) in enumerate(((0.31, 0.050, 40, (0.2, 1, 0.1)), (0.43, 0.066, 27, (-0.3, 1, 0.25)), (0.555, 0.062, 19, (0.15, 1, -0.45)),
+                                               (0.68, 0.115, 12, (0.5, 1, 0.3)), (0.80, 0.090, 8, (-0.55, 1, -0.2)), (0.895, 0.060, 5, (0.1, 1, 0.75)))):
+        F = W.frame(W.unit(np.array(tilt, float)))
+        a = i * 2.4
+        at = np.array([math.cos(a), math.sin(a), 0]) * r
+        s = [hoop(r, 0.013), v[f] * size + at]
+        if i == 4:                                             # one has rings, one has a moon
+            s.append(M.place(hoop(size * 1.55, 0.016), W.frame((0.4, 0.3, 1)), at))
+        if i in (2, 3):
+            s.append(bead(at + np.array([0, 0, size + 0.075]), 0.024))
+            s.append(M.strut(at, at + np.array([0, 0, size + 0.07]), 0.008, sides=3))
+        parts.append((None, tuple(F[:, 2]), rate, M.place(M.join(*s), F)))
+    return M.join(*still), parts
+
+
+def ladder():
+    """Two strands and the rungs between, the whole long ladder wound up into a ball to fit."""
+    turns, n = 3.4, 300
+    s = np.linspace(0.075, 0.925, n)
+    y = np.cos(math.pi * s)
+    a = 2 * math.pi * turns * s
+    path = np.column_stack([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)]) * 0.80
+    path = W.resample(path, 0.040)
+    along = W.unit(np.gradient(path, axis=0))
+    out_ = W.unit(path - along * (path * along).sum(1, keepdims=True))
+    side = np.cross(along, out_)
+    b = np.arange(len(path)) * 2 * math.pi / 15.0
+    A = path + 0.165 * (out_ * np.cos(b)[:, None] + side * np.sin(b)[:, None])
+    # the second strand follows at less than half a turn: a wide groove and a narrow one
+    B = path + 0.165 * (out_ * np.cos(b + 2.5)[:, None] + side * np.sin(b + 2.5)[:, None])
+    out = [M.tube(A, 0.042, sides=4), M.tube(B, 0.042, sides=4)]
+    for i in range(1, len(path) - 1, 2):
+        m = (A[i] + B[i]) / 2
+        out += [M.strut(A[i], m + (A[i] - m) * 0.10, 0.026, sides=3), M.strut(B[i], m + (B[i] - m) * 0.10, 0.026, sides=3)]
+    return M.join(*out)
+
+
+def bronchi():
+    """A lung, a bush, a river from its mouth: one stem forking and forking until its tips make a ball."""
+    levels = [(AXES, 0.25, 0.080)]
+    for n, r, w, seed in ((20, 0.47, 0.055, 2), (62, 0.70, 0.036, 3), (190, 0.95, 0.021, 4)):
+        levels.append((M.relaxed(n, seed, rounds=14, jitter=0.6), r, w))
+    out = [bead((0, 0, 0), 0.085, 1)]
+    out += [M.tube([d * 0.05, d * 0.16, d * 0.25], 0.085, sides=5) for d in AXES]
+    for (p, r0, w0), (q, r1, w1) in zip(levels, levels[1:]):
+        near = (q @ p.T).argmax(1)
+        for d, k in zip(q, near):
+            a = p[k] * r0                                      # it leaves along its parent, then bends to its own way
+            bend = p[k] * (r0 + (r1 - r0) * 0.38) * 0.97
+            out.append(M.tube([a, (a + bend) / 2, bend * 0.75 + d * r1 * 0.25, d * r1], w0, sides=4, taper=lambda t, k=w1 / w0: 1 - (1 - k) * t))
+    out += [bead(d * 0.965, 0.034) for d in levels[-1][0]]
+    return M.join(*out)
+
+
+def stairwell():
+    """Two flights of stairs winding round one well, so that whoever goes up never meets whoever comes down."""
+    out, n, turns = [], 60, 1.9
+    reach = lambda y: math.sqrt(max(0.0, 1 - y * y))
+    for flight in (0, math.pi):
+        rail, inner = [], []
+        for i in range(n):
+            s = i / (n - 1)
+            y = -0.90 + 1.80 * s
+            a = flight + 2 * math.pi * turns * s
+            r1 = reach(y) * 0.93
+            r0 = r1 * 0.50
+            u, w = np.array([math.cos(a), 0, math.sin(a)]), np.array([-math.sin(a), 0, math.cos(a)])
+            half = r1 * math.pi * turns / n * 0.60             # open treads: the light comes down between them
+            q = [u * r0 - w * half * 0.45, u * r1 - w * half, u * r1 + w * half, u * r0 + w * half * 0.45]
+            tread = facing(M.skin([np.array(q) + [0, y - 0.014, 0], np.array(q) + [0, y + 0.014, 0]]))
+            out.append(tread)
+            top = u * r1 * 0.985 + np.array([0, y + 0.115, 0])
+            top *= min(1, 0.985 / np.linalg.norm(top))
+            rail.append(top)
+            inner.append(u * r0 + np.array([0, y - 0.03, 0]))
+            if i % 2 == 0:
+                out.append(M.strut(u * r1 * 0.97 + np.array([0, y, 0]), top, 0.014, sides=3))
+        out += [M.tube(rail, 0.030, sides=5), M.tube(inner, 0.035, 0.05, up=(0, 1, 0))]
+    for y in (0.93, -0.93):
+        r = 0.33
+        out.append(M.tube([np.array([r * math.cos(b), y, r * math.sin(b)]) for b in np.arange(24) * math.pi / 12], 0.05, 0.05, up=(0, 1, 0), closed=True))
+    return M.join(*out)
+
+
+def nest():
+    """Twigs, wound round by something with only its beak to do it, and three eggs."""
+    rng = np.random.default_rng(12)
+    axis = W.frame(W.unit(np.array([0.25, 1, 0.3])))
+    out = []
+    for i in range(330):
+        y = rng.normal() * 0.30
+        if abs(y) > 0.68:
+            continue
+        a, r = rng.uniform(0, 6.283), rng.uniform(0.70, 0.95)
+        long_ = rng.uniform(0.30, 0.62)
+        climb, dip = rng.normal() * 0.42, rng.uniform(-0.05, 0.03)
+        line = []
+        for s in (-1, -0.33, 0.33, 1):
+            b = a + s * long_ / 1.6
+            h = y + climb * s * 0.24
+            q = math.sqrt(max(0.05, 1 - h * h)) * (r + dip * abs(s) + 0.05 * (s > 0.9))
+            line.append([q * math.cos(b), q * math.sin(b), h])
+        line = np.array(line)
+        line *= np.minimum(1, 0.99 / np.linalg.norm(line, axis=1))[:, None]
+        out.append(M.tube(line, rng.uniform(0.018, 0.034), sides=4, taper=lambda t: 1.1 - 0.7 * abs(2 * t - 1) ** 2))
+    v, f = M.icosphere(1)
+    for k in range(3):
+        b = k * 2 * math.pi / 3 + 0.4
+        egg = v[f] * (1, 1, 1.28) * 0.155
+        out.append(M.place(egg, W.frame((math.cos(b), math.sin(b), 1.3)), np.array([math.cos(b), math.sin(b), -0.05]) * 0.195))
+    return M.place(M.join(*out), axis)
+
+
+def parasols():
+    """Twelve beach umbrellas with their feet together, every other panel gone to the wind."""
+    out = []
+    for i, d in enumerate(M.icosphere(0)[0]):
+        F = W.frame(d)
+        n, wide = 8, 0.46
+        rib = lambda s, a: F @ np.array([wide * s * math.cos(a), wide * s * math.sin(a), 0.965 - 0.17 * s ** 2.1])
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.5 * (i % 2)) / n
+            out.append(M.tube([rib(s, a) for s in (0.02, 0.35, 0.7, 1.0)], 0.017, sides=3, up=d))
+            if k % 2 == 0:
+                def panel(s, q, a=a, rib=rib):                 # cloth: it sags between its ribs and is cut in a curve at the edge
+                    s = s * (1 - 0.10 * (1 - q * q))
+                    return rib(0.04 + 0.96 * s, a + math.pi / n * (1 + q)) - d * 0.03 * s * (1 - q * q)
+                out.append(facing(M.sheet(panel, (0, 0.4, 0.75, 1), (-1, 0, 1), 0.012)))
+            out.append(M.strut(rib(0.55, a), d * 0.70, 0.009, sides=3))
+        out += [M.strut(d * 0.10, d * 0.97, 0.022, sides=5), M.spike(d * 0.96, d * 1.0, 0.022, 5), bead(d * 0.70, 0.032)]
+    out.append(bead((0, 0, 0), 0.12, 1))
+    return M.join(*out)
+
+
 def rest(make):
     """A nucleus with working parts, as it stands before anything has turned."""
     still, moving = make()
@@ -620,10 +880,13 @@ def rest(make):
 
 # Those with working parts. Each function returns the still body and its parts, [(the part it hangs from or None, the axis
 # through the centre, degrees a second, triangles)]: NucleusMotion turns them in the game. A part stays inside the ball.
-MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine}
+MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine,
+          "Iris": iris, "Storm": storm, "Orrery": orrery}
 
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
           "Chromatin": chromatin, "DesertRose": desertrose, "Peel": lambda: rest(peel), "Meander": meander,
           "Basalt": basalt, "Knot": knot, "Armillary": lambda: rest(armillary), "Shattered": shattered, "Rootball": rootball, "Cone": cone,
           "Gears": lambda: rest(gears), "PuzzleBall": lambda: rest(puzzleball), "Kusudama": kusudama, "Turbine": lambda: rest(turbine), "Suds": suds, "Flock": flock,
-          "Scaffold": scaffold, "Ribcage": ribcage}
+          "Scaffold": scaffold, "Ribcage": ribcage,
+          "Iris": lambda: rest(iris), "Storm": lambda: rest(storm), "Splash": splash, "Segments": segments, "Orrery": lambda: rest(orrery),
+          "Ladder": ladder, "Bronchi": bronchi, "Stairwell": stairwell, "Nest": nest, "Parasols": parasols}

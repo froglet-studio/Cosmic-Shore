@@ -204,7 +204,7 @@ SHOTS = {
     "pie": among(36.5, 0, 1, 190, 34, 2, 1, 40, 92),
     "pitch": look(X * 200 + Y * 560, -X * 640 + Y * 260 + Z * 200, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Petal", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Roots", "cytoplasm": ("Petal", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

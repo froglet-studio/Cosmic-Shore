@@ -245,7 +245,7 @@ SHOTS = {
     "above": from_(6, 260, 260, 520, 0, 120, 78),
     "side": from_(0, 60, 380, 170, 0, 130, 84),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Orbits", "cytoplasm": ("Ring", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Orbits", "cytoplasm": ("Ring", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Trumpet", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

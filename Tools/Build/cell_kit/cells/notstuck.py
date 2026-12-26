@@ -215,7 +215,7 @@ SHOTS = {
     "ahead": look(-X * 1105 + Y * 130, -X * 700 - Y * 20, 104, Y),
     "seam": look(Y * 830 + Z * 240 + X * 120, Y * 560 - Z * 280, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Filings", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.24},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.24},

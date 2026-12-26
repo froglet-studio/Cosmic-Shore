@@ -205,7 +205,7 @@ SHOTS = {
     "ring": look(-X * 1090 - Y * 130, Y * 60, 108, Y),
     "end": look(Z * 720 + Y * 640, crack(1, 0.0) * 720, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Orrery", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.28},
     {"species": "TubeWorm", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.28},

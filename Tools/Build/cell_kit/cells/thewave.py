@@ -160,7 +160,7 @@ SHOTS = {
     "ball": look(at(2.0, 900, 520, 1)[0], at(2.0, 0, 60, 1)[0], 84),
     "between": look(at(1.2, 760, 0, 1)[0], at(2.0, 650, 0, 1)[0], 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Allium", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

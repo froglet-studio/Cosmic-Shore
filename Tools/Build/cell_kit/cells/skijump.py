@@ -229,7 +229,7 @@ SHOTS = {
     "fall": look(at(2, 2.35, 860, 420)[0], at(2, 2.25, 600)[0], 88),
     "ramp": look(at(2, 0.9, 760, 600)[0], at(2, 0.75, 720)[0], 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Lupin", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

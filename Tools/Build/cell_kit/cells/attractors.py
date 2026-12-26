@@ -154,7 +154,7 @@ SHOTS = {
     "apple": by(3, (440, 180), 120),
     "eye": by(4, (120, 300), 20, 92),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Swirl", "cytoplasm": ("Pappus", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Orrery", "membrane": "Swirl", "cytoplasm": ("Pappus", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

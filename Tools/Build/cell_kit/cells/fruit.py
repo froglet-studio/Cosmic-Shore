@@ -204,7 +204,7 @@ SHOTS = {
     "lever": look(at(-0.9, SIGN * 860, 700)[0], at(-0.3, SIGN * 420, 560)[0], 92, Z),
     "coins": look(at(-1.35, SIGN * 420, 1010)[0], at(-1.1, 0, 800)[0], 96, at(-1.3)[2]),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

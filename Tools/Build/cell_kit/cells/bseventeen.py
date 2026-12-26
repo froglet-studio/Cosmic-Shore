@@ -286,7 +286,7 @@ SHOTS = {
     "below": eye(ringed(24, 760, -480), UP * -640, UP, 100),
     "ring": eye(ringed(22, 1010, 560), ringed(35, 700, -60), UP, 96),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

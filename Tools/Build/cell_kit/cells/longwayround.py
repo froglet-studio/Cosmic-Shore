@@ -194,7 +194,7 @@ SHOTS = {
     "crowd": look(by(3, 1010, 260, -190), by(3, 700, 520, -280), 92, Y),
     "above": look(Y * 1110, X * 0, 98, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

@@ -48,8 +48,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Flock | birds turning together round nothing | birds, open sky |
 | Scaffold | a climbing frame inside two hoops | fairgrounds, building sites, play |
 | Ribcage | the spine and ribs of something very large | bones, wrecks, whales |
+| Iris | six camera irises, each turning in its rim | lenses, eyes, cinemas, vaults |
+| Storm | bands of cloud wound in to an eye, the inner ones faster | weather, whirlpools, washing, black holes |
+| Splash | six crowns of water and eight drops leaving | baths, rivers, leaps, spills |
+| Segments | an orange with only the skins left, one segment whole | fruit, pods, pumpkins |
+| Orrery | a sun and six worlds on tilted wires, going round | planets, balls, games of chance |
+| Ladder | two strands and their rungs, wound into a ball | cells, blood, railways, zips |
+| Bronchi | one stem forking until its tips make a ball | lungs, trees, nerves, wiring |
+| Stairwell | two flights of stairs winding round one well | houses, towers, dungeons, slides |
+| Nest | twigs wound round three eggs | birds, burrows, hay, things with a home |
+| Parasols | twelve beach umbrellas with their feet together | rain, balloons, bells of flowers, fairs |
 
-**Five of them move**: Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**Eight of them move**: Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.

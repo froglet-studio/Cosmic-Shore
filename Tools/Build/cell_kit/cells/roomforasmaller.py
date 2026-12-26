@@ -161,7 +161,7 @@ SHOTS = {
     "side": look(X * 1080 + Y * 100, X * 300, 104, Y),
     "top": look(Y * 1090 + X * 60, Y * 300, 108, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Ring", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Orrery", "membrane": "Lace", "cytoplasm": ("Ring", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "BubbleCoral", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

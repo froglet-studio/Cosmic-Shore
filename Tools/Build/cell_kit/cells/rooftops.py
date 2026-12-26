@@ -265,7 +265,7 @@ SHOTS = {
     "moon": {"pos": (MOON * 760 + W.tangent_pair(MOON)[0] * 470 - W.tangent_pair(MOON)[1] * 150).tolist(), "target": (MOON * 850).tolist(), "fov": 84, "up": MOON.tolist()},
     "smoke": by(CHURCH[2], -250, 230, 330, 260),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 6, "sites": W.BED, "scale": 0.4},

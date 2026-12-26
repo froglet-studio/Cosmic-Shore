@@ -188,7 +188,7 @@ SHOTS = {
     "folk": eye([-80, -420, 1000], [0, -220, 0], 104),
     "spark": eye([-760, 640, 420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Turbine", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

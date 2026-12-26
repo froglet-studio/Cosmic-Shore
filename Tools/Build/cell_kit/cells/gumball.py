@@ -198,7 +198,7 @@ SHOTS = {
     "lid": {"pos": P(560, 900, 380).tolist(), "target": P(0, 0, 0).tolist(), "fov": 114},
     "slide": {"pos": P(470, -420, 960).tolist(), "target": P(0, -200, 0).tolist(), "fov": 116},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

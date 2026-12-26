@@ -290,7 +290,7 @@ SHOTS = {
     "plugs": look(JACKS[CORDS[2][0]][0] * 640 + UP * 150 + H[:, 2] * 60, JACKS[CORDS[2][0]][0] * 540, 88),
     "handset": by(2, 200, 330, 470, -60, -10, 330),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Tendrils", "cytoplasm": ("Splinter", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Tendrils", "cytoplasm": ("Splinter", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

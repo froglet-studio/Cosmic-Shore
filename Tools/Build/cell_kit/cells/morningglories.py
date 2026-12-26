@@ -105,7 +105,7 @@ SHOTS = {
     "sunrise": {"pos": (E3 * 800 + np.cross(E3, SUN) * 560).tolist(), "target": (E3 * 780).tolist(), "fov": 96},
     "night": {"pos": (E2 * 800 + W.tangent_pair(E2)[1] * 480).tolist(), "target": (E2 * 780).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Parasols", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 9, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Poppy", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

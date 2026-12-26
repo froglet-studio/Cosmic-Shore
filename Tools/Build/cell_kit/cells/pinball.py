@@ -237,7 +237,7 @@ SHOTS = {
     "ramp": ride(1, 0.30, 10, 0, 150, 98),
     "ball": ride(2, 0.80, 130, 170, 120, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Ring", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Ring", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},

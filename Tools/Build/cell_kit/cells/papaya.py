@@ -181,7 +181,7 @@ SHOTS = {
     "above": {"pos": P(-360, 860, 580).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(330, -480, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Segments", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Hearth"}
 FLORA = [
     {"species": "Heliconia", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "AirPlant", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

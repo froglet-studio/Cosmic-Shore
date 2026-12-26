@@ -309,7 +309,7 @@ SHOTS = {
     "biscuits": eye(at(-0.16, 3.72) * 760, PLATE * 520, AXIS, 84),
     "flap": eye(at(0.05, 0.85) * 640, FLAP * 1100, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Kusudama", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

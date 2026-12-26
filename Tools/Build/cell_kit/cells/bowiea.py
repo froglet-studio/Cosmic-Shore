@@ -185,7 +185,7 @@ SHOTS = {
     "above": {"pos": P(-420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-370, -400, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "AirPlant", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

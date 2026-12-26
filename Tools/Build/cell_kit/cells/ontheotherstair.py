@@ -192,7 +192,7 @@ SHOTS = {
     "between": on(1, 0.52, 530, 60, 0.66, 640, 0, 108),
     "out": on(0, 0.70, 1010, 60, 0.62, 600, 0, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Roots", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

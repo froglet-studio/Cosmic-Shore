@@ -232,7 +232,7 @@ SHOTS = {
     "along": look(on(4.1, 120, 0), on(4.7, 40, 0), 100, bed(4.1)[1]),
     "flowers": look(on(1.02, 190, 60), on(1.33, 40, -62), 88, bed(1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Cilia", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Calla", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

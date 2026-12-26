@@ -155,7 +155,7 @@ SHOTS = {
     "bit": shot(4, 1060, 150, -120, 860, 86),
     "spoon": shot(9, 1000, -240, 60, 850, 94),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

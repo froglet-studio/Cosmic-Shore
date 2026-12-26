@@ -182,7 +182,7 @@ SHOTS = {
     "under": by(3, -60, 60, 560, 900, 60, 96),
     "home": by(6, -150, 420, 800),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Orbits", "cytoplasm": ("Drop", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Drop", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

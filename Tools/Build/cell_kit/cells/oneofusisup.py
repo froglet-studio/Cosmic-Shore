@@ -325,7 +325,7 @@ SHOTS = {
     "snakes": visit("snakes"),
     "roots": eye(at(-0.75, 5.6) * 960, at(-1.2, 2.0) * 400, UP, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "StarMoss", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

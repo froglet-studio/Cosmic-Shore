@@ -252,7 +252,7 @@ SHOTS = {
     "eight": by(4, 560, 170, 330, 60, 330, 84),
     "judges": look(CORNERS[3] * (G0 + 250) + W.tangent_pair(CORNERS[3])[0] * 330, CORNERS[3] * (G0 + 90), 80),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Orchid", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},

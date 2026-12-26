@@ -13,7 +13,7 @@ KEY = "basketstar"
 SEED = 325
 NAME = "Basket Star"
 DESCRIPTION = "Five arms, each forking until its tips are curls of lace, have closed into a basket round the core. Dive in between two arms, circle inside the net, and find a gap in the curls."
-PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Spore", "even"),
+PARTS = {"nucleus": "Bronchi", "membrane": "Tendrils", "cytoplasm": ("Spore", "even"),
          "sky": "Trench"}
 ORIGIN = {
     "maker": "one living basket star, arms up in the current at night, feeding",

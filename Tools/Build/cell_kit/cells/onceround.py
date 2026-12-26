@@ -195,7 +195,7 @@ SHOTS = {
     "between": eye(spot(-560, turn(-560) + math.pi / STRIPS, 130), spot(60, turn(60) + math.pi / STRIPS, -40), 100, X * math.cos(turn(-560) + 0.31) + Y * math.sin(turn(-560) + 0.31)),
     "inside": eye(AX * -930 + X * 5, AX * -300 + X * 120, 112, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Ladder", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
