@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Make a Wish Cell Config
+  m_EditorClassIdentifier:
+  CellName: Make a Wish
+  Description: Somebody is a hundred today, or possibly three. The candles were lit, everybody took a breath, and it went very quiet and has stayed like that. Fly in where the first slice has gone, past the jam, round the core, and up through the hole in the icing among the candles. Do not breathe out. You could have a wish, but it is not your cake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d54103e7a94294e809ea1de499a8d266, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26e2524a60512c13c9b91214fb69a6cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 70861200
+    RestlessExitVolume: 70858000
+    FrenzyEnterVolume: 70908600
+    FrenzyExitVolume: 70899000

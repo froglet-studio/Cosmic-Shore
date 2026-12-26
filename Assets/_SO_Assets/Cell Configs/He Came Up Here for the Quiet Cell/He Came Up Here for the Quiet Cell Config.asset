@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Up Here for the Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Up Here for the Quiet
+  Description: A cave at the top of a mountain. The core is a hermit. He came up here for the quiet, eleven years ago, and he had it for a week. Then somebody walked up to ask him what the secret was. He said that it was peace and quiet. They thought that this was wonderful. They went down and told everybody. There is a queue now. There is a man at the door who sells mugs. There is a brass band, which has come up as a surprise, to say thank you. He has a finger in each ear, and he has his eyes shut, and he is saying to himself that he is a small stone at the bottom of a lake. They have all gone quiet to hear what he is saying. A small stone, they whisper. Somebody writes it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6aa79ac9368f59dd314bb377f339e469, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1941c2a416766ed864bd3e46efc665e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 338090200
+    RestlessExitVolume: 338087000
+    FrenzyEnterVolume: 338144600
+    FrenzyExitVolume: 338135000

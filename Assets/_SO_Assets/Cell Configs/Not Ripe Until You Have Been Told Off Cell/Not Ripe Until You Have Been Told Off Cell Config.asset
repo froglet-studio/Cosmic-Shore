@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Ripe Until You Have Been Told Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Ripe Until You Have Been Told Off
+  Description: You can see right into it, and it knows. There are the pips, in two rows, each in its own wet bag, and there are the long pale veins that run down from the stalk to the scrap of dead flower that it still wears like a hat on the wrong end. It is covered all over in short stiff hair. It has thorns next door on both sides. It is not going to be ready for another fortnight, and somebody is going to eat it today regardless, and pull a face. Fly in between the veins, along the pips, round the core, and out by the hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58a606fa8d1624e22c9a1fcfa2bade32, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4e7493804c3633bd60bda4bce1f461f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 46615200
+    RestlessExitVolume: 46612000
+    FrenzyEnterVolume: 46661600
+    FrenzyExitVolume: 46652000

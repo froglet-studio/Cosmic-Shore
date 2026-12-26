@@ -1762,6 +1762,600 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Has Been Everywhere, The Stone Did All the Work, There Is Always Room at the Edge, More or Less What Next Door Did, Not One of Them Is Bent, Is It Six or Is It Seven, It Stopped Everything but the Rain and He Could Only Do Skies (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Been Everywhere** (one folded burrow): follow the line by its colours. Does it break anywhere it should not?
+2. **The Stone Did All the Work** (wells worn by stones): is there a big stone in the small wells and a small one in the big wells?
+3. **There Is Always Room at the Edge** (eight-sided rooms): fly out to the rim. Do the smallest rooms still read?
+4. **More or Less What Next Door Did** (a crust like a maze): does it read as one growth, on the walls and on the core?
+5. **Not One of Them Is Bent** (threads between hoops): look for the waist. Can you fly between the threads?
+6. **Is It Six or Is It Seven** (boxes): do the boxes turn inside out as you look?
+7. **It Stopped Everything but the Rain** (a mail shirt): do the rings look linked from close by? Find the rust.
+8. **He Could Only Do Skies** (a painted night sky): do the strokes hold together from close by, and from the way in?
+
+## 🔴 Nobody Has Ever Won, He Was Told It Was Straight On, Arms Up, With Just a Hint of Pocket, He Keeps Losing Count, Slow, Slow, Quick Quick, Sorry, Is This the Queue for the Other Queue and It Was Much Bigger Than That (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Ever Won** (noughts and crosses): find the game with one square left. Who could win it?
+2. **He Was Told It Was Straight On** (a polar bear among penguins): do the upside-down penguins read as penguins?
+3. **Arms Up** (the inside of a jumper): find the reindeer, the hearts and the snowflakes. Do they read from the inside?
+4. **With Just a Hint of Pocket** (a moth in an old coat): does the cloth read as houndstooth? Find the three grubs.
+5. **He Keeps Losing Count** (a lion and zebras): how many zebras are there? The answer is six.
+6. **Slow, Slow, Quick Quick, Sorry** (a dancing lesson): can the numbers on the feet be read? Find the teacher.
+7. **Is This the Queue for the Other Queue** (a long queue): fly along it from the end to the front.
+8. **It Was Much Bigger Than That** (a fisherman): find the fish. Do the waves read as waves?
+
+## 🔴 There Is One Left, He Never Asks About Me, Yes, but What Is It For, It Might Be the Same One, This One Is Round, She Has Asked Them to Wait, It Has a Great Deal of Character and He Comes on Wednesdays (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is One Left** (Father Christmas, asleep): find the two elves, and what they have found in the sack.
+2. **He Never Asks About Me** (a reflection): do the two faces read as the same boy? Find the girl.
+3. **Yes, but What Is It For** (the first wheel): find the square one, and the plans on the wall.
+4. **It Might Be the Same One** (paths on tiles): follow one path as far as it goes. Does any of them stop short?
+5. **This One Is Round** (cats that fit together): do the cats read as cats from the way in? Look for a gap.
+6. **She Has Asked Them to Wait** (a dragon and a princess): does the board read as a game of draughts? Find the knights.
+7. **It Has a Great Deal of Character** (a cave to let): find the small door with the light on, and the sign beside it.
+8. **He Comes on Wednesdays** (outlaws and a baron): find the pie, the bag and the target.
+
+## 🔴 It Had Only Just Settled, Have You Tried Holding It, He Has a Note from His Doctor, There Was a Bump Once, It Is Not That Sort of Cushion, There Were Only Three Things to Remember, It Is Not the Moon and She Is Not On Until Nine (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Had Only Just Settled** (a snow globe): do the flakes read as snow in the air? Find the eye that is looking in.
+2. **Have You Tried Holding It** (a hill with hiccups): do the table, the cups and the cat read as jumped, and not as floating?
+3. **He Has a Note from His Doctor** (the wolf and the three pigs): find all three houses, and the glass of water.
+4. **There Was a Bump Once** (an agate): do the bands read as one stone? Fly down into the crystals at the back.
+5. **It Is Not That Sort of Cushion** (flying carpets): is there room to fly between them, and to go along with one?
+6. **There Were Only Three Things to Remember** (Icarus): do the wings read as wings from in front and from behind?
+7. **It Is Not the Moon** (moths round a lamp): do the lines read as the way that somebody flew? Is there room to follow one?
+8. **She Is Not On Until Nine** (the moon in her curlers): do the stars read as stars on pegs? Find the one in the tub.
+
+## 🔴 About Your Roof, They Only Know the One, Boo, If That Is All Right, I Expect You Are All Wondering, Everything Tastes of Spoon, He Nearly Had It That Time, One Drop, and Then Another and One of Us Will Have to Go Back (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **About Your Roof** (a meteorite and nineteen newts): does the core read as hot? Look up through the hole that it made.
+2. **They Only Know the One** (a choir of frogs): do the rows read as frogs with their mouths open? Find the conductor's stick.
+3. **Boo, If That Is All Right** (an examination for nightmares): find the one that is teeth, and the one that is only a door.
+4. **I Expect You Are All Wondering** (a detective): find the butler, the colonel, the cook, the lady with the necklace and the parrot.
+5. **Everything Tastes of Spoon** (King Midas): does the gold dog read as a dog? Find the small girl on the stairs.
+6. **He Nearly Had It That Time** (Sisyphus): fly the whole road, from the bottom to the window. Is it wide enough?
+7. **One Drop, and Then Another** (rings in water): do the rings read as rings? Fly close over the hills where two of them meet.
+8. **One of Us Will Have to Go Back** (an elephant on a rope): is there room under the rope? Find the mouse with the cake, and the net.
+
+## 🔴 It Was Only Ever a Bit of Grit, Nobody Let the Cat In, He Is Very Good, Isn't He, Ninety-Eight, Ninety-Nine, Just Once, a Brown One, Of Course You Are, Dear, There Is a Good Seam of E and I Will Be the One in the Scarf (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Only Ever a Bit of Grit** (cave pearls): fly low over the nests. Do the pearls read as round and loose?
+2. **Nobody Let the Cat In** (dominoes): follow the line from the door to the bell. Is there room beside it? Find the cat.
+3. **He Is Very Good, Isn't He** (a mime): does the glass box read? Fly through a pane, then look at the roses on the lid.
+4. **Ninety-Eight, Ninety-Nine** (hide and seek): find the giraffe, the elephant, the crocodile, the bear, the ostrich, and the one who is the same as the wall.
+5. **Just Once, a Brown One** (the goose that lays gold): does the core read as a goose? Look up at the finger and thumb. Find the boy.
+6. **Of Course You Are, Dear** (a fox among rabbits): do the cardboard ears read as cardboard? Find the smallest rabbit.
+7. **There Is a Good Seam of E** (a mine for letters): do the letters read the right way round? Find the Z that will not lie down.
+8. **I Will Be the One in the Scarf** (an invisible man): do the cup, the book and the slippers read as going about by themselves?
+
+## 🔴 Sorry About the Cat, It Is the Very Latest Thing, She Comes Out When It Is Fine, Nobody Cut These, You Only Let Go for a Second, And One for the Pot, Small, but It Is All Paid For and One of Them Is the Broom Cupboard (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Sorry About the Cat** (a monks' writing room): do the paw prints cross the great page? Find the cat.
+2. **It Is the Very Latest Thing** (the emperor's dressing room): do the tailors read as holding nothing at all? Find the boy.
+3. **She Comes Out When It Is Fine** (inside a weather house): does it read as him at the wet door and her at the fine one?
+4. **Nobody Cut These** (a cave of cubes): fly between the biggest crowds. Is there room?
+5. **You Only Let Go for a Second** (lost balloons, 10,800 prisms): fly along the roof among them. How is the frame rate? Find the duck.
+6. **And One for the Pot** (inside a teapot): do the leaves read as leaves? Find the strainer and the lid.
+7. **Small, but It Is All Paid For** (inside a snail's shell): fly the whole stair, from the door to the jam.
+8. **One of Them Is the Broom Cupboard** (a cave of doors): fly close to the doors. Find the brooms.
+
+## 🔴 Please Do Not Breathe, It Has Stopped, You Can Come In, Not a Drop for Six Thousand Years, Budge Up, It Is Actually a Tooth, There Is Always Room for One More, The Line Is Yes and She Pays the Going Rate (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Please Do Not Breathe** (stone needles, 8,600 prisms): fly in among the branches. How is the frame rate?
+2. **It Has Stopped, You Can Come In** (gargoyles drying off): do they read as gargoyles? Find the dog with the towel, and the round window.
+3. **Not a Drop for Six Thousand Years** (painted swimmers): do they read as people swimming? Find the giraffes.
+4. **Budge Up** (a heap of walruses, 8,100 prisms): fly along the ledges, then find the one in the doorway.
+5. **It Is Actually a Tooth** (narwhals): does the twist on the great tusk show? Find the small one with the icicle.
+6. **There Is Always Room for One More** (inside a pelican's beak): fly through the crowd. Find the crab.
+7. **The Line Is Yes** (under a stage): look up at the actor's boots. Find the ghost's sandwich and the one short line in the book.
+8. **She Pays the Going Rate** (the tooth fairy's cave): do the teeth read as teeth? Find the giant's, and the set from the glass.
+
+## 🔴 It Has Never Heard of Down, Everybody Who Was Here, Nobody Has Drawn Them Yet, They Have Never Met, Eleven Floors Down, The Ladders Are Older Than He Is, No Bees So Far and It Waved First (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Never Heard of Down** (curling stone, 9,500 prisms): can you fly in among the tangles? How is the frame rate?
+2. **Everybody Who Was Here** (painted hands): find the big hand and the little one by the roof, and the one with a watch.
+3. **Nobody Has Drawn Them Yet** (stone curtains): fly up between two curtains and along under the roof.
+4. **They Have Never Met** (tunnels in a ship's timber): fly down the inside of one tunnel from end to end.
+5. **Eleven Floors Down** (an underground city): find the one lit kitchen, the school, the sheep and the wine.
+6. **The Ladders Are Older Than He Is** (swiftlets' cave): follow a ladder from floor to roof. Do the birds read as birds?
+7. **No Bees So Far** (stone flowers): do the petals read as petals? Find the bee.
+8. **It Waved First** (a still lake): does the lower half read as a reflection? Count the lanterns, and look at who is waving.
+
+## 🔴 You Are About to Be Opened, Up a Bit, No, Left a Bit, It Will Be Lovely When It Is Finished, A Size Nine, by the Morning, He Never Lets Me Finish, The Cow Was an Accident and They Have Been Round Nine Times (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Are About to Be Opened** (a fortune cookie): do the two thumbs at the crack read as thumbs? Follow the paper right round.
+2. **Up a Bit, No, Left a Bit** (a plaster cast): find the needle, the ruler and the fork, and all the drawings on the wall.
+3. **It Will Be Lovely When It Is Finished** (a giant sloth's burrow): does the core read as a sloth? Find the neighbour with the tea.
+4. **A Size Nine, by the Morning** (inside a shoe): follow the red thread from elf to elf. Do the lace holes read?
+5. **He Never Lets Me Finish** (a ventriloquist's suitcase): does the core read as a dummy, with a jaw on a hinge?
+6. **The Cow Was an Accident** (inside the moon): find the shutter, the rope, the dog and the cow in the chair.
+7. **They Have Been Round Nine Times** (a tunnel of love): fly round the canal with the boats. Are the swans clear?
+
+## 🔴 Could Somebody Do My Nose, Take Us to Your Leader, It Is Catching, He Came Up Here for the Quiet, He Never Asked for Any of It, Every Ninety Minutes, It Is My Turn with the Eye and Nine Hundred Years Overdue (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could Somebody Do My Nose** (Atlas underneath everything): fly through both arms. Does the feather duster reach his nose?
+2. **Take Us to Your Leader** (a flying saucer): does the core read as a cow? Find the hatch below her with the light on.
+3. **It Is Catching** (a cave of yawns): follow the yawns round the wall. Is the cat the only one with its mouth covered?
+4. **He Came Up Here for the Quiet** (a hermit): find the brass band, the queue and the man who sells mugs.
+5. **He Never Asked for Any of It** (inside a volcano): look up at the faces round the rim. Do the goats read as goats?
+6. **Every Ninety Minutes** (under a geyser): fly up past the spout to the benches. Is there room between the rows?
+7. **It Is My Turn with the Eye** (three old sisters): does the core read as one great eye? Find the young man on tiptoe.
+8. **Nine Hundred Years Overdue** (a library): follow the bill from her hand right round the room. How is the frame rate with all the books in view?
+
+## 🔴 Can We Keep Her, Has Anybody Tried Turning It, It Is Definitely a Seed, Please Disregard, Tell Him I Am Out, By Now You Will All Have Jet Packs and He Had Only Ever Done Rats (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Can We Keep Her** (the three bears): fly past the three chairs, big to small. Is the girl in the bed easy to see?
+2. **Has Anybody Tried Turning It** (the sword in the stone): look up. Does the knight read as hanging on to the sword?
+3. **It Is Definitely a Seed** (a robbers' cave): does the core read as a round door with a face? Fly along the jars.
+4. **Please Disregard** (a letter in a bottle): find the cork, and the fish at the round windows. Does the line of the sea read?
+5. **Tell Him I Am Out** (inside a tortoise): does the hare read at the front door? Do the lines on the wall read as a shell?
+6. **By Now You Will All Have Jet Packs** (a time capsule): find the robot, the watch, the tape and the letter.
+7. **He Had Only Ever Done Rats** (the piper's cave): follow the children round the wall to the front. Is there room to fly along the line?
+
+## 🔴 So This Is Where They Go, Everybody Be a Rock, She Has a Perfectly Good Door, The West Wind Has a Cold, That Is Not How Rainbows Work, It Was Only His Shadow, Nobody Shake Hands With It and He Got Some in His Own Eye (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **So This Is Where They Go** (under the sand): fly round among the guests. Do they read as ostriches hanging down through the roof?
+2. **Everybody Be a Rock** (a cave on the moon): can you find the one who is waving? Does the astronaut read at the door?
+3. **She Has a Perfectly Good Door** (a trapdoor spider): fly up between her legs to the lid. Is there room?
+4. **The West Wind Has a Cold** (the cave of the winds): fly along the gusts. Is it clear which one is the west wind?
+5. **That Is Not How Rainbows Work** (the end of a rainbow): follow the rainbow from the roof to the pot. Do the bands stay in order all the way?
+6. **It Was Only His Shadow** (a groundhog at home): does the shape on the wall read as his shadow, with its arms up?
+7. **Nobody Shake Hands With It** (a termite mound): follow the tongue from the door to the new boy. Does it read as a tongue?
+8. **He Got Some in His Own Eye** (the sandman): follow the queue of sheep all the way round to the gate. Do they read as sheep?
+
+## 🔴 Has Everybody Gone, There Is No Such Thing as Tourists, He Has Promised, It Is Only Once a Month, No, Don't Tell Me, It Is Always the Same Note, Nobody Is Getting Out First and Is Somebody There (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Has Everybody Gone** (a box that should not have been opened): follow the footprints up the wall and out under the lid. Can you get out?
+2. **There Is No Such Thing as Tourists** (the bottom of a lake): fly up the neck to the head. Is the boat on the ceiling clear?
+3. **He Has Promised** (a crocodile's mouth): fly in and out between the teeth. Is there room?
+4. **It Is Only Once a Month** (a cellar): does the moon read as a moon behind the bars?
+5. **No, Don't Tell Me** (a sphinx in a tomb): follow the queue down the wall to the front. Do the people read as people with a hand up?
+6. **It Is Always the Same Note** (a jack-in-the-box): start in the corner in front of Jack, then dive under him to the spring. Is it too tight?
+7. **Nobody Is Getting Out First** (a hot spring): fly round over the water. Do the heads read as monkeys?
+8. **Is Somebody There** (a drowned cave): follow the olm from his head to his tail. Then find the man with the lamp.
+
+## 🔴 Four Hundred and Eleven, The First Thing She Ever Made, Nobody Likes to Take the Last One, It Has Got Six Legs, As Far As Anybody Knows, Not the Good Chair, She Has a Lovely Speaking Voice and Still Nothing (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Four Hundred and Eleven** (an orchestra pit): start in front of the triangle player. Is it clear at once what the player is waiting for?
+2. **The First Thing She Ever Made** (a kiln): find the little hole in the door, with an eye at it. Do the vases read as very pleased with themselves?
+3. **Nobody Likes to Take the Last One** (a biscuit tin): fly between the two hands. Is it clear that both have stopped?
+4. **It Has Got Six Legs** (a painted cave): fly along the paintings. Do they read as animals, with too many legs?
+5. **As Far As Anybody Knows** (a cave of extinct animals): find the dodo, the tiger with a cold, and the two rhinoceroses at the way in. Are they all clear?
+6. **Not the Good Chair** (a phoenix at home): follow the line of newts. Do the wings read as wings and as fire?
+7. **She Has a Lovely Speaking Voice** (a sea cave): start in front of the siren, then fly down to the boat. Is it clear that the men are leaving?
+8. **Still Nothing** (a meerkat burrow): fly round and look into the holes. How long does it take you to find the eagle?
+
+## 🔴 Another Ninety Years, That Was Not the Word, It Wants Salt and It Came with the House (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Another Ninety Years** (a limestone cave): fly between the two pairs of hands on either side. Is there room? Then find the couple who met.
+2. **That Was Not the Word** (a wizard's cellar): follow the beard from his chin to its end, twice round. Can you keep to it?
+3. **It Wants Salt** (an ogre's cave): fly over the pot, then under the hams and onions. Can you see that there is a knight in the soup?
+4. **It Came with the House** (an igloo): fly out by the tunnel. Does the light between the snow blocks read as snow?
+
+## 🔴 It Is Meant to Sound Like That, Everybody Is Under Arrest, Halfway Through a Buttercup and It Was Only Strawberry (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Meant to Sound Like That** (inside some bagpipes): fly up and out by each of the three big pipes. Is the checked wall too busy to steer by?
+2. **Everybody Is Under Arrest** (a smugglers' cave): fly in at the cave mouth, over the boat and round the ledges. Can you see the beards?
+3. **Halfway Through a Buttercup** (a mammoth in an ice cave): fly between the crystals, then along the trunk to the flower. Do the crystals look like ice?
+4. **It Was Only Strawberry** (a wasp in a jam jar): fly out by one of the holes in the lid. Can you see that the wall is glass?
+
+## 🔴 The Oracle Is Unwell, Whose Turn Is It to Sing, There Is Somebody in Here and That One Moved (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Oracle Is Unwell** (a goat standing in for an oracle): fly along the queue, then up through the smoke. Can you see past the smoke?
+2. **Whose Turn Is It to Sing** (a dwarf mine): fly along the rails under the truck, then round the six dwarves. Do the diamonds read as cut stones?
+3. **There Is Somebody in Here** (a hero in a telephone box): fly in and out between the panes. Is there room to turn inside?
+4. **That One Moved** (a hall of mirrors): fly round past all ten mirrors. Do you notice the seventh without being told?
+
+## 🔴 The Last Word, Heavier Than It Looks, Second Left, Then Left Again and It Came Out Blurred (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Last Word** (an echo in its cave): start at the door and follow the word round until it is too small to read. Does it read the right way round?
+2. **Heavier Than It Looks** (underneath a pillow): fly between the pillow and the sheet from the coin to the bear. Is it low enough to feel like a bed?
+3. **Second Left, Then Left Again** (the minotaur's labyrinth): follow the red thread along the walls. Can you keep to the corridors?
+4. **It Came Out Blurred** (a yeti's cave): fly past the photographs, then out at the door past the climber. Do they read as photographs that have gone wrong?
+
+## 🔴 Is Anybody Else Awake, He Says He Is Looking, Nearly Out and Only Moving the Furniture (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Is Anybody Else Awake** (a cave of bats): fly along the bar of sunlight from the floor to the crack in the roof. Is she plainly hanging upside down?
+2. **He Says He Is Looking** (a kangaroo's pouch): go round behind him past the shelves, then out at the top. Is there room between his legs and the wall?
+3. **Nearly Out** (a statue in its marble): leave by one of the holes the chisel has made and come back by another. Can you find him looking in?
+4. **Only Moving the Furniture** (a thundercloud): fly between the clouds to the piano, then the wardrobe. Do the clouds read as clouds and not as stones?
+
+## 🔴 She Only Said Hello, All the Better, For Keeping Dry and He Might Not Be Called Kevin (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Only Said Hello** (the gorgon's cave): fly between her guests to the door. Is the visitor with the mirror easy to read as walking backwards?
+2. **All the Better** (inside a four-poster): start at the foot of the bed, then fly round behind the curtains. Is the wolf plainly a wolf in a nightcap?
+3. **For Keeping Dry** (the mermaid's cave): go under the umbrella and up past the bicycle. Do the things from the ship read as what they are?
+4. **He Might Not Be Called Kevin** (a beetle in a matchbox): look up at the eye in the open roof. Does the box feel small, or does the eye feel large?
+
+## 🔴 Come In, Come In, Down the Back, Nobody Did It and More Wishes Is Not Allowed (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Come In, Come In** (a lobster pot): fly in by one round door and out by the other. Does the net read as open, and can you get out between the cords?
+2. **Down the Back** (inside a sofa): fly between the springs, then up past the hand and out between the cushions. What is the hand about to find?
+3. **Nobody Did It** (the cyclops's cave): fly low behind the sheep. Can you see who is underneath them? Then leave by the door.
+4. **More Wishes Is Not Allowed** (inside a genie's lamp): follow the carpet round to the bath, then go up the spout. Do the folded arms leave room to fly?
+
+## 🔴 Can You Guess, Do Not Tell the Museum, Is It Time and He Does the Half Past As Well (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Can You Guess** (Santa's sack): fly up to the mouth of the sack and look at who is counting. Then find the bicycle. Is the football easy to guess?
+2. **Do Not Tell the Museum** (a dinosaur dig): fly the whole length of her, inside the ribs, from the nose to the tail. Is there room between the ribs?
+3. **Is It Time** (the king under the hill): fly round the ring of sleeping knights, then find the horn and read the notice under it.
+4. **He Does the Half Past As Well** (a ghost train): follow the rails once round. Do the riders, the skeleton and the way out read while moving?
+
+## 🔴 Up a Bit, Good Boys, They All Live in There and It Always Does That (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Up a Bit** (a submarine): fly round the captain. Can you see who is looking in at the back window, and what is on top of the boat?
+2. **Good Boys** (the underworld): fly between the three heads and over the river to the gate. Do the heads read as three moods of one dog?
+3. **They All Live in There** (an old wireless): fly between the valves, past the dial and out through the loudspeaker. Do any valves hide the core from every side?
+4. **It Always Does That** (a boiler room): fly in at the furnace door, along a hot pipe and up the stairs. Does the boiler look like somebody, and can you find the caretaker?
+
+## 🔴 Second Class, Twenty-Three Already, Worth Their Salt and Nobody Knows I Am Here (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Second Class** (a pillar box): weave down through the falling letters. Do they read as letters from both sides? Then leave by the slot, past the hand.
+2. **Twenty-Three Already** (an advent calendar): fly once round and look in every door. Can you see that the 24 is still shut, and that the core is a mouse?
+3. **Worth Their Salt** (a salt cathedral): fly up the stairs, through a chandelier and down to the floor. Find the three brothers and the horse.
+4. **Nobody Knows I Am Here** (behind a waterfall): start beside the kettle, fly over his shoulder and out through the thin place in the water. Is the boat there?
+
+## 🔴 That One's a Horse, Two of Everything, Please Use the Bell and Everything Falls Through (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **That One's a Horse** (a cave of shadows): from the core, can you tell what every shadow is? Then find the way out, up the stairs, and the one who took it.
+2. **Two of Everything** (an ark): fly round the gallery once. Can you name all fourteen pairs, and get out by the door past the pair that is late?
+3. **Please Use the Bell** (a door lock): fly along the key, under the pins, and out by the keyhole. Do the five pins end level, and can you read the notice?
+4. **Everything Falls Through** (under a pier): fly up through one of the holes in the boards among the feet, and back down through another. Is the hole wide enough?
+
+## 🔴 Fish from the Kitchen Floor, B Seventeen, Better With, or Better Without and One of Us Is Awake (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Fish from the Kitchen Floor** (a cistern): fly one aisle from end to end above the water, then dive and come back along the bottom. Can you find both stone heads?
+2. **B Seventeen** (a jukebox): fly right round the ring through the holes in the records. Is the hole wide enough, and is the mouse in the way at the gap?
+3. **Better With, or Better Without** (an optician's): fly from the letters to the eye through all five lenses. Can you read the first three lines, and the number in the dots?
+4. **One of Us Is Awake** (a winter den): find the seven sleepers, then go up beside the stalk and out through the snow. Can you get into the flower?
+
+## 🔴 The Cat Has Nothing to Say, Thursdays, Eleven Years with a Spoon and Everybody Squeeze In (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Has Nothing to Say** (a courtroom): fly along the jury, past the cat in the dock, and up to the judge. Can you see the small yellow foot?
+2. **Thursdays** (a dustbin): come in over the rim between the fox and the badger, and go round the bottom. Do both faces read as what they are?
+3. **Eleven Years with a Spoon** (a prison tunnel): fly the whole tunnel from the bed to the desk without leaving it. Is it wide enough at the bends and past the moles?
+4. **Everybody Squeeze In** (a photo booth): fly along the strip of four pictures, round the giraffe, and out under the curtain. Can you read the four pictures?
+
+## 🔴 The Tide Is at Twenty Past, One More Ladle, Somebody Has Had the Hazelnut and Called It (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Tide Is at Twenty Past** (a sandcastle): fly in with the sea through the gate, round the beach ball, and down inside a tower. Do the towers read as turned out of a bucket?
+2. **One More Ladle** (a sauna): fly through the steam over the stones, then out past the moose. Do the stones look hot and solid?
+3. **Somebody Has Had the Hazelnut** (a box of chocolates): fly between the chocolates and up to the hand. Can you tell which one was tried and put back?
+4. **Called It** (the pocket of a pool table): start on the cloth, dive past the black into the net, and come out through a mesh. Can you read the eight? Is the mesh wide enough?
+
+## 🔴 Could You Take Your Hat Off, Anything to Declare, Nobody Touch Anything and The Good Earring (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could You Take Your Hat Off** (a picture house): fly down the beam from the projector to the screen, over the hat. Does the core read as a hat, and can you make out the monster?
+2. **Anything to Declare** (a suitcase): fly round the coconut, find the monkey, then out past the officer. Does the coconut look pleased?
+3. **Nobody Touch Anything** (a diving bell over a mine): fly between the horns and out through a window. Is there room at speed?
+4. **The Good Earring** (the bag of a vacuum cleaner): go round with everything else, find the earring, and leave by the hose. Does the core read as a rabbit made of dust?
+
+## 🔴 It Was Number Sixty-Four, Nobody Mentioned the Cat, Eyes in the Back of Her Head and It Started Quite Small (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Number Sixty-Four** (a house, just after the wrecking ball): fly out through the hole past the foreman, and back in. Is there room between the flying bricks?
+2. **Nobody Mentioned the Cat** (a museum at night): thread the beams to the diamond, then follow the rope up through the dome. Can you see the beams in time?
+3. **Eyes in the Back of Her Head** (a schoolroom): fly round the globe among the paper darts. Does the core read as a globe, and Miss as facing both ways?
+4. **It Started Quite Small** (a snowball): fly round it past the moose, the skis and the man who is waving, then down to the house. Do they read at speed?
+
+## 🔴 The Other End of It, It Was Going In, He Went the Other Way and Twice a Day and Three on Saturdays (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Other End of It** (a bowl of spaghetti): follow the shared strand from one mouse to the other. Fly down through the spaghetti. Is there room at speed?
+2. **It Was Going In** (a crazy golf windmill): fly in at the front arch, round the ball, out at the back, and round the outside past the sails.
+3. **He Went the Other Way** (inside a goal): fly from the stands past the keeper into the net. Can you see the thin net in time to turn?
+4. **Twice a Day and Three on Saturdays** (a circus cannon): follow the fuse from the spark down the barrel, then fly out at the top. Does the core read as his seat?
+
+## 🔴 What Is Worse, It Says Newt, Send in the Soldiers, A Little off the Top, Holding the Coats and Not the Orange One (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is Worse** (inside a bitten apple): fly out through the bite and look back at the worm. Is the face outside easy to read?
+2. **It Says Newt** (inside a cauldron): find the newt from the first start. Fly down under the soup to the fire.
+3. **Send in the Soldiers** (inside a boiled egg): fly round the rim past the six soldiers. Is the yolk easy to tell from the plain core?
+4. **A Little off the Top** (a barber's shop): fly down through a barber's pole. Does the core read as a head?
+5. **Holding the Coats** (a dance hall): fly low over the lit floor between the dancers. Does the cell run smoothly, with about 5,000 prisms?
+6. **Not the Orange One** (inside a bomb): follow one wire all the way from the clock to the open hatch.
+
+## 🔴 She Felt It and Nothing Up My Sleeve (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Felt It** (between the mattresses, with the pea): weave between the springs on each level. Is there head room at speed? Does the cell run smoothly, with about 6,700 prisms?
+2. **Nothing Up My Sleeve** (inside a magician's hat): find the rabbit from the first start. Fly out past the glove.
+
+## 🔴 Wait for the Music, In Here Somewhere, The Real One and Somebody Likes It Burnt (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Wait for the Music** (inside a birthday cake): come in where the slice was and leave by the hole in the top. Is the fork seen in time?
+2. **In Here Somewhere** (inside a handbag): fly round with the receipt. Does it get in the way? Fly out past the hand.
+3. **The Real One** (inside a ghost costume): do the eyes outside the holes read at once? Fly out under the hem.
+4. **Somebody Likes It Burnt** (inside a toaster): fly down a slot beside the toast. Can the wires be seen in time to miss them?
+
+## 🔴 There Goes the Cow and You Keep the Hat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Goes the Cow** (inside a tornado): fly round with the cow. Do the bands read as wind at speed? Does the knitting get in the way?
+2. **You Keep the Hat** (inside a Christmas cracker): fly out through the tear and back, then out by one end. Do the small things read at speed?
+
+## 🔴 Any Minute Now, Try Turning It Off First and Cross My Palm (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Minute Now** (a beach inside an hourglass): fly from the top room to the bottom one past the core. Is there room at the waist at speed? Can the falling sand be seen in time?
+2. **Try Turning It Off First** (inside a light bulb): fly the whole way round inside the coil. Is it wide enough? Do the moths read from the far side?
+3. **Cross My Palm** (inside a crystal ball): does her face read from every start? Fly between the stranger and the sofa.
+
+## 🔴 How Did That Get in There and One More Swing (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **How Did That Get in There** (a ship in a bottle): fly out through the neck beside the threads. Do the rigging and the threads read at speed, and can they be seen in time to miss them? Find the eye.
+2. **One More Swing** (inside a paper party donkey): fly out by the hole that the stick made. Does the wall read as paper fringe? Is there room between the sweets at speed?
+
+## 🔴 What Is the Password and Shoes Off (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **What Is the Password** (a den made of blankets): does the wall read as patchwork that sags between the chairs? Find the dog on the map, the torch and the tin telephone. Do the strings of lights get in the way at speed?
+2. **Shoes Off** (a soft play centre): fly down both tubes from end to end, and out by a window. Then find the boy who is not coming out. Is the slide clear to follow down?
+
+## 🔴 All the Way Down to the Toe and Not There This Morning (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **All the Way Down to the Toe** (a Christmas stocking): look at the wall from near and from far. Does it read as knitting? Fly up to the hand and out past it at the top.
+2. **Not There This Morning** (a planetarium): find the Kettle and the Frog on the dome. Can you fly inside a beam from the projector? Are the seats too close together to pass between?
+
+## 🔴 And Again From the Top and Who Shut the Gate (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **And Again From the Top** (inside an accordion): fly from one end to the other and back. Do the folds change from violet to cyan with the way you fly? Find the one reed that is bent. Is there room to turn inside a fold?
+2. **Who Shut the Gate** (a barn): find the cow on the hay, the pig in the trough and the hens on the rafters. Does the tractor read, and does the open gate draw you out?
+
+## 🔴 Stand Back and Five More Minutes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stand Back** (a popcorn machine): fly up through the popcorn to the pan. Is there room between the pieces at speed, and does it feel as if it is all going off now? Do the lit window and its bulbs draw you out?
+2. **Five More Minutes** (a vampires' crypt): find the one who is up, the glass with the teeth in it, the alarm clock and the cape. Can you fly through the chandelier's hoops?
+
+## 🔴 Windows Up and Nobody Told the Parrot (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Windows Up** (a car wash): fly between the big brushes and along the strips of cloth. Do the brushes read as soft, and is there room between them at speed? Does the car read, with a head in the back?
+2. **Nobody Told the Parrot** (a pirate gun deck): fly in at a port that has an arm in it and down the inside of the arm. Is there room until it curls? Then find the parrot and the sleeper in the hammock.
+
+## 🔴 Somebody Flushed It and Which Way Is Up (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Somebody Flushed It** (an alligator in the sewers): fly through the broken pipes from end to end. Can you get in and out by the missing rings? Then fly in at the alligator's mouth: does it read, and does the duck?
+2. **Which Way Is Up** (a room on a space station): find the cat and the sleeper. Does the room feel as if it has no floor? Is there room between the floating things at speed, and do the hatches lead out?
+
+## 🔴 Nobody Sneeze and Shut the Door (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Sneeze** (inside the wooden horse): leave by the trapdoor, then by the horse's mouth. Is there room at speed beside the ladder and between the teeth? Can you find the man holding his nose?
+2. **Shut the Door** (a snow house): fly out past the bear. Is there room round its head? Do the seal, the sleeping dogs and the two people by the lamp read?
+
+## 🔴 Hold Still and A Lighter Touch (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Hold Still** (inside an old camera): fly in through the iris. Does the picture on the back wall read as a family in front of a house, upside down? Do the folds in the wall read as bellows?
+2. **A Lighter Touch** (a trapped temple): fly down the track ahead of the stone and under the blades to the door. Do the blade edges and the darts read as dangerous? Is there room to leave under the door?
+
+## 🔴 Nearly Had It and Exact Change (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nearly Had It** (a claw machine): find the bear in the claw. Do the bear, elephant, rabbit and squid each read? Fly up the prize chute and out: is it wide enough at speed?
+2. **Exact Change** (a vending machine): fly down an empty spiral from end to end. Can you stay inside it at speed, and is it fun? Do the stuck bag and the arm reaching up for it read?
+
+## 🔴 It Lives and Not Like That (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Lives** (a laboratory): fly into each of the six jars by the gaps in the glass. Can you tell what is in each? Does the lightning between the coils read as dangerous? Does the figure on the table read from its feet?
+2. **Not Like That** (a dishwasher): fly between the plates, up inside a mug, and out by the open door. Are the jets of water avoidable at speed? Is the row of plates wide enough apart?
+
+## 🔴 Any Day Now and Master Plan (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Any Day Now** (a dragon in its egg): follow the dragon from tail to nose. Does the head read as a head, with one eye not quite shut? Is there room between the coil and the shell at speed?
+2. **Master Plan** (a base in a volcano): fly in at the rocket's side door and out of the bottom, then out through the open roof. Do the lava's danger prisms read as dangerous? Do the sharks read?
+
+## 🔴 One More Lap and Through the Glass (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One More Lap** (a hamster's cage): fly each of the three tubes from end to end. Are they wide enough at speed, and do the missing panes help? Does the hamster in the wheel read?
+2. **Through the Glass** (a goldfish bowl): find the cat, then leave by its eye. Swim in at a goldfish's mouth: is there room? Does the paw at the top read as a paw?
+
+## 🔴 Out of Reach and Window Seat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Out of Reach** (a dungeon): find the ring of keys, and the window whose bars have been sawn. Do the skeletons read as friendly? The hearts of the torches are dangerous: is that plain?
+2. **Window Seat** (an airliner's cabin): fly out through one window and in by the next. Do the seats read as seats from every start? Is the trolley wide enough to fly through?
+
+## 🔴 Still Falling and Behind the Eyes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Still Falling** (a deep hole): follow the shelf round and down, then leave by a door that stands open. Can the three open doors be told from the shut ones? Is there room between the falling things at full speed?
+2. **Behind the Eyes** (inside a robot's head): do the two windows read as eyes and the bars as a mouth? The glow in each glass valve is dangerous: is that plain?
+
+## 🔴 Nobody Home and A Little Wider (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Home** (a haunted hall): fly up inside a ghost from below. Do the ghosts look friendly? A third of the chandelier flames are dangerous: is that fair?
+2. **A Little Wider** (inside a mouth): follow the stripe of toothpaste round, then go out between the lips. Is the hanging thing at the back fun to dodge? Can the small miners on the core be made out?
+
+## 🔴 The Wrong Chimney and After Hours (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Wrong Chimney** (a hearth): find the boots, then fly past them and up the flue. The core of each flame is dangerous: is that plain? Can you fly down into a stocking and turn round?
+2. **After Hours** (a bank vault): fly between the beams, which are danger prisms from lamp to lamp. Are they seen in time at full speed? Then leave by the hole with the rope ladder.
+
+## 🔴 Swallowed and Under the Bed (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Swallowed** (inside a whale): find the mouth from the middle, then fly out through the baleen. Do the ribs and backbone say whale from every start? Can the rowing boats be told from the barrels?
+2. **Under the Bed**: fly up the middle of a mattress spring and into a slipper. Do the monsters look shy and friendly, not frightening? Is there room to turn between the springs?
+
+## 🔴 Stay Lit and Slow Evening (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stay Lit** (inside a carved pumpkin): fly out by the mouth, back in by an eye, and round a candle flame. The core of each flame is dangerous: is that plain? Are the strings of pulp spaced widely enough?
+2. **Slow Evening** (a lava lamp): fly in at the bottom of a blob and out at its top. Do the small blobs, which have no way in, feel like walls or like mistakes?
+
+## 🔴 Every Size But One and Last Collection (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Every Size But One** (a toolbox): fly through a nut, up the road of a screw's thread, and between a spanner's jaws. Are the saws' teeth plainly dangerous, and is there room to pass them?
+2. **Last Collection** (a letter box): fly through an open parcel, through the sky of a postcard, and out by the slot. Do the envelopes read as envelopes from both sides?
+
+## 🔴 No Strings and At Ease (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **No Strings** (a puppet cupboard): fly between a puppet and its strings, across a little stage under the curtain, and out by a keyhole. Can the strings be seen in time to miss them, or do they feel unfair?
+2. **At Ease** (an armoury): fly in at a suit's neck and out at a sleeve, through a ring of candles, and out by an archer's cross. Is there room inside a suit for a wing? Do the spear points read as dangerous?
+
+## 🔴 Under the Bonnet and Wet Paint (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Under the Bonnet** (an engine): fly up through a hollow piston and out past its rings, down the middle of a valve spring, and through the gap of a spark plug. Is there room in each for a wing? Is the way between the fan's blades clear?
+2. **Wet Paint** (a painter's attic): fly through the sky of a picture, through a palette's thumb hole, and out by a window in the roof. Do the pictures read from across the room? Is the gap in each picture wide enough?
+
+## 🔴 The Odd Sock and Sweet Tooth (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Odd Sock** (a washing machine): fly up a trouser leg and out at the waist, in at a shirt's hem and out at the collar, and look for the one striped sock. Is a leg wide enough for a wing? Is the round door clear to see from the far side?
+2. **Sweet Tooth** (a sweet jar): fly through a doughnut, along the inside of a toffee, and between the two faces of a gingerbread man. Is there room in each? Do the pale stripes on the candy canes show against the wall?
+
+## 🔴 Nobody Looking and The Bottom Drawer (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Looking** (a toy chest): fly through a letter block, down the spring of a jack in a box, and out by a heart in the wall. Do the letters read on the blocks? Is there room between them for a wing?
+2. **The Bottom Drawer** (a desk): fly along the inside of a pencil, through a magnifying glass, and into a globe by one sea and out by another. Are the seas wide enough? Are the points of the drawing pins easy to see before you reach them?
+
+## 🔴 Bath Night and Nearly Gold (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Bath Night**: fly between the teeth of a comb, through the hoops of a bubble, and up a stream of water to its tap. Do the ducks read as ducks from every side? Do the soap bubbles get in the way?
+2. **Nearly Gold** (an alchemist's workshop): fly down a copper coil, in at a skull's eye and out at the back, and between the rings of a model of the heavens. Is there room for a wing in each?
+
+## 🔴 Midnight Snack, Packed for Ever and A Stitch in Time (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Midnight Snack** (inside a fridge): fly into the cut face of the half melon, through the missing slice of a cake, and down the neck of a milk bottle and out at its side window. Is there room between the wires of a shelf for a wing? Do the sausages and the fish bones read from across the fridge?
+2. **Packed for Ever** (a pharaoh's tomb): fly past an open coffin and its lid, loop through an ankh, and pass between the oars of a hanging boat. Do the jackals read as jackals? Are the doors in the wall clear to see from the middle?
+3. **A Stitch in Time** (a sewing box): fly through a hole in a button, down the middle of a cotton reel, and between the blades of the scissors. Are the holes in the buttons wide enough for a wing? Does a half open zip read as a way out?
+
+## 🔴 The Band Room and Lost Property (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Band Room**: fly into a guitar by its round hole and out at the back, through a drum, and between the strings of a harp. Are the strings far enough apart for a wing? Do the trumpets under the roof read as trumpets?
+2. **Lost Property**: fly through both sides of a pair of spectacles, and into an alarm clock past its hands. Do the bicycles read from across the room, or do their spokes turn to clutter?
+
+## 🔴 Three caves: First Batch, Behind the Coats, The Secret Dock; Kaleidoscope's lost ribbon (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **First Batch** (a bread oven): follow the plaited loaf round the core, fly through each of a pretzel's three holes, then down the middle of the sliced loaf. Do pretzels, croissants and long loaves each read as what they are from across the oven?
+2. **Behind the Coats** (a wardrobe): fly up under a striped frock and out at the neck. Is there room for a wing? Look for the keyholes, and for silkmoths among the clothes.
+3. **The Secret Dock**: fly into a submarine at the bow and out through its propeller, then into a diving helmet by the front window. The horns of the sea mines are danger prisms: is it clear that they are not to be touched, and is there room to pass them?
+4. **Kaleidoscope**: gold ribbons fill the gaps between the five-armed stars. Is it still easy to find a way through?
+
+## 🔴 Four caves with their edges back; moths and swifts (2026-12-24)
+
+Never opened in Unity; Cenotes, Airways and Crystal Giants flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Cenotes** and **Airways**: a pale rim now shows wherever one room opens into the next. **The Great Cellar**: coloured strips run along the vault's ribs. **Crystal Giants**: solid small crystals stand round each foot.
+2. **Silkmoths** in Last Train, House Lights and the Painted Cave, **swifts** in Cenotes: do they fly there, and do they suit the place? Nobody has seen them in these cells yet.
+
 ## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
 
 Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -2588,6 +3182,753 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Geyser Field**: are there terraces round the foot of each geyser?
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
+## 🔴 Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hand the Mat Back at the Bottom**: Fly down the slide from the turret to the bottom without going over the side.
+2. **He Has Caught the Tree Again**: Fly in through a loop and out along the line, and see what is on the end.
+3. **One of Us Is Still Clean**: Fly in between the boards and find the one who has not been hit.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It All Leads Back to the Same Man**: Start at any question mark and follow the string until you get to him.
+2. **The Net Is Over There**: Fly out of the cannon, through all five hoops, and out through the hole.
+3. **Somebody Lives Downstairs**: Fly over and under one row of hops, and then find the broom.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Slipped on the Last Loop**: Follow one line all the way round, and then find the place where it slipped.
+2. **The Music Always Stops at the Same Person**: Fly in through the tear, go between two layers, and come out at the bow.
+3. **It Has Got Away from Them**: Fly along the hose from the tap to the end and out through the water, then look for the bin.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The One at the Back Is Slowing Down**: Fly between the poles under the plates and decide which one you would run to.
+2. **Nobody Will Say Whose Hand It Is**: Follow the paper from the machine to the last sheet, and find the one that went through upside down.
+3. **I Thought It Would Stop at the Bottom**: Fly along a path until you catch the ball, and then go up to the top and see who is next.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Mostly Air**: Fly round inside the threads and find the one with a bite out of it.
+2. **Who Is Leading This**: Fly along beside them and find the person who has sat down for a minute.
+3. **That One Is Meant to Be a Dog**: Fly under the dog and out between the giraffe's knees.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is There Any More Gravy**: Fly up the hill that the gravy boat is pouring into, then go over the edge and find the dog.
+2. **It Caught the Edge**: Fly the line of the ball and go over every net.
+3. **There Is a Queue Behind You**: Look at the pool from underneath, where it is nothing but legs.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Shoes Off, Please, You Missed a Bit, and Another Bottle Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shoes Off, Please, You Missed a Bit, and Another Bottle Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Shoes Off, Please**: Fly through the people while they are still in the air.
+2. **You Missed a Bit**: Fly down beside a rope and look for the square.
+3. **Another Bottle Top**: Fly over the edge of the beach and look up from below.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Harder, Harder, How Low Can You Go, and What Happens at the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Harder, Harder, How Low Can You Go, and What Happens at the Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Harder, Harder**: Fly down the ice behind a stone and into the middle of the rings.
+2. **How Low Can You Go**: Fly the line from the high end and see how far you get.
+3. **What Happens at the Top**: Fly up with the boxes, over, and down again.
+4. Frame rate in each with the plants grown.
+
+## 🔴 That Was My Chair, It Will Only Crease Again, and Ready or Not (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Was My Chair, It Will Only Crease Again, and Ready or Not". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Was My Chair**: Fly round between the chairs and the runners, then turn over and do the same on the other side.
+2. **It Will Only Crease Again**: Fly along the flat part until you catch up with the iron, then go on into the folds.
+3. **Ready or Not**: Fly round and find all nine.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Wants to Stop First, Neither of Them Is Going to Go, and Five for the Lot (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An audience, a cycle track and a car boot sale". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Wants to Stop First**: Fly along just in front of the hands and find the folded arms.
+2. **Neither of Them Is Going to Go**: Ride low on the orange line, then swing up the bank to the two who have stopped.
+3. **Five for the Lot**: Go down an aisle between the tables, then out to the rocking horse.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Did Not Look This High from Down There, I Had Just Cleared That, and Somebody Has to Go First (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A diving tower, snow ploughs and wires from tower to tower". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Look This High from Down There**: Fly up the ladder past the queue and stand at the end of the top board.
+2. **I Had Just Cleared That**: Fly along the bottom of the road between the snow walls, then under a wave.
+3. **Somebody Has to Go First**: Get on a wire at the top of a tower and follow it down to the next.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Nearly Lines Up, Every One a Winner, and It Is in Here Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Wallpaper, a hoopla stall and a needle in a haystack". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Nearly Lines Up**: Follow the flowers round until the stem jumps, then find the strip that is falling.
+2. **Every One a Winner**: Fly through the rings on their way from one thrower down to the pegs.
+3. **It Is in Here Somewhere**: Follow the purple thread to the eye of the needle and go through it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Rained Once, And Then They Sweep It Up, and He Has Been There Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A desert in flower, a sand picture and tulips below the sea". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Rained Once**: Fly low along one band of colour, then up under one of the great flowers.
+2. **And Then They Sweep It Up**: Fly out over the picture from the core, then find the part that has been swept.
+3. **He Has Been There Since Tuesday**: Go over the edge of a bank from the sea down to the tulips, and find the boy.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Who Was That, All Right, One More Row, and Let Go Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An avalanche, a hoop of bubble wrap and twelve trapezes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was That**: Fly round just in front of the cloud with the skiers, then up to the summit.
+2. **All Right, One More Row**: Fly low along a row of bubbles, over and under, and find the finger.
+3. **Let Go Now**: Go in between the ropes of one trapeze and out into the gap where the flyers are.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Lovely Up Here, Start Again from One, and Ten Paces from the Dead Tree (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sun above the clouds, counting sheep and a treasure map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Lovely Up Here**: Drop through one of the holes in the cloud, from the sun into the rain.
+2. **Start Again from One**: Fly along the line and jump the gates with them, then find the goat.
+3. **Ten Paces from the Dead Tree**: Follow the dashes from the ship to the X.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Bridge Is Up Again, Ever Since the Island, and The Rest of Him Is Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ten drawbridges, clouds behind an island and a broken giant". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Bridge Is Up Again**: Go between the raised halves of a bridge, where the ships go.
+2. **Ever Since the Island**: Fly down the throat of one curl and into the next, which turns the other way.
+3. **The Rest of Him Is Somewhere**: Go between the legs, then find the head, the hand and the postcards.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Round the Daisy, Do Not Breathe, and The First One Never Counts (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mowing round a daisy, wooden towers and tossed pancakes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Round the Daisy**: Follow the stripes round to the mower, then fly in under the petals.
+2. **Do Not Breathe**: Go through the gaps in the towers without touching them, and find the cat.
+3. **The First One Never Counts**: Fly under the arches the pancakes make, then find the one on the ceiling.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Here It Comes Again, Level Four, I Think, and Not Along the Fold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A stadium wave, a car park and paper chains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Here It Comes Again**: Ride along the wave, then go between the two bowls.
+2. **Level Four, I Think**: Drive up it from the barrier to the top, and find the car that is flashing.
+3. **Not Along the Fold**: Go in and out between the people, under the arms, and find the two empty hands.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Waiting for the Long One, By Then the Other End Wants Doing, and The One with the Funny Wheel (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Falling bricks, a bridge being painted and a supermarket". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Waiting for the Long One**: Fly down the clear slot, then find the long brick in the air.
+2. **By Then the Other End Wants Doing**: Fly through the middle where the trains go, out between the struts, and find the painters.
+3. **The One with the Funny Wheel**: Fly through a trolley, along an aisle and over the top into the next one, and find the trolley that will not go straight.
+4. Frame rate in each with the plants grown.
+
+## 🔴 One More Go, It Was Flat Calm When We Left, and Then Three at Once (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A fruit machine, a yacht race and three buses at once". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One More Go**: Slip in at the end, fly round between the reels and the core, and out past the lever.
+2. **It Was Flat Calm When We Left**: Go along between the sails, inside a round one, under a boom and round a buoy.
+3. **Then Three at Once**: Go in at the platform at the back, up the stairs and out through the front window on the top deck.
+4. Frame rate in each with the plants grown.
+
+## 🔴 With a C, All out of Step but Gerald, and Always the Other One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A proposal in the sky, a marching band and whack-a-mole". Never run in Unity. Toy Box, Cell Selector.
+
+1. **With a C**: Follow the writing round, through the loops of the letters, and read it from the core.
+2. **All out of Step but Gerald**: Go along between the ranks, under the flags, and find him.
+3. **Always the Other One**: Drop through an empty hole and come up by another one.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Making Another One, It Was Only Toast, and Still Going (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A robot assembly line, a fire and three ski jumps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Making Another One**: Follow the belt from the bare plate to the finished arm, then look at the core.
+2. **It Was Only Toast**: Go in at a top window, down past the landings and out of the front door, then find the toaster.
+3. **Still Going**: Go down a run behind the jumper, off the end, and keep level for as long as you can.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Rest Is Done with Sticks, It Says No Bumping, and Shoes Off, and One at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shadow puppets, dodgems and a bouncy castle". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Rest Is Done with Sticks**: Fly between a puppet and its shadow.
+2. **It Says No Bumping**: Drive in between the posts, weave through the poles, and find the man walking across to sort it out.
+3. **Shoes Off, and One at a Time**: Drop down the middle of a tower, go out through an arch and take the slide.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Smallest One Goes Last, Who Took One from the Bottom, and Thirty Pairs of Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Human towers, champagne towers and a paper dragon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Smallest One Goes Last**: Fly up a tower from the crowd to the raised hand, then find the one that is falling.
+2. **Who Took One from the Bottom**: Fly between the stems under a floor of glasses, then go and look at the one with the gap.
+3. **Thirty Pairs of Feet**: Fly in at the mouth over the tongue and come out at the tail.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do What the Buzzard Does, How Is the Weather Up There, and Noses Pinched, and Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hang gliders, stilt walkers and swimmers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do What the Buzzard Does**: Join a wheel at the bottom and climb round it from wing to wing to the buzzard.
+2. **How Is the Weather Up There**: Fly between a pair of striped trousers, then up inside the skirt, which is only hoops.
+3. **Noses Pinched, and Smile**: Follow a leap from one pool to another, then hang above the star and look straight down.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Left a Bit, Left a Bit, There Went the Champion, and Four Backs and One Voice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A paper donkey, sumo and a boat race". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Left a Bit, Left a Bit**: Come up the stream of sweets, go in by the hole and fly round between the sweets and the paper.
+2. **There Went the Champion**: Fly in under a roof between two tassels, pass between the wrestlers, then go out through the flying cushions.
+3. **Four Backs and One Voice**: Skim up a lane beside a boat, go under a bridge, then look down on the race from the middle.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Back by Tuesday, Wish You Were Here, and Turn, and Keep Turning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A moon base, postage stamps and glassblowers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back by Tuesday**: Slip into the biggest dome between the ribs, go round the trees, then fly out toward home.
+2. **Wish You Were Here**: Fly in front of the ship stamp, read the price and the postmark (neither should be mirrored), then go round behind it.
+3. **Turn, and Keep Turning**: Go in at the open end of the big bottle and turn round inside, then look into a furnace mouth.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Got the Postman, Blow on It and And Smile (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Garden sprinklers, paper pinwheels and ribbon gymnasts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Got the Postman**: chase one jet round its spiral until it breaks up and lands, then dash through between two others. Is it easy to see where the water is going?
+2. **Blow on It**: fly at a wheel from the front, slip into the fold of one sail and come out behind. Do they look as if they are turning?
+3. **And Smile**: go down the inside of a spiral to the hand that is making it. Can you tell what each gymnast is doing from the outside?
+4. Frame rate in each with the plants grown.
+
+## 🔴 On Your Guard, I Was Reading That and Everybody Hide (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fencing bouts, coloured glass lamps and a surprise party". Never run in Unity. Toy Box, Cell Selector.
+
+1. **On Your Guard**: fly down a strip between the two points, then in through the mesh of the great mask. Can you tell who is lunging and who is parrying?
+2. **I Was Reading That**: fly up inside a shade, once round the bulb, and look out through the pattern. Does the pattern read from outside as well?
+3. **Everybody Hide**: pick a streamer and fly down the inside of its curl to the popper. Is the confetti fun to weave through, or in the way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Unpick It and Start Again, There Is Always One More Inside and That One Has Been Round Twice (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Embroidery hoops, nesting dolls and a sushi belt round the world". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Unpick It and Start Again**: fly up to the house until you can see single stitches, then follow the thread at the unfinished cat through the cloth. Can you still see the pictures from right across the cell?
+2. **There Is Always One More Inside**: fly in at the waist of the biggest doll, once round the one inside, and out under the hat. Is there room at full speed, and do the faces read as faces?
+3. **That One Has Been Round Twice**: ride just above the belt all the way round, then go through the middle of a giant roll. Can you tell the kinds of sushi apart as they pass?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Four Down, Five Letters, Both Clocks Are Right and Nobody Is Watching the Film (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A crossword to fly through, a wormhole and a drive-in cinema". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Four Down, Five Letters**: fly along a word reading it, then turn at a shared letter and read the next. Do the letters read the right way round from the front?
+2. **Both Clocks Are Right**: go in at one mouth, keep with the convoy through the throat, and come out at the other. Is the throat wide enough at full speed?
+3. **Nobody Is Watching the Film**: come in down a projector's beam to its screen, then weave back between the rows. Can you tell what each film is from the back row?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pizza, Not Chips, Expect Delays Until Spring and Pass It Down, Would You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ski slopes, endless roadworks and a salt works". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pizza, Not Chips**: ride a chairlift up, then follow the run down through the gates into the trees. Is it steep enough to feel like skiing?
+2. **Expect Delays Until Spring**: drive the open lane between the cones the whole way round, then drop into a hole beside the pipes. Can you get in and out of the hole?
+3. **Pass It Down, Would You**: fly down a row of cones, past a windmill's sails, and in among the crystals at the far end. Do the crystals look hollow as you pass?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Mostly It Is Pots, It Goes Off Every Hour and Somebody's Turned Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An archaeological dig, giant cuckoo clocks and a class's paper planes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mostly It Is Pots**: drop into each trench in turn, follow the steps to the floor and climb out along the ladder. Is there room to turn round at the bottom?
+2. **It Goes Off Every Hour**: fly the ring between the clocks and the core, then under a clock between its chains and its pendulum. Does each bird read as a bird?
+3. **Somebody's Turned Round**: get behind one plane and follow its line through its loop, then come in low over the desks. Can you follow one line without losing it?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nothing Taller Than Your Boot, Slurp and New Balls, Please (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A frozen tundra, a bowl of noodles and twelve tennis rallies". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Taller Than Your Boot**: join the herd and follow it all the way round, then look down into the split top of a hill. Do the reindeer read as reindeer from inside the herd?
+2. **Slurp**: fly up between the hanging strands to the chopsticks, then dive under the toppings and ride along a hank. Is there room between the noodles and the bowl?
+3. **New Balls, Please**: follow one ball over the net and down to the racket that is waiting for it. Can you tell which ball is really there?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Hold On to Your Hat, Ground Floor to Orbit and It's the Taking Part (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A wind tunnel, a lift to orbit and a sports day". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold On to Your Hat**: go in where the hoops thin out, fly with the smoke past the car and on through the next fan. Is there room between the fan's blades?
+2. **Ground Floor to Orbit**: climb one cable from the quay to the ring, then run the ring between the panels to the next stop. Does it feel like a long way up?
+3. **It's the Taking Part**: run a whole lap of the track under the bunting. Can you tell each race from the next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Eleventh for Take-Off, Can You Hear Me at the Back and Keep Your Arms Inside (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An airport, walls of loudspeakers and a ghost train". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eleventh for Take-Off**: come down the glide path of one runway behind the others, then find the circling stack underneath. Do the planes read as planes from far off?
+2. **Can You Hear Me at the Back**: fly down a tunnel of rings into the loudspeaker it comes from. Is there room to turn away at the end?
+3. **Keep Your Arms Inside**: follow the rails for a whole lap, through the skull and the webs. Can you always see where the track goes next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Did You Shut the Window, Mostly Gaps and Every Room Is the Middle One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A sandstorm, an asteroid belt and a four-dimensional solid". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Did You Shut the Window**: go along the foot of the wall, up over the top and down into the dim part behind. Does it read as one storm rather than as separate balls?
+2. **Mostly Gaps**: fly a whole lap down one of the lanes, then cut across through the rocks. Is there enough to pass close to?
+3. **Every Room Is the Middle One**: follow one coloured ring of rooms from door to door until it leaves through the wall. Can you tell which door comes next?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Cut Off Twice a Day, Not the One I Wanted and Somebody Left a Light On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Tidal islands, gumball machines and streetlamps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Cut Off Twice a Day**: follow a road from island to island, then climb the terraces. Do the channels read as water coming in?
+2. **Not the One I Wanted**: go in at the top of a globe where the lid is off, and out of the base by the slide. Is there room between the balls and the glass?
+3. **Somebody Left a Light On**: fly along the kerb from pool to pool, then straight up inside a cone to the lamp. Does the cone read as light?
+4. Frame rate in each with the plants grown.
+
+## 🔴 There Was Never Any Water, That One Was the Wind and No, After You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mirages, an archery field and revolving doors". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Was Never Any Water**: fly between a thing and its two pictures, then up through the slices. Can you tell which of the three is the real one?
+2. **That One Was the Wind**: fly beside one arrow from the bow to the target. Does the arc read as one arrow flying?
+3. **No, After You**: slip into a compartment, go round with whoever is in there and come out on the other side. Is there room between the wings?
+4. Frame rate in each with the plants grown.
+
+## 🔴 At the Bottom of the Deep End, Box, Box, Box and Sing the Missing One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Light on a pool floor, a racing circuit and an endless xylophone". Never run in Unity. Toy Box, Cell Selector.
+
+1. **At the Bottom of the Deep End**: swim up a shaft from the bright net to the wave that made it. Does the net on the floor read as light?
+2. **Box, Box, Box**: join in behind the leader and stay between the kerbs for a whole lap, over and under the bridges. Do the cars read as racing cars from behind?
+3. **Sing the Missing One**: fly between the rows with the pipes on both sides, then along the bars from the lowest note to the highest. Can you find the bar that is missing?
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Was a Lake Once, Stand Well Clear and Mum, Watch This (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A dried-up lake, lightning towers and trampolines". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Lake Once**: drop off a slab into a crack and follow the cracks until you find the pool. Is there room to turn where the cracks meet?
+2. **Stand Well Clear**: fly between two towers under the arc that joins them, then into the cage by its open door. Does the lightning read as lightning when it stands still?
+3. **Mum, Watch This**: fly up beside a jumper, over the top and down again to the bed. Can you see that it is one person and not six?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Something Just Went Through, Give or Take a Feather and Sorry We Missed You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A cloud chamber, balances and conveyor belts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Something Just Went Through**: pick one curl and follow it inward until it runs out, then trace another back to its burst. Can you keep hold of one curl among the rest?
+2. **Give or Take a Feather**: weave between the chains of a balance, fly under a pan, and find the two balances that are level. Can you guess the tilt from the loads?
+3. **Sorry We Missed You**: ride above a belt through its gates, duck under the belts that cross it, then corkscrew down a chute. Is there room between the belts where they cross?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Brightening Up from the West, Round the Rim and It Said Nine Miles at the Last One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A weather map, basketball and crossroads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Brightening Up from the West**: follow one line of pressure all the way round, then ride a wind arrow down into a low. Can you tell a high from a low by its shape?
+2. **Round the Rim**: follow a shot up and over, drop through the ring and out of the bottom of the net. Is there room to go through the net?
+3. **It Said Nine Miles at the Last One**: pick an arm, follow the lane of its colour and see whether you arrive. Can you find the one arm that points the wrong way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Moves When You Do, They Will Settle Down and Oh, Was That Yours (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sliding screens, metronomes and croquet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Moves When You Do**: fly slowly past a screen and watch the bands, then go through the hole in its middle and down a tunnel. Do the bands slide as you move, and is it comfortable to look at?
+2. **They Will Settle Down**: fly from the end where the arms disagree to the end where they agree, then follow a ribbon the same way. Can you see the change without being told?
+3. **Oh, Was That Yours**: start at one peg and follow a track through every hoop in order to the other peg. Is the next hoop always easy to find?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Back to the First One, Upstairs Only and Nobody Remembers Why (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Spinning plates, a drowned town and six climbed mountains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back to the First One**: slide between the poles under the plates, then come up past a leaning rim. Can you tell the slow plates from the fast ones?
+2. **Upstairs Only**: dive through a gap in the waves, fly a street at door height, and come up beside a steeple. Does it feel like two places, above and below?
+3. **Nobody Remembers Why**: follow one rope from the ice to the top, through the cloud, then along the flags to the next summit. Can you follow the rope all the way?
+4. Frame rate in each with the plants grown.
+
+## 🔴 We Are Here Now, Eyes on the Board and Until About Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A seaside pier, paper darts and snowmen". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Are Here Now**: fly under the boards between the legs for a whole lap, then along the top and through the halls. Is there room under the boards?
+2. **Eyes on the Board**: chase one dotted line through its loops to its dart. Can you follow one line where several cross?
+3. **Until About Thursday**: dodge along a stream of snowballs from one snowman to the other, then go in and out of the snow house. Can you find its door?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Twenty Years, Give or Take, The Easiest Way Past and Just a Bit More Off the Left (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pyramids, a wind drawn in ribbons and clipped hedges". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Twenty Years, Give or Take**: go in at a doorway and circle the room inside. Is there room to turn, and can you find the way out?
+2. **The Easiest Way Past**: ride one ribbon past all five shapes and through both fans. Do the curls behind the post read as curls?
+3. **Just a Bit More Off the Left**: wind down a corkscrew, then jump through the big ring. Do the peacock and the rabbit read from far off?
+4. Frame rate in each with the plants grown.
+
+## 🔴 And Another One Inside, Good Drying Day and Far Too Many Beans (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Painted dolls, washing lines and a vegetable patch". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And Another One Inside**: drop down through both hollow heads to the small doll in the middle. Is the way in obvious from outside?
+2. **Good Drying Day**: fly along a line close to the pegs, then through a gap between two sheets. Do the clothes read as clothes at speed?
+3. **Far Too Many Beans**: go up inside a wigwam and out near the top. Is there room between the poles to get out?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Lean and Hold It, Hold the Line, Please and Nobody Since Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ice skates, a telephone exchange and a ghost town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lean and Hold It**: go in at one end of a jump's ribbons and out at the other. Can you see which skate cut which figure?
+2. **Hold the Line, Please**: ride one cord from plug to plug. Can you keep track of it where others cross?
+3. **Nobody Since Thursday**: go in at a door and out through the roof. Is there room to turn inside a shop?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Every Last Ray, No Running by the Pool and Drop One, Start Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A caged star, a water park and a piece of knitting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Last Ray**: slip between the rings where they cross, then fly out through a gap in the shell. Do the rings read as rings from the star's surface?
+2. **No Running by the Pool**: take a chute from the top deck to the splash. Can you stay inside it on the bends?
+3. **Drop One, Start Again**: weave in and out along one row, then go up the ladder. Is the ladder easy to find?
+4. Frame rate in each with the plants grown.
+
+## 🔴 An Island in a Lake on an Island, Two Stones in a Pond and Even the Cheap Seats (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Drowned volcanoes, crossing ripples and stone theatres". Never run in Unity. Toy Box, Cell Selector.
+
+1. **An Island in a Lake on an Island**: go in at the gap, once round the island, and down into the pool. Is there room to turn inside the cliffs?
+2. **Two Stones in a Pond**: follow a still lane from the splash to the rim. Do the still lanes stand out from the crests at speed?
+3. **Even the Cheap Seats**: come in through an arch at the back, down over the rows and across the stage. Are the players easy to see?
+4. Frame rate in each with the plants grown.
+
+## 🔴 All Together in a Minute and Before It Goes Cold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A minute of pendulums and a giant's breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **All Together in a Minute**: fly along one row while it is a wave and one while it is two lines. Do the strings leave a clear way through?
+2. **Before It Goes Cold**: fly up through the falling hoops. Can every vessel get through one, and is each thing on the table easy to name?
+3. Frame rate in each with the plants grown.
+
+## 🔴 Never the Same Floor Twice, Asleep on Its String and It Takes a Week to Start (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A floor that never repeats, giant yo-yos and a refinery". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never the Same Floor Twice**: skim one floor from the rim to the middle and go through the rose. Can you tell the two tiles apart at speed?
+2. **Asleep on Its String**: follow a string down from a finger and go through the gap between the two halves. Is the gap wide enough for every vessel?
+3. **It Takes a Week to Start**: go from the furnace up round the tall column and down between the tanks. Does any pipe catch you out?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Slightly Sour Rain, Thirteen and No More and Any Breath at All (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Stone towers, thirteen solids and wind chimes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Slightly Sour Rain**: follow the river once round between the towers, then fly through the round hole in the widest one. Is there always a clear way on?
+2. **Thirteen and No More**: go in by one door, round the solid in the middle, and out by a door of another shape. Are the doors wide enough at speed?
+3. **Any Breath at All**: go down the inside of one set, round the striker, and out past the sail. Is the space between the tubes comfortable?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Learning the Ropes, Slow Enough to Bend and Seven in the Air (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eight knots, folded mountains and six jugglers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Learning the Ropes**: follow the rope through one knot from end to end. Can you keep your place in it?
+2. **Slow Enough to Bend**: fly a canyon at half height and compare the two walls. Do the layers read as folds at speed?
+3. **Seven in the Air**: go up through the seven-ball fountain and down over the hands. Do the arcs help you see what is moving where?
+4. Frame rate in each with the plants grown.
+
+## 🔴 What the Ice Left, Two Minutes of Night and Hold the Front Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fjords, a total eclipse and the newspaper presses". Never run in Unity. Toy Box, Cell Selector.
+
+1. **What the Ice Left**: fly down the middle of a fjord at low height, then climb out over the snow. Is there room to turn in the narrow parts?
+2. **Two Minutes of Night**: fly into a helmet along its loops, as through a tunnel, and out up its point. Does it read as an eclipse from the wall?
+3. **Hold the Front Page**: follow a sheet up from its reel and over the top. Can you see which way the paper runs?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Under One and Over the Next and Still Wet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Maypoles and painted pots". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Under One and Over the Next**: fly up from between the dancers, inside the ribbons, to the flowers. Is there room between two ribbons?
+2. **Still Wet**: dive into a pot at the lip, circle inside and climb out. Can the key pattern be read as you pass?
+3. Frame rate in each with the plants grown.
+
+## 🔴 Every Way It Went, Give or Take a Moon and Needs a Pencil (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A river delta, a model of the planets and seven cassettes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Way It Went**: fly down a high river, take a fork and drop to the one below. Is it clear which layer you are on?
+2. **Give or Take a Moon**: fly round a tower between the wheels, then along an arm to its planet. Does it read as one machine?
+3. **Needs a Pencil**: go in at a window, past a reel, and follow the tape to the next cassette. Is the way through the window wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 As Little As It Takes, Only From Here and A Good Year (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Soap films, impossible shapes and a vineyard". Never run in Unity. Toy Box, Cell Selector.
+
+1. **As Little As It Takes**: slide through the waist of one, then into a round room and out by another door. Do the films read as thin skins?
+2. **Only From Here**: fly through a ring looking at its shape, then on past it. Does the shape close, and does it come apart?
+3. **A Good Year**: fly along an arch between the leaves and the bunches. Is there enough room to turn?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Two or Three Neighbours, Nothing Touching and One Bump at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Towers grown by a rule, floating poles and toy blocks". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two or Three Neighbours**: follow one of the leaning stairs that the first tower lets go of. Does it read as something walking?
+2. **Nothing Touching**: fly into a ball of poles and out of the other side. Are the thin wires visible in time to avoid them?
+3. **One Bump at a Time**: go in at the castle gate and under the rainbow. Do the bumps still show at speed?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nine Tenths, Once More Round and Topping Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Icebergs, fairground wheels and a half-built town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nine Tenths**: dive through a gap in the pack ice and through the tunnel in a berg. Is it clear which side of the sea you are on?
+2. **Once More Round**: fly through the spokes of a wheel near the hub. Is there room, and do the cabins read as cabins?
+3. **Topping Out**: fly in one side of the steel and out of the other, then round a hanging load. Are the gaps between the floors wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Never Twice the Same, The Longest Day and Hold It Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Paths of chaos, standing stones and four dams". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never Twice the Same**: fly one road from end to end. Can you follow it where it crosses from one eye to the other?
+2. **The Longest Day**: weave through the doorways of the great ring. Are they wide enough at speed?
+3. **Hold It Back**: drop into a lake through the round spillway and find the church. Is there room to fly under the water?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Somewhere in Here, Lean Into It and Out of the Sun (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An atom's cloud, bobsleigh runs and biplanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somewhere in Here**: fly in through one petal and out by the point where they meet. Is the gap at the point wide enough?
+2. **Lean Into It**: ride inside a run from the tower to the bottom. Does the lean of the ice help you steer, and is the gutter wide enough?
+3. **Out of the Sun**: fly between the wings of one, then follow its smoke round a loop. Do the struts leave room?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Open All Night, Mind the Chimneys and From the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Neon signs, rooftops and sheet music". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Open All Night**: fly through the glass of the cocktail, then look down. Do the shapes on the street read as reflections of the signs?
+2. **Mind the Chimneys**: skim the ridges, then drop into a street. Is there room between the houses at speed?
+3. **From the Top**: fly along a stave between two of its lines. Are the notes easy to steer round?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Until Midnight, Forty-Three Quintillion and And So On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Carnival masks, puzzle cubes and shapes made of themselves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Until Midnight**: fly in by one eye of a mask and out by the other. Are the eyes wide enough at speed?
+2. **Forty-Three Quintillion**: fly through the gap of a half turned layer and in among the blocks of the burst cube. Do the plain and the four-tile stickers read as different sides?
+3. **And So On**: fly in at the lowest square of a tree and through the rings of a snowflake. Do the smallest pieces still read as shapes?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Lighter Than Air, Sun Coming Through and Twenty-Four a Second (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Airships, a storm with rainbows and a film". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lighter Than Air**: fly in at the nose of the bare airship and out through the tail, then through a hangar. Is there room past the gas bags?
+2. **Sun Coming Through**: fly under a rainbow, then along the top of it to its end. Do the bands read as a rainbow in every colour set?
+3. **Twenty-Four a Second**: fly beside the film at speed. Does the ball seem to bounce?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Going Up, Down the Plughole and Some Assembly Required (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A building site, whirlpools and a world in layers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Going Up**: fly in at the bottom of a tower and up through the open middle, then out along a crane's arm. Is there room between the beams?
+2. **Down the Plughole**: go in over the rim and ride a thread of water down to the grate. Can you pass a ship in the throat?
+3. **Some Assembly Required**: come in where the slabs are missing, then out along a crack between two of them. Do the layers read as layers?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Before the Tide, Blow Gently and Always Missing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sandcastles, soap bubbles and satellites". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Before the Tide**: fly into a bucket and out again, then round a keep. Does the surf read as a wave coming up the beach?
+2. **Blow Gently**: fly straight through the largest bubble, then in through a wand's hoop. Is there room between the bands?
+3. **Always Missing**: fly between a satellite's wings, then look down at the storm. Does the storm stand out from the sea?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pipework, The Stars with Names and Nobody Saw (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pipes, constellations and crop circles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pipework**: fly in at a broken place and ride the pipe round two bends. Is there room to turn inside?
+2. **The Stars with Names**: fly along the swan from beak to tail, then round the ring of moons. Can you tell the figures from the lines of the chart behind them?
+3. **Nobody Saw**: skim a figure along its outer ring, then climb the beam to the ship. Do the rings read from low down?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Where Stars Begin, Rush Hour and Once Upon a Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pillars of dust, motorways and pop-up books". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Where Stars Begin**: fly in from the wall down a pillar to its head, then to a new star. Do the pillars read as dust and not as brick?
+2. **Rush Hour**: fly along a road under the signs, then down the middle of a ramp. Is there room over the cars?
+3. **Once Upon a Page**: fly in between two layers of a scene and out at the side. Is the gap wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Dearer for It, A Winter of Breaths and Nine Holes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mended pots, a frozen lake and crazy golf". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dearer for It**: fly in through a missing sherd and out by the mouth. Do the gold seams read from far off?
+2. **A Winter of Breaths**: climb beside a stack, or through its rings, to a crack and follow it. Does it feel like being inside ice?
+3. **Nine Holes**: loop the loop, then go under a castle gate and between a mill's legs. Is there room in each?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Old Light, Playtime and Which Way the Wind Blows (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A burst star, a playground and a town of weathervanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Old Light**: fly out from the core through the net, between two fingers, to the blast front. Does it read as one explosion?
+2. **Playtime**: fly through a play tube and between the swings. Are the seats and chains easy to see in time?
+3. **Which Way the Wind Blows**: follow the wind through a windsock and past a vane. Do they all seem to agree on the wind?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Snakes and Ladders, Cable Cars and The Drop (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A board game, a cable car and a parachute drop". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Snakes and Ladders**: fly in at a snake's jaws and down to the tail. Is the tail wide enough to leave by?
+2. **Cable Cars**: fly through a cabin, then through a station along the cable. Is there room beside the cable?
+3. **The Drop**: dive through the crown of a canopy and out between the cords. Are the cords easy to see?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Opposites Attract, Drawing Wheels and Drop In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Magnets, drawing wheels and a skate park". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Opposites Attract**: follow a line from one magnet to another. Is there a way through the crowd of lines close to a pole?
+2. **Drawing Wheels**: ride one line from the pen for a few petals. Can it be followed at speed?
+3. **Drop In**: swing from wall to wall down the pipe, then shoot a tube. Does the largest vessel fit the tube?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Event Horizon, Strike! and Penitentes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A black hole, a strike and snow blades". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Event Horizon**: skim the disc right round, then rise through the halo and out along a jet. Is there room inside the jet?
+2. **Strike!**: follow a ball down a lane and fly through the pins in the air. Do they read as bowling pins?
+3. **Penitentes**: race down an aisle and through a window in one of the tallest blades. Is the window wide enough?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Peloton, Playing Fountains and Return to Sender (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A bicycle race, fountains and flying barrels". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Peloton**: fly along the road beside the pack, then through a wheel between the spokes. Can any vessel fit?
+2. **Playing Fountains**: go under the bell of water and back out, then run an arcade. Does the water read as water?
+3. **Return to Sender**: dive through a frame under the arm, then follow a barrel's path to the next engine. Is the path clear?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Eighty-Eight, Seven Gyroscopes and Rice Terraces (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A piano, some gyroscopes and rice terraces". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eighty-Eight**: skim the keys right round, then fly between the hammers and the strings. Is there room for the largest vessel?
+2. **Seven Gyroscopes**: go through all three rings of one and between the spokes. Do the rings read apart from the wheel?
+3. **Rice Terraces**: fly along one terrace between the rows of rice. Does the rice read as rice up close, and does it hold a vessel up?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Glasshouse, The Quarry and Lucky Seven (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A glasshouse, a quarry and some dice". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Glasshouse**: fly the whole walk, once round, without leaving. Do grown plants in the beds block it?
+2. **The Quarry**: go down the benches to a pit floor and under the hoisted block. Is there room between the hoist's legs?
+3. **Lucky Seven**: go in by a pip and out by another. Can the largest vessel fit the smallest die?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Big Top, The Long Line and The Break (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A circus, a power line and a break". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Big Top**: go in under the canvas, through the hoops, and out by the crown. Does the largest vessel fit the crown?
+2. **The Long Line**: follow the wires for five towers, passing under the arms of each. Do the wires read as wires from a tower away?
+3. **The Break**: fly through a ball from end to end, then down a pocket. Can you tell which way each ball is running?
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Night Market, Carry the One and Pass It On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A market, a sum and a knock". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Night Market**: fly a street low, under the lanterns. Is there room between the counters? Go inside a great lantern by a gap in its side.
+2. **Carry the One**: thread a rod of beads from top to bottom. Can the largest vessel fit, and do counted beads stand out from idle ones?
+3. **Pass It On**: fly through a row of balls from end to end. Can you tell which ball is swinging?
+4. Frame rate in each with the plants grown. The Night Market is the heaviest, at about 8,000 prisms.
+
+## 🔴 Mill Race, Under Lock and Key and Still Spinning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Water wheels, padlocks and tops". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mill Race**: ride a flume off its end and drop past the buckets, then fly between the spokes. Is there room by the axle?
+2. **Under Lock and Key**: fly a keyhole from front to back. Is it wide enough for the largest vessel?
+3. **Still Spinning**: go into a top by a gap in its side and out by another. Do the curls read as drawn by the points?
+4. Frame rate in each with the plants grown.
+
+## 🔴 Last Piece, Countdown, Down the Stairs and Fanfare (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A jigsaw, a launch, a toy and a band". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Last Piece**: go in by a gap and out by another. Can you tell which floating piece fits where?
+2. **Countdown**: climb the inside of a rocket, in by the open panels low on its side. Is it wide enough?
+3. **Down the Stairs**: fly a spring from one foot to the other. Does the turn at the top fit a vessel?
+4. **Fanfare**: fly down the rings into a bell and turn back out. Is there room?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Great Spans, The Array, The Ballroom and Undone (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Bridges, dishes, lights and a coat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Great Spans**: fly one road from tower to tower. Is there room under the cross beams at full speed?
+2. **The Array**: fly down the rings into a dish. Can a vessel turn out again between the feed and the bowl?
+3. **The Ballroom**: rise through the middle of a chandelier. Is the way up clear?
+4. **Undone**: go in by the open zip and round under the coat. Is it too dark in there to steer?
+5. Frame rate in each with the plants grown.
 
 ## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
 
@@ -33995,6 +35336,770 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Three forests, Mostly Room to Look Closer (2026-12-25, `claude/forest-cells-82`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bellpepper,tomato,romanesco}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mostly Room: in where the side has been cut, up between the ribs, round the core, and under the chandelier.
+- [ ] Strictly Speaking: in at any one of the five rooms, between the hanging seeds, and round the core.
+- [ ] Look Closer: in at the open side, down the streets between the spires, round the core, and out over the tallest.
+
+## 🔴 Three forests, Mind Your Head, Miss to Nothing Plain About It (2026-12-25, `claude/forest-cells-81`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{cannonballflower,beetroot,vanilla}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mind Your Head, Miss: in at the side, under the curl of the hood, through the fringe, and round the core.
+- [ ] It Gets on Everything: in along the slices, through any gap, round the core, and out by the leaves at the top.
+- [ ] Nothing Plain About It: in along the petals, down the trumpet, round the core, and out past the hanging beans.
+
+## 🔴 Three forests, Please Hang Up Your Hat to Ask for the Agouti (2026-12-25, `claude/forest-cells-80`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jadevine,radishrose,brazilnut}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Please Hang Up Your Hat: up from underneath, between the tiers of hooks, round the core, and out along the rope.
+- [ ] Somebody Is Having People Round: in over the red petals, down past the white ones, round the core, and out through the leaves underneath.
+- [ ] Ask for the Agouti: in at the gnawed door, between the nuts, round the core, and out again past the one who opened it.
+
+## 🔴 Three forests, It Was Not There Yesterday to It Will Not Look Up (2026-12-25, `claude/forest-cells-79`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{asparagus,kiwifruit,hellebore}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was Not There Yesterday: in where the big scales have parted, round the core, and up out of the very tip.
+- [ ] The Other Half Is Yours: in between the rays, over the ring of seeds, round the core, and out through the fur.
+- [ ] It Will Not Look Up: in low over the snow, up into the bowl, through the ring of little horns, and round the core.
+
+## 🔴 Three forests, It Leaves a Note to Not Allowed on the Train (2026-12-25, `claude/forest-cells-78`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spiderlily,ackee,durian}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Leaves a Note: in under the stamens, over the ribbons, round the core, and down the bare stalk to the new leaves.
+- [ ] Wait Until It Yawns: in between two of the red halves, over the cushions, round the core, and out past the ones still asleep.
+- [ ] Not Allowed on the Train: in at the open seam, between the pillows, round the core, and out through the spikes.
+
+## 🔴 Three forests, She Has Never Written Back to It Forgot to Put It Inside (2026-12-25, `claude/forest-cells-77`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{beeorchid,devilsclaw,cashew}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] She Has Never Written Back: in under the hood, over the collar, round the core, and down the furry side.
+- [ ] Mind Your Ankles: in between the horns, down through the split, round the core, and out at the back with the seeds.
+- [ ] It Forgot to Put It Inside: in where the parrot has been, round the core, out at the side, and all the way round the curl of the nut.
+
+## 🔴 Three forests, Counting to Twenty to The Wrong Way Across (2026-12-25, `claude/forest-cells-76`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flytrap,honeysuckle,starfruit}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Counting to Twenty: in between the teeth, past the six hairs, round the core, and out at the end of the hinge.
+- [ ] Mostly After Dark: in at any trumpet, over the lip that is let down, along the tube to the core, and out by another.
+- [ ] The Wrong Way Across: in at the face of the star, down one of its five valleys, round the core, and up from slice to slice.
+
+## 🔴 Three forests, It Depends on the Soil to He Was Told Any Flower Would Do (2026-12-25, `claude/forest-cells-75`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hydrangeas,cauliflower,edelweiss}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Depends on the Soil: in where the flowers have been cut, along the thin stalks, round the core, and out by the other colour.
+- [ ] It Has Been to College: in where the front has been cut away, up under the lumps, round the core, and out along a leaf.
+- [ ] He Was Told Any Flower Would Do: in along one of the points, over the small round heads, round the core, and out over the drop.
+
+## 🔴 Three forests, It Has Thought About You to Everybody Knows How This Ends (2026-12-25, `claude/forest-cells-74`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pansyface,dragonfruit,bananaskin}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Thought About You: in along the whiskers, over the lip, round the core, and out behind the eyebrows.
+- [ ] No Dragons Were Used: in over the cut edge, through the dots, round the core, and out between the flames.
+- [ ] Everybody Knows How This Ends: in under one of the arms, up the inside of it, round the core, and look for the shoe.
+
+## 🔴 Three forests, Nobody Will Sit Next to You to Three of Everything (2026-12-25, `claude/forest-cells-73`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{garlicbulb,chillipod,trillium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Will Sit Next to You: in through the torn paper, between two of the cloves, round the core, and up the neck.
+- [ ] It Said Mild: in at the slit, along the rows of seeds, round the core, and out over the thin end.
+- [ ] Three of Everything: in between two petals, down past the three pairs of stamens, round the core, and out under a leaf.
+
+## 🔴 Two forests, Not Ripe Until You Have Been Told Off and They Do Not Travel (2026-12-25, `claude/forest-cells-72`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gooseberry,mangosteen}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Not Ripe Until You Have Been Told Off: in between the veins, along a row of pips, round the core, and out by the hat.
+- [ ] They Do Not Travel: in under the lid, between two of the pieces, round the core, and out over the wall.
+
+## 🔴 Three forests, It Was Only Standing There to The Sermon Is Short (2026-12-25, `claude/forest-cells-71`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{nettlesting,puffball,jackpulpit}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was Only Standing There: in through the glass, round the core, up inside the needle as far as you can go, and out between the bars.
+- [ ] Seven Million Million: in through the split, down past the core into the brown dark, round it, and up with the smoke.
+- [ ] The Sermon Is Short: in under the roof, down inside the stripes, round the core, and out where the two edges do not quite meet.
+
+## 🔴 Three forests, Second Prize to It Did Not Come from the Sea (2026-12-25, `claude/forest-cells-70`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dahlia,heliconia,loofah}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Second Prize: in over the pointed tips, down row by row as the petals go, round the core, and look for the card on the moss.
+- [ ] It Has Been Called a Lobster: in over the edge of the biggest claw, along the water, round the core, out at the point, and up from claw to claw.
+- [ ] It Did Not Come from the Sea: in through the net where the skin has come away, along a corridor, round the core, and out at the open end with the seeds.
+
+## 🔴 Three forests, Nobody Is Flying This to It Knows Where the Water Is (2026-12-25, `claude/forest-cells-69`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{maplekey,lilyvalley,witchhazel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Is Flying This: in at the front where the two seeds meet, round the core, out along one great wing by the ribs, and off the tip.
+- [ ] It Does Not Ring: up from the moss in under the bell, between the turned back points, round the core, and away up the stem from bell to bell.
+- [ ] It Knows Where the Water Is: in down the twist of any ribbon, round the core in the knot, and back out along another.
+
+## 🔴 Three forests, Overdue for a Haircut to The More You Pick (2026-12-25, `claude/forest-cells-68`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{clematis,strawberry,sweetpea}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Overdue for a Haircut: down the middle of the whorl, round the core with the feathers, and let them throw you out.
+- [ ] The Slug Was Right: in through the bite, round the core in the white part, up under the green collar, and out past the seeds.
+- [ ] The More You Pick: in between the two wings, round the core, over the little boat underneath, up the great sail behind it and off the top.
+
+## 🔴 Three forests, Went Off Quietly to The Alchemists Tried It (2026-12-25, `claude/forest-cells-67`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{allium,teasel,ladymantle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Went Off Quietly: in between the stars, down among the spokes, round the core, and out through the other side.
+- [ ] Do Not Pat: in between the spikes, through the side the goldfinches have opened, round the core, and up out of the top.
+- [ ] The Alchemists Tried It: in over the pleats, under the drop, round the core, and out along the bright beads on the edge.
+
+## 🔴 Three forests, Came In on the Tide to Not Until the Fire (2026-12-25, `claude/forest-cells-66`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{coconut,hibiscus,protea}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Came In on the Tide: in over the hairy edge, down the white, round the core, and up the green shoot.
+- [ ] Behind the Left Ear: in along the brush, between the yellow beads, down the dark throat, round the core, and out over one great petal.
+- [ ] Not Until the Fire: in over the silk points, down inside the crown, right round the core, and out between two spears of it.
+
+## 🔴 Three forests, All in One Piece to Slept in Its Clothes (2026-12-25, `claude/forest-cells-65`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{orangepeel,peanut,poppyflower}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] All in One Piece: down through the middle of the curl, round the bottom where the peel still holds, in where three pieces have gone, round the core, and out.
+- [ ] It Planted Itself: in where the shell has cracked, round the core, along through the narrow part to the other nut, and back.
+- [ ] Slept in Its Clothes: in over the silk, through the ring of dark stamens, round the core, and out where two petals do not quite meet.
+
+## 🔴 Three forests, All Facing the Same Way to One Sheet of Paper (2026-12-25, `claude/forest-cells-64`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{daffodil,strelitzia,arumlily}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] All Facing the Same Way: in past the frill, down the trumpet, round the core, and out between the six white petals.
+- [ ] Not Actually a Bird: along the beak, round the head, and up through the crest.
+- [ ] One Sheet of Paper: in over the low side, round the core as the sheet goes round, up the high back, and off the tip.
+
+## 🔴 Three forests, Weather Permitting to Keep Very Still (2026-12-25, `claude/forest-cells-63`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{mosscapsule,cyclamen,lilypad}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Weather Permitting: in between two teeth, round the core, down inside the jar, and out.
+- [ ] Wound Up: up between two petals, round the core, over the top, and down through the middle of a spring.
+- [ ] Keep Very Still: in over the rim, round the core, down through the notch, and back under the ribs looking up.
+
+## 🔴 Three forests, Far Too Early to Nobody Said They Went Together (2026-12-25, `claude/forest-cells-62`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{magnolia,cotton,spindle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Far Too Early: in over the open petals, round the core, up between the three tall ones, and away over the branch.
+- [ ] Not a Cloud: in between two soft ones, round the core, behind them past the sharp case, and out.
+- [ ] Nobody Said They Went Together: in under a lobe, past a seed, round the core, up into the roof, and out the other side.
+
+## 🔴 Three forests, One for the Basket to Do Not Lick (2026-12-25, `claude/forest-cells-61`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{raspberry,irisflower,monkshood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] One for the Basket: in at the open end, round the core, along the white lining, and out over the beads.
+- [ ] Follow the Yellow Carpet: in along a carpet, under the roof, round the core, up inside the three tall petals, and down another carpet.
+- [ ] Do Not Lick: in under the hood, round the core, up to the two hooks at the top, and out past the cheeks.
+
+## 🔴 Three forests, Just a Little on Top to Five Doves (2026-12-25, `claude/forest-cells-60`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{nutmeg,snapdragon,columbine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Just a Little on Top: in where it has split, along the inside of the skin, round the core between the laces, and out by the other half.
+- [ ] Say Ah: in over the soft yellow doorstep, round the core, back down the throat, and out quickly.
+- [ ] Five Doves: in between two wings, round the core, up one long neck, and out quietly.
+
+## 🔴 Three forests, An Acquired Taste to Smells Like December (2026-12-25, `claude/forest-cells-59`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rafflesia,bleedingheart,staranise}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] An Acquired Taste: in low over the five lobes, over the rim, round the core, and down among the spikes.
+- [ ] On Its Sleeve: in at the front, round the core, up under the two shoulders, and out at the bottom past the white drop.
+- [ ] Smells Like December: in along a boat, over the seed, round the core, and out along another.
+
+## 🔴 Three forests, Hats Off to Seen From Below (2026-12-25, `claude/forest-cells-58`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gumflower,rambutan,fuchsia}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hats Off: in under the lid, round the core, down inside the cup, and out between the threads.
+- [ ] Softer Than It Looks: in over the torn edge, round the core, down along the inside of the skin, and out through the hair.
+- [ ] Seen From Below: up from the moss between the threads, in under the skirt, round the core, and out by the wings.
+
+## 🔴 Three forests, Fine Until Thursday to Nobody Knows How They Decide (2026-12-25, `claude/forest-cells-57`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pinecone,cocoapod,beechmast}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Fine Until Thursday: in on the side where a squirrel has been at it, round the core, up behind the scales, and out at the tip.
+- [ ] Before It Was Chocolate: in over the edge of the husk, round the core between the beans, and down to the point at the bottom.
+- [ ] Nobody Knows How They Decide: in between two of the four doors, round the core, and out past the bristles.
+
+## 🔴 Three forests, Nobody Is Watching to He Took the Map (2026-12-25, `claude/forest-cells-56`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kettle,piggybank,helicopter}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Nobody Is Watching: in where the side has rusted through, round the core, up under the lifting lid, and along the spout.
+- [ ] Every Penny of It: in where the side has gone, round the core, under the slot in the back, and out again past the coins.
+- [ ] He Took the Map: in at the open door, round the core, up by the mast between the blades, and down the tail through the struts.
+
+## 🔴 Three forests, It Still Goes Off to Let Itself Out (2026-12-25, `claude/forest-cells-55`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{alarmclock,gumball,padlock}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Still Goes Off: in past the hands, round the core, out through the open back, and up between the bells.
+- [ ] One Each: in between the bands of the globe, round the core, and down out of the slide.
+- [ ] Let Itself Out: in at the keyhole, round the core, and out by the hole in the top where the bar has sprung.
+
+## 🔴 Three forests, It Has Only Gone Out to They Had Enough Drums (2026-12-25, `claude/forest-cells-54`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{diverhelmet,thimble,tambourine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Only Gone Out: in at the open front window, round the core, up past the little top window, and out along the air pipe.
+- [ ] Nearly Mended: in at the open end, round the core, out where the tip has worn through, then along the thread.
+- [ ] They Had Enough Drums: in through the hoop, round the core, along between the jingles, and out by the ribbons.
+
+## 🔴 Three forests, A Bit Further Away to Nobody Said When (2026-12-25, `claude/forest-cells-53`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{saxophone,rollerskate,cannon}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] A Bit Further Away: down the neck, in along the keys, round the bow at the bottom, and up out of the bell past the core.
+- [ ] The Other One Went On: in over the tongue, round the core, down to the toes, and out between the laces, or underneath by the wheels.
+- [ ] Nobody Said When: in at the muzzle past the core, down the barrel, and out at the touch hole.
+
+## 🔴 Three forests, Ready for About an Hour to Got It (2026-12-25, `claude/forest-cells-52`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{avocado,trafficlight,ballglove}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Ready for About an Hour: in over the edge where the spoon has been, round the stone, down behind it, and out at the narrow end.
+- [ ] Wait for the Green: in under the hood, round the core, up behind the red, and out by the open door at the back.
+- [ ] Got It: in over the thumb, through the webbing, round the core, and out between the fingers.
+
+## 🔴 Three forests, The Bit They Leave Out to It Had Two When I Left (2026-12-25, `claude/forest-cells-51`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{doughnut,tincan,unicycle}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Bit They Leave Out: in through the hole, round the core, and out where a bite has gone, over the crumbs.
+- [ ] After You: in under the lid, round the core, down among the juice, and out where the side has been trodden in.
+- [ ] It Had Two When I Left: in between the spokes, round the core, up the fork, and out over the saddle.
+
+## 🔴 Three forests, Extra Everything to Never Seen One Before (2026-12-25, `claude/forest-cells-50`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burger,suitcase,pineapple}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Extra Everything: in between the two halves, round the core, under the corner of the cheese, and out where the bite has been taken.
+- [ ] Did You Pack This Yourself: in over the clasps, round the core, up behind the pocket in the lid, and out by the handle.
+- [ ] Never Seen One Before: in where the slice has been cut, round the core, up inside to where the leaves begin, and out between two of the prickles.
+
+## 🔴 Three forests, Put That Back to The Evening Edition (2026-12-25, `claude/forest-cells-49`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{stoneidol,toaster,paperboat}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Put That Back: in under one elbow, round the core, up past the teeth, and out by the hole in the ear.
+- [ ] Nearly Done: in between the two slices, round the core, and out where a corner has been bitten off.
+- [ ] The Evening Edition: in over the bows, round the core, under the fold with the headline on it, and out along the crossword.
+
+## 🔴 Three forests, The Short Way Round to Highly Commended (2026-12-25, `claude/forest-cells-48`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{longship,dominoes,trophy}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Short Way Round: in over the shields, round the core, under the sail, and out along the neck of the dragon.
+- [ ] Nobody Breathe: in between the two turns of the track, round the core, and up along the line to where it has got to.
+- [ ] Highly Commended: in through the dent, up round the core, over the brim, and out through one of the handles.
+
+## 🔴 Three forests, Who Left That On to Back in Five Minutes (2026-12-25, `claude/forest-cells-47`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lightbulb,whistle,saucer}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Who Left That On: in through the broken pane, round the core, up between the two wires that hold it, and out by the neck.
+- [ ] Play On: in at the mouthpiece, along the slot, round the core, and out through the side.
+- [ ] Back in Five Minutes: up the ramp, round the core, out between the ribs of the dome, and once round the rim along the lights.
+
+## 🔴 Three forests, Hold This a Minute to Walking the Dog (2026-12-25, `claude/forest-cells-46`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{icecream,horseshoe,yoyo}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hold This a Minute: in where the bite has gone, up round the core, and out under the sauce between two of the runs.
+- [ ] The Right Way Up: in between the ends of the shoe, round the core, and out over the bottom half of the door.
+- [ ] Walking the Dog: in through the gap between the halves, round the core, and out through one of the stars.
+
+## 🔴 Three forests, Something for Every Occasion to It Was Like That Already (2026-12-25, `claude/forest-cells-45`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pocketknife,ringbox,catapult}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Something for Every Occasion: in between the saw and the big blade, round the core, through the ring on the corkscrew, and out under the scissors.
+- [ ] She Is Thinking About It: in between two of the claws, round the core, and down through the band.
+- [ ] It Was Like That Already: in over the pouch, round the core, along the rubber and out between the prongs.
+
+## 🔴 Three forests, Out to Make a Wish (2026-12-25, `claude/forest-cells-44`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shuttlecock,boiledegg,forestcake}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Out: down between two feathers, round the core, and out through the torn side of the cork.
+- [ ] Four Minutes Exactly: in over the broken edge, round the core, and out where the shell has been tapped too hard.
+- [ ] Make a Wish: in where the slice has gone, round the core, and up through the hole in the icing among the candles.
+
+## 🔴 Three forests, Somebody Ought to See to It to Nobody Asked (2026-12-25, `claude/forest-cells-43`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{drippingtap,spectacles,bagpipes}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Somebody Ought to See to It: down past the handle, round the core, and out of the bucket where a stave has gone.
+- [ ] Somebody You Nearly Know: in through the glass that has gone, round the core, and out under an ear.
+- [ ] Nobody Asked: in where the seam has gone, round the core, and up the big drone to the top.
+
+## 🔴 Three forests, In Case It Comes Back to No Fish in Here (2026-12-25, `claude/forest-cells-42`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{landlight,tinrobot,gnome}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] In Case It Comes Back: in through the empty bull's eye, round the core, and out over the rail.
+- [ ] Nearly Finished Looking: in by the little door, round the core, and out through the grille in the back.
+- [ ] No Fish in Here: round the core, under the rod and up the line, and out over the boots.
+
+## 🔴 Three forests, Surprise to Free Cheese (2026-12-25, `claude/forest-cells-41`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jackinbox,nutcracker,mousetrap}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Surprise: down inside the spring, round the core, out between two coils, and up to look it in the face.
+- [ ] Not a Nut: in over the bottom teeth, round the core, and out past the hinge of the jaw.
+- [ ] Free Cheese: in under the bar, round the core, over the spring, and out past the cheese.
+
+## 🔴 Three forests, Steady As She Goes to One More Seam (2026-12-25, `claude/forest-cells-40`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shipwheel,crystalball,sewingmachine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Steady As She Goes: in between two spokes, round the core, and out by the handle with the rope round it.
+- [ ] A Tall Dark Wood: in where the glass has gone, round the core among the tops of the little trees, and out between two claws.
+- [ ] One More Seam: under the arm, round the core, out past the needle, and along the stitches on the ground.
+
+## 🔴 Three forests, You Said You Would Come Back to Ten to Two (2026-12-25, `claude/forest-cells-39`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{teddy,birchigloo,wristwatch}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Said You Would Come Back: in between the paws, round the core against its chest, and up past the chin.
+- [ ] Mind Your Head: along the tunnel, round the core under the dome, and out where a block has slipped.
+- [ ] Ten to Two: in between the hands, round the core inside the strap, and out past the buckle.
+
+## 🔴 Three forests, X Marks the Spot to Do Not Disturb (2026-12-25, `claude/forest-cells-38`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rootchest,concertina,lionfoot}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] X Marks the Spot: in under the lid between two roots, round the core, and out where a plank has rotted.
+- [ ] One More for the Road: in through the fretwork at one end, round the core inside the pleats, and out by the other hand.
+- [ ] Do Not Disturb: down through the steam, round the core under the bubbles, and out at the plug hole.
+
+## 🔴 Three forests, Normal Service to Here Be Dragons (2026-12-25, `claude/forest-cells-37`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldtelly,stillbeeping,schoolglobe}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Normal Service: in through the screen, round the core among the valves, and out by the slots at the back.
+- [ ] Still Beeping: down the furrow from the broken trees, in at the split, round the core, then along the longest whisker.
+- [ ] Here Be Dragons: in through any ocean, round the core and out by another, then along the dragon.
+
+## 🔴 Three forests, No Obligation to Back by Dark (2026-12-25, `claude/forest-cells-36`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{woodenhorse,onewish,rucksack}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] No Obligation: up the ladder and in at the hatch, round the core past the ribs, out where the planks have sprung, then up the neck.
+- [ ] One Wish Left: in under the lid, once round the core, out by the spout, then up through the smoke.
+- [ ] Back by Dark: in under the flap, down round the core along the lining, and out where the seam has gone.
+
+## 🔴 Three forests, Hold the Line to Everyone Has a Go (2026-12-25, `claude/forest-cells-35`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{phonebox,birdie,swordstone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hold the Line: in through a window with nothing left in it, along the flex round the core, and out at any other.
+- [ ] Watch the Birdie: in at the lens, round the core down the pleats of the bellows, then out at the back under the cloth.
+- [ ] Everyone Has a Go: down the blade from the pommel, behind it over the lip of the stone, and round the core.
+
+## 🔴 Three forests, Just One Bite to Let Down Your Hair (2026-12-25, `claude/forest-cells-34`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{apple,cauldron,longbraid}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Just One Bite: in through the bite, past the marks of the teeth, round the core, then up the stalk to look back down.
+- [ ] Stir Until It Looks Back: in over the rim between the bubbles, round the core under the surface, out by the crack in the iron, then through the fire.
+- [ ] Let Down Your Hair: up the braid from the thorns and in over the sill, round the core past four windows, then down through the hole in the floor.
+
+## 🔴 Three forests, Mind the Oven to It Fits (2026-12-25, `claude/forest-cells-33`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gingerbread,redcloak,slipper}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mind the Oven: in at the door, round behind the core and out through the bite in the end wall, then over the roof and round the chimney.
+- [ ] Keep to the Path: in under the hood, round behind the core, down through the cloak and out by the hem, then between the trees.
+- [ ] It Fits: in over the heel, round the core and out where the toe has chipped, then under the arch and up the steps.
+
+## 🔴 Three forests, Finders Keepers to The Drummer Went Home (2026-12-25, `claude/forest-cells-32`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lostcrown,sundial,drum}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Finders Keepers: in between two of the arches, round under the velvet and up past the orb, then along the rim between the lilies.
+- [ ] Only the Sunny Hours: along the hour band beside its numbers, between the hoops, and out along the arrow over the hedges.
+- [ ] The Drummer Went Home: in where the skin has burst, round the core and out at the open end, then along the cords.
+
+## 🔴 Three forests, Once a Year to The Soft Landing (2026-12-25, `claude/forest-cells-31`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{templebell,pram,parachute}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Once a Year: in low beneath the rim, up round the core and out where the bronze has cracked, then along the log that strikes it.
+- [ ] The Perambulator: in over the quilt, round behind the core under the pleats, out by the missing board and through a wheel.
+- [ ] The Soft Landing: in between two cords, up round the core into the silk, and out by the vent or a torn panel.
+
+## 🔴 Four forests, The Snowman to Nine Reeds (2026-12-25, `claude/forest-cells-30`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{snowman,moongate,armchair,ninereeds}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Snowman: in where he has thawed, round the core and out by his shoulder, then up past the scarf.
+- [ ] The Moon Gate: round the core and through the gate, through a window on either side, then along the tiles.
+- [ ] Whose Chair It Was: over the arm, round behind the core, out where the stuffing comes through the back, then under among the springs.
+- [ ] Nine Reeds: up the longest pipe, down the shortest, then ride a ribbon of breath above them.
+
+## 🔴 Three forests, The Straw Hat to Home by Twelve (2026-12-25, `claude/forest-cells-29`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{strawhat,roundhole,coach}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Straw Hat: in low under the brim, up into the crown, round the core and out by the nibbled hole.
+- [ ] The Round Hole: in at the round front door, behind the core and out by the board that hangs loose.
+- [ ] Home by Twelve: in at the open door, round behind the core, out by the far window and down through a wheel.
+
+## 🔴 Four forests, The Lamp in the Wood to The Gown (2026-12-25, `claude/forest-cells-28`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lamppost,wheelbarrow,coveredwagon,ballgown}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Lamp in the Wood: in by the open pane, round the core and out by the chimney. The open pane does not block the way.
+- [ ] The Wheelbarrow: in past the wheel, up over the side through the daisies, round the core and out between the handles.
+- [ ] This Will Do: in at the back between the flaps, round the core, out over the driver's board and back through the spokes.
+- [ ] The Gown: in where the skirts part at the front, round inside, and out under the hem.
+
+## 🔴 Four forests, The Wishing Well to Root Over Rock (2026-12-25, `claude/forest-cells-27`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wishingwell,tyreswing,treetop,rootrock}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Wishing Well: in past the bucket, down round the core to the pennies, out by a gap in the stones and up through the roots.
+- [ ] The Tyre Swing: round the inside of the tyre from the open rim, then through the hole and out over the water.
+- [ ] The Treetop: in under the hood, down between the core and the quilt, and out by the foot.
+- [ ] Root Over Rock: between the roots, up the lean of the trunk and through the clouds of leaf.
+
+## 🔴 Three forests, The Moon in the Oak to The Sleigh (2026-12-25, `claude/forest-cells-26`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{moonoak,windchimes,sleigh}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Moon in the Oak: in by a crater, round the inside of the moon and out at a horn. No bough blocks a crater.
+- [ ] Wind Chimes: down one pipe, under the core, round the sail and up another. A vessel fits inside a pipe.
+- [ ] The Sleigh: over the side, round the core, out past the lantern, then along a runner to its curl.
+
+## 🔴 Four forests, The Helmet to The Picnic (2026-12-25, `claude/forest-cells-25`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{helmet,laststop,harp,picnic}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Helmet: in under the chin, round the core, and out by the eyes. The sword stands clear of the way.
+- [ ] The Last Stop: in by the smokebox door, down the boiler, out through the cab, then back between the driving wheels.
+- [ ] The Harp: between two strings, round the core, and up to the neck. No string crosses the core.
+- [ ] The Picnic: up over the rim beside the ants, in under the handle and round the core.
+
+## 🔴 Four forests, The Old Car to The Arbour (2026-12-25, `claude/forest-cells-24`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldcar,stavechurch,belltent,arbour}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Car: in by the open door, round the core, out through the windscreen, then underneath between the wheels.
+- [ ] The Stave House: in by the carved door between the posts, round the core, and out under the eaves.
+- [ ] Lights On: in between the flaps, round the lamp, and out along the ropes. No fir stands in the way of the door.
+- [ ] The Arbour: once round the walk under the grapes, then out between two posts into the court.
+
+## 🔴 Four forests, The Watering Can to The Gramophone (2026-12-25, `claude/forest-cells-23`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wateringcan,mitten,spinningwheel,gramophone}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Watering Can: in at the top under the handle, round the core, out by the hole in the back, and under the rain from the rose.
+- [ ] The Lost Mitten: up through the cuff, round the core, out along the thumb. The firs and stars of the knitting read from outside.
+- [ ] The Spinning Wheel: through the spokes one after another, along the cord to the bobbin, and up to the distaff.
+- [ ] The Gramophone: in past the petals, round the core in the throat, and down over the record.
+
+## 🔴 Four forests, The Scarecrow to The Windfall (2026-12-25, `claude/forest-cells-22`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{scarecrow,snowdrop,canoe,windfall}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Scarecrow: in between the lapels, down past the core, out under the hem. Then along a sleeve and out at the cuff.
+- [ ] The Snowdrop: up from the drift, in between two petals, and round the core inside the bell.
+- [ ] The Canoe: the length of it inside, under the thwarts, over the side, and back underneath among the lily stems.
+- [ ] The Windfall: in by the grub's road, round the rooms with the pips, out by the bite.
+
+## 🔴 Four forests, The Old Boot to The Hut That Walks (2026-12-25, `claude/forest-cells-21`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldboot,skep,earofcorn,walkinghut}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Boot: in by the hole in the toe, along under the laces, past the windows, out at the top through the hawthorn.
+- [ ] The Skep: in by the bees' door, up between the combs, out by the hole in the side.
+- [ ] The Ear of Corn: in by a pecked gap, round the core inside the cob, and out by another.
+- [ ] The Hut That Walks: in by the round window at the back, over the rafters, out by the door, and down between the legs.
+
+## 🔴 Seven forests, The Cello to Daughters (2026-12-25, `claude/forest-cells-20`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{cello,nestingdolls,longhollow,cuckoo,gift,opencage,daughters}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seven builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Cuckoo Clock: in by the middle of the dial, round behind the wheels, up between the bellows, out by the cuckoo's door.
+- [ ] The Gift: up the ladder through the hatch, round the core inside the horse, and out by a gap between the planks.
+- [ ] The Open Cage: in by the open door, round the swing, and out between two bars.
+- [ ] Daughters: in by the tall scar, up the hollow of the burnt trunk, over the edge and down between the young trees.
+- [ ] The Cello: in by a sound hole, past the post, out along the strings. The Long Hollow: once round, inside, from roots to break.
+
+## 🔴 Seven forests, The Grown Ship to Lantern Night (2026-12-25, `claude/forest-cells-19`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{grownship,maypole,tumbleweeds,greenman,walnut,belljars,lanternnight}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the seven builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Grown Ship: in between the ribs on the open side, along the hold under the core, and up past a mast.
+- [ ] The Green Man: in at the mouth, round behind the eyes, out through the back of the head.
+- [ ] The Walnut: in at the crack, round the street between shell and kernel, and through the split past the thin wall.
+- [ ] Bell Jars: into a jar by its open pane, and round the broken one. Lantern Night: up through a round lantern past the flame.
+- [ ] Maypole: in under the ribbons to the pole. Tumbleweeds: into one of those against the fence.
+
+## 🔴 Eight forests, The Gall Wood to The Herbarium (2026-12-25, `claude/forest-cells-18`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gallwood,seventeen,insidefig,milkweed,beaverworks,climbers,chollabones,herbarium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Beaver Works: along the lake to the lodge, in by a low door, and up into the dry room. Then over the dam.
+- [ ] Cholla Bones: the whole length of a fallen one, inside it. The Herbarium: from page to page through the four eaten holes.
+- [ ] Inside a Fig: out through the ring of scales. Seventeen Years: in by the split down the back of an empty suit.
+- [ ] The Climbers: under the leaves at the ants' height, then down along the road. Milkweed: into an open pod.
+- [ ] The Gall Wood: into an oak apple by its door.
+- [ ] In a voyage: The Climbers and Milkweed are over 11,000 prisms, so thinned there. Check that they still read.
+
+## 🔴 Fifteen forests, Monkey Puzzles to the Struck Oak, and eighteen repaired (2026-12-25, `claude/forest-cells-17`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeypuzzle,bottlegourds,reedbed,craneflowers,bladderworts,theflinch,cannonballs}.py`
+and `{morningglories,screwpines,forestkept,takeover,keys,snowghosts,jericho,struckoak}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Bottle Gourds: in by a round door and up into the neck. Bladderworts: past the whiskers into a sprung trap and out again.
+- [ ] The Reed Bed: once round the channel, and into a nest. Look for the odd egg.
+- [ ] What the Forest Kept: in through the torn tail, up the cabin past the trunk, and then find the other wing.
+- [ ] The Struck Oak: up the wound inside the trunk. Snow Ghosts: in under a hem to the tree. Roses of Jericho: into a closed fist.
+- [ ] Morning Glories: from the night side to the morning side, in at a star and out at a throat. The Takeover: from the clean side in.
+- [ ] Screw Pines: round a screw from legs to crown. Sycamore Keys: down one spiral track to its key.
+- [ ] The Flinch: from the shut side over the edge to the open side.
+- [ ] Monkey Puzzles: up a young tree tier by tier. Crane Flowers: down an open beak. Cannonball Trees: into a burst ball on the ground.
+- [ ] Repaired, and worth one look each: Acorn Granary (woodpeckers have wings), Mistletoe (berries), Under the Lilies (cross walls
+      under the pads), The Coppice (woven hurdles), Conkers (the pale patch), Teasels (ponds at the joints), Amber (wings in the resin),
+      Root and Ruin (roofs and steps), Hogweed (seeds on the cages), Wisteria Walk (petals on the road), Air Plants, Cloud Pruned, Cobra
+      Lilies, Espaliers, Drowned Cypress, Hedge Maze, Artichokes, Titan Arums.
+- [ ] In a voyage: The Flinch, Cannonball Trees, Morning Glories, The Takeover, Roses of Jericho. Over 11,000 prisms, so thinned there. Check that they still read.
+
+## 🔴 Eight forests, The Night Before to the Holloway (2026-12-24, `claude/forest-cells-16`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{baubles,pipevines,loveinamist,cabbages,strawberries,fritillaries,teasels,holloway}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Night Before: into a globe by its window, and into an opened parcel. Dutchman's Pipes: in at the heart, out at the back.
+- [ ] The Holloway: once round the lane at speed, and out by a field gate. Chequered Bells: up into a bell between its tongues.
+- [ ] The Cabbage Patch: between two leaves to the heart. Strawberry Bed: into an eaten berry.
+- [ ] Love in a Mist: through the threads and in between two ribs. Teasels: round the comb inside its crown.
+- [ ] In a voyage: The Night Before, Strawberry Bed. Over 11,000 prisms, so thinned there. Check that they still read.
 
 ## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
 

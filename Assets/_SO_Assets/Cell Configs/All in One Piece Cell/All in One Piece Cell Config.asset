@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All in One Piece Cell Config
+  m_EditorClassIdentifier:
+  CellName: All in One Piece
+  Description: The trick is not to look at it. You start at the button on the top and go round, and you keep talking, and you do not let anybody hurry you, and if you are lucky it all comes away in one long curl and somebody says well I never. After that you have an orange, which is nice as well. Fly down through the middle of the curl, round the bottom where the peel still holds, in where three pieces have gone, round the core, and out. One of them is on the moss. That one is yours.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bea35e80cc589f15d33541f056408d5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c6b370f4f78d1720fab5e52cbc92d29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 73564200
+    RestlessExitVolume: 73561000
+    FrenzyEnterVolume: 73610600
+    FrenzyExitVolume: 73601000

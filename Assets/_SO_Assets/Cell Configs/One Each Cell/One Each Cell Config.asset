@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Each Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Each
+  Description: It stood outside a shop, and the shop went, and the street went after it. There is still some left. Put in a penny and turn the handle, and something comes down the little slide, and it is never the colour you were hoping for. Fly in between the bands of the globe, round the core, which is the big one that everybody wants, and out down the slide. The squirrels have a penny between them. They have been taking it in turns.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d5859faea6c246a5f1a8bd7aa73e0ffe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ffd2457279bff31b78fa97a0c23c75b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 73210200
+    RestlessExitVolume: 73207000
+    FrenzyEnterVolume: 73257600
+    FrenzyExitVolume: 73248000
