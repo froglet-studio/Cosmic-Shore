@@ -40518,3 +40518,32 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
 10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
 11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?
+
+## 🔴 Twenty-four true stories (2026-12-26, `claude/small-worlds-38`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **Somebody Has Put Him on Stilts**: find the ant, then look at its legs. Can you tell that they are stilts?
+2. **They Gave Him a Little Hat**: find the hat. Does it read as a hat?
+3. **They Thought That He Was a Skier**: find his hat, then his axe.
+4. **It Went Through You as Well**: fly down between two strings of glass balls. Is there room?
+5. **He Said That It Was Girl Talk**: follow the crack along the top of the mountains.
+6. **Mind You Do Not Undo It**: follow one string down from the fat one. Can you see its knots?
+7. **She Said That She Could Tell**: count the cups. Do the two kinds read apart?
+8. **She Did Not Care for It at All**: find the ring. Is it clear that it is a hand?
+9. **He Dug Straight Through It**: fly down the ditch and count the towns.
+10. **He Never Told Anybody That It Was Wrong**: fly from tower to tower along one triangle.
+11. **It Has Not Heard the Bang Yet**: fly in at the one hole and out at the other.
+12. **He Went Up to Say That He Was Stopping**: find the man who is pedalling.
+13. **He Has Not Made Up His Mind**: find the bird, then the hand.
+14. **He Thought That It Was the Sky Clearing Up**: find the boat, then look up. Does the wave stand over it?
+15. **There Is a Post, and Nobody Has Glued It**: fly inside the violin and find the post.
+16. **It Had to Have Glasses**: fly in at the front of the telescope.
+17. **There Are Forty Thousand Letters in Its Tail**: find what is tied to its tail.
+18. **They Jump at the Same Time**: find the roll of paper with the holes in it.
+19. **You Have to Pull It Tight or I Cannot Hear**: follow the string from the one tin to the other.
+20. **He Sent His Brother-in-Law Up**: follow the mountain up. Does the quicksilver stand lower at the top?
+21. **Nobody Asked Them to the Dinner**: find the ladies among the wires.
+22. **They Did Their Teeth for a Joke**: find the numbers. Can you read any of them?
+23. **There Is Not One of Them Above That Line**: find the thin stripe, then compare what is under it and over it.
+24. **He Only Wanted Something to Write On**: find a page. Do the two lots of writing cross each other?
