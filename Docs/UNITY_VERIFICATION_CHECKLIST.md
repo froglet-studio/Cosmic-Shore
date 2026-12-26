@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Throw Its Face, That One Is Not Square and You Can Hear It from the Road (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Throw Its Face**: fly in through the teeth on one side and out on the other. Is there a gap you can see to aim for?
+2. **That One Is Not Square**: is it clear at once that the wombat is looking at the core?
+3. **You Can Hear It from the Road**: fly in at one trumpet and out of the other. Does the way through the round room work?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nothing to Hide, Nobody Knows What the Plates Are For and It Has Been There the Whole Time (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

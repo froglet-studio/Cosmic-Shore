@@ -15374,6 +15374,14 @@ And three that are easy to miss, or very hard to:
 
 They ask for a creature that can be seen through, for one that opens a row of plates when it is looked at, and for one that nobody sees until it moves.
 
+And three that are proud of one thing:
+
+- **It Can Throw Its Face**: a goblin shark with its jaws out in front of its head and shut round the core, and the rest of it still arriving.
+- **That One Is Not Square**: a wombat that has stacked up its cubes, and has come back to look at the round one.
+- **You Can Hear It from the Road**: a mole cricket under the burrow it sings in, two trumpets on one round room, with the core for the note.
+
+They ask for a creature that can send its jaws on ahead of it, for one that builds in squares and leaves a wall behind it, and for one that is as loud as the room it digs.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
