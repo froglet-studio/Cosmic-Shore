@@ -477,6 +477,10 @@ trigger is held (`StoatDipoleExecutor.StepAuthority`), so it opens the moment th
 Garrett, 2026-10-24: "make the vortex ring loose the flat effect and replace it with a cool warping effect like the
 black holes use but convey a more subtle toroid instead of a spherical singularity". The Pistol's vortex ring bends the
 light round its CORE CIRCLE: a subtle doughnut of bent light with a faint rim on the tube's edge, no shadow and no core.
+**Since world-look R4 (2026-12-14) the rim has no colour of its own** (the lens clause: "a lens is lit by what it bends,
+never tinted"): the edge sends on a share of the light behind it and of the world just outside it, mirrored across the
+edge, `pixel + share·(pixel + mirror)`, the mirror taken 2(3 − u)σ further out from the core; until then the rim was
+the ring's tint (0x9fe8ff) added on the edge.
 It is the black hole lens's plumbing with a different per-pixel step, in sibling files so the black hole's verified
 lens and its goldens stay untouched.
 
@@ -484,7 +488,7 @@ lens and its goldens stay untouched.
 is an exact ellipse on screen. Each pixel finds the nearest point q on it (Eberly's robust bisection), measures its
 distance in tube widths, u = d/σ, and pulls its sample toward the core by `σ·bend·P(u)`, `P(u) = u·e^(−u²/2)·(1 − (u/3)²)²`:
 the smooth well's profile laid along a curve, exactly zero from u = 3. σ is 0.6 of the tube's radius, so the faint rim
-(the ring's tint) sits on the tube's edge. A slow ripple runs across the tube on the ring's spin (the swirl), red is bent
+sits on the tube's edge. A slow ripple runs across the tube on the ring's spin (the swirl), red is bent
 a little more and blue a little less (the chromatic split). Seen nearly edge-on the doughnut's hole is narrower than the
 bend's reach and the nearest point flips across the major axis; the bend fades to zero on that medial axis so it never
 creases, and a ring seen exactly edge-on is the segment of its diameter, so it never vanishes. Opaque mass in front of
@@ -500,13 +504,13 @@ ellipse's. Nothing is inverted, so edge-on stays exact. The core's inverse depth
 which is within the near plane is not drawn; it fades as its nearest point closes on the plane.
 
 **The API** (`Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/VortexRingLens.cs`). Every frame a ring should bend
-light: `VortexRingLens.Set(key, centre, axis, radius, tube, strength01, tint, spin)` in world units, the key being the
+light: `VortexRingLens.Set(key, centre, axis, radius, tube, strength01, spin)` in world units, the key being the
 ring object itself; `Remove(key)` when it dies. A ring not Set for 2 frames is dropped. `LifeFade(age, remaining)` is
 the usual strength: it swells in over 0.25 s and fades out over the last 0.5 s. The first live ring holds the depth
 texture on through `BlackHoleLens.CameraSupport` (shared with the holes, counted), and the pass runs only while a ring
 lives; the nearest 8 a camera sees are drawn.
 
-**The knobs** are the material's: `Resources/VortexRingLens.mat` — bend 0.55, rim 0.07, chromatic split 0.12, swirl
+**The knobs** are the material's: `Resources/VortexRingLens.mat` — bend 0.55, rim 0.8 (0.07 of a tint until R4), chromatic split 0.12, swirl
 0.3, swirl rate 0.5 (radians of ripple per radian of spin). The pass never overrides them.
 
 **Proof.** `python3 Tools/Shaders/verify_vortex_ring_lens.py`: the nearest point against brute force over round,

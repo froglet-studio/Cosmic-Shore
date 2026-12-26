@@ -168,9 +168,9 @@ namespace CosmicShore.Tests
                 {
                     keys[i] = new object();
                     // farthest first, so the bank has to sort
-                    VortexRingLens.Set(keys[i], new Vector3(0f, 0f, 1000f - i * 60f), Vector3.forward, 22f, 3.5f, 1f, VortexRingLens.DefaultTint);
+                    VortexRingLens.Set(keys[i], new Vector3(0f, 0f, 1000f - i * 60f), Vector3.forward, 22f, 3.5f, 1f);
                 }
-                VortexRingLens.Set(keys[0], new Vector3(0f, 0f, 1000f), Vector3.forward, 22f, 3.5f, 1f, VortexRingLens.DefaultTint);
+                VortexRingLens.Set(keys[0], new Vector3(0f, 0f, 1000f), Vector3.forward, 22f, 3.5f, 1f);
                 Assert.AreEqual(12, VortexRingLens.Count, "a second Set with the same key moves the ring, it adds none");
 
                 var c = new Vector4[VortexRingLens.MaxRings];
@@ -186,7 +186,7 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(VortexRingLens.Remove(keys[11]));
                 Assert.IsFalse(VortexRingLens.Remove(keys[11]), "removing twice is a no-op");
                 Assert.IsFalse(VortexRingLens.Remove(new object()));
-                VortexRingLens.Set(keys[3], new Vector3(0f, 0f, 1000f - 3 * 60f), Vector3.forward, 22f, 3.5f, 0f, VortexRingLens.DefaultTint);
+                VortexRingLens.Set(keys[3], new Vector3(0f, 0f, 1000f - 3 * 60f), Vector3.forward, 22f, 3.5f, 0f);
                 for (int i = 0; i < 11; i++)
                     if (i != 3) VortexRingLens.Remove(keys[i]);
                 // control: a ring with no strength is live but draws nothing, so the pass (and its copy) is skipped
