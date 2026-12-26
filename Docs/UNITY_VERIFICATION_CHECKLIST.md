@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 From Down There It Is Just Walking, It Is Only Till the Next Lake, As if You Were Pushing a Cloud (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "From Down There It Is Just Walking, It Is Only Till the Next Lake, As if You Were Pushing a Cloud". Never run in Unity. Toy Box, Cell Selector.
+
+1. **From Down There It Is Just Walking**: Come over the top to see the ship, then drop down and fly through the players along the deck, past the ladder, and round underneath to the anchor and the five buses
+2. **It Is Only Till the Next Lake**: Start at the back of the line and follow the orange path over the hill beside the legs, then come down over the second lake
+3. **As if You Were Pushing a Cloud**: Fly low between the rows towards the sun, go up past the teacher, then turn round and look at all the faces
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**From Down There It Is Just Walking, It Is Only Till the Next Lake, As if You Were Pushing a Cloud** (2026-12-25), three cells:
+
+- **From Down There It Is Just Walking**: A field seen from above, with about two hundred people carrying trombones, tubas, drums and clarinets, standing where they make a picture of a ship. Orange players are the hull and mast, purple ones the cabin and funnel, blue ones the sea and the smoke, and they all have wide flat hats. There are two stands of people, a leader up a ladder, and round the back an anchor already marked out for the next picture
+- **It Is Only Till the Next Lake**: Eight long boats going over a hill upside down, each on the heads of twelve people, so that all you see is legs. There is a lake on each side with more boats in it, two tents, five fires with a kettle on, pine trees, and signs that point to the lake in both directions
+- **As if You Were Pushing a Cloud**: About a hundred and eighty people in a park at dawn, in rows, all in the same slow pose with one knee bent and both hands out, each with a long purple shadow. The teacher is up on the steps in front of a small pavilion, the sun is coming up behind her, and the town round the back is still asleep
+
 **They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four** (2026-12-25), three cells:
 
 - **They Put the Soap On This Morning**: A long soaped pole sticking out over a harbour with a flag on the very end, a man nearly there, and everybody who has already had a go swimming about underneath.
