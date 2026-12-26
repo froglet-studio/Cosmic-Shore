@@ -838,6 +838,10 @@ Each of these was wrong in the first picture and right after the change named.
   units with each row's plates sized to end exactly on it, was a maple at full confidence (`leafmould_figures.maple`). One big leaf beats two half-size ones.
 * **A cut fruit is its walls, not its filling.** The onion is four rings standing on edge with nothing between them, and both judges were sure. Fillings made of many small round things
   (mangosteen segments, cauliflower curds) turn to rubble: at this prism size a knob needs at least ten units across and room round it.
+* **Whole small trees and dry things are the best subjects yet.** A papaya, a bonsai, poppy heads, chanterelles, a wheat sheaf, a ponytail palm, porcini and an old stump were each named by
+  both judges at the first drawing, five of them at full confidence. They have one outline no other plant has, and open air round it. Flowers with broad petals (amaryllis, pansy) and spices
+  known by a small detail (clove, pistachio) failed in the same week.
+* **Draw what must stay whole first.** A stump's roots drawn after its bark lost their upper ends to it and floated free. Drawn first, the bark filled in round them.
 * **Broad petals laid in rows are a wall.** A pansy came out as a skull: this kit has one colour, so a flower known by its markings is not a subject.
 * **`lathe()` turns its staves over where the axis passes 30 degrees from level.** A stem that crosses that slope gets long crossed staves and stray prisms: keep each piece
   on one side of it.

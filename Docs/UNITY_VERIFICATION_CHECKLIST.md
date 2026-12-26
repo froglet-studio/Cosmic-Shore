@@ -4910,6 +4910,19 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Papaya, Bonsai, PoppyHead, Chanterelle, WheatSheaf, Ponytail, Porcini, Stump (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, but Papaya, Bonsai, Porcini and Stump look best standing on one.
+
+1. **Papaya**: about 1,300 prisms, 235 units tall. The crystal is in the front fruit, open at its back toward the trunk: can a vessel reach it?
+2. **Bonsai**: about 2,000 prisms, 240 units across, the heaviest of these. Does it hold frame rate when several stand together? The crystal hangs in the crook of the trunk.
+3. **PoppyHead**: about 900 prisms, 220 units tall, the crystal in the largest head, open at its back.
+4. **Chanterelle**: about 560 prisms, the crystal in the mouth of the largest trumpet, open above.
+5. **WheatSheaf**: about 1,200 prisms, 200 units tall. The crystal sits among the straws above the band: can a vessel push in, or does it need a wider gap?
+6. **Ponytail**: about 980 prisms, 220 units tall, the crystal beside the trunk behind a curtain of ribbons.
+7. **Porcini**: about 1,450 prisms, 200 units across. The crystal is inside the great cap, with a window at the back. Is the window easy to find?
+8. **Stump**: about 460 prisms, 240 units across, the crystal just above the middle of the rings: easy to take?
+
 ## 🔴 Blueberry, Coconut, StarAnise, RoseHip, Maple, Enoki, Onion (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground.
