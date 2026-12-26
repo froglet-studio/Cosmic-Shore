@@ -828,6 +828,14 @@ Each of these was wrong in the first picture and right after the change named.
   fruit needs an outline no wheel has: the lemon's pointed end, the fig's neck.
 * **Fruit is named by how it hangs.** Plain round globes were "tomatoes on the vine" at the first look because of the zigzag stem, the knuckles and the star on each; keep
   the star broad and flat on the shoulders, for thin curled points are insect legs. Leave rows out at the foot of a closed fruit that holds the crystal.
+* **The greengrocer's shelf reads best of all.** Radishes, garlic, pears, a sweet pepper, broccoli, apples, leek, hazelnuts, fennel, ginger and persimmons were each named at the first
+  drawing, most with full confidence. `bowl_figures.rind()` turns any outline into an even skin, with lobes and a door at the back for the crystal. Turn a groove toward the camera, or a
+  pepper is an apple.
+* **Even stalks in an even ring are tentacles.** Ten equal celery stalks with tufts at the tips were a soft coral and a stalked jellyfish. Uneven heights, tall ones inside
+  short ones, and side shoots below the tips made it celery at full confidence.
+* **A window belongs at the back and at the widest part.** Doors that ran down to the foot of a fruit were read as a bite or a fault from below.
+* **`lathe()` turns its staves over where the axis passes 30 degrees from level.** A stem that crosses that slope gets long crossed staves and stray prisms: keep each piece
+  on one side of it.
 * **Later prisms yield.** Draw a stalk before the fruit it carries, or the fruit's skin deletes the stalk and the fruit is out of reach.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.

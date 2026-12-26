@@ -4910,12 +4910,23 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
-## 🔴 Olive, Tomato (2026-12-26)
+## 🔴 Olive, Tomato, Radish, Garlic, Pear, BellPepper, Broccoli, Apple, Leek, Celery, Hazelnut, Fennel, GingerRoot, Persimmon (2026-12-26)
 
-Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Both are cut stems, so they also suit a cell with no floor.
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, so they also suit a cell with no floor. In most of them the crystal is inside a fruit or root with a window at the back.
 
 1. **Olive**: about 1,300 prisms, 260 units across, an arching sprig with the crystal in its greatest olive, which is open below. Can a vessel come up through the hole and take the crystal?
 2. **Tomato**: about 1,350 prisms, 240 units tall, six tomatoes on the vine with the crystal in the greatest, open below. Can a vessel take the crystal, and do the green stars still read in the Mass form?
+3. **Radish**: about 1,180 prisms, 257 units tall, five roots in a tied bunch. The crystal is in the front one, open at its back. Can a vessel find that way in?
+4. **Garlic**: about 800 prisms, 183 units across, the crystal inside the bulb, open at its back. Do the two loose cloves look held, or do they float?
+5. **Pear** and 6. **Apple**: about 1,020 and 1,130 prisms, 250 units across, three fruit on a bough, the crystal in the middle one, open at its back. Does the apple's opening look like a bite?
+7. **BellPepper**: about 740 prisms, 146 units across, the crystal inside, open at its back. Do the grooves between the lobes read in the Mass form?
+8. **Broccoli**: about 920 prisms, 160 units tall, the crystal among the arms under the crown. Can a vessel get in between the arms?
+9. **Leek**: about 410 prisms, 242 units tall, the crystal where the fan of leaves opens. Do the leaves read as folded straps, not tentacles?
+10. **Celery**: about 1,400 prisms, 229 units tall, the crystal between the stalks. Can a vessel drop in from above?
+11. **Hazelnut**: about 910 prisms, 238 units across, the crystal in the middle nut. Does the torn husk read apart from the nut?
+12. **Fennel**: about 870 prisms, 202 units tall, the crystal in the bulb. Do the fine fronds hold up at a distance?
+13. **GingerRoot**: about 950 prisms, 216 units across, the crystal in the middle knuckle. Both judges saw a toy dog second: does it look like one from any side?
+14. **Persimmon**: about 990 prisms, 220 units across, the crystal in the middle fruit. Do the four collar leaves read in the Mass form?
 
 ## 🔴 Fig, Hollyhock (2026-12-26)
 

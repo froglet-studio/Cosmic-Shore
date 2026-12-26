@@ -26,7 +26,7 @@ np = W.np
 def pepper():
     """A sweet pepper: four blunt lobes with deep grooves between, a sunk shoulder, and a thick bent stalk on a flat green cap; a smaller one behind."""
     f = Figure()
-    for c, ax, s in ((UP * 0.0, W.unit(UP + X * 0.06), 1.0), (X * 80.0 - UP * 14.0 - FACE * 26.0, W.unit(UP + X * 0.42 + FACE * 0.1), 0.74)):
+    for c, ax, s in ((UP * 0.0, W.unit(UP + X * 0.06), 1.0), (X * 68.0 - UP * 16.0 - FACE * 30.0, W.unit(UP + X * 0.42 + FACE * 0.1), 0.74)):
         line = [c + ax * 38.0 * s, c + ax * 52.0 * s, c + ax * 64.0 * s + X * 6.0 * s, c + ax * 74.0 * s + X * 18.0 * s]
         lathe(f, *bent(line, [6.0 * s, 4.8 * s, 4.8 * s, 6.4 * s], 7.5), 6, 2.4, "stalk", root=s == 1.0)
         u = W.unit(np.cross(ax, FACE))
@@ -35,10 +35,7 @@ def pepper():
             o = u * math.cos(i * TAU / 10) + v * math.sin(i * TAU / 10)
             bar(f, c + ax * 39.0 * s + o * 6.0 * s, c + ax * 42.0 * s + o * 18.0 * s, ax, 7.0 * s, 2.0, "cap")
         body = ((37.0, 12.0), (42.0, 26.0), (36.0, 39.0), (20.0, 44.0), (0.0, 43.0), (-20.0, 38.0), (-38.0, 31.0), (-48.0, 21.0), (-46.0, 9.0))
-        rind(f, c, ax, [(h * s, w * s) for h, w in body], 32 if s == 1.0 else 24, "skin", lobes=4, deep=0.30, door=-FACE if s == 1.0 else None)
-        if s == 1.0:          # the little one leans on the great one
-            for a, b in ((40.0, 48.0), (48.0, 56.0)):
-                bar(f, X * a - UP * 14.0 - FACE * a * 0.3, X * b - UP * 14.0 - FACE * b * 0.32, UP, 2.4, 2.0, "stalk")
+        rind(f, c, ax, [(h * s, w * s) for h, w in body], 32 if s == 1.0 else 24, "skin", lobes=4, deep=0.32, turn=0.62, door=-FACE if s == 1.0 else None)
     return f.finish(12.0, heart=ROOM)
 
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fruit from the bowl: an olive sprig and tomatoes on the vine (FigureFlora).
+"""From the kitchen table: an olive sprig, tomatoes on the vine, radishes, garlic and pears (FigureFlora).
 
     python3 Tools/Build/bowl_figures.py [species ...] [--elements]     # pictures, as fungi_figures.py makes them
 
-Neither needs ground. Written into the game by author_figure_flora_assets.py. The crystal is at the origin
+None of them needs ground. Written into the game by author_figure_flora_assets.py. The crystal is at the origin
 and +y is the way the plant grows.
 """
 from __future__ import annotations
@@ -94,24 +94,24 @@ def tomato():
     return f.finish(12.0, heart=ROOM)
 
 
-def rind(f, c, ax, shape, n, part, lobes=0, deep=0.0, door=None, row=8.6):
+def rind(f, c, ax, shape, n, part, lobes=0, deep=0.0, door=None, row=8.6, turn=0.0):
     """A fruit's skin from its outline: shape is (along the axis, out from it) from one end to the other, evened out along
-    the skin. With `lobes` it swells between that many grooves. Staves that face `door` are left out, so a vessel can
-    come in that way."""
+    the skin. With `lobes` it swells between that many grooves, the first at `turn`. Staves that face `door` are left out where the fruit
+    is widest, so a vessel can come in that way and nothing shows from below."""
     shape = np.array(shape, float)
     walk = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(shape, axis=0), axis=1))]
     even = np.linspace(0.0, walk[-1], max(2, round(walk[-1] / row)) + 1)
     H, R = np.interp(even, walk, shape[:, 0]), np.interp(even, walk, shape[:, 1])
     u = W.unit(FACE - ax * float(np.dot(FACE, ax)))
     v = np.cross(ax, u)
-    swell = lambda a: 1.0 - deep * (1.0 - abs(math.sin(lobes * a / 2.0))) ** 2 if lobes else 1.0
+    swell = lambda a: 1.0 - deep * (1.0 - abs(math.sin(lobes * (a - turn) / 2.0))) ** 2 if lobes else 1.0
     way = lambda a: u * math.cos(a) + v * math.sin(a)
     for k in range(len(H) - 1):
         for i in range(n):
             a = (i + 0.5) * TAU / n
             o = way(a)
             r = swell(a) * (R[k] + R[k + 1]) / 2
-            if door is not None and r > 9.0 and float(np.dot(o, door)) > 0.80:
+            if door is not None and r > 0.74 * max(R) and float(np.dot(o, door)) > 0.80:
                 continue
             p, q = (c + ax * H[j] + o * (R[j] * swell(a)) for j in (k, k + 1))
             slope = W.unit(np.cross(np.cross(q - p, o), q - p))
