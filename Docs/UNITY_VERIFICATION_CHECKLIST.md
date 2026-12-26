@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold On Till It Comes Back**: Fly out from the tree along the ropes, turn round the rider, and drop under the cliff's edge into the clouds.
+2. **They Have Put the Chain Across**: Fly low over the water at the chain and go through a link, then follow the boats over the hill.
+3. **The Walls Are Empty**: Go in by the door, look back at the wall with the sun in it, and leave through the hole.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw". Never run in Unity. Toy Box, Cell Selector.

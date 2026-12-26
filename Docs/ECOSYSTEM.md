@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty** (2026-12-25), three cells:
+
+- **Hold On Till It Comes Back**: a swing hung from a tree house on the very edge of a cliff, with somebody out over the clouds on it and a smoking mountain opposite
+- **They Have Put the Chain Across**: a harbour shut by one iron chain on logs between two towers, with forty men at the wheel, a ship run into it, and boats being pulled over the hill instead
+- **The Walls Are Empty**: a house in the desert with walls made of bottles, laid on their sides so that the sun comes through, and one bottle missing
+
 **Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw** (2026-12-25), three cells:
 
 - **Mind His Sword on the Wires**: Paper warriors as big as houses, lit up from inside, being pushed through the streets of a town at night with drums behind them and everybody hopping.
