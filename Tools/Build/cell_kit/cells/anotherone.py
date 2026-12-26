@@ -193,7 +193,7 @@ SHOTS = {
     "over": look(at(5.0, 300, 330)[0], at(5.75, 0, 150)[0], 92, at(5.3)[1]),
     "finished": look(W.unit(Y + X * 0.25) * 1000, W.unit(Y + X * 0.05) * 540, 72, Z),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Circuit", "cytoplasm": ("Dust", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Circuit", "cytoplasm": ("Midnight", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

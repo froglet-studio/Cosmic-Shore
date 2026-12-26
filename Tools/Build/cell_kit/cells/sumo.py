@@ -285,7 +285,7 @@ SHOTS = {
     "stamp": ringside(4, -30, -310, 190, 165),
     "above": ringside(5, -470, -330, 470, 200),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Veins", "cytoplasm": ("Salt", "streams"), "sky": "Barometer"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

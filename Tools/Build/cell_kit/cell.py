@@ -38,6 +38,7 @@ branches never conflict. `list` offers every waiting cell everywhere a cell can 
 from __future__ import annotations
 
 import contextlib
+import functools
 import glob
 import hashlib
 import importlib.util
@@ -189,6 +190,25 @@ def by_turn(w, least=60):
 def turn_note(w):
     parts = by_turn(w)
     return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
+
+
+STUNTED = 0.25                                # a plant that keeps less than this share of the prisms it has at full size
+
+
+def stunted(m):
+    """Plants sized so small that they stop at a prism or two. PhyllotacticFlora will not lay a prism within 1.5 u of another
+    (Claim), and that 1.5 does not shrink with the plant: once a step is shorter, the next one is always refused."""
+    out = []
+    for f in m.FLORA:
+        scale = f.get("scale", 1.0)
+        if scale >= 1 or L.figure_table(f["species"]):
+            continue
+        count = lambda at: len(L.plant(f["species"], f["element"], scale=at).pos)
+        n, whole = count(scale), count(1.0)
+        if n < STUNTED * whole:
+            enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) >= 0.5 * whole)
+            out.append(f"{f['species']} {f['element']} at scale {scale} stops at {n} prisms of {whole}: give it {enough} or more")
+    return out
 
 
 def problems(m, w, flora, fauna, Lad):
@@ -406,6 +426,9 @@ def run(m, check):
             print("  waiting to be listed (cell.py list)")
         else:
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
+        print("".join(f"  NOTE {b}\n" for b in stunted(m)), end="")       # cells from before this was known still pass
+    else:
+        bad += stunted(m)
     for b in bad:
         print("  FAIL " + b)
     print(crush_note(w) + turn_note(w), end="")
@@ -538,18 +561,31 @@ def atlas(keys):
     return 0
 
 
+@functools.lru_cache(maxsize=1)
+def trunk_base():
+    """Where this branch left bleeding-edge as last fetched."""
+    return subprocess.run(("git", "merge-base", "HEAD", "origin/bleeding-edge"), cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=1)
+def trunk_names():
+    """Every NAME line on bleeding-edge as last fetched, read once for a whole run: it takes git most of a second."""
+    return subprocess.run(("git", "grep", "-E", "^NAME = ", "origin/bleeding-edge", "--", "Tools/Build/cell_kit/cells"),
+                          cwd=REPO, capture_output=True, text=True).stdout.splitlines()
+
+
 def taken(m):
     """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
     def git(*args):
         return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
     path = f"{here}/{m.KEY}.py"
-    base = git("merge-base", "HEAD", trunk).strip()
+    base = trunk_base()
     theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
     ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
     if theirs and base and theirs != ours and not git("ls-tree", base, path):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
-    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+    for line in trunk_names():
         _ref, other, text = line.split(":", 2)
         name = text.split("=", 1)[1].strip()[1:-1]
         if other == path and name != m.NAME and not os.environ.get("CELL_RENAME"):

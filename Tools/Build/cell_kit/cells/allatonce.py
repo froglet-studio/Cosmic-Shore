@@ -12,6 +12,7 @@ KEY = "allatonce"
 SEED = 2702
 NAME = "Nobody Is in Charge and They All Do It at Once"
 DESCRIPTION = "On one river, on one side of it, the trees are full of small beetles with lamps in them. At dusk they flash as they like. Then each one that sees a flash a little before its own hurries up a little, and one that sees it a little after waits. That is the whole of the rule. In a quarter of an hour the bank is dark, and then the bank is light, and then it is dark, for a hundred yards, all together, and a man who saw it a hundred years ago wrote to say that it could not be so, and that it must have been his own eyelids."
+SUBJECT = "Fireflies in a tree flashing in step, synchronisation of coupled oscillators."
 ORIGIN = {
     "maker": "ten thousand beetles, each watching the next one",
     "today": "dark, and light, and dark",

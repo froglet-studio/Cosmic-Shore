@@ -173,7 +173,7 @@ SHOTS = {
     "corner": eye(_c + _n * 130 + _t * 40, _c + _n * 160 + _t * 700 - W.unit(_c) * 200, 92),
     "rim": eye(W.unit(_c) * 1330 + _t * 420, W.unit(_c) * 650, 74),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ammonites", "cytoplasm": ("Splinter", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Ammonites", "cytoplasm": ("Salt", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 1.6},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 1.7},

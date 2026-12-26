@@ -241,7 +241,7 @@ SHOTS = {
     "above": {"pos": P(-880, 640, -60).tolist(), "target": P(0, 0, 0).tolist(), "fov": 120},
     "low": {"pos": P(-330, -760, 720).tolist(), "target": P(0, -60, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Ripples", "cytoplasm": ("Tadpole", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Lilypads", "cytoplasm": ("Tadpole", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "Haircap", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

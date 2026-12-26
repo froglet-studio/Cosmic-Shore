@@ -242,7 +242,7 @@ SHOTS = {
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 - UP * 140, UP, 112),
     "chatter": eye(at(0.10, 1.0) * 640, at(0.0, 0.62) * 900, UP, 80),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Scales", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Scales", "cytoplasm": ("Cavern", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

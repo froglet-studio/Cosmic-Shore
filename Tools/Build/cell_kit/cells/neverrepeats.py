@@ -12,6 +12,7 @@ KEY = "neverrepeats"
 SEED = 2706
 NAME = "One Shape, and It Never Says the Same Thing Twice"
 DESCRIPTION = "People had looked for it for sixty years, one single tile that will cover a floor right out to the edge of everything and never fall into a pattern. Some thought there was no such thing. Then a retired man in Yorkshire, who cut shapes out of card because he liked to, wrote to somebody and said that this one was behaving oddly. It looks like a hat, or a shirt that has not been tucked in. A few of them have to be put down back to front, and those are the gold ones, and no gold one ever touches another. He has been asked since to do a bathroom."
+SUBJECT = "The hat, an aperiodic monotile, one tile that covers a floor and never repeats."
 ORIGIN = {
     "maker": "somebody cutting shapes out of card",
     "today": "still being laid",

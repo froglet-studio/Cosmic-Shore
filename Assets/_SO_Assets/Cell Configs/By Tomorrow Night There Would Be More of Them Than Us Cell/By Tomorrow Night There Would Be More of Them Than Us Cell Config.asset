@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: By Tomorrow Night There Would Be More of Them Than Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: By Tomorrow Night There Would Be More of Them Than Us
+  Description: It gets a bit longer. It has one long loop to copy out, and it begins on the next copy before it has done with this one, so that its granddaughter is already begun. Then it puts a belt on, round the middle, and pulls it in, and there are two. Neither of them is the old one. It takes twenty minutes. If there was enough to eat then by tomorrow night they would weigh as much as the world. There never is enough to eat. There is one scar on it, at the end, and if you count those you can tell who is older after all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6ebffb4920f0c39921c667bf015057b, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a086daed5d1c3ca0e1ef19cca954e00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ebf2449a9eea0e6c29bdf39f5c2cc1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 60656200
+    RestlessExitVolume: 60653000
+    FrenzyEnterVolume: 60703600
+    FrenzyExitVolume: 60694000

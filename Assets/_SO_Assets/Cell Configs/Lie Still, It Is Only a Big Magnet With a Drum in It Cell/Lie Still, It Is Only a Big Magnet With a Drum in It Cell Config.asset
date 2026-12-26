@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lie Still, It Is Only a Big Magnet With a Drum in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lie Still, It Is Only a Big Magnet With a Drum in It
+  Description: You are mostly water, and each bit of the water is a small spinning top, and as a rule they point wherever they like. Slide into the tube, and they all turn and stand in line. Then there is a knock, and they all fall over, and one by one they get up again, and the ones in fat get up quicker than the ones in water. Each of them hums while it does it. All that the machine does is knock and listen, knock and listen, one slice after another. That is what the noise is. Somebody will ask what music you would like, and you will not hear it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8fa368a794eb7da0b40b3d9fd65e2b11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cdabdd571ee1613bf663b2b7045433f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 70216200
+    RestlessExitVolume: 70213000
+    FrenzyEnterVolume: 70262600
+    FrenzyExitVolume: 70253000

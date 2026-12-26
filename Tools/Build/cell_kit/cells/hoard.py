@@ -269,7 +269,7 @@ SHOTS = {
     "crown": eye(W.unit(_w - 0.62 * W.tangent_pair(_w)[1]) * 700, _w * 940, -_w, 84),
     "mouth": eye(MOUTHS[1][0] * 1340 + W.tangent_pair(MOUTHS[1][0])[0] * 90, MOUTHS[1][0] * 600, None, 74),
 }
-PARTS = {"nucleus": "Druse", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "cytoplasm": ("Wreck", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "CaveFlower", "element": "Time", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
     {"species": "GlowThreads", "element": "Space", "count": 5, "cap": 7, "sites": W.WATER, "scale": 1.3},

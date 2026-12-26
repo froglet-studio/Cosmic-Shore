@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Good Morning, Good Morning, Good Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: Good Morning, Good Morning, Good Morning
+  Description: It is a very quick thing, an atom, about as fast as a bullet, and they would like to have a look at it. So they shine a light at it from the front, and one from the back, and from both sides, and from above and below. Each bit of light gives it a little push. If it goes to the left there is more light coming from the left, and it is like walking down a street where everybody knows you. You get slower. In the end it hardly moves. It is colder in there than it is anywhere between the stars. That is how you make the coldest thing there is, and you do it with a lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ee55bfa9c4c476764d1be9a083cb4f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14598a898720ce8f034456c24a27e35c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 50308200
+    RestlessExitVolume: 50305000
+    FrenzyEnterVolume: 50355600
+    FrenzyExitVolume: 50346000

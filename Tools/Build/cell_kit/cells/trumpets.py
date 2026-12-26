@@ -124,7 +124,7 @@ SHOTS = {
     "between": {"pos": (M0 * 640 + U0 * 260 + V0 * 130).tolist(), "target": (M0 * 760 - U0 * 60).tolist(), "fov": 82},
     "floor": {"pos": (M0 * 505 + V0 * 230).tolist(), "target": (M0 * 560 - V0 * 200 - U0 * 60).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Spore", "streams"), "sky": "Veil"}
 FLORA = [
     {"species": "Trumpet", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": BIG},
     {"species": "Trumpet", "element": "Space", "count": 4, "cap": 4, "sites": W.BASKET, "scale": AIRY},

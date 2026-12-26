@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Rather Be Earth Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Rather Be Earth Again
+  Description: It took a great fire to make it stop being earth, and it has been trying to get back ever since. All it wants is a drop of water. In the middle of the drop it gives itself away, a bit at a time, and there is a pit, and round the edge of the drop, where there is more air, somebody is taking what it gives. So there is a current, going round and round in a wet spot on a gate, and nobody is using it. It swells up and lifts the paint and lets in the next drop. All the reds in the desert are that. Mars is that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ae0551f5088c0815e24f22ee632be47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3d39ca8575cd32cd8827d699bb1efe3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 31458200
+    RestlessExitVolume: 31455000
+    FrenzyEnterVolume: 31504600
+    FrenzyExitVolume: 31495000

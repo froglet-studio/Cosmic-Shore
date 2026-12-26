@@ -237,7 +237,7 @@ SHOTS = {
     "hall": eye(W.unit(DOORS[0] + 0.15 * _u) * 610 - _r * 30, W.unit(DOORS[2] + 0.45 * DOORS[0]) * 800, W.unit(DOORS[0] + DOORS[2]), 92),
     "door": eye(W.unit(DOORS[2] - 0.75 * DOORS[4] * 0.6) * 620, DOORS[2] * 1080, upright(DOORS[2])[1], 88),
 }
-PARTS = {"nucleus": "Bud", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "cytoplasm": ("Sherd", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "GlowThreads", "element": "Charge", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.3},

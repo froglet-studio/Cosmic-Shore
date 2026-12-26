@@ -341,7 +341,7 @@ SHOTS = {
     "row": eye(at(0.0, SPOTS[1][0] - 0.85) * 800 + AXIS * -40, at(0.0, SPOTS[1][0] + 0.5) * 740 + AXIS * -420, AXIS, 98),
     "above": eye(at(1.12, H_ + 2.6) * 1000, AXIS * -200, AXIS, 100),
 }
-PARTS = {"nucleus": "Segments", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Segments", "cytoplasm": ("Acorn", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

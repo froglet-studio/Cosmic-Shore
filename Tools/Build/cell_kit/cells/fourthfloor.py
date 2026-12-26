@@ -137,7 +137,7 @@ SHOTS = {
     "leaves": eye([720, -160, -640], [-60, -470, 60], 100),
     "above": eye([-260, 1090, -260], [0, 420, 0], 104),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Webs", "cytoplasm": ("Drop", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Cone", "membrane": "Webs", "cytoplasm": ("Plankton", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Dinobryon", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 1.0},
     {"species": "Micrasterias", "element": "Charge", "count": 5, "cap": 7, "sites": W.WATER, "scale": 1.2},

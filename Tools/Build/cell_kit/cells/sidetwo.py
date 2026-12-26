@@ -218,7 +218,7 @@ SHOTS = {
     "arm": eye(at(ARM + 0.25, 640, 470), at(ARM + 0.62, 860, 170), 104),
     "under": eye(at(ARM - 1.2, 940, -560), at(ARM - 1.2, 100, 0), 106),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Strata", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meander", "membrane": "Strata", "cytoplasm": ("Dust", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

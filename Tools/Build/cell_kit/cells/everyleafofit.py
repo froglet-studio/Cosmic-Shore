@@ -12,6 +12,7 @@ KEY = "everyleafofit"
 SEED = 2703
 NAME = "Do Not Unroll It Whatever You Do"
 DESCRIPTION = "It was a library, and a mountain fell on it. What came out of the ground looked like lumps of charcoal, and people used some of them on the fire. They are books, rolled up, yards and yards long, and if you unroll one it is dust. So nobody unrolls it. They turn it round slowly in a very thin bright light, and look at it from every side at once, and then unroll it in a machine that is only thinking. It is black ink on black paper. The first word that anybody read off the inside of one was purple."
+SUBJECT = "A burnt papyrus scroll from Herculaneum, unrolled and read by X-ray without opening it."
 ORIGIN = {
     "maker": "a library that a mountain fell on",
     "today": "black ink on black paper, still rolled up",

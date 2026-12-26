@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Will Have Heard That in Austria Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Will Have Heard That in Austria
+  Description: It is one tree. It grew on the side of a very steep hill, so it had a bend at the bottom, and he said, I know what that is. And he hollowed it out with a spoon, and it took two winters. And there are no holes. There are no buttons. There is only you. And you have got to do your lips like a horse. And he has breathed in. He has been breathing in since the start of this sentence. And in a minute it will go all along, and round the back, and it takes a little while, you have got time to put your fingers in your ears, and it will come out here. And it will go over the first hill, and over the second hill, and a lady in Austria will say, that is Peter, he has got a new hat. And the cows know. They come down every time. Fly in at the big end, round the light, down the narrow part as far as you dare, and out with the note. It is a B flat. It is always a B flat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f501b550dbae56203427ddeae78b481a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ba2dd9a3701d6a2ae03969376c34d6b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 38600200
+    RestlessExitVolume: 38597000
+    FrenzyEnterVolume: 38646600
+    FrenzyExitVolume: 38637000

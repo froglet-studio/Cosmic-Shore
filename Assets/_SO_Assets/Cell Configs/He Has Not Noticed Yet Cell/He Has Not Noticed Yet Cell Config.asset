@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Noticed Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Noticed Yet
+  Description: There was a man at a desk in the patent office, and he looked out of the window and thought, if somebody fell off that roof then he would not feel his own weight. He said afterwards that it was the happiest thought of his life. It was not so happy for the one on the roof. So here is a lift, and the rope has gone. Inside it nothing has happened. His hat has come up off his head, and so have his keys, and there is an apple just hanging there where he let go of it. If he had no window then he could not tell. He would say that he was out in space, a long way from anything, and he would be right, for about four floors. Somebody has pressed the bell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a58206bd35859d38bd2c2be139b0d1bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 099c08ae78e57ff26909050e1b04557a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 34241200
+    RestlessExitVolume: 34238000
+    FrenzyEnterVolume: 34287600
+    FrenzyExitVolume: 34278000

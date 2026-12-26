@@ -182,7 +182,7 @@ SHOTS = {
     "watch": eye(X * 60 + Z * 640 + UP * 120, at(-0.50, 1.98) * 1060, UP, 84),
     "lamp": eye(Z * 940 + UP * 300, UP * 60, UP, 100),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Ash", "layers"), "sky": "Marbling"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Ash", "layers"), "sky": "Drifters"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
