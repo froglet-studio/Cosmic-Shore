@@ -824,6 +824,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A shell that is not round needs even staves.** Step along the LENGTH of the outline, not its angle, or the neck of a fig stretches past the 12-unit reach.
 * **A great flower with no gaps is a dish.** The hollyhock's first saucer was a satellite dish; five petals parted by a clear line, each with a round end, made it a
   flower. Leave a flower's width of bare stem between flowers up a spire.
+* **A disc with spokes is a wheel.** A slice of kiwi was drawn with solid seeds and then with dark slots for seeds; fresh judges saw a turbine or a pineapple ring. A cut
+  fruit needs an outline no wheel has: the lemon's pointed end, the fig's neck.
+* **Fruit is named by how it hangs.** Plain round globes were "tomatoes on the vine" at the first look because of the zigzag stem, the knuckles and the star on each; keep
+  the star broad and flat on the shoulders, for thin curled points are insect legs. Leave rows out at the foot of a closed fruit that holds the crystal.
+* **Later prisms yield.** Draw a stalk before the fruit it carries, or the fruit's skin deletes the stalk and the fruit is out of reach.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

@@ -5132,6 +5132,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 90c7a88369345dbd145bf23d04fed709, type: 2}
     - {fileID: 11400000, guid: b5eebe620416fd729d7c8c5f71a41e9d, type: 2}
     - {fileID: 11400000, guid: ec1fd445cd9215193868fe2960c4b420, type: 2}
+  - Name: Olive
+    ElementConfigs:
+    - {fileID: 11400000, guid: ad709ab336737024bed568ed8baeb664, type: 2}
+    - {fileID: 11400000, guid: f1678ab17cd350588adbb302eec6137a, type: 2}
+    - {fileID: 11400000, guid: ffe2110ffb9935d08fc9ef1fc3766a0b, type: 2}
+    - {fileID: 11400000, guid: 4715f9060572e50a17d9c6635414b3aa, type: 2}
+  - Name: Tomato
+    ElementConfigs:
+    - {fileID: 11400000, guid: af9c1060104aab0bdf6d1d3d520ff3f6, type: 2}
+    - {fileID: 11400000, guid: b7ed869b09f33a49ec45d34e9c3718b3, type: 2}
+    - {fileID: 11400000, guid: a9bbd770736c2503a0b2f63934a64a01, type: 2}
+    - {fileID: 11400000, guid: 29f28f12fd3d7d2b526b30f07b17efcf, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -6875,6 +6887,10 @@ MonoBehaviour:
     Description: "The flowers are on the inside. A wasp the size of a comma climbs in to see to them, loses her wings in the doorway, and stays. Each element is its own plant."
   - Species: Hollyhock
     Description: "Nobody plants it. It comes up in the crack between the wall and the pavement, two metres tall, and looks over the wall. Each element is its own plant."
+  - Species: Olive
+    Description: "Nobody has ever enjoyed one straight off the tree. Somebody tried again with salt, and we have been grateful for six thousand years. Each element is its own plant."
+  - Species: Tomato
+    Description: "Snap the stem and smell your fingers. That is the smell people think is the tomato. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

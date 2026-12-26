@@ -4910,6 +4910,13 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Olive, Tomato (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Both are cut stems, so they also suit a cell with no floor.
+
+1. **Olive**: about 1,300 prisms, 260 units across, an arching sprig with the crystal in its greatest olive, which is open below. Can a vessel come up through the hole and take the crystal?
+2. **Tomato**: about 1,350 prisms, 240 units tall, six tomatoes on the vine with the crystal in the greatest, open below. Can a vessel take the crystal, and do the green stars still read in the Mass form?
+
 ## 🔴 Fig, Hollyhock (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Hollyhock stands on the ground. Fig is a cut bough, so it also suits a cell with no floor.
