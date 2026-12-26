@@ -3884,6 +3884,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d5164cc80861e178c90af77bb5a2dbd0, type: 2}
     - {fileID: 11400000, guid: fa232c4b99920dc95168a560b1ba20f8, type: 2}
     - {fileID: 11400000, guid: 0178dd760a690029b9dc641a0dc22a3e, type: 2}
+  - Name: Cashew
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4a442f276cdbf6bf1c377f2d877909a7, type: 2}
+    - {fileID: 11400000, guid: 25ba77b8fa459d2597f306cf7ef59015, type: 2}
+    - {fileID: 11400000, guid: 56a0a01ab8143c168cf4c69732e2c3fd, type: 2}
+    - {fileID: 11400000, guid: f849cff53f8f0ba9ff48bbc20ce03ede, type: 2}
+  - Name: Nutmeg
+    ElementConfigs:
+    - {fileID: 11400000, guid: be2eae6aaaf13de3c2dff128eb14d4cd, type: 2}
+    - {fileID: 11400000, guid: d42e5a5780015f24a0e2b17fddbed842, type: 2}
+    - {fileID: 11400000, guid: a1d6c4ad713eb710ffb2c1cc5657892d, type: 2}
+    - {fileID: 11400000, guid: e62843a598c3b9af361379d48f7612a3, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5211,6 +5223,10 @@ MonoBehaviour:
     Description: "They say it screams when it is pulled up. This one has been pulled up. Each element is its own plant."
   - Species: Peanut
     Description: "It flowers in the light and then buries the result. Each element is its own plant."
+  - Species: Cashew
+    Description: "The nut was there first. The apple is what the stalk did afterwards. Each element is its own plant."
+  - Species: Nutmeg
+    Description: "Two spices, one fruit. An island was once swapped for another over it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

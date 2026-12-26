@@ -807,6 +807,11 @@ Each of these was wrong in the first picture and right after the change named.
   outer one turned up in a wave, touching end to end, is a broad leaf, and two of two then said mandrake.
 * **A net is diamonds on a widening ring.** Two bars down from every knot to the two knots below it, sixteen knots a row,
   the rows further apart as the skirt widens, and a hem that sags between knots. It holds in all four elements.
+* **Pick the plant with one impossible fact, and hang the drawing on it** (`Cashew`: the nut outside its apple; `Nutmeg`: a seed in
+  lace; both named by two of two, sure). A ball with leaves has no such fact: `kohlrabi` was read as a cycad, a kelp, a beet and a
+  radish over three drawings, and dropped.
+* **Long staves do not join.** A trunk in steps over 12 units is out of its own reach. Resample a bent stem to steps of 8 or 9
+  (`market_figures.bent`) before `lathe`.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
