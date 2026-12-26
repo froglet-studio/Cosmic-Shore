@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs** (2026-12-25), three cells:
+
+- **She Came in Two Hundred and Fourteen Boxes**: A giant copper lady half put together, with her head on the ground looking at the sky, one hand up inside a scaffold with a torch in it, and an iron ladder standing where the rest of her will go.
+- **They Are Not Really There for the Fish**: A shell of ice with a village of tiny huts on it, each one round a hole, with a stove, a chair and a man. Underneath it is dark green, with lines hanging down and a very old pike.
+- **The Boats Go By Upstairs**: Flat fields at the bottom of what used to be a sea, with a wall of earth all the way round, windmills along the top, and ships going past higher than the roofs.
+
 **They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree** (2026-12-25), three cells:
 
 - **They Are All Going the Other Way**: Thirty pools winding up round the core like a stair, with a waterfall from each one to the next and big fish jumping up every one of them, all the way to a dam with a lake behind it.

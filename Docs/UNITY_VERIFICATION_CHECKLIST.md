@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Came in Two Hundred and Fourteen Boxes**: Go up inside her robe beside the iron ladder and out at the top, then along the nose and round the scaffold to the torch.
+2. **They Are Not Really There for the Fish**: Come in over the roofs, drop down a hole past the string, and go along under the ice with the pike.
+3. **The Boats Go By Upstairs**: Fly low over the fields between the houses, go up the wall and between the mills, and you are on the sea.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree". Never run in Unity. Toy Box, Cell Selector.
