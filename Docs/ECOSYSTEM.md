@@ -15446,6 +15446,14 @@ And three with an odd habit each:
 
 They ask for a creature that can wait for years as a speck of dust, for one that can tie a knot in itself and slide out of it, and for one that hands its dinner along until somebody will take it.
 
+And three built on an unusual plan:
+
+- **Cut It in Half If You Like**: a flatworm that somebody cut up, five heads out from the core like a star, each with crossed eyes.
+- **It Does Not Go Out to Eat**: a tripod fish on its three stilts at the bottom of the sea, hands out, with the core underneath.
+- **Four Wings Seemed Like a Good Idea**: a microraptor coming down with feathers on its arms and its legs, and the core in the middle of them.
+
+They ask for a creature that can be made again from any piece of itself, for one that stands still on stilts and lets the sea bring things, and for one with a wing on every limb.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

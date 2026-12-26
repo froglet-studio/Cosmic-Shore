@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Cut It in Half If You Like, It Does Not Go Out to Eat and Four Wings Seemed Like a Good Idea (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Cut It in Half If You Like**: fly out along one head and in along the next. Do the crossed eyes read as faces?
+2. **It Does Not Go Out to Eat**: go round between the stilts and up past its hands. Is there room under the fish?
+3. **Four Wings Seemed Like a Good Idea**: do the arms and the legs read as four wings, and can you fly up between the legs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Waited Years for This Puddle, It Has Got Itself in a Knot About It and It Has Been Up and Down the Row Twice (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
