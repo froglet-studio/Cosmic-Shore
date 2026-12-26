@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four** (2026-12-25), three cells:
+
+- **They Put the Soap On This Morning**: A long soaped pole sticking out over a harbour with a flag on the very end, a man nearly there, and everybody who has already had a go swimming about underneath.
+- **Do Not Lean on the Bank**: A town in the wild west that is only fronts, held up with sticks round the back, with two cowboys, a camera on a crane and a horse that is eating the script.
+- **It Will Be Dry by Four**: Strips of cloth as long as a street spread out to dry along both banks of a river, and five of them held up in the wind by two people, one at each end.
+
 **It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand** (2026-12-25), three cells:
 
 - **It Does Not Like Umbrellas**: A wooden elephant as high as a house walking through a town with fifty people on its back, a staircase inside it, and water coming out of its trunk.

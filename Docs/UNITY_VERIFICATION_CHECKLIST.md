@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Put the Soap On This Morning, Do Not Lean on the Bank, It Will Be Dry by Four". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Put the Soap On This Morning**: Fly along the pole behind him, take the flag for yourself, then down among the swimmers and past the band on their boat.
+2. **Do Not Lean on the Bank**: Fly down the street between the two men, go through behind the fronts, and round to the mountain on wheels and the moon.
+3. **It Will Be Dry by Four**: Follow the river under the flying cloths, then between the ones that are hung up on poles.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand". Never run in Unity. Toy Box, Cell Selector.
