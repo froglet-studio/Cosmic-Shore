@@ -36,9 +36,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -194,6 +194,21 @@ ABOUT = {
     "Germs": "rods with tails, shivering",
     "Wheat": "ripe wheat in gusts",
     "Geckos": "geckos going up a wall",
+    "Bamboo": "clumps of jointed bamboo with sprays of leaves",
+    "Pines": "the edge of a pine wood, three trees deep",
+    "Owls": "owls on branches, putting their heads on one side",
+    "Snails": "snails and the roads they have made",
+    "Hares": "hares running, and one in three sitting up to look",
+    "Frogs": "frogs from above, sitting and jumping",
+    "Bicycles": "bicycles rocking to and fro",
+    "Suits": "hearts, clubs, diamonds and spades, turning over",
+    "Keys": "old keys hanging up, no two alike",
+    "Dinghies": "small boats leaning over on their own bit of water",
+    "Chromosomes": "chromosomes, doubled and banded",
+    "Neurons": "nerve cells reaching for one another",
+    "Bottles": "shelves of bottles and flasks",
+    "Moons": "the moon's whole month in rows",
+    "Spiders": "spiders let down on their threads",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -797,7 +812,8 @@ def wearers():
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
 QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes", "Herds", "Hands", "Starfish", "Slices", "Fishbones", "Beetles", "Autumn",
-         "Whales", "Puzzle", "Cutlery", "Planets", "Germs", "Wheat", "Geckos",
+         "Whales", "Puzzle", "Cutlery", "Planets", "Germs", "Wheat", "Geckos", "Bamboo", "Pines", "Owls", "Snails", "Hares", "Frogs", "Bicycles", "Suits",
+         "Keys", "Dinghies", "Chromosomes", "Neurons", "Bottles", "Moons", "Spiders",
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
