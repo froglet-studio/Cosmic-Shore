@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind His Sword on the Wires**: Go down the street under his arm, mind the sword and the telephone wires, and look back up at his face.
+2. **There Is a Whole Lake Under This**: Skim round over the ice with it. Then go down through the hole where somebody has been fishing, and look up.
+3. **What Are We Going to Do with All This Straw**: Go in and out between their legs, sit in the gorilla's hand, and go round the poles where the last sheaves are drying.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back". Never run in Unity. Toy Box, Cell Selector.

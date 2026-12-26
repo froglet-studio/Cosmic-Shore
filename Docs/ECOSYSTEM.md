@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind His Sword on the Wires, There Is a Whole Lake Under This, What Are We Going to Do with All This Straw** (2026-12-25), three cells:
+
+- **Mind His Sword on the Wires**: Paper warriors as big as houses, lit up from inside, being pushed through the streets of a town at night with drums behind them and everybody hopping.
+- **There Is a Whole Lake Under This**: A circle cut out of the ice of a frozen lake, turning round very slowly with people on it. They have a sofa, a fire in a barrel and a sauna. There is a smaller circle in the middle that goes the other way.
+- **What Are We Going to Do with All This Straw**: Animals as big as barns standing about in the rice fields after the harvest, all made of straw. There is a gorilla, a crab, a rhinoceros, a mammoth, and a lion that is probably a dog.
+
 **They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back** (2026-12-25), three cells:
 
 - **They Have Not Counted the Floorboards**: A castle on a rock where they lock up the people who keep getting out. They have put a pretend wall across the attic, and behind it they are building a glider out of floorboards, bed slats and checked sheets.
