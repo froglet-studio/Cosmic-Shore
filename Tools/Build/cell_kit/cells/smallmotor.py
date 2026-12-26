@@ -15,7 +15,7 @@ KEY = "smallmotor"
 SEED = 1973
 NAME = "The Smallest Motor"
 DESCRIPTION = "A motor grown by a living thing, with the core for its hub. Come up through the drum, slip between the wheel and the studs that push it, rise through the bearing into the hook, then ride the corkscrew tail round the sky."
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gears", "membrane": "Circuit", "cytoplasm": ("Spark", "streams"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "one swimming cell, which built the motor through its own skin, a ring at a time, to go where the food is",
     "today": "the world lays it at rest",
