@@ -2230,6 +2230,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 86. **Weta, Orycteropus, Aphrodita**: do the Weta's feelers clear its hind legs as they sweep? Do the Orycteropus's ears stay clear of its claws? Does the Aphrodita's fringe run in a wave, and hold its frame rate at 34 bristles a body?
 87. **Buceros, Mitsukurina, Macroglossum**: ride each in all four elements. The hornbill's heart sits at the root of its bill and the hawk-moth's far out along its tongue: does steering from there feel right? Does the shark's sting, which lies inside its tail leaf, still hit? Do the hawk-moth's wings blur without flickering?
 88. **Opisthocomus, Thylacinus**: ride each in all four elements. Do the hoatzin's crest plumes stay clear of its wing claws on the down stroke? Do the thylacine's bars read as dark stripes in every domain colour, or do they need more of them?
+89. **Acrocinus, Lybia, Pegasus**: ride each in all four elements. The pom-pom crab is the first body with something held in each hand: do the tassels stay out of the shell when it strikes? Do the beetle's great front legs, which reach far ahead of its heart, look right in a tight turn? Do the seamoth's wings tilt as whole fans?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

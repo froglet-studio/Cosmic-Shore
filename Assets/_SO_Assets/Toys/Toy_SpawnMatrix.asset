@@ -2109,6 +2109,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0302d810c54fb26156916818efcd1e16, type: 2}
     - {fileID: 11400000, guid: 1431496416fbab19d556c78f45a73103, type: 2}
     - {fileID: 11400000, guid: 0f9f4435f752fb770493a6a6d88abdf9, type: 2}
+  - Name: Acrocinus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5e63891a6f7660593325847951930dcb, type: 2}
+    - {fileID: 11400000, guid: 1b31d4915290aa3154f805ac0d42f167, type: 2}
+    - {fileID: 11400000, guid: 7479e7a0d8c0229c4037289ab56efa0b, type: 2}
+    - {fileID: 11400000, guid: 1f1658b347ebd6fd493784ddede17b8c, type: 2}
+  - Name: Lybia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4f6916aec10c4ff8089bbe75a319886d, type: 2}
+    - {fileID: 11400000, guid: a97dc6ed6054835d3e2092f424ced38e, type: 2}
+    - {fileID: 11400000, guid: ba522c4a90798c8a071d3b29a56bac8c, type: 2}
+    - {fileID: 11400000, guid: aa70c57f18a681d0c60ea280f610d225, type: 2}
+  - Name: Pegasus
+    ElementConfigs:
+    - {fileID: 11400000, guid: daeb2312522741479ac52adadddfc697, type: 2}
+    - {fileID: 11400000, guid: 95d3443f2ebea5170b5cce2cb47af984, type: 2}
+    - {fileID: 11400000, guid: 6f729c35842414f6313a5a34a40fe49c, type: 2}
+    - {fileID: 11400000, guid: 603f32ebea140dac3af8d6cbe8644816, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3901,6 +3919,12 @@ MonoBehaviour:
     Description: "The hoatzin: a wild fan of a crest, a round tail, and two claws at the bend of each wing"
   - Species: Thylacinus
     Description: "The thylacine: dark bars that close up toward a thick stiff tail, and an unhurried trot"
+  - Species: Acrocinus
+    Description: "The harlequin beetle: front legs longer than its body, bowed out and forward again"
+  - Species: Lybia
+    Description: "The pom-pom crab: a small tiled shield, and a shaggy anemone held out in each hand"
+  - Species: Pegasus
+    Description: "The seamoth: a fish in ringed armour, with a flat ribbed snout and two broad fans for wings"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
