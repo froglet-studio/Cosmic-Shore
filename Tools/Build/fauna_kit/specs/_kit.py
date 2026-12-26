@@ -203,6 +203,57 @@ def ridge(name, hoops, z0, z1, girth=(1.1, 0.8), step=2.2, **own):
     return grown(name, "Core", [[0, 0, z0]] + [along(h, 0.5)[0] for h in hoops] + [[0, 0, z1]], girth=girth, design="rib", section=2, step=step, **own)
 
 
+THIN = ("Leaf", "Fluke", "Fan", "Fin", "Sail", "Hem", "Tail", "Scissor", "Vane", "Net", "Quill", "Plume")          # sheets that are meant to be sheets
+
+
+def solid(spec, hoops=6, lift=0.55, thin=THIN, z0=None, z1=None, line=True):
+    """Give a two-sided body that was drawn flat its thickness, in place. Wherever a web joins the two sides of the body (its
+    limbs `Name0` and `Name1`), half rings go over it at even steps down the body, `lift` times as high as the body is wide
+    there (less for the very wide), and one line runs along their tops. Seen from above the outline does not change. Call it on the finished SPEC; `z0`
+    and `z1` limit it to a stretch of the body, and `thin` names the sheets to leave alone."""
+    limbs = spec["spindles"]
+    by = {s["name"]: s for s in limbs}
+    hosts = [by[w["a"]] for w in spec["membranes"] if w["a"].endswith("0") and w["b"] == w["a"][:-1] + "1" and not w["a"].startswith(tuple(thin))]
+    walk = [(p[2], math.hypot(p[0], p[1]), h) for h in hosts for p in (along(h, i / 60)[0] for i in range(61))]
+    top, end = max(p[0] for p in walk) if z0 is None else z0, min(p[0] for p in walk) if z1 is None else z1
+    made = []
+    for j in range(hoops):
+        z = top + (end - top) * (j + 0.6) / (hoops + 0.2)
+        if abs(z) < 3.2:          # the heart sits here, and stays clear
+            z = -3.4
+        near = [p for p in walk if abs(p[0] - z) < 1.6]
+        if not near:
+            continue
+        r, host = max(((p[1], p[2]) for p in near), key=lambda q: q[0])
+        if r < 1.6:
+            continue
+        high = lift * (r if r < 8.0 else 8.0 * (r / 8.0) ** 0.4)
+        made.append((z, r, high, host, j))
+    if not made:
+        raise ValueError(f"{spec['species']}: no web joins its two sides, so there is nothing to put a hoop over")
+    new = []
+    for k, a in enumerate(angles(2)):
+        mine = []
+        for z, r, high, host, j in made:
+            limb = by[host["name"][:-1] + str(k)]
+            own = {"sway": limb["sway"]} if "sway" in limb else {}
+            at = min((along(limb, i / 60)[0] for i in range(61) if abs(math.hypot(*along(limb, i / 60)[0][:2]) - r) < 2.5), key=lambda q: abs(q[2] - z))
+            arc = [(r * math.cos(math.pi * i / 8), high * math.sin(math.pi * i / 8)) for i in range(1, 9)]
+            mine.append(grown(f"Round{k}_{j}", limb["name"], [at] + [polar(math.hypot(x, y), a + math.atan2(y, x), at[2]) for x, y in arc], girth=(1.0, 1.0), design="rib", section=2, step=2.4, **own))
+        new += mine
+        if line and len(mine) > 1 and all("sway" not in h or h["sway"]["amp"] < 1.6 for h in mine):
+            tops = [q for q in (along(h, 0.5)[0] for h in mine) if q[2] < -2.0]
+            deep = min(s["to"][2] for s in limbs if s["name"] == "Core")
+            if len(tops) > 1 and tops[0][2] > deep:
+                last = tops[-1]
+                close = [0, 0, last[2] - 5.0] if last[2] - 5.0 > deep else [last[0] * 0.5, last[1] * 0.5, last[2] - 3.0]
+                new.append(grown(f"Spine{k}", "Core", [[0, 0, min(-1.8, tops[0][2] + 2.5)]] + tops + [close], girth=(1.1, 0.8), design="rib", section=2, step=2.4))
+    limbs += new
+    change = spec["forms"]["Charge"].setdefault("change", {})
+    for s in new:
+        change[s["name"]] = {"barbs": False}
+
+
 def lifted(r, a, z, h):
     """`polar`, pushed h off the plane the copy lies in: how a limb arches out of a flat plan. On a two-sided body one
     side then rises as the other falls, so it is never a line seen edge-on."""

@@ -60,7 +60,10 @@ for k, a in enumerate(K.angles(N)):
     for j in range(PLATES):
         z = -1.0 - 7.9 * j
         w = width(j)
-        limbs.append(rib(f"Hoop{k}_{j}", "Core", [P(0.2, z - 5.0), P(w - 0.8, z - 6.6)], (1.5, 1.2), 5.0, sway=STILL))
+        if j % 2:          # every other seam goes right over the back, and gives it a vault
+            limbs.append(K.hoop(f"Hoop{k}_{j}", hem, a, z - 6.6 - S, 0.42, (1.3, 1.3), 6.0, sway=STILL))
+        else:
+            limbs.append(rib(f"Hoop{k}_{j}", "Core", [P(0.2, z - 5.0), P(w - 0.8, z - 6.6)], (1.5, 1.2), 5.0, sway=STILL))
         s = min((i / 200 for i in range(201)), key=lambda i: math.dist(K.along(hem, i)[0], P(w - 0.6, z - 3.4)))
         limbs.append(rib(f"Stilt{k}_{j}", f"Edge{k}", [K.along(hem, s)[0], P(w + 3.4, z - 2.4), P(w + 6.4, z - 5.0 - 0.10 * j), P(w + 7.4, z - 8.4 - 0.15 * j)], (1.3, 0.5), 3.2, sway=dict(MARCH, phase=0.75 * j + math.pi * k)))
     prisms += K.plates(hem, (0.24, 0.42, 0.60, 0.78), (0.5, 1.7, 4.0))
