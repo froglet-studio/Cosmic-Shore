@@ -6835,6 +6835,60 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: It Was Wearing a Crown All Along and 48 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **It Was Wearing a Crown All Along**: Fly down through the crown. How many points are there, and has each one got a ball on?
+2. **Hands Up Who Was Here**: Go inside and look for the hand with six fingers.
+3. **The Line in the Middle Kept Still**: Fly along the road. Which bit of it keeps still?
+4. **She Gets Bigger as She Goes Along**: Look in through the hole from in front, then go round to the side. Is anything square?
+5. **There Is Somebody Singing in This Stone**: Find the headphones, then the wire that touches the stone.
+6. **Which Way Up Is It Supposed to Be**: Fly round the barrel. Can you find him inside it?
+7. **It Was Only Half a Cat**: Find the cat on the fence, then look at the two eyes.
+8. **He Drew It and Nobody Believed Him**: Find the three windows, then the fish with five rows of buttons.
+9. **Somebody Has to Do the Pouring**: Follow the ropes back to the sledge. Can you find the man with the jug?
+10. **He Had to Do It With His Teeth**: Find the man standing on the ring under the balloon. What has he got in his teeth?
+11. **He Let Go of Them Both Together**: Follow the hammer down one side and the feather down the other. Which is winning?
+12. **This Is Arnold and He Is Never Wrong**: Find the lady, then the red ball on the roof of the house.
+13. **It Goes Ding and That Is You**: Find the handle, then the forty clocks.
+14. **Where Do We Put the Meter**: Go up inside the tower to the lid. Then find the rich man.
+15. **He Only Said He Was Going to Taxi**: Fly under the wing and count the engines.
+16. **Somebody Had Been Burning Something**: Find the two seams in the rock, then follow the water up.
+17. **He Followed Them for Twenty Years**: Follow the little glass leaves round. Do they get bigger or smaller?
+18. **They All Won and Nobody Is Happy**: Go round with the arrows. Is there a best one?
+19. **He Had It on the End of a Kite**: Follow the string down from the kite to the man listening.
+20. **You Would Think It Would Go Down**: Fly up in the wind round the middle, then find the roof that has come off.
+21. **Nobody Had Ever Said a Thing Twice Before**: Fly into the horn.
+22. **It Is Round the Back Somewhere**: Find the little one with three legs. Is it standing up?
+23. **It Is Only Breathing You**: Look in at the window of the tin, then under it for the bellows.
+24. **It Is Because the Table Is Wobbly**: Look at the metronomes. Which way is the table going?
+25. **Whatever It Was, It Had Gone**: Go up above and look which way all the trees have fallen.
+26. **It Knows What Time You Can Paddle**: Follow the one string over all the wheels to the pen.
+27. **There Was Only One When I Started**: Count the balls. Are they the same size as the first one?
+28. **It Would Be Quicker to Do It Yourself**: Start at the soup and follow it along to the napkin.
+29. **He Had to Lie Down to Do It**: Find the man lying down on the wing.
+30. **He Got Up and Wrote It Down, and Then He Could Not Read It**: Look at the page on the table. Can you read it?
+31. **It Will Do It for a Sausage but Not for a Glove**: Find the finger, then look for where the lines cross under it.
+32. **You May Only Ask One of Them, Once**: Look at the two doors and the two guards. Which one would you ask?
+33. **You Can Cut It, but I Am Choosing**: Go round the cake. Which bit would you have?
+34. **Has Anybody Got a Sock**: Find the sock.
+35. **It Does What You Do, Only Bigger**: Move your eye from the little leaf along the sticks to the big one.
+36. **He Was Never Late Before That**: Find where the iron bar went in and where it came out.
+37. **It Made No Difference Which Way They Went**: Follow the light out along both arms and back again.
+38. **They Had to Have Something for Nothing**: Find the nought.
+39. **There Was Not Enough Room to Write It Down**: Look at the edge of the page. Is there any room left?
+40. **They Were So Pleased With Him**: Look at the jaw, then at the skull. Do they go together?
+41. **It Is Keeping the Rain Off**: Fly in under the bubble, between the two skins.
+42. **She Said It Could Do a Tune**: Follow the cards into the wheels.
+43. **The Hot One Froze First**: Find the hot one and the cold one. Which has got the ice?
+44. **Would You Mind Washing Your Hands**: Find the bowl.
+45. **There Is Another One of Her Somewhere**: Count the mothers.
+46. **We Stopped, and It Is Getting Better**: Find the hole in the sky, then look underneath it.
+47. **There Are Fairies at the Bottom of the Garden**: Find the fairies, then look for what is holding them up.
+48. **He Has Been to Every Square but One**: Follow the horse from square to square. Which square has it missed?
+49. **It Only Works While You Are Moving It**: Fly through the coil the way that the magnet goes.
+
 ## 🔴 Cell kit: It Says the Same Thing Three Times and 47 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
