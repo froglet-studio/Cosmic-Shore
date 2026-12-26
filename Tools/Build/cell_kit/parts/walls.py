@@ -56,7 +56,7 @@ def lilypads():
         pen.line(np.vstack([foot, rim, foot]), 6.5)
         for b in np.linspace(0.75, 2 * math.pi - 0.75, 7 if r > 0.08 else 5):
             pen.line([foot, [r * 0.86 * math.cos(b), r * 0.86 * math.sin(b)]], lambda s: 4.6 - 2.4 * s)
-    return pen.done(40, bold=1.3)
+    return pen.done(40, bold=1.6)
 
 
 def blossom():
@@ -89,7 +89,7 @@ def blossom():
 
     for p in M.relaxed(17, 305, rounds=20, jitter=0.6):
         bough(p, W.unit(heading(p, rng.uniform(0, 6.28))), int(rng.integers(11, 17)), 15.0, 2)
-    return pen.done(23, bold=1.25)
+    return pen.done(23, bold=1.55)
 
 
 def netting():
@@ -213,7 +213,7 @@ def script():
                     x += 0.0200 * k
                 pen.line(word, 5.4)
                 x += 0.032
-    return pen.done(11, bold=1.35)
+    return pen.done(11, bold=1.75)
 
 
 def bats():
@@ -274,7 +274,7 @@ def toadstools():
             for u, v in ((-0.42, 0.52), (0.10, 0.72), (0.48, 0.42)):
                 b = np.linspace(0, 2 * math.pi, 8)
                 pen.line(top + (u * r, v * tall) + 0.11 * r * np.column_stack([np.cos(b), np.sin(b)]), 3.6)
-    return pen.done(26, bold=1.35)
+    return pen.done(26, bold=1.8)
 
 
 def zellige():
@@ -295,7 +295,7 @@ def zellige():
                     pen.line(side, 6.0)
                 a, r = np.arange(9) * math.pi / 4 + math.pi / 8, 0.17 * g
                 pen.line(np.array([i * g, j * g]) + np.column_stack([r * np.cos(a), r * np.sin(a)]), 4.0)
-    return pen.done(17, bold=1.4)
+    return pen.done(17, bold=1.7)
 
 
 def ivy():
@@ -327,7 +327,7 @@ def ivy():
 
     for p in M.relaxed(24, 331, rounds=20, jitter=0.6):
         stem(p, W.unit(upright(p) - p * (p @ upright(p))), int(rng.integers(11, 19)), 9.0, 2)
-    return pen.done(23, bold=1.3)
+    return pen.done(23, bold=1.65)
 
 
 WALLS = {"Bulrushes": bulrushes, "Lilypads": lilypads, "Blossom": blossom, "Netting": netting, "Woodgrain": woodgrain, "CityLights": citylights,

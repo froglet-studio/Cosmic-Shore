@@ -148,7 +148,9 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Zellige | panels of star tiles, missing at the edges | still | baths, halls, mosques, kitchens |
 | Ivy | ivy going up, a leaf at every turn | still | gardens, ruins, climbers |
 
-A wall made of small solid shapes (Geese, Butterflies, Pinwheels) is dark violet: put a black sky behind it, never Dawn or Tissue,
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
+
+A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
