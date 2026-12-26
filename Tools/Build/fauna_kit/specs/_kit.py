@@ -189,6 +189,20 @@ def keel(k, a, parent, outline, depth, **own):
     return grown(f"Keel{k}", parent, [polar(r * depth if i else r, a + math.pi / 2, z) for i, (r, z) in enumerate(outline)], **{**dict(girth=(0.4, 0.2), design="rib", section=2, step=2.6), **own})
 
 
+def hoop(name, host, a, z, fat, girth=(1.0, 1.0), step=2.2, **own):
+    """Half a ring round the body at height z: from the side limb `host` over the face to the far side, `fat` times as high as
+    the body is wide there. With its twin on the other face it gives a body drawn flat a real thickness."""
+    p = min((along(host, i / 90)[0] for i in range(91)), key=lambda q: abs(q[2] - z))
+    r = math.hypot(p[0], p[1])
+    arc = [(r * math.cos(math.pi * j / 8), fat * r * math.sin(math.pi * j / 8)) for j in range(1, 9)]
+    return grown(name, host["name"], [p] + [polar(math.hypot(x, y), a + math.atan2(y, x), p[2]) for x, y in arc], girth=girth, design="rib", section=2, step=step, **own)
+
+
+def ridge(name, hoops, z0, z1, girth=(1.1, 0.8), step=2.2, **own):
+    """The line of the back: from the middle at z0, over the top of every hoop in turn, to the middle again at z1."""
+    return grown(name, "Core", [[0, 0, z0]] + [along(h, 0.5)[0] for h in hoops] + [[0, 0, z1]], girth=girth, design="rib", section=2, step=step, **own)
+
+
 def lifted(r, a, z, h):
     """`polar`, pushed h off the plane the copy lies in: how a limb arches out of a flat plan. On a two-sided body one
     side then rises as the other falls, so it is never a line seen edge-on."""
