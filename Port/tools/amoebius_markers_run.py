@@ -80,8 +80,8 @@ class Player:
 
 
 def first_run_prompts(p):
-    """Age gate, consent (declined) and username, for the throwaway profile only."""
-    for _ in range(3):
+    """Age gate, consent (declined), Play as guest and username, for the throwaway profile only."""
+    for _ in range(5):
         if p.scene() != "Authentication":
             return
         if p.click("BirthYear"):
@@ -89,6 +89,8 @@ def first_run_prompts(p):
             p.wait(5)
             p.click("Button_Continue")
         p.click("Button_No thanks")
+        if p.click("GuestLoginButton"):  # the sign-in window waits for a choice (since 36bc45f93d); then comes the name
+            p.wait(120)
         if p.click("UsernameInputField"):
             p.do("type perfpilot")
             p.wait(5)
