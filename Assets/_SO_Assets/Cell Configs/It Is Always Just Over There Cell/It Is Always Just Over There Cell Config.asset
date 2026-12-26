@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Always Just Over There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Always Just Over There
+  Description: It is a lake. You can see the trees in it, upside down. He has walked towards it since breakfast, and the camel has not said anything, but the camel knows. The sand is so hot that the air on top of it is thin, and light would rather go through that, so it comes down from the sky and bends, and it goes up again into your eye. Your eye thinks that light goes straight. So it puts a bit of sky on the ground, and what would a bit of sky be doing on the ground? It must be water. The trees are real. They are just not standing in anything. It is always the same way off, however far you go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8aeee36b777b6870bb8c4a727385631, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6979f09eb72068b1fa63d40897a9484, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 19937200
+    RestlessExitVolume: 19934000
+    FrenzyEnterVolume: 19983600
+    FrenzyExitVolume: 19974000
