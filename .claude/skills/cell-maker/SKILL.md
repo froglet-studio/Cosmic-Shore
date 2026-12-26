@@ -571,6 +571,10 @@ Lessons from the pictures so far:
 - **A pattern on the wall must not repeat the thing in front of it.** Turn the thing round before you change its colours: the clothes peg vanished behind its own sheet until the camera went to the other side.
 - **A disc is a rim of eight and a middle that does not touch them.** With the middle too wide, 44% of the paper circles (`littlecircles`) were taken away as overlaps, and they read as crosses.
 - **One path through bubbles or beads: make each one bigger than the last, and further from it.** The strings in `cheers` read as rising with nothing moving.
+- **A row of hoops is the best tunnel there is.** Sixty rings along an arch (`onitsown`) read from outside as one spring and from inside as a road, for 1,000 prisms.
+- **Put the clear thing beside the thing that it covers.** The contact lens (`wronglens`) hid the whole eye until it was moved off to one side, still on its way.
+- **From the forests: a closed slab turns into one flat block in the game** (cinnamon bark), so give it open cracks along its grain. A spiral reads only when each arm has one colour and its leaves point along the arm. A face, a pair of lips or a small person round the core reads better than any other flower.
+- **Search for the subject before drawing, all its words in one call**: `cell.py names zip zipper umbrella` takes 20 seconds. A finished zip was thrown away because Undone already is one.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
