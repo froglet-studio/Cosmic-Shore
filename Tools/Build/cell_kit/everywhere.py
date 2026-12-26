@@ -15,6 +15,7 @@ import subprocess
 HERE = "Tools/Build/cell_kit/cells"
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 READ_IT, FREE = 0.28, 0.20                                                   # over the first, very likely the same subject; under the second, nearly always free
+RARE = 5                                                                     # a word that no more cells than this use, in another cell's NAME, is worth a look whatever the score
 PLAIN = frozenset("""the and with for was she they you his her its there one two three not has have had all from but out down into this what who will
 are when which their them then very goes round core along fly that""".split())
 
@@ -85,7 +86,7 @@ def stems(text):
             if word.endswith(end) and len(word) - len(end) >= 3:
                 word = word[:-len(end)]
                 break
-        found.append(word)
+        found.append(word[:-1] if word.endswith("e") and len(word) > 3 else word)          # artichoke and artichokes, bake and baking
     return found
 
 
@@ -111,11 +112,12 @@ def nearest(mine, others, count=3):
 
 
 def near(files):
-    """For each cell file, finished or only its first line, NAME and DESCRIPTION, the three cells most like it."""
+    """For each cell file, finished or only its first line, NAME and DESCRIPTION, the three cells most like it, and whether its key or its name is gone already."""
     known = {}
     for _where, told in cells():
         for path, text in told:
             known[os.path.basename(path)[:-3]] = says(path, text)
+    seen = collections.Counter(w for name, about, told in known.values() for w in set(stems(" ".join((name, about, told)))))
     print(f"read {len(known)} cells. {READ_IT} or more: very likely the same subject. {FREE:.2f} or more: read that cell first. Under that: nearly always free.")
     for file in files:
         path = file if os.path.exists(file) else os.path.join(REPO, HERE, file + ".py")
@@ -125,6 +127,16 @@ def near(files):
         key = stated.group(2) if stated else os.path.basename(path)[:-3]
         mine = says(path, text)
         print(f"{mine[0]}: {mine[1][:120]}")
+        drawn = os.path.dirname(os.path.realpath(path)) == os.path.realpath(os.path.join(REPO, HERE))
+        if key in known and (not drawn or known[key][0] != mine[0]):
+            print(f"  TAKEN  the key {key} is already {known[key][0]}: {known[key][1][:110]}")
+        for other in sorted(k for k, v in known.items() if k != key and v[0] == mine[0]):
+            print(f"  TAKEN  the name {mine[0]} is already {other}.py: {known[other][1][:110]}")
+        said = set(stems(" ".join(mine)))
+        for k, (name, about, _told) in sorted(known.items()):
+            word = [w for w in set(stems(name)) if w in said and seen[w] <= RARE]
+            if k != key and word:
+                print(f"  READ  named after a rare word of yours, {' '.join(word)}: {name}: {about[:110]}")
         for score, _key, name, about, shared in nearest(mine, {k: v for k, v in known.items() if k != key}):
             print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
     return 0

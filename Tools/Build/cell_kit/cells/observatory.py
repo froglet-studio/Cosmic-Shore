@@ -277,7 +277,7 @@ SHOTS = {
     "barrel": by(1, 262, 0, 905, 0, 556, 90),
     "sight": by(4, -160, 330, 900, 160, 880),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Tracery", "cytoplasm": ("Dust", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Star", "even"), "sky": "Edge"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 1.5},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
