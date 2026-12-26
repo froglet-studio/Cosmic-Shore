@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Wind Reads Them Out**: Go along a rope from one mountain to the next, then down the middle of the ones that are tied to the ground.
+2. **You Go Up It on a Donkey**: Start at the street and follow a road round and round to the top, past the king, and drop off the end.
+3. **It Gets Smaller Every Time Round**: Fly along the lines over the bales, through the last of the wheat between the hares, and out by the gap in the hedge.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon". Never run in Unity. Toy Box, Cell Selector.
