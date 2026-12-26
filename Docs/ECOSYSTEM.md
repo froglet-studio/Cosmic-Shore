@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On** (2026-12-25), three cells:
+
+- **It Makes Its Own Wind**: A great fire has started to turn, and winds itself up round the core into a hollow rope of flame, faster the nearer it gets to the middle. The fire brigade is underneath, and one person has brought a marshmallow.
+- **She Must Be on the Other Stair**: Two staircases wind round the core in one tower, one inside the turns of the other, and never meet. Two people arranged to meet on the stairs at noon, and each is on the wrong one.
+- **It Is Not Even Stuck On**: Two great copper bowls with the air pumped out from between them, held shut by nothing but the sky, with the core inside. Horses pull on each side and cannot get them apart.
+
 **They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way** (2026-12-25), three cells:
 
 - **They Set Off Together**: Two roads start side by side and follow exactly the same rule, the one that shows why weather cannot be foretold. They keep together for a while, then part for good, winding round two great wings.
