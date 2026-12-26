@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only Twelve Seconds**: Run along next to it over the sand, fly in between the two wings and out past the propellers, then go round the dunes to see what everybody else was trying
+2. **Everybody Gets One Fish**: Fly down the rope over the people's heads and into the net through the fish, then turn back over the beach and round through the palm trees
+3. **Shut the Window, They Have Started**: Start at the big brush and go down over the roofs, weaving between the smaller ones, then drop into a street and look up
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One". Never run in Unity. Toy Box, Cell Selector.

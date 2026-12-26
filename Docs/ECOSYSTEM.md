@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Only Twelve Seconds, Everybody Gets One Fish, Shut the Window, They Have Started** (2026-12-25), three cells:
+
+- **It Was Only Twelve Seconds**: The first aeroplane, very large, made of orange cloth, sticks and wires, just off the ground over a cold beach. One brother is lying on the wing and the other is running along beside it, with five people and a camera behind. Round the back, among the dunes, are other people's ideas, one with six wings and one that is mostly an umbrella
+- **Everybody Gets One Fish**: A village pulling in a great half circle of net. There are two long lines of people leaning back on orange ropes, a singer and a drummer in the middle, and a net full of jumping fish with a bicycle in it. The village round the back has palm trees, thatched houses and boats pulled up on the grass
+- **Shut the Window, They Have Started**: A city of steep roofs with round black brushes coming out of the tops of the chimneys, people in tall hats standing on the ridges, and people in the streets pointing up. On top is an opera house with the biggest brush of all
+
 **You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One** (2026-12-25), three cells:
 
 - **You Have Got Until Twenty to Four**: A lighthouse in its first five rounds of stone, on a rock in the middle of a rough sea, with the next stone hanging from three tall legs. The top of the wall shows how the stones lock together. There are people everywhere, a blacksmith's fire, an anvil, one boat waiting and one boat drifting away, and round the back a beach where the stones are being tried out first
