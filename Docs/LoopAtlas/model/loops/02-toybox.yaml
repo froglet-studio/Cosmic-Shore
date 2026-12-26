@@ -112,8 +112,21 @@
   drivers: [find, make]
   now:
     s: built
+  holes:
+  - 'on': np
+    q: 'Nothing sends a player to a new world, and the list has outgrown itself. The Cell Selector is one flat list of 330
+      cells since 2026-12-25 (47 the day before), 310 of them made with the cell kit, each added at the end, so the newest
+      world is the one furthest down. There is no group, search or mark for new. A cell pick is a setting, not an activity
+      (ToyShellOption.RequiresFreestyle is off for it), so today''s activity never draws one. The line each cell''s Description
+      gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.'
+    fill: 'Open on a handful, not on 330: the newest world, one the player has not entered, and the day''s pick, each with
+      its description as the thing to do there (''follow the tape of letters into the slot''), and the full list behind
+      them in groups by what the world is (forests, caves, creatures, made things). The newest cell is offered once as the
+      day''s activity. A new cell then gives the toy-only player a reason to come back, as a new painting does.'
   src:
   - Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)
+  - Docs/ECOSYSTEM.md section 72 (the cell kit); Assets/_Scripts/Controller/Toys/CellSelectorToy.cs; Assets/_Scripts/System/Toys/DailyToyActivity.cs;
+    Menu_Main CellConfigs (330, 2026-12-25)
   prop:
     s: change
     note: 'Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element
@@ -182,6 +195,18 @@
     s: built
   plan:
     note: Stays a toy. Voyages reuse its machinery and do not change it.
+  holes:
+  - 'on': n
+    q: 'Half of this is answered: since 2026-12-24 (PR #3079) the corridor lays a kit world whole up to 11,000 prisms instead
+      of one prism in four, so a dead giant keeps its body. The life is still halved (populationScale 0.5 in Wander_WithArk.asset),
+      and where the subject is alive, half the life is half the subject: Peacock''s four Space fans become two and Volvox''s
+      six living globes three. The toy authors no cell list, so it draws from the Cell Selector''s 330 worlds, 310 of them
+      from the cell kit and none judged from the Ark''s lane. With that many, a player will rarely meet the same world twice,
+      and a weak one is as likely as a great one.'
+    fill: Let a cell name the plants, creatures or bodies that are its subject, so the corridor thins the undergrowth and
+      keeps them. Give the toy its own cell list, a few dozen worlds a person has kept (idea cell-flythrough), so a wander
+      is a chosen run of good places and not a draw from everything.
   src:
   - Docs/ToySystem/ARKWAY_PLAN.md
   - Docs/Voyages/VOYAGES.md section 1
+  - Docs/WORLDS_IN_MODES.md; Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs (ThinsOnlyToBudget)
