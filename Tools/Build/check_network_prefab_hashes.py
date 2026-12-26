@@ -182,19 +182,22 @@ def fix_stale(stale):
 
 
 def collisions(root):
+    """{hash: the prefabs that carry it}, for every hash two or more prefabs share. A prefab is named by its PATH
+    under root, never its file name alone: two prefabs of one name in different folders are two prefabs."""
     seen = defaultdict(set)
     for dp, _, fs in os.walk(root):
         for f in fs:
             if not f.endswith(".prefab"):
                 continue
+            path = os.path.join(dp, f)
             try:
-                with open(os.path.join(dp, f), encoding="utf-8", errors="ignore") as fh:
+                with open(path, encoding="utf-8", errors="ignore") as fh:
                     text = fh.read()
             except OSError:
                 continue
             for m in HASH_RE.finditer(text):
                 if m.group(1) != "0":
-                    seen[int(m.group(1))].add(f)
+                    seen[int(m.group(1))].add(os.path.relpath(path, root).replace(os.sep, "/"))
     return {h: tuple(sorted(v)) for h, v in seen.items() if len(v) > 1}
 
 
@@ -210,6 +213,15 @@ def self_test():
         got = collisions(tmp)
         assert got == {4242424242: ("A.prefab", "B.prefab")}, f"did not fire: {got}"
         os.remove(os.path.join(tmp, "B.prefab"))
+        # Two prefabs of ONE name in different folders are still two prefabs (Codex on #3019). No .meta here, so the
+        # stale-hash check cannot catch this pair: only the collision check can.
+        os.mkdir(os.path.join(tmp, "Copy"))
+        with open(os.path.join(tmp, "Copy", "A.prefab"), "w") as fh:
+            fh.write(body)
+        got = collisions(tmp)
+        assert got == {4242424242: ("A.prefab", "Copy/A.prefab")}, f"did not fire on two prefabs of one name: {got}"
+        assert stale_hashes(tmp) == [], "the pair above must be one only the collision check can see"
+        shutil.rmtree(os.path.join(tmp, "Copy"))
         assert collisions(tmp) == {}, "fired on a clean tree"
         # a ZERO hash is 'not yet generated', never a collision
         with open(os.path.join(tmp, "C.prefab"), "w") as fh:

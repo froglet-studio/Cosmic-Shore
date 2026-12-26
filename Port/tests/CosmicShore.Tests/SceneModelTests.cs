@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CosmicShore.Engine;
 using Object = CosmicShore.Engine.Object;
 
@@ -406,5 +407,38 @@ public class TransformTests
         leaf.SetActive(true);
         Object.DestroyImmediate(mid);
         Assert.False(mid.activeInHierarchy);        // destroyed reads false
+    }
+
+    /// <summary>
+    /// Unity contract: a type lookup for GameObject returns the scene's GameObjects (they are no components, so the
+    /// component walk never saw one). MemoryCensus counts them through Resources.FindObjectsOfTypeAll(Type).
+    /// </summary>
+    [Fact]
+    public void TypeLookupForGameObject_ReturnsTheScenesGameObjects_InactiveOnesOnlyWhenAsked()
+    {
+        using var loop = new GameLoop();
+        var root = new GameObject("root");
+        var child = new GameObject("child");
+        child.transform.SetParent(root.transform);
+        var off = new GameObject("off");
+        off.SetActive(false);
+        var asset = new GameObject("prefab");
+        asset.MarkAsPrefabAsset();
+
+        var all = CosmicShore.Engine.Resources.FindObjectsOfTypeAll(typeof(GameObject));
+        Assert.Equal(new[] { "child", "off", "root" }, all.Select(o => o.name).OrderBy(n => n));
+        Assert.Equal(all, CosmicShore.Engine.Resources.FindObjectsOfTypeAll<GameObject>());
+
+        var active = Object.FindObjectsByType(typeof(GameObject), FindObjectsSortMode.None);
+        Assert.Equal(new[] { "child", "root" }, active.Select(o => o.name).OrderBy(n => n));
+        Assert.Equal(active, Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None));
+
+        // Object covers both kinds, each once; a component type still returns components alone.
+        var objects = Object.FindObjectsByType(typeof(Object), FindObjectsSortMode.None);
+        Assert.Equal(2, objects.Count(o => o is GameObject));
+        Assert.Equal(2, objects.Count(o => o is Transform));
+        Assert.Equal(4, objects.Distinct().Count());
+        Assert.All(Object.FindObjectsByType(typeof(Transform), FindObjectsSortMode.None), o => Assert.IsAssignableFrom<Transform>(o));
+        Assert.DoesNotContain(asset, all);
     }
 }

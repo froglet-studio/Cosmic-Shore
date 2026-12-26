@@ -68,7 +68,9 @@ namespace CosmicShore.Engine
             var result = new List<Object>();
             var scene = GameLoop.Current?.Scene;
             if (scene == null) return result.ToArray();
-            foreach (var c in scene.FindObjectsOfType<Component>(findObjectsInactive == FindObjectsInactive.Include))
+            bool inactive = findObjectsInactive == FindObjectsInactive.Include;
+            if (type.IsAssignableFrom(typeof(GameObject))) result.AddRange(scene.FindObjectsOfType<GameObject>(inactive));
+            foreach (var c in scene.FindObjectsOfType<Component>(inactive))
                 if (type.IsInstanceOfType(c)) result.Add(c);
             return result.ToArray();
         }

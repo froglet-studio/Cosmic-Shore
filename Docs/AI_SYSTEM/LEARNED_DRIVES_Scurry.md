@@ -10,7 +10,7 @@ By intensity (flights / finished): I1 11 / 5, I2 2 / 0, I4 2 / 2
 
 | Measure | You (fastest finished races) | The AI today (seconds it held your hull) | Written |
 |---|---:|---:|---:|
-| `alignDegrees` | 73.27 | - | - |
+| `alignDegrees` | 73.27 | - | 10.00 (`ringAlignDegrees`) |
 | `engageAngleLow` | 19.35 | - | - |
 | `engageDistanceLow` | 43.97 | - | - |
 | `engageRunwaySeconds` | 0.42 | - | - |
@@ -19,6 +19,6 @@ By intensity (flights / finished): I1 11 / 5, I2 2 / 0, I4 2 / 2
 | `minRestSeconds` | 3.68 | - | - |
 | `releaseAngleMedian` | 33.84 | - | - |
 | `seconds` | 2.10 | 0 | - |
-| `stickBand` | 0.86 | - | - |
+| `stickBand` | 0.86 | - | 0.86 (`ringStickBand`) |
 
 Written: Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset.

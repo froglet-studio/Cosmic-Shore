@@ -66,12 +66,21 @@ namespace CosmicShore.Engine.SceneManagement
             return null;
         }
 
-        /// <summary>All components of type T anywhere in the scene (slow — avoid in hot paths).</summary>
+        /// <summary>
+        /// All components of type T anywhere in the scene (slow — avoid in hot paths). For <c>GameObject</c> (or
+        /// <c>Object</c>) the scene's GameObjects too: a GameObject is no component, so the walk below never returns one.
+        /// </summary>
         public List<T> FindObjectsOfType<T>(bool includeInactive = false) where T : class
         {
             var results = new List<T>();
+            bool gameObjects = typeof(T) == typeof(GameObject) || typeof(T) == typeof(Object);
             foreach (var root in _roots.ToArray())
-                if (!root.isPrefabAsset) results.AddRange(root.GetComponentsInChildren<T>(includeInactive));
+            {
+                if (root.isPrefabAsset) continue;
+                if (gameObjects)
+                    foreach (var t in root.GetComponentsInChildren<Transform>(includeInactive)) results.Add((T)(object)t.gameObject);
+                if (typeof(T) != typeof(GameObject)) results.AddRange(root.GetComponentsInChildren<T>(includeInactive));
+            }
             return results;
         }
     }

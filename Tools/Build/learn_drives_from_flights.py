@@ -1177,6 +1177,18 @@ def fmt(v):
     return "-" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
 
 
+def written_cell(hull, learned, measure):
+    """The Written cell of a measure's row. A policy's field often has another name than the measure that sets it
+    (POLICY_CLASSES "fields": the boost ring's ringAlignDegrees is the measure alignDegrees), so the row looks its
+    fields up through that map and names each one that differs."""
+    spec = HULLS[hull]
+    if "fields" not in spec:
+        return fmt(learned.get(measure))
+    fields = [f for f, k in spec["fields"].items() if k == measure]
+    fields += [f for f, k in (spec.get("extra") or {}).get("fields", {}).items() if "rocket " + k == measure]
+    return ", ".join(fmt(learned[f]) + ("" if f == measure else f" (`{f}`)") for f in fields if f in learned) or "-"
+
+
 def report(results, wrote):
     lines = []
     for R in results:
@@ -1203,7 +1215,7 @@ def report(results, wrote):
         if keys:
             lines += ["| Measure | You (fastest finished races) | The AI today (seconds it held your hull) | Written |", "|---|---:|---:|---:|"]
             for k in keys:
-                lines.append(f"| `{k}` | {fmt(person.get(k))} | {fmt(ai.get(k))} | {fmt(learned.get(k))} |")
+                lines.append(f"| `{k}` | {fmt(person.get(k))} | {fmt(ai.get(k))} | {written_cell(R['hull'], learned, k)} |")
             lines.append("")
     lines.append("Written: " + (", ".join(os.path.relpath(p, REPO) for p in wrote) if wrote else "nothing") + ".")
     if UNWRITTEN:
@@ -1434,6 +1446,29 @@ def self_test_rocket_and_rings():
     few = measure_presses([({"buttonEvents": events[:6]}, S)], extra)
     assert "pressDistHigh" not in few, "under MIN_EPISODES presses nothing is learned"
     self_test_aimed_launch()
+    self_test_written_column()
+
+
+def self_test_written_column():
+    """The report's Written column shows each number under the measure it came from (Codex on #3010: the Scurry report
+    read "-" for a boost ring whose asset had both numbers written)."""
+    def rows(hull, spec, person, learned):
+        HULLS[hull] = spec
+        try:
+            text = report([{"hull": hull, "flights": 3, "finished": 3, "used": [], "why": None, "person": person, "ai": {},
+                            "learned": learned}], [])
+        finally:
+            del HULLS[hull]
+        return {r.split("`")[1]: r.split(" | ")[-1].rstrip(" |") for r in text.splitlines() if r.startswith("| `")}
+
+    ring = rows("SelfTestRing", dict(POLICY_CLASSES["SkimRingAIPolicySO"]),
+                {"alignDegrees": 73.27, "stickBand": 0.862, "minRestSeconds": 3.68}, {"ringAlignDegrees": 10.0, "ringStickBand": 0.862})
+    assert ring == {"alignDegrees": "10.00 (`ringAlignDegrees`)", "stickBand": "0.86 (`ringStickBand`)", "minRestSeconds": "-"}, ring
+    hold = rows("SelfTestHold", dict(POLICY_CLASSES["HoldBoostAIPolicySO"]),
+                {"alignDegrees": 36.0, "engageAngleLow": 5.0, "rocket pressDistLow": 47.0}, {"alignDegrees": 36.0, "rocketMinRange": 47.0})
+    assert hold == {"alignDegrees": "36.00", "engageAngleLow": "-", "rocket pressDistLow": "47.00 (`rocketMinRange`)"}, hold
+    held = rows("SelfTestRing", dict(POLICY_CLASSES["SkimRingAIPolicySO"]), {"alignDegrees": 73.27}, {})
+    assert held == {"alignDegrees": "-"}, ("negative control: nothing written reads -", held)
 
 
 def self_test_aimed_launch():

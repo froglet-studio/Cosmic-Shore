@@ -213,8 +213,10 @@ after, from the session report. Nothing drawn was removed or lowered: same prism
 resolution and MSAA.
 
 **The 13.3 ms frame of section 7 is the display, not the game.** Amoebius waits for the display's refresh by default
-(`RenderQuality.VSync`), and this display runs at 75 Hz (13.3 ms). So the median frame cannot move with vsync on; what
-moves is how many frames miss a refresh. `--no-vsync` shows the real cost.
+(`RenderQuality.VSync`), and this display runs at 75 Hz (13.3 ms). In these runs more than half of the frames finished
+inside one refresh, so the median reads 13.3 ms whatever the frame cost, and what moves is how many frames miss a
+refresh. That holds only while most frames make the refresh: on a slower machine or build, once more than half miss it,
+the median itself goes up (to 26.7 ms, the next refresh). `--no-vsync` shows the real cost either way.
 
 | | Before (two runs) | After (two runs) |
 |---|---|---|
