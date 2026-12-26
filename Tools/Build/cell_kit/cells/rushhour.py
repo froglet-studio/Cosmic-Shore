@@ -198,7 +198,7 @@ SHOTS = {
     "gantry": by(3, 4.3, 250, -40, 90, 86),
     "low": by(0, 5.4, 170, 190, 90, 92),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Rails", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming, but There Is Time for Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming, but There Is Time for Tea
+  Description: It is a river. It does everything that a river does, it comes down a valley, and goes round bends, and carries things along, and it is fastest in the middle. It is only that it does about a foot a day. For a long time nobody believed it. Then a man put a row of flags right across, from one side to the other, dead straight, and went home, and came back the next summer, and the row was bent like a bow. He was very pleased. There is a hut on it that was built opposite a waterfall and is not opposite the waterfall any more. The cracks are blue all the way down. Those two black stripes are stones that fell off the mountain, going for a ride. It will be here on a Thursday, in about nine hundred years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08adf042537f4cd599e1ecf7c855be6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c65ea4532791d463e1e75b0bee5fc4a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 69565200
+    RestlessExitVolume: 69562000
+    FrenzyEnterVolume: 69611600
+    FrenzyExitVolume: 69602000

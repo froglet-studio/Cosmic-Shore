@@ -129,7 +129,7 @@ SHOTS = {
     "over": eye([200, 1100, 200], [0, 0, 0], 108, [0, 0, -1]),
     "whole": eye([-330, 260, 1060], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Drop", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Rod", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "Banksia", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

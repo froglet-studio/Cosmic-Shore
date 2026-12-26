@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the Way You Are Standing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the Way You Are Standing
+  Description: There is no colour in it. People do not like to be told that. They have come a very long way, and they have paid a man with a lamp. It is only little glass beads, he says, all the same size, ever so small, packed in rows. The light goes in and gets between the rows and comes out the wrong length. That is all it is. If you stand here then it is green. If you go and stand over there it is violet, and it was violet all along, for the people over there. A lady said, then which is it really? He said that he had been down here for thirty years. He said that he used to lie awake. Then he found that if he moved his head from side to side, just slowly, it went all the way across like a fire going through grass. He does that most evenings. He has stopped asking it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1bee7acf9046e38c867dbdc2e8aec599, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 527ed089378d982e3965baee7d8cd58e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 274708200
+    RestlessExitVolume: 274705000
+    FrenzyEnterVolume: 274764600
+    FrenzyExitVolume: 274755000

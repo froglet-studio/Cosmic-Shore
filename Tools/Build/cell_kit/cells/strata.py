@@ -210,7 +210,7 @@ SHOTS = {
     "fault": face(3, 1.8, 300, 690),
     "end": canyon(4, 0.35, 700, 0.9, 640),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Ammonites", "cytoplasm": ("Grain", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

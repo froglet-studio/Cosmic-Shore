@@ -152,7 +152,7 @@ SHOTS = {
     "tunnel": {"pos": ON(0.5).tolist(), "target": ON(0.95).tolist(), "fov": 100},
     "alive": {"pos": (D1 * 930 - T.round_about(D1, 10.0) * 330).tolist(), "target": (D1 * 730).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Brambles", "cytoplasm": ("Dust", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Saguaro", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.6},
     {"species": "Saxifrage", "element": "Charge", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.8},

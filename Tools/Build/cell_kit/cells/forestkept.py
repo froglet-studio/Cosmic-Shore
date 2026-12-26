@@ -158,7 +158,7 @@ SHOTS = {
     "cabin": {"pos": (MID - GO * 520 + UP * 20).tolist(), "target": (MID + GO * 200).tolist(), "fov": 84},
     "below": {"pos": (HOLD * 540 - GO * 330 + SIDE * 120).tolist(), "target": (MID + SIDE * 60).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Brambles", "cytoplasm": ("Spore", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.9},
     {"species": "Monstera", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

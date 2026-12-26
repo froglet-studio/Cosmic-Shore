@@ -148,7 +148,7 @@ SHOTS = {
     "husk": {"pos": (D0 * 640 + S0 * 300).tolist(), "target": (D0 * 800).tolist(), "fov": 86},
     "floor": {"pos": (D0 * 600 - G0 * 120 + S0 * 160).tolist(), "target": (D0 * 440 + G0 * 220).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Burr", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Spillikins", "cytoplasm": ("Burr", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "GreatCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "Earthstar", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

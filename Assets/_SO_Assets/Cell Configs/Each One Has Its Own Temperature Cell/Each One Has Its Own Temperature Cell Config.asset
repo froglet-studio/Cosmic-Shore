@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Each One Has Its Own Temperature Cell Config
+  m_EditorClassIdentifier:
+  CellName: Each One Has Its Own Temperature
+  Description: Do not put your foot in it. In the middle it is blue, the bluest thing you have ever seen, and it goes down and down, and it is so hot that nothing can live in it at all. A little way out there is a ring where it is only very nearly too hot, and there is something that likes that. It lives there and nowhere else. Outside it is the next ring, and something else likes that better. They are all much too small to see, but there are so many of them, all standing exactly where it is comfortable, that they have painted the whole field. So it is a map of how hot it is, drawn by the people who live there. Keep to the boards. Somebody's hat is out in the yellow part, and it is going to stay there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3535d96cabc2ca5c97a094eba5f0686, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4084bdd86123522f244fd12fd6ba56dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 49917200
+    RestlessExitVolume: 49914000
+    FrenzyEnterVolume: 49963600
+    FrenzyExitVolume: 49954000

@@ -233,7 +233,7 @@ SHOTS = {
     "truss": shot(1, 2.6, 0, 0, 0, 180, 0, -14, 100),
     "shuttle": shot(1, 5.05, 230, 250, 190, 0, 0, 125, 76),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Knot", "membrane": "Rails", "cytoplasm": ("Splinter", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},

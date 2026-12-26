@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Tin of Peaches Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Tin of Peaches
+  Description: The ship turned over in the night and went to the bottom, and nearly everybody got off. The cook was in the galley, looking for a tin opener. A ship upside down is a sort of a cup, and there was some air in it, up by the floor, and now the floor is the ceiling. So that is where he is. He is sitting on a table that he has tied together, in the dark, in the last four feet of it. He has got a torch, and one tin of peaches, and a duck that he found, a rubber one, who has been very good about it. Some fish have been in to look. He has sung everything that he knows. The core is the bubble. It has been getting a little smaller. It has not said so to him. Three days it has held on to its edges, and just now there was a tap on the side of the ship, and it was from the outside, and it was a person knocking, with manners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ee90d18da9d04e76360bf37108b20b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5760d976ae226cb05a987d0d579fc74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 269028200
+    RestlessExitVolume: 269025000
+    FrenzyEnterVolume: 269087600
+    FrenzyExitVolume: 269078000

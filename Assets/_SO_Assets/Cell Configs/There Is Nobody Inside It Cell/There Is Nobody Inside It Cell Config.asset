@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nobody Inside It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nobody Inside It
+  Description: Somebody used to be an engineer, and moved to the beach, and began to make animals out of yellow pipe. Each one has a long back that turns, with bends in it, and every bend pushes a pair of legs, and the legs are eleven sticks each and always the same eleven lengths. It took a year to find the lengths. When the sticks are right the foot goes flat along the sand and then up and over, and the back does not go up and down at all, so it does not look like a machine. It looks like something that is going somewhere. The wind gets into the sails and off they go. There are four, and they have never met before. Go underneath one, between the legs, and keep up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22e05276f10a5e4747122a8edcef3925, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77c24e4be9cc2f4c7b6636fe0e1f34b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 23407200
+    RestlessExitVolume: 23404000
+    FrenzyEnterVolume: 23454600
+    FrenzyExitVolume: 23445000

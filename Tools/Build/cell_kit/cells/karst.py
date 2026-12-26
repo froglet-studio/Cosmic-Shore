@@ -250,7 +250,7 @@ SHOTS = {
     "high": river(4.2, 480, 0.7, 170),
     "moon": moon(),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Basalt", "membrane": "Contours", "cytoplasm": ("Whelk", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "Cattail", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},

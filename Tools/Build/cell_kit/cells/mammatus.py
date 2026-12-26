@@ -182,7 +182,7 @@ SHOTS = {
     "rain": look(W.unit(Z - X * 0.6) * 640, -SUN * 800, 98, Y),
     "up": look(HOUSE * 560 + SUN * 90, HOUSE * 1100 + SUN * 240, 102, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Storm", "membrane": "Drizzle", "cytoplasm": ("Rain", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

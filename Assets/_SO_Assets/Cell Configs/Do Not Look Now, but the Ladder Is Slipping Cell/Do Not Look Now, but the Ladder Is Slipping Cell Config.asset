@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Now, but the Ladder Is Slipping Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Now, but the Ladder Is Slipping
+  Description: The top of it is going down the wall, and the bottom of it is going out along the floor. It does not take long. But if you draw it all the way down, a ladder for each moment, one on top of another, then all those straight ladders make a curve, a very good one, with four points, and there is no curve in it anywhere. And there is a man half way up, with a tin of paint. You would think that he comes down in some terrible way. In fact he goes round a perfect quarter of a circle, quite smoothly, still holding the brush. He always wanted to say so afterwards, but nobody ever asked him about that part. There are twelve ladders. Fly under them, where the curve is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b27b96ab42abeb0e8cf0ed288133f735, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2938d16bedcdbe1990bff453701e6e48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 27475200
+    RestlessExitVolume: 27472000
+    FrenzyEnterVolume: 27522600
+    FrenzyExitVolume: 27513000

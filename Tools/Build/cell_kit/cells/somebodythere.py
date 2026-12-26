@@ -191,7 +191,7 @@ SHOTS = {
     "fish": eye(-X * 100 - Z * 700 - UP * 60, X * 900 + Z * 60 + UP * 120, UP, 108),
     "back": eye(-Z * 860 + X * 160 + UP * 260, -UP * 60, UP, 118),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Fangs", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Fangs", "cytoplasm": ("Dust", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

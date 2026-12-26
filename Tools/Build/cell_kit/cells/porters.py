@@ -225,7 +225,7 @@ SHOTS = {
     "inside": eye(LINE[len(LINE) // 2 + 6], LINE[len(LINE) // 2 - 6], 96),
     "end": eye(LINE[4] * 0.62 - AX * 420, LINE[13], 98),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Tendrils", "cytoplasm": ("Gull", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Papyrus", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

@@ -332,7 +332,7 @@ SHOTS = {
     "fire": eye(at(0.0, 5.2) * 330 + AXIS * -480, at(0.0, 5.9) * 820 + AXIS * -480, AXIS, 100),
     "surface": eye(at(0.0, 5.75) * 660 + AXIS * 400, at(0.0, 4.3) * 640 + AXIS * 330, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Gears", "cytoplasm": ("Tadpole", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

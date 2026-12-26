@@ -16,7 +16,7 @@ KEY = "anglerfish"
 SEED = 239
 NAME = "The Lamp"
 DESCRIPTION = "Far down, the core is a lamp, and somebody is holding it. Follow the rod back from the light, slip in between teeth as long as towers, and look round the inside of the mouth before you leave."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Minnow", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Drizzle", "cytoplasm": ("Minnow", "clumps"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living fish that hung its own light in front of its mouth",
     "today": "small creatures gather at a light and are safe there",

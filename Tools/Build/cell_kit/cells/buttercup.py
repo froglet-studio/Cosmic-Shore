@@ -210,7 +210,7 @@ SHOTS = {
     "ice": eye(-X * 160 - Z * 700 + UP * 240, X * 760 - Z * 560, UP, 110),
     "back": eye(-Z * 860 + X * 120 + UP * 160, UP * 0, UP, 116),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Fangs", "cytoplasm": ("Pappus", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Fangs", "cytoplasm": ("Pappus", "clumps"), "sky": "Aurora"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

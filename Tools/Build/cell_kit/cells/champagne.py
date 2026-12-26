@@ -210,7 +210,7 @@ SHOTS = {
     "under": tower(3, 330, 0.8, 95, 210, 92),
     "bottle": tower(4, 400, -1.2, 560, 420),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Filings", "cytoplasm": ("Bubbles", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Orchid", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},

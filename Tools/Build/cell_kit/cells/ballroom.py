@@ -145,7 +145,7 @@ SHOTS = {
     "floor": by(1, 330, -240, 640, 480, 88),
     "above": by(6, 200, 120, 1080, 700, 84),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Score", "cytoplasm": ("Snowflake", "layers"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.6},
     {"species": "Calla", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},

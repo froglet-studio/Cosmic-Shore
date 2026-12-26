@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Fall Out, You Saw It in Half Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Fall Out, You Saw It in Half
+  Description: There was no land, so they made some. You cut reeds and lay them flat on the lake, and lay some more on those the other way, and go on until you can stand on it. It is soft to walk on, like a bed. It rots away at the bottom, so every few weeks you put some more on the top. The houses are reeds as well, and so are the boats, and the boats have got faces, and you can eat the reeds if you are hungry, the white part. The island is tied to a stick, so that it is still there in the morning. And if two families cannot stand one another any longer, nobody has to move house. They get out the long saw. One of these has just been done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 495bcfd48130f477123b2fc5afc93db7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ad733484eddbc320d8f08e00bc705c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 37303200
+    RestlessExitVolume: 37300000
+    FrenzyEnterVolume: 37350600
+    FrenzyExitVolume: 37341000

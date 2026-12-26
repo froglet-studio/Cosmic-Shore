@@ -244,7 +244,7 @@ SHOTS = {
     "side": by(3, -40, 420, 260, (0, 0, 130)),
     "god": by(4, 30, -130, 260, (-118, 40, 230), 80),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Score", "cytoplasm": ("Pappus", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

@@ -7,6 +7,9 @@ _GalacticWidth under 0.15: those two decide what a sky costs."""
 from __future__ import annotations
 
 NO_NET = {"_CellOverlayStrength": 0.0}
+# a sky with everything put out: what is lit in it is named beside it
+ALONE = {**NO_NET, "_NebulaStrength": 0.0, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_AtmosphereStrength": 0.0,
+         "_StarBaseProb": 0.004, "_StarBrightness": 0.3, "_AmbientStrength": 0.05}
 
 SKIES = {
     # nearly nothing out there: the world is alone
@@ -38,6 +41,81 @@ SKIES = {
     "Murk": {**NO_NET, "_AtmosphereStrength": 0.055, "_AtmosphereHeight": -0.55, "_AtmosphereFalloff": 1.5, "_NebulaStrength": 0.65,
              "_NebulaScale": 3.6, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.1,
              "_AmbientStrength": 0.35},
+    # one level line of light all round, as from a ship far out
+    "Horizon": {**NO_NET, "_AtmosphereStrength": 0.085, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 7.0, "_NebulaStrength": 0.10,
+                "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.025, "_StarBrightness": 0.7},
+    # light coming from one end of the sky and gone before the other
+    "Dawn": {**NO_NET, "_AtmosphereStrength": 0.16, "_AtmosphereHeight": 1.0, "_AtmosphereFalloff": 1.6, "_NebulaStrength": 0.3, "_NebulaScale": 1.6,
+             "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.5},
+    # wisps, small and many, with dark between them
+    "Smoke": {**NO_NET, "_NebulaStrength": 0.42, "_NebulaScale": 5.2, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0,
+              "_AndromedaBrightness": 0.0, "_StarBrightness": 0.1},
+    # one far light with a wide ring of haze round it, and nothing else
+    "Beacon": {**NO_NET, "_CoreBrightness": 1.6, "_CoreSize": 0.012, "_CoreHaloSize": 0.22, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.03,
+               "_NebulaStrength": 0.08, "_AndromedaBrightness": 0.0, "_GalacticNormal": (0.2, 0.9, 0.4), "_CoreDirection": (-0.75, 0.31, -0.32)},
+    # a galaxy edge on: one thin bright line, right round
+    "Edge": {**NO_NET, "_GalacticWidth": 0.022, "_GalacticBrightness": 0.7, "_GalacticNoiseStrength": 0.35, "_CoreBrightness": 0.35,
+             "_NebulaStrength": 0.10, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.6, "_GalacticNormal": (0.55, 0.62, 0.56),
+             "_CoreDirection": (0.6, 0.1, -0.7)},
+    # few stars, and near ones: each a lamp with its own arms
+    "Lanterns": {**NO_NET, "_StarDensity": 20.0, "_StarBaseProb": 0.05, "_StarBrightness": 1.6, "_StarGalacticBoost": 0.0, "_NebulaStrength": 0.12,
+                 "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0},
+    # looking up through shallow water: the net gone soft, like light on a pool's floor
+    "Shallows": {"_CellOverlayStrength": 0.075, "_CellOverlayScale": 5.0, "_CellEdgeSharpness": 3.0, "_NebulaStrength": 0.20, "_GalacticBrightness": 0.0,
+                 "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.0, "_AtmosphereStrength": 0.03, "_AtmosphereFalloff": 1.5},
+    # a pane of leaded glass: the net fine, hard and even
+    "Leadlight": {"_CellOverlayStrength": 0.24, "_CellOverlayScale": 11.0, "_CellEdgeSharpness": 20.0, "_NebulaStrength": 0.75, "_NebulaScale": 1.0,
+                  "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.0},
+    # one slow swell of colour over the whole sky, and no feature in it at all
+    "Hush": {**NO_NET, "_NebulaStrength": 0.7, "_NebulaScale": 0.55, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0,
+             "_StarBrightness": 0.0},
+    # ---- the dark ones: as quiet as Abyss, and each with one thing in it to know it by ----
+    # a fire gone to coals: one low red-gold heart with a skirt of warmth, nothing else lit
+    "Coal": {**ALONE, "_CoreBrightness": 0.30, "_CoreSize": 0.02, "_CoreHaloSize": 0.75, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02,
+             "_GalacticNormal": (-0.35, 0.60, 0.72), "_CoreDirection": (0.66, -0.62, 0.42)},
+    # the bottom of a well: a little light straight overhead
+    "Well": {**ALONE, "_AtmosphereStrength": 0.24, "_AtmosphereHeight": 1.0, "_AtmosphereFalloff": 5.5},
+    # the lip of a trench: light only from far below
+    "Trench": {**ALONE, "_AtmosphereStrength": 0.22, "_AtmosphereHeight": -1.0, "_AtmosphereFalloff": 4.0},
+    # one small galaxy a very long way off
+    "Neighbour": {**ALONE, "_AndromedaBrightness": 0.55, "_AndromedaSize": 0.13, "_AndromedaDirection": (0.62, 0.36, -0.70), "_StarBaseProb": 0.006,
+                  "_StarBrightness": 0.4},
+    # a pinch of the smallest stars, dim and even
+    "Pinpricks": {**ALONE, "_StarDensity": 120.0, "_StarBaseProb": 0.022, "_StarBrightness": 0.7},
+    # a band of old light nearly gone, torn by dust
+    "Afterglow": {**ALONE, "_GalacticWidth": 0.10, "_GalacticBrightness": 0.17, "_GalacticNoiseScale": 3.0, "_GalacticNoiseStrength": 1.0, "_DustScale": 1.7,
+                  "_DustStrength": 1.0, "_GalacticNormal": (0.25, 0.55, 0.80), "_CoreDirection": (0.85, -0.5, 0.1)},
+    # one cloud here, one there, and black between
+    "Gauze": {**ALONE, "_NebulaStrength": 0.24, "_NebulaScale": 1.4},
+    # frost on a window: the net so faint and fine that it is felt more than seen
+    "Frost": {**ALONE, "_CellOverlayStrength": 0.07, "_CellOverlayScale": 17.0, "_CellEdgeSharpness": 14.0},
+    # a cage of the widest cells, drawn in pencil
+    "Pencil": {**ALONE, "_CellOverlayStrength": 0.09, "_CellOverlayScale": 2.6, "_CellEdgeSharpness": 24.0, "_StarBaseProb": 0.008, "_StarBrightness": 0.4},
+    # two lights at two ends of the dark: a galaxy on one side, a heart on the other
+    "Vigil": {**ALONE, "_AndromedaBrightness": 0.45, "_AndromedaSize": 0.09, "_AndromedaDirection": (-0.70, 0.28, 0.65), "_CoreBrightness": 0.4,
+              "_CoreSize": 0.010, "_CoreHaloSize": 0.12, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.01, "_GalacticNormal": (0.2, 0.9, 0.4),
+              "_CoreDirection": (0.75, -0.02, -0.64)},
+    # ---- lit by what only a cell's own sky has: curtains, shafts, currents, and other cells ----
+    # light hung in folds, right round
+    "Aurora": {**ALONE, "_CurtainStrength": 0.42, "_CurtainScale": 3.0, "_CurtainHeight": 0.05, "_StarBaseProb": 0.012, "_StarBrightness": 0.5},
+    # one low hem of light in many narrow pleats, like weed under a landing stage
+    "Pleats": {**ALONE, "_CurtainStrength": 0.34, "_CurtainScale": 8.0, "_CurtainHeight": -0.45},
+    # other cells, a colony of them, near and far
+    "Colony": {**ALONE, "_SisterStrength": 0.55, "_SisterCount": 8.0, "_SisterSize": 0.34, "_SisterSeed": 3.0, "_SisterDirection": (0.62, 0.30, -0.72)},
+    # one other cell, so near that it fills a third of the sky
+    "Elder": {**ALONE, "_SisterStrength": 0.45, "_SisterCount": 1.0, "_SisterVeins": 7.0, "_SisterSize": 0.80, "_SisterDirection": (-0.75, 0.25, 0.60),
+              "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # one other cell coming up over a level line of light
+    "Moonrise": {**ALONE, "_SisterStrength": 0.6, "_SisterCount": 1.0, "_SisterSize": 0.30, "_SisterDirection": (0.80, 0.16, 0.58),
+                 "_AtmosphereStrength": 0.07, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 8.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # light coming down through water
+    "Shafts": {**ALONE, "_ShaftStrength": 0.40, "_ShaftScale": 5.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (0.25, 1.0, -0.15)},
+    # light coming up out of the floor
+    "Upwelling": {**ALONE, "_ShaftStrength": 0.45, "_ShaftScale": 9.0, "_ShaftFalloff": 2.6, "_ShaftDirection": (-0.2, -1.0, 0.3)},
+    # the lines of a chart, where the water runs level
+    "Currents": {**ALONE, "_CurrentStrength": 0.32, "_CurrentScale": 1.2, "_CurrentLines": 14.0},
+    # the lines crowded close: marbled paper
+    "Marbling": {**ALONE, "_CurrentStrength": 0.20, "_CurrentScale": 2.6, "_CurrentLines": 26.0, "_CurrentWidth": 0.002, "_NebulaStrength": 0.12},
 }
 
 

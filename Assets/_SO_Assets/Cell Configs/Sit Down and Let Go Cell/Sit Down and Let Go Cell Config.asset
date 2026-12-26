@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sit Down and Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sit Down and Let Go
+  Description: There are a thousand steps down to the salt. The miners looked at the steps, and they looked at each other, and somebody went and got two long tree trunks. You put on leather trousers. You sit down on the two trunks, one leg on each side, and you hold on to the rope with a big glove, and you let go. That is all. It goes from one floor to the next, and then there is a little flat bit where you can say some words, and then there is another one. They went to work like that every morning for four hundred years, in a long row, with a candle each, and all of them were grown men with beards, and all of them went wheee. Coming home was the steps. The core is a lump of the salt. It is pink, and it is made of cubes, and somebody has left a light on inside. It has seen everybody go past. It thinks that people are always this happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c85b19687d0e3fd35d7c634bea7b08b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6d8dac64d87247c7bb98d76a6863f22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 259452200
+    RestlessExitVolume: 259449000
+    FrenzyEnterVolume: 259589600
+    FrenzyExitVolume: 259580000

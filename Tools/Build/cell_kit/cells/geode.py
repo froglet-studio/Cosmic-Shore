@@ -164,7 +164,7 @@ SHOTS = {
     "hall": eye(W.unit(_c + _u * 0.9) * 800, W.unit(_v - _c * 0.3) * 800, 90),
     "teeth": eye(W.unit(-_c + _u * 0.4) * 720, W.unit(-_c - _u * 0.5 + _v * 0.3) * 1100, 90),
 }
-PARTS = {"nucleus": "Druse", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Crazing", "nucleus": "Druse", "cytoplasm": ("Splinter", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "Snowflake", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
     {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 2.0},

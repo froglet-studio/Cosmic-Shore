@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Been in a Hurry Either Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Been in a Hurry Either
+  Description: It is as heavy as a town and it can walk. It goes at about the speed that you would go if you were asleep, and it squashes everything flat, and then somebody has to come behind and put the road back. At the front there is a wheel as tall as a church, and round the wheel there are eighteen buckets, and you could park a car in any of them. It goes round. It takes a slice off the hill, all the way along, and swings, and takes the next slice, very neatly, like somebody at a wedding. The hill goes along its back on a belt and comes out at the other end as a different hill. Five men drive it. One of them makes the soup. They moved a village, once, to let it past, and they moved the church in one piece, and it was only late for one service.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4289574455b0f0579df8497bcc9c9f1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03a7d9e769d4055d6e772e15def2a0dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 53165200
+    RestlessExitVolume: 53162000
+    FrenzyEnterVolume: 53211600
+    FrenzyExitVolume: 53202000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Weather Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Weather
+  Description: There is a storm. Up at the top it is dreadful, and the kelp is forty yards long and it is being pulled about like a kite. But it has got hold of a rock. It did it with its feet, a bit at a time, over and round and under, and they have forked, and forked again, and every end is stuck down as if it had been glued. And in between them all, down here, it is only a bit of a draught. So everybody has come in. There are brittle stars with one arm out of the window. There is an urchin, who got here first, and some worms with their hats on, and a crab who is not usually allowed. Nobody is from the same place. Somebody has started a song. The core is what the kelp has got hold of. It is a perfectly ordinary stone. It has never done anything in its life. Tonight there are a hundred and eleven people, and a kelp, all counting on it, and it has gone very quiet and very round, and it is not going anywhere.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3186b6c2f5be71cf229ad11cfefa7939, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f4186cd25494c00f3243c4593b0ee2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 244410200
+    RestlessExitVolume: 244407000
+    FrenzyEnterVolume: 244469600
+    FrenzyExitVolume: 244460000

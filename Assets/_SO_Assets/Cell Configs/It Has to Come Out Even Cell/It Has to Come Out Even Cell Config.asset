@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Come Out Even Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Come Out Even
+  Description: You can put a wave on a ring, but it has to come out even. If you go once round and you do not arrive at the same height that you left at, then it runs into itself, and very soon there is not a wave there any more. So there can be two, or three, or four, but there can not be two and a half. The small ring has two, and the next has three, and so on up to seven, and there is nothing in between them, ever, at all. This is why anything is hard, and why a table holds up a cup. Somebody is trying for two and a half anyway, on the core, with a skipping rope. Ride the big one all the way round, seven up and seven down, and see that you come back to where you were.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d94996d447150d6288fe8340c8640b8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c3e92bb2294e9daa8d0db9688aea0b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 34309200
+    RestlessExitVolume: 34306000
+    FrenzyEnterVolume: 34356600
+    FrenzyExitVolume: 34347000

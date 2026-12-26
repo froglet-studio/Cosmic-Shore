@@ -232,7 +232,7 @@ SHOTS = {
     "trap": eye(TRAP * 700 - SIDE * 560 + GO * 420, TRAP * 940, -TRAP, 90),
     "ribs": eye(GO * 420 + SIDE * 850, -GO * 700 + SIDE * 500 + AXIS * 420, AXIS, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "PuzzleBall", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

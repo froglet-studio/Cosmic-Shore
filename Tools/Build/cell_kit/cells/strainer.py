@@ -185,7 +185,7 @@ SHOTS = {
     "under": eye(at(-0.1, 2.0, 520), at(-0.5, 3.0, 640), 98, at(-0.1, 2.0)),
     "bend": eye(at(-1.05, 0.9, 980), at(-0.75, 1.4, 660), 88, UP),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Rigging", "cytoplasm": ("Jelly", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.45},
     {"species": "VenusBasket", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

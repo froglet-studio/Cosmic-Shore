@@ -144,7 +144,7 @@ SHOTS = {
     "scar": {"pos": P(SCAR, 1130, 230), "target": P(SCAR, 500, 0), "fov": 88},
     "over": {"pos": P(4.0, 900, 640), "target": P(4.7, 600, 200), "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "Marbling"}
 FLORA = [
     {"species": "ShelfStair", "element": "Mass", "count": 12, "cap": 18, "sites": W.CLIMB, "scale": 0.7},
     {"species": "BeardLichen", "element": "Time", "count": 16, "cap": 24, "sites": W.CLIMB, "scale": 0.8},

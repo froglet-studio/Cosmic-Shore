@@ -16,7 +16,7 @@ KEY = "lion"
 SEED = 233
 NAME = "Into the Wind"
 DESCRIPTION = "A lion looks straight at you round the core. Fly in along the long locks of his mane, out from one eye to the other, under the chin and through his whiskers."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Tussock", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living lion on a rise above living grass, facing the weather",
     "today": "nothing in a cell knows which way the wind blows",

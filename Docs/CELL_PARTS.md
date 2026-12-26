@@ -14,7 +14,13 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 
 ## What there is
 
-`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code.
+`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code, with how many cells wear each.
+Of two parts that suit, take the rarer.
+
+**Quiet backdrops.** A busy world needs a wall that is thin, dark and mostly open, and a dark sky. For a long time Veins and
+Abyss were the only pair of that kind, so on 2026-12-26 they stood behind 291 of 1,580 cells. There are now fourteen such walls and
+thirteen such skies, marked `quiet` in the list, and 225 of those cells were given another pair each by their own subject. When a cell is
+too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` names a cell whose backdrop more than twelve share.
 
 | Nucleus | What it is | Good for |
 |---|---|---|
@@ -34,6 +40,34 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | Shattered | a shell the moment after it broke | eggs, storms, waves |
 | Rootball | a strangler's roots round a tree that is gone | forests, mangroves |
 | Cone | a pine cone, dry and open | conifers, seeds |
+| Gears | eight toothed wheels in mesh, eight more inside, all turning | machines, clocks, music boxes |
+| PuzzleBall | ball inside ball inside ball, through round holes | castles, carved things, games |
+| Kusudama | folded paper, twelve blossoms back to back | paper, kites, festivals |
+| Turbine | blades from pole to pole round a shaft | mills, engines, wind |
+| Suds | soap froth, only the edges where bubbles met | baths, spawn, webs |
+| Flock | birds turning together round nothing | birds, open sky |
+| Scaffold | a climbing frame inside two hoops | fairgrounds, building sites, play |
+| Ribcage | the spine and ribs of something very large | bones, wrecks, whales |
+| Iris | six camera irises, each turning in its rim | lenses, eyes, cinemas, vaults |
+| Storm | bands of cloud wound in to an eye, the inner ones faster | weather, whirlpools, washing, black holes |
+| Splash | six crowns of water and eight drops leaving | baths, rivers, leaps, spills |
+| Segments | an orange with only the skins left, one segment whole | fruit, pods, pumpkins |
+| Orrery | a sun and six worlds on tilted wires, going round | planets, balls, games of chance |
+| Ladder | two strands and their rungs, wound into a ball | cells, blood, railways, zips |
+| Bronchi | one stem forking until its tips make a ball | lungs, trees, nerves, wiring |
+| Stairwell | two flights of stairs winding round one well | houses, towers, dungeons, slides |
+| Nest | twigs wound round three eggs | birds, burrows, hay, things with a home |
+| Parasols | twelve beach umbrellas with their feet together | rain, balloons, bells of flowers, fairs |
+
+**Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
+the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
+glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
+600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
+
+**Eight of them move**: Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
+and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
+wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
 
 | Membrane | What it is | Moves | Good for |
 |---|---|---|---|
@@ -53,10 +87,57 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | Kelp | long stalks with floats and blades | sways down each stalk | kelp forests, tide pools |
 | Mudflat | dried plates curled at the rim | still | dry lakes, shed skins |
 | Plumage | the inside of a wing | feathers lift as air passes | birds, nests, peacocks |
+| Girders | a dome of open girders, some bays never closed | still | machines, coasters, stations |
+| Constellation | knots joined by hairlines, most of the wall empty | still | night, observatories, any small-featured world |
+| Bunting | strings of pennants | each flag lifts as the wind goes by | fairs, kites, streets |
+| Beads | bead curtains on one current | swings down each thread | rooms, reefs, jewellery |
+| Masonry | old brickwork, gone in places | still | castles, cellars, chimneys |
+| Circuit | tracks on a board, each ending in a pad | still | machines, circuits, games |
+| Stitches | a quilter's running stitch | still | cloth, toys; the quietest wall |
+| Webs | orb webs hung in the gaps | trembles | spiders, attics, woods |
+| Contours | a map's contour lines, every fourth heavier | still | hills, islands, weather, anything surveyed |
+| Crazing | cracked ice, each crack stopping at an older one | still | ice, dry ground, old glaze, bone |
+| Orbits | a dozen great hoops, one bead on each | still | clocks, juggling, planets, games |
+| Swirl | sixteen lines from pole to pole at one slant | still | shells, whirlpools, records, spinning things |
+| Filings | iron filings lying along a magnet's pull | still | sparks, stings, nerves, sound |
+| Tendrils | climbing tendrils that coil on nothing | still | climbers, flowers, fruit, jungles |
+| Tussock | tufts of thin grass, far apart | bend as the wind goes over | meadows, heaths, animals on the ground |
+| Spillikins | heaps of long thin sticks | still | felled woods, nests, games, needles |
+| Drizzle | fine straight rain, all one way | still | towns, waterfalls, deep water, bells |
+| Lace | crocheted roundels, no two alike | still | flowers, chalk plankton, old things, tea |
+| Trellis | arched panels of garden trellis | still | climbers, fruit, kitchen gardens |
+| PaperChains | paper chains from hook to hook | still | parties, fairs, toys, games |
+| Rails | railway lines on long curves | still | trains, roads, races, anything on wheels |
+| Telegraph | poles over the hills, four wires sagging | still | machines, messages, wide country |
+| Fronds | fern fronds in clumps | still | woods, wet valleys, plants that hunt |
+| Brambles | arching canes, thorns raked back | still | old trees, seed heads, thickets, ruins |
+| Geese | skeins of geese, all bound one way | each beats its wings, the beat running back down the skein | skies, birds, autumn, things that fly |
+| Rigging | shrouds with ratlines, stays from head to head | still | ships, tents, harbours, ropes |
+| Score | ribbons of written music | still | instruments, dances, clocks |
+| Tracery | the stone of tall windows, the glass gone | still | old buildings, knights, glass |
+| Clockwork | trains of thin wheels, tooth in gap | each wheel turns against its neighbours | machines, clocks, sums, puzzles |
+| Pinwheels | paper pinwheels | spin, each at its own pace | wind, fairs, summer |
+| Butterflies | butterflies in drifts | open and close their wings | flowers, gardens |
+| Lampions | strings of paper lanterns | swing from the string | parties, evenings, crowds |
+| Flames | tongues of flame in outline | lick to and fro | hearths, kitchens, fire |
+| Lightning | forked lightning, caught | still | storms, nerves, anything about to go off |
+| Steam | wisps that rise and roll over | still | kettles, baths, hot springs, soup |
+| Pawprints | the tracks of something that walked right round | still | animals, lost things, long walks |
+| Ammonites | ribbed ammonites lying as they settled | still | sea beds, rock, shells, deep time |
+| Labyrinths | round mazes, one way in | still | puzzles, queues, burrows, offices |
 
-Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr, and
-`Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
+A wall made of small solid shapes (Geese, Butterflies, Pinwheels) is dark violet: put a black sky behind it, never Dawn or Tissue,
+whose blue is as dark as the birds are and swallows them.
+
+Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
+Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
+Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
+Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), and `Dust` for the shared one.
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
+figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
+`whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
+the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
+broad walls the figure is hidden. The count of motes is the same
 in each, and the emptiest place still gets some.
 
 | Sky | What it is | Good for |
@@ -70,6 +151,49 @@ in each, and the emptiest place still gets some.
 | Hearth | the galaxy's heart, near and warm; light comes from one side | hives, nests, forests |
 | Spiral | another galaxy, seen whole | sponges, still worlds |
 | Murk | lit water, deeper on one side | reefs, ponds, kelp |
+| Horizon | one level line of light all round | flat country, ships, fairs |
+| Dawn | light from one end of the sky, gone before the other | mornings, castles, kites |
+| Smoke | small wisps, many, with dark between | webs, fires, chimneys |
+| Beacon | one far light in a ring of haze | coasts, lonely worlds |
+| Edge | a galaxy edge on, one thin bright line | observatories, sharp worlds |
+| Lanterns | few stars and near ones, each with its own arms | music, parties, small rooms |
+| Shallows | the net gone soft, like light on a pool's floor | reefs, whale falls, baths |
+| Leadlight | a fine hard net over slow colour | glass, circuits, chapels |
+| Hush | one slow swell of colour, no feature in it | busy worlds that need a quiet back |
+| Coal | a fire gone to coals, low on one side | burnt woods, kitchens, furnaces |
+| Well | a little light straight overhead | gorges, gardens, anything looked up from |
+| Trench | light only from far below | deep sea, ice, cells at work |
+| Neighbour | one small galaxy, a long way off | lonely worlds, long journeys |
+| Pinpricks | the smallest stars, dim and even | thin lines, maps, clocks |
+| Afterglow | a torn band of light nearly gone | evenings, ruins, old things |
+| Gauze | a cloud here and there, black between | fruit, soft things, still water |
+| Frost | a net so faint it is felt more than seen | ice, microbes, knitting |
+| Pencil | very wide cells, drawn in pencil | drawings, machines, paper |
+| Vigil | two small lights at two ends of the dark | pairs, night streets, waiting |
+| Aurora | light hung in folds, right round | snow, birds, night, the north |
+| Pleats | one low hem of light in many narrow pleats | kelp, theatres, willows, jellies |
+| Colony | other cells, near and far | microbes, colonies, eggs |
+| Elder | one other cell, so near that it fills a third of the sky | one great creature, one lonely thing |
+| Moonrise | one other cell coming up over a level line of light | deserts, shores, fairs, night roads |
+| Shafts | light coming down through water | forests, ponds, halls, wrecks |
+| Upwelling | light coming up out of the floor | vents, roots, cellars, fires |
+| Currents | the lines of a chart, wide apart | rivers, wind, sailing, roads |
+| Marbling | the same lines crowded close | shells, stone, paper, fruit |
+
+**The last nine are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
+(`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
+drawn before and after, the shared sky is the same to the last texel. They mix with the older numbers, so a new sky may be a few
+sisters over a Horizon, or shafts through a Murk. Kept from trying them in the game:
+
+- **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
+- **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **They are lost on a cell that is a room.** Where the prisms themselves close the cell (most caves) no sky shows; leave it alone.
+- **A sister cell is a ball**: rim, veins on the near side and the far, a nucleus lit from the core's side. Never a disc.
+
+A change to the shader is made in three places: the shader, `Port/src/CosmicShore.Render/HyperSeaSkyboxGlsl.cs` with the names in
+`SkyboxPass.cs` (the game without Unity), and `cell_kit/sky_look.py` (the kit's pictures). `python3 Tools/Build/cell_kit/sky_proof.py
+--since <commit>` compiles the shipped HLSL, draws every sky with it and with the kit, and says where they part. A new thing in the
+sky also needs its line in `SkyPassage.Features`, or a voyage will make it jump.
 
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
 game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
@@ -82,7 +206,8 @@ of the membrane radius (`SkyPassage`). What two skies lay alike is mixed all the
 changes in the dark and comes up as the new one. So a sky that moves one thing (Nursery's clouds) crosses more gently than
 one that moves everything (River), and a world with no sky of its own changes nothing.
 
-The kit's pictures do not draw it; look in the real game.
+The kit's pictures draw it too; `python3 Tools/Build/cell_kit/sky.py [Name ...]` photographs skies in the real game in about a
+minute, one boot for all of them. New numbers in `parts/skies.py` need no asset and no build to be tried.
 
 ## Rules a part may not change
 
@@ -120,5 +245,7 @@ The kit's pictures do not draw it; look in the real game.
 - **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
   that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
 - **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
+- **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a
+  mote of the world's own subject says more than a neutral chip.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.

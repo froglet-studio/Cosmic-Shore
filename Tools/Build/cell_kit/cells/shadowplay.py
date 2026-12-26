@@ -218,7 +218,7 @@ SHOTS = {
     "horse": facing(3, -360),
     "crocodile": facing(4),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Stitches", "cytoplasm": ("Ash", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Orchid", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},
