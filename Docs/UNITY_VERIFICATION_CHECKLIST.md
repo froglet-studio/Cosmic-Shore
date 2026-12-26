@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Swings Round with the Water Still In**: Go along the water on the bridge while it is turning. Then drop down over the edge and follow the ship.
+2. **He Swallows the Soprano in Act Two**: Come in over the front rows, go round his ears and in at his mouth, and mind his teeth.
+3. **It Has Not Been Cold Enough Since**: Skate in behind somebody big, go under every bridge, and keep going until you are back where you started.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is". Never run in Unity. Toy Box, Cell Selector.

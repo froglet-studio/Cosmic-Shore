@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since** (2026-12-25), three cells:
+
+- **It Swings Round with the Water Still In**: A small canal crosses a big canal on a bridge, and the whole bridge is turning round with the water still in it, so that a tall ship can go by underneath. There is a man in a tower in the middle who does it with a lever.
+- **He Swallows the Soprano in Act Two**: An opera on a lake. The stage is an enormous head with a hand on each side of it, and one of the hands is holding a balloon. The chorus come on by boat, and the audience are on the shore with blankets.
+- **It Has Not Been Cold Enough Since**: Thousands of skaters going round eleven towns on frozen canals before it is light, each with a lamp on. There are carpets under the bridges where the ice is bad, and pea soup on the bank.
+
 **Follow the Arrows and Hope, Mind His Foot, You Will Never Guess What It Is** (2026-12-25), three cells:
 
 - **Follow the Arrows and Hope**: Giant concrete arrows across a desert, each with a light on a tower beside it. They are there so that a small open plane full of letters can find its way across the country at night.
