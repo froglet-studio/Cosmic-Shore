@@ -27,6 +27,7 @@ namespace CosmicShore.Render
             Forcefield = 7,
             PrismSlice = 8,
             Vessel = 9,
+            ArkHull = 10,            // the round Ark's hull, term for term
         }
 
         /// <summary>guid → (family, the asset it was written against).</summary>
@@ -40,6 +41,7 @@ namespace CosmicShore.Render
             ["11986b08af564954bb111977a5cf4dac"] = (Kind.Crystal, "Assets/_Graphics/Materials/Graphs/CrystalGraph.shadergraph"),
             ["0d2382aa91a61b6220c03dc1763fd26f"] = (Kind.Forcefield, "Assets/_Graphics/Materials/Graphs/ForcefieldCrackle.shader"),
             ["7056edc966584b3b99b6509922ebffe6"] = (Kind.PrismSlice, "Assets/_Graphics/Materials/Graphs/PrismSlice.shader"),
+            ["2d52b8acae9e4c5c91f31bd9a7e862d9"] = (Kind.ArkHull, "Assets/_Graphics/Materials/Shaders/ArkRoundHull.shader"),
             ["0236447d5f06b0541a43756d85b5f222"] = (Kind.Vessel, "Assets/_Graphics/Materials/Graphs/VesselGraph.shadergraph"),
         };
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Crack It and Shake It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Crack It and Shake It
+  Description: Bend it until you hear it go. Inside the soft tube there is a thin glass one, and inside that there is something that has been kept away from everything else on purpose. They have now met. It does not get warm. It only gets bright, all along the edge where one is curling into the other, and it will go on until some time after your bedtime and be on the floor of the car in the morning. Go in through the snapped end, past the teeth of the glass, and ride a curl out of the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e995254280fce7c4b50d16dfa916a62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7fd54ae9481cc7c56c7e3a27b412a6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 107542200
+    RestlessExitVolume: 107539000
+    FrenzyEnterVolume: 107589600
+    FrenzyExitVolume: 107580000

@@ -106,7 +106,7 @@ namespace CosmicShore.Editor
                 bool background = EditorGUILayout.ToggleLeft(new GUIContent("Upload in background",
                     "Upload on background threads while you work. Off: only when you press Upload all."), settings.UploadInBackground, GUILayout.Width(170));
                 bool live = EditorGUILayout.ToggleLeft(new GUIContent("Record video while I play",
-                    "Record a real MP4 of each match as you play it, so it needs no render afterwards."), settings.RecordVideoWhilePlaying, GUILayout.Width(190));
+                    "Record a real MP4 of each match as you play it, so it needs no render afterwards. Only once the server and key are set; on a PC with built-in graphics the video is rendered after Play instead."), settings.RecordVideoWhilePlaying, GUILayout.Width(190));
                 if (EditorGUI.EndChangeCheck())
                 {
                     settings.RecordVideoWhilePlaying = live;

@@ -64,64 +64,14 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
 
-def curtains(w):
-    for i in range(6):
-        d = OCTA[i]
-        s = Seat(np.zeros(3), d, i)
-        def sheet(u, v, i=i):
-            a = u * TAU * 0.62 + i
-            r = 560 + 330 * v + 55 * math.sin(a * 6 + i)
-            lat = 0.35 + 0.16 * math.sin(a * 5) + 0.10 * v
-            return s.polar(r * math.cos(lat), a, r * math.sin(lat))
-        surface(w, sheet, 90, 7, lambda a, b, i=i: T[(i + b // 3) % 3] if b % 3 else N, 1.6, 0.74)
-
-
-def helix(w):
-    for i in range(3):
-        s = Seat(np.zeros(3), OCTA[i], i)
-        for m in (0, math.pi):
-            pts = []
-            for t in np.linspace(0, 1, 420):
-                a, q = t * TAU * 0.96, t * TAU * 9 + m
-                R = 790 + 105 * math.cos(q)
-                pts.append(s.polar(R, a, 105 * math.sin(q) + 120 * math.sin(2 * a + i)))
-            w.rod(pts, 20, 7, 24, T[(i + (m > 0)) % 3], normal=lambda p: p)
-        for k in range(88):
-            t = k / 88
-            a, q = t * TAU * 0.96, t * TAU * 9
-            c = s.polar(790, a, 120 * math.sin(2 * a + i))
-            o = s.polar(790 + 90 * math.cos(q), a, 90 * math.sin(q) + 120 * math.sin(2 * a + i)) - c
-            w.rod([c - o, c - o * 0.06], 8, 5, 40, N)
-            w.rod([c + o * 0.06, c + o], 8, 5, 40, T[(i + 2) % 3])
-
-
-def sponge(w):
-    for i, d in enumerate(W.fibonacci(8)):
-        s = Seat(d * 430, W.unit(d + 0.25 * w.rng.normal(size=3)), i)
-        H = 560 + 70 * math.sin(i)
-        rad = lambda t: 62 + 62 * math.sin(math.pi * min(1, t * 0.72 + 0.05))
-        bend = lambda t: 90 * math.sin(t * 2.2 + i) * t
-        at = lambda t, a: s.polar(rad(t), a, H * t) + s.x * bend(t)
-        for k in range(12):
-            a = k * TAU / 12
-            w.rod([at(t, a) for t in np.linspace(0, 1, 30)], 6, 5, 26, T[i % 3])
-            for m in (-1, 1):
-                w.rod([at(t, a + m * t * 4.4) * 1.0 + W.unit(at(t, a + m * t * 4.4) - s.p(0, 0, H * t) - s.x * bend(t)) * 7 * m for t in np.linspace(0, 1, 44)], 4, 3, 20, N if m > 0 else T[i % 3])
-        for t in np.linspace(0.03, 1, 20):
-            w.ring(s.p(0, 0, H * t) + s.x * bend(t), s.z, rad(t) - 8, 4, 4, 22, T[i % 3])
-
-
 # What each form could be (agreed with Garrett, 2026-12-23, by its number on the first picture of 24): fallen fauna are
 # 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and 21 Siphonophore; 4 Orb Webs is built by living
 # spiders; 8 Volvox is living fauna; the rest are living flora, 6 Radiolaria and 24 Peacock included.
-# The six fallen and Volvox are cells now (cells/<key>.py), so every row still here is a living plant.
+# All 24 are cells now (cells/<key>.py), so the table is empty. The drawing tools above stay for the next lineup: sketch a
+# concept in a function here, add its row, and draw it before building it.
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
-LINEUP = {
-    "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
-    "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
-    "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
-}
+LINEUP = {}
 
 
 def draw(keys, out):

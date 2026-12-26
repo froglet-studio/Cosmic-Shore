@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Game;
 using CosmicShore.Gameplay;
@@ -301,7 +302,9 @@ namespace CosmicShore.Gameplay
                 if (ComputeWaitsForHostConfig(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig,
                         hasPin: false, _hostConfigWaitExpired))
                     return null;
-                if (!IntensityChoiceReady) return null;
+                if (!IntensityChoiceReady || !WorldChoiceReady) return null;
+                var world = PickedWorldConfig();
+                if (world) return world;
 
                 switch (cellTypeChoiceOptions)
                 {
@@ -2284,6 +2287,21 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A mode that can be played in any world waits for the host's pick the same way (Cell.World.cs).
+            if (!WorldChoiceReady)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Ecology, $"[Cell {ID}] config choice deferred until the match's " +
+                    "world is received. Retrying on OnInitializeGame.");
+                return;
+            }
+
+            var picked = PickedWorldConfig();
+            if (picked)
+            {
+                LatchConfig(picked);
+                return;
+            }
+
             int hostIndex = TakeHostConfigIndex();
             var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
@@ -2294,7 +2312,12 @@ namespace CosmicShore.Gameplay
                 _ => 0
             };
 
-            runtime.Config = CellConfigs[index];
+            LatchConfig(CellConfigs[index]);
+        }
+
+        void LatchConfig(CellConfigDataSO assigned)
+        {
+            runtime.Config = assigned;
 
             // Seed the fauna release gate from the biome BEFORE any spawner can tick. A mode
             // that seals its cell (Cleave) must not depend on its controller's OnNetworkSpawn
@@ -2302,7 +2325,6 @@ namespace CosmicShore.Gameplay
             // StartSpawnerForMode by construction, so the seal is in place from the first tick.
             // Mode writes (Cell.FaunaReleaseTier) always win afterwards, and RestartSpawnerForMode
             // does not come back through here, so a release is never silently re-sealed.
-            var assigned = CellConfigs[index];
             if (assigned && assigned.SpawnProfile)
                 FaunaReleaseTier = assigned.SpawnProfile.InitialFaunaReleaseTier;
 
@@ -2479,6 +2501,9 @@ namespace CosmicShore.Gameplay
         void SpawnVisuals(bool spawnEnvironment = true)
         {
             if (!cellConfigData) return;
+
+            // The sky is the whole screen's, so only the world being flown sets it, never one beside it.
+            if (!IsSatellite && Application.isPlaying) PlatformRenderApplier.ShowCellSky(this, cellConfigData.Sky);
 
             // Every spawn here is guarded for repeat Initialize passes (the lazy-init nudge in
             // InitilizePostFirstCellItem, then OnInitializeGame). The fields hold ONE of each and
@@ -3683,6 +3708,7 @@ namespace CosmicShore.Gameplay
 
             // sharedMesh on an instance only repoints THIS filter (doesn't mutate the prefab asset).
             mf.sharedMesh = _pendingNucleusMesh;
+            if (nucleus.TryGetComponent(out NucleusMotion motion)) motion.HideParts();
             // The mesh is already world-sized, so render at unit scale - overrides the prefab's base
             // scale and any world-radius request (which targeted the original sphere mesh's bounds).
             nucleus.transform.localScale = Vector3.one;

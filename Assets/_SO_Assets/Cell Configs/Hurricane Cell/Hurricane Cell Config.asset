@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hurricane Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hurricane
+  Description: One storm with two eyes, closed round the core. Drop down the stadium of the great eye, follow a lane between towering clouds all the way round, and climb out by the funnel at the far side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7beaa256d1b6f01bda6779e25c5d901, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79ff647c0aaceb65d27703b3d2927129, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbde6f5ceb57411570ead387e35f35fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15300
+    RestlessExit: 15100
+    FrenzyEnter: 27400
+    FrenzyExit: 26800
+    RestlessEnterVolume: 48264200
+    RestlessExitVolume: 48261000
+    FrenzyEnterVolume: 48351600
+    FrenzyExitVolume: 48342000

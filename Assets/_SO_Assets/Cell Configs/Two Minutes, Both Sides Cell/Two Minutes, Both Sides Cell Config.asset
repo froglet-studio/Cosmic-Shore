@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Minutes, Both Sides Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Minutes, Both Sides
+  Description: They had only just got the roof on. It has been a good place, warm, with sugar arriving three times a day, and somebody was talking about a school. Then the light went on and the sky came down. It is going from left to right. It smells of mint. Whoever is holding it is thinking about something else and will be finished in about forty seconds, which is not two minutes, whatever they say downstairs. Fly between the bristles ahead of the foam, and see how much of the town is left on the far side of the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebe14e933e5f321a99bd0a7cfbfc52ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94929552a116b12690800618989e1878, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 91166200
+    RestlessExitVolume: 91163000
+    FrenzyEnterVolume: 91212600
+    FrenzyExitVolume: 91203000

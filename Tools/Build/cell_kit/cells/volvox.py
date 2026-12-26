@@ -3,11 +3,13 @@ their paths hang the eight mothers that already burst, their nets torn open on o
 
 The living globes are the great Volvox (fauna_kit/ladder/colonies/great_volvox.py), seated on three crossing circles
 (ShapeshifterSeats). The circles leave the eight corners of a cube free, so that is where the dead ones hang.
+Over the core lies the rest of the pond drop: long green threads with a ribbon wound inside, and desmids, each two halves that mirror.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "volvox"
@@ -93,7 +95,7 @@ def husk(w, i, d):
         side = np.cross(P[n], tear)
         side = side if np.linalg.norm(side) > 0.05 else a
         w.plate(X[n], P[n], side, (13.5, 5, 13.5) if not edge else (11, 5, 17), other if edge or n % 6 == 0 else sash(math.cos(lat[n])))
-        if not edge and n % 3 == 0:                        # its two flagella, still out, still whipped
+        if not edge and n % 6 == 0:                        # its two flagella, still out, still whipped
             s, t = W.unit(np.cross(side, P[n])), W.unit(side)
             for sign in (-1, 1):
                 root = X[n] + P[n] * 6 + s * sign * 3.2
@@ -108,9 +110,60 @@ def husk(w, i, d):
         w.sow(o + v * (HUSK - 9), -v, W.BED if k % 2 else W.BASKET)
 
 
+def desmid(w, d, go, size, dom):
+    """One cell in two mirrored halves: each a fan of five notched lobes, joined at a narrow waist."""
+    side = np.cross(d, go)
+    c = d * (436 + size * 0.18)
+    w.part = "desmid"
+    w.plate(c, d, side, (size * 0.16, 4, size * 0.30), W.BLUE)
+    for m in (-1, 1):
+        for k in range(5):
+            a = (k - 2) * 0.62
+            o = W.unit(go * m * math.cos(a) + side * math.sin(a) + d * 0.16)
+            long = size * (0.84 if k == 2 else 0.74)
+            w.plate(c + o * long * 0.44, W.unit(d - o * 0.16), o, (size * 0.21, 3, long * 0.56), dom)
+            for q in (-1, 1):
+                f = W.unit(o + np.cross(d, o) * q * 0.34)
+                w.plate(c + f * long * 0.92, W.unit(d - o * 0.16), f, (size * 0.12, 3, long * 0.30), W.BLUE if k == 2 else dom)
+
+
+def drop(w, rng):
+    """What lives on the bottom of the drop: threads that follow its slow turning, and desmids in the gaps."""
+    room = D.Room(w)
+    for i, line in enumerate(D.streams(D.wander(5, 1.1), 0.46, step=0.072, longest=54, shortest=9, seed=3)):
+        r = 13.0
+        dom = W.TEAMS[i % 3]
+        for k in range(len(line) - 1):
+            a, b = line[k], line[k + 1]
+            go = W.unit(b - a)
+            mid = W.unit(a + b)
+            side = np.cross(mid, go)
+            c = mid * (434 + r)
+            L = 432 * np.linalg.norm(b - a)
+            w.part = "thread"
+            for m in (-1, 1):                               # the clear wall, and where one cell meets the next
+                w.plate(c + side * m * r, side, go, (9, 2.6, L * 0.84), W.BLUE)
+            if k % 2 == 0:
+                w.ring(a * (434 + r), go, r * 1.05, 4, 3, 6, W.BLUE)
+            w.part = "ribbon"
+            for q in range(3):                              # the green ribbon that winds inside it
+                t = (k * 3 + q) * 0.9
+                o = side * math.cos(t) + mid * math.sin(t)
+                w.plate(c + go * L * ((q + 0.5) / 3 - 0.5) + o * r * 0.62, o, W.unit(go + np.cross(go, o) * 0.8), (6, 2.6, L * 0.34), dom)
+    room.see()
+    turning = D.wander(12, 1.8)
+    n = 0
+    for d in D.scatter(rng, 160, 0.16):
+        size = 30 + 22 * rng.random()
+        if n < 40 and room.free(d * 442, size * 0.8, size):
+            desmid(w, d, turning(d), size, W.TEAMS[n % 3])
+            n += 1
+
+
 def build(w):
     for i, d in enumerate(CORNERS):
         husk(w, i, d)
+    drop(w, np.random.default_rng(SEED))
 
 
 def door(i, back, turn=0.35):
@@ -122,9 +175,11 @@ def door(i, back, turn=0.35):
 SHOTS = {
     "whole": {"azimuth": 24, "elevation": 17, "radius": 1050, "distance": 1.0, "centreOrigin": True, "fov": 48},
     "near": {"azimuth": 62, "elevation": -14, "radius": 1050, "distance": 0.60, "centreOrigin": True, "fov": 64},
+    "drop": {"pos": [330, 330, 330], "target": [-60, 300, 330], "fov": 84},
     "torn": door(0, 520),
     "inside": {"pos": [560, 330, 120], "target": [760, 560, -60], "fov": 84},
 }
+PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Spore", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "PixieCup", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 1.8},
     {"species": "Lantern", "element": "Time", "count": 8, "cap": 11, "sites": W.LEDGE, "scale": 1.4},

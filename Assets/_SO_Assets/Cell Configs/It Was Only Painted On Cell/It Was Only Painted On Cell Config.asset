@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Painted On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Painted On
+  Description: It took all morning. There was a tin of black for the hole, and a tin of grey for the stones round the edge, and he did the rails last, getting smaller and smaller, and he stood back with his thumb up. You would have sworn. Then he hid behind a cactus. What was supposed to happen was that the other one would come along the road at eighty miles an hour, and go into it, and go flat. The other one came along the road at eighty miles an hour, and went into it, and went through. You could hear the feet getting quieter. He came out and felt the rock. It was rock. It was still wet. He was standing there with paint on his nose, and thinking about that, when he heard the whistle. The core is the front of the train. It would like to know who put a hill here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d15108bde7880e3939096454b443eea2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72d9f427f154572cf0b03944ac680212, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 29900
+    FrenzyExit: 29300
+    RestlessEnterVolume: 105578200
+    RestlessExitVolume: 105575000
+    FrenzyEnterVolume: 105642600
+    FrenzyExitVolume: 105633000

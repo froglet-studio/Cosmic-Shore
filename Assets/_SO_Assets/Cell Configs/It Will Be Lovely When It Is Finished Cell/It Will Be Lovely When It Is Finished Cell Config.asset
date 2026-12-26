@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Lovely When It Is Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Lovely When It Is Finished
+  Description: A burrow, twelve thousand years ago. It was not made by water, and it was not made by people. The core is a giant sloth, about as big as a lorry, and he is digging it, by hand. His grandfather began it. His father did the bend. He is doing the spare room. It is going to have a window. He does two scoops, and then he has a sit down, and thinks about the next scoop. The marks are all still in the walls. The armadillo next door, who is the size of a car, comes round every hundred years to ask how it is coming on, and he says nearly there. It was an ice age when they started. Somebody has just put a head in to say that it is over, and could he keep the noise down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef838ef4041e64631c10adbf31c116e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da282477a12c44f8825055afa2e367ff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 325634200
+    RestlessExitVolume: 325631000
+    FrenzyEnterVolume: 325693600
+    FrenzyExitVolume: 325684000

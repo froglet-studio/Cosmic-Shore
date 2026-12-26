@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Backs the Straight One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Backs the Straight One
+  Description: Five slides start at the same place and finish at the same place. One is dead straight, and it is the shortest, and all the money is on it. One droops a little. One drops away like the side of a bucket and then has to go along the flat for ages. Five balls were let go at the same moment. The straight one is still thinking about it, and the one that has gone right down in the dip and is on its way up the other side has already won, and it wins every time, and nobody has ever learned. There are four sets of these round the core, and a crowd at every one. Fly down with the ball that is winning, and look back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19f1d0f680b1a7d101c178131df79a97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe0318fb2b0e986dae02b9a6908dd4e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 34159200
+    RestlessExitVolume: 34156000
+    FrenzyEnterVolume: 34207600
+    FrenzyExitVolume: 34198000

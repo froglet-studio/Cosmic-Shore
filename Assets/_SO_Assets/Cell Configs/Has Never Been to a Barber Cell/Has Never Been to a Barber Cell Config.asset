@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Never Been to a Barber Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Never Been to a Barber
+  Description: High up on a dead oak, where a branch came off, there is a head of white hair. That is all there is. There is no face, there are no ears, there is nobody in it. It began as a small pale lump, and it had a think, and it grew a tooth, straight down, very soft, about as long as a fingernail. And then it had nothing else on, so it grew eleven thousand. Every one of them hangs dead straight, because the rain has to know where to go. A squirrel comes and looks at it. It tastes of crab, apparently. It would like to be asked, first, if you would not mind. Fly up under the fringe, in between the teeth, once round the light, and out through the parting. Nobody has touched it before. It is so soft.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1289cf89806ff340fb30a3a41cdc076, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6c50503d9a808d26c7c70b7fc166674, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 75353200
+    RestlessExitVolume: 75350000
+    FrenzyEnterVolume: 75400600
+    FrenzyExitVolume: 75391000

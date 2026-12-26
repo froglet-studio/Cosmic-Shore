@@ -938,10 +938,12 @@ namespace CosmicShore.Gameplay
         public bool ModelStanding => _modelRoot;
 
         /// <summary>Advance the slow orbit. Driven by the session, so the arena owns no clock.</summary>
-        public void TickArenaCamera(float deltaSeconds, float degreesPerSecond)
+        /// <param name="visible">The part of the texture the window shows: only that much is drawn.</param>
+        public void TickArenaCamera(float deltaSeconds, float degreesPerSecond, Rect visible)
         {
             if (!_arenaCamera || !_arenaCamera.enabled) return;
             FrameCell(deltaSeconds * degreesPerSecond);
+            HiddenWorldCrop.CropTo(_arenaCamera, visible);
         }
 
         /// <summary>Stand the arena camera down - the gameplay camera is taking the window.</summary>
@@ -1028,6 +1030,6 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public Pose SpawnPose(ModePreviewDefinitionSO definition, int seat = 0)
             => definition.ResolveSpawnPose(Origin, Cell ? Cell.ExpectedNucleusWorldRadius : 0f, seat,
-                                           Intensity);
+                                           Intensity, WorldLibrarySO.FindWorld(Cell && Cell.Config ? Cell.Config.name : null));
     }
 }

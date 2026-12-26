@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Chalk Wheels Cell Config
+  m_EditorClassIdentifier:
+  CellName: Chalk Wheels
+  Description: A drifting plant too small to see wears a globe of chalk wheels, and white cliffs are made of nothing else. Dive through a hub, race round between the two shields, and leave by the gap where the last wheels are coming loose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec121b521d20827d64eee3382dfc2d3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 92d57f67c27c8015c7edd19ff57ea781, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 47495200
+    RestlessExitVolume: 47492000
+    FrenzyEnterVolume: 47548600
+    FrenzyExitVolume: 47539000

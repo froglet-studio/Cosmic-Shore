@@ -512,6 +512,7 @@ namespace CosmicShore.UI
             ApplyAIDifficultyPresentation();
             InitializeConfigControls(selectedGame);
             RefreshSwitchbackSeedPicker();
+            RefreshWorldPicker();
             InitializeDefaultShipFromAvailable();
             RefreshVesselPicker();
             RefreshStartAvailability();
@@ -1086,7 +1087,8 @@ namespace CosmicShore.UI
             session.SetDefinition(definition && definition.CanTestFlight ? definition : null,
                                   ResolveModeVessel(game),
                                   PreviewIntensity(game),
-                                  sparringPartner: game && game.MinPlayersAllowed >= 2);
+                                  sparringPartner: game && game.MinPlayersAllowed >= 2,
+                                  world: PickedPreviewWorld(game));
 
             if (_activePanel is MinigameLaunchPanel minigamePanel)
             {
@@ -3236,6 +3238,7 @@ namespace CosmicShore.UI
             ApplyAIDifficultyPresentation();
             InitializeConfigControls(game);
             RefreshSwitchbackSeedPicker();
+            RefreshWorldPicker();
             InitializeDefaultShipFromAvailable();
             RefreshVesselPicker();
             RefreshStartAvailability();

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Always Room for a Smaller One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Always Room for a Smaller One
+  Description: Somebody put the core in a round box and then put in the biggest ball that would fit beside it, and then the next biggest, until they would not go in any more. But there were gaps, so they got some smaller ones. There were gaps between those. Every ball here touches all its neighbours and squashes none of them, and it could go on for ever, and the box would never be quite full. They are only hoops, so you can fly in and out of any of them. Go through from a big one to a small one to a smaller one and see where you have to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5a3d6a315de6c44f6e811f9184409e64, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f72d383c6114c7ba29f65d560acda8ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 342cd62cee6fccf3e473f9bec3d0219c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 92959200
+    RestlessExitVolume: 92956000
+    FrenzyEnterVolume: 93006600
+    FrenzyExitVolume: 92997000

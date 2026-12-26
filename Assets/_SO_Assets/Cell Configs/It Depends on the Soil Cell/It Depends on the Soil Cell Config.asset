@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Depends on the Soil Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Depends on the Soil
+  Description: Ask it what colour it is and it will ask you what it is standing in. Sour ground and it comes out one way, sweet ground and it comes out the other. This one has a foot in each. There was a family in the big house who wanted the other colour from next door, and every night somebody crept out and buried rusty nails under it, and every night somebody else crept out and buried eggshells, and nobody ever said a word about it at breakfast. Fly in where the flowers have been cut for the hall table, along the thin green stalks, round the core, and out by the other colour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f25eb4050a7c2d9f57f24cb52ff06c5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9601e6bbec73e4aedbe8b11cf8d952a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 32995200
+    RestlessExitVolume: 32992000
+    FrenzyEnterVolume: 33041600
+    FrenzyExitVolume: 33032000

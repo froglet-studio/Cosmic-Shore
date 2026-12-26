@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Only Went In to Make the Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Only Went In to Make the Tea
+  Description: There was a star here, and it was a perfectly good one. It ran out of things to burn, and fell in on itself, and came straight out again. That was the flash, and one person missed it. What is left goes on getting bigger. The light stuff is pushed from behind by the heavy stuff, and it does not go smoothly, so it has come through in fingers, and every finger has rolled over at the end into a mushroom. In the middle, where the star was, there is a thing the size of a town that goes round thirty times a second. On a rock at the edge there is a telescope, and a chair, and somebody holding two cups. Fly out along a finger to the cap, and round under the rim of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fec77cf75cbb55e2cdf4e256c5f4e3b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78f5f6bdddf04a0a411dd3296611dc68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 28929200
+    RestlessExitVolume: 28926000
+    FrenzyEnterVolume: 28976600
+    FrenzyExitVolume: 28967000

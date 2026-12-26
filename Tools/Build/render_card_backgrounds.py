@@ -112,6 +112,19 @@ SOURCES = [
     f"{_MG}/SpawnableRegattaRails.cs",
     f"{_MG}/SpawnableHopfFibration.cs",
     f"{_MG}/SpawnableWaypointTrack.cs",
+    # The arenas a game builds only at I1, I3 or I4: no card shows them (a card is I2), the Atlas's level pictures do.
+    f"{_MG}/SpawnablePanes.cs",
+    f"{_MG}/SpawnableRibcage.cs",
+    f"{_MG}/SpawnableTwistbands.cs",
+    f"{_MG}/SpawnableTorusKnot.cs",
+    f"{_MG}/SpawnableSchwarzPSurface.cs",
+    "Assets/_Scripts/Controller/Assemblers/CornerSiteType.cs",
+    "Assets/_Scripts/Controller/Assemblers/GyroidBondMateData.cs",
+    "Assets/_Scripts/Controller/Assemblers/GyroidBondMateDataContainer.cs",
+    f"{_MG}/SpawnableGyroid.cs",
+    f"{_MG}/SpawnableCliffordTorus.cs",
+    f"{_MG}/SpawnableHelicoid.cs",
+    f"{_MG}/SpawnableAtlantis.cs",
     f"{_SP}/Generators/ConcentricLayersGenerator.cs",
     f"{_MG}/SpawnableSpherene.cs",
     f"{_AR}/Skein/SkeinCourse.cs",
@@ -153,9 +166,11 @@ SOURCES = [
     f"{_AR}/Breach/BreachCourse.cs",
     f"{_AR}/Breakwater/BreakwaterCourse.cs",
     f"{_AR}/Breakwater/BreakwaterStationBuilder.cs",
+    f"{_AR}/Treeline/TreelineGrove.cs",
 ]
-# Hashed but not compiled: the harness carries a verbatim copy of its noise.
-HASHED_ONLY = ["Assets/_Scripts/Controller/Toys/PaintingStrokeToolkit.cs",
+# Hashed but not compiled: the harness carries a verbatim copy of their noise, or lifts one enum out of them (run.sh).
+HASHED_ONLY = ["Assets/_Scripts/Controller/Assemblers/GyroidAssembler.cs",
+               "Assets/_Scripts/Controller/Toys/PaintingStrokeToolkit.cs",
                "Assets/_Scripts/Controller/Arcade/Preview/ModePreviewPlantingModel.cs"]
 HARNESS_FILES = ["Tools/Build/card_art_harness/" + f for f in
                  ("UnityShim.cs", "PlatformShim.cs", "Renderer.cs", "Program.cs", "run.sh")]
@@ -984,6 +999,18 @@ def recipe(stem, card_path, pal, ends):
                        "settings": {"InnerRadius": inner, "RingCount": ends.get("thornlineGateTarget", 16)},
                        "tube": 0.14, "color": [1.45, 0.35, 0.6]})
         nucleus()
+    elif s == "Treeline":
+        # COURSE tier: the avenues of loose prisms the controller lays, off TreelineGrove itself.
+        tier = "COURSE"
+        layers.append({"kind": "treeline", "intensity": INTENSITY, "nucleus": nuc, "membrane": R})
+        nucleus()
+    elif s == "Undermine":
+        # The bare rung (no environment): the nucleus and what the pilots lay. From I2 its cells name Shatterplane, so
+        # those run like any other.
+        tier = "MODEL"
+        nucleus()
+        cam["target"], cam["radius"] = [0, 0, 0], nuc * 1.5
+        stage["radius"] = nuc * 1.3
     elif s == "DecoyRun":
         # COURSE tier: DecoyRunCourseSource.Build, mirrored, at I3 (the first level with flats); the harness lays the
         # chalk rails too.
@@ -1907,6 +1934,9 @@ def recipe(stem, card_path, pal, ends):
     elif s == "IceShelf":
         # The shelves stand inside the glass (homes at 0.6 of the nucleus), so the shot is the nucleus, not the cell.
         aim((0.0, 0.0, 0.0), 1.25, base=nuc)
+        stage.update({"centre": cam["target"], "radius": cam["radius"] * 0.9})
+    elif s == "Treeline":
+        aim((0.0, 0.0, 0.0), 0.62)      # the avenues ring the nucleus; the farthest fall out of frame
         stage.update({"centre": cam["target"], "radius": cam["radius"] * 0.9})
     elif s == "Tollway":
         aim((0.25, 0.1, 0.2), 0.45)

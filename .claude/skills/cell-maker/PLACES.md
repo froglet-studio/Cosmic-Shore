@@ -1,0 +1,549 @@
+# Caves, forests, landscapes: what made each read as a place
+
+Read this before a cell that should feel like somewhere (SKILL.md section 1) rather than like a thing. Every line was learned by drawing
+it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Add yours: what worked, what failed, and what fixed it.
+
+## Every place
+
+- **Look from sixteen angles, not one.** A place has no front. Then fly it in the real game (`fly.py`).
+- **Tell one thing by how it changes.** A wave from smooth to foam along its crest; one splash at six moments. A row of equal copies says nothing.
+- **One line that winds round the whole world** beats many short pieces. Icefall's cliff follows the seam of a ball, so the gallery behind it
+  never ends; the 24 shelves before it read as scattered stacks.
+- **One field for the whole cell.** A swell, a wind or a level that the ground and everything on it obeys makes one place of many parts.
+- **One colour a region.** A colour for each pane is noise. A region under a sixth of the view does not read. Noise-dealt colour on a big
+  roof is confetti; bands along its edge are not.
+- **Overlapping scales** read only when neighbours never share a team: three-colour the staggered grid, and keep the neutral blue for the tips.
+- **Test the start rings before you polish.** `arenas.starts` needs clear rings for 1 to 9 pilots, and a full cell may have none.
+  `room.open_starts(w)` opens them by removing the fewest prisms, and stops if that would take more than 3% (in the trunk once the lineup
+  thread's fifth set lands).
+- **Draw a form as unbroken strands that follow its own flow.** The same tiles scattered read as confetti. Few large forms beat many
+  small ones. Keep a band narrower than the radius of its bend.
+- **Start check early**, not last. If one team size has no clear start, turn the whole world a little before you cut anything.
+- **Put the team colour where the eye must go.** Neutral blue is the backdrop's own colour: the blue tops of the smoke in Black Smokers vanished
+  in the game, and a team colour on top brought them back.
+
+## Caves
+
+- **A cave is one continuous wall seen from inside, and it fills the ball.** Separate tubes read as a model of an atom.
+- Lay the wall in rows that follow the thing itself (a lava tube's flow lines, a burrow's turns), worked out exactly. `quilt.py` is for walls
+  that have no rows of their own.
+- Neutral blue works as an outline round windows and mouths when what lies on the other side is a team colour.
+- **A picture on a wall works, and it carries.** The Painted Cave draws beasts 800 units long as a raised outline in one team, the
+  back filled in and the belly left bare, on a wall of plain blue courses. They stay readable at any distance in the real game.
+- **Things everybody knows the shape of** (a goblet, a crown, a sword, a key) read at a glance where a rock form needs a second look.
+- A cave that looks jumbled usually changes colour on every small piece. Make the pieces two or three times bigger, give the
+  wall one colour, and let only one kind of thing carry the rest (Geode, Glow-worm Grotto).
+- Stripes over a quilted wall (folded marble) broke into loose slabs in three tries: the rows cannot follow the stripe and the
+  curve of a tunnel at once.
+- What hangs or stands in a cave differs in colour from the wall behind it, or it is not there.
+- **A built hall is a cave too, and the easiest to read.** An underground railway (Last Train) and an opera house (House Lights) were
+  recognised in the first picture: rails, carriages, balconies and a drawn curtain need no explaining. Give each kind of thing one colour.
+- Make the famous thing hollow and let the pilot through it: a carriage open at both ends, a barrel, a crown.
+- **A flat cut-out must face the traffic.** Hung facing the core it is seen edge-on by everyone flying round it; turn it along the way they fly.
+- **A crowd of one animal**: one colour to each animal, wings and all. Two colours to a bat turned a flock into confetti past 300 units.
+- **A cupboard is a cave too.** Everyday insides (a bread oven, a wardrobe) read faster than rock, because every shape is known: a pretzel, a
+  frock, a top hat, a keyhole for a way in. Hang things from the roof and stand things on the core, and leave each one hollow or holed.
+- **Give a known thing its outline in one team colour.** A bicycle with pale tyres was not there; with coloured tyres and a frame laid first it
+  read at once, and so did a guitar once its sides were coloured as well as its front. Keep the pale colour for strings, spokes and hands.
+- **A plait needs its strands a full width apart where they cross.** Strands 82 across with 80 between them lost two pieces in five; 76 across
+  with 107 between, over fewer turns, lost one in seven.
+- **Lay the thin telling part first.** Where two prisms clip, the later one goes, so rims and ribs laid after their wall vanish: Cenotes kept
+  169 of 758 edge pieces. `Q.first(w, "rim")` at the end of `build` puts a part ahead of the rest. Make a small crystal one solid prism:
+  plates on a thing under 30 wide clip each other away.
+- **Read the `refused:` line of `cell.py write`.** It still says OK. Five caves had lost a floor, a rim or a roof that way: 691 of 691 pieces in one.
+- **Do not reuse the last cave's cast** (2026-12-26): 235 caves had been given the same four plants and creatures, because each new file was started from the one before. They were cast again from the whole roster, each by what the place is (dry, damp, sea, garden, wood, ice), with a nucleus, wall, motes and sky to suit. `cell.py casts` lists the cells that share a cast: read it before every pull request. Plants with a tall form want `scale` 0.4 to 0.6 in a cave, or one of them hides the core.
+- Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
+- Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane
+  cleared beyond 1000 never beats one at 400.
+- **Colour by the way a face looks, or by which cut made the wall.** It still reads when far panes merge into flat colour.
+- **Bulky small pieces come back as flat chips** when their team has the most volume, because the kit thins the heaviest team. Thicken the other
+  teams' panes and they return.
+- Two sets of crossing rods need about 24 units between them, or the overlap check takes most of the second set and leaves loose bits.
+- **Give each thing its own colour in life where the three teams allow it** (Midnight Snack, 2026-12-25): eggs, carrots, sausages and melon flesh in orange, grapes and cake in violet, glass and rind in cyan. The first draft had orange grapes and violet carrots, and both had to be looked at twice.
+- **Big quiet shapes beat accurate ones** (Packed for Ever): a coffin in thirteen even courses reads from anywhere; a jackal needed a body a third larger, and ears larger still, before it stopped being a box on a box.
+- **Find the pictures by search, not by hand:** `python3 Tools/Build/cell_kit/views.py <key> <LIST> [height back aim]` tries 24 bearings
+  round each thing in the list and counts the prisms in the way. Cameras turned by guess had something in front of them in half of the first
+  pictures of Packed for Ever.
+- **Turn the thing to its clear view, not only the camera** (Nobody Looking, 2026-12-25): once `views.py` names an open bearing,
+  give a thing with a face that same bearing. A brown animal goes orange: a violet bear sank into the blue wall in the game.
+- **Hang loose things the right way up** (The Odd Sock, 2026-12-25): shirts and trousers thrown in at any angle were a heap of
+  coloured tubes. With the collar outwards and a third of a turn of lean at most they read as clothes. `things.tube` makes a hollow sleeve, leg or sock along a path.
+- **Draw a picture from rows of letters, and leave its sky out** (Wet Paint, 2026-12-25): a nine by seven map of plates reads at
+  once as a boat or a cat. A formula for hills and a sun with random gaps read as nothing, and the empty sky is the way through.
+- **Leave a gap at every joint** (No Strings, 2026-12-25): a puppet of separate fat limbs reads as a person at once, each limb a
+  colour block with air on both ends. Openings of any shape: write `hole(x, y, more)` and let `things.rim` walk its edge and `things.local` cut the wall.
+- **Draw the lines a thing is known by in a second colour** (Last Collection, 2026-12-25): an address in pale plates turned an
+  envelope into a window. A plain sheet with the V of its flap in orange reads as a letter from across the cell.
+- **The wall itself can be the subject** (Stay Lit, 2026-12-25): a face cut in the wall, seen from inside with the sky behind it, reads
+  further off than anything that stands in the room. `things.polygon` cuts any outline; leave twice the width you think a notch needs.
+- **Give the wall one row that repeats** (Swallowed, 2026-12-25): ribs hung round the whole room in one colour say "inside a whale" from every
+  start, whatever the small things in front of them are doing. Turn a face to a bearing `views.py` finds clear before you judge the face.
+- **Let one thing be half way in** (The Wrong Chimney, 2026-12-25): legs that come through a hole in the wall tell a story no whole figure does,
+  and the hole shows the sky behind them. Long danger beams between two lamps (After Hours) read from anywhere; give every beam its own two lamps.
+- **Eyes are rings laid before the sheet they look out of** (Nobody Home, 2026-12-25): put them a little proud of the surface, leave the panes out
+  round them, and call `Q.first(w, "eye")`. A cell of one long row (teeth) flies empty in the middle: 34% of its views were bare until small busy
+  figures stood on the core and one ribbon ran right round the room.
+- **Use the weightlessness** (Still Falling, 2026-12-25): household things turned every way and hung at four heights fill the middle of a room better
+  than anything standing on the floor, and one shelf wound round the wall ties them together. Two big round windows side by side read as eyes
+  from inside (Behind the Eyes); with half the dials and cables taken out they read from every start.
+- **Fewer and larger, once more** (Window Seat, 2026-12-25): twenty-seven seats were a litter of small parts; nineteen of them a third larger
+  read as seats with people in them. Skeletons (Out of Reach) read when the skull is panes, the ribs are whole hoops and one stands with its arms up.
+  Never call a shot "game" in SHOTS: `fly.py` uses that name for its own sheet.
+- **Put the giant outside** (Through the Glass, 2026-12-25): a face as wide as the room, drawn on the wall in one colour with the sky behind its
+  eyes, is seen from most starts and gives the room a scale nothing inside it can. Keep weed and bubbles off the line to it.
+- **Wrap one long body round the core** (Any Day Now, 2026-12-25): a creature that goes once round and a bit over is its own cave, and is seen from
+  every start. Give the belly a second colour or the coils merge, and make the head half as big again as looks right.
+- **Let the motes be the weather** (It Lives, Not Like That, 2026-12-25): `("Drop", "clumps")` reads as rain through a broken roof and `("Drop", "even")`
+  as a spray, for no prisms at all. Pick the mote for what the room is doing, not only for its colour.
+- **A round body needs level courses** (Nearly Had It, 2026-12-25): balls tiled from a spiral of points looked smashed; the same balls laid in rows look
+  sewn. Limbs as short rings, not blocks. Eight toys at 1.6 times the size read where fifteen did not.
+- **Tell the whole story in one opening** (A Lighter Touch, 2026-12-25): a hat, the sky behind it and a slab coming down say more than the rest of the
+  room. Put the one thing that matters in the gap where the light comes in.
+- **Let something too big look in** (Shut the Door, 2026-12-25): a bear that fills the doorway at 1.28 times the first guess gives a small room its scale
+  and its joke. The arch behind it, two courses in two colours, is what makes it read as a doorway.
+- **Hang a tunnel across a bare room** (Somebody Flushed It, 2026-12-25): three broken pipes at half size 98, 830 units out, cut the bare views from 48 to
+  27 in a hundred and gave the room a run to fly. Leave out two rings in seven so nobody is shut in.
+- **Make the long thing hollow** (Nobody Told the Parrot, 2026-12-25): an arm built of rings from half size 93 down to 15 is a creature from
+  outside and a tunnel from inside, for the same prisms. Its suckers are rings on the side that faces the core, where the pilot is.
+- **A moment, not a place** (Stand Back, 2026-12-25): popcorn drawn as four balls round a gold middle reads at any size, so the same shape fills the
+  pan, the air and the floor. Leave some seeds unpopped among them: they carry the third colour and say what is about to happen.
+- **Colour by which way it faces** (And Again From the Top, 2026-12-25): eleven folds with one flank edged violet and the other cyan. The same room is
+  violet flown up and cyan flown down, for no more prisms, and the pilot always knows which way they are going.
+- **Say what the wall is made of** (All the Way Down to the Toe, 2026-12-25): every pane is half of a knitted stitch, two leaning plates to a V, with
+  three rounds of pattern in colour. A plain tiled wall says only that it is a room; this one says wool from any distance.
+- **Let the wall sag** (What Is the Password, 2026-12-25): the radius of the blankets drops by up to 130 between the four chairs that hold them, and
+  each pane turns with the cloth's own slope. Plants meant for a wall must be sown at the same radius, or they stand outside it.
+- **Draw glass as the light on it** (How Did That Get in There, 2026-12-25): bands of panes only where a shine would fall, and nothing between. The
+  room is still closed to the eye, and everything in it stands against dark sky, where thin gold lines and pale things read that a blue wall eats.
+- **Give the wall a waist** (Any Minute Now, 2026-12-25): a wall need not be a ball. An hourglass pinched round the core makes two rooms out of one cell,
+  with the way between them past the core on every side. Any turned shape works if one function says how far out it is at a height.
+- **Coil a tube round the core** (Try Turning It Off First): one wire wound 46 times is a tunnel you can see out of all the way along. It needs 460 prisms.
+- **Clear the glass in front of whoever is outside** (Try Turning It Off First, Cross My Palm): leave no panes between the room and the moth, or the face.
+- **A face in closed lines a street wide** (Cross My Palm) reads from the far side of the cell; keep mist, letters and people out of the cone before it.
+- **A square room fights a round floor**: a lift with four passengers was dropped, because people who stand on the core stand at every angle to the walls.
+- **A wall of bands** (There Goes the Cow, 2026-12-25): eight bands of panes wound up a funnel, with as much night between them as band. It reads as wind, and
+  everything carried in it can be seen against sky. Fewer turns make wider gaps: 1.15 turns closed the wall, 0.72 opened it.
+- **Tear the wall open round the middle** (You Keep the Hat): a ragged gap with a coloured edge says what has just happened, and lets the sky in where the
+  small things are.
+- **Count a wall's prisms by height before judging it**: this funnel was first drawn as a flat disc, by a missing term, and looked almost right from above.
+- **Show the cut side** (Wait for the Music, 2026-12-25): take a slice out of a layered wall and draw the two faces the knife left. The layers explain
+  the whole wall, the gap lets the sky in, and somebody can look through it.
+- **Stand one person on the pole of the core**, up through a hole in the roof: they are seen from every start, the right way up.
+- **Leave the stitching out** (In Here Somewhere): quilting reads better as dark gaps between panes, with a stud at the crossings, than as coloured lines.
+- **Leave out the backs of the folds** (The Real One): a hanging sheet goes flat blue at a distance until the inner side of each fold is a strip of sky.
+- **A wall of hot wire** (Somebody Likes It Burnt): zigzag rods on thin racks close a room with 800 prisms and hide nothing behind them.
+- **Ask what the core could be** (She Felt It, 2026-12-25): here it is the pea. Five floors bend over and under it, so the whole cell explains the ball in
+  the middle, and the rooms are the low spaces between the floors, open to the sky all the way round.
+- **Springs are pillars you can see through**: a coil of 36 prisms from floor to roof, nipped at the waist, with thirty of them to weave between.
+- **Move the ribbon behind the people** (Nothing Up My Sleeve): a long streamer at 640 crossed in front of everything; at 790 it framed it.
+- **Put a face on the core** (A Little off the Top, 2026-12-25): two ringed eyes, brows, a nose, a mouth and ears make it a head at any distance, and hair on
+  one side only tells the whole story. The core was also the yolk (Send in the Soldiers) and the mirror ball (Holding the Coats).
+- **Hang eyes and mouths clear of the head**: a ring laid at a round head's own radius clips it and is dropped without a word. At the radius plus
+  a fifth it stays, and it throws a better outline. Put a hat's brim above the eyes, or it hides them from every pilot who flies higher.
+- **Light on a wall is a patch of coloured panes**, with a few thin dashes from the lamp to its edge. No beam needs to be solid.
+- **Two people and one thing between them** tell a story from across a room. A crowd does not.
+- **Let the pilot out of the building** (It Was Going In, 2026-12-25): a tower at 780 leaves room round the outside for its sails, its garden and the
+  people looking in. The same place is a cave from inside and a landmark from outside, with a door at each end.
+- **A net is the lightest wall there is** (He Went the Other Way): 11 unit rods in a grid of 27 by 17. It bulges where the core is, so it says the
+  ball has just gone in, and the whole sky comes through.
+- **A mark on the core goes in the floor itself**: patches laid on top clipped each other and came out as loose squares. Colour the floor's own panes
+  inside the shape and raise them by 14, and the patch is whole.
+- **Tangled strands must lie down**: spaghetti wound over the core hid it. Flattened below the rim of the bowl, it is a nest with the core in the middle.
+- **Things stuck on the core make a clear outline** (It Started Quite Small, 2026-12-25): stand them round the core's edge as seen from the main view, turned
+  to face the pilot. The same things scattered over the core, facing up, could not be read at all.
+- **Give the core one thing that sticks out and it becomes somebody** (The Good Earring, Could You Take Your Hat Off, Nobody Touch Anything, 2026-12-25):
+  ears, a brim, or horns change its outline, and that is read long before any marking on it.
+- **A small round thing seen from close by must be solid** (One More Ladle, 2026-12-25): stones made as shells of small panes looked hollow as soon as
+  panes clipped each other. Three slabs of four prisms, each turned an eighth of a turn on the one below, make a rock, lose nothing and cost 12.
+- **An ear is a stack of slabs** (Thursdays, 2026-12-25): a fox's ears drawn as tapering rods were clipped away by the head. Four plates, each narrower
+  than the one below, read at once. A nose is two solid plates; a small ball for a nose falls to pieces.
+- **Check the height of anything that stands on a rim**: at 850 out, nothing above 810 fits inside the cell, and ears and tails go first, silently.
+- **A tunnel wants frames** (Eleven Years with a Spoon): square props in one bright colour every few lengths make a tube read as a tunnel and give the
+  eye something to fly through. Leave out the tube's inner side for a third of the way, so the core shows.
+- **Pleats need plates narrower than their spacing** (Everybody Squeeze In): with plates half as wide again as the pitch a curtain lost 237 of 476
+  prisms; at nine tenths of the pitch it lost none.
+- **Give each level its own colour** (Fish from the Kitchen Floor, 2026-12-25): the same columns are orange in the air and cyan under the water, and the vaults
+  above are violet. One change of colour at one height draws a surface that needs almost no prisms of its own, and every pilot knows which level they are in.
+- **Straight rows on a flat grid** give a depth that no ring round the core can: look down an aisle, not across it. Put the first camera in an aisle.
+- **Turn a face to a gap between the columns**, not to the core, or there is nowhere to stand back and see it.
+- **Repeat a thing with a hole in it, close together** (B Seventeen): forty records on edge, 126 apart, with holes 180 wide, are a ribbed tunnel right round
+  the cell for 32 prisms a record. Rings that shrink toward the core (Better With, or Better Without) make the same thing point at something.
+- **A striped face is a map of letters** (One of Us Is Awake): a badger drawn as a ball with coloured sectors, then with stripes laid on it, was rubble
+  both times. Seven columns by eight rows of plates on a slight curve read at once. A ball is right for a face with no pattern (the dormouse, the toad).
+- **A lid between two weathers**: a flat roof at 640 with the sky above it makes a room and a landscape in one cell, joined by one stalk through one hole.
+- **Unity is left-handed**: seen from the core, right is `np.cross(UP, d)` for a thing out at `d`. Letters laid the other way come out mirrored.
+- **A lit patch is a wall of one colour with a ragged edge** (That One's a Horse, 2026-12-25): paint the wall itself, orange where the fire reaches and
+  violet where something is in the way, and leave the rest plain blue. It reads from everywhere and needs no light in the engine.
+- **`things.mosaic` and `things.on_wall`** lay a picture from rows of letters on the wall, on the core or in the air, the right way round. `round_` brings
+  its middle forward, so that fourteen pairs of faces (Two of Everything) are faces and not posters. Nine letters by eight is enough for any animal.
+- **A core with a face goes under the thing that is happening** (Please Use the Bell): the key passes over his head, so one picture has the whole story.
+  Put the words he has written on the wall beside the face, not behind it, where the core hides them.
+- **Keep the first sight line clear before anything else** (Everything Falls Through): two piles in the middle of the front turned a good pier into a thicket.
+  Moving four piles to the corners was the whole repair. A ball in wedges shows them only when its pole is turned to the first camera.
+- **A core can stand in something** (Worth Their Salt, 2026-12-25): a turned cup round the lower half of the core, from its waist to the floor, makes a ball
+  into a boiled egg and joins it to the room. The same trick would give it a saucer, a nest or a pair of trousers.
+- **Arms start at the shoulder on their own side** (Up a Bit, 2026-12-25): an arm that starts on the far side of the core runs straight through it and is
+  refused. Start it at `W.unit(X * e * 0.95 + front * 0.42 - UP * 0.22) * 500`, bend it at an elbow well outside, and bring the hand back in front.
+- **A skeleton makes the best tunnel** (Do Not Tell the Museum, 2026-12-25): a spine laid as one wavy line round the wall, with a pair of hooped ribs at
+  every second bone, is a road that everybody recognises at once. Leave a gap between nose and tail and put the first camera in it.
+- **A wall can be a net** (Come In, Come In, 2026-12-25): two sets of leaning cords and a few hoops, 1,700 prisms, make a round room that is open on every
+  side. With a bright sky behind it (River) it is the clearest change from the usual brick wall. Give the hoops a colour that nothing inside has.
+- **One big eye beats two small ones** (Nobody Did It): five rings, dished forward, under a single brow. Keep it under 150 across, or it swallows the nose.
+- **Folded arms** (More Wishes Is Not Allowed): each arm goes shoulder, elbow well outside, hand past the middle, and the lower one 70 below the other.
+- **Eyes on a neutral face** vanish in the game when they are neutral too: give the ring a team colour (the genie's are gold).
+- **Tell a well-known story from the other side** (She Only Said Hello, All the Better, 2026-12-25): the gorgon is lonely and the wolf is out of its depth. The
+  people come first and everybody knows the place already, so the first picture needs no explaining.
+- **Arms change an outline more than anything** (Could Somebody Do My Nose, 2026-12-25). Two thick arms from the core up to the roof turn a ball into a
+  giant, and give the player two arches to fly through.
+- **A picture on the wall is a mosaic, and it reads from anywhere** (Up a Bit, No, Left a Bit, 2026-12-25). Seven to twelve
+  letters across at 44 to 52 units each, one team, `on_wall` at 1080. A shadow, a signature or a child's drawing costs forty prisms.
+- **A cave does not have to have a face in it** (It Has Never Heard of Down and the seven after it, 2026-12-25). After a long run of cores with eyes, a set
+  with none reads as new at once. What carries it is one form, repeated at many sizes and all in motion: curtains, tunnels, petals, twigs, ladders.
+  The words still have somebody in them.
+- **Something that grows must branch at every size** (Please Do Not Breathe, 2026-12-25). A straight stem with short needles is a bottle brush. Side branches half as long as the stem, each
+  with needles of its own, made it a tree of stone. Keep all of it out of the first 30 degrees round the way in.
+- **A spiral wound round the line of sight frames the core** (Small, but It Is All Paid For, 2026-12-25). A winding stair about the upright axis was hidden by the core
+  and read as scraps on both sides. The same stair wound about the way in is a snail shell at a glance, with the snail in the middle of it.
+- **A row of thin things stood on a spiral is a wheel of spokes** (Nobody Let the Cat In, 2026-12-25). A hundred and fifty dominoes, each standing on the wall and pointing in,
+  make rings of colour round the core. Change the team every second one, so that the line is counted and not smeared.
+- **Rings inside rings are a whole cave by themselves** (One Drop, and Then Another, 2026-12-25). Twenty-odd centres on the wall, each with
+  rings going out from it, cut off where the next one has already been and raised where two meet. One team to a centre, every second ring neutral.
+- **One wandering outline, used again and again, is a cave with no face in it** (There Was a Bump Once, 2026-12-25). Take a ring round the line of
+  sight, let its radius wander with the angle, and draw it at every size in an uneven run of colours, stepped back three to a stair.
+  Four or five small round eyes that cut across the bands are what make it an agate and not a target.
+- **Any wallpaper can be the wall of a cave, and it frames the core by itself** (It Might Be the Same One and This One Is Round, 2026-12-25). Think of the
+  pattern on a flat sheet of squares, so many to a turn, and roll it up round the line of sight with
+  `a = 2 * atan(exp(start + side * y))` as the angle from the middle of the back wall. Squares stay square and get smaller towards the back, so it reads as a deep
+  round tunnel, and nothing is stretched. `roll()` in `things.py` does it.
+  - Tiles with two bends, put on at random, always join into loops: give each loop one team, found by joining up the ends.
+  - A shape that fits itself: take a square of small squares, cut bits from the bottom and put them back on the top (that is how the cats
+    got ears), and it will cover a wall. Teams by `(i + j) % 3`, so no two neighbours match.
+- **One creature of the crowd as the core, and different from it in one way**, is a whole story in one picture.
+- **Patterns that make a good cave wall, rolled up with `roll()`** (batch of 2026-12-25). What worked, and what it needs:
+  - Herringbone (Slow, Slow, Quick Quick, Sorry): planks along in one team and planks up in another; it turns into a whirlpool by itself. The best of them.
+  - Waves like fish scales (It Was Much Bigger Than That): draw every arc and leave out what lies inside a circle further forward. Leave the gaps open.
+  - Knitting (Arms Up): two leaning halves to a stitch, no wider than 0.40 of it, or the kit takes half of them out as clipping. Pictures go in as letters in a grid.
+  - Stripes with animals that show only where the stripes turn (He Keeps Losing Count): the animal's stripes half as wide as the others, and a thin line of nothing round it.
+  - Figures the right way up with the same figure upside down in the gaps (He Was Told It Was Straight On): the widths at any height and at the same height from the top have to come to the same sum.
+  - Houndstooth (With Just a Hint of Pocket): eight to a turn, dark in front and light set back. Smaller than that it turns to mud.
+  - A line of people on a slope of the sheet, so many to a turn, is a spiral (Is This the Queue for the Other Queue).
+- **One short rule, and nobody in it, can carry a cave by itself** (batch of 2026-12-25). Each of these is one loop of code and looks like weeks of work:
+  - Brush strokes along a wind that turns round a few stars (He Could Only Do Skies): colour by how near the star is, not by chance.
+  - A line that visits every square once (It Has Been Everywhere, the Hilbert curve): a square at each place and a joint between two, never one long plate, or the corners go missing as clipping.
+  - Straight threads between two hoops, tied a little way round (Not One of Them Is Bent). Keep the turn under 90 degrees or they run into the core.
+  - Rooms in a world with too many neighbours (There Is Always Room at the Edge): turn each room over its own walls. The back of the cave is the middle, so put something there.
+  - Linked rings, leaning one way and then the other (It Stopped Everything but the Rain), and boxes from three slanted tiles, a team to each side (Is It Six or Is It Seven).
+  - Keep the core plain here, with a few bands on it.
+- **A picture on the wall of a cave, drawn for whoever stands at the door** (It Starts at the End of the Nose, 2026-12-25). One spiral line winds out from the core, and it
+  is thick where there is light and thin where there is not, so the core is the nose and the whole cave is a face. Work out where each place on the wall looks from the
+  way in (`her(x, y)` in `endofthenose.py` says how bright and what colour), and any picture can go there. Make it big: the core hides the middle third.
+- **`seen(x, y)` in `things.py` puts any picture on the wall of a cave** (batch 79, 2026-12-25): say where a thing is in the picture from the way in and it gives the place on
+  the wall, how large it is there, and which way right and up go. Lay plates along `W.unit(right * a + up * b)` and never along a made up right angle, or circles come out as
+  bent crosses towards the corners. Sort the picture by a small function of x and y that answers "what is here" (`tiger`, `owl`, `animal`), and one loop over a grid does the rest.
+- **The best pictures use the core as a part of the face**: the owl's beak, the tiger's nose, the eye that belongs to a duck and a rabbit. Two bright eyes just above the core
+  and a dark shape between them read at once, at any size, whatever they are made of.
+- **Tricks for the eye work, because the player moves**: tiles that lean one way in one ring and the other way in the next (It Goes Round If You Come In), squares squeezed as
+  if on a ball (It Is Perfectly Flat, Go and Feel It), crooked bricks in rings (They Are Only Circles). Two colours to a trick, the brightest contrast there is.
+- **`picture(w, what, step)` in `things.py`** (batch 80, 2026-12-25) fills the wall with small squares from one function that says what is at x, y, and `near_line` gives how far a
+  place is from a drawn line. With the two of them a new picture cave is about forty lines. Step 0.05 to 0.06 for letters and faces, 0.08 for anything else.
+- **Then break the picture**: something real has to come out of it towards the player, or it is only wallpaper. The elephant's trunk with a teacup in it, the front of the train,
+  three darts, the drops that run down the glass.
+- **Flat things that everybody knows from the front make the best pictures**: a dartboard, a playing card, a carpet, one word out of a comic with the core for its O.
+  Give the word one colour that nothing behind it has.
+- **The game's camera shows about 1.25 to each side of the core and 0.7 up and down** from the way in, much less than the offline pictures do. Fit the picture into that with
+  `zoom`, look at it with a field of view of 71, and leave the outside of the wall for things to find.
+- **Keep thick things out of the first look** (One of These Is the Fridge, 2026-12-25): sixteen cables wind round the core, and every one of them is bent out of a cone round the way
+  in, so that the face is clear and the tangle frames it. Without that the first thing you see is the side of a cable.
+- **Crossing lines can be woven** (2026-12-25): the kit takes away a prism that cuts through an earlier one, so lines that cross get holes. Draw a
+  curve so that it goes a little nearer while it runs out and a little further off while it runs back in, and it goes over and under itself like cane. One ring
+  of loops is `middle + reach * cos(petals / turns * angle)`. Three of these at three depths fill a wall for 6,000 prisms.
+- **Rings of glass** (One of Them Flashed Its Lights Once, 2026-12-25): plates in rings, every ring tilted a little more than the last, look like cut glass and are dark enough to
+  see past. Three of these, one round the core and one to each side, fill the first look with 3,600 prisms.
+- **Speed** (It Is All Right as Long as It Is Busy, 2026-12-25): cut every course of the wall into dashes of uneven length, half of them wall colour, each one thin at its tail and thick at its
+  head, all the same way round. Nothing moves and the whole room rushes.
+- **Two sets of rings that cross** (They Are Both Humming, 2026-12-25): one wave has to be at least eight plates long. At four plates to a wave the bright and quiet places turn into scattered
+  dots; at eight they stand up as clear bands.
+- **One line of small plates that changes along its way** (He Has Been at It Since March, 2026-12-25): dominoes standing in plain wall colour below, fallen and bright above. The story is where the
+  one turns into the other, so the eye goes there by itself.
+- **An X-ray** (2026-12-25): all the bones in plain wall colour, one pair of ribs to a joint, and only what was swallowed in colour. Rings of ribs round the way in make
+  a tunnel of their own.
+- **Writing on a wall** (It Is Not Kevin): five letters of five spots each need spots of 0.04 at zoom 0.72 to stay inside the first look; a line struck through a word helps it read as a word.
+- **A core in two halves** (There Are Ten Differences): `floor` may colour the left and the right apart, with a pale seam between them. It is two people at once.
+- **Fields of pins** (Nobody Touch It): 1,700 thin plates with a coloured head on each, their height from one smooth wave. The heads draw the wave; the stalks give the depth.
+- **Something small in every gap** (They Only Get You on the Lines): leave the joints of a paved wall wide and dark, and put a pair of eyes in them. People find the first one, and then all of them.
+- **Curves in a picture are drawn along the curve, not in squares** (There Was a Sign): `line()` lays long plates end to end the way the line goes. A thumb print in squares is noise; in lines it is a thumb print.
+- **Little figures from letters** (Nobody Has Told Him How It Ends): write a horse as thirteen rows of text, one letter to a stitch, and use it nine times in three sets of colours.
+- **Three hundred of one small odd shape** (You Are Not to Look Straight at It): a sun with a bite out of it is seven plates. All of them bitten on the same side is what makes people look twice.
+- **A frame round the core stands level with its middle, not in front of it.** Nearer the eye it covers what stands at both sides.
+- **A flight as one dashed line** (It Has Gone Quiet, Which Is Worse): draw it thicker and in another colour where it comes near, and the ear can be read by the eye.
+- **Thorny stems** (She Did Ask Not to Be Woken): long plates for the stem and thorns at every other place are enough. Thorns everywhere hide the roses and cost four thousand prisms.
+- **An ink blot** (There Is No Wrong Answer): add up a few soft round hills, take a few away, wobble the edge, and use the size of x so both sides match. A thin light border makes it look wet.
+- **The same small picture in every window** (There Are Four Thousand of Him): fifteen plates make a man in a jumper if he is drawn forty times. Repeating makes a small thing readable.
+- **Puffed squares** (There Is Something Down at the Bottom): nine plates to a square, the middle one nearest and the edges leaning away, look soft.
+- **What is drawn on a wall picture must sit inside 1.7 across and 0.95 up at zoom 0.7.** Corners of a page are the first thing to be cut off, so bring the corner drawings in.
+- **Rays round the core** (He Will Be Out of the Way in a Minute): 116 thin rays that get narrower outwards, long ones to the sides and short ones up and down, look like light. Even
+  lengths look like a wheel.
+- **A flat thing pressed against something must be turned half way to the eye** (the feet in Her Feet Are Like Ice): from the side it is only a line. Leave the hollow of the foot in wall
+  colour and make the toes too big, or it reads as a carrot.
+- **Strokes of a letter that cross need two depths as well** (the X and V in `tenpasttwoagain.py`).
+- **The core can be a part of a bigger face**: the bubble in front of a girl whose face is the whole wall. Her eyes go to the sides of the core, not over it, or the camera cuts them off.
+- **A thing that floats in front of a wall picture must be drawn half way to the eye** to be seen from the way in: take the place on the wall and bring it closer
+  (`lost` in `whathaseaten.py`). It looks twice the size and parts from the picture as soon as you move.
+- **What could not be read, so do not try it again:** five wallpapers torn back one under another. Small patterns next to small patterns are only noise.
+- **What did not work, so do not try it again:** shapes made of small squares that turn into birds as they go up the wall. Up close they are only squares, and from the way in
+  next door hides them. A shape has to be one simple thing with a big face on it (the cats) to be found in a pattern.
+- **Combed colours, rims round pools, and sprays that fork** (Do Not Breathe on It Yet, In No Particular Hurry, It Is Not a Fern) all come from bending or growing one line on
+  the flat sheet first and then rolling it up.
+- **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
+  to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
+- **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a
+  sine, read as a carpet at once, and sixteen of them going round is a crowd.
+- **Search for the plural.** "Snow globe" with a word end after it does not find "Snow Globes".
+- **Everybody who matters goes in the first picture.** Seen from the way in, a ring of people round the middle is two people: the others are behind
+  the core or beside the camera. Put them left, right, and low on both sides.
+- **Search your own drafts too.** A cave that is drawn and not yet committed is in no branch: dominoes were drawn twice in one evening.
+- **Do not stand the prop in front of the actor.** Draw the first sight line from the way in to each figure and keep it clear; put what the figure
+  is looking at to one side of it.
+- **Letters are cheap and read from anywhere, but left and right are swapped here.** On a face that looks along n, a line of writing runs along `cross(n, up)`, not
+  `cross(up, n)`; draw an E and an N first and look (There Is a Good Seam of E). Give the sides of a letter another colour, and it is a solid thing.
+- **One thing at five sizes, crowded, with gaps that shrink with the size** (One of Them Is the Broom Cupboard, You Only Let Go for a Second). Seat the
+  biggest first, then fill between them. A hundred doors or balloons made this way need no figure at all.
+- **Do not paint small things in the core's own team.** The core's coat holds so much of that colour that everything else in it is thinned to a
+  fifth. Change the small things to the two other teams, or put one band of the scarce team round the core.
+- **Before a subject is drawn, say its story in one sentence and search for each noun in it.** A cave of people watching shadows was made twice, two
+  days apart, under names with nothing in common.
+- **Painted figures want the thing they are painted in.** Swimmers alone on a big wall were scraps; four wavy lines right round it made them a picture.
+- **A tooth is an outline first.** Rounded bumps in many small plates read as fruit. Fewer, bigger plates, with the feet in the same team, read as a tooth.
+- **A spiral on a lance is a solid cone with a thin ridge wound on it,** not a cone built out of slanted plates, which overlap and drop out.
+- **What stands behind the core is hidden behind the core.** From the way in it covers 25 degrees up. A window meant to be seen over it has to hang from the
+  roof, well forward, and tilt.
+- **A bat's wing is three wide plates from finger to finger,** not thin struts with small skin between them, which reads as sticks.
+- **Search for a subject by its plain words, and read every line that comes back.** A pinata had been made already as "a paper donkey", and a cave of stone
+  lace as "sandstone the wind has eaten". Both were drawn a second time before anybody noticed.
+- **Whole forms take one team.** Curtains striped with neutral blue fell to pieces against the blue wall, and so did tunnels lined in it. In one colour
+  from end to end, with a thin trim, the same prisms became curtains and tunnels.
+- **Turn a room to face the way in.** A row of rooms cut straight into the wall is seen edge on from the start. Mixing about 0.75 of the front into the
+  way each one opens shows what is inside, and nobody notices the turn.
+- **Never pick sizes with the golden ratio on points from `W.fibonacci`.** The two agree with each other, and everything big lands on one side of the
+  room. Use a hash of the number instead.
+- **A key is a file name.** `ls cells/<key>.py` before drawing: a new cell with an old cell's key would have been written over it.
+- **Keep the front clear of long things.** A ribbon, a thread or a rope that goes right round the room will cross the player's first view of the face.
+  Start it at one side of the front, take it round the back, and stop it at the other side.
+- **Find the scarce team before you thin the others.** The team with the least prisms sets the size for all three, so a wall strap or the back of the
+  core's coat in that team brings back more of the face than any other change.
+- **Paint an open mouth on the core coat** (It Is Catching). A ring round a mouth of the face's own colour is only a circle. Colour the core inside the ring
+  another team, and add a tongue and four teeth, and it is wide open.
+- **A hole in the roof is a stage** (Every Ninety Minutes, He Never Asked for Any of It). Rows of small heads round the rim, looking down, tell the player
+  that somebody is waiting. Start the player low, looking a little up.
+- **A small ball needs its face set well out.** Its shell is about fifteen deep, so plates for eyes and mouth go eighteen or more outside the radius, or
+  they clip and are taken away without a word.
+- **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
+  the whole cave hangs. Give the sleepers one colour and her another.
+- **Give the cave its own people** (Another Ninety Years, 2026-12-25). A stalactite and a stalagmite with a face and two arms each make a limestone
+  cave that nobody has seen before, out of the plainest parts there are.
+- **One person among a crowd who are all busy** (Four Hundred and Eleven, 2026-12-25). An orchestra pit full of instruments is a pattern; it becomes a story
+  when the core is the one player with nothing to do. Keep the crowd in two colours and give the third to the core.
+- **Paintings on a cave wall are rows of letters** (It Has Got Six Legs). `mosaic` with `on_wall` hangs a picture written as text, and the rock yields to
+  it. Bold beasts of twenty letters across read from the far side of the room; finer drawing does not.
+- **A bent beak or trunk opens at the bend** (As Far As Anybody Knows, 2026-12-25). The outside of a sharp bend has gaps that you can see through. Put a
+  `ball` of the same team inside the bend, before the `limb`.
+- **Look a subject up by what its text would say** (2026-12-25). A gorgon, a cyclops and a crypt of vampires were all drawn a second time, because the
+  first ones never use the word in the name. Search the descriptions for the props and the event (a mirror, sheep, a lid), and read every hit.
+- **In a square room, stand in a corner** (Has Everybody Gone, It Is Always the Same Note). The core fills a box, so a view along a wall has no room. Turn
+  the core to face a corner, start the player there, and put the best things on the two far walls.
+- **A head can leave the core** (There Is No Such Thing as Tourists). With the core as a body and a long neck to a small head up in the light, the whole
+  outline changes, and the player has somewhere to climb.
+- **One long thing can tie a cave together** (Nobody Shake Hands With It, That Is Not How Rainbows Work, 2026-12-25). A tongue, a rainbow or a scarf that
+  comes in at the door, goes all the way round behind the core and ends at the joke gives the player a line to fly, and every view has a piece of it.
+- **Turn a ribbon to face the first view.** Lay its plates flat on to the place where the player starts, not to the middle of the cell, or the last
+  stretch is seen edge on. Carry the side from one plate to the next, so it never flips where it hangs straight down.
+- **A shadow is a good character** (It Was Only His Shadow). Flat plates of one team on the wall, with eyes of another, read from everywhere and cost little.
+- **Ask what will not fit before writing.** A ball set into the core loses the part inside it. If more than a quarter of a part goes, `cell.py write`
+  refuses the cell, unless the part is named in CUT.
+- **Tell a well-known story from the other side** (Can We Keep Her, Has Anybody Tried Turning It, He Had Only Ever Done Rats, 2026-12-25). The bears, the
+  stone and the piper each have a view of it. The player knows the scene at once, so the drawing only has to carry the joke.
+- **Lay a bed side on.** Seen from the foot or the head it is only a board. Side on, with the sleeper's head on a pale pillow, it reads from across the cell.
+- **A blade is flat and one colour** (Has Anybody Tried Turning It). A ring of narrow plates in two colours looked like a stick. Three wide plates abreast
+  look like a sword.
+- **Search for the plural and the plain word too.** Nesting dolls were drawn a third time, because the search was for one nested doll.
+- **Balance the teams with the back of the core.** The colour of the plates that the player sees last moves the volumes more than anything else does. Four
+  cells went from the thinnest plates allowed to nearly full ones by giving the back half to the team that had least.
+- **The same thing in every hole, and one that is not** (Still Nothing). Twenty-three holes with one head each are a pattern, and the odd one out is a joke
+  that the player finds alone.
+- **One long thing all the way round the room** (the beard in That Was Not the Word) is a road for the player. Put what it picked up on top of it, and
+  work out where each lap passes before placing anybody, or the cat ends up inside the sleeve.
+- **Small faces sit on the skin, not in it.** On a ball of radius r, eyes and noses go at r + 6 or more, or the ball's own plates remove them.
+- **A pattern on the wall must line up from row to row** (It Is Meant to Sound Like That, 2026-12-25). Give every row a whole number of plates to each
+  repeat, and colour by row and column. Colouring by angle leaves every stripe with a torn edge.
+- **Lettering on the outside of a glass wall** is seen back to front from inside, and people see at once where they are (It Was Only Strawberry).
+- **Glass** is a wall of thin neutral plates in straight columns with every fifth column left out, under a sky with some colour in it.
+- **The same face ten times is a room** (That One Moved, 2026-12-25). Draw one mosaic, stretch it, squash it, turn one upside down, and change
+  one thing in one of them. Players find the odd one by themselves.
+- **A curved frame of plates wants even steps along its rim**, not even steps of angle: a squarish oval comes apart at its corners otherwise.
+- **`things.stare` and `things.arc`** draw an eye, a lid and a mouth on the core. Use them instead of writing the rings again.
+- **A sound can be a thing** (The Last Word, 2026-12-25): one word in block letters, laid round the wall six times and a size smaller each time, is an echo
+  that everybody can read. Start it at the door, where it was said.
+- **A row of the same picture gone wrong in different ways** (It Came Out Blurred, That One Moved) costs little and gives a reason to fly the whole wall.
+- **A muzzle hides its own face.** Bring its end no farther than 610 out and 130 down, or the first picture is all nose (the minotaur, the goat).
+- **`cell.py write` answers `FAIL - 1 of 4 cells` when one cell passed**, not when one failed, and writes nothing for the rest. Read each cell's own line.
+  `fly.py` now ends with an error when the selector does not offer a cell; before, a cell that was never written looked flown.
+- **Scatter with two numbers that have nothing to do with each other.** A height from `k * 0.618` and a bearing from `k * 2.4` are the same golden angle, so
+  the stalagmites stood in spiral queues. `(k * 0.7549) % 1` and `math.tau * k * 0.5698` scatter evenly.
+- **Weather makes a good cave** (Only Moving the Furniture): soft balls for walls and no shell behind them let the sky in everywhere. Keep them away from
+  the first camera, or it starts inside one.
+- **Search the other threads' newest branches again on the day you draw**, not from this morning's copy. A ghost train and a crypt were both drawn
+  twice within hours of each other. The crypt became a cave of bats before it was built (Is Anybody Else Awake).
+- **Things carried under other things** (the men beneath the sheep) are only seen from low down. Put one camera there, and say so in the hand test.
+- **Pale things may stay the colour of the wall** (He Does the Half Past As Well): a ghost in wall blue reads by its red eyes and mouth, its scalloped hem
+  and its arms. The empty wall round it does the rest.
+- **Somebody looking in from above** (Can You Guess): a face laid flat as tiles in the mouth of a sack, lit by the sky behind it, needs a hundred prisms.
+  Keep the farthest corner of it inside 1,176, or its hat is refused.
+- **Something looking in** (Up a Bit): a big round window with an eye in the space behind it gives a closed room an outside. Rings behind a round
+  hole are enough for an eye, and need no wall round them.
+- **Machines make good faces out of their own parts** (It Always Does That): two pressure dials for eyes, a furnace door for the mouth with its leaves
+  standing open, a flue for a hat and hot pipes for arms. Nothing was added that a boiler does not have.
+- **Look a subject up by what is in it, too.** A picture house was drawn twice, and a pinata too, because only names and first lines were searched. Search the
+  whole DESCRIPTION of every cell, on every open branch, for each thing the new one holds.
+- **Limbs make a core a person faster than a face does** (Nobody Knows I Am Here): arms with bent elbows and something in the hands read from any side,
+  and a face only from the front. Keep the nose small, or it hides the eyes from the one view that matters.
+- **Shutters, lids and doors standing open at different angles** (Twenty-Three Already) break up a round wall better than anything fixed to it, and each
+  one frames a small picture. Twenty-three of them cost 1,400 prisms.
+- **Leave room for the cameras in anything strewn about** (Second Class): falling letters keep clear of three directions, listed at the top of the file.
+- **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
+  knots, 46 shorter than the gap, loses none.
+- **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.
+- **Stripes on the core want to be narrow**: with six panels round the beach ball only one colour showed at a time; with twelve there are always two.
+- **A picture on a wall can be pixels**: 28 by 16 panes drew a monster holding a tram, legible from across the hall. Write it as rows of letters.
+- **Inside a loop, never write `w = Big(w, c, k)`**: each pass is larger than the last. Two thirds of the shirts in the suitcase fell outside the
+  cell. Keep the cell under another name. `write` named the part that was lost, which is how it was found.
+- **A globe is the cheapest core with a meaning** (Eyes in the Back of Her Head): colour the floor's own panes by a rule for land and sea.
+- **Writing needs something plain behind it**: chalk against the open sky was lost in the glare. On the wall, in strokes 34 wide, it reads.
+- **When one team's volume is too large, thin its edges first**: `write` refused the snowball cell until its cyan rims went from 15 thick to 11.
+- **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
+- **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
+  of the room to the sweets.
+- **Padding is a tunnel** (Shoes Off): tubes at half size 108 with two rings of one colour, then two of the next, and two rings left out as a window,
+  are the best thing to fly in that room. Give each mouth a gold collar so it is found from across the cell.
+- **Draw figures as outlines on the wall** (Not There This Morning): stars joined by cyan rods 34 wide read across the whole cell. The stars must be
+  small next to the lines, and the outline must close: an open one of the same frog read as scribble.
+- **Animals want to be half as big again** (Who Shut the Gate): drawn to the scale of the room they were lost in it. A small wrapper that draws the
+  same thing `k` times the size about its feet (`Big`) fixes that without touching the drawing. Pale wool sank into the wall, so it has a colour.
+- **Glass is two rims** (Five More Minutes): a glass tiled all the way up hid the teeth inside it. A solid foot and two hoops read as a glass and
+  show what is in it.
+- **Soft is many thin rods, leaning one way** (Windows Up): 25 courses of 11 rods, each tipped half a turn off straight out, read as a spinning
+  brush. Colour them in stripes that wind round it, never at random.
+- **Nothing on the floor** (Which Way Is Up): a room with everything let go of has no ground line at all. Put things at four heights, turn each its own
+  way, and make them half as big again as they would be on a table.
+- **Hoops say how long a room is** (Nobody Sneeze): seven slim ribs round one axis turn a ball into the inside of a body. Thick ribs took most of the
+  orange and thinned every helmet, so keep them near 30 by 26.
+- **Fold the wall** (Hold Still): rings of plates that step 60 units in and out make bellows, and a plain neutral wall becomes the room's own.
+- **A picture made of tiles** reads at 52 units a tile on the far wall, one colour to a thing, and the text map in the cell file is easy to redraw.
+- **A coil is a cave** (Exact Change): one rod wound at half size 100 with a pitch of 104 is a tunnel you can see out of, for 180 prisms.
+- **Clear glass is bars** (It Lives): twelve pale staves with every third left out make a jar that shows what is in it and can be flown into.
+- **Lay a slanting fin in level courses** (Master Plan): slanting rods stacked by height sit closer than they look, and half of them were cut.
+- **A cave can be a tube in the open** (One More Lap): bars for a wall let the whole sky in, and the enclosure is the run of pipe, half size 94,
+  with a pane left out here and there so nobody is lost inside.
+- **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
+  points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
+  longer body, and `choose()` to place things clear of each other.
+- **An eye hole needs something of another colour behind it.** A skull's eyes vanished against the inside of its own back wall until the holes
+  went right through and wore a pale rim.
+- **A file of small walkers does not rescue a busy maze** (Formicary, tried and dropped): forty ants among spiral floors only added clutter. Give a moving crowd one plain surface.
+
+## Forests
+
+- Grow a crown toward goal points and let the twigs carried set a branch's thickness (`wood.py`). A drawn crown looks drawn.
+- Turn the forest round: roots at the rim, holes in the bark as the lanes, a reflection above a water surface.
+- Failed: jittered nets (broken blocks), fat smooth trunks, cloud laid in rows (hoops; `fibonacci` points tilted by the slope read as cloud),
+  leaves that curl toward their axis (they close into buds).
+- If size and team both come from `k % 3` the teams come out uneven. Take the size from `(k // 3) % 3`.
+- One flower or fruit opened round the core is the strongest forest subject of all, better than household objects (raspberry, bleeding heart, eucalyptus flower, columbine, nutmeg). Pick a silhouette nobody else has, and put the core where the plant has its own middle: the hollow, the cup, the throat, the nut.
+- Give a hollow shell a lining in a second team at about 0.92 of its size: a pale inside with a rim of the subject's colour, and the teams' volumes balance without heavy thinning.
+- An edge rod laid on a sheet's rim loses half its pieces to overlap and turns into dots. Push it 40 units clear of the edge.
+- Turn a ring of petals so that a gap, not a petal, faces the main camera.
+
+## Landscapes
+
+- `land.py`: `lines()` draws the level lines of any field on the sphere, for cliffs, ridges and strata. `ferns()` grows branching figures that
+  share the ground out between them.
+- **Billows** (cloud, smoke, foam): overlapping domes drawn as rings, without the panes that fall inside a neighbour, coloured by which way they face.
+- Failed: closed shells (stacked pots), waves as rings of latitude, smoke as stacked rings (spinning tops), smooth branching bolts (tree roots;
+  sharp corners made them lightning).
+- **Spirals and tides**: a true simulation came out as a hairball. Lay lines straight from point to point, then turn the space round each
+  point (`land.wind`, in the trunk once the fourth landscape set lands): clean spirals that never cross.
+- **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
+- Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
+
+## Made things and machines
+
+Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026-12-25, all seen in the real game.
+
+- **Work it out from the law that makes it**, and it reads at once: magnet lines walked step by step along a field, a flower drawn by two
+  toothed wheels, a skate ramp that is a quarter of a circle. Drawn by eye, the same things look like tangles.
+- **Bigger and fewer.** Eighteen bicycles were a knot of tubes; eight, a third larger and spaced out, were bicycles. Two cabins to a cable
+  span hid the mountain, one showed both.
+- **Give the line to fly the shape of the thing's own work**: down a half pipe, along a cable, in at a snake's jaws, round a disc with the flow.
+- **Show it at several moments.** Four bowling lanes before, at and after the hit tell more than four alike.
+- **One colour to a machine, a second for its trim.** Colour that changes from tile to tile hides the outline.
+- A head or a face in tiles: a half pipe for each jaw and a ring for an eye. Flat boards set at angles read as splinters.
+- Crossing strands need height between them: let a line climb about 19 units each time it goes round.
+- Panels round a waist or a bend overlap and are trimmed. Make them 0.86 to 0.90 of the gap wide and long, and check `cell.py lost`.
+- All three teams need volume. A two-colour subject fails `write`; put the third colour where the two meet.
+- When the picture of the whole is blocked by something near the camera, turn the camera before you change the cell.
+- **A flat cut-out is the cheapest way to an animal, a ship or a castle.** Write its outline as points, and `land.slices(outline, n)` gives the
+  upright strips to lay. About 25 strips read well (weathervanes, pop-up books). Give each layer one colour.
+- Too small once it is seen in place? `land.grow(w, start, pivot, f)` enlarges everything laid since `start` about its foot. Things on the
+  ground usually wanted 1.3 to 1.4.
+- **A crack or a seam is a line, so lay it as one.** Tiles recoloured along it came out as scattered dashes; a rod run through the points where
+  two pieces are equally near, laid first so the tiles are trimmed to it, came out as gold.
+- For something natural and worn, move the whole surface with slow noise and let the colour fade in from the end the light is on. Fast noise
+  moves single tiles, and the shape turns to rubble.
+- **Strokes that cross trim each other to crumbs.** Lay a drawing (crop circles) stroke by stroke and stop each one a few units short of any
+  already laid. The gap reads as one line passing under the other.
+- **Clear the ground round the drawing.** Corn cut low inside the figure showed the rings from the cockpit; tall corn between them hid it.
+- Put the maker beside its work, not above it. Ships moved about 25 degrees off, each with one narrow beam, uncovered what they were drawing.
+- **Lay a flat face as a wall, in courses, one face at a time.** Nine Tenths' icebergs, sown evenly in all directions and then pressed on
+  to their flat faces, were a heap of loose tiles. Laid in rows on each plane, keeping a tile only where it is inside all the other planes, they were
+  cut ice, and with one colour to a face the edges drew themselves.
+- **Ask a real law for the shape.** Electron clouds, strange attractors and curves made of themselves needed no taste to look right: work the
+  rule out, resample the path or the surface evenly, and give each half of it a colour. The ground can show the same law in a second way.
+- **Give a cell of ground things one form in the air.** Stone circles, wheels and town roofs left the upper half of the sky bare until a second
+  ring of stones hung there, one wheel went round the world, a moon sat over the roofs.
+- **Look for the name in every open branch, not only in trunk.** Two threads made a gold-mended bowl called Mended on the same night.
+- **From the landscapes thread, 2026-12-25** (cells in its open pull requests):
+  - A form worked out from a real law reads as real with no explanation: curls in a magnetic field, equal-pressure lines, flow round a ball, balances tipped by their loads, Penrose tiles.
+  - Two layers of thin bars a little apart and nearly alike make bands that shift as the pilot moves (`moire`).
+  - Show a moving person as six large copies along one arc, the body in one colour and the head in another. Guide lines beside them hid them.
+  - Lay a floor or lawn in rings round an axis. A scattered floor in team colours reads as confetti.
+  - Slabs over a lower floor give cracks deep enough to fly in: from each seed, walk out to the nearest bisector and stop short (`drylake`).
+  - Draw mountains as columns that run straight up, with a seam kept on every ridge. Rows offset like bricks turned them into cones.
+  - Following a contour, skip any stretch already drawn, or lines are laid twice and taken away as overlaps.
+  - A big area in one team is thinned hard to balance the three, so give most of it to neutral blue.
+  - Clouds and dust read when plates cover the joined surface of several balls in courses. Light is ribs down a cone; sound is whole hoops widening down a cone; wind is threads that part round a thing.
+  - Hanks of parallel strands that share one wave never tangle, so noodles or cables can lie close.
+  - Room starts 416 units out: raise the ground before digging into it, and give a square pit on a ball a sloping bank round its rim.
+  - A path up a mountain reads as one winding line, not as tight zigzags. People read at about 100 units tall, with their props a third larger than life.
+  - A word search misses twins. Read the names and descriptions by meaning as well.
+  - The game's space is left-handed. Looking along `f` with up `u`, right is `cross(u, f)`. Letters, dials and pictures laid out the usual way come out mirrored, and nothing in the kit catches it.
+
+## The core, the wall, the air and the sky
+
+Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,
+what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. `look` shows all four as the game does.
+
+- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through.
+- A wall of thick pieces in the subject's own colour buries it: Curtains lost its purple curtains against a wall of crystal teeth. Thick walls
+  (Fangs, Scales, Ripples, Columns, Honeycomb) go behind bold, separate subjects, and act as a lid on a cell seen from outside. Lacy subjects
+  want an open wall of thin lines (Veins, Roots, Foam). Cilia is open too, but its hairs streak behind anything fine.
+- **Never dress a cell in its subject's own shape.** Peacock's fans were lost beside a spiky seed-head core and came back beside plain rings;
+  Diatoms were lost against a six-sided wall; Thistledown's seed heads were lost against leaves. A wall the subject would
+  build itself is no exception: Combwild on a wall of comb was blue holes behind blue holes, and came forward against bare roots.
+- A pale or fine subject wants a dark sky (Starfield, Smoke, Beacon, Abyss; take the rarer). Lotus only showed its flowers once the clouds of Murk were gone.
+- The core is now the brightest thing in the view. Put the subject beside it or across it, so that it shows as a shape against the light.
+
+## Before you merge
+
+A cell branch that is green alone can break `cell.py --check` once another branch is in. Run `merge_trunk.py`, then `cell.py --check` on
+the merged tree, just before merging. One cell merge at a time. With 81 cells `merge_trunk.py` takes about 7 minutes: give it 10. If it is
+cut off after the lists are written, the merge is still staged, so run only the checks that are left.
+Rebuild the player (`dotnet build Port/src/CosmicShore.Player -c Release`) after a merge, or `fly.py` films only the ship's own camera.

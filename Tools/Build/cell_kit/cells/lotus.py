@@ -1,16 +1,19 @@
 """Six lotus flowers standing out of a drowned pond: pads at three heights round every stalk, and the pond's floor below.
 
 The flowers are plants (Lotus, Tools/Build/author_drawn_flora_assets.py), a wide one with a small one in its bowl. The
-world laid here is the plant's other parts: stalks, notched pads, a seed pod between each three flowers, and buds.
+world laid here is the plant's other parts: stalks, notched pads, a seed pod between each three flowers, and buds. Every stalk that breaks the
+water sends out rings, and where two sets of rings meet they stop; duckweed and fallen petals ride on them.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "lotus"
 SEED = 21
+PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 NAME = "Lotus"
 DESCRIPTION = "Six lotus flowers, each open as wide as your turn. Climb past the pads, drop into the bowl and slip out between two petals. The flowers that stand on the seed pods sting."
 ORIGIN = {
@@ -66,7 +69,7 @@ def pad(w, s, R, dom):
 
 
 def flower_seat(w, d, i):
-    dom = W.TEAMS[i % 3]
+    dom = W.TEAMS[0]
     s = Seat(d * 420, d, i * 0.9)
     bow = lambda t: s.at(34 * math.sin(math.pi * t), 1.0, (FLOWER - 14 - 420) * t)
     w.part = "stalk"
@@ -78,7 +81,7 @@ def flower_seat(w, d, i):
         c = s.at(far, a, h)
         up = W.unit(c * 0.6 + d * 300 + s.out(a) * 40 * (k - 1))
         p = Seat(c, up, a + 2.2)
-        pad(w, p, R, dom if k != 1 else W.TEAMS[(i + 1) % 3])
+        pad(w, p, R, dom)
         w.part = "stem"
         foot = W.unit(c - d * 30) * 418
         w.rod([foot + (c - up * 16 - foot) * t + s.out(a + 1.5) * 24 * math.sin(math.pi * t) for t in np.linspace(0, 1, 12)],
@@ -90,7 +93,7 @@ def flower_seat(w, d, i):
 
 def pod(w, d, i):
     """The seed head after the petals fall: a cone that opens to a flat face with a seed in every hole."""
-    dom = W.TEAMS[i % 3]
+    dom = W.TEAMS[2]
     s = Seat(d * 420, d, i)
     H, R = 300, 66
     w.part = "pod"
@@ -110,18 +113,79 @@ def pod(w, d, i):
     w.sow(s.at(0, 0, H + 14), d, W.CLIMB)
 
 
+def petal(w, at, up, go, size, dom):
+    """A dropped petal, cupped like a boat: a spine and three pairs of panes."""
+    side = np.cross(up, go)
+    w.part = "petal"
+    for j in range(5):
+        s = (j - 2) / 2.3
+        wide = size * 0.36 * math.cos(s * 1.15)
+        c = at + go * size * 0.62 * s + up * size * 0.30 * s * s
+        n = W.unit(up - go * 0.55 * s)
+        for m in (-1, 1):
+            w.plate(c + side * m * wide * 0.54 + up * wide * 0.16, W.unit(n - side * m * 0.34), W.unit(go + up * 0.55 * s), (wide, 2.4, size * 0.24),
+                    W.BLUE if j == 4 else dom)
+
+
+def water(w, rng):
+    """Rings on the pond from every stalk, each as far as the next stalk's rings; then what floats on it."""
+    room = D.Room(w)
+    feet = CORNERS + [W.unit([a, b, c]) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    F = np.array(feet)
+    for i, d in enumerate(feet):
+        u, v = W.tangent_pair(d)
+        w.part = "ring"
+        for j, lat in enumerate((0.11, 0.17, 0.235, 0.305, 0.38, 0.46, 0.545)):
+            n = int(math.tau * math.sin(lat) * 432 / (27 + j))
+            for k in range(n):
+                a = (k + 0.5 * (j % 2)) * math.tau / n
+                o = u * math.cos(a) + v * math.sin(a)
+                q = d * math.cos(lat) + o * math.sin(lat)
+                if (F @ q).argmax() != i or not room.free(q * 436, 7, 10):
+                    continue
+                out = W.unit(o - q * float(o @ q))
+                w.plate(q * (431 + 7 * (1 - j / 9)), W.unit(q + out * 0.75), np.cross(q, out), (15 - j, 3, (27 + j) * 0.82), W.TEAMS[0] if j == 2 else W.BLUE)
+    room.see()
+    for k, d in enumerate(D.scatter(rng, 300, 0.095, tries=6000)):      # duckweed: three leaves and a root
+        if not room.free(d * 450, 11, 24):
+            continue
+        u, v = W.tangent_pair(d)
+        w.part = "duckweed"
+        size = 13 + 9 * rng.random()
+        for m in range(3):
+            a = k + m * math.tau / 3
+            o = u * math.cos(a) + v * math.sin(a)
+            w.plate(d * 452 + o * size * 0.66, W.unit(d - o * 0.12), o, (size * 0.8, 2.6, size), W.TEAMS[0])
+        w.rod([d * 450, d * 432], 2.4, 2.4, 9, W.BLUE)
+    room.see()
+    n = 0
+    fall = D.wander(5, 1.2)
+    for _ in range(900):
+        d = W.unit(rng.normal(size=3))
+        size = 42 + 44 * rng.random() ** 1.5
+        p = d * rng.uniform(500, 1120)
+        if n < 130 and room.free(p, size * 0.6 + 14):
+            up = W.unit(d + 0.8 * rng.normal(size=3) * 0.6)
+            go = fall(d)
+            petal(w, p, up, W.unit(go - up * float(go @ up)), size, W.TEAMS[1])
+            room.see()
+            n += 1
+
+
 def build(w):
     for i, d in enumerate(CORNERS):
         flower_seat(w, d, i)
     cube = [W.unit([a, b, c]) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
     for i, d in enumerate(cube):
         pod(w, d, i)
+    water(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
     "whole": {"azimuth": 32, "elevation": 22, "radius": 1010, "distance": 0.76, "centreOrigin": True, "fov": 48},
     "flower": {"pos": [1120, 420, 380], "target": [760, 0, 0], "fov": 62},
     "pads": {"pos": [620, 330, 420], "target": [540, 60, -60], "fov": 80},
+    "water": {"pos": [360, 330, 260], "target": [60, 330, -330], "fov": 84},
     "bowl": {"pos": [1010, 60, 60], "target": [650, -20, -20], "fov": 84},
 }
 FLORA = [

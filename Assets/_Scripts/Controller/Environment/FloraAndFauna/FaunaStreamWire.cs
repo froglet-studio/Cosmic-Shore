@@ -69,6 +69,9 @@ namespace CosmicShore.Gameplay
         /// <summary>A virtual-body fauna's state (S5): a swarm's census (<see cref="VirtualBodyCensus"/>), an NCA
         /// creature's open wounds (<see cref="NcaScarSet"/>). The payload's first byte names which.</summary>
         VirtualBody = 18,
+        /// <summary>The crystals a free shapeshifter minted and still carries (<see cref="ShapeshifterMintedWire"/>,
+        /// protocol 59): a puppet's death frees them as lime, as the host's does.</summary>
+        ShapeshifterMinted = 19,
     }
 
     /// <summary>

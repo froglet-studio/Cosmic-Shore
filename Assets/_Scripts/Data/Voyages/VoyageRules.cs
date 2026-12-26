@@ -747,8 +747,20 @@ namespace CosmicShore.Data
         public static List<int> Corridor(VoyageContent content, string from, string to, int day, int poolSize) =>
             Corridor(content, from, to, day, poolSize, null);
 
-        /// <summary>The corridor along the route this crew can sail (<paramref name="state"/> given).</summary>
-        public static List<int> Corridor(VoyageContent content, string from, string to, int day, int poolSize, VoyageState state)
+        /// <summary>
+        /// A location's own world as a pool index: the world it names (<see cref="VoyageLocation.WorldName"/>) when
+        /// <paramref name="worldNames"/>, the pool's names in index order, holds it, else its <see cref="VoyageLocation.Cell"/>.
+        /// </summary>
+        public static int WorldOf(VoyageLocation stop, int poolSize, IReadOnlyList<string> worldNames)
+        {
+            int named = VoyageRaid.WorldIndex(worldNames, stop.WorldName);
+            return named >= 0 && named < poolSize ? named : Mod(stop.Cell, poolSize);
+        }
+
+        /// <summary>The corridor along the route this crew can sail (<paramref name="state"/> given), each location passed
+        /// in its own world (<see cref="WorldOf"/>).</summary>
+        public static List<int> Corridor(VoyageContent content, string from, string to, int day, int poolSize, VoyageState state,
+            IReadOnlyList<string> worldNames = null)
         {
             var cells = new List<int>();
             var path = Route(content, from, to, state) ?? Route(content, from, to);
@@ -757,7 +769,7 @@ namespace CosmicShore.Data
             {
                 var lane = Lane(content, path[i - 1], path[i]);
                 var stop = content.Location(path[i]);
-                int own = Mod(stop.Cell, poolSize);
+                int own = WorldOf(stop, poolSize, worldNames);
                 int open = lane != null ? Math.Max(0, lane.Cells) : 1;
                 for (int k = 0; k < open; k++)
                 {

@@ -28,8 +28,18 @@ SHIELD_REACH = 3.0                             # OctahedronMeshGenerator.CIRCUMS
 
 def unit(v):
     v = np.asarray(v, float)
+    if v.shape == (3,):                                    # one vector, the usual case: the same sum without numpy's overhead
+        a, b, c = v.tolist()
+        n = math.sqrt(a * a + b * b + c * c)
+        return v / (1 if n < 1e-12 else n)
     n = np.linalg.norm(v, axis=-1, keepdims=True)
     return v / np.where(n < 1e-12, 1, n)
+
+
+def cross(a, b):
+    """np.cross for two single vectors: the same numbers in a fraction of the time."""
+    (a, b, c), (x, y, z) = a.tolist(), b.tolist()
+    return np.array([b * z - c * y, c * x - a * z, a * y - b * x])
 
 
 def frame(z, y=None):
@@ -38,8 +48,8 @@ def frame(z, y=None):
     y = np.array([0.0, 1, 0]) if y is None else unit(y)
     if abs(np.dot(z, y)) > 0.999:
         y = np.array([1.0, 0, 0]) if abs(z[0]) < 0.9 else np.array([0, 0, 1.0])
-    x = unit(np.cross(y, z))
-    return np.column_stack([x, np.cross(z, x), z])
+    x = unit(cross(y, z))
+    return np.array([x, cross(z, x), z]).T.copy()
 
 
 def tangent_pair(n):
@@ -148,6 +158,13 @@ def overlaps(C, R, H, pairs, slack=0.02):
     return depth - slack
 
 
+def span(at, R, size):
+    """How near to the middle a box comes, and how far from it: its nearest point and its furthest corner. Not a ball round its centre, which
+    calls a long tile lying flat on the ground too deep. `R` holds the box's axes in its columns, as `frame` makes them."""
+    c, half = np.abs(np.asarray(R, float).T @ np.asarray(at, float)), 0.5 * np.maximum(0.5, np.asarray(size, float))
+    return float(np.linalg.norm(np.maximum(c - half, 0))), float(np.linalg.norm(c + half))
+
+
 class World:
     def __init__(self, seed, nucleus=392.0, membrane=1200.0, margin=24.0):
         self.rng = np.random.default_rng(seed)
@@ -156,14 +173,16 @@ class World:
         self.sites = []
         self.part = "world"
         self.outside = 0
+        self.refused = {}                                      # {part: prisms that did not fit between core and wall}
+        self.crushed = {}                                      # part: how many of its prisms `settle` took out for clipping
 
     # ── laying ──
     def add(self, at, R, size, dom=BLUE, kind=PLAIN):
         at = np.asarray(at, float)
-        reach = 0.5 * float(np.linalg.norm(size))
-        d = float(np.linalg.norm(at))
-        if d - reach < self.inner or d + reach > self.outer:
+        near, far = span(at, R, size)
+        if near < self.inner or far > self.outer:
             self.outside += 1
+            self.refused[self.part] = self.refused.get(self.part, 0) + 1
             return False
         self.c.append(at)
         self.R.append(np.asarray(R, float))
@@ -248,6 +267,8 @@ class World:
             else:
                 gone = set(losers.tolist())
                 removed += len(gone)
+                for i in gone:
+                    self.crushed[self.tag[i]] = self.crushed.get(self.tag[i], 0) + 1
                 keep = [i for i in range(len(self.c)) if i not in gone]
                 for name in ("c", "R", "s", "dom", "kind", "tag"):
                     col = getattr(self, name)

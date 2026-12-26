@@ -428,8 +428,9 @@ in vec3 vNoise;
 flat in vec2 vPhase;
 uniform vec4 uSliceP0, uSliceP1, uSliceP2, uSliceP3;
 uniform vec4 uSliceHot;       // _CutHotColor
+uniform vec3 uArk[12];        // the Ark hull's hull, panel, steel and dark colours, then its two light directions
 uniform int uPrismGraph;
-uniform int uFamily;          // 0 unlit, 1 lit, 2 fresnel pair, 3 snow, 4 cage, 5 voronoi cells, 6 crystal, 7 crackle, 8 slice, 9 built-in
+uniform int uFamily;          // 0 unlit, 1 lit, 2 fresnel pair, 3 snow, 4 cage, 5 voronoi cells, 6 crystal, 7 crackle, 8 slice, 9 built-in, 10 Ark hull
 uniform vec4 uParam;          // family-specific
 uniform vec4 uParam2;         // family-specific (9: camera fade near, inverse fade distance, alpha clip, fade flags)
 uniform vec3 uCamFwd;
@@ -798,7 +799,37 @@ vec4 builtinColor(vec4 tex){
   if (uParam.w > 0.5) albedo.a = 1.0;
   return albedo;
 }
+// ArkRoundHull.shader, translated: the vertex colour says what a face is (red = kind / 4) and its panel tone (green);
+// uParam: brightness, the glow knee and ceiling. The trim's face and rim are the domain's (vDark, vBright).
+vec4 arkHull(vec3 N, vec3 V){
+  vec3 n = dot(N, V) < 0.0 ? -N : N;
+  float f = 1.0 - abs(dot(n, V)), f4 = f * f * f * f;
+  vec3 K = normalize(uArk[10]), F = normalize(uArk[11]);
+  float lam = max(0.0, dot(n, K)), fil = max(0.0, dot(n, F));
+  float light = 0.16 + 0.1 * n.y + 0.85 * lam + 0.25 * fil;
+  float sp = pow(max(0.0, dot(n, normalize(K + V))), 36.0);
+  int kind = uVertexColor == 1 ? int(floor(vColor.r * 4.0 + 0.5)) : 0;
+  float tone = uVertexColor == 1 ? vColor.g : 1.0;
+  vec3 c;
+  if (kind == 0) c = mix(uArk[0], uArk[1], 0.2) * light * tone + uArk[1] * (0.55 * f4 + 0.35 * sp);
+  else if (kind == 1) c = mix(uArk[2], uArk[3], 0.3) * light * tone + uArk[3] * 0.5 * f4 + uArk[4] * sp;
+  else if (kind == 2) c = mix(uArk[6], uArk[7], 0.5) * (0.12 + lam + 0.2 * fil) * tone + uArk[8] * 0.4 * f4 + 0.4 * sp;
+  else if (kind == 3) c = uArk[9] * (0.5 + 0.4 * lam);
+  else c = vDark.rgb * (0.35 + 0.9 * lam + 0.25 * fil) * tone + vBright.rgb * 0.9 * f4;
+  c = max(c * uParam.x, 0.0);
+  c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); // SRGBToLinear
+  float peak = max(c.r, max(c.g, c.b));
+  if (peak > uParam.y) {
+    float span = max(uParam.z - uParam.y, 1e-3);
+    c *= (uParam.y + span * (1.0 - exp(-(peak - uParam.y) / span))) / peak;
+  }
+  return vec4(c, 1.0);
+}
 void main(){
+  if (uFamily == 10) {
+    vec2 occ = occlusionFade(vWorld, 1.0, 1.0);
+    if (occ.x < occ.y) discard;
+  }
   if (uPrismGraph != 0) {
     // BlockGraph: corridor(material alpha). ExplodingBlockGraph: the erosion wipe feeds the
     // corridor (debris dissolves flush to the ship: no nose clearance, it has no collider).
@@ -853,6 +884,8 @@ void main(){
     col = vec4(mix(over, vBright.rgb, t), 1.0 - t);
   } else if (uFamily == 9) {
     col = builtinColor(tex);
+  } else if (uFamily == 10) {
+    col = arkHull(N, V);
   } else if (uFamily == 1) {
     // URP Lit, metallic workflow (UrpLitGlsl). uParam: metallic, smoothness, specular highlights, environment reflections.
     vec4 base = vDark * tex;
@@ -862,7 +895,7 @@ void main(){
     col.rgb += uEmission;
   }
   if (uVesselVision == 1) col.rgb = vesselVision(col.rgb, vWorld, vNormal, vBright, vOrigin, vObj);
-  if (uVertexColor == 1 && uFamily != 9 && uFamily != 1) col *= vColor; // URP Lit ignores a mesh's vertex colours
+  if (uVertexColor == 1 && uFamily != 9 && uFamily != 10 && uFamily != 1) col *= vColor; // URP Lit ignores a mesh's vertex colours
   if (col.a < uCutoff) discard;
   if (uFog.x > 0.5) {
     float d = length(uCamPos - vWorld);
@@ -886,7 +919,7 @@ void main(){
             public int Frame;
             /// <summary>TEXCOORD2/3 (vec4 each) in their own buffer, for compiled graphs and hand translations that read them.</summary>
             public uint Uv23Vbo;
-            public object Uv2Ref, Uv3Ref, Uv0Ref;
+            public object Uv2Ref, Uv3Ref, Uv4Ref, Uv0Ref;
             public bool HasUv23;
             /// <summary>The interleaved vertex data as uploaded, kept so a pose change rewrites positions and normals only.</summary>
             public float[] Data;
@@ -920,6 +953,8 @@ void main(){
             public ExtProp[] Layout;        // which properties the block carries (prism clock, or the slice stamps)
             public Vector4 SliceP0, SliceP1, SliceP2, SliceP3; // PrismSlice material constants
             public Color SliceHot;
+            /// <summary>Family 10's uArk: ten colours, then the key and fill light directions.</summary>
+            public float[] Ark;
             public GraphProgramCache.Entry Graph; // a compiled Shader Graph draws this material (null = the scene program)
             public int AlphaMode;                 // compiled graph: 0 alpha, 1 premultiply, 2 additive, 3 multiply
             public bool GraphAlphaClip;           // compiled graph: clip against the graph's AlphaClipThreshold
@@ -989,6 +1024,7 @@ void main(){
         readonly ConditionalWeakTable<Mesh, MeshEntry> _meshes = new();
         readonly List<Renderer> _renderers = new();
         readonly List<Item> _opaque = new(), _transparent = new();
+        bool _solidHulls;   // RenderQuality.SolidHulls as _mats was classified with
         readonly Dictionary<Material, MatState> _mats = new(ReferenceEqualityComparer.Instance);
         readonly Dictionary<Material, MatState> _ribbonMats = new(ReferenceEqualityComparer.Instance);
         readonly Dictionary<(Mesh, int, Material), List<Item>> _batches = new();
@@ -1407,6 +1443,7 @@ void main(){
             _transparent.Clear();
             // The cache re-derives an edited material on its own (Material.Revision); a periodic
             // purge only lets go of materials nothing draws with any more.
+            if (_solidHulls != RenderQuality.SolidHulls) { _solidHulls = RenderQuality.SolidHulls; _mats.Clear(); }
             if (_frame % 600 == 0) { _mats.Clear(); _ribbonMats.Clear(); _spheres.Clear(); }
             _cShown = 0;
             _ribbonTicks = _particleTicks = _lineTicks = _morphTicks = 0;
@@ -1468,7 +1505,7 @@ void main(){
                 _morphTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tmo;
             }
             bool visible = knownVisible || r is SkinnedMeshRenderer || InFrustum(mesh, r.transform.localToWorldMatrix);
-            var mats = r.sharedMaterials;
+            var mats = r.MaterialSlots;
             int subs = mesh.RenderSubmeshCount;
             for (int i = 0; i < mats.Length && i < Math.Max(subs, 1); i++)
             {
@@ -1617,7 +1654,7 @@ void main(){
             if (mesh == null) return SlotIgnore; // assigning a mesh marks the renderer dirty
             for (var t = r.transform; t is not null; t = t.parent)
                 if (t is RectTransform) return SlotAlways; // anchor-derived poses report no writes
-            foreach (var m in r.sharedMaterials)
+            foreach (var m in r.MaterialSlots)
                 if (m != null) { var st = StateFor(m); if (st.PrismGraph != 0 || st.Family == 8) return SlotAlways; }
             return SlotCull;
         }
@@ -1671,7 +1708,7 @@ void main(){
                 if (!r.enabled || r.forceRenderingOff || !r.gameObject.activeInHierarchy) continue;
                 string n = r.gameObject.name;
                 int cut = n.IndexOf(" (", StringComparison.Ordinal); if (cut > 0) n = n[..cut];
-                var m = r.sharedMaterials; string key = $"{r.GetType().Name} {n} [{(m.Length > 0 && m[0] != null ? m[0].name : "-")}]";
+                var m = r.MaterialSlots; string key = $"{r.GetType().Name} {n} [{(m.Length > 0 && m[0] != null ? m[0].name : "-")}]";
                 groups[key] = groups.TryGetValue(key, out int c) ? c + 1 : 1;
             }
             var top = new List<KeyValuePair<string, int>>(groups);
@@ -1904,6 +1941,13 @@ void main(){
             return st;
         }
 
+        /// <summary>ArkRoundHull.shader's properties in uArk's order.</summary>
+        static readonly string[] ArkNames =
+        {
+            "_HullFace", "_HullRim", "_PanelFace", "_PanelRim", "_PanelSheen",
+            "_MetalFace", "_MetalRim", "_MetalSheen", "_MetalEdge", "_DarkFace", "_KeyDir", "_FillDir",
+        };
+
         MatState Classify(Material m)
         {
             var st = new MatState { Revision = m.Revision, FresPow = 4f, TexST = new Vector4(1, 1, 0, 0), Cull = 2, Queue = m.renderQueue, Alpha = 1f, Route = "family" };
@@ -1959,6 +2003,17 @@ void main(){
             {
                 st.Family = 6; st.DarkId = IdDull; st.BrightId = IdBrightCrystal;
             }
+            else if (family == MaterialFamilies.Kind.ArkHull)
+            {
+                st.Family = 10; st.DarkId = Shader.PropertyToID("_TrimFace"); st.BrightId = Shader.PropertyToID("_TrimRim");
+                st.Param = new Vector4(m.GetFloat("_Brightness"), m.GetFloat("_GlowKnee"), m.GetFloat("_GlowCeiling"), 0f);
+                st.Ark = new float[ArkNames.Length * 3];
+                for (int i = 0; i < ArkNames.Length; i++)
+                {
+                    var v = ArkNames[i].EndsWith("Dir", StringComparison.Ordinal) ? m.GetVector(ArkNames[i]) : m.GetShaderVector(Shader.PropertyToID(ArkNames[i]));
+                    (st.Ark[i * 3], st.Ark[i * 3 + 1], st.Ark[i * 3 + 2]) = (v.x, v.y, v.z);
+                }
+            }
             else if (family == MaterialFamilies.Kind.Vessel)
             {
                 st.Family = 0; st.DarkId = st.BrightId = IdColor2;
@@ -1998,7 +2053,7 @@ void main(){
                 MaterialFamilies.WarnUntranslated(m.shader, st.Family == 1 ? "Lit (base colour x texture, N.L)" : "Unlit (base colour x texture)", why);
             }
             if (st.Graph == null && family is not (MaterialFamilies.Kind.None or MaterialFamilies.Kind.BlockGraph or MaterialFamilies.Kind.ExplodingBlockGraph
-                    or MaterialFamilies.Kind.PrismSlice or MaterialFamilies.Kind.Forcefield))
+                    or MaterialFamilies.Kind.PrismSlice or MaterialFamilies.Kind.Forcefield or MaterialFamilies.Kind.ArkHull))
                 st.Route = "family-fallback";
 
             // The GPU's values: a plain colour property linearised, an HDR one as stored (ColorSpaceRules).
@@ -2042,9 +2097,16 @@ void main(){
                 st.Transparent = true; st.Src = BlendingFactor.One; st.Dst = BlendingFactor.One;
                 st.ZWrite = false; st.Cull = 0; st.Cutoff = -1f;
             }
+            if (st.Family == 10) st.Cull = 0; // hand-written: Cull Off, lit from the side you see
             if (st.Builtin != BuiltinShader.None) ApplyBuiltinState(m, st);
             if (st.Graph != null) ApplyGraphState(m, st);
             else if (family == MaterialFamilies.Kind.None && st.Route == "family") st.Route = "heuristic"; // matched by its property names, not its guid
+            if (family == MaterialFamilies.Kind.Vessel && _solidHulls)
+            {
+                // The state of the game's own opaque twin (BlueBaseOpaqueVesselMaterial): the same colours, no near fade.
+                st.Transparent = false; st.Src = BlendingFactor.One; st.Dst = BlendingFactor.Zero;
+                st.ZWrite = true;
+            }
             st.PrismGraph = family == MaterialFamilies.Kind.BlockGraph ? 1 : family == MaterialFamilies.Kind.ExplodingBlockGraph ? 2 : 0;
             if (st.PrismGraph != 0)
             {
@@ -2229,12 +2291,14 @@ void main(){
         {
             var g = st.Graph.Graph;
             bool over = g.AllowMaterialOverride;
-            bool transparent = over && m.HasStoredProperty(IdSurface) ? m.GetFloat(IdSurface) >= 0.5f : g.Transparent;
+            int blendSrc = StateValue(m, g.BlendSrcProperty, g.BlendSrc), blendDst = StateValue(m, g.BlendDstProperty, g.BlendDst);
+            bool transparent = over && m.HasStoredProperty(IdSurface) ? m.GetFloat(IdSurface) >= 0.5f
+                : g.BlendSrcProperty != null || g.BlendDstProperty != null ? !(blendSrc == 1 && blendDst == 0) : g.Transparent;
             int alphaMode = over && m.HasStoredProperty(IdBlendMode) ? (int)m.GetFloat(IdBlendMode) : g.AlphaMode;
             st.Transparent = transparent;
             st.AlphaMode = transparent ? alphaMode : 0;
             (st.Src, st.Dst) = !transparent ? (BlendingFactor.One, BlendingFactor.Zero)
-                : g.BlendSrc >= 0 && g.BlendDst >= 0 && !(over && m.HasStoredProperty(IdBlendMode)) ? (Blend(g.BlendSrc), Blend(g.BlendDst))
+                : blendSrc >= 0 && blendDst >= 0 && !(over && m.HasStoredProperty(IdBlendMode)) ? (Blend(blendSrc), Blend(blendDst))
                 : alphaMode switch
             {
                 1 => (BlendingFactor.One, BlendingFactor.OneMinusSrcAlpha),
@@ -2242,13 +2306,18 @@ void main(){
                 3 => (BlendingFactor.DstColor, BlendingFactor.Zero),
                 _ => (BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha),
             };
-            st.Cull = over && m.HasStoredProperty(IdCull) ? (int)m.GetFloat(IdCull) : g.Cull;
-            st.ZWrite = over && m.HasStoredProperty(IdZWrite) ? m.GetFloat(IdZWrite) >= 0.5f : g.ZWrite >= 0 ? g.ZWrite == 1 : !transparent;
+            st.Cull = over && m.HasStoredProperty(IdCull) ? (int)m.GetFloat(IdCull) : StateValue(m, g.CullProperty, g.Cull);
+            int zwrite = StateValue(m, g.ZWriteProperty, g.ZWrite);
+            st.ZWrite = over && m.HasStoredProperty(IdZWrite) ? m.GetFloat(IdZWrite) >= 0.5f : zwrite >= 0 ? zwrite == 1 : !transparent;
             st.GraphAlphaClip = over && m.HasStoredProperty(IdAlphaClip) ? m.GetFloat(IdAlphaClip) >= 0.5f : g.AlphaClip;
             st.Cutoff = -1f; // the graph clips against its own threshold
             // A material on the shader's queue (-1) takes the one the graph implies, with its surface override.
             if (!m.HasCustomRenderQueue || m.renderQueue == 2000) st.Queue = g.Queue >= 0 ? g.Queue : transparent ? 3000 : st.GraphAlphaClip ? 2450 : 2000;
         }
+
+        /// <summary>A state value the shader hands to a property: the material's number, or the shader's own.</summary>
+        static int StateValue(Material m, string property, int fallback) =>
+            property != null && m.HasStoredProperty(Shader.PropertyToID(property)) ? (int)m.GetFloat(property) : fallback;
 
         static Color Mul(Color c, float k) => new(c.r * k, c.g * k, c.b * k, c.a);
 
@@ -2325,6 +2394,8 @@ void main(){
                 _program.Set("uSliceP3", st.SliceP3.x, st.SliceP3.y, st.SliceP3.z, st.SliceP3.w);
                 _program.Set("uSliceHot", st.SliceHot.r, st.SliceHot.g, st.SliceHot.b, st.SliceHot.a);
             }
+            if (st.Family == 10)
+                fixed (float* p = st.Ark) _gl.Uniform3(_program.Loc("uArk"), (uint)(st.Ark.Length / 3), p);
             SetSkinUniforms(first, entry, _program);
             _program.Set("uFamily", st.Family);
             _program.Set("uPrismGraph", st.PrismGraph);
@@ -2564,7 +2635,7 @@ void main(){
             mesh.uv = uvs;
             mesh.triangles = tris;
 
-            var mats = r.sharedMaterials;
+            var mats = r.MaterialSlots;
             var m = mats is { Length: > 0 } && mats[0] != null ? mats[0] : DefaultLineMaterial;
             if (!_ribbonMats.TryGetValue(m, out var st) || st.Revision != m.Revision)
             {
@@ -2657,7 +2728,7 @@ void main(){
             mesh.uv = uvs;
             mesh.triangles = tris;
 
-            var mats = r.sharedMaterials;
+            var mats = r.MaterialSlots;
             var m = mats is { Length: > 0 } && mats[0] != null ? mats[0] : BuiltinMaterials.DefaultParticle;
             if (!_ribbonMats.TryGetValue(m, out var st) || st.Revision != m.Revision)
             {
@@ -2939,6 +3010,16 @@ void main(){
             program.Set("uSkinned", 1);
             var origin = smr.transform.position;
             _gl.Uniform3(program.Loc("uSkinOrigin"), origin.x, origin.y, origin.z);
+            int rootLoc = program.Loc("uSkinRoot");
+            if (rootLoc < 0) return;
+            var rootBone = smr.rootBone != null ? smr.rootBone : smr.transform;
+            var r = Matrix4x4.TRS(rootBone.position, rootBone.rotation, EVector3.one);
+            float* root = stackalloc float[16]
+            {
+                r.m00, r.m10, r.m20, r.m30, r.m01, r.m11, r.m21, r.m31,
+                r.m02, r.m12, r.m22, r.m32, r.m03, r.m13, r.m23, r.m33,
+            };
+            _gl.UniformMatrix4(rootLoc, 1, false, root);
         }
 
         void WriteInstance(in Item it, int o)
@@ -3049,10 +3130,11 @@ void main(){
             var uv1 = mesh.RenderUv1Wide;
             var uv2 = mesh.RenderUvWide(2);
             var uv3 = mesh.RenderUvWide(3);
+            var uv4 = mesh.RenderUvWide(4);
             int subs = mesh.RenderSubmeshCount;
             bool dirty = e.Vao == 0 || !ReferenceEquals(e.VertsRef, verts) || !ReferenceEquals(e.NormRef, norms) || !ReferenceEquals(e.TanRef, tans) || !ReferenceEquals(e.Uv1Ref, uv1)
                 || !ReferenceEquals(e.UvRef, uvs) || !ReferenceEquals(e.ColRef, cols) || e.SubRefs.Length != subs
-                || !ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) || !ReferenceEquals(e.Uv2Ref, uv2) || !ReferenceEquals(e.Uv3Ref, uv3);
+                || !ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) || !ReferenceEquals(e.Uv2Ref, uv2) || !ReferenceEquals(e.Uv3Ref, uv3) || !ReferenceEquals(e.Uv4Ref, uv4);
             if (!dirty)
                 for (int i = 0; i < subs; i++)
                     if (!ReferenceEquals(e.SubRefs[i], mesh.RenderSubmesh(i))) { dirty = true; break; }
@@ -3065,7 +3147,7 @@ void main(){
             if (e.Vao != 0 && e.Data != null && e.Data.Length == verts.Length * VF && verts.Length > 0
                 && (norms.Length == verts.Length) == (e.NormRef is EVector3[] oldN && e.VertsRef is EVector3[] oldV && oldN.Length == oldV.Length)
                 && ReferenceEquals(e.TanRef, tans) && ReferenceEquals(e.Uv1Ref, uv1) && ReferenceEquals(e.UvRef, uvs) && ReferenceEquals(e.ColRef, cols)
-                && e.SubRefs.Length == subs && ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) && ReferenceEquals(e.Uv2Ref, uv2) && ReferenceEquals(e.Uv3Ref, uv3)
+                && e.SubRefs.Length == subs && ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) && ReferenceEquals(e.Uv2Ref, uv2) && ReferenceEquals(e.Uv3Ref, uv3) && ReferenceEquals(e.Uv4Ref, uv4)
                 && SameSubmeshes(e, mesh, subs) && ReferenceEquals(e.Uv0Ref, mesh.RenderUvWide(0)))
             {
                 e.VertsRef = verts; e.NormRef = norms;
@@ -3082,7 +3164,7 @@ void main(){
                 return e;
             }
 
-            e.VertsRef = verts; e.NormRef = norms; e.UvRef = uvs; e.ColRef = cols; e.TanRef = tans; e.Uv1Ref = uv1; e.Uv2Ref = uv2; e.Uv3Ref = uv3;
+            e.VertsRef = verts; e.NormRef = norms; e.UvRef = uvs; e.ColRef = cols; e.TanRef = tans; e.Uv1Ref = uv1; e.Uv2Ref = uv2; e.Uv3Ref = uv3; e.Uv4Ref = uv4;
             e.SubRefs = new object[subs];
             int n = verts.Length;
             if (n == 0) return null;
@@ -3183,15 +3265,16 @@ void main(){
                 _gl.DisableVertexAttribArray(12);
                 _gl.DisableVertexAttribArray(13);
             }
-            e.HasUv23 = uv2 != null || uv3 != null;
+            e.HasUv23 = uv2 != null || uv3 != null || uv4 != null;
             if (e.HasUv23)
             {
-                var extra = new float[n * 8];
+                var extra = new float[n * 12];
                 for (int i = 0; i < n; i++)
                 {
-                    int o = i * 8;
+                    int o = i * 12;
                     if (uv2 != null) { extra[o] = uv2[i].x; extra[o + 1] = uv2[i].y; extra[o + 2] = uv2[i].z; extra[o + 3] = uv2[i].w; }
                     if (uv3 != null) { extra[o + 4] = uv3[i].x; extra[o + 5] = uv3[i].y; extra[o + 6] = uv3[i].z; extra[o + 7] = uv3[i].w; }
+                    if (uv4 != null) { extra[o + 8] = uv4[i].x; extra[o + 9] = uv4[i].y; extra[o + 10] = uv4[i].z; extra[o + 11] = uv4[i].w; }
                 }
                 if (e.Uv23Vbo == 0) e.Uv23Vbo = _gl.GenBuffer();
                 _gl.BindBuffer(BufferTargetARB.ArrayBuffer, e.Uv23Vbo);
@@ -3214,16 +3297,20 @@ void main(){
             if (entry.HasUv23)
             {
                 _gl.BindBuffer(BufferTargetARB.ArrayBuffer, entry.Uv23Vbo);
-                _gl.EnableVertexAttribArray(10); _gl.VertexAttribPointer(10, 4, VertexAttribPointerType.Float, false, 8 * sizeof(float), (void*)0);
-                _gl.EnableVertexAttribArray(11); _gl.VertexAttribPointer(11, 4, VertexAttribPointerType.Float, false, 8 * sizeof(float), (void*)(4 * sizeof(float)));
+                _gl.EnableVertexAttribArray(10); _gl.VertexAttribPointer(10, 4, VertexAttribPointerType.Float, false, 12 * sizeof(float), (void*)0);
+                _gl.EnableVertexAttribArray(11); _gl.VertexAttribPointer(11, 4, VertexAttribPointerType.Float, false, 12 * sizeof(float), (void*)(4 * sizeof(float)));
+                _gl.EnableVertexAttribArray(8); _gl.VertexAttribPointer(8, 4, VertexAttribPointerType.Float, false, 12 * sizeof(float), (void*)(8 * sizeof(float)));
                 _gl.VertexAttribDivisor(10, 0);
                 _gl.VertexAttribDivisor(11, 0);
+                _gl.VertexAttribDivisor(8, 0);
                 _gl.BindBuffer(BufferTargetARB.ArrayBuffer, _instanceVbo);
             }
             else
             {
                 _gl.DisableVertexAttribArray(10);
                 _gl.DisableVertexAttribArray(11);
+                _gl.DisableVertexAttribArray(8);
+                _gl.VertexAttrib4(8, 0f, 0f, 0f, 0f);
                 _gl.VertexAttrib4(10, 0f, 0f, 0f, 0f);
                 _gl.VertexAttrib4(11, 0f, 0f, 0f, 0f);
             }

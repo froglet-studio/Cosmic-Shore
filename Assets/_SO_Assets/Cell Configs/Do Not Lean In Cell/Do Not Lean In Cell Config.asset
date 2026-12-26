@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Lean In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Lean In
+  Description: The ground is perfectly flat. It is a desert, there is nothing on it, you can see for ten miles. And then there is a crack, and some of the ground lifts up, and it is a mouth. It is just a mouth. There is not anything behind it. It has three thick lips, and they are orange on the inside, and it has whiskers all down the edges, and they are not quite shut, they are joined at the top so that you have to go in sideways. And it smells of something that you would rather not say. And beetles go in. And after about two days they come out again, and they are all right, they have been fed, they have got pollen on them, and they never talk about it. It is a flower. It is as much a flower as a daffodil is. It has just not been told. Fly in between two lips, past the bristles, round the light, and out by the next gap along. You will be perfectly all right. It is only the way it was brought up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6d52fe9cd98b51330b30db27bdcdfee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 074b46008d9b585bf32cfcbc4dfff04b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 49104200
+    RestlessExitVolume: 49101000
+    FrenzyEnterVolume: 49152600
+    FrenzyExitVolume: 49143000

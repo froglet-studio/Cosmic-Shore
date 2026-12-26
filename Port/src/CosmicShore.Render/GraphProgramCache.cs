@@ -156,6 +156,7 @@ SgSurface sg_defaultSurface() {
 vec3 sg_PosOS; vec3 sg_NrmOS; vec4 sg_TanOS;
 vec3 sg_PosWS; vec3 sg_NrmWS; vec4 sg_TanWS;
 vec4 sg_Uv0; vec4 sg_Uv1; vec4 sg_Uv2; vec4 sg_Uv3; vec4 sg_Color;
+vec4 sg_Uv4;                      // TEXCOORD4, vertex stage only
 float sg_VertexID; bool sg_FrontFace;
 vec4 sg_ScreenPosRaw; vec2 sg_ScreenUV;
 mat4 sg_ObjectToWorld; mat4 sg_WorldToObject;
@@ -184,17 +185,28 @@ void main() {
   mat4 M = mat4(iM0, iM1, iM2, iM3);
   if (uSkinned == 1)
     M = uBones[int(aBoneIdx.x)] * aBoneW.x + uBones[int(aBoneIdx.y)] * aBoneW.y + uBones[int(aBoneIdx.z)] * aBoneW.z + uBones[int(aBoneIdx.w)] * aBoneW.w;
+  vec3 posOS = aPos, nrmOS = aNormal; vec4 tanOS = aTangent;
+  if (uSkinned == 1) {
+    // Unity hands a skinned vertex to the shader already posed, in its root bone's frame with the scale spent, so
+    // object space is in world units whatever scale the rig was imported at.
+    mat4 toRoot = inverse(uSkinRoot) * M;
+    posOS = (toRoot * vec4(aPos, 1.0)).xyz;
+    nrmOS = normalize(transpose(inverse(mat3(toRoot))) * aNormal);
+    vec3 posedTan = mat3(toRoot) * aTangent.xyz;
+    tanOS = vec4(dot(posedTan, posedTan) > 1e-12 ? normalize(posedTan) : aTangent.xyz, aTangent.w);
+    M = uSkinRoot;
+  }
   sg_ObjectToWorld = M;
   sg_WorldToObject = inverse(M);
   mat3 NM = transpose(mat3(sg_WorldToObject));
-  sg_PosOS = aPos; sg_NrmOS = aNormal; sg_TanOS = aTangent;
-  sg_Uv0 = aUv; sg_Uv1 = aUv1; sg_Uv2 = aUv2; sg_Uv3 = aUv3;
+  sg_PosOS = posOS; sg_NrmOS = nrmOS; sg_TanOS = tanOS;
+  sg_Uv0 = aUv; sg_Uv1 = aUv1; sg_Uv2 = aUv2; sg_Uv3 = aUv3; sg_Uv4 = aUv4;
   sg_Color = uVertexColor == 1 ? aColor : vec4(1.0);
   sg_VertexID = float(gl_VertexID);
   sg_FrontFace = true;
-  sg_PosWS = (M * vec4(aPos, 1.0)).xyz;
-  sg_NrmWS = normalize(NM * aNormal);
-  sg_TanWS = vec4(mat3(M) * aTangent.xyz, aTangent.w);
+  sg_PosWS = (M * vec4(posOS, 1.0)).xyz;
+  sg_NrmWS = normalize(NM * nrmOS);
+  sg_TanWS = vec4(mat3(M) * tanOS.xyz, tanOS.w);
   vec4 clip0 = sg_ViewProj * vec4(sg_PosWS, 1.0);
   sg_ScreenPosRaw = sg_computeScreenPos(clip0);
   sg_ScreenUV = clip0.xy / max(abs(clip0.w), 1e-6) * 0.5 + 0.5;
@@ -276,7 +288,9 @@ layout(location=14) in vec4 aTangent;
 layout(location=15) in vec4 aUv1;
 layout(location=10) in vec4 aUv2;       // TEXCOORD2/3: the mesh's own channels in a graph draw (SceneRenderer.BindGraphUv23)
 layout(location=11) in vec4 aUv3;
+layout(location=8) in vec4 aUv4;        // TEXCOORD4, the same way (the crystal plates' elements)
 uniform int uSkinned;
+uniform mat4 uSkinRoot;                 // the skinned renderer's root bone, without its scale
 uniform mat4 uBones[128];
 uniform int uVertexColor;
 ";
