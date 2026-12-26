@@ -134,11 +134,11 @@ SHOTS = {
     "under": {"pos": at(260, -820, 560).tolist(), "target": at(0, 60, 0).tolist(), "fov": 112},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.0},
     {"species": "Lotus", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Liverwort", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Tadpole", "Mass"), ("Krill", "Charge"), ("Dragonfly", "Time"), ("Minnow", "Space"))]
+    ("Tadpole", "Mass"), ("Krill", "Charge"), ("Dragonfly", "Time"), ("WaterStrider", "Space"))]
 HIVES = []

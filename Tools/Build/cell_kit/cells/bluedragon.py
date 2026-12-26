@@ -141,10 +141,10 @@ SHOTS = {
 }
 FLORA = [
     {"species": "SeaLily", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.0},
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Krill", "Mass"), ("Siphon", "Charge"), ("Seahorse", "Time"), ("Octopus", "Space"))]
+    ("Glaucus", "Mass"), ("Siphon", "Charge"), ("Porpita", "Time"), ("Octopus", "Space"))]
 HIVES = []

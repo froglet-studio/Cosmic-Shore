@@ -159,5 +159,5 @@ FLORA = [
     {"species": "Haircap", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Mouse", "Mass"), ("Ladybird", "Charge"), ("Vulture", "Time"), ("Fox", "Space"))]
+    ("Mouse", "Mass"), ("Ladybird", "Charge"), ("Vulture", "Time"), ("Camel", "Space"))]
 HIVES = []

@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Only Came In for the Light, If You Come In They All Bounce and It Is Not Sharing That (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Came In for the Light**: come in under the shade, round the bulb, between the crane fly's legs, and out over the rim.
+2. **If You Come In They All Bounce**: come up through the feet into the middle and out through a gap in the knees. Is there room, or is it a net?
+3. **It Is Not Sharing That**: come up the trunk, round the core under the strings, and out over the crab's back into the leaves.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Not a Wasp, You Will Have to Speak Up and That Used to Be Me (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

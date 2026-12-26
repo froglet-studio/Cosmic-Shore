@@ -16014,6 +16014,14 @@ And three that you might take for something else:
 
 They ask for a harmless creature that wears the coat of a dangerous one, for one that goes through whatever is in front of it, and for one that has to leave itself behind to grow.
 
+And three that are nearly all legs:
+
+- **It Only Came In for the Light**: a table lamp with the core for its bulb, and two crane flies that have come in for it.
+- **If You Come In They All Bounce**: a crowd of harvestmen hanging up over the core with their legs hooked together.
+- **It Is Not Sharing That**: a coconut crab up a palm tree with the core for its coconut, taking the husk off in strings.
+
+They ask for a creature that cannot leave a light alone, for a crowd that turns into one big animal when it is touched, and for a creature that has grown out of every house there is.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
