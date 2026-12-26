@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have Got Until Twenty to Four**: Come in with the boat, climb round the stones to the one on the rope, look straight down at the puzzle, and then go round the world to the beach
+2. **Nobody Wears a Nylon Shirt in Here**: Fly up the shed under the roof, round the ladle and through the sparks, then out at the end past the furnaces and down between the chimneys
+3. **Go on the Seventh One**: Go off the top with the divers and pull out just over the water, then fly along the crack through the wave and up past the church
+4. Frame rate in each with the plants grown.
+
 ## 🔴 If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear". Never run in Unity. Toy Box, Cell Selector.

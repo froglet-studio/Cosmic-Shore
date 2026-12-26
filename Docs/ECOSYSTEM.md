@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Have Got Until Twenty to Four, Nobody Wears a Nylon Shirt in Here, Go on the Seventh One** (2026-12-25), three cells:
+
+- **You Have Got Until Twenty to Four**: A lighthouse in its first five rounds of stone, on a rock in the middle of a rough sea, with the next stone hanging from three tall legs. The top of the wall shows how the stones lock together. There are people everywhere, a blacksmith's fire, an anvil, one boat waiting and one boat drifting away, and round the back a beach where the stones are being tried out first
+- **Nobody Wears a Nylon Shirt in Here**: A very large shed with a ladle as big as a house hanging from a crane, pouring orange steel into a row of moulds, with sparks everywhere. The driver is up in a blue cab, there is a cat, and outside there are five furnaces, six chimneys and a little train
+- **Go on the Seventh One**: A narrow crack between two cliffs with the sea in it, and five divers on the way down, one behind another, from just jumped to nearly in. A wave is coming in at one end. There is a church on the high side, tables with umbrellas on the low side, and boats and rocks round the rest of the sea
+
 **If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear** (2026-12-25), three cells:
 
 - **If One of You Sneezes**: A long wooden warship seen from above, with three rows of oars down each side all in the water together, a painted eye at the front, a striped sail and a man playing a flute. There are five smaller ships and four rocky islands with temples round the rest of the sea
