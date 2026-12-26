@@ -189,6 +189,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "chauliodus": ("a viperfish", ["viperfish", "chauliodus"], ["anglerfish", "dragonfish", "fangtooth", "deep-sea fish"]),
  "physalia": ("a Portuguese man o' war", ["man o' war", "man o'war", "man-of-war", "man of war", "physalia", "bluebottle"], ["jellyfish", "siphonophore", "by-the-wind sailor", "velella"]),
  "clio": ("a sea butterfly", ["sea butterfly", "pteropod", "clio", "cavolinia", "creseis"], ["sea angel", "squid", "snail", "moth", "manta"]),
+ "cestum": ("a Venus's girdle", ["venus's girdle", "venus girdle", "cestum", "cestid", "velamen", "ctenophore"], ["comb jelly", "ribbon", "flatworm", "eel", "leptocephalus"]),
+ "lampris": ("an opah", ["opah", "lampris", "moonfish"], ["sunfish", "fish", "pomfret", "angelfish", "triggerfish"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
