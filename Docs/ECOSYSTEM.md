@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It** (2026-12-25), three cells:
+
+- **It Has to Come Out Even**: Six wavy rings round the core, one outside another. The smallest has two waves in it and the biggest has seven, and each one meets its own tail exactly. Two people on the core are trying for two and a half with a rope.
+- **The Neighbours Are on the Ceiling**: A country on the inside of a great drum, with the core for its sun. Three valleys with rivers, houses and woods go up the wall, and between them are three long windows.
+- **There Is Nobody Inside It**: Four beasts made of pipe, walking round the core on many legs with the wind in their sails. Every leg is the same eleven sticks.
+
 **She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody** (2026-12-25), three cells:
 
 - **She Comes Back on the Same Day**: The way Venus goes as we see her, for eight years, drawn as one road round the core that never lifts. It comes in close five times and makes a small loop each time, and ends where it began.

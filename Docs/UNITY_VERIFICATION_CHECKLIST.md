@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has to Come Out Even**: Ride the big ring all the way round, seven up and seven down, and see that you come back to the height that you left at.
+2. **The Neighbours Are on the Ceiling**: Take off from one valley, go straight up past the sun, and land in the next one. The windows are open, so you can leave through them.
+3. **There Is Nobody Inside It**: Go underneath one of them, between the legs, and come out at the back under the sails.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody". Never run in Unity. Toy Box, Cell Selector.
