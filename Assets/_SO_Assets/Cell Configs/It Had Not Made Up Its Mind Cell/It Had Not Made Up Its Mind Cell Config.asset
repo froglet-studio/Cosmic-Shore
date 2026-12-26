@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Not Made Up Its Mind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Not Made Up Its Mind
+  Description: Somebody split a slab of stone for a roof, and there was a bird in it with teeth. It has claws half way along its wings and a tail like a lizard's, and every feather has left its mark. It had been in there for a hundred and fifty million years with its neck bent back. The core is where its heart was. Fly along the bones and over the feathers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ad172677fc7c135bbbf8470b86b03a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 71ef2b3f5594ce4a9c1b560e2d22c946, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 26061200
+    RestlessExitVolume: 26058000
+    FrenzyEnterVolume: 26112600
+    FrenzyExitVolume: 26103000

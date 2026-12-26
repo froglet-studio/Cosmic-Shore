@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Can Fly, It Cannot Be Bothered Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 0e1e3802c8525f47f13d6b569e917af9, type: 2}
+  - {fileID: 11400000, guid: ac01a2e4ad703689e803a8b2bae7dcb0, type: 2}
+  - {fileID: 11400000, guid: 00e298e779b77a3389be12ed476ac27c, type: 2}
+  - {fileID: 11400000, guid: 874fd2ef7cf3e1ede717510577a7d9a7, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6afd531dc9a6100b8be0f240341cb3c4, type: 2}
+  - {fileID: 11400000, guid: 08cb16884cfc8b3f0697188b4fcfd6c2, type: 2}
+  - {fileID: 11400000, guid: f3b8c18ec8daf07a52a5a3ce6b26076a, type: 2}
+  - {fileID: 11400000, guid: 7f208034591a2d672d65a6ad31b48079, type: 2}

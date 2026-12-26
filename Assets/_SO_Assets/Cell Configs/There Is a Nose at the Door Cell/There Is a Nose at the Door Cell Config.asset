@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Nose at the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Nose at the Door
+  Description: There is a hole in the ice about as big as a plate, and he has put his whole face in it to see if anybody is coming. He is very good at this. He covers his nose with his paw sometimes, because it is the only part of him that shows. He has not moved for three days, and from down here, if you did not know, you would say it was a cloud. Come up past the core, right up under his chin, round by one paw, out over the top of the ice, along his back, and down by another hole he has not found.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7e4987de520e396da3eeb622c4b93ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e2d089efbb052116823b8abe914d2e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 101916200
+    RestlessExitVolume: 101913000
+    FrenzyEnterVolume: 101963600
+    FrenzyExitVolume: 101954000
