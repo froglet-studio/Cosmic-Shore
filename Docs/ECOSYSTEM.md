@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It** (2026-12-25), three cells:
+
+- **Do Not Stand Under Dennis**: A hay barn with one side open, and a line of eleven people going up a stair of bales from the trailer to the roof, with a bale in the air between each of them and the next. The one in orange has just dropped his.
+- **It Throws It Over the Wood**: A snow plough train with one great wheel of blades on the front, biting into a drift and throwing it in a long arc over a wood. Behind it is a trench with straight walls, exactly as wide as a train.
+- **Nobody Has Ever Seen Them Do It**: A desert of grass with eighty-four bald round patches of red sand in it, all the same distance apart and each with a taller edge. In the largest, nine people are dancing round a fire.
+
 **They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear** (2026-12-25), three cells:
 
 - **They Have Each Got Their Own Hole**: a black volcano planted with vines, each at the bottom of its own pit behind its own small wall

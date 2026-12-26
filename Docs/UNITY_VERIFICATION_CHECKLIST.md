@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Stand Under Dennis**: Start at the trailer and climb along the line of people, bale by bale, under the roof beam. Then drop to the yard past the heap that Dennis has made, and go round the field where the rest are still lying.
+2. **It Throws It Over the Wood**: Fly up the trench between the walls, over the coaches and the engine, and out through the wheel's mouth. Then follow the snow along its arc, over the tops of the trees, and come down on the far side.
+3. **Nobody Has Ever Seen Them Do It**: Go low over the grass from one circle to the next, past the oryx and the two people with a tape measure. Then come up over the edge of the big one and join the dance.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear". Never run in Unity. Toy Box, Cell Selector.
