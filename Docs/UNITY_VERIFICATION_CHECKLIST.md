@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Saw You First, So They Cannot Eat Each Other and Leave Some and It Grows Back (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Saw You First**: fly straight up to its face, then under its chin and round the core. Does it look back at you?
+2. **So They Cannot Eat Each Other**: fly in and out among the eggs, then up between the wings.
+3. **Leave Some and It Grows Back**: do the three bodies read as animals with their teeth in the root?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Do Not Eat It, Nearly All Legs and Worth a Nibble (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -14688,6 +14688,14 @@ And three about what animals do with their dinner:
 
 They ask for creatures that cut one plant to feed another, for one that is nearly all limb and can lose any of them and go on, and for one that takes hold of a new thing and feels it all over before deciding.
 
+And three about good manners:
+
+- **It Saw You First**: a jumping spider that has turned round to look at you, with the core between its front legs and a thread tied on behind.
+- **So They Cannot Eat Each Other**: a lacewing with her wings folded over the core like a tent, laying each egg on the end of its own thread.
+- **Leave Some and It Grows Back**: three naked mole rats round one big root, which is the core. They eat the middle and leave the skin on, so it lives.
+
+They ask for a creature that turns to look at the nearest pilot, for one that hangs each egg on a stalk out of reach of the others, and for creatures that eat a plant only as fast as it grows.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
