@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath** (2026-12-25), three cells:
+
+- **The Elephant Got Off Before the Station**: A railway that hangs upside down over a river, because there was nowhere left in the town to put it. In 1950 they gave a young elephant a ride on it to get in the newspapers. It did not like it, so it jumped out, landed in the river, and was quite all right.
+- **He Is Shouting at a Radio**: A camel race across a desert, where the riders are robots the size of a small boy. The owners drive along next to the track, leaning out of the window and shouting into a radio. The camels take no notice of either of them.
+- **It Is Quite Big Underneath**: A very large ship with the sea let out from under it, standing on nothing but wooden blocks, while seven people paint the bottom red. The door at the end has all of the sea on the other side, and it leaks. They have missed a bit, and there is somebody on the steps to tell them.
+
 **They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes** (2026-12-25), three cells:
 
 - **They Will Not Let Her on the Bus**: A carnival going all the way round a town in the middle of the night, with people in the middle of feather costumes as wide as the street. The steel drums are on the back of two lorries. There is a bus at the stop with its door open, and she has asked it twice.

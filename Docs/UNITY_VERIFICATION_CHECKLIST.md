@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Elephant Got Off Before the Station**: Fly along underneath the carriages, between the iron legs, with the river below. Look for the one with a big hole in its side, and then look straight down.
+2. **He Is Shouting at a Radio**: Get in among the legs and go with them. Then come up beside one of the cars to see what all the shouting is about, and go out over the dunes when you have had enough.
+3. **It Is Quite Big Underneath**: Go in at the front, low down between the blocks, and fly the whole length of the ship with the bottom of it just over your head. Come up round the propeller and look for the bit they missed.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes". Never run in Unity. Toy Box, Cell Selector.
