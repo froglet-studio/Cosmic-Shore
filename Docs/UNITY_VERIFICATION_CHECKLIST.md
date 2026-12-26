@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Ones in Shops Do Not Know About This, They Are All Going Because He Went, It Is Not for You, Whose Leg Is This, She Is Doing the Lawn, Something Died on Tuesday, He Was Told Not to Go In That Far, It Was Her Mother's Idea, It Only Needs One More Stick, It Is Not Actually Pleased to See You (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Ones in Shops Do Not Know About This**: do they read as a flock of small parrots, and do you find the hawk?
+2. **They Are All Going Because He Went**: do they read as wildebeest, and do you find both crocodiles?
+3. **It Is Not for You**: does it read as a heron, and do you see the fish coming in?
+4. **Whose Leg Is This**: do they read as puppies, and how many do you count?
+5. **She Is Doing the Lawn**: does it read as a dugong, and do you see the mown stripes?
+6. **Something Died on Tuesday**: does it read as a big lizard, and do you see both ends of its tongue?
+7. **He Was Told Not to Go In That Far**: do you see two elephants, and do you find the calf?
+8. **It Was Her Mother's Idea**: does it read as a dolphin, and do you see the sponge?
+9. **It Only Needs One More Stick**: do you find both birds, the sock and the inner tube?
+10. **It Is Not Actually Pleased to See You**: does it read as a quokka, and do you find the small one?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was Only a Brown Bird a Minute Ago, He Grew It Specially, You Just Stand There With Your Mouth Open, It Was Its Garden First, It Will Not Go Without the Goat, Is That You or the Wireless, There Was Never Any Brandy, It Is Six Feet Down and That Wakes It Up, He Was on My Side of the Path, You Just Have to Go Limp (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

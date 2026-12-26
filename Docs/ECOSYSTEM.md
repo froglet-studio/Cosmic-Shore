@@ -16665,6 +16665,21 @@ And ten more, from a sunbittern to a lioness with her cub:
 
 They ask for a bird with a second bird painted on it, a newt that grows a crest for one spring, a seal that sings through ice, and a cat that carries its young by the neck.
 
+And ten more, from wild budgerigars to a quokka:
+
+- **The Ones in Shops Do Not Know About This**: a flock of wild budgerigars winding round the core, over the last pool for sixty miles.
+- **They Are All Going Because He Went**: fourteen wildebeest running round the core in single file, with two crocodiles in the river below.
+- **It Is Not for You**: a green heron leaning over the core, which is a piece of bread, with fish coming in to look.
+- **Whose Leg Is This**: straight down on seven puppies asleep in a ring round the core.
+- **She Is Doing the Lawn**: a dugong curved over the core with her face in the sea grass, the stripes she has mown, and a calf on her back.
+- **Something Died on Tuesday**: a Komodo dragon wound round the core with its forked tongue out.
+- **He Was Told Not to Go In That Far**: two elephants with their trunks down to a calf that's stuck in the mud.
+- **It Was Her Mother's Idea**: a dolphin going down past the core with a sponge on her nose.
+- **It Only Needs One More Stick**: two hammerkops on top of an enormous stick nest, with the core indoors.
+- **It Is Not Actually Pleased to See You**: a quokka holding the core in both hands and smiling, with a small one below.
+
+They ask for a flock that turns as one, a herd where nobody is first, a bird that fishes with bread, and a nest much too big for whoever built it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
