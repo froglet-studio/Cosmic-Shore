@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Only the One Passenger, He Has Been Promoted Again, The Kitchen Is in Another Country** (2026-12-25), three cells:
+
+- **There Is Only the One Passenger**: A train with four empty carriages coming through the snow, to a platform with one girl on it, who is going to school.
+- **He Has Been Promoted Again**: A long line of soldiers in their best uniforms, with a band, being inspected by a penguin with medals on.
+- **The Kitchen Is in Another Country**: A village with a border straight through the middle of every house, so that one side of the table is orange and the other side is blue.
+
 **He Tripped Over It, The Brakes Are Their Boots, There Is Nobody Holding It** (2026-12-25), three cells:
 
 - **He Tripped Over It**: A palace that one postman built by himself in thirty-three years, with three giants holding up the front, out of stones that he found on his round.
