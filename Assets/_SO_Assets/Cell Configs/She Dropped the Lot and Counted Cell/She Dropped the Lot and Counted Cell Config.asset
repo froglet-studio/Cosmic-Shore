@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Dropped the Lot and Counted Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Dropped the Lot and Counted
+  Description: The floor is made of boards, and there is a gap between each of them and the next. She has dropped the needles. Do not pick them up yet. Count how many have landed across a gap and how many have not. If a needle is as long as a board is wide, then you do a very small sum, and what comes out is the number that you use for circles. There is not a circle anywhere. There is a floor and some needles. It is three, and a bit, and it is a little nearer every time you do it, and you have to do it a great many times. An officer who was getting over a wound did it eleven hundred times, in bed, on a tray. A count thought of it. He used to throw loaves of bread over his shoulder onto the tiles, and he counted those as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed3dba1d85c997cc9bc3bdb8e5aef3eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b8fa16a322d6250a3e26a3b2a41bed40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 22598200
+    RestlessExitVolume: 22595000
+    FrenzyEnterVolume: 22644600
+    FrenzyExitVolume: 22635000
