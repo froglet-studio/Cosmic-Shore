@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Kink in It and That Is Why It Is Raining on You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Kink in It and That Is Why It Is Raining on You
+  Description: Ten miles up a river of wind goes round the top of the world, faster than a train and thinner than a county is wide. On a good day it runs nearly straight and keeps the cold in. Today it has five great bends in it. Where it swings down the cold comes down inside it, and where it swings up the warm goes up, and on the edge of each bend a storm is winding itself round. One aeroplane is riding along in it and will be an hour early. One is coming the other way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0bccbb8365fd7f6d06d2db0d2e699b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d2f6bac0aaa8a100d928f7787226e8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 10133200
+    RestlessExitVolume: 10130000
+    FrenzyEnterVolume: 10180600
+    FrenzyExitVolume: 10171000
