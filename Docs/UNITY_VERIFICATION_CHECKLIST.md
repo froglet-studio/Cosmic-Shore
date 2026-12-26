@@ -33813,6 +33813,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Good for Tall Glasses to Do Not Park Here (2026-12-26, `claude/forest-cells-88`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bottlebrush,hornedmelon,sausagetree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Good for Tall Glasses: in where the birds have parted the bristles, round the core, and out at the leafy end.
+- [ ] Nobody Has Ever Bought Two: in over the cut edge, between the sacs, and round the core.
+- [ ] Do Not Park Here: in at the slit, round and up past the core, and out by the rope.
+
 ## 🔴 Three forests, You Can Go in the Morning to Stand Well Back (2026-12-25, `claude/forest-cells-87`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{parachuteflower,laceflower,squirtingcucumber}.py`.
