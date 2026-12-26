@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River** (2026-12-25), three cells:
+
+- **The Dog Knows and the Sheep Do Not**: A sheepdog trial on a green hill, with one enormous dog lying down in the grass looking at five sheep, a shepherd with a crook and a whistle, three gates and a very small pen. The dog's way round is drawn on the grass, and stone walls and farms go on round the rest of the world
+- **Outside Passengers Hold On to Your Hats**: A mail coach with four horses and far too many people on the roof, stopped in the round yard of an inn at midnight, with four fresh horses being run out. The inn goes all the way round, with galleries and lit windows, and two snowy roads with lamps go off round the world
+- **You Say Sorry to the River**: A wide river that goes right round the world with more than a hundred little leaf boats on it, each with a flower and a candle, and one very big one. People kneel along both banks, there are temples with turned up corners behind, and somebody stands in the water round the bend with a net
+
 **Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards** (2026-12-25), three cells:
 
 - **Nothing Has Happened for an Hour and It Is Very Exciting**: A village cricket match on a round striped green, with the bowler, the batsman and the fielders standing very far apart, and everybody else asleep in deckchairs round the rope. There is a pavilion with a clock, a scoreboard, a village with a church behind, and one big purple cloud coming

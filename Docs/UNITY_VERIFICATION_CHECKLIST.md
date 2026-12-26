@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dog Knows and the Sheep Do Not**: Come in low over the dog's ears, go through the first gate and round the shepherd, and then along the stone walls to the farms underneath
+2. **Outside Passengers Hold On to Your Hats**: Fly round the yard under the galleries, out under one of the gates, and down the road between the lamps to meet the next coach
+3. **You Say Sorry to the River**: Follow the river low between the candles all the way round, and look at who is getting the coins
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nothing Has Happened for an Hour and It Is Very Exciting, It Is Not How Far, It Is How Straight, You Have to Do the Red Ones Backwards". Never run in Unity. Toy Box, Cell Selector.
