@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 May I Have the Pleasure, It Has to Come Up Sometime and We Thought You Were Dead (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **May I Have the Pleasure**: fly under the arch of their necks and round each bird. Do they read as a pair?
+2. **It Has to Come Up Sometime**: fly in under the ice, round the core and up past the bear's nose.
+3. **We Thought You Were Dead**: fly along its back from the nose, then down to the fossil. Do you see that it is the same fish?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Stings Everybody Else, Has Everybody Got a Seat and Nobody Has Cleaned in There (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -14704,6 +14704,14 @@ And three about home and family:
 
 They ask for one creature that can live among the danger prisms of another, for small creatures that ride on a big one and drop off when they are grown, and for a smell that turns bigger creatures away from a nest.
 
+And three about waiting for somebody:
+
+- **May I Have the Pleasure**: two grebes standing up on the water with weed in their bills and the core between them.
+- **It Has to Come Up Sometime**: a white bear lying by a gap in the ice with her nose over the edge. The core is what she is waiting for.
+- **We Thought You Were Dead**: a coelacanth arched over the core, with a stone fossil of the same fish underneath.
+
+They ask for a dance that makes two creatures a pair, for a hunter that lies still beside an opening and strikes only at what comes through, and for a kind that everybody has stopped counting and that comes back up from the deep.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
