@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners** (2026-12-25), three cells:
+
+- **It Is Quicker Than Carrying It**: A wooden trough full of water that starts in the wood at the top of the mountain and comes down to the lake on tall legs, going nearly twice round the world. Whole trees are riding down it. Two of them have somebody on, standing up.
+- **Left a Bit, It Is Your Kitchen**: A neighbour said that he was thinking of moving, so everybody came and picked up his house. There are seventy-two people under the bamboo, and it is going down the road to the four rows of stones where it will live. His granny would not get out.
+- **It Will Not Go Round Corners**: The longest car in the world on the flattest lake in the world, with an engine down each side and a tail so that it stays that way round. It goes in at one gate and out at the other, and somebody at the side has a stopwatch.
+
 **Put the Furniture On, Which One Is Ours, Now We Go Backwards** (2026-12-25), three cells:
 
 - **Put the Furniture On**: Two paddle steamers racing down a wide brown river, one just in front of the other, with sparks coming out of all four chimneys. They have burned the coal and the deck chairs, and that is most of a piano. Everybody in the county has come down to the bank.

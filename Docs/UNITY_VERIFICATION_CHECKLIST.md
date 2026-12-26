@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Quicker Than Carrying It**: Start on the stage at the top where they roll the logs in, and stay in the trough all the way down. Then come back up underneath it, between the legs.
+2. **Left a Bit, It Is Your Kitchen**: Come up the road at it and look for the one with the flag. Then go round the side past the washing, and low behind it, where you can see all of the feet.
+3. **It Will Not Go Round Corners**: Fly along beside it from the fire to the nose. Then go through both of the gates, and follow the flags round the back of the world to the lorry that it came on.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Put the Furniture On, Which One Is Ours, Now We Go Backwards (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Put the Furniture On, Which One Is Ours, Now We Go Backwards". Never run in Unity. Toy Box, Cell Selector.
