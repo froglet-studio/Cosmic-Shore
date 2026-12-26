@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All Six at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: All Six at Once
+  Description: It is one note, and somebody has taken it to bits. A string can swing in one long loop, or in two halves, or in thirds, or in quarters, and the places in between where it does not move at all are as still as nails. When you pluck one it does every one of these together, and your ear adds them up and says guitar. Fly down the inside of a loop, slip through where the string is standing still, and come out in the next. If you go right round the core you will have done a chord.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cb595837c888438eed6cdf7d5afd4fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4230e0d24e52931f6a1fef02930814d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 62788200
+    RestlessExitVolume: 62785000
+    FrenzyEnterVolume: 62835600
+    FrenzyExitVolume: 62826000

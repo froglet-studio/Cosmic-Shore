@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Us Will Have to Go Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Us Will Have to Go Back
+  Description: The core is an elephant. She has a parasol, and four slippers, and she has practised on a line on the floor. Everybody told her not to look down. She has not looked down. She looked across, and that was worse. There is a mouse coming the other way. He has been to the shops. He has a cake with him, in one hand, for somebody's birthday, and he has done this every Friday of his life, and he has never met anybody. He has raised his hat. He says that it is entirely up to her. She says no, no, after you. He says that he would not dream of it. Down at the bottom they have brought the net. It is a very good net. It was the biggest one that they had. They have all had a look at the elephant, and then at the net, and they are holding it out, with their eyes shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f6bf111327edaa667ea0427a71f9f3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d44e0a409969fec7eb08e109479ce14b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 298224200
+    RestlessExitVolume: 298221000
+    FrenzyEnterVolume: 298275600
+    FrenzyExitVolume: 298266000

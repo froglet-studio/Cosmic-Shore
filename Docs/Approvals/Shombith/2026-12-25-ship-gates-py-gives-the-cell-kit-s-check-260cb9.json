@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-25-ship-gates-py-gives-the-cell-kit-s-check-260cb9",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-25T10:14:18+00:00",
+  "area": "the ship gates",
+  "summary": "ship_gates.py gives the cell kit's check 30 minutes instead of 10; every other gate keeps 10",
+  "why": "It measures 390 cells now and ran out of time on a busy machine. Nothing it checks has changed",
+  "branch": "claude/cave-cells-44",
+  "commit": "936a0737f"
+}

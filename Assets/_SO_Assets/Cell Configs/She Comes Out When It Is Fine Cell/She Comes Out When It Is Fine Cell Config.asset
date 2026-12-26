@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Comes Out When It Is Fine Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Comes Out When It Is Fine
+  Description: When it is going to rain he goes out, with the umbrella. When it is going to be fine she goes out, with the basket. They are on the two ends of one piece of wood, so whenever he is out she is in, and whenever she is in he is out, and it has been like that since 1911. They have passed each other in the middle about nine thousand times. He has said good morning. She has said that it looks like clearing up. The core is the twist of gut that the stick hangs from. It is what knows. It goes tight when it is dry, and it goes slack when it is damp, and that is all there is to it. But it has been thinking. There is a kind of day, in April, with the sun out, and raining. If it was very careful, it could stop them just about there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f51439abd27d1970662c14aac42d5efb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b92980b468ff2d6625edde36edcff46b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 185444200
+    RestlessExitVolume: 185441000
+    FrenzyEnterVolume: 185497600
+    FrenzyExitVolume: 185488000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Second Left, Then Left Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Second Left, Then Left Again
+  Description: The middle of the labyrinth. The core is the minotaur. He has been in here for longer than anybody, and he has not been trying to catch people. He has been trying to ask them. They come round the corner and see him, and they are off, and he goes after them, calling, because they look as if they know where they are going. He has a map. It says you are here. It has always said that. This one has left a piece of red wool, all the way along the floor and round every corner, and he has picked it up, because it was a trip hazard, and wound it into a neat ball. He is on his way to give it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c6a76e11cea3ed08924c10fd9d0b797, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7d827fa48996ae49bc23f0d09a3ba7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 323241200
+    RestlessExitVolume: 323238000
+    FrenzyEnterVolume: 323292600
+    FrenzyExitVolume: 323283000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Comes on Wednesdays Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Comes on Wednesdays
+  Description: They have been very good at it. They robbed the rich, and they gave it to the poor, and they did this for eleven years, and now everybody in the county has a cow. That is the trouble. The core is the baron. He is the only rich man that they have got. They used to jump out of a tree on him, but his knees are not what they were, so he comes to them. He brings the money in a bag. He brings a pie. They say stand and deliver, and he says oh no, and then they all sit down. There is a target, and he has a go, and somebody puts his arrow a bit nearer the middle when he is not looking. Last week he came and he had nothing on him at all. There was a silence. Then one of them went round with a hat. They robbed him on the way out, and he was terribly pleased.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d17389ae539c01c6187e03ced633f9bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fc131a9874f554e4b30fa2af87b2762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 324545200
+    RestlessExitVolume: 324542000
+    FrenzyEnterVolume: 324596600
+    FrenzyExitVolume: 324587000
