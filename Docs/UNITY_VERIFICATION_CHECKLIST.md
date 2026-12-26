@@ -1762,6 +1762,115 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 How Did You Get Down There, As Long as Two Buses, Sit Down and Let Go and That Was Not Supposed to Be Us (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **How Did You Get Down There**: follow the rope from the nine at the top down to the man with the bag.
+2. **As Long as Two Buses**: find the comb, the teeth and the plastic dinosaur on the lump.
+3. **Sit Down and Let Go**: ride down along one of the slides, close behind the miners.
+4. **That Was Not Supposed to Be Us**: fly along inside the green pipe from the top to the village with the washing.
+
+## 🔴 If the Cat Goes Green, Everybody Run, Slowly, It Is All in the Lavatory and You Just Fly Through It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **If the Cat Goes Green**: is it clear at once that the cat has turned on one side only?
+2. **Everybody Run, Slowly**: find the foot of the ice finger, and check that every starfish runs away from it.
+3. **It Is All in the Lavatory**: fly along the striped shelves, then down the ladder to the drill core.
+4. **You Just Fly Through It**: fly out through one of the holes that the swifts have made, and back.
+
+## 🔴 Ninety Yellow Ducks, It Wants Another Eleven Hours, It Looked Like Ground and It Might Be Breakfast (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Ninety Yellow Ducks**: follow the river down with the ducks, and find the two scientists by the telephone.
+2. **It Wants Another Eleven Hours**: do the pots and their cloths read as pots from close to?
+3. **It Looked Like Ground**: go in under the kangaroo, down to the heap, then up through the hole.
+4. **It Might Be Breakfast**: look at the washing line, then find the three at the soup.
+
+## 🔴 It Is Only Weather, It Only Rolls in a Circle, It Is Only Indigestion and He Only Knows the Middles of Words (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Only Weather**: fly in between the roots and out again: are the gaps wide enough?
+2. **It Only Rolls in a Circle**: fly along a ledge close to the birds, then round the egg.
+3. **It Is Only Indigestion**: follow the snake from the lion to its head, and find the goat with the tin.
+4. **He Only Knows the Middles of Words**: fly straight down the hole: do the lines of print stop at its edge?
+
+## 🔴 It Gets Eleven Minutes a Day, They Have Never Been Introduced, They All Went on the Same Log and It Sank on a Tuesday (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Gets Eleven Minutes a Day**: follow the trunk up to the leaves round the core, then the beam up to the hole.
+2. **They Have Never Been Introduced**: is the border between the gold half and the red half clear, on the wall and on the core?
+3. **They All Went on the Same Log**: fly down between the stalks, and find the one that has already let go.
+4. **It Sank on a Tuesday**: look for the rafts on their way down, and at the cones under each drip.
+
+## 🔴 Nobody Eats the Leaves, Somebody Did Not Shut the Door, One Tin of Peaches, It Is Always a Salmon, That Stripe Was the Shed, He Knows Where He Put It, There Is Something in One of Them and Nobody Has Ever Rung Them (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Eats the Leaves**: fly along a road with the ants, and look into the rooms for eggs and for the rubbish.
+2. **Somebody Did Not Shut the Door**: is the sand clearly coming in at the doors, and do the bath and the piano read?
+3. **One Tin of Peaches**: come up through the skin of the water and find him, his tin and his duck.
+4. **It Is Always a Salmon**: follow the staircase up two turns, and look in at the window.
+5. **That Stripe Was the Shed**: do the scallops read as stripes of paper, and can you fly between the floors?
+6. **He Knows Where He Put It**: does his face read as asleep and calm, and can you find the sword, the collar and the shoe?
+7. **There Is Something in One of Them**: find the box with the crown in it: low on the right, not far from the way in, with green sides.
+8. **Nobody Has Ever Rung Them**: go down through the cloud, and look up into the bells from under them.
+
+## 🔴 It Has Only Ever Been a Wrong Number, It Is Only for Eleven Seconds, He Weighs More Than His Father, The Curve Was Too Tight, The Boy Nodded Off and She Forgot to Change for Winter (2026-12-25)
+
+Never opened in Unity; all six flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Only Ever Been a Wrong Number**: does the dial on the core read as a telephone, and do the bunks read as bunks?
+2. **It Is Only for Eleven Seconds**: fly up through the hanging candles, and look at the core's own flame from above.
+3. **He Weighs More Than His Father**: can you make out the birds on their nests, and does the wood look pale and not messy?
+4. **The Curve Was Too Tight**: fly right round under the arches, over the track, and past the driver.
+5. **The Boy Nodded Off**: look at the four tanks and the tower of little men, then dive under the water for the bowls.
+6. **She Forgot to Change for Winter**: follow her from the black tip of her tail to her nose.
+
+## 🔴 Haldan Was Here, Doris Is Not Lost, Do Not Touch Your Eyes and You Are the Only One Who Fits (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Haldan Was Here**: do the scratched signs read as writing, and can you find the one right up by the roof?
+2. **Doris Is Not Lost**: fly through the wheel between two spokes.
+3. **Do Not Touch Your Eyes**: fly in among the strings, and look into the niches.
+4. **You Are the Only One Who Fits**: look into the cut jars at the front, then go down past them under the floor.
+
+## 🔴 It Came Out in the Vicar's Tea, Nobody Planted These, It Was Gold When I Found It and Mr Pritchard Is Still on the Top Net (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Came Out in the Vicar's Tea**: follow the green water from the top of the hill down to the fountain, the bath and the teapot.
+2. **Nobody Planted These**: do the petals read as flowers from the middle, and as curled stone from close by?
+3. **It Was Gold When I Found It**: look at the rosettes from the way in, then from the far side.
+4. **Mr Pritchard Is Still on the Top Net**: fly through the gap between two nets, and down a slide.
+
+## 🔴 He Runs and the Dinner Goes Round, She Has Only Fallen Off Twice, They Were Only Putting In a Bench, Nobody Told the Horse, Do That Again, Everybody Hold Your Breath and What Is That and Can You Turn It Off (2026-12-25)
+
+Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Runs and the Dinner Goes Round**: find the dog, and follow the rope down to the spit.
+2. **She Has Only Fallen Off Twice**: do the motorcycles read as riding on the wall, and is the lion dizzy?
+3. **They Were Only Putting In a Bench**: fly round the wall and tell the figures apart by what they hold.
+4. **Nobody Told the Horse**: fly the stripes round the wall, and look at the wheel beside the horse.
+5. **Do That Again**: follow the five ribbons of sound from the flute, all the way round.
+6. **Everybody Hold Your Breath**: go under the rafts, where the sunk ones have piled up into cones.
+7. **What Is That and Can You Turn It Off**: fly between the legs of the old spider, and look at the blind ones on the walls.
+
+## 🔴 To Whoever Has Got My Gloves, The Soup Is On and We Are Not Here, There Is a Man in a Hole Outside the Bank, Somebody Has Walked Across the Ceiling and There Is a Dance on Friday (2026-12-25)
+
+Never opened in Unity; all five flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **To Whoever Has Got My Gloves**: dive under the green water among the letters, and look at what the goddess is wearing.
+2. **The Soup Is On and We Are Not Here**: fly the length of the hull and out through the round doors, and find the cook.
+3. **There Is a Man in a Hole Outside the Bank**: look into the train, and find the duck.
+4. **Somebody Has Walked Across the Ceiling**: follow the big prints and the little ones, upside down.
+5. **There Is a Dance on Friday**: do the couples read as dancing, and the bunks as beds with people in them?
+
 ## 🔴 One of These Is a Birthday Card, Twenty Thousand of Us, So Keep It Down, Somebody Is Coming and He Is Very Pleased and Let Us Hope Not (2026-12-25)
 
 Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

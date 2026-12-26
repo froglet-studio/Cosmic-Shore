@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants Another Eleven Hours Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants Another Eleven Hours
+  Description: It is a black beach beside a lake, and if you put your hand on it you will take it off again. People have been cooking on it for ever. You make the dough. You put it in a pot, and you put the lid on, and you tie a cloth over the lid, and then you dig a hole and you bury it, and put a stone on the top so that you know which one is yours. Then you go home for twenty four hours. The hot water comes up underneath and does all the rest. It comes out very dark and rather sweet. Everybody's grandmother does it a little bit differently, and everybody's grandmother is right. The core is a loaf. It is the big one, for the wedding. It has been in for thirteen hours, and it wants another eleven, and somebody has already been and had a look at it, and will not say who.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bb0ddf3739f3bdca0af7369b23d52d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08b3acc64047f0acbadc1e31e9867351, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 28400
+    FrenzyExit: 27800
+    RestlessEnterVolume: 259315200
+    RestlessExitVolume: 259312000
+    FrenzyEnterVolume: 259368600
+    FrenzyExitVolume: 259359000

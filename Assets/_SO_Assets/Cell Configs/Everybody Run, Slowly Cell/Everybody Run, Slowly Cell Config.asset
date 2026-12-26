@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Run, Slowly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Run, Slowly
+  Description: The sea has got a lid on it. When the top of the sea freezes it squeezes the salt out, and the salt has to go somewhere, so it runs down in a thin cold stream, a great deal colder than ice, and the water freezes round it into a pipe. It comes down out of the roof like a finger. It is very pretty. It goes down, and down, and touches the bottom, and then it goes along. Everything that it touches turns to ice. There is a whole crowd of starfish down there, and some urchins, and they have all seen it. They are all running for their lives. They have been running since breakfast, and the front one has gone nearly a yard. The core is the oldest starfish. She has seen four of these. She is not running. She has gone and climbed up on something, and she is waiting for it to go past, and she is giving everybody else advice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff293b9696537bbf0789d9f70199ede6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2bedf63041d2f3608c4ba66e9df8071c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 277365200
+    RestlessExitVolume: 277362000
+    FrenzyEnterVolume: 277424600
+    FrenzyExitVolume: 277415000

@@ -308,6 +308,48 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Nothing big right beside the way in** (Everybody Move Up One): seven chicks spread evenly put two of them in your face. Leave a third of the ring open at the front.
 - **A skeleton lying round the room** (Its Eye Was Still Round, 2026-12-26): make the core the eye, with a ring of small plates like a daisy, bring the beak out to one side, and lay the backbone round the back. It reads from the way in and gives a road to fly.
 - **A hundred small rooms, each with one thing in it** (Twenty Thousand of Us, So Keep It Down, 2026-12-26): the same arch eight floors high in three team colours, and seven kinds of business inside, taken in turn. It is the busiest wall of all the caves and it still reads, because the arch never changes.
+- **A room with a lid and no walls** (Somebody Has Walked Across the Ceiling, 2026-12-26): a low roof over a low floor, with the sky all the way round between them, feels like a wide cave and not a ball. The roof has to carry the story, because it is what you look at.
+- **Rings one under another** (There Is a Man in a Hole Outside the Bank): each thing under a street is a ring round the core at its own height, cut open on the side towards you. Tubes cut open like this show who is inside.
+- **A tube seen from its end** (The Soup Is On and We Are Not Here): ribs in two colours every two hundred units, and round doors one behind the other at the far end, give more depth than any wall.
+- **Look at the wall from the middle of a ring** (She Has Only Fallen Off Twice, 2026-12-26): a drum of upright planks with a rail and a crowd round its top reads at once, because the rail, the painted line and the floor are three rings that all point at the core.
+- **Figures on a wall need a calm wall and a joined-up body** (They Were Only Putting In a Bench): on rough stones the people came apart. Level courses behind them, and a robe built of rows that touch, made each one read from across the cave.
+- **`cell.py near` says READ for a reason**: a stone wearing a pothole was drawn before anyone read The Stone Did All the Work, which came second in its answer at 0.20 and is the same story in other words.
+- **Let something of the core reach right across** (What Is That and Can You Turn It Off): eight legs that bend from the core to the wall make the whole cave one animal, and give a flyer gates to go through.
+- **One line that branches fills a wall better than many things** (It Came Out in the Vicar's Tea, 2026-12-26): green water that splits again and again, with a ring at every fork, takes the eye round the whole cave. The first try was half as wide and looked like string.
+- **A thing strung across a cave wants to go all the way round** (Mr Pritchard Is Still on the Top Net): eleven square nets at every angle were a tangle. Three round ones, one under another, made floors to fly between.
+- **Grow a wall by one rule** (Nobody Planted These, It Was Gold When I Found It): one shape in two sizes, kept a set distance apart, covers a wall without a muddle, and the plain wall still shows between.
+- **Give the core a wheel to sit in** (Doris Is Not Lost, 2026-12-26): a big flat ring with eight spokes round the core, square to the way in, makes the first look a target and the first flight a choice of gates.
+- **A gallery round the core** (The Curve Was Too Tight, 2026-12-26): an arched tunnel that runs right round the middle, with its arches in two colours, a platform and a track. From the way in you see it cut open on both sides, and the flight round it is the best part.
+- **Boxes that meet in threes** (There Is Something in One of Them, 2026-12-26): spread points over a ball, take the edges between them (`SphericalVoronoi`) and stand one thin blade on every edge. Two thousand blades fill the whole wall with real boxes, coloured in big patches. `cracks` and `blades` in `inoneofthem.py` are thirty lines. One of the best walls so far.
+- **One wall, two halves** (They Have Never Been Introduced, 2026-12-26): the same trumpet seventy times over, gold on one side of a wavy line and red on the other, with the line drawn in green and carried on across the core. The clearest first look of the week.
+- **Sheets one behind another** (He Only Knows the Middles of Words, 2026-12-26): sixteen flat pages square to the way in, each with a round hole, make a tunnel that is clear from the first picture. Cut every line of print where the hole crosses it. Cost: about 6,400 of 9,700 prisms.
+- **A broad river falling round the core** (Ninety Yellow Ducks, 2026-12-26): six strands side by side on one slow spiral, three turns, crossing the way in above and below eye height. It shows the size of the cell at once, and gives small things something to ride on.
+- **Change one half of a face** (If the Cat Goes Green, 2026-12-26): the same head in two colours with a wavy line down the middle tells the story without a word, and it balances two teams at the same time.
+- **Pipes made of hoops** (That Was Not Supposed to Be Us, 2026-12-26): rings 62 apart and 27 long can be seen through and flown through. Keep the middle of the way in clear by pushing every pipe up or down as it passes in front.
+- **A sewer is hoops on one line** (As Long as Two Buses): 22 hoops along the way in, every third one coloured, make the deepest first view of any cave so far.
+- **Neutral blue wool on a blue wall is nothing** (How Did You Get Down There): the thing that the cave is about always wears a team colour.
+
+- **A curtain of water** (You Just Fly Through It): about 120 columns of broken upright strips at 955 from the middle, with a clear gap at the way in, and round holes with a ring of splash where something has come through. It makes a room inside the room for about 1,000 prisms.
+- **Make small things bigger and fewer** (Everybody Run, Slowly): seventy small starfish on the sea bed looked like litter. Thirty that were half as big again read as starfish.
+
+- **A skull is the easiest face there is** (It Looked Like Ground): plain gold courses with two round holes, a nose hole and teeth. The holes do the work, so put nothing in them but dark rings.
+- **Anything hung in front of the core goes well above it** (It Might Be Breakfast): a washing line 640 out and 270 up lay right across the face. At 540 up it frames it.
+
+- **Roots as levels** (It Is Only Weather): place a cage of roots ring by ring, by latitude. Roots grown freely run into the core or the wall and stop.
+- **Birds on ledges** (It Only Rolls in a Circle): give the ledge edges the three teams in turn, because white birds on a blue cliff leave the teams uneven.
+- **A trumpet** is four rings, each smaller and further back, and nine bent rods.
+- **Light as broken lines** (It Gets Eleven Minutes a Day): thin gold plates in rows along the beam, with gaps, read as sunlight and never get in the way.
+- **Put something in front of the core as well as behind it** (They All Went on the Same Log): one log over the middle of the cell looked small and far off. A second one, nearer the way in, doubled it.
+- **Something to find** (the same cave): one small gold thing in one box, and a text that says so.
+- **Scallops** (That Stripe Was the Shed): rows of half rings, each row lower and half a step along, with two colours by turns in every scallop and a colour pair picked by the scallop. Reads as wasp paper, scales or roof tiles.
+- **A skin of water with something above it** (One Tin of Peaches): a flat ring of narrow tiles high up in the room makes two worlds, and flying up through it is the surprise.
+- **Bands that run round the whole room** (He Knows Where He Put It): colour every fourth or fifth level course of the wall, and nothing else, and the ground reads as layers from any side.
+- **Do not write the hiding place wrong**: the hand test says where the hidden thing is, so work it out from the numbers.
+- **One long animal instead of a ring** (She Forgot to Change for Winter): a stoat two thirds of the way round the room, crossing low in front of the way in, in the one colour that nothing else has.
+- **A round pool in rings** (The Boy Nodded Off): rows of narrow tiles round the core, coloured by how far they are from the nearest floating thing, make ripples round every one of them.
+- **Name creatures that live there** (2026-12-26): the snow has root voles and star-nosed moles, the bird cave has bats, the pool has koi, pond skaters and backswimmers. Read the whole list of creatures before taking Mouse, Beetle and Moth again.
+- **Hang a crowd from the roof and leave the floor clear** (Do Not Touch Your Eyes): a hundred strings in five kinds are thick overhead and never in the way, because each stops well above the pilot's line.
+- **Open a buried thing towards the way in** (You Are the Only One Who Fits): jars cut open towards the core showed a pilot at the door only their backs. The ground is cut away at the front, and each jar opens on the side that it is seen from.
 - **Shelves in blocks of one colour** (Let Us Hope Not): twelve boxes to a block, with a post between the blocks. Boxes coloured one by one are only noise.
 - **A straight tube in a round room** (We All Said No): a stem with a floor, a ceiling and dark sky on both sides looks like no other cave. Leave the front of the tube open.
 - **A pipe that winds once round the core** (It Was Only Going Downhill Anyway): start it beside the core and not in front, or its widest part is in your face.
