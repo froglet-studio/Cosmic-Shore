@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is a Whole Pigeon in There Somewhere**: Fly out along a fold, as big as a railway tunnel, and look for the pigeon, which is behind her head.
+2. **One of Them Is Going the Wrong Way**: Fly along the beam to the place where something was hit, and down the middle of a spiral to where it stopped.
+3. **Two Eggs, and Try Not to Shout**: Fly behind the water, between it and the rock, up over the lip and along the rope to the stove.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It". Never run in Unity. Toy Box, Cell Selector.

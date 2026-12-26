@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout** (2026-12-25), three cells:
+
+- **There Is a Whole Pigeon in There Somewhere**: The core is a very grand lady in a starched collar so wide that she has not seen her dinner for years. They pass her soup over the edge on a spoon with a handle as long as a boat hook, and things roll into the folds.
+- **One of Them Is Going the Wrong Way**: A tank just about to boil, with a line of bubbles behind everything that went through it. A magnet bends the small ones into spirals that close on themselves.
+- **Two Eggs, and Try Not to Shout**: A horseshoe of waterfall round the core with one rope across it. In the middle of the rope a man in a tall hat sits at a stove, making an omelette.
+
 **All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It** (2026-12-25), three cells:
 
 - **All In Together, Never Mind the Weather**: The core is skipping, with its plaits in the air, between two long ropes that turn opposite ways. Each rope is drawn everywhere it has just been, so the two together make a cage.
