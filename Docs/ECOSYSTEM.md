@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins** (2026-12-25), three cells:
+
+- **It Goes Over Every Single Hill**: There was a way round every one of these hills. The wall goes over the top. It has a tower at each bend with a fire on the roof, and when one man lights his, the next one sees it and lights his too, apart from the two who are asleep. A man on the other side has brought a ladder. He says that he is just looking.
+- **You Can See Them From Space**: Ten small boats, and each has more lamps on it than the whole town. The light goes straight down through the water, and the squid come up out of the dark to see what it is, which is how it works. The moon is out as well. Nobody has noticed.
+- **It Only Wants the Tins**: It is a magnet as big as a house, and it has got nine cars on it. Every one of them was somebody's favourite. They go in at one end of the press as a car, and they come out at the other as a cube. The dog at the gate is called Duchess and she is no trouble.
+
 **Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet** (2026-12-25), three cells:
 
 - **Do Not Sneeze Down There**: A tower nine floors high with no bricks in it, only people, each lot standing on the shoulders of the lot below. The top floor is six years old and has a hand up, which is how you know that it counts. There is another one round the back that has started to lean, and the whole town is holding them both up.

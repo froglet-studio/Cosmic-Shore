@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Goes Over Every Single Hill**: Fly along the top of the wall between its teeth and through the towers, over one hill after another, until you come to the bit that fell down.
+2. **You Can See Them From Space**: Skim along the top of the sea, drop through the hole under a boat where the light gets in, and go round with the squid before you come up under the next one.
+3. **It Only Wants the Tins**: Go under the magnet with your head down, along the lanes between the stacks of flat cars, through the press while it is up, and out by the gate past the dog.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet". Never run in Unity. Toy Box, Cell Selector.
