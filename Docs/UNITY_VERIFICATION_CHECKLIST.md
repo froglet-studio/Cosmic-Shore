@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Stentor, Pollen, Clematis (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Pollen drifts; Stentor holds on by its foot; Clematis stands on the ground.
+
+1. **Stentor**: about 380 prisms, 140 units tall, a striped trumpet with a crown of hairs that winds down into its throat. Can a vessel fly in at the mouth and reach the crystal?
+2. **Pollen**: about 430 prisms, 115 units across, a ball of net with a spike on every knot. Is there a gap in the net that a small vessel fits through, and do the round windows read as windows?
+3. **Clematis**: about 1,130 thin prisms, 160 units tall, a ball of silk tails that all swirl one way. Does the frame rate hold with several in a cell, and does the silk still show at a distance?
+
 ## 🔴 Lepidodendron, Ceratium, Gloriosa (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Ceratium drifts; the other two stand on the ground.
