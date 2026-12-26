@@ -3339,14 +3339,13 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Nobody Is Playing a Tune**: Follow one ribbon as it goes over some and under others, right round to the bells, and see whether it is still the same one.
 4. Frame rate in each with the plants grown.
 
-## 🔴 Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This (2026-12-25)
+## 🔴 Twice a Year It Changes Its Mind, It Took Less Time Than Reading This (2026-12-25)
 
-`Docs/ECOSYSTEM.md` section 72, "Twice a Year It Changes Its Mind, It Used to Be Easier to Visit, It Took Less Time Than Reading This". Never run in Unity. Toy Box, Cell Selector.
+`Docs/ECOSYSTEM.md` section 72, "Twice a Year It Changes Its Mind, It Took Less Time Than Reading This". Never run in Unity. Toy Box, Cell Selector.
 
 1. **Twice a Year It Changes Its Mind**: Get down behind the first wave and follow it upstream, right round, past the church.
-2. **It Used to Be Easier to Visit**: Fly round the feet of the stacks, through the arches that are left, and quickly through the thin one.
-3. **It Took Less Time Than Reading This**: Come in where the stone came in, go down over the rings, and climb out between the sheets.
-4. Frame rate in each with the plants grown.
+2. **It Took Less Time Than Reading This**: Come in where the stone came in, go down over the rings, and climb out between the sheets.
+3. Frame rate in each with the plants grown.
 
 ## 🔴 Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In (2026-12-25)
 
