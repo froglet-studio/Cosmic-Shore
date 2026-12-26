@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat** (2026-12-25), three cells:
+
+- **Your Roof Is My Garden**: Hundreds of concrete boxes piled up any way beside a harbour, like somebody's toy bricks. Every box is a house, and the roof of each one is the garden of whoever lives on top.
+- **They Have Turned It Off for the Summer**: A huge waterfall that somebody has turned off, so that they can look at the rocks. There is a wall across the river at the top and people are walking about on the dry edge. There is another one round the corner that they have left on.
+- **It Will Be Quicker Than the Boat**: A man on a beach has just sent the post to an island by rocket. It has blown up. Nearly five thousand letters are on their way back down, and he has got another rocket.
+
 **First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings** (2026-12-25), three cells:
 
 - **First Class Is the Kitchen**: A village by the sea where every house is made out of old railway carriages. Mostly it is two of them side by side, with a roof across the middle. One row is nine carriages long and all joined up.

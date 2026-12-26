@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Your Roof Is My Garden, They Have Turned It Off for the Summer, It Will Be Quicker Than the Boat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Your Roof Is My Garden**: Go in at the end of the pile, along the gap in the middle, and out through one of the holes. Then come back over the roofs and look at the gardens.
+2. **They Have Turned It Off for the Summer**: Fly along the bottom of the dry cliff among the boulders, up to the edge where the people are, and then round the corner until you find the water.
+3. **It Will Be Quicker Than the Boat**: Go up through the falling letters to the bang at the top. Then come down on the far side to the island, where they are still waiting.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "First Class Is the Kitchen, The Bit That Fell Off Is Bigger Than Yours, You Have to Run in Step or It Swings". Never run in Unity. Toy Box, Cell Selector.
