@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt** (2026-12-25), three cells:
+
+- **Hello, Is Anybody There**: A radio dish as wide as a valley, held up on posts over a green country of hills like eggs. Three towers stand round it with a cabin hung between them on wires, and two people are walking about on it in shoes like dinner plates.
+- **Mind the Chimney**: A whole house on its way down the river on a barge, with a floating crane holding it from above, the curtains still up, a cat on the roof and a lady on the front step. Everybody is waving from the bridges.
+- **This Used to Be Somebody's Shirt**: A paper mill in a ring, with a water wheel, ten great hammers, tubs with a man shaking a sieve at each one, a press and a mountain of rags. Over it all there are hundreds of sheets hung on ropes to dry.
+
 **It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow** (2026-12-25), three cells:
 
 - **It Was Not Here on Wednesday**: A new black volcano standing up out of the sea, throwing hot rocks about, with lava going down it in three streams. There is a beach round the bottom with two flags, some seals and one tomato, and ships have come to look.

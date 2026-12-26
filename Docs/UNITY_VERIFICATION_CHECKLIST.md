@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hello, Is Anybody There**: Dive into the dish and round it, up past the cabin, then over the rim and back underneath between the posts.
+2. **Mind the Chimney**: Follow the river under a bridge to the house, go up between the slings to the hook, and come down along the arm of the crane.
+3. **This Used to Be Somebody's Shirt**: Go through the water wheel and along under the hammers, then climb into the loft and fly between the rows of paper.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow". Never run in Unity. Toy Box, Cell Selector.
