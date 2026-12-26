@@ -143,7 +143,7 @@ SHOTS = {
     "door": {"pos": (D0 * 545 + X0 * 260).tolist(), "target": (D0 * 510).tolist(), "fov": 84},
     "crown": {"pos": (D0 * 760 - Y0 * 400).tolist(), "target": (D0 * 850).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Basalt", "membrane": "Brambles", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Frond", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "StarMoss", "element": "Mass", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

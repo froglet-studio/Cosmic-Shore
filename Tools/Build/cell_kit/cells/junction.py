@@ -264,7 +264,7 @@ SHOTS = {
     "beside": by(3, 3.9, -90, 210, 100, -190, 50),
     "over": by(2, 2.0, -200, -260, 280, 0, 0, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Ladder", "membrane": "Rails", "cytoplasm": ("Ash", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

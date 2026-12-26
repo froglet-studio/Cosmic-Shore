@@ -169,7 +169,7 @@ SHOTS = {
     "gap": eye(at(1.3, 860, 620), at(0.9, 600, 0), 106),
     "back": eye(-AX * 980 + S * 420 + UP * 260, UP * 0, 114),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Splinter", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Gears", "membrane": "Cilia", "cytoplasm": ("Splinter", "layers"), "sky": "Lattice"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

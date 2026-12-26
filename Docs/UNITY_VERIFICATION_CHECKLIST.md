@@ -82,6 +82,47 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Nine skies lit by four new things, on 312 cells (`claude/cell-parts-11`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] `HyperSeaSkybox.shader` imports with no error or warning, on desktop and on an Android build.
+- [ ] Menu and any arena with no sky of its own: the sky looks exactly as before.
+- [ ] Toy Box, Cell Selector: a cell with each new sky (`grep -l '"Elder"' Tools/Build/cell_kit/cells/*.py` finds them): Aurora, Pleats, Colony, Elder, Moonrise, Shafts, Upwelling, Currents, Marbling. The world still stands out in front of it.
+- [ ] Aurora and Shafts drift slowly and smoothly. Currents keep one line width across the whole view, with no shimmer.
+- [ ] A voyage from an Elder world to a Shafts world: one sky goes down in the open water and the other comes up, with no jump.
+- [ ] Change the colour set in an Aurora cell: the curtains repaint.
+- [ ] Frame rate in a Currents cell (the dearest of them) against a Nursery cell, on a desktop and on a phone that draws the live sky.
+- [ ] EditMode: `CellPartsTests` green (`EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff` is new).
+
+### 🔴 Ten walls that move or tell a story, on 213 cells (`claude/cell-parts-10`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new wall (`grep -l '"Clockwork"' Tools/Build/cell_kit/cells/*.py` finds them): Clockwork, Pinwheels, Butterflies, Lampions, Flames, Lightning, Steam, Pawprints, Ammonites, Labyrinths.
+- [ ] Clockwork turns with the teeth in the gaps and no jump every twelve seconds. Pinwheels, Butterflies, Lampions, Flames and Geese move smoothly too.
+
+### 🔴 Ten walls for made places and gardens, on 350 cells (`claude/cell-parts-9`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new wall (`grep -l '"Geese"' Tools/Build/cell_kit/cells/*.py` finds them): Trellis, PaperChains, Rails, Telegraph, Fronds, Brambles, Geese, Rigging, Score, Tracery. The wall reads from the middle and never hides the world in front of it.
+- [ ] Frame rate in a Fronds cell (7,973 pieces, 223,244 triangles) is the same as in a Veins cell.
+
+### 🔴 Twelve more motes, on 311 cells (`claude/cell-parts-8`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with paper boats, one with spoons, one with bubbles (`grep -l '"Boat"' Tools/Build/cell_kit/cells/*.py` finds them). The motes point at the crystal and read as what they are when one passes close.
+- [ ] Frame rate in a cell with Rod motes (76 triangles, about 4,200 of them) is the same as in one with Drop motes.
+
+### 🔴 Ten more nuclei, on 305 cells (`claude/cell-parts-7`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with each new nucleus (`grep -l '"nucleus": "Iris"' Tools/Build/cell_kit/cells/*.py` finds them). The nucleus reads as what it is, and the holder's colour paints it.
+- [ ] Iris, Storm and Orrery turn smoothly, and prisms laid inside them stay easy to see.
+- [ ] Frame rate in a Bronchi cell (11,652 triangles in the nucleus) is the same as in a Windings cell.
+- [ ] EditMode: `CellPartsTests` green (`ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn` now covers eight).
+
+### 🔴 Quiet backdrops: ten walls and ten skies, on 225 cells (`claude/cell-parts-6`, 2026-12-26, Garrett) — SIXTEEN CELLS SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: An Island in a Lake on an Island (contour lines, a coal-red glow), The Snowdrop (cracked ice, wisps), The Gramophone (lines wound pole to pole, one cloud), Just One Bite (coiling tendrils). In each the subject stands out as well as it did before Veins and Abyss.
+- [ ] The grass on a Tussock wall (Two Long Necks) bends as the wind goes over, with no jump where the loop closes.
+- [ ] Change the colour set in one of them: wall and sky repaint.
+- [ ] Frame rate on a phone in a Lace cell (Chalk Wheels, 240,000 triangles in the wall) against a Webs cell (Orb Webs).
+- [ ] EditMode: `CellPartsTests` green.
+
 ### 🔴 The third set of cell parts (`claude/cell-parts-3`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (toothed wheels, circuit wall), Labyrinth (brickwork), Orb Webs (webs, soap froth), Curtains (folded paper, bead curtains, bees), Linked Rings (constellations, a galaxy edge on), Contrails (a flock, girders, paper planes), Whale Fall (ribs, whelks), Fireworks (sparks, a level horizon).

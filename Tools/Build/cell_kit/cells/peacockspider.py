@@ -17,7 +17,7 @@ KEY = "peacockspider"
 SEED = 211
 NAME = "The Dance"
 DESCRIPTION = "A spider no bigger than a grain of rice, dancing for his life. His fan stands up round the core. Slip through the slits between its bands, round his two raised legs, and under the four eyes that watch to see if it worked."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Webs", "cytoplasm": ("Feather", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "a living spider that has raised its fan, on a leaf some tree let fall",
     "today": "creatures find each other by being near",

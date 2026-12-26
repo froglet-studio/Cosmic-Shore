@@ -472,7 +472,7 @@ SHOTS = {
     "paver": drive(4.28, -110, 190, 4.68, 80, 50),
     "queue": drive(4.90, -30, 135, 5.34, -85, 10),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Rails", "cytoplasm": ("Dust", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

@@ -119,7 +119,7 @@ SHOTS = {
     "shut": {"pos": (D1 * 860 + X1 * 400).tolist(), "target": (D1 * 750).tolist(), "fov": 80},
     "garden": {"pos": (D0 * 640 - Y0 * 420).tolist(), "target": (D0 * 800).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Trellis", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 1.0},

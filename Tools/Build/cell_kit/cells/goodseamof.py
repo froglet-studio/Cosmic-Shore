@@ -217,7 +217,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "up": eye(Z * 700 - UP * 260, UP * 900 + X * 80, UP, 110),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Strata", "cytoplasm": ("Grain", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Strata", "cytoplasm": ("Grain", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

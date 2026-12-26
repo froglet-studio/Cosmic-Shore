@@ -236,7 +236,7 @@ SHOTS = {
     "under": by(6, 170, -300, 60, 260, 94),
     "along": by(8, 90, 470, 330, 230, 88),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Clockwork", "cytoplasm": ("Feather", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Lupin", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

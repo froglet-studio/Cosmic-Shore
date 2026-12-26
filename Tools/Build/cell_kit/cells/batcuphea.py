@@ -208,7 +208,7 @@ SHOTS = {
     "above": {"pos": P(-520, 780, 610).tolist(), "target": P(0, 60, 0).tolist(), "fov": 120},
     "low": {"pos": P(-330, -470, 960).tolist(), "target": P(0, 60, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Wicker", "cytoplasm": ("Samara", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Butterflies", "cytoplasm": ("Samara", "even"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.45},

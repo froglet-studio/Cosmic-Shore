@@ -206,7 +206,7 @@ SHOTS = {
     "through": by(3, -270, 0, 560, 200, 760, 100),
     "flight": {"pos": (flight(1, 0, 0.02) * 1.10 + where(1)[2] * 90).tolist(), "target": flight(1, 1, 0.6).tolist(), "fov": 92, "up": where(1)[0].tolist()},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tracery", "cytoplasm": ("Leaf", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.7},
     {"species": "Allium", "element": "Space", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.7},

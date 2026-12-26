@@ -309,7 +309,7 @@ SHOTS = {
     "serpent": eye(at(-0.75, 0.15) * 900, SERPENT * 560, AXIS, 92),
     "town": eye(at(-0.30, 5.55) * 830, TOWN * 540, AXIS, 88),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

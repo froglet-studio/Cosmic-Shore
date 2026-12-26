@@ -249,7 +249,7 @@ SHOTS = {
     "visitor": eye(-X * 180 + Z * 940 + UP * 20, at(0.04, 0.70) * 880, UP, 92),
     "plan": eye(-X * 640 + Z * 40 + UP * 60, -X * 460 - Z * 860, UP, 112),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Pawprints", "cytoplasm": ("Leaf", "clumps"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

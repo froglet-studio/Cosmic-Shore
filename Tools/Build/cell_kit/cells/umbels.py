@@ -136,7 +136,7 @@ SHOTS = {
     "side": {"pos": (D0 * 850 + Y0 * 470).tolist(), "target": (D0 * 900).tolist(), "fov": 86},
     "cage": {"pos": (D1 * 850 + X1 * 330).tolist(), "target": (D1 * 840).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Foxglove", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

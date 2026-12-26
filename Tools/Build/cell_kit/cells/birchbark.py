@@ -109,7 +109,7 @@ SHOTS = {
     "trunk": {"pos": (D0 * 640 + O0 * 330 + np.cross(D0, O0) * 150).tolist(), "target": (D0 * 680).tolist(), "fov": 84},
     "wood": {"pos": (W.unit(D0 + O0 * 0.7) * 700).tolist(), "target": (W.unit(D0 - O0 * 0.3) * 700).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "GreatCap", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Haircap", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},

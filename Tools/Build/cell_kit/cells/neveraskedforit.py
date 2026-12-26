@@ -208,7 +208,7 @@ SHOTS = {
     "goats": eye(X * 640 + Z * 40 + UP * 60, X * 260 - Z * 900, UP, 112),
     "cake": eye(-X * 300 + Z * 860 + UP * 60, at(-0.10, 2.90) * 880, UP, 96),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Ash", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

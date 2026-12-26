@@ -291,7 +291,7 @@ SHOTS = {
     "wall": look(at(SEA + math.pi + 0.55, 760, -0.75), at(SEA + math.pi, 610, 0.1), 104, at(SEA + math.pi, 1, 0)),
     "two": look(at(-0.05, 820, 0.1), at(-0.55, 640, 0.1), 108, at(-0.3, 1, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

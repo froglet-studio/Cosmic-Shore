@@ -151,7 +151,7 @@ SHOTS = {
     "through": eye(_c - _a * 10, _k[2], 92),
     "break": eye(W.unit(_C[_o]) * 1330 + W.tangent_pair(_C[_o])[0] * 90, _C[_o], 74),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Flames", "cytoplasm": ("Grain", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "CaveFlower", "element": "Mass", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 2.0},
     {"species": "GlowThreads", "element": "Charge", "count": 11, "cap": 14, "sites": W.WATER, "scale": 1.7},

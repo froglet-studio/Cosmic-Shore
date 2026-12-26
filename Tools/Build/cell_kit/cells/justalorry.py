@@ -162,7 +162,7 @@ SHOTS = {
     "weight": eye(at(-560, 860, 480), at(260, 760, 100), 100),
     "under": eye(at(-240, -420, 900), at(60, -640, 0), 104),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Splinter", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Splinter", "layers"), "sky": "Currents"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

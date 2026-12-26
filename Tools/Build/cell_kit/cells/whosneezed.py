@@ -257,7 +257,7 @@ SHOTS = {
     "under": near(1.50, 3.6, 60, -0.36, 0.05, 110, 90),
     "back": near(0.62, 5.2, 190, 0.40, 0.10, 60, 88),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Snowflake", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Cone", "membrane": "Lightning", "cytoplasm": ("Snowflake", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

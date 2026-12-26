@@ -153,7 +153,7 @@ SHOTS = {
     "open": eye(_d * 690 + W.unit(flow(_d)) * 420, _d * 880 + W.unit(flow(_d)) * 60, 92),
     "sugar": eye(_y * 620 + AX * 190, W.unit(_y - 0.9 * _x) * 640, 100, AX),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Burr", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Burr", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
     {"species": "GlowThreads", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

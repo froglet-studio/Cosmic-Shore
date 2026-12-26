@@ -187,7 +187,7 @@ SHOTS = {
     "back": eye(X * 700 - Z * 100 + UP * 60, -Z * 900 + UP * 40, UP, 112),
     "up": eye(Z * 700 - UP * 460, UP * 800, UP, 112),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Canopy", "cytoplasm": ("Petal", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Druse", "membrane": "Canopy", "cytoplasm": ("Bee", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "CaveFlower", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "Gentian", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

@@ -348,7 +348,7 @@ SHOTS = {
     "portrait": eye(at(0.0, 3.62) * 560 + AXIS * 200, at(0.0, 3.34) * 895 + AXIS * 110, AXIS, 92),
     "above": eye(at(0.0, 3.6) * 330 + AXIS * 960, at(0.0, 1.2) * 200 + AXIS * 330, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "PuzzleBall", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

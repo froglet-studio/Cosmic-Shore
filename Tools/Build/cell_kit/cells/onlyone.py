@@ -177,7 +177,7 @@ SHOTS = {
     "scar": eye(_x * 900, W.unit(_x + _y * 0.7) * 1010, 100, -_x),
     "valley": eye(W.unit(_v + 0.045 * W.tangent_pair(WHORLS[1])[0]) * 1000, W.unit(WHORLS[1] + W.tangent_pair(WHORLS[1])[1] * 0.42) * 1010, 104, -_v),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Labyrinths", "cytoplasm": ("Dust", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "MapLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.3},
     {"species": "Lithops", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

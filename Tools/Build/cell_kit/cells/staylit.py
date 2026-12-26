@@ -179,7 +179,7 @@ SHOTS = {
     "star": eye(CARVED[4][0] * 520, CARVED[4][0] * 1110, AXIS, 88),
     "lid": eye(AXIS * 520, AXIS * 1110, _x, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Segments", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Charge", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "GhostBells", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},

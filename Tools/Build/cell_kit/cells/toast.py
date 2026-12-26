@@ -275,7 +275,7 @@ SHOTS = {
     "toast": near(5, 0.5, 330, 270, 230),
     "over": near(4, 3.1, 430, 560, 320),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Filings", "cytoplasm": ("Ash", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

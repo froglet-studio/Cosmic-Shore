@@ -236,7 +236,7 @@ SHOTS = {
     "hatch": look(on(-X, 0.05, 0.02) * 1010 , on(-X, 0.1, 0.12) * 400, 106, Y),
     "middle": look(on(X, 0.9, 0.9) * 540, on(X, -0.6, -0.6) * 560, 112, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Calla", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.28},
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.28},

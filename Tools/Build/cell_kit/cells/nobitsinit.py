@@ -188,7 +188,7 @@ SHOTS = {
     "dish": eye([-760, -60, 700], [40, -330, 40], 108),
     "above": eye([-500, 960, 260], [60, 60, 0], 112),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Segments", "membrane": "Canopy", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

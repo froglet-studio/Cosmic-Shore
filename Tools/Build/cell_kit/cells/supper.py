@@ -206,7 +206,7 @@ SHOTS = {
     "body": eye((AXIS * 0.86 + X * 0.52) * 1160, AXIS * 700, 100, Y),
     "arm": eye(_c + _o * 20, way(1, 0.52), 108, _o),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Steam", "cytoplasm": ("Grain", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

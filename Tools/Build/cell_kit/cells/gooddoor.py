@@ -186,7 +186,7 @@ SHOTS = {
     "shelves": eye(-X * 520 - Z * 200 + UP * 330, X * 200 - Z * 960 - UP * 60, UP, 112),
     "lid": eye(X * 200 + Z * 700 - UP * 260, UP * 900 - Z * 260, UP, 104),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Ash", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Labyrinths", "cytoplasm": ("Ash", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

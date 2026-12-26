@@ -16,7 +16,7 @@ KEY = "panda"
 SEED = 373
 NAME = "Second Breakfast"
 DESCRIPTION = "A panda sits in the bamboo with the core in its lap and a cane across its mouth. Fly in between the soles of its feet, up past its chin, and out through the grove in long climbs from joint to joint."
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Leaf", "streams"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living panda, and the grove it has not quite finished",
     "today": "a plant that has been eaten is gone, and what ate it moves on",
