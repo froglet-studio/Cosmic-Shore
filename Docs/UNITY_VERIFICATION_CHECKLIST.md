@@ -2229,6 +2229,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 85. **Pagurus, Caddis, Apteryx**: do the Pagurus's claws read as open pincers, clear of its feelers? Do the Caddis's stones stay on its tube as it bends? Does the Apteryx's hair trail back while its legs stride?
 86. **Weta, Orycteropus, Aphrodita**: do the Weta's feelers clear its hind legs as they sweep? Do the Orycteropus's ears stay clear of its claws? Does the Aphrodita's fringe run in a wave, and hold its frame rate at 34 bristles a body?
 87. **Buceros, Mitsukurina, Macroglossum**: ride each in all four elements. The hornbill's heart sits at the root of its bill and the hawk-moth's far out along its tongue: does steering from there feel right? Does the shark's sting, which lies inside its tail leaf, still hit? Do the hawk-moth's wings blur without flickering?
+88. **Opisthocomus, Thylacinus**: ride each in all four elements. Do the hoatzin's crest plumes stay clear of its wing claws on the down stroke? Do the thylacine's bars read as dark stripes in every domain colour, or do they need more of them?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

@@ -125,6 +125,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "buceros": ("a great hornbill", ["hornbill"], ["toucan", "aracari"]),
  "mitsukurina": ("a goblin shark", ["goblin shark", "mitsukurina"], ["shark", "sawshark", "sawfish"]),
  "macroglossum": ("a hummingbird hawk-moth", ["hummingbird hawk-moth", "hummingbird hawkmoth", "hawk-moth", "hawk moth", "hawkmoth", "sphinx moth", "hummingbird moth"], ["moth", "bee fly", "hummingbird"]),
+ "opisthocomus": ("a hoatzin", ["hoatzin"], ["archaeopteryx", "turaco", "touraco", "cuckoo", "pheasant"]),
+ "thylacinus": ("a thylacine", ["thylacine", "tasmanian tiger", "tasmanian wolf"], ["numbat", "dog", "wolf", "quoll"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

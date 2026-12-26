@@ -2097,6 +2097,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3af8458a2cfb840343a2338ad3701df3, type: 2}
     - {fileID: 11400000, guid: 7dcce148a98f43e201188d35161f5117, type: 2}
     - {fileID: 11400000, guid: e3ed6cfc67c8c894bb57bdabee8b8c86, type: 2}
+  - Name: Opisthocomus
+    ElementConfigs:
+    - {fileID: 11400000, guid: cca290ed7f770b476c75563a2775e1de, type: 2}
+    - {fileID: 11400000, guid: 74db27dfaf9d497a714f3a00d0d49878, type: 2}
+    - {fileID: 11400000, guid: d50feb73bd795657e36b51351e58a6ca, type: 2}
+    - {fileID: 11400000, guid: 59ffa92e5ef9d03fcc6f3534c9237838, type: 2}
+  - Name: Thylacinus
+    ElementConfigs:
+    - {fileID: 11400000, guid: ddefd5fb0f78de8aa36ae150c5376ead, type: 2}
+    - {fileID: 11400000, guid: 0302d810c54fb26156916818efcd1e16, type: 2}
+    - {fileID: 11400000, guid: 1431496416fbab19d556c78f45a73103, type: 2}
+    - {fileID: 11400000, guid: 0f9f4435f752fb770493a6a6d88abdf9, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3885,6 +3897,10 @@ MonoBehaviour:
     Description: "The goblin shark: a blade of a snout, and two jaws of needles thrown clear of its face"
   - Species: Macroglossum
     Description: "The hummingbird hawk-moth: a tongue as long as itself, narrow wings and a brush of a tail"
+  - Species: Opisthocomus
+    Description: "The hoatzin: a wild fan of a crest, a round tail, and two claws at the bend of each wing"
+  - Species: Thylacinus
+    Description: "The thylacine: dark bars that close up toward a thick stiff tail, and an unhurried trot"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
