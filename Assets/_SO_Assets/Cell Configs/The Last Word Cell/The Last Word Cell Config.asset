@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Last Word Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Last Word
+  Description: A cave in the side of a hill, with an echo in it. The core is the echo. It is always the same. Somebody stops at the door and shouts hello, and it says hello, hello, hello, and they laugh and go away and have their sandwiches somewhere else. It has been doing this for nine thousand years. It has some very good things of its own that it would like to say. It has been putting them in order. There is a small girl in the door this afternoon, and she has not shouted anything. She has sat down. She has said, quite quietly, that she will wait, and that it can go first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9125856b4f5695c7597c51be9fcd9914, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 481f5f4c9381e0118bcfc8a18a948c68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 215317200
+    RestlessExitVolume: 215314000
+    FrenzyEnterVolume: 215454600
+    FrenzyExitVolume: 215445000

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -65,8 +66,8 @@ def cage(w, c, g, L, dom, tuft, k):
         e = rim(0.93)
         w.part = "seed"
         for j in range(5):
-            m = W.unit(-o * 0.4 + T.round_about(g, j * math.tau / 5 + i) * 0.8 + g * 0.9)
-            w.plate(e + m * 21, np.cross(m, s + 0.1 * o), m, (12, 5, 27), tuft)
+            m = W.unit(o * (0.55 * j - 0.7) + g * (1.0 - 0.1 * j))           # a fan off the end of its own rib
+            w.plate(e + m * 30, s, m, (12, 5, 27), tuft)
     w.part = "strut"
     for z, f in ((0.34, 1.0), (0.66, 1.0)):                     # what holds the ribs apart
         r = L * 0.66 * math.sin(math.pi * z * 0.95) ** 0.75 - 9
@@ -121,6 +122,8 @@ def build(w):
         for z in range(3):
             b = T.ground(d, T.round_about(d, z * math.tau / 3 + i), 92, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, strut=W.TEAMS[0], stem=W.TEAMS[1], floret=W.TEAMS[1], seed=W.TEAMS[2], leaf=W.TEAMS[2], sheath=W.TEAMS[2])
 
 
 FEET = T.spread(N, 613, jitter=0.45)
@@ -133,7 +136,7 @@ SHOTS = {
     "side": {"pos": (D0 * 850 + Y0 * 470).tolist(), "target": (D0 * 900).tolist(), "fov": 86},
     "cage": {"pos": (D1 * 850 + X1 * 330).tolist(), "target": (D1 * 840).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Foxglove", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

@@ -16,8 +16,8 @@ KEY = "weavernests"
 SEED = 17
 NAME = "Weaver Nests"
 DESCRIPTION = "Twelve woven nests hang from one thorny bough, from the first knot to the finished home. Fly up a sleeve into a round chamber, circle the eggs, and slip out between the strands."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Feather", "streams"),
-         "sky": "Abyss"}
+PARTS = {"nucleus": "Nest", "membrane": "Blossom", "cytoplasm": ("Feather", "streams"),
+         "sky": "Colony"}
 ORIGIN = {
     "maker": "a colony of living weaver birds, each nest one bird's work, some still being woven",
     "today": "bees lay comb cell by cell (ECOSYSTEM 66) and builder colonies lay walls to a plan (BUILDERS_AND_THIEVES 2)",

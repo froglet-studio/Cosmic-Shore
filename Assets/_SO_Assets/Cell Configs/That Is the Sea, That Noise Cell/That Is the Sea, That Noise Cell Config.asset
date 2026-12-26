@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is the Sea, That Noise Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is the Sea, That Noise
+  Description: You go down the cliff on a ladder, and then you go down a hundred more, and then you walk out under the sea. It takes an hour before you start work, and nobody pays you for it. There is a rumbling. The new boy has stopped with one foot up. That is the sea, that noise, they tell him. There is a storm on, and those are the big stones on the bottom, rolling about on the roof. How thick is the roof, he says. Well, says the old one. He has a think. It is about up to there. They have followed the tin, and the tin went up, and it was very good tin, so they went up after it, and somebody has put a bit of wood in the hole, and a rag. It is salty when it drips. The core is a kettle. There is nothing to be done about any of it, and there is just time for some tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66c38a705ef7713aa6c767a403e16fce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1eafa7f504429106c25f47765e4cb35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 285042200
+    RestlessExitVolume: 285039000
+    FrenzyEnterVolume: 285101600
+    FrenzyExitVolume: 285092000

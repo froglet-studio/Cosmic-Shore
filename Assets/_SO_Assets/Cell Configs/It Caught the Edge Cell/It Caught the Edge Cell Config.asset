@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Caught the Edge Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Caught the Edge
+  Description: The inside of a great hoop is one table tennis table that never comes to an end, with a net across it every so often and a big round bat on each side of every net. The ball goes all the way round from bat to bat, and you can see every place it has been. One ball has gone into the net. One has caught the very edge of the table and gone off sideways, and two people are standing beside the mark having a talk about it. The core is the spare ball. Fly the line of the ball and go over every net.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d096dc577795f8f5b299db10b2b9389b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 147f411f65c49acb14c3d15abdc65623, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 52855200
+    RestlessExitVolume: 52852000
+    FrenzyEnterVolume: 52903600
+    FrenzyExitVolume: 52894000

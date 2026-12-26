@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Worth Their Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: Worth Their Salt
+  Description: A church at the bottom of a salt mine. Three brothers cut it out of the wall in their dinner hours, and it took them sixty-seven years, and the floor and the stairs and the chandeliers are all salt. They made statues of themselves, with lamps, and one of the horse. The core is what they had for dinner. It is a boiled egg. Every one of them had brought something to put on it, and not one of them had thought to bring any salt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d26477aa0919d5b781f2fe8d44f31712, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abd7adb3fef750f3959a180e63c501ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eacd2be97269a1ca03341a137675f955, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 258116200
+    RestlessExitVolume: 258113000
+    FrenzyEnterVolume: 258167600
+    FrenzyExitVolume: 258158000

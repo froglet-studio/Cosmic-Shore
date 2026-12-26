@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Travel Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Travel
+  Description: They say that a queen on the other side of the world offered a hundred pounds to anybody who would bring her one of these that was still good to eat, and that nobody ever did. So here it is, where it lives. The shell is as thick as a wall and as purple as a bishop, and it has been twisted round once and the top lifted off, and in the bowl there is a ring of fat white pieces, soft as snow, and one of them is always bigger than the rest. If you want to know how many before you open it, look underneath and count the petals. Fly in under the lid, between two of the pieces, round the core, and out over the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b5195c3d4cb9072e109cfd3e66955f09, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e04542892c3154d5de816e8e140a10b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7dd428ec4a4864f2364d449bd1ea2c93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 76078200
+    RestlessExitVolume: 76075000
+    FrenzyEnterVolume: 76125600
+    FrenzyExitVolume: 76116000

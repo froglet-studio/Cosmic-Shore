@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep to the Path Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep to the Path
+  Description: There is nobody in it. There is a hood, a cloak, a basket for somebody's grandmother, and the core where the face should be. Fly in under the hood and round behind the core in the warm, drop down through the cloak and out by the hem. Then go between the trees. Some of the lights in there are in pairs, and they blink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b6551d27c6c12f65bc0dbf8279419107, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d38021ff124fdfd3dc5aceea25fda840, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 56516200
+    RestlessExitVolume: 56513000
+    FrenzyEnterVolume: 56562600
+    FrenzyExitVolume: 56553000

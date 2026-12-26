@@ -405,6 +405,8 @@ seven at the first try and the eighth after it changed animals.
 - **A ruff, collar or bell is a cone round the axis, not a fan at each side.** `K.polar(r, a + pi * ((j + 0.5) / RAYS - 0.5), z)` for each half, webbed across the
   two seams (`Ray05` to `Ray10`, `Ray15` to `Ray00`): a full disc from in front, a blade from above.
 - **Redrawing a merged species keeps its prism count.** Fewer needs a person's yes (the performance rule).
+- **Reshaping a merged species moves the cells that hold it.** Their volume thresholds are worked out from its body, and CI does not check
+  them. `grep -l '"<Species>"' Tools/Build/cell_kit/cells/*.py`, then `cell.py write <those keys>` and commit the configs (Cinder, 2026-12-26: three of five cells).
 - **A flat fan of fingers opens about 65 degrees each way.** At 83 it was a starburst on a stalk.
 
 **Thirteen more** (seven old lab sketches redrawn, then `elephant`, `triceratops`, `ankylosaur`, `crane`, `stingray`, `starfish`; two fresh judges each, every one
@@ -437,11 +439,146 @@ named in at least one round):
   drawn. A spoonbill's spoon lies flat, and both judges named it at sure 5. Pick the relative whose sign lies in the plane.
 - **Put the skin on the outline people know.** The bison had skin only on an inner ridge, so it had a waist and "looked like an insect". The same skin moved out to the ragged
   edge of the mantle, and the ornament across the face taken away, took it from sure 3 to sure 4.
+- **A stripe is two edges with skin between, on a bare body.** The zebra's bars as closed loops over a skinned barrel tangled with the skin's own lines, and one judge saw a cow. The same
+  bars as webbed pairs, with the barrel's skin taken away, were a zebra to both (4 and 4).
+- **When the second guess is the same twice, draw that one.** A blotched fire salamander was a gecko or a Gila monster in two rounds, and both judges' second guess was a giant
+  salamander. Drawn as that (shovel face, frill, fin, no blotches) it was named by both at sure 4.
 - **Name what the judges name.** Two fresh judges called the boar a warthog, for its mane and tasselled tail. They were right, so the name changed and the body did not.
+- **One feature told the judge: keep it in every draft.** The first new Tern was named for its long bill. Shortening the bill in the next draft made it a barn swallow to both judges, and putting it
+  back made it a tern to both. Write down what each judge said "told" them, and do not touch it while you fix the rest.
+- **A long bill goes ahead of the heart only up to a quarter of the body.** For a kingfisher or a pterosaur, seat the heart INSIDE the bill and start the head behind it: the bill reads as twice as long.
+- **Rings beside a face read as a folded neck.** A kingfisher's cheek patches drawn as loops were "a heron's neck" to one judge. Fill the head as one solid shape with one small lamp in it.
+- **What cannot roll to one side rolls to both.** A chameleon's tail split into two mirrored spirals and was still named at sure 5 by both; the turret eyes and mitten feet carried it.
+- **But a crest that stands up from ONE side cannot be spread to two.** A hoopoe's fan, opened to both sides, was a ruff: six
+  judges over three drafts, and one named it; the rest said peacock, crowned pigeon and harpy eagle. Ask first whether the giveaway lies in the
+  plane you see from above. If it stands up out of that plane (a crest, a dorsal sail, a cockscomb), choose another animal.
+- **A ring beside a face is a horn; a filled disc is a lobe that hears.** The mouse's open C read as a ram's horn until a second
+  ring and a web closed it. Then both judges were at 5.
+- **Whatever hangs beside a head must be thinner than the limbs and touch the cheek**, or it is a third pair of limbs (the musk
+  ox's first horns). Taper it from the boss to a point, and let only the tip leave the face.
+- **A comb must lie in the plane you see.** Barbs with `dir: "tangent"` stand up out of a flat body and vanish from above; `dir: [0, 0, 1]` on a
+  feeler that runs sideways gave the moth and the mosquito their feathers, and both judges read them first.
+- **The crystal can be the eye.** A fish drawn from the side has one eye and the body law wants two halves alike: a ring round the crystal is both.
+- **When both judges give the same other name, take it.** A caterpillar was drawn three times and never named first. The third draft
+  (ringed body, stub feet, two thick feelers) was called a velvet worm by both judges, so it was finished as one and named by two new ones.
+- **Small hooks are one bent wire, not two.** Two hooks on each of eighteen feet as separate limbs put Mass 2,000 vertices over the bar;
+  one wire bent into a fork, and a crease on every other fold, brought it under and read better.
+- **A coat of spines is a saw-toothed wire, and its `step` must be about half a spine.** With a long step the corners are smoothed away and a
+  hedgehog is a tortoise. Three rows (hem, middle, spine line) fill the back; a bare middle reads as a shell.
+- **Pick animals people already see from above.** Earwig, weevil, longhorn beetle and silverfish were each named by both judges on the first draft
+  (4 or 5 sure of 5). The kangaroo and the ostrich, which people know from the side, were named too, but at 2 or 3. Insects are the cheapest good creatures.
+- **A bird's species is in its proportions, so change those first.** The siskin was a swallow to both judges while its tail was forked, an owl to one while
+  its head was wide and blunt, and a finch to both once the tail was straight with a small notch, the head no wider than half the body and the bill a clear cone.
+  Judge a bird among other birds (`blind.py --only siskin,barnowl,starling`): alone, any bird passes as "a bird".
+- **Before you redraw an old sketch, look its name up in `author_spawn_matrix_roster.py`.** Locust and Lurker were already two swarm fauna, so the redrawn
+  sketches became DesertLocust and Trapdoor. `sync.py run` drops the old form and fits the new one by itself; change the name in `lab_export.py` and `curation.py` too.
+- **An insect limb is one thin closed outline out and back, joined to the body at BOTH ends** (`K.leg`), with one bent
+  wire for its two hooks. Left open at the root it is a loose hair.
+- **To give a face a long part in front, put the crystal half way along that part** and move the whole body back: the weevil's drill, the ostrich's
+  neck. The lead law then costs nothing.
+- **A shapeless animal can't be drawn here.** The body law wants two halves alike, and a mirrored blob is an inkblot: neither judge could name
+  an amoeba drawn as one flowing outline with a nucleus and its meals inside. Pick single cells with an outline of their own (paramecium, rotifer).
 - **A bristled Charge form goes over the mesh bar first.** `bare` every small loop (lamps, nose, lobes, toes, scales): barbs on them are never seen and cost up to 900 vertices.
 - **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
 - **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.
 - **A pike, a deer or a fish with matching fins is already two-fold from the side.** Look for the view of the real animal that mirrors by itself before changing the animal.
+- **Big jaws, pincers or ears in front: draw the animal first, then slide it back.** Write every point through one helper, `P = polar(r, a, z - S)`, and raise S
+  until the front is inside a quarter of the body's length. The camel spider (S 5) and the book scorpion (S 7.5) kept their proportions and passed at once;
+  shrinking the part that names the animal is the wrong fix. Prisms must still sit behind the crystal, so put them on the arm, not on the pincer.
+- **Loose threads near the front read as limbs.** The tadpole shrimp's three bent feelers were called crab limbs by both readers; thin, straight and few, they are feelers.
+- **Skin only the part that has the shape.** A web between the left and right halves of a swept part fills the notch: the diplocaulus's boomerang became a tent.
+  Web the front edge to a seam inside the same half (`K.web(horn, seam, 5)`) and leave the notch open.
+- **Few, large fins.** A guitarfish with four small pairs down its tail was read as a prawn. One broad pair by the disc, one small pair and a short tail fin: named by both.
+- **A sting needs a limb with no children.** For a tufted or feathered tail, put the long tail in `limbs` and hang a short `Tip` on its end for the sting (tarsier, archaeopteryx).
+- **Extinct animals work well.** The archaeopteryx, diplocaulus, opabinia, hallucigenia and marrella were all named by both readers on the first showing: each has one part no living animal has.
+- **Pick the relative whose mark shows from above.** A Hercules beetle's one long horn, seen from above, is a weevil's snout (both readers, sure of it).
+  The Japanese rhinoceros beetle's horn forks at the end: same body, new tip, named exactly by both. If the mark only shows from the side, change the species, not the drawing.
+- **Whiskers go forwards; feelers curl back.** A catfish whose long whiskers swept back past the fins was a lobster to one reader and a sea scorpion to the other.
+  Spread them ahead and to the sides, and run the face into the body as one outline: a cross bar behind the face reads as a carapace.
+- **No wire down the middle of a face.** The goose's head was a tangle because its outline started at the crystal and ran up the axis to the bill. Start two limbs at the
+  crystal's side instead, one forwards round the face and one back down the neck, and the bill is clean.
+- **Do not pinch the wingtip.** Feathers that all leave one point read as a hand or a vulture. Root them along the last quarter of the leading edge, wide from the start.
+- **Lay a standing part flat.** A stegosaur's plates seen from above are a line. Laid out to each side, as if pressed in a book, both readers named it at once, 5 out of 5.
+- **Side limbs near a tail's end take no sway of their own.** The tail already carries them; with the tail's sway as well, the four spikes swung through each other.
+- **A thing it carries can name it.** A round beetle is any beetle; a round beetle with a ball held in its hind legs is a dung beetle. Leave a gap, or the ball is its abdomen.
+- **A spar limb is a zigzag up close.** A folding arm drawn as `design="spar"` read as a curled horn; as two ribs with clean edges it was a jack-knife. Use spar for thorns and tails.
+- **Width names a bug.** A water scorpion with a wide shield and a wide leaf was a horseshoe crab; the same limbs on a body a quarter narrower were named at once.
+- **Turn a mouth to the side to show it.** The two mirrored halves can be an upper and a lower jaw. A gulper eel seen from above with its mouth shut was a tadpole; the same animal as two open jaws with the crystal between them was named at once.
+- **A split tail fin is a fluke.** Two leaves with a gap between them make any swimmer a whale or a modern fish. For one long fin, close both edges on the axis past the tail and rule rays across.
+- **Splayed fingers make a paddle a foot.** Two edges with a web between them, ending in one point, read as a flipper.
+- **A round body with fins is a turtle.** The cowfish drawn as an oval was one; square shoulders, straight sides that widen to the back and a long bare tail stalk made it a box.
+- **Tiles are two zigzags.** A row of closed six-sided rings needs a wire out to each and reads as scribble. Two zigzag limbs down the back, one the mirror of the other, close clean cells between them.
+- **Sharp things need thin wire.** At girth 1.4 a horn ends in a square strap; at 0.8, with its two edges meeting at one point, it ends in a point.
+- **Pick animals with one thing nothing else has.** Four wings, four shovels for a face, sleeves on a bell: a sea angel, a Microraptor and a slipper lobster were each named at 4 or 5 out of 5 on the first drawing. Choose the subject by asking what a stranger would count or point at.
+- **Go to the strangest member of a family you already have.** The game had a spider, a trilobite and a flying fish; the curved spiny orb weaver, the trident trilobite and the flying gurnard were still named to the species by both judges on the first test.
+- **A pinch makes a head.** A vampire squid's bell narrowed at the crystal, and the round part in front of the narrowing was read as a goldfish's head. Carry the outline past the crystal at full width: start the front limb's second point where the side limb's second point is. Fill small fins too, because an empty loop reads as a leg or a feeler.
+- **Hang every wing's sheet between two edges.** A back wing drawn as one closed loop was an empty snail shell to both readers of a lanternfly. Give it an inner edge limb with the same number of points and put a web between the two. A feathered streamer needs the same care at its root: taper it from nothing, or it starts as a square strip that belongs to nobody.
+- **A net wing needs a zigzag, not a sheet.** One vein that runs from edge to edge and back told both readers "snakefly"; the game's older lacewing, with plain sheets for wings, was "a moth" to the same two.
+- **What only reads from the side can't be drawn from above.** A sea pig (balloon legs under a body, horns over it) was a mite and then a bristle worm; a barreleye (eyes that look up) was a dragonfly nymph. Both were dropped. Before drawing, ask what the animal's shadow looks like from straight above.
+- **Start from animals known by their plan.** Spider crab (small body, huge limbs), ichneumon (a tail longer than the animal), flying frog (four webbed fans), giraffe weevil (a box on a long neck): four of four were named first by both judges on the first round. Each has one part out of all proportion, and that part lies flat when seen from above. Where the real animal has a long tail weapon, let it be the sting.
+- **A cloak is one sheet.** Two sheets with a gap down the middle are a pair of wings: a blanket octopus drawn so was a moth to both judges. A web between the two inner edges (`K.web("Inner0", "Inner1", 3)`) made it an octopus. Coiled free arms with cups on them did the rest. A sauropod stayed a lizard in two drawings (seen from above its columns splay out), and a batfish was a duck (horn for a beak, webbed fins for feet); both were dropped.
+- **Hair is separate strands that lie over.** A zigzag along a limb is thorns, whatever its length. Strands rooted one by one, each bent over toward the tip and overlapping the next, are hair (`fur()` in `yeticrab.py`). About 20 strands a limb is what the Mass form has room for.
+- **Spines need length to beat a shell.** An echidna with spines a third of its half-width was a softshell turtle; at two thirds, on a slimmer body, both judges had it.
+- **A pincer needs its gap.** Two lines that meet at the tip are a leaf. Draw each finger as a closed shape with daylight between them.
+- **Extinct animals with one strange part are a rich seam.** Arthropleura, Sharovipteryx, Bothriolepis: both judges named the species itself, first guess, on the first drawing. The strange part must sit where the fossil has it (the glider's wings on its hind limbs, with toes at the corner; the placoderm's jointed arms behind the box), because that place is what the judge reads.
+- **Long and plated costs strands.** Every plate brings a cross line, a limb and its mirror. Twelve plates fitted the Mass form where thirteen did not; draw the cross line with two points, not three, and count before adding a plate.
+- **Claws past the lead limit: put the heart at the nose.** A crab that holds its claws far forward breaks the lead law with the heart in the middle of its shell. Move `S` up so the heart sits at the tip of the face, root the face there, and hang the shell on the face.
+- **Eye spots are a disc in a ring, two to a wing.** That alone made a bird a sunbittern to both judges, with a thin neck and a dagger bill. Give the spots an `amp` of 0.5 and the wing's own hem as parent.
+- **`K.along` moves in steps, so never take a direction from two close points.** It gives the nearest ring of the limb: two points 0.02 apart can be the same one, the direction is zero, and the flag or hair you hang there has no size at all. The check passes, and the part is simply missing. Take the direction from 0.05 behind to 0.05 ahead.
+- **"Square to the limb" means in the plane the body lies in.** For a limb at angle `a`, with `u = (cos a, sin a)` and direction `d`, it is `(-dz*ux, -dz*uy, dx*ux + dy*uy)`. Flags and fringes made with x and z alone stood up out of the page and showed as dots from above. Look at the "ahead" picture: it should be one thin line.
+- **Something held in two hands moves with both.** A net between left and right limbs tore down the middle when the two sides swung in opposite phase. Give both sides the same phase and a sway along the body, and it stays whole.
+- **A corner needs three points close together.** An angel shark with a corner drawn as one point got round paddles and was a catfish to one judge; two or three points within a few units at the shoulder and at the tip gave straight edges and sharp corners, and both judges had it. The same change took a lace bug from "a beetle" to a lace bug.
+- **A very long bill carries the heart.** For a bill longer than the body, set `S` so the heart rides halfway along it, root one limb going forward and one going back, and hang the head on the one that goes back. The lead law then holds with room to spare.
+- **What sits on top or hangs below is turned into the plane.** The goblin shark's jaws drop out from under its snout, so they are drawn as two toothed bows thrown out sideways round the snout; the hornbill's casque stands on its bill, so it is drawn inside the bill's outline, narrower, with its two front points. Make the lower part wide enough to hold the upper one: a casque drawn wider than the bill read as two round eyes.
+- **A stripe is a filled strip, not a loop.** Single wide limbs laid across a body read as ribs or eggs. Draw each stripe as two thin limbs from the midline that meet at the side, with a `K.web` of three rows between them, and take the web off the body itself so that the stripes are the only filled thing on it (`thylacinus`). Long curved horns laid out beside an antelope's body read as a beetle's feelers: the saiga was dropped for it.
+- **What eleven first-try names had in common (2026-12-26).** Each animal was picked because one part is out of all proportion AND lies in the plane seen from above: a goblin shark's jaws, a pom-pom crab's anemones, a tripod fish's stilts, a harlequin beetle's arms. The part was drawn first, at full size, and the body was kept plain behind it. Pick the subject by that test before drawing; a saiga fails it, because its nose hangs down. No prism may sit ahead of the heart, so a great front limb carries none.
+- **A ribbon that kinks half way along a curve (2026-12-26).** A limb of `section=2` takes its flat side from `normal` (straight up unless you say so), and where the limb runs within about 18 degrees of that direction the kit swaps to another one, so the ribbon flips there. The Watusi's horn, which leaves the head sideways and ends pointing forward, had a break in the middle. Give such a limb a `normal` it never runs along: `normal=[1.0, 0.0, 0.0]` for a limb that stays in the picture's plane.
+- **Before you draw an animal, ask `twins.py` for its Latin name.** `python3 Tools/Build/fauna_kit/twins.py Acrocinus`
+  says who already draws it, whatever we called it; with no name it lists every species drawn twice. A search by our own
+  names let through a second harlequin beetle, horned orb weaver and frigatebird. All three were caught late.
+- **Fangs do not survive the view from above.** A sabre-toothed cat was a mole-rat, a rat and an Arsinoitherium to four
+  judges in two rounds: teeth laid forward are a rodent's teeth. Dropped. Choose the part that is wide from above.
+- **To part two look-alikes, change the outline, not the markings.** The second frigatebird became a swallow-tailed kite
+  and both judges still said frigatebird; as a magpie (short round wings, long wedge tail) both named it.
+- **Before you name a creature, ask git, not your memory.** `git ls-files Tools/Build/fauna_kit/specs/<name>.py`: a script that writes specs will write straight over a shipped one.
+- **Over the vertex limit in Charge alone (2026-12-26).** Charge puts sparks on every limb that is not in `bare`. A bird's wing feathers cost more there than the whole tail: put them in `SKIN`. The drongo went from 5353 to 4991 that way with nothing taken off.
+- **A paddle, club or lure at the end of a swaying wire keeps no sway of its own.** It already rides the wire's end; a second sway folds it up (the drongo's rackets went from a leaf to an arrowhead and back each beat).
+- **Only prisms count for the sting being last.** Wire may trail behind the sting (the jacana's toes, the drongo's rackets); a health prism there fails L5.
+- **Jaws or arms? It depends where they are hinged (2026-12-26).** The bobbit worm's jaws started from the side of its head and two judges saw a mantis shrimp's arms. Hinged at the very front, close to the axis, and curving back in until the tips nearly meet, the same jaws were named as jaws by two fresh judges.
+- **A winding horn is a real helix.** Drawn as a wave in one plane it was a snake; wound round a slanting line with `K.lifted(r + g*sin(w), a, z, g*cos(w))` and a fixed `normal`, it read as a kudu's at once, because the ribbon turns as it goes.
+- **Thin lines from the hem are legs, whatever you call them.** Wiwaxia's seven spines a side were legs to both judges.
+  Five flat blades with two edges and a web between them, narrow at the root, were blades. Give a spine, a fin or a
+  leaf its two edges.
+- **A thick club is a box, not a fat braid.** A `rib` with a wide girth crosses its own strands and reads as a petal.
+  `K.grown(..., design="shell", strands=4, section=2, ties=1, step=4.6)` gives four straight edges and a rung at every
+  step: the slate pencil urchin went from a flower to a name both judges were sure of.
+- **When the odd part covers the head, drop the animal (2026-12-26).** The shovel-tusked elephant's shovel is its sign, but it hides the trunk and the face, and what is left was a weevil or a warthog. An odd part works when the plain animal can still be read beside it.
+- **A curl drawn in the plane through the axis shows from the side and from three quarters (2026-12-26).** The flower hat jelly's 24 curls are each a spiral in (r, z) at one angle. From straight ahead they are spikes, but the ride camera is never straight ahead. Both judges named the species, not only "jellyfish".
+- **Never leave a body flat: `K.hoop` and `K.ridge`.** Judges called batch after batch "paper-thin from above and from ahead". Crossbars drawn straight across a body cost nearly as much as half rings drawn over it: `K.hoop(name, side_limb, a, z, fat)` arches from one side limb over the face to the other, its twin does the other face, and `K.ridge(name, hoops, z0, z1)` runs the line of the back over their tops. Four to eight hoops and a ridge cost 500 to 850 vertices in the Time form and leave the outline seen from above unchanged. `fat` 0.5 for a flat animal, 0.8 for a bird, 1.0 for a round one. Put `Hoop`, `Band` and `Ridge` in `bare`.
+- **`K.solid(SPEC)` does the same to a body that is already drawn.** Put it on the last line of the spec. It finds the two sides by the web that joins them (`K.web("Side0", "Side1")`), so give every body one. Over budget? `hoops=5`, then 4, then `line=False`. It leaves sheets such as `Leaf` and `Fluke` alone; leave an animal flat only when it is flat in life, as the lobster larva is.
+- **Hoops are `shell`, never limbs.** An attack whips the limbs of the busiest parent, so ribs added to a side once became the thing a creature hit with. `K.hoop`, `K.ridge` and `K.solid` mark theirs; mark your own wall parts `shell=True`. After reshaping an old body, compare its prefab part by part with the last commit: prisms, moving parts and renderers should not change.
+- **Give the odd limb the empty space.** A weta's feelers swept right round the outside, and nothing else out there, were read at once as feelers longer than the insect. Aardvark ears laid beside the claws were neither; moving the arms back by 12 units gave both.
+- **Nothing may cross a claw.** One feeler lying over a hermit crab's pincers turned them into paddles on sticks; a web between the two fingers does the same. Leave the gap empty.
+- **Texture goes over the back too.** Stones only along the edges of a caddis's tube were a frill. Chips grown from the hoops (`parent` = the hoop, `shell=True`) made it a case.
+- **A bird needs a head wider than its neck.** With eyes on the outside of a straight neck a kiwi was a loon; a round head with the eyes inside it is a kiwi.
+- **An open mouth is three hoops on the jaw.** The basking shark was named at once from its gape, though its flat outline is only a fish. Join it to a neck as wide as the hoops: over a narrow one it read as a diving helmet on a string.
+- **Feathers start at the shoulder.** Both judges marked down a gap between the body and the first wing feather. Put the first one at about 0.05 along the wing.
+- **Fur or armour, never both.** A pink fairy armadillo with bands and a fringe of hair was a mole to both judges; bands that each end in a square flap, with plate seams across them and no hair, was an armadillo to two new ones.
+- **A crest becomes legs when it has knobs on.** Mirrored plumes with flags at their tips made an oarfish a cuttlefish. Bare plumes swept back, a body a third longer and half as wide, and one paddle a side made it an oarfish.
+- **A round body (N of 4 and up) pays for every part N times.** Mass is the form that runs out first, because its strands are already at their thinnest: aim for a Time form under 4,400 vertices. Put every small repeated part (`Puff{k}_0`, `Fringe{k}_0`) in `bare`, or the Charge form gives each one sparks and doubles. Hang the thorns on the tail, not on the arms.
+- **For something round, spend the parts on the rim, not on long arms.** A blue button drawn as a small disc with eight long feathered arms was a crinoid and a baby jellyfish to the judges. The same parts as a broad disc with 36 short clubbed stalks were named first by both.
+- **A real pattern beats a real outline on a round body.** The moon jelly's four horseshoes and the sand dollar's petals and slots were named to the species by both judges on the first showing, once the middle was left clear: put the web round the pattern, never behind it.
+- **Many arms with side spines read as forked arms.** A crown-of-thorns starfish was a basket star twice, once with a solid middle; its thorns stand up off its back, and nothing seen face on can show that. Dropped.
+- **Check the vessels too before naming a creature.** A brittle star was drawn before anyone noticed that Brittle Star is a hull. `grep -rn '"<Name>"' Tools/Build/element_ability_table.py` lists the hulls.
+- **A fan is rays plus a scalloped edge.** Nine rays from one root and one short bowed limb from tip to tip reads as a sheet, and it costs far less than a web. If the Charge form is over its limit, put the edge in `bare`.
+- **Streamers are the surest signature.** A spoonwing, a moon moth and a standard-winged nightjar were each named at 4 or 5 on the first test. Take the sting's tail past the end of the streamers, or law L5 fails.
+- **Detail at the end of a streamer must hold still.** Bars, keels and spots add their own sway to their parent's, so they swing out of the flag they are drawn on. Give them an `amp` of about 0.5, and feathers about 1.8 where the wing has 7.
+- **An ornament that stands up cannot be laid flat.** The Bocydium's globes stand over its back in life. Laid beside its shoulders, one judge in two named it and the other saw a frog's feet or pollen.
+- **Two rails need rungs.** The Tully monster's trunk, drawn as one line a side, was read as two stalks (a sea slug, a violin beetle). Four short rungs from rail to rail made it one hose, and both judges named it at 4.
+- **A shape carried in front must be as wide where it leaves the body.** The Paddlefish's paddle on a thin neck was a sucker, then a bird's head. Start it at the body's own width.
+- **A fish known by its paired fins turns into a lizard.** Every fin here has a mirror twin, so the Coelacanth's fleshy fins read as four legs (platypus, leaf insect, lizard) three times over. Dropped. Pick fish known by a front end, a tail or an outline.
+- **Listen to the wrong name.** Both judges called the first Paddlefish a remora, so a real Remora was drawn next, and named by both.
+- **Keep a cross band short of the far edge.** A band that runs from a flap's front edge to its hem follows the front edge only, so it pokes out behind on the back stroke. End it three quarters of the way.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
@@ -504,6 +641,46 @@ named in at least one round):
   - **One closed body; a mouth is a wedge cut into its front.** An anglerfish drawn as two mirrored lobes that met
     only at the tail was a moth to both readers: the gap between the halves read as the gap between wings. One solid
     disc with a short wedge mouth, a few thick fangs, a ring for an eye and one plain lamp was an anglerfish to both.
+  - **When judges name the wrong animal, add the part only yours has.** Two long tail streamers with a sharp face
+    are a swallow, and with big eyes a goldfish. A blunt snout, four slanting gill slits and the notch near the tail
+    tip made the same body a thresher shark to both judges. Improving the parts it shares with the wrong animal
+    (a finer nose, a neater eye) only swapped one wrong name for another. A narrow neck at the heart also says "bird": for a
+    fish, let the first points of Side and Face leave the heart almost sideways so the two outlines join.
+  - **Soft leaves in pairs are flaps.** A leaf sheep, a slug under a fleece of leaves, was a sea scorpion, a Melibe and
+    twice a Kerygmachela to four judges, with ten separate leaves and with sixteen overlapping ones. Flat paired blades down
+    a long body are Cambrian swimming flaps to any reader. Dropped.
+  - **Curved horns ahead of a wide head are jaws.** A mammoth was an antlion or a stag beetle until the trunk came out thick
+    and filled between the tusks and past their tips; even then only one new judge of two named it.
+  - **Draw what the judges wrongly guessed.** A wrong first guess from two strangers names an animal the wire already draws well. Kerygmachela, the telescope goldfish and the tiger flatworm all began as wrong guesses about other bodies, and two fresh judges each named all three at the first showing.
+  - **Vertices are paid per limb, not per length.** Over budget, longer steps save almost nothing. Take limbs out (eleven flaps became eight), or list the second edge of a flap in SKIN to leave it bare in Charge. Webbing the flaps into one sheet is cheaper still, but the row of flaps is gone and so is the animal.
+  - **An animal whose name lives in its fins' softness does not survive the wire (2026-12-26).** A lungfish went through three rounds as a stonefly, a cockroach and a newt: four soft threads are legs. Spriggina, with an open crescent, a filled one and a feather body, was a trilobite each time bar one. Both dropped after three rounds. The stonefly the judges kept seeing was then drawn on purpose.
+  - **A gap down the middle of folded wings makes wing cases.** Web the wings to each other across the midline and the beetle goes away.
+  - **Use the second plane (2026-12-26).** `Q = polar(r, a + math.pi / 2, z - S)` beside the usual `P` puts legs, side fins and the body's width at right angles to the sail, crest or anvil. Every judge who complains that "above" and "ahead" show nothing is asking for this. Both views then show a different side of one animal, and Stethacanthus was named exactly by both judges at the first showing. Any animal whose famous part stands up on its back can be drawn this way. Beware the mirrored sail: two of four judges first saw Dimetrodon's pair as a gliding lizard's wings.
+  - **The second plane brings back dropped animals.** The hoopoe had been given up as unreadable because its crest stands up while its wings lie flat. With the crest in `Q`, two judges of two named it, and a Nyctosaurus with its forked crest as well. Before giving an animal up for good, ask which plane its famous part lives in. The coelacanth came back the same way, two of two.
+  - **A crest must start on the forehead.** Parasaurolophus's crest, rooted where the head meets the neck, was an axolotl's gills or a pair of flippers. Rooted two thirds of the way up the face, rising over the skull and lying close along the neck, both judges named it.
+  - **Three facts name an animal; one alone does not.** The John Dory got the surest answers so far (3 of 3, twice) from a deep round body, one ringed spot and long trailing threads, each drawn once and large. When a judge is unsure, add the second or third fact before adding detail to the first.
+  - **A crest feather is a leaf, not a line.** The cockatoo's crest was a fish's fin when webbed into one sheet and spider legs when drawn as single ribs. Two ribs that meet at a forward-curled tip, webbed only to each other, four of them from one spot on the brow, and both judges named the species.
+  - **A web in front of the face is a funnel.** Fill the fins and leave the face an open outline, and a cone of a snout belongs to the fish instead of shooting out of it.
+  - **Take the judges' wrong answer.** When two judges name the same other animal, that animal is already half drawn: the barnacle they called a sea cucumber became one, and was named the first time. **An empty loop is no head.** Close it with a web, in both planes.
+  - **Open the box.** Two halves with a gap between them say shell; one webbed oval says sac. And a leg that is a net curls over and carries its bristles on the inside only: bristles both ways are branches, and branches are a sea cucumber.
+  - **Give a gape room.** Teeth between two close lines are leaves on a hoop; move the inner lip well back, then draw half as many teeth twice as long.
+  - **Cut the teeth into the edge.** Small limbs stood along a rim are leaves to every judge; the same teeth as a zigzag in the rim's own line are a saw, and cost fewer vertices. **Seat a fin on the body.** A fin webbed to a base that runs along the body is a fin; one that only starts there is a loose feather.
+  - **A plate has a flat back edge.** The trilobite beetle's armour, drawn with both edges swept back, was six wings to a judge. With each plate squared off, a gap between, and the narrow abdomen webbed as one piece behind, two new judges named it. A swept edge says it flies; a square one says it does not.
+  - **Count the parts that make the name.** Twenty-four separate plumes, twelve a side, were read as exactly that by both judges, fully sure. When the animal is named for a number, spend the vertices on the number and take them from the detail on each part.
+  - **Half a disc makes a whole one.** A crest that is a half-circle in life becomes the full disc under the half-turn, and that is no loss: both judges named the cock-of-the-rock. **Let a judge correct the species.** The band inside the crest and the curled wing plumes were the Guianan bird's, not the Andean one's it was first labelled as.
+  - **A pair that is a pair already is free.** Antlers, oars, claws and wings stand left and right in life, so the half-turn costs them nothing: put them in the first plane and the legs in the second. The giant deer was named by both judges at the first showing, fully sure, and told apart from the moose by the reach of the antlers and the narrow muzzle.
+  - **Close the head.** An outline with teeth inside it and nothing between is a lamprey's sucker to every judge, whatever body follows it. Web a head across to its other half, and take the vertices from the teeth. A long even row of one repeated part (the remipede's forked oars) reads at once.
+  - **Bring the footprint along.** The pond skater carries the rings its feet press into water, and both judges named it at once, fully sure. If an animal is known by the mark it leaves, draw the mark.
+  - **A crest that makes ears becomes part of the head.** The cassowary's casque, drawn as a blade on each side, was a pair of ears to judge after judge. Seated low on the skull and webbed across to its other half it is one helmet; with a long bare neck behind it, both judges said cassowary. Four rounds: keep going while each round's complaint is a new one.
+  - **Hairs, not a skin.** The backswimmer's oars were first webbed, and a judge saw a cicada with wings. Nine separate hairs on a bare arm and both judges saw a rowing water bug. A web between two limbs always says wing or fin; use one only when that is what it is.
+  - **A tusk has to show which end it grows from.** The babirusa's first tusks touched snout and brow alike, and one judge saw a ram. Thick at the snout, thin to a point, with a gap before the brow and a flat nose disc behind the root, both judges named it, fully sure. A web between two long limbs is paid for along their whole length: give the tail its own limb, and the web covers only the fin.
+  - **Two borrowed parts name an animal that one would hide.** Skin wings alone are a bat; paddle-tipped ribbons alone are a bird. Yi has both, and two fresh judges of two named it at once. A crest that stands straight out reads as legs: lay it back along the neck.
+  - **Long arms streaming behind are always a squid.** A sea urchin's larva, drawn twice with eight straight arms on ladders, was a swallow, a blanket octopus, a vampire squid and a helmet jelly. Arms that the real animal holds in front of itself cannot be shown here, where nothing may lead the heart by much: choose another animal. Tomopteris, with paddles down a thin body, was named four times of four, fully sure.
+  - **A body may bend out of its plane at rest.** Venus's girdle drawn straight was a glider. With a long S-wave put into its points (sideways by a sine of the distance out, which the half-turn symmetry allows), it was a ribbon from every side and the first of these bodies to be shaped in all three directions. **Take off what the real animal does not have:** two short feelers and two threads behind made one judge see a mayfly.
+  - **A floating animal may lie across its own path.** The man o' war with its float pointing forward was a jellyfish. Turned crossways, as it really sits, with the crest leading and the threads streaming from the underside, both judges were fully sure.
+  - **Let the symmetry draw the animal.** Everything here is mirrored top to bottom, so look for animals that already are: the Hercules beetle's horn above and horn below, the viperfish's fangs up and down. Both were named to the species, by both judges, on the first drawing.
+  - **A mirrored crest turns into wings.** Tapejara's tall pointed sail, drawn twice by the symmetry, was a bat's second pair of wings to one judge of two. One smooth round edge, smaller than the wings and well forward of them, and both named the species.
+  - **An animal with one impossible part is the easiest of all.** Helicoprion's toothed spiral and Longisquama's row of bent paddles were named exactly, fully sure, by both judges on the first drawing. Look for the fossil that people argued about for a century.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -43,7 +44,7 @@ def globe(w, c, R, k, dom, berry):
                 w.plate(e + h * 17, np.cross(h, s), h, (13, 4.5, 31), W.BLUE if rng.random() < 0.02 else dom)
             if rng.random() < 0.42:
                 w.part = "berry"
-                w.plate(e + g * 8, g, s, (12, 12, 12), berry)
+                w.plate(e + g * 27, g, s, (12, 12, 12), berry)
             continue
         for q in (-1, 1):
             todo.append((e, W.unit(g + s * q * 0.66), s, n + 1))
@@ -106,6 +107,8 @@ def build(w):
     for k, d in enumerate(TREES):
         poplar(w, d, k)
     fallen(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaf=W.TEAMS[0], shoot=W.TEAMS[2], berry=W.TEAMS[2], trunk=W.TEAMS[1], bough=W.TEAMS[1], twig=W.TEAMS[1], root=W.TEAMS[1])
 
 
 D0 = TREES[2]
@@ -116,7 +119,7 @@ SHOTS = {
     "globe": {"pos": (D0 * 850 + O0 * 330).tolist(), "target": (D0 * 780 + O0 * 60).tolist(), "fov": 80},
     "up": {"pos": (D0 * 540 + O0 * 170).tolist(), "target": (D0 * 960).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Brambles", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 FLORA = [
     {"species": "FrostFlower", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 0.9},
     {"species": "GreatCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},

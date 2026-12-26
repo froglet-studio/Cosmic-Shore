@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Tick, Said the Ice Cell Config
+  m_EditorClassIdentifier:
+  CellName: Tick, Said the Ice
+  Description: Nobody touched it. It was sitting there in a glass, minding its own business, and it went tick. The core is in the ice. It has been in there since the tray was filled, and when the drink went in on top the outside of the ice wanted to be one size and the inside wanted to be another, and they have had words. There is a crack right through from corner to corner. You can get in by it. Everything in the middle is pointing at the core, all the air that was in the water, pushed there from six sides at once. Then ride a string of bubbles up to the lemon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 467d0ccd4e5bc3c4c18b3b65861bec4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf63312a955c996968b29dd5af93897b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 30558200
+    RestlessExitVolume: 30555000
+    FrenzyEnterVolume: 30605600
+    FrenzyExitVolume: 30596000

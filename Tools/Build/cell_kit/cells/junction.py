@@ -44,10 +44,13 @@ def here(n, t):
     return d, go, np.cross(d, go), r
 
 
+TIMBER, COACH, IRON = W.TEAMS                                    # one colour to a material, white rails, glass and steam
+
+
 def track(w):
     for n in range(4):
         r = LINES[n][1]
-        team = W.TEAMS[(n + 2) % 3]
+        team = IRON
         m = round(math.tau * r / 30)
         for i in range(m):
             d, go, x, _ = here(n, math.tau * i / m)
@@ -75,9 +78,9 @@ def track(w):
                 s0, s1 = 20 + 0.16 * (top - z0), 20 + 0.16 * (top - z1)
                 for s in (-1, 1):
                     p0, p1 = d * z0 + x * s * s0, d * z1 + x * s * s1
-                    w.plate((p0 + p1) / 2, x, p1 - p0, (11, 9, np.linalg.norm(p1 - p0) * 0.94), W.TEAMS[n % 3])
+                    w.plate((p0 + p1) / 2, x, p1 - p0, (11, 9, np.linalg.norm(p1 - p0) * 0.94), TIMBER)
                 if q:
-                    w.plate(d * z0, d, x, (9, 7, 2 * s0 - 14), W.TEAMS[n % 3])
+                    w.plate(d * z0, d, x, (9, 7, 2 * s0 - 14), TIMBER)
             if i % 5 == 0:
                 w.sow(d * (foot + 4) + x * 74, d, (W.BED, W.WATER)[i % 2])
             if i % 7 == 3:
@@ -128,7 +131,7 @@ def car(w, n, t, kind, team, trim):
             for i in range(6):
                 e = math.tau * (i + 0.5) / 6
                 o = d * math.cos(e) + go * math.sin(e)
-                w.plate(c + d * (R - 8) + go * f + x * s * 21 + o * R * 0.60, x, np.cross(x, o), (R * 0.72, 5, R * 0.66), W.BLUE if i % 3 else trim)
+                w.plate(c + d * (R - 8) + go * f + x * s * 21 + o * R * 0.60, x, np.cross(x, o), (R * 0.72, 5, R * 0.66), W.BLUE)
 
 
 def smoke(w, n, t, team):
@@ -156,11 +159,10 @@ TRAINS = [(0, 2.45, 6), (0, 5.55, 5), (1, 0.6, 7), (1, 3.8, 5), (2, 2.0, 7), (2,
 def trains(w):
     for k, (n, t, cars) in enumerate(TRAINS):
         r = LINES[n][1]
-        team, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
-        car(w, n, t, "engine", team, trim)
+        car(w, n, t, "engine", IRON, IRON)
         for q in range(cars):
-            car(w, n, t - (166 + 132 * q) / r, "car", team, trim)
-        smoke(w, n, t, trim)
+            car(w, n, t - (166 + 132 * q) / r, "car", COACH, COACH)
+        smoke(w, n, t, W.BLUE)
 
 
 def hall(w, h):
@@ -168,7 +170,7 @@ def hall(w, h):
     r = LINES[0][1]
     span, bays = 200, 9
     d0, go0, _x, _ = here(0, h)
-    team, trim = W.TEAMS[1 if h < 3 else 0], W.TEAMS[2]
+    team, trim = IRON, W.BLUE
     for q in range(bays + 1):
         t = h + (q - bays / 2) * 66 / r
         d, go, x, _ = here(0, t)
@@ -236,7 +238,7 @@ def ground(w):
             d = W.unit((u * math.cos(t) + v * math.sin(t)) * math.cos(off) + ax * math.sin(off))
             go = W.unit(np.cross(ax, d))
             x = np.cross(d, go)
-            w.plate(d * 445, d, x, (11, 5, 50), W.TEAMS[k % 3])
+            w.plate(d * 445, d, x, (11, 5, 50), TIMBER)
             if i % 2 == 0:
                 for s in (-1, 1):
                     w.plate(d * 452 + x * s * 16, d, go, (5, 5, 51), W.BLUE)
@@ -262,7 +264,7 @@ SHOTS = {
     "beside": by(3, 3.9, -90, 210, 100, -190, 50),
     "over": by(2, 2.0, -200, -260, 280, 0, 0, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Ladder", "membrane": "Rails", "cytoplasm": ("Ash", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

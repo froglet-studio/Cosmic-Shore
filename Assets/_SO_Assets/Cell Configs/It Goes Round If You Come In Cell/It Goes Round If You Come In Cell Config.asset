@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Round If You Come In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Round If You Come In
+  Description: It is not switched on. There is no switch. It was made by somebody who had some tiles left over, and he put them up in rings, and gave every tile a tilt, one way in this ring and the other way in the next. And he stepped back to see if they were straight. They turned. He stopped, and they stopped. He took a step forwards, and they turned the other way. He went and got his brother, and the brother stood in the door and said that they were not doing anything. He said, come here, then. He said, no, walk. They were in there until it got dark, two grown men, going backwards and forwards, and saying there it goes. Every tile is glued down. You can go in and out as fast as you like and they will all go round for you, and when you have gone they do not. The core goes round as well, but it always did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea92f612d37cdafd26b1269f5272123c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da243ee2759ee1631cbbf3d0e01865ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 72312200
+    RestlessExitVolume: 72309000
+    FrenzyEnterVolume: 72406600
+    FrenzyExitVolume: 72397000

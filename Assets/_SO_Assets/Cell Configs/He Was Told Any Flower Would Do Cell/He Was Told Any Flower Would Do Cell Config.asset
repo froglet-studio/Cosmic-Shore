@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Told Any Flower Would Do Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Told Any Flower Would Do
+  Description: She only said that it would be nice to have some flowers. He could have got some from the garden. But he went up past the last hut, and past the last tree, and past the sign, and along a ledge as wide as a book, and here he is, holding on with one hand. And it is not even a flower. It is some leaves in a woolly vest, so as not to catch cold, with the real flowers huddled up in the middle, and they are yellow and nobody has ever noticed them. There is a rope. It is a bit short. Fly in along one of the points, over the small round heads, round the core, and out over the drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29cc25d86280fc663d72fe967705c78b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3ed63103f1f2dad4e257c4cc0665940, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 48628200
+    RestlessExitVolume: 48625000
+    FrenzyEnterVolume: 48674600
+    FrenzyExitVolume: 48665000

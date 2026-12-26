@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Getting Out First Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Getting Out First
+  Description: A cave half way up a mountain, in January, with a hot spring in it. There are nine monkeys in the water, up to the neck, with folded towels on their heads. The core is the oldest. It is very nice in here. It has been very nice since Tuesday. The trouble is that it is eleven below outside, and somebody will have to get out first, and it is not going to be him. They have talked it over. They all agree that it is supper time, and that everybody has gone rather wrinkled. After you, they say. There is a tenth, on the edge, with one toe in. She came to tell them that something has happened, and that it is quite urgent. She will just get warm first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7e591a381132e22d2f25cd2cda5ec15c, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db0234c6ddd28417d5983a9e96db4e1b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 845c990d4108d8f49799b31a1f58d2cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 324927200
+    RestlessExitVolume: 324924000
+    FrenzyEnterVolume: 324986600
+    FrenzyExitVolume: 324977000

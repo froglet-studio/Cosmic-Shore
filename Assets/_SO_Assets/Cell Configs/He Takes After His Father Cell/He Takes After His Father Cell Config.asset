@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Takes After His Father Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Takes After His Father
+  Description: There were five, to begin with. And then there was just the one, and she did think that was sad, but he was such a good eater. And he has come on. He came on ever so quickly. She has had to stop sitting on him, and stand on him. And his feet are over one side, and his bottom is over the other side, and there was a nest, there is still a bit of it round the middle, like a belt. And he says MORE. He can say it with his mouth full. And he does not look like her. She did say that to her sister. And her sister said, no. And she said, he takes after his father. And there was a long sort of a pause. And his father says it too, he has been stood on a post since April and he does not know what is going on at all. And then it says MORE, and she has gone, she has gone for another caterpillar. Fly in over the rim, round the light, into the mouth and out again quickly. He did say thank you, once. She thinks that is what it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 506ab1b3bd6fd3d74e92bdbf6ea2a2e5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4d887c5f527ed1b29db9b8ef3b51db3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b0c847ca117e5b47474986dff7ebb36d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 12915200
+    RestlessExitVolume: 12912000
+    FrenzyEnterVolume: 12962600
+    FrenzyExitVolume: 12953000

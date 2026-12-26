@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of These Is a Birthday Card Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of These Is a Birthday Card
+  Description: There is a railway under the city with nobody on it. There is no driver, and no seats, and it does not stop for people, because it has not been told about people. It has got letters. They come down the slides in bags from the street, and go off along the tunnel in little red trucks, as fast as a horse, all night, and then up in a lift, and somebody puts them in a hole with your road on it. Most of it is about money. One is from a man to his brother, and he has been writing it since March. And one of them is a birthday card with a badge in it that says six. They all know which one it is. You can feel the badge. The core is the parcel that somebody did up with too much string. It does not know what it is. It has been told not to look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bc0490df1a675d6e8faddd69e3f12af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c2e16a284e900493bdc21747d309607e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 324450200
+    RestlessExitVolume: 324447000
+    FrenzyEnterVolume: 324502600
+    FrenzyExitVolume: 324493000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Then It Goes Back in the River Cell Config
+  m_EditorClassIdentifier:
+  CellName: Then It Goes Back in the River
+  Description: They cut the river up in March. They keep it in a shed all summer with a blanket on. Then in November they build a hotel out of it, with a front door, and a chapel, and a bar, and the glasses are ice too, so there is no washing up. The beds are ice. You get a deerskin and a bag, and they tell you to take everything off except for your hat. It is minus five in the room and it is minus thirty in the car park, so you see that it is quite cosy. You lie there and you look at your breath. And nobody makes any noise at all, because the walls drink it. The core is a drop of water. It has been a wardrobe, and a swan, and a stair, and last year it was somebody's bed. In April it all falls down, and it gets into the river, and it goes to see its friends, and it has so much to tell them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3b10f49803fe84aedd5961899912c4c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f8a576956e79e5b43c077f4184387f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 262555200
+    RestlessExitVolume: 262552000
+    FrenzyEnterVolume: 262614600
+    FrenzyExitVolume: 262605000

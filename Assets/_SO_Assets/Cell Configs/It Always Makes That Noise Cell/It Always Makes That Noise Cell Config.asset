@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Always Makes That Noise Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Always Makes That Noise
+  Description: It is only the knee. It is fine. It has made that noise since 1994. This is the inside of the slippery stuff on the end of the bone, and it is nearly all water, and it is slipperier than ice. The water would like to leave. The bottle brushes will not let it. Every one of them is pushing all the others away with every hair it has got, and they are all on strings, and there is no room, and that is what you are standing on. Fly in between them. When you stand up they get squashed. When you sit down they all have a big drink. The builders live two to a room, and nothing is ever delivered, and they have not seen anybody for years. Up the stairs, then. Oof. There it goes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1808eba8a275f707f78389781b44e315, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dac252c8f091dab3d7242152135ccf3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3cc5b45db8ad2d787e7811b4c6864c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 40165200
+    RestlessExitVolume: 40162000
+    FrenzyEnterVolume: 40212600
+    FrenzyExitVolume: 40203000

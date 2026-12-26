@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Still Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Still Wet
+  Description: Nine painted pots as tall as towers turn on their wheels, banded with keys, waves, leaves and staring eyes. Every one is open at the top. Dive in at the lip, circle the dark inside, and come out of the one that broke.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e2dd8870d0715cc69c7266269481e84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 460bebe0707715af9e0501d034338be2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15300
+    RestlessExit: 15100
+    FrenzyEnter: 27900
+    FrenzyExit: 27300
+    RestlessEnterVolume: 27816200
+    RestlessExitVolume: 27813000
+    FrenzyEnterVolume: 27866600
+    FrenzyExitVolume: 27857000

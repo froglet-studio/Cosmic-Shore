@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Long in the Tooth Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a2c98448903152444c6a6c5518ce29a4, type: 2}
+  - {fileID: 11400000, guid: 6a5f4c1dc8c55568214d8ee3dde3293e, type: 2}
+  - {fileID: 11400000, guid: 7a41f57d022852424cac47fc7be759bd, type: 2}
+  - {fileID: 11400000, guid: 2bf7ba08bf9f26bf9a3a646ce6132d1e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c1a55558b923269039e156dcd74a3f78, type: 2}
+  - {fileID: 11400000, guid: a9a6831118a2f5d4dfff010f49d7f10c, type: 2}
+  - {fileID: 11400000, guid: eb7d3c351c54e34f929c69e58a398b19, type: 2}
+  - {fileID: 11400000, guid: b1d5cef45d8ab04af9b2988115dba00f, type: 2}

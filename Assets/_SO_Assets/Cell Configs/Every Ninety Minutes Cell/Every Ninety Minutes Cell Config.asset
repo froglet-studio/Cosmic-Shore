@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Ninety Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Ninety Minutes
+  Description: The room underneath a famous geyser. It says up there on a board that he goes off every ninety minutes. The core is the geyser. He has two minutes. He has never once been late, and he has never once got used to it. There are four hundred people up there today, with cameras, sitting on benches. He can hear them unwrapping sandwiches. He has gone over it all in his head. It is up, and then it is more up, and then it is down. He says that he does not think that he can do it today. The little spring next door says that he always says that. She only does a bubble. Nobody has ever come to watch her do it. She says take a deep breath, and look at somebody at the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a181df24db8487c49acbffb55690dfa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55bbfaa86f33ffb9519ac604b0374fb2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 311377200
+    RestlessExitVolume: 311374000
+    FrenzyEnterVolume: 311474600
+    FrenzyExitVolume: 311465000

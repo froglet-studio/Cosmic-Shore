@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes a Week to Start Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes a Week to Start
+  Description: Five refineries stand lit up for the night shift, with stairs winding up tall columns, round tanks on legs, and a flame at the top of every stack. Follow a pipe from the furnace to the column, go up round the stairs past each landing, and come down between the tanks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f9288fe419d37710e17f046a0f2eedb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d74266bcd1c6a2deaf3f3c833f28ebfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 25616200
+    RestlessExitVolume: 25613000
+    FrenzyEnterVolume: 25666600
+    FrenzyExitVolume: 25657000

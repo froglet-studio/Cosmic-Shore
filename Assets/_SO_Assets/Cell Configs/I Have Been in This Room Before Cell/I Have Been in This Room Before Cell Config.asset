@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Have Been in This Room Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Have Been in This Room Before
+  Description: This is a cube with one more direction than cubes usually have. It has eight rooms and every one of them is a perfect cube, though they had to be bent to fit here. The core is in one, six stand round it, and the eighth is everything outside. Go through any four doors in a line and you are back where you began. Every room has the same table, the same chair and the same lamp. Only one of them has a man under the table, and he is not coming out until somebody tells him which way is up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ef513dedf0a782b167cf094b39b93ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bca9862908b4354bfed2f0921285091, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 55434200
+    RestlessExitVolume: 55431000
+    FrenzyEnterVolume: 55481600
+    FrenzyExitVolume: 55472000

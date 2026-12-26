@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Only Get as Far as the G Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Only Get as Far as the G
+  Description: It says on the packet that they last a minute. That is not long to write your name. The core is what you are writing round, and the line stays where you put it for just as long as nobody blinks. Follow it. It goes up, and over, and round the back, and it is thick in the corners where the hand had to stop and think, and thin on the straight bits where it did not. There is one crossing that you can fly through. The stars that come off it are cold by the time they get to you. Mittens on, it says on the packet. A long arm, it says. At the end there is a glove, and a bit of wire, and a red hot dot that everybody will want to touch, and there is a bucket for that. Start again with a new one, off the old one. Bigger letters. You only get as far as the G.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 698bc6421695dc7bf6430429d75fedf1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cb0dd720722418e32c1f83cda5d139b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 15304200
+    RestlessExitVolume: 15301000
+    FrenzyEnterVolume: 15352600
+    FrenzyExitVolume: 15343000

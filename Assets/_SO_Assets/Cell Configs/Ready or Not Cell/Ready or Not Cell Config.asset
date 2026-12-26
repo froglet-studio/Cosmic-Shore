@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Ready or Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: Ready or Not
+  Description: Somebody is standing with their face against the biggest tree on the core, counting to a hundred and not cheating very much. Everybody else has hidden. One is behind a lamp post. One is behind a curtain with both feet showing, and one has got into a barrel and put the lid on top of their own head. One is lying behind a very small bush. One has simply put both hands over their eyes. Fly round and find all nine of them before the counting stops.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c046426700a600d7f8c2566b6865f1a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d457c6977977c660829579f9f0875eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 14570200
+    RestlessExitVolume: 14567000
+    FrenzyEnterVolume: 14617600
+    FrenzyExitVolume: 14608000

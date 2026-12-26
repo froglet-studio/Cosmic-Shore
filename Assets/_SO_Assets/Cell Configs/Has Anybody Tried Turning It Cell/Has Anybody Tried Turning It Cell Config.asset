@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anybody Tried Turning It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anybody Tried Turning It
+  Description: The cave with the sword in the stone. Whoever pulls it out will be king, and there has been a queue since the spring before last. The core is the stone. He would like it known that he is not holding on. He has said so to every one of them. He has offered to show them his hands. There is a very large knight on it now, with both feet off the ground. The next one has brought butter. The one after that has brought his mother, who has written to somebody about it. At the back there is a boy with a broom, who only came in to sweep up. He has been looking at the sword for some time with his head on one side. It has got a thread on it, he says. Like a jar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c1cf84cf2ea226c03c10b65093c822d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46e04e7b9674174fa780489fe65cf8cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 312910200
+    RestlessExitVolume: 312907000
+    FrenzyEnterVolume: 312970600
+    FrenzyExitVolume: 312961000

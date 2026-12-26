@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Out
+  Description: It was in. Everybody saw that it was in. Then it went up here, and a racket went up to fetch it, and a shoe went up to fetch the racket, and the other racket went up because by then it was a matter of principle. Fly down between two feathers, round the core, and out through the torn side of the cork. It was in by a long way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 104c00abecec2937ede4fc4221820c54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d64bdc1f0162bc58233226ad982da86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 56946200
+    RestlessExitVolume: 56943000
+    FrenzyEnterVolume: 56992600
+    FrenzyExitVolume: 56983000

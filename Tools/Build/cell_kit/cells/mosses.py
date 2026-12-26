@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -106,6 +107,8 @@ def build(w):
             a = i * math.tau / 5 + k
             pts = [T.ground(d, T.round_about(d, a + 0.45 * math.sin(3 * t + i)), 30 + 135 * t, 3) for t in np.linspace(0, 1, 9)]
             w.rod(pts, 5.5, 4, 23, W.TEAMS[(k + i) % 3], normal=W.unit, taper=lambda t: 1.2 - 0.6 * t)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, leaf=W.TEAMS[0], urn=W.TEAMS[2], stem=W.TEAMS[1], wire=W.TEAMS[1], tooth=W.TEAMS[1], thread=W.TEAMS[1])
 
 
 D0 = SHOOTS[4]
@@ -117,7 +120,7 @@ SHOTS = {
     "stalks": {"pos": (W.unit(D0 + S0 * 0.5) * 760).tolist(), "target": (W.unit(D0 - S0 * 0.6) * 700).tolist(), "fov": 90},
     "floor": {"pos": (W.unit(D0 + S0 * 0.38) * 530).tolist(), "target": (D0 * 640).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Spore", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Toadstools", "cytoplasm": ("Sprig", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "PixieCup", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.2},
     {"species": "ReindeerLichen", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},

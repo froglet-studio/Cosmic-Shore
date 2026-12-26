@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Any Breath at All Cell Config
+  m_EditorClassIdentifier:
+  CellName: Any Breath at All
+  Description: Nine sets of wind chimes hang from the sky on long cords, all leaning with one great wind. Go down between the tubes from the longest to the shortest, round the striker, and out past the sail. Rings of sound spread from the ones that have just been struck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0199ce455e7fe77482f599586b462dfe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6806916de6371f995ddb04b073a364b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 20360200
+    RestlessExitVolume: 20357000
+    FrenzyEnterVolume: 20410600
+    FrenzyExitVolume: 20401000

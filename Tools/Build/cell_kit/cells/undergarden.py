@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -200,6 +201,8 @@ def build(w):
             w.sow(p, -d, W.LEDGE)
     crust(w)
     pebbles(w)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, clod=W.BLUE, carrot=W.TEAMS[2], pod=W.TEAMS[2], beet=W.TEAMS[1], stone=W.TEAMS[1], peg=W.TEAMS[1], ginger=W.TEAMS[0], coat=W.TEAMS[0], top=W.TEAMS[0], clove=W.TEAMS[0], hair=W.TEAMS[0])
 
 
 def spot(k, r, a, off):
@@ -212,7 +215,7 @@ SHOTS = {
     "onion": {"pos": spot(1, 820, 1.7 + 0.8, 330), "target": spot(1, 890, 0, 0), "fov": 86},
     "ginger": {"pos": spot(5, 700, 0.8, 300), "target": spot(5, 900, 0, 0), "fov": 90},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Fronds", "cytoplasm": ("Acorn", "layers"), "sky": "Upwelling"}
 FLORA = [
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Morel", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.7},

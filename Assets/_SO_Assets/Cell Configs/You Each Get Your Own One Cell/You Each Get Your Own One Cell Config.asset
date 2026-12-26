@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Each Get Your Own One Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Each Get Your Own One
+  Description: It is one drop, on its way down, and the sun is behind you. The light goes in at the top of it and bends. It goes across and hits the back, and it doesn't all get out, so some of it comes back again, and it bends once more when it leaves. The red has bent a bit less than the blue has. So there is only one colour in it that is pointing at you. The drop underneath has got the next one. By the time that you have thought about it they have both fallen past, and there are two more doing it instead. The person next to you is looking at different drops. It is not the same rainbow. It moves when you move, and that is why you never do get to the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 175b0e5a9065e8d12af15544a268fb70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b474acf1ef392f1b2a2134da0deb86a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 49827200
+    RestlessExitVolume: 49824000
+    FrenzyEnterVolume: 49874600
+    FrenzyExitVolume: 49865000

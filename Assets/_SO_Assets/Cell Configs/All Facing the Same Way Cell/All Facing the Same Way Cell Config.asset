@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All Facing the Same Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: All Facing the Same Way
+  Description: A man went for a walk by a lake and saw some of these, and said that there were ten thousand, and got a poem out of it. His sister was there too, and she said that they looked tired and had been laying their heads on the stones. She was the one who had been looking. Fly in past the frill, down the trumpet, round the core, and out again between the six white petals behind, where it is only a flower and nobody is reciting anything. The rest of them are not looking at you. They are looking at the light.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 670c6e13192ebefbcf5953f77aca1a1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f60a6a01ed3a8c6ca12985383575da7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 80364200
+    RestlessExitVolume: 80361000
+    FrenzyEnterVolume: 80411600
+    FrenzyExitVolume: 80402000

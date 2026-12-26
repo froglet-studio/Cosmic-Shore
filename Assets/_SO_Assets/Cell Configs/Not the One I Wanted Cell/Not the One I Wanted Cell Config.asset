@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not the One I Wanted Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not the One I Wanted
+  Description: Six gumball machines as tall as towers stand round the world, each a glass globe full of balls on a painted base. Under each globe the balls come down a spiral slide you can see and fly into, roll out through the flap, and go off across the floor. Go in at the top, where the lid is off, and follow one all the way round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bfb9cc7daf66a99da8268fc60ae2df1c, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19b837fedfe1c9f2b94fd55869508c76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b70e9efbaa871cad734ddab75da26386, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 14821200
+    RestlessExitVolume: 14818000
+    FrenzyEnterVolume: 14869600
+    FrenzyExitVolume: 14860000

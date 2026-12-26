@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Other Half Is Yours Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Other Half Is Yours
+  Description: From the outside it looks like something that has been asleep behind a sofa. It is small and brown and it needs a shave. You would not think there was anything in there at all, and then somebody cuts it across and there is a stained glass window. It has been like that the whole time, in the dark, on the inside, and never said. Somebody has cut this one and pushed half of it across the table to you, and there is the spoon. Fly at the green, in between the rays and over the ring of seeds, round the core, and out through the fur.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f93b2574f29ad7abe73b8d3c26691879, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db5e36fcbe767184c3e3069b3bd94cbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 39135200
+    RestlessExitVolume: 39132000
+    FrenzyEnterVolume: 39181600
+    FrenzyExitVolume: 39172000

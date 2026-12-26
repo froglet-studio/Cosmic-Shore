@@ -9,6 +9,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -73,7 +74,7 @@ def crown(w, d, dom, at, strands, rng):
         w.part = "leaf"
         for m, (q, go) in enumerate(T.ends(g)):
             for z in (-1, 0, 1):
-                T.leaf(w, q + go * (6 + 4 * abs(z)), go + np.cross(d, go) * z * 1.2, W.unit(d + go * 0.2), 38 - 5 * abs(z), 25, dom, thick=2.2)
+                T.leaf(w, q + go * (14 - 10 * abs(z)) + np.cross(d, go) * z * 9, go + np.cross(d, go) * z * 1.9, W.unit(d + go * 0.2), 40 - 4 * abs(z), 21, dom, thick=2.2)
             if m % 5 == 1:                             # roots still on their way down
                 w.part = "hanging"
                 L = rng.uniform(110, 260)
@@ -147,6 +148,8 @@ def build(w):
     pairs = [(i, j) for i in range(6) for j in range(i) if abs(np.dot(AXES[i], AXES[j])) < 0.1]
     for k, (i, j) in enumerate(pairs):
         bridge(w, AXES[i], AXES[j], W.TEAMS[k % 3], k)
+    # by what a thing is, not by which tree it belongs to: the net, the roads its roots make, and the leaves
+    detail.paint(w, net=W.TEAMS[1], bough=W.TEAMS[1], root=W.TEAMS[2], bridge=W.TEAMS[2], leaf=W.TEAMS[0], hanging=W.TEAMS[2])
 
 
 SHOTS = {
@@ -155,7 +158,7 @@ SHOTS = {
     "hollow": {"pos": [500, 14, 10], "target": [1000, 20, 0], "fov": 92},
     "bridge": {"pos": [250, 700, 90], "target": [660, 330, -20], "fov": 82},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "GhostBells", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.2},
     {"species": "Fiddlehead", "element": "Time", "count": 24, "cap": 34, "sites": W.BED, "scale": 1.5},

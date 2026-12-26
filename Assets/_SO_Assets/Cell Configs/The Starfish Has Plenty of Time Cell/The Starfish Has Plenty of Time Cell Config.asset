@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Starfish Has Plenty of Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Starfish Has Plenty of Time
+  Description: Under the ice, at the bottom of the world, there is a cold that is heavier than water. It drips out of the roof and it sinks, and whatever it touches on the way freezes round it, so it comes down inside a long pipe of ice that it is making for itself as it goes. A finger, they call it. Eleven of them hang from the roof here, and some have got to the bottom. Where one gets to the bottom it does not stop. It runs along the floor, and the floor goes white behind it. There are starfish. They have been told, and they are leaving, as fast as a starfish can. Fly up between the fingers, and up the inside of a big one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0acfc1716b3fe54bdc53b5d9e6846ae2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: affe2eb964d7f4b8e51de4b463aff6cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 44630200
+    RestlessExitVolume: 44627000
+    FrenzyEnterVolume: 44677600
+    FrenzyExitVolume: 44668000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nobody Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nobody Here
+  Description: A bittern has stripes like reeds, and when it hears anybody coming it stands up very straight, points its bill at the sky and becomes one. If the wind moves the reeds, it sways with them. It can see you perfectly well, under its own chin. It is standing next to the core, on its nest, where there are no reeds. Say nothing. Fly round behind the stems.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f620b74657fcb5d0ea3018cf4ead4af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf115a329cd84507b2e29d86cbd05f4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 28052200
+    RestlessExitVolume: 28049000
+    FrenzyEnterVolume: 28104600
+    FrenzyExitVolume: 28095000

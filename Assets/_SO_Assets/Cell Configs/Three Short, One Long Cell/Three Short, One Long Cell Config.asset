@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Short, One Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Short, One Long
+  Description: Down in the grass somebody is waiting for exactly this. Not two short, and not three short and nothing, which is a different sort of beetle altogether, and hungry. The lamp is made of petals round a pipe. The pipe lets in a breath of air, the petals light up, the air is gone and they go out. No heat comes off it. Nobody has ever made a lamp that good. Fly up a pipe to where it splits, come out through a lit flower, and see if you can count how many are on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dca4e34c4d0e076ffe1809e797d54467, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38fdedc41583cb3308403554c8fe8b54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 33581200
+    RestlessExitVolume: 33578000
+    FrenzyEnterVolume: 33628600
+    FrenzyExitVolume: 33619000

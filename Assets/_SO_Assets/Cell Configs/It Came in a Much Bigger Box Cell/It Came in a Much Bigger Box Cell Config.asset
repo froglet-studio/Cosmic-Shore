@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came in a Much Bigger Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came in a Much Bigger Box
+  Description: Inside the box there was another box. Inside that there was a lot of brown paper, and a thing full of air, and a note about returns, and right in the middle was the core, and it is a spoon. But look at the side of it, where it has been torn. It is flat, then it is waves, then it is flat again, and it hardly weighs anything, and you can stand on it. Fly along inside the waves. Each of them is a tunnel, and they all go the whole way through and come out at the other side, and it is mostly air that is holding everything up. The tape has come half off, and it has brought some of the box with it. The cat has already moved into the big one. The cat does not want the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8190bb957c4ddcffb3ba534377d7fcca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba5525b5e41d329d7b30d576c0513dcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 46111200
+    RestlessExitVolume: 46108000
+    FrenzyEnterVolume: 46159600
+    FrenzyExitVolume: 46150000

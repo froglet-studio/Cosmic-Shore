@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now Shut Your Eyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now Shut Your Eyes
+  Description: Stand on one leg. Go on, nobody is looking. Something at the back of your head has just gone to a great deal of trouble. The core is at the bottom of a tree, and the tree is as flat as a leaf in a book, and behind it there is another, and in front of it there is another. Fly along the wires. They go straight through all of the trees, one after the other, and each one tells every tree the same small thing. The left ankle is going. It is all right. It is going the other way now. A vine has climbed up one of the trunks, and it hardly ever says anything, and when it does, it is because you got it wrong. That is how you learned to ride a bicycle. You are still on one leg, are you not. Good. Now shut your eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 485268e257dd2aa664d6c745e90b7dbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7162fc9dbebbd6d5dd6c62b5a9d6d3ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 10818200
+    RestlessExitVolume: 10815000
+    FrenzyEnterVolume: 10866600
+    FrenzyExitVolume: 10857000

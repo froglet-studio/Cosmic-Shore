@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Seven Million Million Cell Config
+  m_EditorClassIdentifier:
+  CellName: Seven Million Million
+  Description: It had been sitting in the grass for a month, going from white to brown and minding its own business, and people thought that it was a football, and one sheep thought that it was another sheep. It had seven million million children in there. They were getting restless. All it wanted was for somebody to tread on it. This morning somebody did. It was the best moment of its life and it lasted about four seconds, and this is one of them. Fly in through the split, round the core in the brown dark, and go up with the smoke.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab53b1483567279f3b3dcfb68c3b5aed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b90926d7a5503e35c3bdf535411a5084, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 88671200
+    RestlessExitVolume: 88668000
+    FrenzyEnterVolume: 88717600
+    FrenzyExitVolume: 88708000

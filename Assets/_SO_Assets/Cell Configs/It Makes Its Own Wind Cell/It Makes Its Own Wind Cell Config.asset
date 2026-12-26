@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Makes Its Own Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Makes Its Own Wind
+  Description: When a big fire is burning and the wind comes at it a little crooked, the whole thing can start to turn. The air rushes in at the bottom, and as it is pulled to the middle it has to go faster, the way a skater does with their arms in, and it takes the flames up with it in a rope as tall as a hill. Here it has gathered right round the core. It is hollow. You can fly in between the flames at the bottom and be carried up the middle. It only lasts a few minutes. Everybody has been told where to stand and one person has brought a marshmallow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6631aee3afa0efd792d4f49912b7da5e, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bafe25f843938956fcbf2672e774ddfa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b9dcdaafd3347cda1d519c41f997fb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 27631200
+    RestlessExitVolume: 27628000
+    FrenzyEnterVolume: 27677600
+    FrenzyExitVolume: 27668000

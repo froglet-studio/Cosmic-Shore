@@ -107,7 +107,7 @@ SHOTS = {
     "falling": {"pos": (D0 * 700 + Y0 * 330).tolist(), "target": (D0 * 640 + Y0 * 800).tolist(), "fov": 94},
     "floor": {"pos": (D0 * 640 - Y0 * 420).tolist(), "target": (D0 * 430 - Y0 * 60).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Petal", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Brambles", "cytoplasm": ("Petal", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Ginkgo", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Ginkgo", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

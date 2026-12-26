@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import detail
 import world as W
 
 KEY = "opera"
@@ -261,6 +262,8 @@ def build(w):
         for k in range(16):
             d = at(s * (1.12 + 0.16 * (k % 2)), math.tau * k / 16)
             w.sow(d * (WALL - 6), -d, W.WATER)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, box=W.TEAMS[2], curtain=W.TEAMS[1], seat=W.TEAMS[0], chandelier=W.TEAMS[0], scenery=W.TEAMS[0])
 
 
 def eye(at, to, up=None, fov=84):
@@ -276,7 +279,7 @@ SHOTS = {
     "boxes": eye(_d * 830 - _a * 260, _d * 1040 + _a * 190, _u, 88),
     "scenery": eye(_m - W.unit(np.cross(AXIS, _m)) * 330 + W.unit(_m) * 40, _m, AXIS, 88),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Tracery", "nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Leadlight"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 6, "cap": 8, "sites": W.CLIMB, "scale": 1.4},
     {"species": "CaveFlower", "element": "Charge", "count": 6, "cap": 8, "sites": W.LEDGE, "scale": 1.5},
@@ -285,5 +288,5 @@ FLORA = [
     {"species": "MossBeard", "element": "Charge", "count": 6, "cap": 8, "sites": W.WATER, "scale": 1.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Flittermouse", "Time"), ("Flittermouse", "Space"), ("Firefly", "Charge"), ("Firefly", "Mass"), ("Beetle", "Mass"), ("Harvestman", "Space"))]
+    ("Flittermouse", "Time"), ("Flittermouse", "Space"), ("Firefly", "Charge"), ("Silkmoth", "Mass"), ("Beetle", "Mass"), ("Harvestman", "Space"))]
 HIVES = []

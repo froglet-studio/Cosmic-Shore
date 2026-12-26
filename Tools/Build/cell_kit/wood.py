@@ -213,3 +213,14 @@ def sheet(w, f, us, vs, dom, skip=None, thick=5.0, fill=0.93):
                 continue
             h1 = W.unit(h)
             w.plate((a + b + c + d) / 4, W.unit(n), h, (np.linalg.norm(g - h1 * (g @ h1)) * fill, thick, np.linalg.norm(h) * 0.95), dom(i, j) if callable(dom) else dom)
+
+
+def turned(w, c, up, prof, n, m, dom, skip=None, thick=5.0, k=0.0, flute=None, fill=0.93):
+    """A hollow turned body (a gourd, a pod, a ball): `prof(v)` gives (radius, height along `up`) from one end to the
+    other, `flute(a)` scales the radius round it, `skip(i, j)` cuts a door. n staves round, m rows along."""
+    x, y = W.tangent_pair(up)
+
+    def f(a, v):
+        r, h = prof(v)
+        return c + (x * math.cos(a + k) + y * math.sin(a + k)) * r * (flute(a) if flute else 1.0) + up * h
+    sheet(w, f, [math.tau * i / n for i in range(n + 1)], np.linspace(0, 1, m + 1), dom, skip=skip, thick=thick, fill=fill)

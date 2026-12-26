@@ -23,6 +23,7 @@ import hashlib
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -162,12 +163,32 @@ def same(path, want):
             ((a["parent"] == b["parent"]) | (np.abs(reach(a) - reach(b)) < 1e-3)).all())
 
 
+def taken(name):
+    """True when a plant of this name is already in the game and another tool or a person made it."""
+    meta = os.path.join(alpine.PREFABS, f"{name}Flora.prefab.meta")
+    if not os.path.exists(meta):
+        return False
+    with open(meta, encoding="utf-8") as fh:
+        return f"guid: {guid(name + 'Flora.prefab')}" not in fh.read()
+
+
+def draw(name):
+    """One species drawn and looked over, in a process of its own: (the figure, what is wrong with it)."""
+    f = SPECIES[name][0]()
+    return f, f.problems()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    figures = {n: row[0]() for n, row in SPECIES.items()}
-    bad = [f"{n}: {p}" for n, f in figures.items() for p in f.problems()]
+    # No drawing reads another, so they are drawn side by side; the results come back in the order of SPECIES.
+    # An executor and not a Pool: a drawing that is refused raises SystemExit, which a Pool never hands back.
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
+        drawn = dict(zip(SPECIES, pool.map(draw, SPECIES, chunksize=4)))
+    figures = {n: f for n, (f, _wrong) in drawn.items()}
+    bad = [f"{n}: {p}" for n, (_f, wrong) in drawn.items() for p in wrong]
+    bad += [f"{n}: the game already has a plant of this name that this tool did not make; pick another name" for n in figures if taken(n)]
     print(f"figure flora: {len(figures)} FigureFlora species, donor RosetteFlora.prefab")
     for n, f in figures.items():
         print(f"    {n:<14} {len(f.c):>4} prisms in {f.wave.max() + 1:>2} rings, the crystal {f.foot:.0f} u up  {SPECIES[n][1]}")

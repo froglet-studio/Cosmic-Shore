@@ -17,7 +17,7 @@ KEY = "longwalk"
 SEED = 92
 NAME = "The Long Walk"
 DESCRIPTION = "A herd of elephants winds round and round the core, trunk to tail, from the great leader to the smallest calf. Run between their legs, or ride the line of their backs."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Constellation", "cytoplasm": ("Ash", "clumps"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living herd that has walked round the core so long that it has worn a road",
     "today": "a herd (Grazer) keeps loosely together and has no order",
@@ -193,6 +193,8 @@ def build(w):
     B.plots(w, W.LEDGE, 8, parts=("hide",))
     B.plots(w, W.BASKET, 9, air=(560, 760))
     B.plots(w, W.WATER, 9, air=(850, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, hide=W.TEAMS[1], head=W.TEAMS[1], trunk=W.TEAMS[1], tail=W.TEAMS[1], ear=W.TEAMS[2], leg=W.TEAMS[2], egret=W.TEAMS[0], road=W.TEAMS[0], grass=W.TEAMS[0])
     room.open_starts(w)
 
 

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -96,6 +97,8 @@ def palm(w, k):
 def build(w):
     for k in range(N):
         palm(w, k)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, blade=W.TEAMS[0], stalk=W.TEAMS[2], trunk=W.TEAMS[1], root=W.TEAMS[1], flower=W.TEAMS[1])
 
 
 D0, G0 = spot(4)
@@ -106,7 +109,7 @@ SHOTS = {
     "slats": {"pos": (D0 * 690 + np.cross(D0, G0) * 190 + G0 * 120).tolist(), "target": (D0 * 780).tolist(), "fov": 94},
     "foot": {"pos": (D0 * 520 - G0 * 170).tolist(), "target": (D0 * 720).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Feather", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Feather", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "BirdOfParadise", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
     {"species": "Monstera", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},

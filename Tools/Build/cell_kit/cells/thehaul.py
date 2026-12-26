@@ -9,13 +9,14 @@ import numpy as np
 import bodies as B
 import detail as D
 import ground as G
+import land
 import world as W
 
 KEY = "thehaul"
 SEED = 1985
 NAME = "The Haul"
 DESCRIPTION = "Three giant walkers haul the core along a great hollow track. Weave between their legs as they stride, dive into the track where a plate is missing, race round inside it, then swing out to a pole and thread the bubbles on their cable."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the walkers, which live in the cell and carry what it needs from one side to the other",
     "today": "the world lays them in mid stride",
@@ -176,6 +177,7 @@ def build(w):
         if i % 3 == 0:
             w.sow(d * 428, d, (W.BED, W.CLIMB)[i // 3 % 2])
     B.plots(w, W.LEDGE, 10, parts=("track",))
+    land.first(w, "hub")
 
 
 _T = Track(MAIN, 1030, 94, 0.13, 0.4)

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Something Landed Cell Config
+  m_EditorClassIdentifier:
+  CellName: Something Landed
+  Description: How you know that a fly has landed on you. Under the skin are onions of thin wet layers, each round the bare end of one nerve, and this one has just been trodden on. The dent goes all the way in. Fly between the layers to the place where they are squeezed closest, and out along the nerve that is carrying the news.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1808eba8a275f707f78389781b44e315, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25d2945d2929b08a88fc149cc33da2a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed0ed40e548ea7a5f468495d28d123ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 93381200
+    RestlessExitVolume: 93378000
+    FrenzyEnterVolume: 93429600
+    FrenzyExitVolume: 93420000

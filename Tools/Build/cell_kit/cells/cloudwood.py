@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -127,6 +128,9 @@ def build(w):
     for k, d in enumerate(TREES):
         tree(w, d, k, W.TEAMS[k % 3], w.rng)
     cloud(w)
+    pale, moss, wood = W.TEAMS
+    # the cloud is cyan with violet banks in it, and every tree one brown
+    detail.paint(w, cloud=lambda p, i: moss if math.sin(p[0] / 260) + math.sin(p[1] / 260 + 1) + math.sin(p[2] / 260 + 2) > 0.45 else pale, moss=moss, crown=moss, trunk=wood, bough=wood, root=wood)
 
 
 A = TREES[HOLES[1]]
@@ -138,7 +142,7 @@ SHOTS = {
     "gap": {"pos": (W.unit(B + T.round_about(B, 2) * .6) * 790).tolist(), "target": (W.unit(B - T.round_about(B, 2) * .4) * 790).tolist(), "fov": 88},
     "hole": {"pos": (W.unit(A + UA * .42) * 1060).tolist(), "target": (A * 860).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Rain", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 22, "cap": 32, "sites": W.WATER, "scale": 0.8},
     {"species": "MossCampion", "element": "Time", "count": 18, "cap": 26, "sites": W.LEDGE, "scale": 1.4},

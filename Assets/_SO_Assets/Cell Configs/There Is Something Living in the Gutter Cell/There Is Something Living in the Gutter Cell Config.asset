@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Something Living in the Gutter Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Something Living in the Gutter
+  Description: Nobody put them there. It was dry on Friday. There was a bit of dust in the bottom, and some of the dust was only waiting. Now it is Tuesday and there is a town. There are vases standing in vases and stars that were cut out with very small scissors, and somebody has opened a string bag shop. Nobody knows that it is a gutter. Nobody has ever been to the end. Every so often the whole sky comes in at once, in one drop, and there are rings, and everything goes up and then down, and then they get on. It will be dry again by Sunday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 318604677e24404edb2c8fc463521a02, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 369371fe17e67e661be9969b5c8aceb5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29c32549d082ee6e746f3d9c124921d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 18961200
+    RestlessExitVolume: 18958000
+    FrenzyEnterVolume: 19170600
+    FrenzyExitVolume: 19161000

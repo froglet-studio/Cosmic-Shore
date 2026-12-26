@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Get the Washing In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Get the Washing In
+  Description: There are three cups on a stick on the roof of the harbour office, and they have been going round since 1961. The core is the bit in the middle that counts. It is a very simple idea. The wind can get hold of the inside of a cup and it cannot get hold of the outside, so round it goes, and it never matters which way the wind is coming from. Get into a cup and look out of it, it is like sitting in a spoon. Then follow the wind over the back of the next one, where it slips. The number is in a window downstairs. Four is nice. Six is hats. At eight, the man in the office puts his sandwich down. Look at the vane, it has just swung right round to the west. Nobody run. But somebody get the washing in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae65658d268afba690c84cc861694f85, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 854ec0c0415bf7b9459b0beaf3455fca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12b05af4671d334bd330d00e44f8f21c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 22074200
+    RestlessExitVolume: 22071000
+    FrenzyEnterVolume: 22122600
+    FrenzyExitVolume: 22113000

@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -117,7 +119,7 @@ def build(w):
                 if np.linalg.norm(e) + 60 < 1130 and np.linalg.norm(e + gg * L) > 480:
                     w.part = "stalk"
                     w.rod([p + (e - p) * t + d * 16 * math.sin(math.pi * t) for t in np.linspace(0.1, 1, 6)], 9, 9, 24, dom, normal=side)
-                    pod(w, e, gg, uu, L, dom, T.after(dom, 1 + (i // 3 + k) % 2), k, (0.16, 0.62, 0.95)[k % 3], wring=(0.0, 0.5, 2.0)[k % 3])
+                    pod(w, e, gg, uu, L, W.TEAMS[0], W.TEAMS[2], k, (0.16, 0.62, 0.95)[k % 3], wring=(0.0, 0.5, 2.0)[k % 3])
             else:                                               # a leaf: two pairs of leaflets, then the spring
                 w.part = "stalk"
                 q_ = lambda t: p + g * 210 * t + d * (70 * t - 40 * t * t)
@@ -153,6 +155,9 @@ def build(w):
                 o = T.round_about(d, v * math.tau / m + z)
                 n = d * math.cos(bm) + o * math.sin(bm)
                 w.plate(c + n * r, n, np.cross(o, d), (r * 0.98, 6, r * math.sin(bm) * math.tau / m * 0.88), dom)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaflet=W.TEAMS[0], stipule=W.TEAMS[0], pea=W.TEAMS[2], stem=W.TEAMS[1], stalk=W.TEAMS[1], spring=W.TEAMS[1], sail=W.TEAMS[1], wing=W.TEAMS[1])
+    land.first(w, "cap")
 
 
 SHOTS = {"whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48}}
@@ -175,7 +180,7 @@ def _shots():
 
 
 _shots()
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Segments", "membrane": "Blossom", "cytoplasm": ("Helix", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},
     {"species": "Allium", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

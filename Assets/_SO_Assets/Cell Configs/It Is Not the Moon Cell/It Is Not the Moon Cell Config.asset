@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not the Moon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not the Moon
+  Description: If you keep the moon on your left, you will go in a straight line. It is the first thing that anybody is taught. It has always worked. So they came in out of the rain, and there was a light, and they put it on their left. That was some time ago. They have been going very straight. They are making excellent time. One of them has begun to say that there was a rock like that one a while back, and that there was another one before that. The others say that rocks are all much the same. You can see where they have been, because it has worn a line in the dust on the air, and the line is lovely. The core is the lamp. It is only a lamp. It has tried being less bright. It would tell them, but it does not like to, when they are doing so well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 398c8748a7a5f44dc8425992973c4939, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b2c447a530917c4b5c95761aff0c923, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 255699200
+    RestlessExitVolume: 255696000
+    FrenzyEnterVolume: 255769600
+    FrenzyExitVolume: 255760000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Going to Be a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Going to Be a Minute
+  Description: There was a boy, and he leaned his bicycle on a tree. And he went in for something. I do not know what it was, it might have been his tea. And it was nineteen fourteen. And the tree went on. That is what they do, they are not being rude. It came up against the crossbar, and it had a think, and it went round. It took about ten years to do the crossbar. And it has got the pedals now, and the chain, and the lamp. It is about up to the saddle. And it is five feet off the ground, you would need steps. And people come and take their photograph with it, and they laugh. And I looked at it, and it is a very careful piece of work. There is not a scratch on it. It has been holding it up for him, all this time. In case he wants it. Fly in at the hollow, round the light, over the crossbar, and out past the bell. You may ring it. Once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c49e1b01e9ddb06d07c4ab600c5e9aab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11755bf5c6f1a596c5015afc4f57083b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 36544200
+    RestlessExitVolume: 36541000
+    FrenzyEnterVolume: 36590600
+    FrenzyExitVolume: 36581000

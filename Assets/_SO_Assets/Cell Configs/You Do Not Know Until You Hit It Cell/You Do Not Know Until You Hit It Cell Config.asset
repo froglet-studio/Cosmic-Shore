@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Not Know Until You Hit It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Not Know Until You Hit It
+  Description: First you make a bell out of mud. Then you make another one, bigger, that fits over the top of it, and there is a gap between them, and the gap is the bell. It is only a gap yet. You bury the whole thing in a pit, so that it does not burst, and you stamp on the earth. The whole village comes, and they throw in their spoons. Then it is dark, and you knock out the plug, and it comes. It is as bright as the sun and it runs like milk. Nobody talks. If it stops half way, then it is all to do again. Then you have to leave it alone for a week, and that is the hard part. And then you dig it up, and clean it, and hang it, and you still do not know. You do not know until you hit it. The core is the gap. It is just being filled in, and it says that it can feel a note.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6410bb2f2138e17de91749c05eae13ee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8da1f058643a6978c04e420eb4473c04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 245647200
+    RestlessExitVolume: 245644000
+    FrenzyEnterVolume: 245784600
+    FrenzyExitVolume: 245775000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Snake on Your Way In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Snake on Your Way In
+  Description: She dug it for herself. She is a tortoise, and it took her most of a summer, with her elbows, and it goes down thirty feet. It was meant to be for one. Then a frog asked, and he was only small. The owl said that she would stay by the door. There is a rabbit, and there is a mouse who is no trouble, and there is a very big snake who said that she would lie at the side. And today there is a fire. It is going over the top now. You can hear it. Everybody has come in, everybody for miles, and they are all sitting quite close together in the dark, and nobody is eating anybody. It is just not the day for it. The core is the tortoise. She says, wipe your feet. She says, there is room if we all breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6631aee3afa0efd792d4f49912b7da5e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 238241d11835689839a6efc810231812, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 398510dbd3a421abbf3a0deba1faa5eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 187309200
+    RestlessExitVolume: 187306000
+    FrenzyEnterVolume: 187368600
+    FrenzyExitVolume: 187359000

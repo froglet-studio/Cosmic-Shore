@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import land
 import quilt as Q
 import world as W
 
@@ -127,6 +128,7 @@ def build(w):
     for k, j in enumerate(Q.spaced(P[order], 175, 150)):
         p, n = seats[order[j]]
         w.sow(p + n * 5, n, (W.BASKET, W.CLIMB, W.WATER)[k % 3])
+    land.first(w, "sill")
 
 
 def eye(at, to, fov=84):
@@ -140,7 +142,7 @@ SHOTS = {
     "window": eye(PATH[_k + 20] + W.unit(PATH[_k + 20]) * 40, PATH[_k + 20] * 0.4 + GO[_k] * 60, 92),
     "hollow": eye(_x * 760, -_y * 700 + AXIS * 260, 92),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Grain", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Grain", "clumps"), "sky": "Tissue"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.6},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},

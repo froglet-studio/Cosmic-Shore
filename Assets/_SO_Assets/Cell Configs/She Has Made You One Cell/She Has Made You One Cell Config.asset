@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Made You One Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Made You One
+  Description: You need a thumbnail. You pick one with a good fat stalk, and you make a slit in it, about there, and you do not go right through. And you get another one and you post him in, up to his neck. And you do that, for the whole of the afternoon. And they all look pleased. And you get to the end, and the last one has to go back through the first one, and that is the hard bit, because you are holding a hoop of flowers with your chin. And she did it, she is five. And she came all the way across the grass with it, in both hands, like a person carrying soup. And it was for me. And I had to bend down. I wore it on the bus. I wore it in the bank. And in the evening it had all gone a bit quiet, and I put it in some water. You never know. Fly in under the hoop, round the light, up through the middle, and in and out of the stalks. Keep your head still.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1d370c7f9024ff0908e07e78e5acaaf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24d4c75bf8c16b5b93f9cd20f59f2a90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 16500200
+    RestlessExitVolume: 16497000
+    FrenzyEnterVolume: 16546600
+    FrenzyExitVolume: 16537000

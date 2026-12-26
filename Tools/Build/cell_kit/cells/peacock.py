@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 import detail as D
+import setting
 import world as W
 
 KEY = "peacock"
@@ -156,6 +157,15 @@ def down(w, rng):
             break
 
 
+def around(w):
+    """The ladies of the palace have been watching, and it has come on to blow."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(20, 125, 320)):
+        up = W.unit(W.unit(p) + 0.9 * np.array([math.sin(2.1 * k), math.cos(1.3 * k), math.sin(0.7 * k + 1)]))
+        t = k % 3
+        setting.parasol(w, p, up, 96 + 26 * ((k * 0.618) % 1), W.TEAMS[t], W.BLUE, seed=k)
+
+
 def build(w):
     k = 0
     for i in range(4):
@@ -171,6 +181,7 @@ def build(w):
     rng = np.random.default_rng(SEED)
     floor(w, rng)
     down(w, rng)
+    around(w)
 
 
 SHOTS = {
@@ -179,7 +190,7 @@ SHOTS = {
     "eyes": {"pos": [640, 900, 260], "target": [330, 420, 420], "fov": 74},
     "skim": {"pos": [560, 330, -220], "target": [330, -260, -330], "fov": 84},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Foam", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Foam", "cytoplasm": ("Feather", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Peacock", "element": "Space", "count": 4, "cap": 4, "sites": W.WATER, "scale": 6.6, "pace": 0.5},
     {"species": "Peacock", "element": "Time", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 6.4},

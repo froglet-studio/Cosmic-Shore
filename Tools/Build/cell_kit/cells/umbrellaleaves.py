@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -86,6 +87,8 @@ def crown(w, d, k, dom):
 def build(w):
     for k, d in enumerate(CROWNS):
         crown(w, d, k, DOMS[k])
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, skin=W.TEAMS[0], beam=W.TEAMS[1], stalk=W.TEAMS[2], cone=W.TEAMS[2], tooth=W.TEAMS[2])
 
 
 D0 = CROWNS[3]
@@ -96,7 +99,7 @@ SHOTS = {
     "between": {"pos": (D0 * 760 + O0 * 480).tolist(), "target": (D0 * 730).tolist(), "fov": 88},
     "over": {"pos": (D0 * 1140 + O0 * 200).tolist(), "target": (D0 * 700).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meander", "membrane": "Fronds", "cytoplasm": ("Jelly", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Heliconia", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},

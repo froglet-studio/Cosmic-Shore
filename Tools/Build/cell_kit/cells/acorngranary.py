@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -55,7 +56,7 @@ def bird(w, c, up, out, s, coat, crest):
     w.part = "tail"
     for q in (-1, 0, 1):
         g = W.unit(-up - out * 0.36 + side * q * 0.20)
-        w.plate(c + out * s * 0.24 - up * s * 0.70 + g * s * 0.24, out, g, (s * 0.11, 5, s * 0.46), crest)
+        w.plate(c + side * q * s * 0.09 + out * s * 0.24 - up * s * 0.70 + g * s * 0.24, out, g, (s * 0.11, 5, s * 0.46), crest)
     w.part = "wing"
     for q in (-1, 1):
         for z in range(4):
@@ -130,6 +131,7 @@ def build(w):
             continue
         g = T.round_about(d, j * 2.2)
         acorn(w, d * (T.FLOOR + 40), g, 24, W.TEAMS[j % 3], W.TEAMS[(j + 1) % 3], j)
+    land.first(w, "wing")
 
 
 D0 = T.spread(N, 607, jitter=0.35)[4]
@@ -142,7 +144,7 @@ SHOTS = {
     "inside": {"pos": (D0 * 520 + C0 * 30).tolist(), "target": (D0 * 900 - C0 * 40).tolist(), "fov": 96},
     "among": {"pos": (D0 * 900 - B0 * 420).tolist(), "target": (D0 * 640 + C0 * 330).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Auger", "membrane": "Roots", "cytoplasm": ("Oakfall", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "ShelfStair", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Haircap", "element": "Time", "count": 18, "cap": 27, "sites": W.BED, "scale": 1.0},

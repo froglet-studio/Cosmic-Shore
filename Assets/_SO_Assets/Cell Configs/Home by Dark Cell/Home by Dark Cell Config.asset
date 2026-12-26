@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Home by Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: Home by Dark
+  Description: One drifting animal in a shell of round rooms, each larger than the last, curled round the core. Go in at the great mouth and fly down through the doorways until you no longer fit. Outside, a cloud of lodgers rides the spines. They go out to the sun every morning and come home every evening, and the sun is on its way down now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 00a224d831e32ceb94892292fb9289e2, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9edf2bf9b93ad2d08c1b3e4761c468e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27d54596709f8b10b2557a310579b290, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 30878200
+    RestlessExitVolume: 30875000
+    FrenzyEnterVolume: 30927600
+    FrenzyExitVolume: 30918000

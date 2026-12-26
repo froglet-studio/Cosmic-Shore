@@ -39,10 +39,10 @@ def spore(w, at, turn, size, dom):
 
 def build(w):
     for i, d in enumerate(FEET):
-        husk(w, d, W.TEAMS[i % 3], i * 1.7, 1.0 if i in TALL else 0.6)
+        husk(w, d, W.TEAMS[0], i * 1.7, 1.0 if i in TALL else 0.6)
         w.sow(d * FLOOR, d, W.CLIMB if i in SHORT else W.BASKET if TALL.index(i) % 3 == 0 else W.WATER)
     for k, (i, j) in enumerate(neighbours(FEET, 2)):
-        cord(w, FEET[i], FEET[j], W.TEAMS[k % 3], k)
+        cord(w, FEET[i], FEET[j], W.TEAMS[2], k)
     w.part = "spore"
     order = [TALL[i] for i in tour(FEET[TALL])]
     for k in range(12):
@@ -53,7 +53,7 @@ def build(w):
         for j in range(n):                                # two rows, an open lane between them, sinking between caps
             t = (j + 0.5) / n
             at = arc(a, b, t) * (UNDER - 90 * math.sin(math.pi * t)) + side * (62 + 12 * math.sin(j * 1.9)) * (1 if j % 2 else -1)
-            spore(w, at, j * 0.7, 0.8 + 0.35 * ((j * 7) % 5) / 4, W.TEAMS[(j // 3 + k) % 3])
+            spore(w, at, j * 0.7, 1.5 + 0.6 * ((j * 7) % 5) / 4, W.TEAMS[1])                      # one colour, and big enough to follow from cap to cap
 
 
 def eye(i, j, t, r):
@@ -67,6 +67,7 @@ SHOTS = {
     "gills": {"pos": eye(10, 7, 0.36, 600), "target": eye(10, 7, 0.02, 810), "fov": 88},
     "floor": {"pos": eye(5, 13, 0.5, 520), "target": eye(5, 0, 0.9, 520), "fov": 84},
 }
+PARTS = {"nucleus": "Druse", "membrane": "Fronds", "cytoplasm": ("Understorey", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "GreatCap", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.4},
     {"species": "GreatCap", "element": "Space", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 3.2},

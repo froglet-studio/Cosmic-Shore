@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Ask for the Agouti Cell Config
+  m_EditorClassIdentifier:
+  CellName: Ask for the Agouti
+  Description: It comes down from the top of the tallest tree there is, and it goes into the ground like a cannon ball, and it does not break. The monkey has tried it on a rock. The parrot has tried bad language. Then a person about the size of a cat comes out of the bushes, sits up, turns it round twice, and goes through the side of it like toast. There are twenty nuts inside, packed so well that nobody has ever got them all back in. It will eat some and bury the rest, and it will forget where, and that is the forest. Fly in at the gnawed door, between the nuts, round the core, and out by the little lid that has never been any use.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42251238b7c958b11b0fa621945e62d4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19837b9ab8b2ba487839f12ad782f238, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f6e449216d73ca81bb1b7a38fa8e270, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 60578200
+    RestlessExitVolume: 60575000
+    FrenzyEnterVolume: 60625600
+    FrenzyExitVolume: 60616000

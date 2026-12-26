@@ -10,6 +10,7 @@ import numpy as np
 
 import detail
 import land
+import setting
 import world as W
 
 KEY = "travertine"
@@ -165,6 +166,14 @@ def steam(w):
             w.rod(pts, 24, 5, 34, lambda j, n, k=k: W.BLUE if j % 4 == 1 else W.TEAMS[k % 3], normal=d, taper=lambda t: 1 - 0.55 * t)
 
 
+def around(w):
+    """It is October up there, and the woods along the top are letting go."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(38, 115, 240)):
+        n = W.unit(np.array([math.sin(1.9 * k), math.cos(2.7 * k), math.sin(0.8 * k + 1)]))
+        setting.maple(w, p, n, W.tangent_pair(n)[k % 2], 100 + 42 * ((k * 0.618) % 1), W.TEAMS[1 if k % 3 else 2])
+
+
 def build(w):
     stairs(w)
     floor(w)
@@ -176,6 +185,7 @@ def build(w):
             w.sow(p - W.unit(p) * (0.5 * girth(t)), -W.unit(p), W.LEDGE)
     stone, still, wet = W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]
     detail.paint(w, wall=stone, drip=stone, water=wet, pour=wet, pool=wet, rim=still, steam=still)
+    around(w)
 
 
 def on(k, t, up, side=0.0):
@@ -195,7 +205,7 @@ SHOTS = {
     "under": ride(2, 0.62, -110, 150, 0.35, 0, 0, 84),
     "skim": ride(3, 0.44, 46, 20, 0.72, -10, 0, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Whelk", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 9, "cap": 13, "sites": W.WATER, "scale": 0.6},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One House on the Canal Cell Config
+  m_EditorClassIdentifier:
+  CellName: One House on the Canal
+  Description: That was the price. One house, on the good canal, with the furniture, for one bulb that was still in the ground. A brewer paid it. He had not seen the flower. Nobody had seen the flower, that was half the excitement. It was going to be white with a red flame up every petal, and no two alike, and the reason was that it was ill. By Tuesday you could not have got an onion for it. But he had paid, so he planted it, and he sat down on the step beside it in the spring, and he has never once been sorry. Fly in where the petal has dropped, up the red flames, round the core, and out over the rim.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53e7beb3f1bd28d85db5bad66c6b5b1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7e9fcc175a9e0c042f0e77b305c4dbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 62408200
+    RestlessExitVolume: 62405000
+    FrenzyEnterVolume: 62454600
+    FrenzyExitVolume: 62445000

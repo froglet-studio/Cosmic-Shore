@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Set Off Together Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Set Off Together
+  Description: Two roads start side by side, so close that you could hold hands across them, and both obey exactly the same rule. They go twice round the left wing together. Then one goes right a moment sooner than the other, and after that they never agree again. Nobody has made a mistake. This is what weather does, and it is why nobody can tell you about a week on Tuesday. The road never crosses itself and never goes the same way twice. At the start there is a butterfly, looking as if it had nothing to do with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1808eba8a275f707f78389781b44e315, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 380c181f3a59823cab1abc0473ccd324, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd2462b33b62bec0df79a48881d2be38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16500
+    FrenzyExit: 15900
+    RestlessEnterVolume: 24618200
+    RestlessExitVolume: 24615000
+    FrenzyEnterVolume: 24664600
+    FrenzyExitVolume: 24655000

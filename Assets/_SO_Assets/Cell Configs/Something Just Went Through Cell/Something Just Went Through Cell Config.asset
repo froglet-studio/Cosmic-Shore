@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Something Just Went Through Cell Config
+  m_EditorClassIdentifier:
+  CellName: Something Just Went Through
+  Description: Things too small to see have crossed the whole world and left trails of droplets hanging where they went. Everything here bends the same way round one great magnet, tight for the slow ones and wide for the fast, and in seven places something was hit and burst into a spray of curls. Follow a curl inward until it runs out, or trace a spray back to where it began.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5ce49205b5eb1cbbe70c28aed9b4e24c, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 265598d6f2686daecc0ccd83602826a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e88d0e0af35d8f78344ce952aa79b647, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 23348200
+    RestlessExitVolume: 23345000
+    FrenzyEnterVolume: 23397600
+    FrenzyExitVolume: 23388000

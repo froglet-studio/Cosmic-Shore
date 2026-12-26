@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Seen Since Chicago Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Seen Since Chicago
+  Description: There was a student in Chicago, in 1912, who was looking for moss. And on a bit of wet ground by a railway there was a tiny glass lantern, about as big as a pea, with a light green top and three little arms that came up and held hands. She had never seen anything like it. Nobody had. She found some more that week. She drew it, and wrote it up, and got her degree. And the next year it was not there. And it has not been there since. They have built something on it. People go out every summer, forty of them in a line, on their hands and knees, with a flask, and they find a great deal of moss. It does not need the sun, you see. It lives underneath and only comes up when it feels like it. Fly in between the arms, down the throat, round the light, and out through the glass. And do not tell anybody where you saw it. They would only bring sandwiches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23364f6c6cf4daf2f05b5dde8fec5675, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e45b7be6a0aa522b03d283618bf5fb9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 62730200
+    RestlessExitVolume: 62727000
+    FrenzyEnterVolume: 62779600
+    FrenzyExitVolume: 62770000

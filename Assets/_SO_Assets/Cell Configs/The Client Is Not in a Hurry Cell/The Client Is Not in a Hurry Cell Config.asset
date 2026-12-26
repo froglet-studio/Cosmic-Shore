@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Client Is Not in a Hurry Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Client Is Not in a Hurry
+  Description: They started it a hundred and forty years ago, and nobody who is working on it now will be there at the end. The man who drew it was not worried about that. He said that his client was not in a hurry. So there are towers, going up like wet sand dripped out of somebody's hand, full of holes to let the bells out, and some of them are finished and some of them are only up to the knees. There are cranes standing in between. There is scaffolding on everything. When they get to the end of one side they will have to go back and clean the side that they began with. Go inside, though. The pillars are trees. They go up, and then they branch, and the branches branch, and that is what is holding up the roof.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3fea719de39a3b3a03ce8c5ef1931a16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b186a3d05f2a712c91fdc904a5ad28fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 76411200
+    RestlessExitVolume: 76408000
+    FrenzyEnterVolume: 76458600
+    FrenzyExitVolume: 76449000

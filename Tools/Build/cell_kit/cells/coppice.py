@@ -51,9 +51,9 @@ def stool(w, d, k, age, dom):
             continue
         w.part = "pole"
         if r > 11:
-            T.stem(w, [p(t) for t in np.linspace(0, 1, 14)], lambda t: r * (1.15 - 0.75 * t), 5, 46, wood, thick=5, stagger=0.5)
+            T.stem(w, [p(t) for t in np.linspace(0, 1, 14)], lambda t: r * (1.15 - 0.75 * t), 5, 78, wood, thick=5, stagger=0.5)
         else:
-            w.rod([p(t) for t in np.linspace(0, 1, 12)], r * 1.8, r * 1.7, 36, wood, normal=o, fill=0.95, taper=lambda t: 1.2 - 0.75 * t)
+            w.rod([p(t) for t in np.linspace(0, 1, 12)], r * 1.8, r * 1.7, 62, wood, normal=o, fill=0.95, taper=lambda t: 1.2 - 0.75 * t)
         w.part = "leaf"
         m = (0, 3, 4, 5, 6, 7, 8)[age]
         for j in range(m):
@@ -66,8 +66,8 @@ def stool(w, d, k, age, dom):
             if age > 2:
                 w.plate(a + g * 17, d, g, (4.5, 4.5, 28), wood)
             for z in (-1, 0, 1):
-                b = W.unit(g + np.cross(g, d) * z * 0.75)
-                T.leaf(w, a + g * (32 if age > 2 else 8), b, W.unit(d + b * 0.15), L * 0.85, L * 0.42, dom)
+                b = W.unit(g + np.cross(g, d) * z * 1.1)
+                T.leaf(w, a + g * (32 if age > 2 else 8) + b * (13 if z else 24), b, W.unit(d + b * 0.15), L * 0.85, L * 0.42, dom)
     if age >= 4:
         w.sow(d * (T.FLOOR + 40), d, W.BASKET)
     for i in range(2):
@@ -88,9 +88,9 @@ def hurdle(w, c, g, L, dom, k):
         w.rod([base + g * x + d * h for h in (4, 60, 116)], 7, 7, 58, dom, normal=f)
     w.part = "weave"
     for j in range(7):
-        ph = j % 2
-        pts = [base + g * x + d * (18 + 14 * j) + f * 9.5 * math.cos((x / L + 0.5) * (n - 1) * math.pi + ph * math.pi) for x in np.linspace(-L * 0.56, L * 0.56, 40)]
-        w.rod(pts, 9, 5, L / (n - 1), T.after(dom) if j % 3 == 1 else dom, normal=f, fill=0.94)
+        for i in range(n):                                      # one length of rod to a stake, in front of it or behind
+            c = base + g * (i / (n - 1) - 0.5) * L + d * (18 + 14 * j) + f * (9.5 if (i + j) % 2 else -9.5)
+            w.plate(c, f, g, (9, 5, L / (n - 1) * 1.02), T.after(dom) if j % 3 == 1 else dom)
 
 
 def cords(w, c, g, dom, k):
@@ -104,8 +104,8 @@ def cords(w, c, g, dom, k):
             p = d * (T.FLOOR + 32 + 27 * j) + f * (i - (5 - j) / 2) * 31
             for z in range(5):
                 o = f * math.cos(z * math.tau / 5) + d * math.sin(z * math.tau / 5)
-                for x in (-1, 0, 1):
-                    w.plate(p + o * 11.5 + g * x * 50, o, g, (12.5, 5, 46), dom)
+                for x in (-0.76, 0.76):
+                    w.plate(p + o * 11.5 + g * x * 50, o, g, (12.5, 5, 71), dom)
             for q in (-1, 1):
                 w.plate(p + g * q * 80, g, d, (15, 4, 15), T.after(dom, 2))
 
@@ -142,7 +142,7 @@ SHOTS = {
     "down": {"pos": (D0 * 1150).tolist(), "target": (D0 * 450).tolist(), "fov": 88},
     "fence": {"pos": (W.unit(D1 + O1 * 0.62) * 590).tolist(), "target": (D1 * 500).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Foam", "cytoplasm": ("Shaving", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},
     {"species": "Gentian", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

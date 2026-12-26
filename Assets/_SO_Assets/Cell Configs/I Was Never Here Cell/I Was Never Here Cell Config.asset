@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was Never Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was Never Here
+  Description: There is nobody here, only a wall. Look at it again. Every spot on it is a little bag of colour with twenty ropes tied to its edge. Pull the ropes and the bag opens as wide as a plate. Let go and it is a dot. Three colours of bag, one behind another, and someone who can pull any rope they like in a tenth of a second, and that is how you get to be a wall. It cannot see colour, by the way. Nobody knows how it does it. Go in through the gap and fly along the line where the wide ones turn into dots, which is where it is thinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb71178d799e25e546c36f7777c0cf72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28e3ba118ac54d1c07da72e968a0c31e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 41463200
+    RestlessExitVolume: 41460000
+    FrenzyEnterVolume: 41510600
+    FrenzyExitVolume: 41501000

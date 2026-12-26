@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "oasis"
@@ -234,12 +235,30 @@ def loads(w):
                 w.plate(c + d * 36, d, side, (17, 7, 28), W.TEAMS[1])
 
 
+def trains(w):
+    """The others, coming in by night from every side, nose to tail."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 350)
+    axis = W.unit(np.array([0.30, 0.90, -0.30]))
+    k = 0
+    for g, L in enumerate(e.lines(22, lambda p: np.cross(axis, p) + 260 * axis * math.sin(p[0] / 260 + p[2] / 340), 900, 92, 270)):
+        P = W.resample(L, 128)
+        w.part = "road"
+        w.rod(np.array([p / np.linalg.norm(p) * (np.linalg.norm(p) - 90) for p in L]), 62, 7, 40, W.TEAMS[2], normal=W.unit, taper=lambda t: 0.5 + 0.5 * math.sin(math.pi * t), fill=0.92)
+        w.part = "camel"
+        for i in range(len(P) - 1):
+            setting.camel(w, P[i], P[i + 1] - P[i], W.unit(P[i]), 96, W.TEAMS[1] if i % 4 else W.TEAMS[2], W.TEAMS[0], 1.3 * i + g)
+            k += 1
+
+
 def build(w):
     for k in range(4):
         pool(w, k)
         camp(w, k)
+    trains(w)
     sand(w)
     loads(w)
+    cloth, stone, dune_ = W.TEAMS
+    detail.paint(w, roof=cloth, valance=cloth, pool=cloth, carpet=stone, pole=stone, arcade=stone, tower=stone, well=stone, bank=stone, dune=dune_)
 
 
 def shot(d, u, v, z, tz, fov=86):
@@ -254,7 +273,7 @@ SHOTS = {
     "inn": shot(PITCH[0][2][0], 330, 210, 300, 60, 80),
     "pool": shot(POOLS[2], 300, -260, 250, 60, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Palm", "element": "Mass", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

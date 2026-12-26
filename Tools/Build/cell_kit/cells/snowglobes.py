@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "snowglobes"
@@ -57,8 +58,8 @@ def globe(w, k):
             v = o * math.cos(l) + d * math.sin(l)
             w.plate(d * MID + v * R, v, d * math.cos(l) - o * math.sin(l), (9, 7, (top + 0.86) * R / n * 0.95), W.BLUE)
     w.part = "base"                                              # a turned base, hollow, with a band of plaques
-    for q, (h, r, wide, tilt, tm) in enumerate(((-196, 150, 34, 0.55, B), (-226, 176, 34, 0.0, A), (-262, 184, 36, 0.0, None), (-298, 190, 34, 0.0, A), (-326, 206, 30, 0.45, B))):
-        ring(w, d, a, MID + h, r, 18, wide, 9, tm or (lambda i: C if i % 3 else B), tilt)
+    for q, (h, r, wide, tilt, tm) in enumerate(((-196, 150, 34, 0.55, A), (-226, 176, 34, 0.0, A), (-262, 184, 36, 0.0, None), (-298, 190, 34, 0.0, A), (-326, 206, 30, 0.45, A))):
+        ring(w, d, a, MID + h, r, 18, wide, 9, tm or (lambda i: A if i % 3 else W.BLUE), tilt)              # each globe has a base of one colour
     w.part = "floor"
     for q, r in enumerate((26, 62, 98, 134)):
         ring(w, d, a, MID - 176 + 10 * math.cos(r / 60), r, max(6, round(math.tau * r / 42)), 33, 6, W.BLUE if q % 2 else A, math.pi / 2)
@@ -139,7 +140,7 @@ def scenes(w, k, d, a, b, A, B, C):
     if k == 0:                                                   # a village green
         for i, (u, v, S) in enumerate(((-62, -30, 1.0), (56, -56, 0.82), (22, 66, 0.9))):
             e = 0.9 * i
-            house(w, g + a * u + b * v, d, a * math.cos(e) + b * math.sin(e), S, (B, C, A)[i], (A, B, C)[i])
+            house(w, g + a * u + b * v, d, a * math.cos(e) + b * math.sin(e), S, C, W.BLUE)          # lit walls, snow on the roofs
         w.part = "fir"
         cone(w, g - a * 40 + b * 96, d, a, 190, 40, 5, B)
     elif k == 1:                                                 # a snowman as tall as a tower
@@ -231,7 +232,7 @@ def ground(w):
         if g < 0.40:
             continue
         t = W.unit(np.cross(p, S[k]))
-        w.plate(p * (451 + 4 * math.sin(16 * g)), W.unit(p + W.unit(S[k] - p * (S[k] @ p)) * 0.18 * math.cos(16 * g)), t, (26, 6, 46), W.TEAMS[(k + int(g / 0.2)) % 3] if int(g * 26) % 3 == 0 else W.BLUE)
+        w.plate(p * (451 + 4 * math.sin(16 * g)), W.unit(p + W.unit(S[k] - p * (S[k] @ p)) * 0.18 * math.cos(16 * g)), t, (26, 6, 46), W.GOLD if int(g * 26) % 3 == 0 else W.BLUE)          # lamplight on the snow
     w.part = "flake"
     n = 0
     for i, p in enumerate(W.fibonacci(60)):
@@ -252,9 +253,21 @@ def ground(w):
                     w.plate(c + v * h + u * 11, z, u, (6, 5, 17), team)
 
 
+def weather(w):
+    """It has got out. Flakes as big as doors, no two alike, coming down between the globes."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "great flake"
+    for k, p in enumerate(e.places(74, 78, 200)):
+        q = W.unit(p)
+        n = W.unit(q * math.cos(1.9 * k) + W.tangent_pair(q)[k % 2] * math.sin(1.9 * k))
+        size = min(118, 0.86 * float(e.clear(p)[0])) * (0.62 + 0.38 * ((k * 0.618) % 1))
+        setting.flake(w, p, n, size, W.TEAMS[2] if k % 4 == 0 else W.BLUE, W.TEAMS[k % 2], k, (0.38 + 0.2 * ((k * 0.38) % 1), 0.74))
+
+
 def build(w):
     for k in range(5):
         scenes(w, k, *globe(w, k))
+    weather(w)
     ground(w)
 
 
@@ -267,11 +280,11 @@ def shot(k, out, h, th, e=0.3, fov=86):
 SHOTS = {
     "whole": {"azimuth": 30, "elevation": 26, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
     "snowman": shot(1, 420, 30, 10, 0.4, 72),
-    "village": shot(0, 190, 60, -100, 0.7, 100),
+    "village": shot(0, 330, 90, -70, 0.7, 78),
     "fir": shot(2, 430, 20, 0, 1.4, 72),
     "light": shot(3, 200, 40, 20, 0.9, 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Pinewood", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

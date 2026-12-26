@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Windbent Cell Config
   m_EditorClassIdentifier:
   CellName: Windbent
-  Description: Twenty four old trees, all bowed the same way by one wind. Fly with it from crown to crown, or turn into it and thread the bare side of the trunks.
+  Description: Old trees at the edge of where trees can stand, all bowed the same way by one wind. Fly with it from crown to crown, or turn into it and thread the bare side of the trunks.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
   MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
   NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
   CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
-  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
   SpawnProfile: {fileID: 11400000, guid: 0291e85540b0e38b4682a5c7bc6c963f, type: 2}
@@ -28,11 +28,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 28500
-    RestlessExit: 28300
-    FrenzyEnter: 63800
-    FrenzyExit: 63200
-    RestlessEnterVolume: 9515200
-    RestlessExitVolume: 9512000
-    FrenzyEnterVolume: 9817600
-    FrenzyExitVolume: 9808000
+    RestlessEnter: 25800
+    RestlessExit: 25600
+    FrenzyEnter: 61000
+    FrenzyExit: 60400
+    RestlessEnterVolume: 9053200
+    RestlessExitVolume: 9050000
+    FrenzyEnterVolume: 9355600
+    FrenzyExitVolume: 9346000

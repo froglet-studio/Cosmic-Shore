@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twice a Day and Three on Saturdays Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twice a Day and Three on Saturdays
+  Description: The inside of a circus cannon. The Great Zoltan has a helmet, a cape and a moustache, and has been fired out of this every night for thirty years, and he has never got used to it. He would like it to be known that the net is where it always is. The one with the match is the elephant. She is new. She has been told to wait for the drum roll, and she is nearly certain that was it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8339b4b562e821c4f4f33ea0a86e3a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0afb05af5038806d857acba2cfe638dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 126097200
+    RestlessExitVolume: 126094000
+    FrenzyEnterVolume: 126162600
+    FrenzyExitVolume: 126153000

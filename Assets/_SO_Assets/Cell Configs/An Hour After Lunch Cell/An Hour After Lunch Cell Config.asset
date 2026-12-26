@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: An Hour After Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: An Hour After Lunch
+  Description: The lining of a gut, which is all fingers. They stand in from the wall on every side, soft and close as velvet, and lean the way lunch is going. Some are open down one side, and you can see the loop of blood and go up inside. Sugar drifts past in rings. Fly the valleys, down among the roots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4f029b285d8a1149d97231c8ea933d5e, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7dc748b8f655441cfd6d14f088a2c85e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 16a947c0a27411ef7c988473819daa0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 174765200
+    RestlessExitVolume: 174762000
+    FrenzyEnterVolume: 174814600
+    FrenzyExitVolume: 174805000

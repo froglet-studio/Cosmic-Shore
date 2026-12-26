@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Only Crease Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Only Crease Again
+  Description: The core is a striped shirt that has been left in the basket for a week, and it is nothing but creases. An iron as big as a ship is going round it with the steam coming off, and behind the iron the cloth lies perfectly flat and every stripe runs straight. In front of it the stripes are all over the place. It has done about two thirds of the way round, and where it started there is already a new crease. Fly along the flat part until you catch up with the iron, then go on into the folds.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74af6ece6fb7775512f01702ed59aa7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 219ebcc2d8aa2751e6b6aca48d62f66d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 11032200
+    RestlessExitVolume: 11029000
+    FrenzyEnterVolume: 11079600
+    FrenzyExitVolume: 11070000

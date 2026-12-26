@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sky Hanging Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sky Hanging Down
+  Description: Now and then, behind a big storm, the underside of the cloud sags and comes down in pouches, hundreds of them, row behind row, as smooth as eggs. Here they go all the way round. The sun is very low on one side and has got in underneath, and on that side every one of them is lit orange from below, and then purple, and then it goes over into blue where the rain still is. On the core there is nothing but long grass, all leaning the same way, and one small house with a light on. Fly up between the pouches and weave along a row.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be11d78efdad7f19b0b1dd1f7f8de1d0, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0bb75761d621b2a8f54f13bfa8ad7204, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 760450dd8d4e9219e5167d660a2051c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 119028200
+    RestlessExitVolume: 119025000
+    FrenzyEnterVolume: 119076600
+    FrenzyExitVolume: 119067000

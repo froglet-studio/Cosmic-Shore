@@ -77,6 +77,7 @@ def horse(w, c, up, go, S, t, team, trim):
 
 
 def ride(w, k, d, a, b, S):
+    """One ride in one colour and white, as fairground canvas is, with horses in the next colour."""
     t0, t1, t2 = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
     R = 250 * S
 
@@ -94,8 +95,8 @@ def ride(w, k, d, a, b, S):
                 continue
             w.plate(pol(e, r, h), W.unit(d + o * tilt), np.cross(d, o), (wide, thick, math.tau * r / m * 0.93), tm)
     for j in range(7):                                           # the deck: boards in rings
-        ring((70 + 30 * j) * S, 0, 52, t2 if j % 2 else W.BLUE, 26 * S)
-    ring(R * 1.04, 0, 46, t1, 9, 20)
+        ring((70 + 30 * j) * S, 0, 52, t0 if j % 2 else W.BLUE, 26 * S)
+    ring(R * 1.04, 0, 46, t0, 9, 20)
     w.part = "drum"                                              # the middle: mirrors and panels, hollow
     for q in range(5):
         m = 12
@@ -104,7 +105,7 @@ def ride(w, k, d, a, b, S):
             o = a * math.cos(e) + b * math.sin(e)
             if q == 1 and i % 4 == 0:
                 continue
-            w.plate(pol(e, 50 * S, 24 + 42 * q), o, d, (50 * S * 2 * math.tan(math.pi / m) * 0.93, 7, 39 * S), W.BLUE if (i + q) % 2 else t1)
+            w.plate(pol(e, 50 * S, 24 + 42 * q), o, d, (50 * S * 2 * math.tan(math.pi / m) * 0.93, 7, 39 * S), W.BLUE if (i + q) % 2 else t0)
     w.part = "roof"                                              # the roof: striped gores, dipping to a scalloped edge
     m = 24
     prof = [(0.17, 330), (0.38, 286), (0.60, 256), (0.82, 236), (1.05, 224)]
@@ -114,20 +115,20 @@ def ride(w, k, d, a, b, S):
             o = a * math.cos(e) + b * math.sin(e)
             t = b * math.cos(e) - a * math.sin(e)
             go = o * (r1 - r0) * R + d * (h1 - h0) * S
-            w.plate(pol(e, (r0 + r1) / 2 * R, (h0 + h1) / 2), np.cross(t, go), go, ((r0 + r1) * R * math.tan(math.pi / m) * 0.93, 7, np.linalg.norm(go) * 0.95), t0 if i % 2 else t1)
+            w.plate(pol(e, (r0 + r1) / 2 * R, (h0 + h1) / 2), np.cross(t, go), go, ((r0 + r1) * R * math.tan(math.pi / m) * 0.93, 7, np.linalg.norm(go) * 0.95), t0 if i % 2 else W.BLUE)
     w.part = "edge"
     for i in range(m):
         e = math.tau * (i + 0.5) / m
         o = a * math.cos(e) + b * math.sin(e)
         for q, (wide, h) in enumerate(((0.94, 208), (0.70, 190), (0.38, 176))):
-            w.plate(pol(e, R * 1.07, h), o, np.cross(d, o), (15 * S, 6, 2 * R * 1.07 * math.tan(math.pi / m) * wide), t1 if i % 2 else t0)
+            w.plate(pol(e, R * 1.07, h), o, np.cross(d, o), (15 * S, 6, 2 * R * 1.07 * math.tan(math.pi / m) * wide), t0 if i % 2 else W.BLUE)
     w.part = "crown"
     for q in range(4):
         rr = (26, 34, 24, 10)[q] * S
-        ring(rr, 344 + 20 * q, 22, t2, 16 * S, 7, (-0.6, 0.0, 0.7, 1.2)[q], "crown")
+        ring(rr, 344 + 20 * q, 22, t1, 16 * S, 7, (-0.6, 0.0, 0.7, 1.2)[q], "crown")
     w.rod([pol(0, 0, 420), pol(0, 0, 486)], 6, 6, 36, W.BLUE)
     for i in range(4):
-        w.plate(pol(0, (12 + 15 * i) * S, 474 - 2 * i), b, a, (20 - 3 * i, 4, 15 * S), t0)
+        w.plate(pol(0, (12 + 15 * i) * S, 474 - 2 * i), b, a, (20 - 3 * i, 4, 15 * S), t1)
     for lane, (r, n) in enumerate(((112, 7), (194, 11))):        # the horses
         for i in range(n):
             e = math.tau * (i + 0.5 * lane) / n
@@ -135,7 +136,7 @@ def ride(w, k, d, a, b, S):
             go = b * math.cos(e) - a * math.sin(e)
             wave = 3 * e + 1.6 * lane
             c = pol(e, r * S, 98 + 26 * math.sin(wave))
-            horse(w, c, d, go, 0.92 * S * (0.86 if lane == 0 else 1.0), 2.0 * wave, (t0, t2)[(i + lane) % 2], (t1, W.BLUE)[(i + lane) % 2])
+            horse(w, c, d, go, 0.92 * S * (0.86 if lane == 0 else 1.0), 2.0 * wave, (t1, t2)[lane], W.BLUE)
             w.part = "pole"
             top = 330 - (330 - 224) * min(1, r / 262) ** 0.75 - 16
             w.rod([c + d * 27 * S, pol(e, r * S, top)], 6, 6, 40, W.BLUE)
@@ -150,7 +151,7 @@ def ride(w, k, d, a, b, S):
             o = a * math.cos(e) + b * math.sin(e)
             if q == 1 and i % 5 == 0:
                 continue
-            w.plate(d * (z0 + 19) + o * rr, W.unit(o + d * (0.6, 0.25, -0.1, -0.5)[q]), d, (2 * rr * math.tan(math.pi / m) * 0.90, 8, 36), t2 if q % 2 else t1)
+            w.plate(d * (z0 + 19) + o * rr, W.unit(o + d * (0.6, 0.25, -0.1, -0.5)[q]), d, (2 * rr * math.tan(math.pi / m) * 0.90, 8, 36), W.BLUE if q % 2 else t0)
     w.sow(pol(0.4, R * 1.09, 6), a, W.CLIMB)
     w.sow(pol(2.5, R * 1.09, 6), W.unit(a * math.cos(2.5) + b * math.sin(2.5)), W.LEDGE)
     w.sow(pol(1.2, 0.9 * R, 250), d, W.BASKET)
@@ -167,7 +168,7 @@ def ground(w):
             continue
         g = W.unit(C[k] - p * dots[k])
         ringn = int(math.acos(min(1, dots[k])) / 0.085)
-        w.plate(p * 447, p, np.cross(p, g), (28, 5, 40), (W.TEAMS[k % 3], W.BLUE, W.TEAMS[(k + 1) % 3])[ringn % 3])
+        w.plate(p * 447, p, np.cross(p, g), (28, 5, 40), W.BLUE if ringn % 3 else W.TEAMS[k % 3])
         if i % 27 == 0:
             w.sow(p * 454, p, (W.BED, W.WATER)[i % 2])
     room = detail.Room(w)
@@ -194,7 +195,7 @@ def ground(w):
                     w.part = "string"
                     w.plate(c * r, c, go, (5, 5, 40), W.BLUE)
                     w.part = "lamp"
-                    tm = W.TEAMS[i % 3]
+                    tm = W.TEAMS[(len(done) + (lane > 0)) % 3]          # a string of lamps in one colour
                     for z, ww in ((-13, 12), (-25, 18), (-37, 11)):
                         w.plate(c * (r + z), side, go, (10, ww, ww), tm)
 
@@ -218,7 +219,7 @@ SHOTS = {
     "under": by(2, 1.0, 300, 60, 1.6, 0, 150, 92),
     "over": by(3, 2.0, 420, 420, 2.0, 0, 170, 84),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Swings", "membrane": "PaperChains", "cytoplasm": ("Coin", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

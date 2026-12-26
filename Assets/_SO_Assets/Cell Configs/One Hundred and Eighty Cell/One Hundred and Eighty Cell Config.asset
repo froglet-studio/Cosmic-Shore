@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Hundred and Eighty Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Hundred and Eighty
+  Description: It is quite safe if you stand still. That is what the spider was told. She has a web on it, between the five and the twenty, and once every few seconds there is a thump, and the whole house shakes, and somebody says a number. She has worked out that they are trying to hit something, and that whatever it is they are not very good at it. They go for the thin red bit at the top. Nobody ever goes for the core. The core is the bull. It is right in the middle, and it is round, and it is red, and you would think that that was the entire idea. It asked about it once. It is worth fifty. The thin red bit is worth sixty, and it is not even in the middle of anything. So the bull sits there and looks at them, week after week, with its chest out. Last Christmas somebody hit it by mistake. They said sorry to the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: babc0cb031641c3d52e60e1290127de3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74c1d2ca0c56b4a2a278f82d9f79d34a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 140840200
+    RestlessExitVolume: 140837000
+    FrenzyEnterVolume: 140921600
+    FrenzyExitVolume: 140912000

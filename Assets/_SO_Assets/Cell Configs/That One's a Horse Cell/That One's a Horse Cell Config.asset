@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One's a Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One's a Horse
+  Description: Four people have sat in this cave all their lives, looking at the wall. The core is a fire behind them, and in front of the fire somebody carries wooden things on sticks. The four have never turned round. They are extremely good at it by now, and they keep the score on the rock, and the one on the left has just got the horse. There used to be five. The fifth is at the top of the stairs with a hand over his eyes. He will come back down and tell them. It will not go well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6631aee3afa0efd792d4f49912b7da5e, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e44382486695e20890781a6063d1a7a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10d39da413cbfa83f26fb4aa7ca50458, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 199151200
+    RestlessExitVolume: 199148000
+    FrenzyEnterVolume: 199205600
+    FrenzyExitVolume: 199196000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Drew a Smile on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Drew a Smile on It
+  Description: It is number forty-four and it is all steamed up. There are nineteen people on it and they have all been breathing. You cannot see a thing. So somebody has put a finger on the window. You have to do it, you know, it is not a thing that you decide. First there were two eyes, and then a mouth, and it was a good mouth, a bit higher on one side. And the lights came in at it. The whole town is going by out there in the wet, all gold, and it can only come in where the smile is. Then she got off at the library. The next person moved up, and looked at it for four stops, and gave it a heart. Somebody has done a cat. It is all beginning to run at the edges now. The core is the nose. That is a real one. There is a man out there in the rain, and he would very much like the bus to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94b3d6b529b75a927b3dd852d034dc45, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3055bec90d7da06288f5664bb86e929, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 98367200
+    RestlessExitVolume: 98364000
+    FrenzyEnterVolume: 98427600
+    FrenzyExitVolume: 98418000

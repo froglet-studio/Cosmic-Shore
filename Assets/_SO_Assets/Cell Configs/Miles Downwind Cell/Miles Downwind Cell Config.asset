@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Miles Downwind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Miles Downwind
+  Description: A moth has caught one thread of scent, and his feathers are up. Race the trough between the double combs from his brow to the very tip, slip out between two ribs, and follow the torn ribbons of scent back over the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 652428f3d1de23533647e4fa490c5d21, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5ec8f3b2f2a1a48a891a98d411bf700, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 37232200
+    RestlessExitVolume: 37229000
+    FrenzyEnterVolume: 37281600
+    FrenzyExitVolume: 37272000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do That Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do That Again
+  Description: It was a bone. It was off a vulture, and it was hollow, and he had been bored, because it was raining and it was the Ice Age. So he made a hole in it. Then he made four more. Then he blew down the end, to get the bits out. Everybody stopped. The dog stopped. A woman who had been telling the same story about an elk since the spring stopped. Nobody had ever heard anything like it, because there had never been anything like it. There had only been birds, and they never take requests. It went up and round the roof and came back down on the other side, and it was still nice. The core is the baby. She has been screaming since Thursday. She has just stopped, with her mouth still open, and forty people are looking at the man with the bone, and they are all thinking the same three words.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90156100a7e04f7fe9ba3afa2c0cd13a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 673aadf48371f17783ecc70ea1157eeb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 253970200
+    RestlessExitVolume: 253967000
+    FrenzyEnterVolume: 254030600
+    FrenzyExitVolume: 254021000

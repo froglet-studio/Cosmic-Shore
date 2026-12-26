@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Let Go of the Nut Cell Config
+  m_EditorClassIdentifier:
+  CellName: Let Go of the Nut
+  Description: It is a pot. It is made of wood, it grows on a tree, and it has a lid. And when it is ready the lid comes off, all by itself, and falls in the river. And inside there are nuts, and they are very good nuts, they are better than Brazils. And a monkey comes along and puts a hand in. And it gets hold of a nut. And it makes a fist. And now the hand will not come out. You see the difficulty. The hole is big enough for a hand, and it is not big enough for a hand with a nut in it. And all the monkey has to do is let go. That is all. It knows that, I think, at the back of its mind. It has been there since Wednesday. There is a proverb about it, that an old monkey does not put its hand in a pot, and I have looked, and there is one in there now with a white beard. Fly in over the rim, down past the arm, round the light, and out through the crack. Do not try to help.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3a101e2a2e95f4f19cd11fb5c69d36, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40d2009741ec19c62284e8767e0b62a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d77a92ac573f6d550d1014778c07aea7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 64575200
+    RestlessExitVolume: 64572000
+    FrenzyEnterVolume: 64621600
+    FrenzyExitVolume: 64612000

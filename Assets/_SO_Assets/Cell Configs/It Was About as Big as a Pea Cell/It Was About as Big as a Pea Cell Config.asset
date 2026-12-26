@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was About as Big as a Pea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was About as Big as a Pea
+  Description: There was a farmer, and he was digging in a post, and he found a bit of gold. It was about as big as a pea. He told his cousin not to tell anybody. That was on the Monday. By the next Monday there were ten thousand men on the farm. Each of them has got a square, and the square is two steps long and two steps wide, and you can dig down as far as you like but you must not dig sideways. So some people are a good deal lower than others. Everything has to be carried out in a sack, up a ladder, and then up another ladder. The hill has gone. It is a hole now, and it is as deep as the hill was high. The core is the pea. The farmer has still got it. He would quite like to have the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eea4934cac5d221679a18290f07f53b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8db583d0dca419db29d68042b5fec894, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 28400
+    FrenzyExit: 27800
+    RestlessEnterVolume: 182759200
+    RestlessExitVolume: 182756000
+    FrenzyEnterVolume: 182812600
+    FrenzyExitVolume: 182803000

@@ -16,7 +16,7 @@ KEY = "anglerfish"
 SEED = 239
 NAME = "The Lamp"
 DESCRIPTION = "Far down, the core is a lamp, and somebody is holding it. Follow the rod back from the light, slip in between teeth as long as towers, and look round the inside of the mouth before you leave."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Minnow", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Koi", "membrane": "Drizzle", "cytoplasm": ("Reef", "clumps"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living fish that hung its own light in front of its mouth",
     "today": "small creatures gather at a light and are safe there",
@@ -167,7 +167,7 @@ def build(w):
     teeth(w)
     lamp(w)
     prey(w)
-    B.first(w, "eye", "tooth")
+    B.first(w, "lip", "eye", "tooth")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.WATER, 9, air=(560, 1080))

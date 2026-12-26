@@ -149,7 +149,7 @@ def shore(w, rng):
         if n < 30 and room.free(d * 490, 40, 40):
             w.part = "stalk"
             w.rod([d * 430, d * 452], 7, 7, 11, W.BLUE)
-            feather_star(w, d * 452, d, size, W.TEAMS[n % 3], n, 0.55 + 0.5 * rng.random())
+            feather_star(w, d * 452, d, size, W.TEAMS[2], n, 0.55 + 0.5 * rng.random())
             n += 1
     room.see()
     tint = D.wander(8, 1.8)
@@ -158,7 +158,7 @@ def shore(w, rng):
         go = W.unit(across + np.cross(d, across) * rng.normal() * 0.45)
         size = 34 + 34 * rng.random() ** 1.5
         if room.free(d * 438, size * 0.36, 26):
-            rubble(w, d, go, size, W.TEAMS[int(3 * (0.5 + 0.499 * tint(d)[0]))] if k % 6 == 0 else W.BLUE, 1 + (k % 3 == 1))
+            rubble(w, d, go, size, W.TEAMS[0] if k % 6 == 0 else W.BLUE, 1 + (k % 3 == 1))
     room.see()
     n = 0
     for _ in range(600):
@@ -167,7 +167,7 @@ def shore(w, rng):
         p = d * rng.uniform(580, 1100)
         if n < 34 and room.free(p, size * 0.8 + 14):
             up = W.unit(np.cross(SWIRL, d) + d * rng.uniform(-0.3, 0.9))
-            feather_star(w, p, up, size, W.TEAMS[n % 3], n * 1.3, 0.35 + 0.8 * rng.random())
+            feather_star(w, p, up, size, W.TEAMS[2], n * 1.3, 0.35 + 0.8 * rng.random())
             room.see()
             n += 1
 
@@ -177,9 +177,9 @@ def build(w):
     for i, d in enumerate(W.fibonacci(12)):
         if i % 2:
             w.sow(d * 424, d, W.WATER)
-            holdfast(w, d * 424, d, W.TEAMS[i % 3], 46)
+            holdfast(w, d * 424, d, W.TEAMS[1], 46)
         else:
-            fan(w, d, shapes[i // 2 % 4], W.TEAMS[i // 2 % 3], 0.32 * math.sin(i * 2.1))
+            fan(w, d, shapes[i // 2 % 4], W.TEAMS[1], 0.32 * math.sin(i * 2.1))
     shore(w, np.random.default_rng(SEED))
 
 
@@ -190,7 +190,7 @@ SHOTS = {
     "shore": {"pos": [90, 500, 330], "target": [-300, 400, 60], "fov": 84},
     "near": {"pos": [700, 210, 640], "target": [420, 420, 330], "fov": 72},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Tussock", "cytoplasm": ("Minnow", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
     {"species": "Coral", "element": "Time", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.5},

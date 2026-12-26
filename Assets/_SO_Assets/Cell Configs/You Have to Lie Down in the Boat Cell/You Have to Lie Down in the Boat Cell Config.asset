@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Lie Down in the Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Lie Down in the Boat
+  Description: The man says lie down. He says it in four languages. You lie down flat in the boat on top of somebody's sandwiches, and he gets hold of a chain, and he waits, and he looks at the sea, and it goes up, and it goes up, and then it goes down and he pulls. There is a bump. Then you are in, and nobody says anything. The water is lit up. It is lit from underneath, as if someone had left a lamp on at the bottom of the bath. There is another hole, a big one, below the water, where the sun comes in, and it has to come through the sea to get to you, and the sea keeps all of the other colours. If you put your hand in it turns silver. An emperor used to swim here. Now it is five minutes each. He sings, and it goes round and comes back better. Then he says lie down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec2ea437d6bf5f9ae185da10ea0cc2f1, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 17250ad8af6c881b3fec4b2d45d696ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a14b4ccdc7a46bf076acbe4e39dacdfb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 106834200
+    RestlessExitVolume: 106831000
+    FrenzyEnterVolume: 106893600
+    FrenzyExitVolume: 106884000

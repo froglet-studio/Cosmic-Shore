@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Legs Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Legs Now
+  Description: First it is a full stop in some jelly. Then it is a comma. It has a tail and no legs, then a tail and two legs, then a tail and four, which is embarrassing, and then one day the tail is not there and it is sitting on a leaf wondering why it is wet. The core is the pond. Start at the jelly and go round with it, and see where you would have put the legs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da518461ece554deb61cdc8540017b9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 750ee73bbf07448e0e2eff9c63f46d48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 26981200
+    RestlessExitVolume: 26978000
+    FrenzyEnterVolume: 27030600
+    FrenzyExitVolume: 27021000

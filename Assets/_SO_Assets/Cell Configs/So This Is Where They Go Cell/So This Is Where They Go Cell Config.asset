@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So This Is Where They Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: So This Is Where They Go
+  Description: When there is trouble about, the ostrich puts its head in the sand. Everybody knows that, and everybody says how silly it is. This is the other end of it. There is a room down here. There is a bit of music, and a string of flags, and a worm in a bow tie who does the drinks. The core is one who has only just come down. She heard a lion. Which lion, they say. The one with the ear. Oh, him, they say, and somebody finds her a hat. There are nine of them in tonight, all by the neck. It is very pleasant, and nobody has ever told, and nobody ever will. Up on top there are nine large behinds in a row, and a lion with one good ear, who has lost his appetite.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1760f6ff6671807429786b3d7483426, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc2e676b89988c71daf21af2588bc7f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14000
+    RestlessExit: 13800
+    FrenzyEnter: 28600
+    FrenzyExit: 28000
+    RestlessEnterVolume: 225137200
+    RestlessExitVolume: 225134000
+    FrenzyEnterVolume: 225190600
+    FrenzyExitVolume: 225181000

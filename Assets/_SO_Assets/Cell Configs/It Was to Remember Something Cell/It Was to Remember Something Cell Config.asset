@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was to Remember Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was to Remember Something
+  Description: It was a very important thing. It was the sort of thing that you must not forget, and it said to itself, I will forget that. So it tied a knot in itself. That is what you do. You do it in your handkerchief, and it has not got a handkerchief. And that was two hundred and eleven years ago. And it took it ages, it had to grow round, and it had to grow back, and it had to go through the middle and it got its head stuck. And every spring all the leaves come out and they all say, go on then, what was it. And it stands there. And it can feel that there is a knot. And it goes through the alphabet. And there is an owl that knows. It told the owl, in case. And the owl is waiting to be asked. Fly in through the loop, round the light, over and under and over along the bark, and out by the roots. If it comes to you, say it out loud. It began with a P.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec0b223a89e2b7e021e5528b4deec1e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a096ff1f06ab38296eb39d0798a638f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 33361200
+    RestlessExitVolume: 33358000
+    FrenzyEnterVolume: 33408600
+    FrenzyExitVolume: 33399000

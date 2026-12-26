@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Said When Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Said When
+  Description: Everybody was ready. The man with the match was ready. Then there was some discussion about whether it was today, and they all went off to find out, and the wood came up. Fly in at the muzzle past the core, down the barrel in the dark, and out at the touch hole. There are wrens on the axle. They have asked if it might be left as it is, at least until the little ones are up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5b17c1ae420b2b257dab433fdf2fbd9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d500fb8a8cf37358566ce4999d79d90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 78414200
+    RestlessExitVolume: 78411000
+    FrenzyEnterVolume: 78461600
+    FrenzyExitVolume: 78452000

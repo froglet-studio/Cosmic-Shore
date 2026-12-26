@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One More Go, It Is Still Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: One More Go, It Is Still Wet
+  Description: It was dry about two minutes ago. Everybody knows that it was. But it has got a cord, and you pull it, and it hums, and when you let go it goes the other way, and there is a person of forty-six in this kitchen who has been told that dinner is ready. The core is in the middle, where it is calm. All the leaves have gone to the outside and lain down flat. The water is not going round at all. It only looks that way from in here. It goes in a straight line, out of the slots, the second that it is let go. Get in with the leaves and go round. There was a caterpillar. He is having the time of his life. One more go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9538de9a2c610a36f830039090e5543, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 717198f63c1e1ae81138befb6272ad4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 45474200
+    RestlessExitVolume: 45471000
+    FrenzyEnterVolume: 45521600
+    FrenzyExitVolume: 45512000

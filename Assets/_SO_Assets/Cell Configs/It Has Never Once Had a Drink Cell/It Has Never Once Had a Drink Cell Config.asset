@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Once Had a Drink Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Once Had a Drink
+  Description: It is an antelope that wanted to be a giraffe and went about it by standing up. It has its back feet on the ground and its front feet on a bough, and its neck goes on for some time after you expect it to stop. It has little lips, for picking between thorns. It gets what water there is out of the leaves, and that has always been enough. Come up its back, along the neck over the core, off the end of its nose, and down through the thorns.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd628f1c3e1c8698d2b69ccd218e6f40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d00c0e70141962da8284b52a38f07d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 73436200
+    RestlessExitVolume: 73433000
+    FrenzyEnterVolume: 73486600
+    FrenzyExitVolume: 73477000

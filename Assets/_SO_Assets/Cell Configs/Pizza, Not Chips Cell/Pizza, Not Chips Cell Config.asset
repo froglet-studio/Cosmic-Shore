@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Pizza, Not Chips Cell Config
+  m_EditorClassIdentifier:
+  CellName: Pizza, Not Chips
+  Description: Six white mountains stand round this world, and every one of them has a run winding down it from the summit with poles to go between. Chairs go up on a rope from each mountain to the next, fir trees crowd the bottoms of the slopes, and on two great ramps somebody has just let go and is leaning out over their skis. Take the chair up, pick a run, and keep your knees bent.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b1dc1dc6c05f2a3371fe3b33efddaa0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: abe1fdfa6022bf9f8cb2cd59078726b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 19295200
+    RestlessExitVolume: 19292000
+    FrenzyEnterVolume: 19343600
+    FrenzyExitVolume: 19334000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Flat Calm When We Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Flat Calm When We Left
+  Description: Nine yachts are racing round the inside of the sea with everything up. Three have their great round sails out in front, four are leaning so far over that the crew are standing on the side, and one has gone right over and is having a rest. Go along between the sails, inside a balloon of cloth, under a boom and round the buoy, and do mind your head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89fedabd079aa7025dd938f9f9c22329, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2fd441b6908c1a9ee8f9272f770ec3c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed72c69c4fdc5746c1df13b63f8373b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 59264200
+    RestlessExitVolume: 59261000
+    FrenzyEnterVolume: 59312600
+    FrenzyExitVolume: 59303000

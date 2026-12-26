@@ -9,6 +9,7 @@ import numpy as np
 
 import detail
 import land
+import setting
 import world as W
 
 KEY = "wrecks"
@@ -25,6 +26,7 @@ SHIPS = [((0.1, 1.0, 0.15), 0.3, 0.30, 600, 1.15, False), ((0.88, -0.35, 0.33), 
          ((-0.10, -0.42, -0.90), 0.8, 0.42, 590, 0.95, True)]
 
 
+PAINT = (W.JADE, W.RUBY, W.GOLD, W.RUBY)                         # one colour to a ship, keel to masthead, so that a hull reads as one hull
 SIZE = 1.36                                                      # a ship as a pilot sees it, against one as it was drawn
 
 
@@ -69,17 +71,16 @@ def sheer(t):
 def hull(w, i):
     d, a, b, roll, long, left, broken = frame_of(i)
     beam = long * 0.155
-    n = 15
+    n = 23
     ts = np.linspace(-0.97, 0.955, n)
-    
-    team, second = W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3]
+    team = PAINT[i]
     rng = np.random.default_rng(SEED + i)
 
     def skin(t, v, s, out=0.0):
         return place(i, t * long / 2, s * (half(t, v) * beam + out), 8 + v * sheer(t))
     w.part = "keel"
-    w.rod([place(i, t * long / 2, 0, 0) for t in np.linspace(-0.98, 0.72, 14)], 13, 16, 40, second)
-    w.rod([place(i, long / 2 * x, 0, z) for x, z in ((0.72, 0), (0.88, 26), (0.97, 84), (1.02, 170), (1.12, 212), (1.30, 250))], 11, 12, 40, second)
+    w.rod([place(i, t * long / 2, 0, 0) for t in np.linspace(-0.98, 0.72, 14)], 13, 16, 40, team)
+    w.rod([place(i, long / 2 * x, 0, z) for x, z in ((0.72, 0), (0.88, 26), (0.97, 84), (1.02, 170), (1.12, 212), (1.30, 250))], 11, 12, 40, team)
     w.part = "rib"
     for k, t in enumerate(ts):
         if left and k % 2:
@@ -104,7 +105,7 @@ def hull(w, i):
                     if r in (3, 5) and k % 3 == 1 and abs(t) < 0.8:
                         continue                                 # a gun port
                     rise = skin(t, v1, s) - skin(t, v0, s)
-                    w.plate(c, np.cross(p1 - p0, rise) * s, p1 - p0, (np.linalg.norm(rise) * 0.93, 6, np.linalg.norm(p1 - p0) * 0.96), second if r in (2, 6) else team)
+                    w.plate(c, np.cross(p1 - p0, rise) * s, p1 - p0, (np.linalg.norm(rise) * 0.93, 6, np.linalg.norm(p1 - p0) * 0.96), W.BLUE if r == 6 else team)               # a pale wale under the rail
         w.part = "deck"
         for v, lo, hi in ((0.40, -0.85, 0.8), (0.95, -0.95, 0.9)):
             for k in range(n - 1):
@@ -115,7 +116,7 @@ def hull(w, i):
                 L, Rr = skin(t, v, -1), skin(t, v, 1)
                 for q in (-1, 0, 1):
                     c = (L + Rr) / 2 + (Rr - L) * q * 0.30
-                    w.plate(c, np.cross(p1 - p0, Rr - L), p1 - p0, (np.linalg.norm(Rr - L) * 0.27, 5, np.linalg.norm(p1 - p0) * 0.93), W.TEAMS[(i + 2) % 3])
+                    w.plate(c, np.cross(p1 - p0, Rr - L), p1 - p0, (np.linalg.norm(Rr - L) * 0.27, 5, np.linalg.norm(p1 - p0) * 0.93), W.BLUE)
                 w.sow((L + Rr) / 2, W.unit(np.cross(p1 - p0, Rr - L)), (W.CLIMB, W.LEDGE)[k % 2])
         w.part = "gun"
         for r in (3, 5):
@@ -129,7 +130,7 @@ def hull(w, i):
     for m, (t, tall) in enumerate(((-0.55, 240), (0.02, 330), (0.52, 260))):
         if (i + m) % 4 == 1:
             tall *= 0.32                                         # snapped
-        w.rod([place(i, t * long / 2, 0, z) for z in np.linspace(12, 60 + tall, 9)], 13, 13, 52, second)
+        w.rod([place(i, t * long / 2, 0, z) for z in np.linspace(12, 60 + tall, 9)], 13, 13, 52, team)
         if tall < 200:
             continue
         for q, (h, wide) in enumerate(((0.52, 96), (0.80, 66))):
@@ -142,7 +143,7 @@ def hull(w, i):
                     drop = 62 * (1 - 0.35 * abs(y) / 2) * (0.55 + 0.45 * math.sin(2 * y + i) ** 2)
                     p0, p1 = place(i, t * long / 2 + 12, y * wide * 0.38, z - 7 + y * wide * 0.38 * tip), place(i, t * long / 2 + 24, y * wide * 0.38, z - 7 - drop)
                     along = place(i, t * long / 2 + 12, y * wide * 0.38 + 5, z) - place(i, t * long / 2 + 12, y * wide * 0.38, z)
-                    w.plate((p0 + p1) / 2, np.cross(p1 - p0, along), p1 - p0, (wide * 0.35, 4, np.linalg.norm(p1 - p0)), W.TEAMS[(i + 2) % 3])
+                    w.plate((p0 + p1) / 2, np.cross(p1 - p0, along), p1 - p0, (wide * 0.35, 4, np.linalg.norm(p1 - p0)), W.BLUE)
         w.sow(place(i, t * long / 2, 20, 60 + tall), d, W.BASKET)
 
 
@@ -160,7 +161,7 @@ def chains(w):
         done.append(d)
         i = len(done)
         u, v = W.tangent_pair(d)
-        team = W.TEAMS[i % 3]
+        team = W.GOLD                                            # rust
         w.part = "chain"
         n = 9
         pts = [W.unit(d + (u * 0.42 * math.sin(1.4 * t) + v * 0.10 * math.sin(4 * t))) * (520 + 590 * t ** 1.25) for t in np.linspace(0, 1, n * 2 + 1)]
@@ -177,9 +178,9 @@ def chains(w):
         w.part = "anchor"
         root = pts[0]
         for s in (-1, 1):
-            w.rod([d * 468 + u * s * r * math.sin(g) + d * 60 * (1 - math.cos(g)) for r, g in ((80, 0.0), (84, 0.5), (88, 1.0), (92, 1.4))], 15, 13, 36, W.TEAMS[(i + 1) % 3])
-            w.plate(d * 524 + u * s * 92, W.unit(u * s - d * 0.4), d, (32, 8, 34), W.TEAMS[(i + 1) % 3])
-        w.rod([d * 468, root], 14, 14, 50, W.TEAMS[(i + 1) % 3])
+            w.rod([d * 468 + u * s * r * math.sin(g) + d * 60 * (1 - math.cos(g)) for r, g in ((80, 0.0), (84, 0.5), (88, 1.0), (92, 1.4))], 15, 13, 36, W.GOLD)
+            w.plate(d * 524 + u * s * 92, W.unit(u * s - d * 0.4), d, (32, 8, 34), W.GOLD)
+        w.rod([d * 468, root], 14, 14, 50, W.GOLD)
         w.sow(d * 462 + v * 60, d, W.WATER)
 
 
@@ -197,7 +198,7 @@ def floor(w):
             C, G, L = land.even(run, max(3, round(land.span(run) * 446 / 47)))
             for k, (c, g, l) in enumerate(zip(C, G, L)):
                 side = np.cross(c, g)
-                w.plate(c * 446, W.unit(c + side * (0.35 if j % 2 else -0.35)), g, (31, 5, l * 446 * 0.93), W.TEAMS[(j // 2) % 3] if j % 2 else W.BLUE)
+                w.plate(c * 446, W.unit(c + side * (0.35 if j % 2 else -0.35)), g, (31, 5, l * 446 * 0.93), W.JADE if j % 6 == 3 else W.BLUE)
                 if (k * 5 + j) % 37 == 0:
                     w.sow(c * 454, c, W.BED if j % 2 else W.WATER)
     rng = np.random.default_rng(SEED + 5)
@@ -223,10 +224,21 @@ def floor(w):
         laid += 1
 
 
+def air(w):
+    """What was shut inside them when they went down is still coming out."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    for k, L in enumerate(e.lines(30, lambda p: W.unit(p) + 0.5 * W.unit(np.cross(np.array([0.3, 0.9, 0.3]), p)) * (1 + math.sin(p[0] / 120)), 620, 88, 235)):
+        if np.linalg.norm(L[0]) > np.linalg.norm(L[-1]):
+            L = L[::-1]
+        w.part = "bubble"
+        setting.bubbles(w, L, 58, W.TEAMS[k % 2 * 2], W.BLUE)
+
+
 def build(w):
     for i in range(len(SHIPS)):
         hull(w, i)
     chains(w)
+    air(w)
     floor(w)
 
 
@@ -241,7 +253,7 @@ SHOTS = {
     "ribs": by(2, 215, 0, 95, -100, 0, 60, 92),
     "broken": by(3, 60, -260, 150, -30, 0, 70),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Rigging", "cytoplasm": ("Boat", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 11, "cap": 15, "sites": W.BED, "scale": 1.4},
     {"species": "Anemone", "element": "Charge", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.6},

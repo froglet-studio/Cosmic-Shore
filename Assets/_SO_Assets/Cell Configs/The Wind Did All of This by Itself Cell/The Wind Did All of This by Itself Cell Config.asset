@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wind Did All of This by Itself Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wind Did All of This by Itself
+  Description: There was a plain here as high as the tops. The wind has blown the same way over it since before there was anybody, with a little sand in its hand, and rubbed. What it could not get hold of is still here, and it is all the same shape, blunt in front and long behind, like a fleet of ships turned over, or a great many dogs lying down. A boat builder would tell you that it is the right shape. You can fly between them down the wind and never touch a side. Now turn round, and go back up it, and see what they have been looking at all this time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b80d194ecfbd3d36e51c40b5d1705887, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1bdffb54f84356f67dcac0396db13f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 65867200
+    RestlessExitVolume: 65864000
+    FrenzyEnterVolume: 65914600
+    FrenzyExitVolume: 65905000

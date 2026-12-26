@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Leaves a Note Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Leaves a Note
+  Description: The leaves come up in the cold and have the place to themselves all winter, and wonder who they are doing it for. In spring they lie down. The whole summer there is nothing there at all. Then a storm comes, and three days after it there is a bare green stalk and a red firework on top of it, looking about for somebody to thank. It leaves a note. They have been writing to each other like this for a very long time. Fly in under the long curved stamens as under the ribs of an umbrella, over the ribbons, round the core, and down the bare stalk to see what is just coming up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85ae0942c09376e5258794f53f5b9f5e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 146986d54f5d20f7364b84bdadd9d06c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 39522200
+    RestlessExitVolume: 39519000
+    FrenzyEnterVolume: 39569600
+    FrenzyExitVolume: 39560000

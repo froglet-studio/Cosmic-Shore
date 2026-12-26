@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still January in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still January in There
+  Description: It is so hot outside that the dogs walk on three legs and take turns. They made the ice in the winter, out behind a long wall, a hand deep, at night. They cut it in the morning, before the sun came over, and slid it down into the hole and put straw on it, and then some more. Then they shut the door. The wall is made of mud and sand, and eggs, and goat hair, and ash, and it is as thick as a man lying down. The warm goes up to the point and out at the top. That was January. Now it is August, and a boy comes in with a tray, and he shuts the door behind him ever so quickly, and stands. He is only meant to be a minute. There is a melon down there. There is a man who lives across the road who has been in to see if he left his hat. That is the fourth time today.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac831fad8b193644cbb4a3c43c930287, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de0f9fc900e01e808e4c26a5aaf99e09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 421091200
+    RestlessExitVolume: 421088000
+    FrenzyEnterVolume: 421143600
+    FrenzyExitVolume: 421134000

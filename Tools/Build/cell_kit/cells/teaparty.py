@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "teaparty"
@@ -78,17 +79,18 @@ def frame_of(k):
 
 
 POT_AT = 770.0
+POT, CAKE, CUP = W.TEAMS                                         # one colour to a kind of thing, white where it is trimmed or iced
 
 
 def pot(w, k):
     d, g, up, fwd, x = frame_of(k)
-    A, B, C = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
+    A, B, C = POT, POT, W.BLUE
     o = d * POT_AT - g * 90
 
     def at(f, h, s=0.0):
         return o + fwd * f + up * h + x * s
     w.part = "pot"
-    band = lambda i: C if i % 2 else A
+    band = lambda i: C if i % 3 == 0 else A
     prof = [(66, -128, A), (80, -112, B), (122, -84, A), (152, -40, A), (160, 8, band), (146, 52, A), (112, 86, A), (74, 104, B)]
     m = 18
 
@@ -129,7 +131,7 @@ def cup_at(k):
 def cup(w, k):
     c, g = cup_at(k)
     g = W.unit(g - c * (g @ c))
-    A, B, C = W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3], W.TEAMS[k % 3]
+    A, B, C = CUP, CUP, W.BLUE
     o = c * 478
     w.part = "saucer"
     turned(w, o, c, g, [(50, -6, A), (96, -4, B), (138, 6, A), (172, 24, A), (182, 32, C)], 24, A, 1.0)
@@ -147,7 +149,7 @@ def cup(w, k):
         for i in range(m):
             e = math.tau * (i + 0.5 * (q % 2)) / m
             u = g * math.cos(e) + b * math.sin(e)
-            w.plate(o + c * (104 + 5 * math.cos(q * 2.2)) + u * r, W.unit(c + u * 0.35 * math.sin(q * 2.2)), np.cross(c, u), (17, 5, math.tau * r / m * 0.92), W.BLUE if q % 2 else C)
+            w.plate(o + c * (104 + 5 * math.cos(q * 2.2)) + u * r, W.unit(c + u * 0.35 * math.sin(q * 2.2)), np.cross(c, u), (17, 5, math.tau * r / m * 0.92), W.BLUE if q % 2 else POT)
     w.part = "splash"
     for i in range(9):
         e = math.tau * i / 9
@@ -182,7 +184,7 @@ def pour(w, k, p0, v0, p1):
         for i in range(len(P) - 1):
             t = pts[i + 1] - pts[i]
             u = (pts[i] + pts[i + 1]) / 2 - (P[i] + P[i + 1]) / 2
-            w.plate((pts[i] + pts[i + 1]) / 2, u, t, (13, 6, np.linalg.norm(t) * 0.95), W.BLUE if s % 2 else W.TEAMS[k % 3])
+            w.plate((pts[i] + pts[i + 1]) / 2, u, t, (13, 6, np.linalg.norm(t) * 0.95), W.BLUE if s % 2 else POT)
     return P
 
 
@@ -211,9 +213,9 @@ def cake(w, k):
     """Three tiers with one slice out, so the inside is a stair of rooms; icing over each edge, and candles on top."""
     d = CAKES[k]
     a, b = W.tangent_pair(d)
-    A, B, C = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
+    A, B, C = CAKE, W.BLUE, CAKE
     w.part = "stand"
-    turned(w, d * 458, d, a, [(70, 0, C), (40, 14, C), (22, 40, C), (22, 74, C), (60, 92, C), (182, 100, B)], 16, C, 1.0)
+    turned(w, d * 458, d, a, [(70, 0, C), (40, 14, C), (22, 40, C), (22, 74, C), (60, 92, C), (182, 100, C)], 16, C, 1.0)
     z = 562.0
     for q, (r, h) in enumerate(((150, 84), (106, 76), (64, 68))):
         m = (20, 16, 10)[q]
@@ -225,12 +227,12 @@ def cake(w, k):
                     continue
                 e = math.tau * (i + 0.5) / m
                 o = a * math.cos(e) + b * math.sin(e)
-                w.plate(d * (z + h * (0.25 + 0.5 * j)) + o * r, o, d, (2 * r * math.tan(math.pi / m) * 0.94, 9, h * 0.46), A if j else W.BLUE)
+                w.plate(d * (z + h * (0.25 + 0.5 * j)) + o * r, o, d, (2 * r * math.tan(math.pi / m) * 0.94, 9, h * 0.46), A)
         for e in (0.0, math.tau * round(m * 0.17) / m):          # the cut faces, in layers
             o = a * math.cos(e) + b * math.sin(e)
             t = b * math.cos(e) - a * math.sin(e)
             for j in range(4):
-                w.plate(d * (z + h * (j + 0.5) / 4) + o * r * 0.56, t, o, (h * 0.21, 7, r * 0.72), C if j % 2 else A)
+                w.plate(d * (z + h * (j + 0.5) / 4) + o * r * 0.56, t, o, (h * 0.21, 7, r * 0.72), W.BLUE if j % 2 else A)
         w.part = "icing"
         inner = (106, 64, 0)[q]
         for i in range(m):
@@ -248,7 +250,7 @@ def cake(w, k):
         e = math.tau * (i + 0.9) / 6
         o = a * math.cos(e) + b * math.sin(e)
         p = d * z + o * 42
-        w.rod([p, p + d * 62], 9, 9, 31, C if i % 2 else W.BLUE)
+        w.rod([p, p + d * 62], 9, 9, 31, CUP)
         for s in range(3):
             g = math.tau * s / 3
             v = a * math.cos(g) + b * math.sin(g)
@@ -266,7 +268,7 @@ def spoon(w, k):
     lie = W.unit(-b * 0.86 + g * 0.5)
     x = np.cross(c, lie)
     o = c * 530 + x * 178 - lie * 150
-    team = W.TEAMS[(k + 2) % 3]
+    team = CUP
     w.part = "spoon"
     for q, (r, dip) in enumerate(((14, -20), (30, -11), (43, 4))):
         m = (6, 10, 14)[q]
@@ -281,7 +283,7 @@ def spoon(w, k):
 
 
 def table(w):
-    """The cloth: a check of two colours, with sugar and spoons where there is room."""
+    """The cloth: a white check, with sugar and spoons where there is room."""
     room = detail.Room(w)
     rng = np.random.default_rng(SEED)
     w.part = "cloth"
@@ -297,7 +299,7 @@ def table(w):
             d = axis * math.sin(l) + (u * math.cos(e) + v * math.sin(e)) * math.cos(l)
             if not room.free(d * 457, 20, 1):
                 continue
-            w.plate(d * 457, d, axis - d * (axis @ d), (math.tau * math.cos(l) * 446 / m * 0.9, 5, 43), W.BLUE if q // 2 % 2 else W.TEAMS[2])
+            w.plate(d * 457, d, axis - d * (axis @ d), (math.tau * math.cos(l) * 446 / m * 0.9, 5, 43), W.BLUE)
     w.part = "sugar"
     n = 0
     for d in W.fibonacci(90):
@@ -312,9 +314,27 @@ def table(w):
         for nn, l in ((a, d), (-a, d), (b, d), (-b, d), (d, a)):
             for s in (-1, 1):
                 sd = np.cross(nn, l)
-                w.plate(c + nn * S + sd * s * S * 0.49, nn, l, (S * 0.90, 6, S * 1.86), W.TEAMS[n % 3])
+                w.plate(c + nn * S + sd * s * S * 0.49, nn, l, (S * 0.90, 6, S * 1.86), W.BLUE)
         n += 1
         room.see()
+
+
+def dropped(w):
+    """Sugar and biscuits, on their way to a cup or past it."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    for k, p in enumerate(e.places(62, 82, 215)):
+        q = W.unit(p)
+        n = W.unit(q * math.cos(1.7 * k) + W.tangent_pair(q)[k % 2] * math.sin(1.7 * k))
+        R = min(66, 0.62 * float(e.clear(p)[0]))
+        if k % 5 < 2:
+            w.part = "biscuit"
+            setting.biscuit(w, p, n, R, W.TEAMS[2], W.TEAMS[1])
+        else:
+            w.part = "sugar"
+            for j in range(3):
+                a = 2.1 * j + k
+                x, y = W.tangent_pair(n)
+                setting.sugar(w, p + (x * math.cos(a) + y * math.sin(a)) * R * 0.85 + n * R * 0.5 * (j - 1), W.unit(n + x * math.cos(3 * j + k)), R * 0.38, W.BLUE if j else W.TEAMS[0])
 
 
 def build(w):
@@ -323,9 +343,10 @@ def build(w):
         p1 = cup(w, k)
         pour(w, k, p0, v0, p1)
         d, g, up, fwd, x = frame_of(k)
-        steam(w, d * POT_AT - g * 90 + up * 120 + fwd * 30, W.unit(up + d), fwd, W.TEAMS[(k + 2) % 3])
+        steam(w, d * POT_AT - g * 90 + up * 120 + fwd * 30, W.unit(up + d), fwd, W.BLUE)
         cake(w, k)
         spoon(w, k)
+    dropped(w)
     table(w)
 
 
@@ -351,7 +372,7 @@ SHOTS = {
              "target": (CAKES[0] * 660).tolist(), "fov": 80, "up": CAKES[0].tolist()},
     "side": shot(3, 60, 200, -520, 60, -40, 0, 86),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Lace", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

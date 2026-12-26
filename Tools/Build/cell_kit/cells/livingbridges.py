@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -132,6 +133,8 @@ def build(w):
             z = 20 + 6 * math.sin(i * 1.9)
             w.plate(d * (T.FLOOR + 14) + g * z, W.unit(g + d * 0.6), np.cross(d, g), (28, 9, z * 1.1), W.TEAMS[i % 3])
         w.plate(d * (T.FLOOR + 30), d, T.round_about(d, i), (26, 8, 26), W.TEAMS[i % 3])
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[0], rock=W.TEAMS[1], cable=W.TEAMS[2], knot=W.TEAMS[2], deck=W.TEAMS[2], hanger=W.TEAMS[2], leaf=W.TEAMS[0])
 
 
 A0, B0 = LINKS[0]
@@ -144,7 +147,7 @@ SHOTS = {
     "deck": {"pos": (W.unit(TREES[A0] * 0.75 + TREES[B0] * 0.25) * 640).tolist(), "target": (W.unit(TREES[A0] * 0.1 + TREES[B0]) * 600).tolist(), "fov": 94},
     "over": {"pos": (M0 * 1120 - G0 * 100).tolist(), "target": (M0 * 560).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Croziers", "membrane": "Drizzle", "cytoplasm": ("Gull", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Monstera", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: People Bring Chairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: People Bring Chairs
+  Description: All day long it is a green thing on a wall, wound up tight, like an umbrella somebody was cross with. And in the evening, at about ten past seven, when the light goes, people come out. They bring chairs. They bring a flask. They sit in a row in the garden and nobody says anything, and they look at a bud. And nothing happens, and nothing happens, and somebody says, is it that one, and then it gives a sort of a shiver. And it lets go. It goes round. It goes all the way round and out, in about the time it takes to say so, and there is a great white thing the size of a plate, with a star on it, that was not there before, and it smells of the whole of the summer. And they all say ah. And in the morning it is over, and there is another one for tonight. Fly in on the turn, round with the folds, down the throat, round the light, and out as it opens. You are just in time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a368012275fe496e539f12b5c011890f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 96a56bb5005ff20d8bfc7a5cb03b3bd4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 55924200
+    RestlessExitVolume: 55921000
+    FrenzyEnterVolume: 55971600
+    FrenzyExitVolume: 55962000

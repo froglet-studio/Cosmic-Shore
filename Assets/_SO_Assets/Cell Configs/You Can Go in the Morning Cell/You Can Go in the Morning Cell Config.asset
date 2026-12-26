@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Go in the Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Go in the Morning
+  Description: It smells of something a fly would like, and there is a nice little roof, and a slide. So the fly goes down. And at the bottom it is a round room with windows in it, quite comfortable, and all the hairs in the neck are pointing the wrong way. Well. The fly walks round. The fly has a word with itself. There is a drink, on the house. And all night long the flower does not say anything, and in the morning, without any fuss, every one of the hairs goes limp and lies down, and the fly walks out of the front door with a bit of yellow on its back, and goes and does exactly the same thing next door. Fly in under the canopy, down the neck, round the core, and you may use the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1de605ac7e60c7e9c365919127e7b9f3, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 67a71567790ccb362d4c43933d986920, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f0a1d2fe7bce09bc25b1b1f890c382c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 90125200
+    RestlessExitVolume: 90122000
+    FrenzyEnterVolume: 90171600
+    FrenzyExitVolume: 90162000

@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "resonance"
@@ -134,6 +135,8 @@ def build(w):
         w.sow(d * skin(d) + n * 10, n, (W.LEDGE, W.CLIMB, W.WATER)[i % 3])
         if i % 2:
             w.sow(d * 450, d, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, skin=W.TEAMS[0], column=W.TEAMS[2], core=W.TEAMS[1], grain=W.TEAMS[1])
 
 
 def over(d, up):
@@ -154,7 +157,7 @@ SHOTS = {
     "column": {"pos": (FIVES[0] * 600 + W.tangent_pair(FIVES[0])[0] * 150).tolist(), "target": (FIVES[0] * 900).tolist(), "fov": 92, "up": W.tangent_pair(FIVES[0])[1].tolist()},
     "inside": view((0, 0.4, 1), -190, (0.7, 0.4, 0.8), -60, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Wicker", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Orrery", "membrane": "Wicker", "cytoplasm": ("Dust", "layers"), "sky": "Marbling"}
 FLORA = [
     {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
     {"species": "StarMoss", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.0},

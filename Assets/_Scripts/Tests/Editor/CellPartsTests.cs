@@ -1,3 +1,4 @@
+using CosmicShore.Core;
 using CosmicShore.Game;
 using CosmicShore.Gameplay;
 using NUnit.Framework;
@@ -36,7 +37,27 @@ namespace CosmicShore.Tests
                 Assert.IsNull(prefab.GetComponentInChildren<Collider>(), prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
+        }
+
+        [Test]
+        public void ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn()
+        {
+            int seen = 0;
+            foreach (var prefab in Prefabs("Nucleus"))
+            {
+                if (!prefab.TryGetComponent(out NucleusMotion _)) continue;
+                foreach (var filter in prefab.GetComponentsInChildren<MeshFilter>())
+                {
+                    if (filter.transform == prefab.transform) continue;
+                    Assert.AreEqual(Vector3.zero, filter.transform.localPosition, $"{prefab.name}: a part turns about the centre");
+                    Assert.AreEqual(Vector3.one, filter.transform.localScale, prefab.name);
+                    foreach (Vector3 v in filter.sharedMesh.vertices)
+                        Assert.LessOrEqual(v.magnitude, 1.001f, $"{prefab.name}: {filter.name} would leave the control zone as it turns");
+                }
+                seen++;
+            }
+            Assert.GreaterOrEqual(seen, 5);
         }
 
         [Test]
@@ -54,7 +75,7 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(preset.FrameCount * preset.CapsuleCount, preset.Rotations.Length, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -69,7 +90,7 @@ namespace CosmicShore.Tests
                 Assert.IsNotNull(prefab.GetComponent<MeshFilter>().sharedMesh, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -87,7 +108,7 @@ namespace CosmicShore.Tests
                         Vector3 p = CytoplasmLayouts.Place(layout, 1200f);
                         Assert.LessOrEqual(p.magnitude, 1200.1f, layout.ToString());
                         float d = CytoplasmLayouts.Density(layout, p / 1200f);
-                        Assert.IsTrue(d >= CytoplasmLayouts.Keep && d <= 1f, $"{layout}: density {d}");
+                        Assert.IsTrue(d >= CytoplasmLayouts.KeepOf(layout) && d <= 1f, $"{layout}: density {d}");
                         octants[(p.x > 0 ? 1 : 0) | (p.y > 0 ? 2 : 0) | (p.z > 0 ? 4 : 0)]++;
                     }
                     foreach (int n in octants) Assert.Greater(n, 80, $"{layout}: an eighth of the cell is nearly bare");
@@ -117,7 +138,77 @@ namespace CosmicShore.Tests
                 }
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 9);
+            Assert.GreaterOrEqual(seen, 37);
+        }
+
+        [Test]
+        public void EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff()
+        {
+            var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength" })
+            {
+                Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
+                Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");
+            }
+            Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
+        }
+
+        /// <summary>Two kinds of shard: each kind's are numbered without gaps at every count, so each fills its own array
+        /// and a field that grows never moves one. An <c>every</c> below 2 is a field of one kind.</summary>
+        [Test]
+        public void TwoKindsOfShardEachFillTheirOwnArray([Values(0, 1, 2, 5)] int every)
+        {
+            int first = 0, second = 0;
+            for (int i = 0; i < 200; i++)
+            {
+                bool companion = CytoplasmKinds.IsCompanion(i, every);
+                Assert.AreEqual(companion ? second++ : first++, CytoplasmKinds.Slot(i, every), $"shard {i}, one in {every}");
+                Assert.AreEqual(second, CytoplasmKinds.Companions(i + 1, every), $"of {i + 1}, one in {every}");
+            }
+            Assert.AreEqual(every > 1 ? 200 / every : 0, second);
+        }
+
+        [Test]
+        public void ASkyBeginsOutsideTheWallAndIsWholeInside()
+        {
+            const float radius = 3000f, far = 1e6f;
+            Assert.AreEqual(0f, SkyPassage.Arrival(radius * SkyPassage.Begins, radius, far), 1e-4f);
+            Assert.AreEqual(1f, SkyPassage.Arrival(radius * (SkyPassage.Begins - SkyPassage.Length), radius, far), 1e-4f);
+            Assert.AreEqual(1f, SkyPassage.Arrival(0f, radius, far), 1e-4f);
+            Assert.AreEqual(0f, SkyPassage.Arrival(100f, 0f, far), "a membrane not yet built has no sky");
+            // Half way between two worlds that nearly touch, neither has the sky.
+            Assert.AreEqual(0f, SkyPassage.Arrival(3050f, radius, 3050f), 1e-4f);
+        }
+
+        [Test]
+        public void ASkyPassageIsEachSkyAtItsEndsAndDarkBetween()
+        {
+            var from = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            var to = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/CellParts/Sky Nursery.mat");
+            var drawn = new Material(from);
+            // The clouds of this one are laid as the scene's are, only brighter; its stars are not.
+            var alike = new Material(from);
+            alike.SetFloat("_NebulaStrength", 1f);
+            alike.SetFloat("_StarDensity", 120f);
+            try
+            {
+                Assert.AreNotEqual(from.GetFloat("_NebulaScale"), to.GetFloat("_NebulaScale"), "this test needs a sky with clouds of its own");
+                foreach (var (arrival, sky, light) in new[] { (0f, from, 1f), (0.25f, from, 0.5f), (0.5f, to, 0f), (0.75f, to, 0.5f), (1f, to, 1f) })
+                {
+                    SkyPassage.Blend(drawn, from, to, arrival);
+                    Assert.AreEqual(sky.GetFloat("_NebulaStrength") * light, drawn.GetFloat("_NebulaStrength"), 1e-4f, $"at {arrival}");
+                    Assert.AreEqual(sky.GetFloat("_NebulaScale"), drawn.GetFloat("_NebulaScale"), 1e-4f, $"at {arrival}: a shape changes only in the dark");
+                    Assert.AreEqual(sky.GetColor("_NebulaColor1"), drawn.GetColor("_NebulaColor1"));
+                }
+                SkyPassage.Blend(drawn, from, alike, 0.5f);
+                Assert.AreEqual((from.GetFloat("_NebulaStrength") + 1f) * 0.5f, drawn.GetFloat("_NebulaStrength"), 1e-4f, "clouds laid alike never go dark");
+                Assert.AreEqual(0f, drawn.GetFloat("_StarBrightness"), 1e-4f, "stars laid differently do");
+            }
+            finally
+            {
+                Object.DestroyImmediate(drawn);
+                Object.DestroyImmediate(alike);
+            }
         }
     }
 }

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Ask Not to Be Woken Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Ask Not to Be Woken
+  Description: Everybody dropped off at once. It was in the middle of a Tuesday. The cook had her hand up to hit the boy, and they are both still there, and the soup is still there, and the fly on the wall has got its eyes shut. The core is the princess. It is the best sleep that anybody has ever had. The roses came in by the window in the first summer, to see. They have been very thoughtful about it. They went round the bed and up the posts, and over the door, and out at the roof, and they have grown thorns as long as your arm, and it is only so that nobody should come in and wake her. There have been eleven princes. They all had a sword and a speech. Now there is one more month, and there is somebody else at the hedge. He has not got a sword. He has got a cup of tea. The roses have had a word together, and they are thinking that it might be all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b80fa377fe57dc02a8c488ea4d8dbe8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c88e6c32b7dda144d2552442d3d90c99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16300
+    RestlessExit: 16100
+    FrenzyEnter: 28500
+    FrenzyExit: 27900
+    RestlessEnterVolume: 197144200
+    RestlessExitVolume: 197141000
+    FrenzyEnterVolume: 197330600
+    FrenzyExitVolume: 197321000

@@ -7,14 +7,15 @@ import math
 
 import numpy as np
 
+import setting
 import world as W
 
 KEY = "jaws"
 SEED = 31
 NAME = "Jaws"
 DESCRIPTION = "Twelve pairs of jaws hang open in a line, each bigger than the last. Thread them all without touching a tooth, because every tooth still stings."
-PARTS = {"nucleus": "DesertRose", "membrane": "Fangs", "cytoplasm": ("Splinter", "clumps"),
-         "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Fangs", "cytoplasm": ("Bone", "clumps"),
+         "sky": "Elder"}
 ORIGIN = {
     "maker": "twelve hunters that swam in line, each after the smaller one ahead, and lost their crystals there",
     "today": "a giant's body stands where its last crystal was taken, and its danger prisms stay dangerous (ECOSYSTEM 26.11)",
@@ -143,12 +144,24 @@ def lost(w):
             w.plate(d * 422 + go * L * (f0 + f1) / 2, side, go, (L * 0.52 * wide, 5, L * (f1 - f0)), W.TEAMS[k % 3] if k % 2 else W.BLUE)
 
 
+def fry(w):
+    """Everything small enough to have been chased by all twelve, still going the same way."""
+    a = math.radians(34)
+    e = setting.Empty(w, np.array([math.sin(a), 0.36, math.cos(a)]), 560)
+    ahead = np.array([0.0, -1.0, 0.0])                                      # the way the lane winds
+    way = lambda p: np.cross(ahead, p) + ahead * 330 * math.sin(p[0] / 230 + p[2] / 310)
+    for k, L in enumerate(e.lines(20, way, 760, 100, 290)):
+        setting.shoal(w, L, 62 + 22 * (k % 3), W.TEAMS[0] if k % 4 else W.BLUE, W.TEAMS[1] if k % 2 else W.TEAMS[2], seed=k)
+
+
+
 def build(w):
     own = owners()
     for i in range(N):
         jaw(w, i, own[i])
     for i in range(N):
         spine(w, i, own[i])
+    fry(w)
     lost(w)
 
 

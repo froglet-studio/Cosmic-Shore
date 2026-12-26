@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wound Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wound Up
+  Description: It looks as if it is going very fast. It is not going anywhere. It puts its nose down and its ears back and stays like that for a month, under the trees, in a wind that nobody else can feel. Then, when the flower is over, it takes hold of the stalk and winds it, round and round, tight as a watch, and pulls the seeds down to the ground, where the ants are waiting. Fly up between two petals, round the core, over the top, and down through the middle of a spring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2ac1d9ca69c3e5702944528728d044f, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95eec862640a3e832d2d711d1a78dcaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 911437c99469a57670671d4bdd0e7ddd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 85129200
+    RestlessExitVolume: 85126000
+    FrenzyEnterVolume: 85176600
+    FrenzyExitVolume: 85167000

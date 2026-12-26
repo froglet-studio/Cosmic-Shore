@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Doris Is Not Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: Doris Is Not Lost
+  Description: She is a hundred and forty metres long and she weighs the same as two hundred elephants, and she has got a name, because it is bad luck if they have not. She has got teeth all over her face. She goes round, very slowly, and leans, and she can do a whole street before lunch, and behind her there is a tunnel with a floor and lights in it. She was meant to come up at the library. She has been through a wine cellar. She has been through the corner of a swimming bath. She has been through a Roman, who was lying down, and somebody's shed, from underneath. There are eleven men on the back with a very large map, and it is being turned round. The core is Doris. She is not lost. She knows exactly where she is. She is here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e85fa5390f6db7c84ebc09c8d698b75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d48f0c639ae72e5899b338622d0eb06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 193030200
+    RestlessExitVolume: 193027000
+    FrenzyEnterVolume: 193082600
+    FrenzyExitVolume: 193073000

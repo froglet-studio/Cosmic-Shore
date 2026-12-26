@@ -55,7 +55,7 @@ def cone(w, d, a, z0, r0, z1, r1, team, thick=7):
 def glass(w, k):
     d = SPOTS[k]
     a, b = W.tangent_pair(d)
-    sand, wood, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
+    sand, wood, trim = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.BLUE
     H = HIGH - LOW
     w.part = "glass"
     for i in range(8):
@@ -100,7 +100,7 @@ def glass(w, k):
     m = max(1, round(rt / 34))
     for q in range(m):
         r0, r1 = rt * (1 - q / m), max(8, rt * (1 - (q + 1) / m))
-        cone(w, d, a, top - (rt - r0) * 0.62, r0, top - (rt - r1) * 0.62, r1, sand if q % 2 == 0 else trim)
+        cone(w, d, a, top - (rt - r0) * 0.62, r0, top - (rt - r1) * 0.62, r1, sand)
     # below: the dune, at the slope sand will hold
     fill = 0.05 + 0.27 * gone ** 0.55
     rb = prof(fill) - 15
@@ -109,7 +109,7 @@ def glass(w, k):
     peak = hb + rb * 0.62
     for q in range(m):
         r0, r1 = rb * (1 - q / m), max(4, rb * (1 - (q + 1) / m))
-        cone(w, d, a, hb + (rb - r0) * 0.62, r0, hb + (rb - r1) * 0.62, r1, sand if q % 2 == 0 else trim)
+        cone(w, d, a, hb + (rb - r0) * 0.62, r0, hb + (rb - r1) * 0.62, r1, sand)
     n = max(1, round((fill - 0.02) * H / 32))
     for q in range(n):
         h0, h1 = 0.02 + (fill - 0.02) * q / n, 0.02 + (fill - 0.02) * (q + 1) / n
@@ -186,7 +186,7 @@ SHOTS = {
     "below": shot(3, 118, 660, 700, 0.6, 104),
     "early": shot(0, 460, 760, 770, 2.0, 76),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Tracery", "cytoplasm": ("Grain", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Lithops", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

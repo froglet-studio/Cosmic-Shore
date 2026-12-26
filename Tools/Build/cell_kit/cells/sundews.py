@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -107,6 +108,8 @@ def plant(w, d, k, dom):
 def build(w):
     for k, d in enumerate(PLANTS):
         plant(w, d, k, DOMS[k])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, dew=W.TEAMS[2], bud=W.TEAMS[2], blade=W.TEAMS[0], petiole=W.TEAMS[0], stalk=W.TEAMS[1], rosette=W.TEAMS[1], scape=W.TEAMS[1])
 
 
 D0 = PLANTS[2]
@@ -118,7 +121,7 @@ SHOTS = {
     "under": {"pos": (D0 * 560 + O0 * 190).tolist(), "target": (D0 * 860 + O0 * 260).tolist(), "fov": 92},
     "wood": {"pos": (W.unit(D0 + O0 * 0.55) * 800).tolist(), "target": (D0 * 740).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "CottonGrass", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

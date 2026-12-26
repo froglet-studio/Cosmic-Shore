@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -131,6 +132,8 @@ def build(w):
         for z in range(4):
             g = T.ground(d, T.round_about(d, z * math.pi / 2 + 0.6), 138, 2)
             w.sow(g, g, W.BED)
+    leaf, flower, wood = W.TEAMS
+    detail.paint(w, leaf=leaf, bine=flower, cone=flower, pole=wood, string=wood, wire=wood, oast=wood, roof=wood, cowl=wood, hill=wood)
 
 
 SHOTS = {
@@ -139,7 +142,7 @@ SHOTS = {
     "tent": {"pos": at(1.0, 0.0, 800).tolist(), "target": at(1.6, 0.0, 820).tolist(), "fov": 96},
     "oast": {"pos": (AXIS * 700 + UA * 420).tolist(), "target": (AXIS * 640).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moire", "membrane": "Tendrils", "cytoplasm": ("Bee", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Poppy", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},

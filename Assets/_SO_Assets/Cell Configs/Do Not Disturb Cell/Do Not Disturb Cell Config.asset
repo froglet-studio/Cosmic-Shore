@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Disturb Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Disturb
+  Description: There was going to be a house round it. They put the bath in first, because of the size of the door, and then the money ran out. It has never been cold. The core is in up to the neck. Come down through the steam, round the core under the bubbles, and leave by the plug hole, which is bigger than it was. Take care on the bath mat. It is a pond.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2612b16dd59d8ba547ec0eb02ba154ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1aa9f1cf3a4af7873b5d1027ce878db9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 68486200
+    RestlessExitVolume: 68483000
+    FrenzyEnterVolume: 68533600
+    FrenzyExitVolume: 68524000

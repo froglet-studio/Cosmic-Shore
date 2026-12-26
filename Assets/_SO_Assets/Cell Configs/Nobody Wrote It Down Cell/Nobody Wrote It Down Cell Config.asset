@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Wrote It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Wrote It Down
+  Description: There was a pond in the village, and it had no bottom, everybody knew that. Then a man bought a pump. He pumped for seventeen days. It was not a pond. It was a hall, with four great pillars, and a stair going down into it, and the whole of the wall was covered in lines. They are all the same. They go this way for a bit, and then there is a row that goes that way, and there is not a hand's breadth anywhere that they left plain. A thousand people must have dug it, for years. It is a million cartloads. And nobody has said so. There are some very good books from that time, and they tell you what the emperor had for lunch, and there is not one word. There is a horse, and a fish, and a bird, high up on the one side. That is all that they said about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 830d88b99902d0dd3d98001d6ce28321, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e13d39b4a76cf9bb1f7e10f8f25bf542, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 144631200
+    RestlessExitVolume: 144628000
+    FrenzyEnterVolume: 144727600
+    FrenzyExitVolume: 144718000

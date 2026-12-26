@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -103,6 +104,8 @@ def build(w):
             g = W.unit(v * (0.5 + 0.22 * i) + d * (1.0 - 0.18 * i))
             L = 40 - 6 * i
             w.plate(b + np.cross(d, v) * (i - 1.5) * 10 + g * L / 2, v, g, (7.5, 2.4, L), W.BLUE if i == 1 else W.TEAMS[k % 3])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, branch=W.TEAMS[1], needle=W.TEAMS[0], rime=W.TEAMS[0], spine=W.TEAMS[2], root=W.TEAMS[2])
 
 
 D0 = TREES[5]
@@ -113,7 +116,7 @@ SHOTS = {
     "lee": {"pos": (D0 * 620 - V0 * 260).tolist(), "target": (D0 * 780).tolist(), "fov": 84},
     "plume": {"pos": (D0 * 850 + V0 * 215 + np.cross(D0, V0) * 60).tolist(), "target": (D0 * 780 + V0 * 60).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Antlers", "membrane": "Drizzle", "cytoplasm": ("Snowflake", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.7},
     {"species": "FrostFlower", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},

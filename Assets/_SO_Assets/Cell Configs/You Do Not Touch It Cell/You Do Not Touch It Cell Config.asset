@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Not Touch It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Not Touch It
+  Description: Hold very still. No, stiller than that, it can hear you breathing in. The core is the note, and it has nothing to stand on. There is a rod, and a loop, and in between them there is a field that you cannot see, and when a hand goes into it the whole thing bends and the sound goes up like a cold spoon down your back. Nobody has ever touched it. That is how you play it. The lines are the note, look, they shake when he shakes. Fly through them and it will notice you. In the third row there is a man with a cough and he is being so brave. It is that tune with the swan in it. They only ever use it for films with saucers in, and it only ever wanted to sing. Do not touch it. You can put your hand out, though. Go on. There.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49f07f7e1b3322065c7e780ed8cccc83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b05594cf482cfe02a357f6ca88dd0834, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 31419200
+    RestlessExitVolume: 31416000
+    FrenzyEnterVolume: 31467600
+    FrenzyExitVolume: 31458000

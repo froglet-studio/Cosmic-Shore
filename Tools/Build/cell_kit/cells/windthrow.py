@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -153,6 +154,8 @@ def build(w):
     for j, c in enumerate(T.spread(44, 684, jitter=0.6)):        # the first birches
         if j % 2 == 0 and max(float(c @ f) for f in feet) < math.cos(0.36):
             T.sapling(w, c * (T.FLOOR + 6), 150 + 60 * math.sin(j), W.TEAMS[(j // 2) % 3], lean=lee(c) * 0.4)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[2], bough=W.TEAMS[2], splinter=W.TEAMS[2], spoke=W.TEAMS[1], root=W.TEAMS[1], earth=W.TEAMS[1], spray=W.TEAMS[0], stone=W.TEAMS[0], pit=W.TEAMS[0])
 
 
 F = T.spread(N, 683, jitter=0.35)
@@ -165,7 +168,7 @@ SHOTS = {
     "along": {"pos": (D0 * 770 - G0 * 60 + S0 * 120).tolist(), "target": (D0 * 560 + G0 * 520).tolist(), "fov": 92},
     "lee": {"pos": (D0 * 900 + S0 * 440).tolist(), "target": (D0 * 560 + G0 * 180).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Spillikins", "cytoplasm": ("Needles", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "FallFern", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

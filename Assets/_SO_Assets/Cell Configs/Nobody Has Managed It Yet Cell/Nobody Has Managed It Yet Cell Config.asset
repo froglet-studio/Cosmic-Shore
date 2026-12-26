@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Managed It Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Managed It Yet
+  Description: There are seven bridges. On Sunday afternoons the whole town goes for a walk, and what they try to do is to go over every bridge once, and not one of them twice. It sounds easy. Everybody has got as far as six. You come round the last corner, feeling pleased, and there is the seventh bridge, and you are on the wrong side of it. The baker says that it was done once by his uncle. Then somebody wrote to a clever man in another town, and he did not even come and look. He counted how many bridges there were to each bit of land, on his fingers, and wrote back and said go home. Each bit has an odd number. The ribbon shows how far you can get. Try it, there is nobody watching.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8cada428e72bfac32d6976908ea404d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f2e601da221d8e3b6b6b48e708c71dcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 59472200
+    RestlessExitVolume: 59469000
+    FrenzyEnterVolume: 59518600
+    FrenzyExitVolume: 59509000

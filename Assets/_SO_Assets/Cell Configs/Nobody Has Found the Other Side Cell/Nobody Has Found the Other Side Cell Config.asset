@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Found the Other Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Found the Other Side
+  Description: Three people came in out of a tunnel with one good lamp. They thought that they had better follow the wall. So they followed it, for seven hours, and it went on bending the same way, and then they found some footprints, and they were their own. It was not the wall. It was a rock in the middle. The cave is so big that it has weather. You could put a cathedral in it, and then go and look for the cathedral. Somebody worked out that there was room for forty jumbo jets, and wrote it in a book, and one day forty jumbo jets turned up. They were very nice about it. The core is a hot air balloon that was sent up to find the ceiling. It has been going up since a quarter past nine. They can hear the burner now and then, and somebody up there saying, no, not yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cbf9c2b47dc3cfb0450588f378e7e38e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fe3874833b7a666e94f85e8349a3608, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 282621200
+    RestlessExitVolume: 282618000
+    FrenzyEnterVolume: 282674600
+    FrenzyExitVolume: 282665000

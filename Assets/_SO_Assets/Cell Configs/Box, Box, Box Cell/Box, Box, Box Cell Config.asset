@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Box, Box, Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: Box, Box, Box
+  Description: One racing circuit loops right round the world, twice before it meets itself again and over three bridges on the way, with ten cars nose to tail on it. Stands full of people look down on the corners, a row of lights hangs over the start, and one car is up on jacks in the pit lane with its wheels off. Join in behind the leader and stay between the kerbs for a whole lap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d25d27c17d618bd37e1d4ff2105147c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed7b55c5ff7343b18b25adbb148c20cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 21605200
+    RestlessExitVolume: 21602000
+    FrenzyEnterVolume: 21656600
+    FrenzyExitVolume: 21647000

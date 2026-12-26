@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Drying, It Is Growing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Drying, It Is Growing
+  Description: Everybody says to leave it and let it dry. It is not drying. You could pour it at the bottom of the sea and it would set. The core is one grain of cement, about four hours after it met the water, and it has started to grow. So has everybody else. Needles come out all over, very thin, very slowly, and they go out into the wet looking for somebody. Fly along them. They meet in the middle, and go in between each other like fingers, and that is it. That is what a bridge is. There are some flat six-sided plates as well, just growing about in the gaps on their own. Round the other side there is a very large hole with four toes, because next door has a cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a99cb2b0046492a8e2d7397e7cf65505, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48eee97be0389c5568dcca6990c878d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 30998200
+    RestlessExitVolume: 30995000
+    FrenzyEnterVolume: 31045600
+    FrenzyExitVolume: 31036000

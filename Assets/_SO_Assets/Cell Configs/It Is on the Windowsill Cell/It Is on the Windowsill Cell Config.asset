@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is on the Windowsill Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is on the Windowsill
+  Description: Everybody had one. You had a jam jar, and you had a piece of blotting paper, and you rolled it up and put it in, and you put a bean down the side so that you could see it. And you wrote your name on. And then you had to wait. And you came in every morning in your coat, and you looked, and it was a bean. And on the Thursday it had split. And there was a little white thing. And everybody was called over. And it went down, and it had a look round, and then another bit came out and went up, and it had never been told which was which. You could turn the jar over, and it would think about it, and turn round. And mine was the biggest. I am only telling you what the ruler said. I took it home on the bus, and I held it all the way. Fly in over the rim, down inside the roll, round the light, and out past the bean. Mind the label. It is a bit wet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7472d7f6f1760a3f459134db8a9dcdaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e74bf96f79a98544efde31e82e74dac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 16929200
+    RestlessExitVolume: 16926000
+    FrenzyEnterVolume: 16976600
+    FrenzyExitVolume: 16967000

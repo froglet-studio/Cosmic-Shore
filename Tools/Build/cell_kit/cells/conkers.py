@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -35,14 +37,12 @@ def seed(w, c, R, up, dom, k):
     w.part = "seed"
     n = 11
     path = [c + up * R * t for t in np.linspace(-0.985, 0.985, 9)]
+    first = len(w.c)
     T.stem(w, path, lambda t: R * math.sin(math.acos(np.clip(1.97 * t - 0.985, -1, 1))) ** 0.9 + 2, n, R * 0.31, dom, thick=6, stagger=0.5, long=0.93, fill=0.90)
-    o = T.round_about(up, k * 2.3)                              # the pale patch
-    w.part = "patch"
-    x, y = W.tangent_pair(o)
-    w.plate(c + o * (R + 7), o, x, (R * 0.55, 5, R * 0.55), W.BLUE)
-    for j in range(6):
-        g = x * math.cos(j * math.tau / 6) + y * math.sin(j * math.tau / 6)
-        w.plate(c + W.unit(o + g * 0.52) * (R + 6), W.unit(o + g * 0.52), np.cross(o, g), (R * 0.27, 5, R * 0.36), W.BLUE)
+    o = T.round_about(up, k * 2.3)                              # the pale patch: the shell itself, paler
+    for q in range(first, len(w.c)):
+        if W.unit(w.c[q] - c) @ o > 0.80:
+            w.dom[q] = W.BLUE
 
 
 def husk(w, c, up, R, gape, dom, k, inner=None):
@@ -133,6 +133,9 @@ def build(w):
             seed(w, d * (T.FLOOR + R + 10), R, W.unit(o + d * 0.4 * math.sin(k)), teams[(k // 3 + k) % 3], k)
         b = T.ground(d, o, 116, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, husk=W.TEAMS[0], prickle=W.TEAMS[0], leaf=W.TEAMS[0], seed=W.TEAMS[2], bough=W.TEAMS[1], stalk=W.TEAMS[1])
+    land.first(w, "patch")
 
 
 P0 = sky_line(0, 0.46)
@@ -145,7 +148,7 @@ SHOTS = {
     "husk": {"pos": (D0 * 640 + S0 * 300).tolist(), "target": (D0 * 800).tolist(), "fov": 86},
     "floor": {"pos": (D0 * 600 - G0 * 120 + S0 * 160).tolist(), "target": (D0 * 440 + G0 * 220).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Burr", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Spillikins", "cytoplasm": ("Hedgerow", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "GreatCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "Earthstar", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

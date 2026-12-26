@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Room to Grow Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Room to Grow
+  Description: Three into the same hole, miss one, three into the next. She does not look, she is watching the television. The core is about the size of a head, that is what they said on the telephone, anyway. It began as one loop, at the top, and it goes round and round and it is all still only one piece of wool, if you pulled the end you could have the whole thing back as a heap in about a minute. Fly along the edge and find the hook. It goes through, it catches, it comes back with a loop in its mouth, that is all that it knows how to do, and look what it has done. There are stripes, because there was not enough of the teal. It is much too big. Of course it is. They get bigger so quickly, and there is room to grow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2256e65ba5bf6913d92406cb3167ce1d, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd63867069d0a17e757e8fd1ff98a1fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24ce1f4466041c2d3ea6e104ea9d99ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 26213200
+    RestlessExitVolume: 26210000
+    FrenzyEnterVolume: 26260600
+    FrenzyExitVolume: 26251000

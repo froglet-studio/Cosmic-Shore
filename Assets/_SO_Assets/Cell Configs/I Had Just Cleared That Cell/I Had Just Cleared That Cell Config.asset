@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Had Just Cleared That Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Had Just Cleared That
+  Description: Snow has come down over the whole of the core, so deep that the cars are only bumps, and three snow ploughs are cutting a road through it that winds all the way round. Every plough throws up a great curling wave of snow to one side, and it comes down exactly where people have finished digging. Most of them are leaning on their shovels to watch it. Fly along the bottom of the road between the walls, then under one of the waves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fbdf0afe3783724ab752ddd7a1d81959, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5861cb35cfcaf3164da40b960fa2488, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 27917200
+    RestlessExitVolume: 27914000
+    FrenzyEnterVolume: 27964600
+    FrenzyExitVolume: 27955000

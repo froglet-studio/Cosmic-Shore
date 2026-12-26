@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not in Your Good Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not in Your Good Shoes
+  Description: It is the hottest day that there has ever been. The core is on the lawn going round and round, and the water comes out of the ends of the arms, and that is all that is pushing it. There is no motor. It is trying to get away from its own water. Every drop goes dead straight. It is only the arms that turn, so what you see is a curl, and the curl goes round and none of the water does. Look from above, it is very neat. Now wait outside until the wet part has gone by, and run. There are three gaps. Nobody has ever got through in a gap. You can hear them from the end of the road. And there is a rainbow, a small one, about as big as the shed, and a voice from the kitchen window saying oh no you don't. Not in your good shoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a2a9d99ae441d67f2379a139f713bf3d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e140d84746c2dab807f05e7f526c9fe5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9951f45df14c985e486e75be9920b681, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 19136200
+    RestlessExitVolume: 19133000
+    FrenzyEnterVolume: 19184600
+    FrenzyExitVolume: 19175000

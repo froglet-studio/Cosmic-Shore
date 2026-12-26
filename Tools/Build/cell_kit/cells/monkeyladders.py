@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -128,6 +129,8 @@ def build(w):
             cable(w, coil, 11, 2, dom, j)
         else:
             ladder(w, coil, 46, 8, dom, dom, j)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[1], step=W.TEAMS[0], rim=W.TEAMS[0], cable=W.TEAMS[2], leaf=W.TEAMS[2])
 
 
 F = T.spread(N, 719, jitter=0.4)
@@ -141,7 +144,7 @@ SHOTS = {
     "ride": {"pos": (M0 * 820 - W.unit(E0 - D0) * 190 + S0 * 70).tolist(), "target": (E0 * 840 + S0 * 30).tolist(), "fov": 94},
     "wood": {"pos": (D0 * 620 - S0 * 380).tolist(), "target": (D0 * 850 + S0 * 60).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Bolt", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "RootCurtain", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Rolls in a Circle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Rolls in a Circle
+  Description: Nobody here has got a nest. There is a shelf, and it is as wide as a book, and there are nine hundred of them on it, standing up, side by side, facing the wall. They all shout. They shout from March until August. It is not about anything. If one of them sits down then they all have to shuffle along. They have only the one egg each, and they have just put it down on the rock, on their feet, with a drop of three hundred feet at the back of it, and the sea. You would think that they had not thought about it. But it is not the same shape as other eggs. It is sharp at one end. If you push it, it does not go over the edge, it goes round. The core is an egg. It has got scribble on it. No two of them have got the same scribble, so that you know which is yours. Somebody pushed it. It went all the way round and it came back, and it feels that it has seen a good deal of the world.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 132dc8241347ab5d548796889219b3a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7914900ed8d4e47af9b71b4b12f1bb47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d1e6bd8d46f03ce8a9bf0a3d84a8d946, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 314853200
+    RestlessExitVolume: 314850000
+    FrenzyEnterVolume: 314918600
+    FrenzyExitVolume: 314909000

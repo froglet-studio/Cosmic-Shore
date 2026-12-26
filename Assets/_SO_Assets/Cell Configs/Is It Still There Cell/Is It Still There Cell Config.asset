@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Still There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Still There
+  Description: It is six in the morning and there is no school if it is still there. The window has gone white, all over ferns that nobody planted, and it is too cold to get out of bed and much too cold to stay in it. So somebody has got up on the sill in their socks and breathed on the glass, hard, for a long time, until there was a hole. Then they drew a face, because they had a finger. Come up through the ferns from the frame to the hole, and look out. It is still there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13a762fe4475bd1bd253401effe926d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63fd3ef0812be728482ad25da5b49778, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 79907200
+    RestlessExitVolume: 79904000
+    FrenzyEnterVolume: 79954600
+    FrenzyExitVolume: 79945000

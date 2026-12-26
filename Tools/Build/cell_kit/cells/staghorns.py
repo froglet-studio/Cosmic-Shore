@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -93,6 +94,8 @@ def build(w):
         for j in range(3):
             b = T.ground(d, T.round_about(d, j * math.tau / 3 + i), 142, 2)
             w.sow(b, b, W.BED)
+    blade, shield_, wood = W.TEAMS
+    detail.paint(w, blade=blade, shield=shield_, trunk=wood, bough=wood)
 
 
 D0 = T.spread(N, 751, jitter=0.3)[3]
@@ -105,7 +108,7 @@ SHOTS = {
     "below": {"pos": (D0 * 560 + G0 * 270).tolist(), "target": (D0 * 900 + G0 * 80).tolist(), "fov": 94},
     "wood": {"pos": (D0 * 760 + np.cross(D0, G0) * 520).tolist(), "target": (D0 * 800).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Sprig", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "TreeFern", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Cycad", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
