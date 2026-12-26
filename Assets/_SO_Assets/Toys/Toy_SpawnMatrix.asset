@@ -3866,6 +3866,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 440686e53f2a1709f13e77e61a22e3f9, type: 2}
     - {fileID: 11400000, guid: 8dd4b4032275c95bb5f720341f6e8095, type: 2}
     - {fileID: 11400000, guid: 86cd79356bcfcc27a4e1be6e1e301167, type: 2}
+  - Name: VeiledLady
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1c0acef08ad1c5dc567c9e609a0ef1e9, type: 2}
+    - {fileID: 11400000, guid: b97161afbae349cbbf559849174051cb, type: 2}
+    - {fileID: 11400000, guid: ffc73dd85f3edf1fb7cc0b26fdba58c3, type: 2}
+    - {fileID: 11400000, guid: 27ecad41165f0fe158c6dbd624e99f88, type: 2}
+  - Name: Mandrake
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5507d545e5beef4a01a0805d43bb88df, type: 2}
+    - {fileID: 11400000, guid: d11df683a57d693928c90c6272370f71, type: 2}
+    - {fileID: 11400000, guid: baf6c75ac8f6efc96000110e16aee179, type: 2}
+    - {fileID: 11400000, guid: 21d0169a0f29f8d9c0bddfcf6806064a, type: 2}
+  - Name: Peanut
+    ElementConfigs:
+    - {fileID: 11400000, guid: e575a6966f9187a10768576d15d60b12, type: 2}
+    - {fileID: 11400000, guid: d5164cc80861e178c90af77bb5a2dbd0, type: 2}
+    - {fileID: 11400000, guid: fa232c4b99920dc95168a560b1ba20f8, type: 2}
+    - {fileID: 11400000, guid: 0178dd760a690029b9dc641a0dc22a3e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5187,6 +5205,12 @@ MonoBehaviour:
     Description: "It is the same from every side, including the one you were hoping for. Each element is its own plant."
   - Species: Tubularia
     Description: "It looks like a flower and it eats. The grapes are not grapes. Each element is its own plant."
+  - Species: VeiledLady
+    Description: "The net comes down in an hour or two, about breakfast time. By evening it is gone. Each element is its own plant."
+  - Species: Mandrake
+    Description: "They say it screams when it is pulled up. This one has been pulled up. Each element is its own plant."
+  - Species: Peanut
+    Description: "It flowers in the light and then buries the result. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

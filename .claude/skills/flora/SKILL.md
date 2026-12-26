@@ -799,6 +799,14 @@ Each of these was wrong in the first picture and right after the change named.
   centre. Let the stalk helper cut its own line into pieces of ten or less, and "out of reach" never comes back.
 * **A spring needs five turns.** Three and a half turns of a wound stalk read as a wavy root; five or more of the same
   width read as a spring, and the bell on it as something that could be gone in an instant.
+* **Look for the plant's secret at the foot (2026-12-26).** Mandrake, peanut and veiled lady were each known at once by a
+  part that is usually out of sight: a root with legs, pods on pegs, a net skirt round the stalk. A plant that is only
+  leaves and a flower on top competes with two hundred others. Lift it out of the ground if the ground hides it.
+* **A gap between two leaf rows says feather.** The mandrake's first leaves were rows of plates laid across the vein, and
+  one judge in two said ginseng, "leaves like a fern". The same leaf in strips laid ALONG the vein, an inner strip and an
+  outer one turned up in a wave, touching end to end, is a broad leaf, and two of two then said mandrake.
+* **A net is diamonds on a widening ring.** Two bars down from every knot to the two knots below it, sixteen knots a row,
+  the rows further apart as the skirt widens, and a hem that sags between knots. It holds in all four elements.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
