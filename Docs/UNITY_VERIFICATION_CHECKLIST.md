@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Go Over the Bump**: Go under the car between the tracks, climb round the rocket to its nose, then follow the road to the pad.
+2. **Whatever You Do, Do Not Let Go**: Fly down the street between the houses, under the dog and past the teapot, and come up over the duck and the band.
+3. **Hello, Can You Hear Me Over There**: Start at the ship and follow the cable down, along the bottom over the hills, and up the island to the man in the hut.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit". Never run in Unity. Toy Box, Cell Selector.

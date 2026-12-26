@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There** (2026-12-25), three cells:
+
+- **Do Not Go Over the Bump**: A car as big as a football pitch, with eight tracks and a man in each corner, taking a rocket and its red tower along a road of river stones. There is a shed with the biggest door in the world, a launch pad on a hill, and crocodiles watching.
+- **Whatever You Do, Do Not Let Go**: A long street with houses on both sides and a parade going along it, with balloons as big as houses. There is a dog, a teapot, a fish, a potato and a duck with a hat full of rain, and people holding on to all of them.
+- **Hello, Can You Hear Me Over There**: A ship on top of the sea with a long cable coming out of the back of it, down through the dark and over all the hills on the bottom, to an island with a hut on it. Fish with their own lights are having a look.
+
 **The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit** (2026-12-25), three cells:
 
 - **The Next Bend Is on Thursday**: A red desert with one road going right round it, and one lorry with four trailers on the road. There are flat-topped mountains, wind pumps, kangaroos, and a pub with nothing on either side of it.
