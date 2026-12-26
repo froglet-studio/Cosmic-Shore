@@ -1,4 +1,4 @@
-"""People singing to an apple tree in the middle of the night, in January, and banging saucepans. They have hung toast in it for the robins, and poured a drink on its feet, and there is a man with a very large bowl. The core is up in the branches where the apples are going to be.
+"""People singing to an apple tree in the middle of the night, in January, and banging saucepans. They have hung toast in it for the robins, and poured a drink on its feet. The core is up in the branches where the apples are going to be.
 
 The tree has not said anything.
 """
