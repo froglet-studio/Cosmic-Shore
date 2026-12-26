@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off** (2026-12-25), three cells:
+
+- **It Is Coming, but There Is Time for Tea**: A glacier coming down a valley all the way round the world, in curved bands, with a string where a row of flags used to be and the flags bent like a bow below it. There is a hut on it, with two people at a table.
+- **It Lets Them In**: Heart-shaped walls of stone built on a tidal flat, that let fish in when the sea is high and keep them when it goes. Curls of tide hang over them.
+- **Quick, Take the Roof Off**: A hill town of round white houses with cone roofs of loose stone, and one of them has its roof in a heap on the ground.
+
 **They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It** (2026-12-25), three cells:
 
 - **They Said It Would Be Out by Friday**: A great round hole in a desert, going down in ledges, with fires burning on every ledge because somebody lit the gas fifty-four years ago. The drill that began it is lying on its side in there, and people have come with tents to sit round the edge.

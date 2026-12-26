@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Coming, but There Is Time for Tea**: Follow one of the two dark stripes of stones down the ice, over the hut and the flags, and off the end where the pieces break away.
+2. **It Lets Them In**: Drop between the walls at the point of a heart, where the fish end up, and come out along the curl of a wave.
+3. **Quick, Take the Roof Off**: Weave between the cones, then drop through the one that has no lid.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It". Never run in Unity. Toy Box, Cell Selector.
