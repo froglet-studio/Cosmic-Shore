@@ -1316,7 +1316,7 @@ def lightning():
 
     for p in M.relaxed(34, 191, rounds=20, jitter=0.6):
         stroke(p, W.unit(heading(p, rng.uniform(0, 6.28)) * 0.5 - (SKY_UP - p * (p @ SKY_UP))), int(rng.integers(14, 24)), 21.0, 3)
-    return pen.done(60)
+    return pen.done(60, bold=1.5)
 
 
 def steam():
@@ -1333,7 +1333,7 @@ def steam():
             c = np.array([x[-1] + hand * 0.034, y[-1]])
             curl = np.column_stack([c[0] - hand * r * np.cos(a), c[1] + r * np.sin(a)])
             pen.line(np.vstack([np.column_stack([x, y]), curl[1:]]), lambda s: 4.0 + 9.0 * math.sin(math.pi * min(1.0, s * 1.05)) ** 0.7)
-    return pen.done(30)
+    return pen.done(30, bold=1.45)
 
 
 def pawprints():

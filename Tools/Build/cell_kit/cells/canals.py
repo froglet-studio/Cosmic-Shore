@@ -266,7 +266,7 @@ SHOTS = {
     "roofs": shot(2, 1.0, 200, 420, 0.4, 60, 84),
     "square": shot(0, 0.5, 330, 330, 0.5, 100, 80),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Boat", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Boat", "layers"), "sky": "Currents"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

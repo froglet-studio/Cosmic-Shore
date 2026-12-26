@@ -137,7 +137,7 @@ SHOTS = {
     "whips": eye(-X * 560 + UP * 250 + Z * 330, X * 500 - UP * 420 - Z * 200, 100),
     "back": eye(-Z * 640 - UP * 160, Z * 700 + UP * 200, 104),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Ripples", "cytoplasm": ("Bubbles", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Armillary", "membrane": "Ripples", "cytoplasm": ("Bubbles", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "TubeSponge", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Halimeda", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

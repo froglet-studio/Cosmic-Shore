@@ -222,7 +222,7 @@ SHOTS = {
     "flags": by(4, 60, 90, 610, 380, 96),
     "valley": {"pos": (W.unit(PEAKS[0][0] + PEAKS[2][0] + PEAKS[4][0]) * 640).tolist(), "target": (PEAKS[2][0] * 900).tolist(), "fov": 98, "up": W.unit(PEAKS[0][0] + PEAKS[2][0] + PEAKS[4][0]).tolist()},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

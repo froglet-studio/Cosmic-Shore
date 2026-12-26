@@ -170,6 +170,30 @@ in each, and the emptiest place still gets some.
 | Frost | a net so faint it is felt more than seen | ice, microbes, knitting |
 | Pencil | very wide cells, drawn in pencil | drawings, machines, paper |
 | Vigil | two small lights at two ends of the dark | pairs, night streets, waiting |
+| Aurora | light hung in folds, right round | snow, birds, night, the north |
+| Pleats | one low hem of light in many narrow pleats | kelp, theatres, willows, jellies |
+| Colony | other cells, near and far | microbes, colonies, eggs |
+| Elder | one other cell, so near that it fills a third of the sky | one great creature, one lonely thing |
+| Moonrise | one other cell coming up over a level line of light | deserts, shores, fairs, night roads |
+| Shafts | light coming down through water | forests, ponds, halls, wrecks |
+| Upwelling | light coming up out of the floor | vents, roots, cellars, fires |
+| Currents | the lines of a chart, wide apart | rivers, wind, sailing, roads |
+| Marbling | the same lines crowded close | shells, stone, paper, fruit |
+
+**The last nine are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
+(`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
+drawn before and after, the shared sky is the same to the last texel. They mix with the older numbers, so a new sky may be a few
+sisters over a Horizon, or shafts through a Murk. Kept from trying them in the game:
+
+- **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
+- **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **They are lost on a cell that is a room.** Where the prisms themselves close the cell (most caves) no sky shows; leave it alone.
+- **A sister cell is a ball**: rim, veins on the near side and the far, a nucleus lit from the core's side. Never a disc.
+
+A change to the shader is made in three places: the shader, `Port/src/CosmicShore.Render/HyperSeaSkyboxGlsl.cs` with the names in
+`SkyboxPass.cs` (the game without Unity), and `cell_kit/sky_look.py` (the kit's pictures). `python3 Tools/Build/cell_kit/sky_proof.py
+--since <commit>` compiles the shipped HLSL, draws every sky with it and with the kit, and says where they part. A new thing in the
+sky also needs its line in `SkyPassage.Features`, or a voyage will make it jump.
 
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
 game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
@@ -182,7 +206,7 @@ of the membrane radius (`SkyPassage`). What two skies lay alike is mixed all the
 changes in the dark and comes up as the new one. So a sky that moves one thing (Nursery's clouds) crosses more gently than
 one that moves everything (River), and a world with no sky of its own changes nothing.
 
-The kit's pictures do not draw it; `python3 Tools/Build/cell_kit/sky.py [Name ...]` photographs skies in the real game in about a
+The kit's pictures draw it too; `python3 Tools/Build/cell_kit/sky.py [Name ...]` photographs skies in the real game in about a
 minute, one boot for all of them. New numbers in `parts/skies.py` need no asset and no build to be tried.
 
 ## Rules a part may not change

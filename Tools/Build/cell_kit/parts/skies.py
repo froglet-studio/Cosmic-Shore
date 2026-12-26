@@ -95,6 +95,27 @@ SKIES = {
     "Vigil": {**ALONE, "_AndromedaBrightness": 0.45, "_AndromedaSize": 0.09, "_AndromedaDirection": (-0.70, 0.28, 0.65), "_CoreBrightness": 0.4,
               "_CoreSize": 0.010, "_CoreHaloSize": 0.12, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.01, "_GalacticNormal": (0.2, 0.9, 0.4),
               "_CoreDirection": (0.75, -0.02, -0.64)},
+    # ---- lit by what only a cell's own sky has: curtains, shafts, currents, and other cells ----
+    # light hung in folds, right round
+    "Aurora": {**ALONE, "_CurtainStrength": 0.42, "_CurtainScale": 3.0, "_CurtainHeight": 0.05, "_StarBaseProb": 0.012, "_StarBrightness": 0.5},
+    # one low hem of light in many narrow pleats, like weed under a landing stage
+    "Pleats": {**ALONE, "_CurtainStrength": 0.34, "_CurtainScale": 8.0, "_CurtainHeight": -0.45},
+    # other cells, a colony of them, near and far
+    "Colony": {**ALONE, "_SisterStrength": 0.55, "_SisterCount": 8.0, "_SisterSize": 0.34, "_SisterSeed": 3.0, "_SisterDirection": (0.62, 0.30, -0.72)},
+    # one other cell, so near that it fills a third of the sky
+    "Elder": {**ALONE, "_SisterStrength": 0.45, "_SisterCount": 1.0, "_SisterVeins": 7.0, "_SisterSize": 0.80, "_SisterDirection": (-0.75, 0.25, 0.60),
+              "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # one other cell coming up over a level line of light
+    "Moonrise": {**ALONE, "_SisterStrength": 0.6, "_SisterCount": 1.0, "_SisterSize": 0.30, "_SisterDirection": (0.80, 0.16, 0.58),
+                 "_AtmosphereStrength": 0.07, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 8.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.6},
+    # light coming down through water
+    "Shafts": {**ALONE, "_ShaftStrength": 0.40, "_ShaftScale": 5.0, "_ShaftFalloff": 1.6, "_ShaftDirection": (0.25, 1.0, -0.15)},
+    # light coming up out of the floor
+    "Upwelling": {**ALONE, "_ShaftStrength": 0.45, "_ShaftScale": 9.0, "_ShaftFalloff": 2.6, "_ShaftDirection": (-0.2, -1.0, 0.3)},
+    # the lines of a chart, where the water runs level
+    "Currents": {**ALONE, "_CurrentStrength": 0.32, "_CurrentScale": 1.2, "_CurrentLines": 14.0},
+    # the lines crowded close: marbled paper
+    "Marbling": {**ALONE, "_CurrentStrength": 0.20, "_CurrentScale": 2.6, "_CurrentLines": 26.0, "_CurrentWidth": 0.002, "_NebulaStrength": 0.12},
 }
 
 

@@ -141,7 +141,7 @@ SHOTS = {
     "lee": {"pos": (A * 700 + G * 520 + AXIS * 160).tolist(), "target": (A * 700 + G * 60).tolist(), "fov": 82},
     "with": {"pos": (W.unit(A - G * .75 + AXIS * .15) * 760).tolist(), "target": (W.unit(A + G * .3) * 760).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Plumage", "cytoplasm": ("Samara", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Plumage", "cytoplasm": ("Samara", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 26, "cap": 36, "sites": W.BED, "scale": 1.2},
     {"species": "Llareta", "element": "Mass", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.6},

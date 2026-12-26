@@ -144,7 +144,7 @@ SHOTS = {
     "above": eye([-420, 1030, 180], [0, -100, 0], 110, (0, 0, -1)),
     "bubbles": eye([-960, 150, 420], [-100, -260, 0], 106),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Mudflat", "cytoplasm": ("Spoon", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Storm", "membrane": "Mudflat", "cytoplasm": ("Spoon", "streams"), "sky": "Marbling"}
 FLORA = [
     {"species": "Magnolia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Snowdrop", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

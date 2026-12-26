@@ -144,7 +144,7 @@ SHOTS = {
     "ride": {"pos": (M0 * 820 - W.unit(E0 - D0) * 190 + S0 * 70).tolist(), "target": (E0 * 840 + S0 * 30).tolist(), "fov": 94},
     "wood": {"pos": (D0 * 620 - S0 * 380).tolist(), "target": (D0 * 850 + S0 * 60).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Bolt", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Bolt", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "RootCurtain", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},

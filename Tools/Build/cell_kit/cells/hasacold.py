@@ -235,7 +235,7 @@ SHOTS = {
     "round": eye(X * 560 - Z * 260 + UP * 60, -X * 200 - Z * 940 + UP * 60, UP, 112),
     "back": eye(-Z * 800 + X * 360 + UP * 60, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Pappus", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Pappus", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

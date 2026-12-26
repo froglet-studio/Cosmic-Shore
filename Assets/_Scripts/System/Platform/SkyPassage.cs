@@ -51,6 +51,10 @@ namespace CosmicShore.Core
             new("_AndromedaBrightness", new[] { "_AndromedaSize" }, "_AndromedaDirection"),
             new("_CellOverlayStrength", new[] { "_CellOverlayScale", "_CellEdgeSharpness", "_DriftSpeed" }),
             new("_AtmosphereStrength", new[] { "_AtmosphereHeight", "_AtmosphereFalloff" }),
+            new("_CurtainStrength", new[] { "_CurtainScale", "_CurtainHeight", "_DriftSpeed" }),
+            new("_SisterStrength", new[] { "_SisterCount", "_SisterSize", "_SisterSeed", "_SisterVeins" }, "_SisterDirection", "_CoreDirection"),
+            new("_ShaftStrength", new[] { "_ShaftScale", "_ShaftFalloff", "_DriftSpeed" }, "_ShaftDirection"),
+            new("_CurrentStrength", new[] { "_CurrentScale", "_CurrentLines", "_CurrentWidth", "_DriftSpeed" }),
             // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
             new("_AmbientStrength", System.Array.Empty<string>()),
             new("_DustStrength", System.Array.Empty<string>()),

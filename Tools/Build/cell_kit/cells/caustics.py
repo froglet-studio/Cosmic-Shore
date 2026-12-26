@@ -198,7 +198,7 @@ SHOTS = {
     "net": look(at((0.1, -0.8, 0.6), 760), at((0.3, -0.9, 0.3), 456), 84),
     "rings": look(at((-1, 0.1, -0.3), 720), at((-0.5, 0.2, -0.85), 660), 92),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Ripples", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Ripples", "cytoplasm": ("Minnow", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 7, "sites": W.BED, "scale": 0.5},

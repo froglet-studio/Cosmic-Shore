@@ -15,7 +15,7 @@ KEY = "hippo"
 SEED = 503
 NAME = "That Is Not a Yawn"
 DESCRIPTION = "A hippopotamus has opened its mouth all the way, and the core is on its tongue. Fly in between the tusks, round the back of the core where the throat is, out at the corner of the jaw, and low over the water where the others are watching."
-PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Bubbles", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Bubbles", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living hippopotamus, making something clear",
     "today": "a creature either attacks or it does not, and there is no way to be told first",

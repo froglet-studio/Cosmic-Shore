@@ -196,7 +196,7 @@ SHOTS = {
     "cliff": eye(at(-0.35, 780, 60), at(1.3, 330, -60), 108, AX),
     "top": eye(at(2.6, 560, 900), at(0.4, 160, 0), 108),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Ripples", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Ripples", "cytoplasm": ("Spore", "even"), "sky": "Marbling"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

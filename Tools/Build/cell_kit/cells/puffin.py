@@ -15,7 +15,7 @@ KEY = "puffin"
 SEED = 509
 NAME = "Mouth Full"
 DESCRIPTION = "A puffin is standing at the door of its burrow with the core in its bill, so it cannot tell you about it. Fly in at the hinge of the bill, right round the core between the two halves, out over the painted ridge, and down the grass to the other doors."
-PARTS = {"nucleus": "Nest", "membrane": "Plumage", "cytoplasm": ("Feather", "even"), "sky": "River"}
+PARTS = {"nucleus": "Nest", "membrane": "Plumage", "cytoplasm": ("Feather", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living puffin, on its way home",
     "today": "a creature that finds something eats it there and then",

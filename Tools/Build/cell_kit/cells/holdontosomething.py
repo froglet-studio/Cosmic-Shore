@@ -170,7 +170,7 @@ SHOTS = {
     "boat": eye(at(-60, -960, -480), at(-120, 0, -640), 104),
     "front": eye(at(1080, -200, -130), at(0, 0, 0), 114),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

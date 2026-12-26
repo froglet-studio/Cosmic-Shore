@@ -209,7 +209,7 @@ SHOTS = {
     "town": by(PLATES[LEFT[2]], 210, -190, LIFT[LEFT[2]] + 200, LIFT[LEFT[2]] - 30),
     "within": {"pos": (CUT * 560 + W.tangent_pair(CUT)[1] * 90).tolist(), "target": (W.unit(CUT + 1.7 * W.tangent_pair(CUT)[0]) * 780).tolist(), "fov": 96, "up": CUT.tolist()},
 }
-PARTS = {"nucleus": "Ribcage", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Marbling"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

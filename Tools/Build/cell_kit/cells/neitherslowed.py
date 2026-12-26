@@ -251,7 +251,7 @@ SHOTS = {
     "geese": look(at(1.35, 1060, 0.30), at(0.80, 990, -0.05), 92, at(1.1, 1, 0)),
     "below": look(at(5.45, 540, -0.05), at(6.0, 700, 0.10), 104, at(5.6, 1, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Feather", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Feather", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

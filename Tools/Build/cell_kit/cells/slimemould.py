@@ -15,7 +15,7 @@ SEED = 21
 NAME = "Slime Mould"
 DESCRIPTION = "One living net has spread over the whole core in search of food. Fly inside its arteries from chamber to chamber, or skim the web of threads between them."
 PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Spore", "streams"),
-         "sky": "Abyss"}
+         "sky": "Colony"}
 ORIGIN = {
     "maker": "a slime mould that spread from one spore, kept every vein that carried food and let the rest thin",
     "today": "flora grow outward from a crystal and wither from the tips (ECOSYSTEM 26.10); no plant joins itself again",

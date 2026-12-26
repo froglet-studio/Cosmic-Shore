@@ -176,7 +176,7 @@ SHOTS = {
     "side": eye(at(0.45, 1.25, 1000), at(0.55, 0.2, 700), 96, _n),
     "tail": eye(at(-0.10, 0.25, 900), at(0.12, 0.0, 560), 96, _n),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Kelp", "cytoplasm": ("Jelly", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Kelp", "cytoplasm": ("Jelly", "layers"), "sky": "Pleats"}
 FLORA = [
     {"species": "TableCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Peacock", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

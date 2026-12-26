@@ -16,7 +16,7 @@ KEY = "pelican"
 SEED = 331
 NAME = "A Good Mouthful"
 DESCRIPTION = "A pelican has the core in its pouch. Fly in under the great bill, run round between the core and the stretched skin, and get out over the edge with the last of the water."
-PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Gull", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Gull", "streams"), "sky": "Currents"}
 ORIGIN = {
     "maker": "a living pelican, whose mouth holds more than the rest of it does",
     "today": "whoever reaches the core has it",

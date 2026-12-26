@@ -15,7 +15,7 @@ KEY = "seadragon"
 SEED = 523
 NAME = "Only Weed"
 DESCRIPTION = "There is nothing here but some weed that has drifted round the core. Fly along it from stem to stem, in and out of the leaves, until you come to the end that has an eye."
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living sea dragon, keeping quite still",
     "today": "every creature can be told from every plant at a glance",
