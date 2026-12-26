@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fourth Panel from the Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fourth Panel from the Left
+  Description: The house is on that side. You can hear them having their dinner. In here it is as wide as a person who has not had any. There is a stair that goes up between the library and the blue bedroom, and there is a ladder down behind the clock, and there are eyes in the third duke, if you stand on the box. You press the rose, and not that rose. There is a very small chapel with one candle. A man came in here on a Tuesday in 1588, because there were soldiers in the hall, and somebody pushed him a pie in through the bread oven, and told him to stay where he was until they came to say that it was all right. They meant to. They have changed the wallpaper eleven times. He has got a mouse. He knows everybody's secrets as far down as the war, and he has not told anybody one of them, and he does rather wish that somebody would ask. The core is the chimney. All of the passages go round it, because it is warm. There is a door in the bricks, as big as a tea tray, and he sleeps behind it, and there is a light under it, and his shoes are outside. He puts them out every night to be cleaned. In four hundred years nobody has ever cleaned them, but it would be rude to give up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24cf03d3724490db2711b123969d0be9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f7c5ad66b2e335db36f9f611dd5f1d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 186480200
+    RestlessExitVolume: 186477000
+    FrenzyEnterVolume: 186532600
+    FrenzyExitVolume: 186523000

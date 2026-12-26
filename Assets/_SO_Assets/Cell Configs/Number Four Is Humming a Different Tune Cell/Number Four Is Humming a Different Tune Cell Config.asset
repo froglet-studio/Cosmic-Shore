@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Number Four Is Humming a Different Tune Cell Config
+  m_EditorClassIdentifier:
+  CellName: Number Four Is Humming a Different Tune
+  Description: Down below there is a road that goes under the mountain for ten miles, and the people in the cars would like to breathe. So there is a room above it that nobody tells them about. There are six fans in here in a ring, and each is as big as a church, and they pull the sky down through a hole two thousand feet long and push it along to a lady in a small red car. They hum. It is a B flat, and you do not hear it with your ears, you hear it with your teeth. Magnus has looked after them for thirty-one years. He does not look at the dials. He puts one end of a screwdriver on the fan and the other end in his ear, and he shuts his eyes, and he says, she has got a cold. He has never been wrong. This morning he went round, one, two, three, and then he stood at number four for a long time, and then he sat down. It is not a cold. It is a tune. It is quite a good one. The marmots think so too. They used to come in for the warm. The core is number four. She has wanted to do this for years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ba4b010420acf82719abfde9ca2dee3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d805092b8fec16cb22a2edef00bd4220, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 131755200
+    RestlessExitVolume: 131752000
+    FrenzyEnterVolume: 131892600
+    FrenzyExitVolume: 131883000

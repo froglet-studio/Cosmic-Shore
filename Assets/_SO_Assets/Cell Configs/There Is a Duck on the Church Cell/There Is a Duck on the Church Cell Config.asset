@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Duck on the Church Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Duck on the Church
+  Description: There is no machine. People always look for the machine. There is a room with the light kept out, and there is one little hole, and the whole town comes in through it and stands on the wall on its head. There is the church, hanging down. There is the baker, and there is his dog. The pond is at the top with the ducks on, and nothing falls out. There goes a man on a bicycle, along the ceiling, and he has no idea. You can put out your hand and he will ride over it. It is not a picture. It is now. It works like this in the back of your eye as well, all day, upside down, and somebody in there turns it round for you and does not even mention it. The core is Miss Abernathy, who has shown people round since she was nineteen. She has spent so long in here, looking at the town, that one day it seemed to her to be the right way up and all of the visitors were not. She did not want to be rude. She has hung herself up by the feet, and she says that it is very much better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52b1598aa001b699ca11e9e38461935d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3faa41300f4222c2fd97388ae0bda69, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 143973200
+    RestlessExitVolume: 143970000
+    FrenzyEnterVolume: 144037600
+    FrenzyExitVolume: 144028000

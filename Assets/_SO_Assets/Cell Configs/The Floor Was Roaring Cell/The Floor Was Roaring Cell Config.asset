@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Floor Was Roaring Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Floor Was Roaring
+  Description: It was not much of a cave. It was a hole in a dry canyon, ninety feet deep, and at the bottom there was some rubble, and a hundred years ago some men had taken all of the bat droppings out of it for the garden, and gone away. But when the weather was about to change, the floor roared. You could put your ear to it. There was wind coming up between the stones. So some people from Colorado asked if they could dig, and they were told that they could not, and they asked again for about ten years. Then they dug. It took them three weekends in two years, and on the third one the stones fell in, and the wind blew the dust up over their heads. That was a Monday. They have found a hundred and fifty miles of it since. It is still going. There is a room with chandeliers in it. They are made of something like salt, as white as a sheet, and they hang down from the roof, eighteen feet long, all antlers and claws and feathers. They have been growing with nobody there since before there were people. You have got to take off your boots to go past them. If you want to go now you can not. They have put a door on it, and when the weather is about to change, the door whistles. The core is where they all start from.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad49cd8935e33bec90306141d8b5a73b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4bac59e0e9b6cbef78f09cc404ed88d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 117317200
+    RestlessExitVolume: 117314000
+    FrenzyEnterVolume: 117420600
+    FrenzyExitVolume: 117411000

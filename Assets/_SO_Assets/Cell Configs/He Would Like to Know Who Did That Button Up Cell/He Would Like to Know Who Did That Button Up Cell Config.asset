@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Know Who Did That Button Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Know Who Did That Button Up
+  Description: In 1972 some soldiers from Norway came to play their trumpets in Scotland, and one of them had an afternoon off, and he went to the zoo. He rather liked the penguins. He thought that they walked like the sergeant. So he asked if the soldiers could have one. The zoo said that they could, but that he would have to live here. They made him a corporal, to start with, because you cannot just come in at the top. Every few years they come back, and they look into how he has been getting on, and he has always been getting on very well, so they put him up one. He has been a sergeant, and he has been a colonel. The king made him a knight. They read out a letter that said he was in every way qualified. He stood quite still for nearly all of it. Now he is a general. Fifty men in tall hats have come over on an aeroplane, and they have to stand in two rows and look at nothing, while he goes along. He takes his time. He stops at one of them for no reason. He looks at a shoe. Nobody is allowed to laugh. It is the hardest thing that they do. The core is the general. He has a medal on his flipper, and he outranks nearly everybody. He did something on the carpet in 2008, and they all saluted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3a52f3459806b91c27344ca54a23b7f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63311f84c788b698d96b95c5b21fc953, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 167329200
+    RestlessExitVolume: 167326000
+    FrenzyEnterVolume: 167388600
+    FrenzyExitVolume: 167379000

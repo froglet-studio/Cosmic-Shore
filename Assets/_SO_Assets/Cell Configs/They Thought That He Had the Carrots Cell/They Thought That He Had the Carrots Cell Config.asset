@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Thought That He Had the Carrots Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Thought That He Had the Carrots
+  Description: He had just won a war, and he wanted a nice day out, so he said that they would all go and hunt rabbits. A man called Berthier was put in charge of the rabbits. He bought three thousand, and they were in cages all along the edge of a field, and there was a lunch. The horn went, and somebody opened the cages, and everybody waited for them to run away. They did not run away. He had got them from a farm. Not one of them had ever seen a field. They had only ever seen a man, and he comes at four o'clock with a bucket. So they looked at all of those people, and they picked the short one in the middle with the big hat, and they came. It was very funny for about a minute. Then they were up his legs. They were in his pockets. The soldiers hit out with sticks, and the coachmen cracked their whips, and the rabbits went round both sides, like an army, and met at the back. He ran for the coach and he got in, and he told them to drive. He had beaten Russia, and he had beaten Prussia. Some of the rabbits had got in first. They would like it to be known that they are very disappointed. The core is his hat. He is under it. If you hold a carrot up then he goes past the window every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad0c6802521a9984ddd18c921643c42e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5207d9a0610ea6b3c3a62ea0f5c102a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 189738200
+    RestlessExitVolume: 189735000
+    FrenzyEnterVolume: 189797600
+    FrenzyExitVolume: 189788000

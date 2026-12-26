@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Still Some Couscous Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Still Some Couscous
+  Description: The police were down there practising. There are a hundred and seventy miles of tunnels under Paris, where the stone came from, and nobody is allowed in, so it is a good place to practise. They moved a sheet that said that it was a building site, and they walked on, and a camera took their picture, and then some dogs started barking. It was a tape. After that it opened out. There was a cinema. Somebody had cut the seats out of the rock, in steps, and there was a proper screen, and a pile of films, some old, some new, none of them rude. Next door there was a bar. It had bottles, and tables and chairs, and there was a big pot for making couscous. It had electricity, and it had three telephone lines. Nobody knew what law it was. They went away to think, and three days later they came back with a man from the electric company, to see who was paying for it. And it was all gone. The wires had been cut, and the floor had been swept, and in the middle there was a piece of paper. It said, do not try to find us. They never did. The same people broke into a famous old building, later on, every night for a year, and they mended the clock. The core is the pot. It has been on since the start of the film.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76f0402cf93e300d611967ef7bf37b58, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd30ca4071c1b7bd8f15b600bdcd0542, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4554ebcd1bdb6cbf8560e05b49bfaa8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 209061200
+    RestlessExitVolume: 209058000
+    FrenzyEnterVolume: 209137600
+    FrenzyExitVolume: 209128000

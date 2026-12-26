@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is Tapping Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is Tapping
+  Description: It takes twenty-one days. It does not matter what you say to them. For twenty days there is nothing to see, only eggs, and somebody comes in with a pencil and turns every one of them over, and puts a cross on it, and turns the light down. It is a very quiet job. Then on the last night they start to talk. You can hear it if you put your ear close. They do not come out yet. They say it to each other through the shells, one at first, and then the one next to it, and then a whole shelf, so that they will all be ready at the same time. Nobody wants to be the first one in the room. Well, somebody has to be. The core is the egg that is tapping. It has made one hole and it has had a look at us, and it has gone back in to think. There is a boy called Tomas who is not supposed to be up. He has been here since two. He has not breathed out for some time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95261fcdb513539597942963c79b39b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fbce8b1ed3f73d739c5864a93dcb2cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17800
+    RestlessExit: 17600
+    FrenzyEnter: 32400
+    FrenzyExit: 31800
+    RestlessEnterVolume: 124383200
+    RestlessExitVolume: 124380000
+    FrenzyEnterVolume: 124436600
+    FrenzyExitVolume: 124427000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sheets Come Down at Half Past Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sheets Come Down at Half Past Nine
+  Description: There are four hundred rooms up there. At half past nine somebody opens a small door on every floor, and pushes. You hear it before you see it. Then it all comes down at once, sheets and sheets, and pillow cases, and a hundred and sixty towels, and it makes a noise like a big bird sitting down. Mrs. Oyelaran has been here for thirty years. She can tell you what sort of a night they have had on every floor. She has found a set of teeth, and a trumpet, and four rings, and a letter that she did not read, and a boy from room 212 who said that it was the best thing in the hotel. They let him go again. The machines all have names. The core is Big Doris. She is the oldest one, and she walks when she is spinning, so there are two men whose job it is to lean on her. She has eaten nine hundred socks. It is only ever the one. She has not got anything to say about it, and her mouth is full.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3b92cacb767cb2a5e82d917221a93b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15874e1a428eb22aca4a8bf3489f0463, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 26900
+    FrenzyExit: 26300
+    RestlessEnterVolume: 121267200
+    RestlessExitVolume: 121264000
+    FrenzyEnterVolume: 121319600
+    FrenzyExitVolume: 121310000
