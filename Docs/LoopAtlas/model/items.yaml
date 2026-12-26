@@ -405,3 +405,22 @@ items:
       the game work it competes with, and lets an editor plan it like any other idea.'
   src:
   - 'Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673'
+- id: cell-lineup-pick
+  name: Pick what the next cells need
+  area: art
+  is: Choose which new rule of growth or building comes next, and which of the 14 cells left in the lineup follow it.
+  in: x
+  prop:
+    s: add
+    note: 'Ten of the 24 drawn cells were built between 2026-12-22 and 2026-12-23 (PRs #3048, #3054, #3056, #3057), so the
+      open choice has moved from which cell to which rule. Garrett set the order of work on 2026-12-22 (beauty first, then
+      backwards to how it could come to be), every cell now states what the game still lacks for it (cell.py origins), and
+      he agreed the origin of all 24 on 2026-12-23. Those lines repeat: Combwild and Orb Webs both need a builder with no
+      last piece, Peacock and Thistledown both need a plant that lets a part go and drop, Plumes and Fiddleheads both need
+      a plant that spreads along a line, and Medusae, Nautilus and Whale Fall all need a living giant at the size of the
+      body they show. A new rule is his to decide. Put those four in front of him with the cells each would let the game
+      make by itself, build the one he picks through /ecology, then take the cells that lean on it from the 14 left. The
+      twelve built cells have never been opened in Unity, so fly them first: what they feel like may reorder the list.'
+  src:
+  - 'Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; cell.py origins; .claude/skills/cell-maker/SKILL.md;
+    PRs #3038, #3048, #3054, #3056, #3057'

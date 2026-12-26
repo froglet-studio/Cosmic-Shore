@@ -603,8 +603,16 @@
    "now": {
     "s": "built"
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Nothing sends a player to a new world. The Cell Selector lists 32 cells since 2026-12-23: Medusae and Combwild came in on 2026-12-21 (PR #3038) and ten more in the two days after (PRs #3048, #3054, #3056, #3057), each at the end of the list, and Garrett asked for dozens. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one, the shuffle can only land on one by chance, and the list does not say which worlds are new. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
+     "fill": "The newest cell is offered once as the day's activity, with its description as the thing to do there ('thread their open crowns'), and the list marks the worlds a player has not entered. A new cell then gives the toy-only player a reason to come back, as a new painting does."
+    }
+   ],
    "src": [
-    "Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)"
+    "Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)",
+    "Docs/ECOSYSTEM.md section 72 (the cell kit); Assets/_Scripts/System/Toys/DailyToyActivity.cs; PR #3038"
    ],
    "prop": {
     "s": "change",
@@ -735,6 +743,13 @@
    "plan": {
     "note": "Stays a toy. Voyages reuse its machinery and do not change it."
    },
+   "holes": [
+    {
+     "on": "n",
+     "q": "The new cells joined the corridor without being judged there. Wander_WithArk.asset authors no cell list, so the Arkway draws from the Cell Selector's own rotation, and twelve cell-kit worlds entered it between 2026-12-21 and 2026-12-23 (PRs #3038 to #3057). It builds each cell at prismStride 4, about one prism in four, with half the life (populationScale 0.5). In the six newest (Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall) the subject is itself a living plant, so half the life is half the subject: Peacock's four Space fans become two. All twelve were judged only whole, and their hand tests cover the Cell Selector and the Spawn Matrix only.",
+     "fill": "Give the cell kit a corridor picture (cell.py look with the Arkway's stride and half the plants) beside its whole-cell shots, and add an Arkway leg through each new cell to its hand tests. Let a cell name the plants that are its subject, so the corridor thins the undergrowth and keeps them. A world that still does not hold stays out of the corridor through the toy's own cell list."
+    }
+   ],
    "src": [
     "Docs/ToySystem/ARKWAY_PLAN.md",
     "Docs/Voyages/VOYAGES.md section 1"
@@ -2011,7 +2026,7 @@
     "Docs/ACTIVATION.md",
     "Docs/ModePreview/TRAINING_PLAN.md",
     "Docs/LoopAtlas/sim/REPORT.md",
-    "Tools/Analytics/server/README.md (PR"
+    "Tools/Analytics/server/README.md (PR #2929, 2026-12-15)"
    ]
   },
   {
@@ -2319,7 +2334,7 @@
    ],
    "prop": {
     "s": "change",
-    "note": "Since 2026-11-21 the painted pool holds 324 pilots (PRs 2318, 2328: 17 roster crews, each pilot a species pair no earlier one had), and an account is dealt 18 of them once (PaintedCrewSO). Make the dealt crew the start of this loop and the other ~300 its recruit pool: \"Recruit a pilot\" at port offers someone outside your crew, a species pair you do not hold yet, and standing is earned per pilot. Each new painted batch then restocks the port, a reason to come back that the Returner persona lacks (loop_timescale_sim, PR 2338: Returner 12% at D30 with every fix)."
+    "note": "Since 2026-12-23 the painted pool holds 655 pilots (PR #3052 added 312; it was 324 on 2026-11-21), and an account is dealt 18 of them once (PaintedCrewSO). Make the dealt crew the start of this loop and the other 637 its recruit pool: \"Recruit a pilot\" at port offers someone outside your crew, a species pair you do not hold yet, and standing is earned per pilot. Today a recruit is a rolled person, not a painted one (PORTRAITS.md), so a batch that nearly doubled the pool adds nobody to the crew of an account that already has one. Restocking the port from each batch would turn it into a reason to come back, which the Returner persona lacks (loop_timescale_sim, PR 2338: Returner 12% at D30 with every fix)."
    }
   },
   {
@@ -2947,10 +2962,15 @@
      "on": "x",
      "q": "Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?",
      "fill": "An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before it leaves is the cell's shared hunt."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-23 a hunted giant leaves its body (PR #3053, ECOSYSTEM.md section 26.11; Garrett: \"bodies stay, stingers too\"). A joust takes one crystal and the body swims on carrying its dead, and when the last crystal goes the whole body stands where it stopped. That makes a giant a hunt of several hearts with a landmark at the end, and this loop stops at \"Take it\". Two things are open: what a pilot does with the standing body, and who clears it. Inside a cell it is mass that counts, so several dead giants raise the cell's phase until grazers eat them, but a Kaiju circles outside the membrane, where no grazer reaches, so its body stands until a vessel takes it apart.",
+     "fill": "Add a last step, \"The body stays\", for giants only. It is a new place in the cell, ribs and stings to thread as in Whale Fall, and a meal that draws grazers with hearts of their own, so one big hunt starts the next small ones. A Kaiju's body, out where nothing eats it, is the one to watch first in play."
     }
    ],
    "src": [
-    "Docs/ECOSYSTEM.md",
+    "Docs/ECOSYSTEM.md (hearts; section 26.11, a giant leaves its body standing)",
     "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs",
     "Docs/Studios/SHAPESHIFTERS.md section 13",
     "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
@@ -12108,6 +12128,20 @@
    },
    "src": [
     "Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673"
+   ]
+  },
+  {
+   "id": "cell-lineup-pick",
+   "name": "Pick what the next cells need",
+   "area": "art",
+   "is": "Choose which new rule of growth or building comes next, and which of the 14 cells left in the lineup follow it.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Ten of the 24 drawn cells were built between 2026-12-22 and 2026-12-23 (PRs #3048, #3054, #3056, #3057), so the open choice has moved from which cell to which rule. Garrett set the order of work on 2026-12-22 (beauty first, then backwards to how it could come to be), every cell now states what the game still lacks for it (cell.py origins), and he agreed the origin of all 24 on 2026-12-23. Those lines repeat: Combwild and Orb Webs both need a builder with no last piece, Peacock and Thistledown both need a plant that lets a part go and drop, Plumes and Fiddleheads both need a plant that spreads along a line, and Medusae, Nautilus and Whale Fall all need a living giant at the size of the body they show. A new rule is his to decide. Put those four in front of him with the cells each would let the game make by itself, build the one he picks through /ecology, then take the cells that lean on it from the 14 left. The twelve built cells have never been opened in Unity, so fly them first: what they feel like may reorder the list."
+   },
+   "src": [
+    "Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; cell.py origins; .claude/skills/cell-maker/SKILL.md; PRs #3038, #3048, #3054, #3056, #3057"
    ]
   }
  ],
