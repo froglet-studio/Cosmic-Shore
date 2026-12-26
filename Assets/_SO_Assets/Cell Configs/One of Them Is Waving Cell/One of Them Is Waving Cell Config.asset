@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is Waving Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is Waving
+  Description: He was looking for a sixpence. He had got the glass out, and he had got down on his knees, and there was a bit of moss. And it was not moss. It had got edges. It had got a path in it. He has moved the glass in and he has moved it out, and he has breathed on it, and wiped it on his tie. There are about forty trees. There is a house, it has got washing. And there is a person on the doorstep, about as big as a comma, looking straight up at him, at the eye, at all of it, with the lashes going up and down like a wood in the wind. And they are not running about. They are not a bit surprised. It comes most Sundays. Fly in under the lashes, round the light, up over the lid, and along the rim, and down the handle past the thumb, and land in the small wood. Then look up. Then you had better wave as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cb7ce280fd142b8b870cb818092f385, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58843c6054f2ed269fa388bc3a1fd2e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 17169200
+    RestlessExitVolume: 17166000
+    FrenzyEnterVolume: 17215600
+    FrenzyExitVolume: 17206000
