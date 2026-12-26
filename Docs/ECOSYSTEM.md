@@ -15454,6 +15454,14 @@ And three built on an unusual plan:
 
 They ask for a creature that can be made again from any piece of itself, for one that stands still on stilts and lets the sea bring things, and for one with a wing on every limb.
 
+And three with a tool of its own each:
+
+- **Born With One in Its Mouth**: a spoonbill in the shallows that has shut its bill on the core.
+- **He Built It Himself**: a stickleback's nest woven round the core, open at both ends, with him over the door and her having a look.
+- **Nothing Has Tried It Twice**: an ankylosaur under the core, with its tail swung right over and the club about to come down.
+
+They ask for a creature that feels for its food and never looks, for one that builds a house out of the plants of the cell, and for one that answers with its tail.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

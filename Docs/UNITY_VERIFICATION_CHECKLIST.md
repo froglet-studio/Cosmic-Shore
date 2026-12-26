@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Born With One in Its Mouth, He Built It Himself and Nothing Has Tried It Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Born With One in Its Mouth**: fly along the bill and between the two halves of the spoon. Is there room beside the core?
+2. **He Built It Himself**: go in at the front door and out at the back. Can you get past the core inside the nest?
+3. **Nothing Has Tried It Twice**: fly along the back, up the tail and out past the club. Does it read as one animal?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Cut It in Half If You Like, It Does Not Go Out to Eat and Four Wings Seemed Like a Good Idea (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
