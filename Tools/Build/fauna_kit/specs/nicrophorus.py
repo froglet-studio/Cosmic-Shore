@@ -41,13 +41,15 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -8.0, 19.0, 14.0, droop=0.7, vane=0)          # drawn from above, then lifted: a domed back, legs bent down
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(7.0, 0.6), P(14.0, 4.4), P(16.0, 9.0), P(30.0, 11.0), P(46.0, 10.6), P(60.0, 7.0), P(63.0, 4.0), P(69.0, 9.6), P(78.0, 9.0), P(84.0, 1.0), P(88.0, 1.6), P(96.0, 1.0), P(102.0, -4.0), P(103.0, -8.0)], (2.8, 1.8), 5.0)          # one edge: tail tip, square wing case, shield, head
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(7.0, -16.6), P(14.0, -20.4), P(16.0, -25.0), P(30.0, -27.0), P(46.0, -26.6), P(60.0, -23.0), P(63.0, -20.0), P(69.0, -25.6), P(78.0, -25.0), P(84.0, -17.0), P(88.0, -17.6), P(96.0, -17.0), P(102.0, -12.0), K.along(top, 0.985)[0]], (2.8, 1.8), 5.0)          # the other
     limbs += [top, low]
+    limbs.append(rib(f"Keel{k}", f"Fore{k}", [K.along(top, 0.03)[0], V(21.0, -8.3, -8.0), V(46.2, -11.0, -8.0), V(71.4, -6.6, -8.0), P(84.0, -8.0)], (1.6, 1.0), 9.0, normal=out))          # the belly: what is under the back when it is seen from the side
+    limbs.append(rib(f"Belt{k}", f"Fore{k}", [min((K.along(top, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 46.2)), V(46.2, -11.0, -8.0), min((K.along(low, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 46.2))], (1.4, 1.4), 9.0, normal=out))          # and a hoop under it, so the belly hangs from both sides
     prisms += K.plates(low, (0.24, 0.32, 0.40, 0.48), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
     limbs.append(rib(f"Lamp{k}", f"Fore{k}", [P(15.0, 7.0), P(15.0, -23.0)], (2.0, 2.0), 6.0, normal=out))          # where the wing cases stop short

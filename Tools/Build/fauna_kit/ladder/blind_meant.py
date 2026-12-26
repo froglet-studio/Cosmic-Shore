@@ -382,6 +382,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "vanessa": ("a red admiral", ["butterfly", "admiral"], ["moth"]),
  "zygaena": ("a burnet moth", ["burnet", "zygaena"], ["moth", "butterfly", "beetle"]),
  "heliconius": ("a zebra longwing", ["butterfly", "longwing", "heliconi"], ["moth", "dragonfly"]),
+ "trichius": ("a bee beetle", ["bee beetle", "trichius", "chafer", "scarab", "flower beetle"], ["beetle", "burying beetle"]),
+ "cicindela": ("a tiger beetle", ["tiger beetle", "cicindela"], ["beetle", "ground beetle", "ant"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

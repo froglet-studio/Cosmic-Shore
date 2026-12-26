@@ -41,7 +41,7 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -20.0, 5.0, 3.0, droop=0, vane=0.45)          # drawn from above, then lifted: a domed back, wings held in a V
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)

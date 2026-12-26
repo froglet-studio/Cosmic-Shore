@@ -41,7 +41,7 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -8.0, 24.0, 7.0, droop=0.4, vane=0)          # drawn from above, then lifted: a domed back, legs bent down
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
@@ -49,6 +49,7 @@ for k, a in enumerate(K.angles(N)):
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(3.0, c + 9.0), P(6.0, c + 19.0), P(13.0, c + 24.0), P(26.0, c + 24.0), P(42.0, c + 20.0), P(58.0, c + 14.6), P(67.0, c + 10.6), P(72.0, c + 9.0), P(80.0, c + 7.0), P(83.0, c + 4.6), P(89.0, c + 4.4), P(92.0, c)], (2.8, 1.8), 5.0)          # the edge of one folded wing, a shoulder, half a head
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(3.0, c - 9.0), P(6.0, c - 19.0), P(13.0, c - 24.0), P(26.0, c - 24.0), P(42.0, c - 20.0), P(58.0, c - 14.6), P(67.0, c - 10.6), P(72.0, c - 9.0), P(80.0, c - 7.0), P(83.0, c - 4.6), P(89.0, c - 4.4), K.along(top, 0.985)[0]], (2.8, 1.8), 5.0)          # and the other
     limbs += [top, low]
+    limbs.append(rib(f"Belt{k}", f"Fore{k}", [min((K.along(top, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 38.5)), V(38.5, -9.0, -8.0), min((K.along(low, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 38.5))], (1.4, 1.4), 9.0, normal=out))          # a hoop under it: the belly, seen from the side
     prisms += K.plates(low, (0.20, 0.28, 0.36, 0.44), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
     limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.01)[0], P(14.0, c), P(40.0, c), P(66.0, c)], (2.0, 2.0), 22.0, normal=out))          # the seam between the wings

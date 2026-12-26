@@ -41,20 +41,23 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -16.0, 15.0, 13.0, droop=0, vane=0.35)          # drawn from above, then lifted: a domed back, wings held in a V
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
+    ang = a
     c = -16.0          # the line down the middle of it
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(8.0, c + 9.0), P(18.0, c + 14.0), P(32.0, c + 15.6), P(46.0, c + 12.6), P(55.0, c + 7.0), P(59.0, c + 8.0), P(66.0, c + 14.6), P(76.0, c + 14.6), P(84.0, c + 9.0), P(87.0, c + 5.0), P(90.0, c + 14.0), P(97.0, c + 15.0), P(104.0, c + 9.0), P(107.0, c)], (2.8, 1.8), 5.0)          # one edge: tail, waist, back, a wide head
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(8.0, c - 9.0), P(18.0, c - 14.0), P(32.0, c - 15.6), P(46.0, c - 12.6), P(55.0, c - 7.0), P(59.0, c - 8.0), P(66.0, c - 14.6), P(76.0, c - 14.6), P(84.0, c - 9.0), P(87.0, c - 5.0), P(90.0, c - 14.0), P(97.0, c - 15.0), P(104.0, c - 9.0), K.along(top, 0.985)[0]], (2.8, 1.8), 5.0)          # the other
     limbs += [top, low]
+    limbs.append(rib(f"Keel{k}", f"Fore{k}", [K.along(top, 0.03)[0], V(17.5, -9.8, -16.0), V(38.5, -13.0, -16.0), V(59.5, -7.8, -16.0), P(70.0, -16.0)], (1.6, 1.0), 9.0, normal=out))          # the belly: what is under the back when it is seen from the side
+    limbs.append(rib(f"Belt{k}", f"Fore{k}", [min((K.along(top, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 38.5)), V(38.5, -13.0, -16.0), min((K.along(low, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 38.5))], (1.4, 1.4), 9.0, normal=out))          # and a hoop under it, so the belly hangs from both sides
     prisms += K.plates(low, (0.24, 0.32, 0.40, 0.48), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
-    limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.735)[0], K.along(low, 0.75)[0]], (1.8, 1.8), 6.0, normal=out))          # the neck
+    limbs.append(rib(f"Lamp{k}", f"Fore{k}", K.across(P, ang, c, K.along(top, 0.735)[0], K.along(low, 0.75)[0]), (1.8, 1.8), 6.0, normal=out))          # the neck
     for q, (t0, t1) in enumerate(((0.145, 0.205), (0.24, 0.265), (0.31, 0.37), (0.405, 0.43))):          # double bands: a broad and a fine, twice
-        a = rib(f"Bar{k}_{q}", f"Fore{k}", [K.along(top, t0)[0], K.along(low, t0 + 0.035)[0]], (1.2, 1.2), 14.0, normal=out)
-        b = rib(f"BarIn{k}_{q}", f"Fore{k}", [K.along(top, t1)[0], K.along(low, t1 + 0.035)[0]], (1.2, 1.2), 14.0, normal=out)
+        a = rib(f"Bar{k}_{q}", f"Fore{k}", K.across(P, ang, c, K.along(top, t0)[0], K.along(low, t0 + 0.035)[0]), (1.2, 1.2), 14.0, normal=out)
+        b = rib(f"BarIn{k}_{q}", f"Fore{k}", K.across(P, ang, c, K.along(top, t1)[0], K.along(low, t1 + 0.035)[0]), (1.2, 1.2), 14.0, normal=out)
         limbs += [a, b]
         membranes.append(K.web(a, b, 2))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):

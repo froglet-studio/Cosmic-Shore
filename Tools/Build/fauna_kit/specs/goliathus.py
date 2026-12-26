@@ -41,16 +41,17 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -8.0, 26.0, 14.0, droop=0.8, vane=0)          # drawn from above, then lifted: a domed back, legs bent down
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(8.0, 6.0), P(20.0, 13.0), P(36.0, 16.0), P(52.0, 16.6), P(59.0, 14.6), P(65.0, 18.4), P(76.0, 17.4), P(87.0, 8.0), P(91.0, 1.0), P(101.0, 0.6), P(102.0, -8.0)], (3.0, 1.8), 5.0)          # one edge: wing case, shield, head
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(8.0, -22.0), P(20.0, -29.0), P(36.0, -32.0), P(52.0, -32.6), P(59.0, -30.6), P(65.0, -34.4), P(76.0, -33.4), P(87.0, -24.0), P(91.0, -17.0), P(101.0, -16.6), K.along(top, 0.985)[0]], (3.0, 1.8), 5.0)          # the other
     limbs += [top, low]
+    limbs.append(rib(f"Keel{k}", f"Fore{k}", [K.along(top, 0.03)[0], V(21.5, -9.7, -8.0), V(47.3, -13.0, -8.0), V(73.1, -7.8, -8.0), P(86.0, -8.0)], (1.6, 1.0), 9.0, normal=out))          # the belly: what is under the back when it is seen from the side
     prisms += K.plates(low, (0.24, 0.32, 0.40, 0.48), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
-    limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.585)[0], P(57.0, -8.0), K.along(low, 0.60)[0]], (2.0, 2.0), 6.0, normal=out))          # where the shield begins
+    limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.585)[0], P(57.0, 5.0), P(57.0, -8.0), P(57.0, -21.0), K.along(low, 0.60)[0]], (2.0, 2.0), 6.0, normal=out))          # where the shield begins
     lampn = len(limbs) - 1
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         a = rib(f"Crest{k}_{i}", f"{name}{k}", [K.along(side, t)[0] for t in (0.06, 0.18, 0.30, 0.42, 0.52)], (1.2, 1.2), 14.0, normal=out)          # a dark wing case, solid

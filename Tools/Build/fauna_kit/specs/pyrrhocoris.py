@@ -41,7 +41,7 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -8.0, 24.0, 13.0, droop=0.8, vane=0)          # drawn from above, then lifted: a domed back, legs bent down
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
@@ -49,6 +49,8 @@ for k, a in enumerate(K.angles(N)):
     top = rib(f"Fore{k}", None, [P(1.8, -1.6), P(8.0, c + 11.0), P(18.0, c + 19.0), P(32.0, c + 24.0), P(46.0, c + 24.4), P(58.0, c + 21.0), P(66.0, c + 17.4), P(76.0, c + 13.0), P(83.0, c + 7.6), P(88.0, c + 8.0), P(94.0, c + 4.0), P(98.0, c)], (2.8, 1.8), 5.0)          # one edge: back, collar, head
     low = rib(f"Hind{k}", None, [P(1.8, -1.6), P(8.0, c - 11.0), P(18.0, c - 19.0), P(32.0, c - 24.0), P(46.0, c - 24.4), P(58.0, c - 21.0), P(66.0, c - 17.4), P(76.0, c - 13.0), P(83.0, c - 7.6), P(88.0, c - 8.0), P(94.0, c - 4.0), K.along(top, 0.985)[0]], (2.8, 1.8), 5.0)          # the other
     limbs += [top, low]
+    limbs.append(rib(f"Keel{k}", f"Fore{k}", [K.along(top, 0.03)[0], V(21.0, -8.3, -8.0), V(46.2, -11.0, -8.0), V(71.4, -6.6, -8.0), P(84.0, -8.0)], (1.6, 1.0), 9.0, normal=out))          # the belly: what is under the back when it is seen from the side
+    limbs.append(rib(f"Belt{k}", f"Fore{k}", [min((K.along(top, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 46.2)), V(46.2, -11.0, -8.0), min((K.along(low, i / 40)[0] for i in range(41)), key=lambda q: abs(math.hypot(q[0], q[1]) - 46.2))], (1.4, 1.4), 9.0, normal=out))          # and a hoop under it, so the belly hangs from both sides
     prisms += K.plates(low, (0.24, 0.32, 0.40, 0.48), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
     limbs.append(rib(f"Lamp{k}", f"Fore{k}", [K.along(top, 0.665)[0], K.along(low, 0.685)[0]], (1.6, 1.6), 6.0, normal=out))          # the back edge of the collar

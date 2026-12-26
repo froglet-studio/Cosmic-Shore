@@ -41,7 +41,7 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 10.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 
 for k, a in enumerate(K.angles(N)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
+    P = K.domed(a, -20.0, 4.0, 3.0, droop=0, vane=0.45)          # drawn from above, then lifted: a domed back, wings held in a V
     def V(r, up, z, a=a):
         return [r * math.cos(a) - up * math.sin(a), r * math.sin(a) + up * math.cos(a), z]
     out = K.polar(1.0, a + math.pi / 2, 0.0)
@@ -51,19 +51,19 @@ for k, a in enumerate(K.angles(N)):
     limbs += [top, low]
     prisms += K.plates(low, (0.16, 0.22, 0.28, 0.34), (0.5, 1.9, 4.6))
     prisms += K.plates(low, (0.12,), (0.5, 1.9, 4.6))
-    a = rib(f"Core{k}", f"Fore{k}", [K.along(top, 0.02)[0], P(14.0, c + 1.6), P(38.0, c + 2.0), P(58.0, c + 3.0)], (1.4, 1.4), 9.0, normal=out)          # a thin solid body
-    b = rib(f"CoreIn{k}", f"Hind{k}", [K.along(low, 0.02)[0], P(14.0, c - 1.6), P(38.0, c - 2.0), P(58.0, c - 3.0)], (1.4, 1.4), 9.0, normal=out)
+    a = rib(f"Core{k}", f"Fore{k}", [K.along(top, 0.02)[0], P(24.0, c + 2.0), P(58.0, c + 3.0)], (1.4, 1.4), 9.0, normal=out)          # a thin solid body
+    b = rib(f"CoreIn{k}", f"Hind{k}", [K.along(low, 0.02)[0], P(24.0, c - 2.0), P(58.0, c - 3.0)], (1.4, 1.4), 9.0, normal=out)
     limbs += [a, b]
     membranes.append(K.web(a, b, 3))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         for q, (t, one, two) in enumerate(((0.855, ((58.0, 13.0), (67.0, 29.0), (76.0, 46.0)), ((54.0, 13.0), (61.0, 29.0), (70.0, 47.0))),          # two solid stripes along the front wing
                                            (0.865, ((49.0, 12.0), (54.0, 26.0), (62.0, 41.0)), ((44.0, 12.0), (47.0, 25.0), (55.0, 38.0))),
-                                           (0.05, ((33.0, 8.0), (30.0, 18.0), (26.0, 28.0)), ((26.0, 8.0), (22.0, 18.0), (18.0, 27.0))))):          # and one broad one across the back wing
+                                           (0.05, ((32.0, 11.0), (26.0, 28.0)), ((25.0, 11.0), (18.0, 27.0))))):          # and one broad one across the back wing
             x = rib(f"Bar{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0]] + [P(r, c + s * z) for r, z in one], (1.3, 1.3), 12.0, normal=out)
             y = rib(f"BarIn{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0]] + [P(r, c + s * z) for r, z in two], (1.3, 1.3), 12.0, normal=out)
             limbs += [x, y]
             membranes.append(K.web(x, y, 4))
-        limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(92.0, c + s * 7.0), P(106.0, c + s * 14.0), P(110.0, c + s * 16.0)], (1.2, 2.4), 6.0, normal=out, sway=WAG))          # a long fine feeler with a knob
+        limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(98.0, c + s * 10.0), P(110.0, c + s * 16.0)], (1.2, 2.4), 6.0, normal=out, sway=WAG))          # a long fine feeler with a knob
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(3)]
 FORMS = {
