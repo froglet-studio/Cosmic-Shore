@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only the Bell Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only the Bell
+  Description: He was not looking at the dogs. He was looking at their dinners. He had got a prize for it. He wanted to know what your mouth does when there is something nice, and he had little glass tubes to catch it in, and he counted the drops. And the dogs would keep getting it wrong. They were dribbling before there was anything to eat. They did it when they heard the man with the bucket, coming down the passage in his boots. He was very cross about it, and then he stopped being cross. So he rang a bell and brought the dinner. He rang a bell and brought the dinner. And one day he only rang the bell. There they were, nine dogs, sitting up, looking at the door, and going drip, drip, drip. They were not being silly. They had noticed something. You do it. You have got one in your pocket that goes ping. It works on the man as well. Whenever the dogs dribbled, he got out his little book and wrote something down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b39943ca35ace0cd2994447a494b7cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3cf702aa595d0cffd5fd8801044501a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 24669200
+    RestlessExitVolume: 24666000
+    FrenzyEnterVolume: 24716600
+    FrenzyExitVolume: 24707000
