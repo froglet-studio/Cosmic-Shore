@@ -111,7 +111,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Telegraph | poles over the hills, four wires sagging | still | machines, messages, wide country |
 | Fronds | fern fronds in clumps | still | woods, wet valleys, plants that hunt |
 | Brambles | arching canes, thorns raked back | still | old trees, seed heads, thickets, ruins |
-| Geese | skeins of geese, all bound one way | still | skies, birds, autumn, things that fly |
+| Geese | skeins of geese, all bound one way | each beats its wings, the beat running back down the skein | skies, birds, autumn, things that fly |
 | Rigging | shrouds with ratlines, stays from head to head | still | ships, tents, harbours, ropes |
 | Score | ribbons of written music | still | instruments, dances, clocks |
 | Tracery | the stone of tall windows, the glass gone | still | old buildings, knights, glass |

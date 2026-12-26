@@ -1034,27 +1034,39 @@ def brambles():
 
 
 def geese():
-    """Skeins of geese going over, each bird two bent wings and a long neck, all bound the same way."""
+    """Skeins of geese going over, bound the same way: a bird is two pieces, a wing and half the body each, and it beats them."""
     rng = np.random.default_rng(137)
-    pen = Pen()
     south = W.unit(np.array([0.72, 0.34, 0.60]))
-    for p in M.relaxed(24, 137, rounds=16, jitter=0.7):
+    wing = M.sheet(lambda s, q: [2 + 80 * s, 17 * s * (1 - s) * 4 - 26 * s * s + q * 13 * (1 - 0.86 * s) * (0.8 + 0.8 * s * (1 - s)), 9 * s * (1 - s) * 4],
+                   (0, 0.3, 0.6, 1), (-1, 1), 3.0)
+    wing = wing if M.volume(wing) > 0 else wing[:, ::-1]
+    piece = M.join(wing, M.spike((0, 16, 0), (0, 74, 0), 6.0, 4, shoulder=0.75), M.spike((0, 18, 0), (0, -34, 0), 8.5, 4, shoulder=0.3))
+    at, frame, size, beat = [], [], [], []
+    for p in M.relaxed(26, 137, rounds=16, jitter=0.7):
         if abs(p @ south) > 0.93:
             continue
         lead = W.unit(south - p * (south @ p))
+        side = np.cross(lead, p)
         arms = (int(rng.integers(3, 9)), int(rng.integers(2, 6)))
-        spread = rng.uniform(0.42, 0.62)
-        side = rng.choice([-1, 1])
-        spots = [(0.0, 0.0)] + [(e * side * 0.078 * k * spread, -0.078 * k) for e, m in ((1, arms[0]), (-1, arms[1])) for k in range(1, m + 1)]
-        for u, v in spots:
-            u, v = u + 0.004 * rng.normal(), v + 0.004 * rng.normal()
-            lift, size = rng.uniform(-0.3, 1.0), rng.uniform(1.6, 2.0)
-            pen.sheet(p, lead)
-            bird = lambda pts: [[u + x * size, v + y * size] for x, y in pts]
-            pen.line(bird([(0, -0.009), (0, 0.004), (0, 0.027)]), lambda s: 13.0 - 9 * abs(s - 0.3) / 0.7)
-            for e in (-1, 1):
-                pen.line(bird([(0, 0.002), (e * 0.014, 0.007 + 0.003 * lift), (e * 0.036, -0.004 - 0.006 * lift)]), lambda s: 12.0 * (1.12 - s))
-    return pen.done(18, bold=1.4)
+        spread, hand, start = rng.uniform(0.42, 0.62), rng.choice([-1, 1]), rng.uniform(0, 6.28)
+        for u, v in [(0.0, 0.0)] + [(e * hand * 0.092 * k * spread, -0.092 * k) for e, m in ((1, arms[0]), (-1, arms[1])) for k in range(1, m + 1)]:
+            d = W.unit(p + side * (u + 0.005 * rng.normal()) + lead * (v + 0.005 * rng.normal()))
+            z = d
+            y = W.unit(lead - z * (lead @ z))
+            x = np.cross(y, z)
+            k, own = rng.uniform(0.88, 1.1), start + 9 * v + 0.5 * rng.normal()       # the beat runs back down the skein
+            for e in (1, -1):                                  # the other wing is this one turned over the spine
+                at.append(d * RADIUS)
+                frame.append(np.column_stack([x * e, y, z * e]))
+                size.append([k, k, k])
+                beat.append(own)
+    beat = np.array(beat)
+
+    def turn(phase):                                           # four beats a loop: quick down, slow up
+        a = 4 * 2 * math.pi * phase + beat
+        flap = 0.42 * np.sin(a) + 0.10 * np.sin(2 * a)
+        return np.column_stack([np.zeros(len(a)), flap * np.tile([1, -1], len(a) // 2), np.zeros(len(a))])
+    return piece, np.array(at), np.array(frame), np.array(size), turn
 
 
 def rigging():
