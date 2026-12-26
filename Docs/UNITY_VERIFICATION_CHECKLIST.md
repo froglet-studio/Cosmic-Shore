@@ -3000,6 +3000,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Sky Hanging Down**: Fly up between the pouches and weave along a row, from the sunny side round into the rain.
+2. **Here Comes the Next One**: Fly along the front of one, then go in at its gap and right round the inside.
+3. **What the Sea Left Standing**: Go through the arch, under the bridge, and in and out between the pillars where the spray is.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing** (2026-12-25), three cells:
+
+- **The Sky Hanging Down**: Behind a big storm the underside of the cloud comes down in pouches, row behind row, all the way round. On one side the sun has got in under them and they are orange, then they go purple, and round the far side it is still raining. Below there is only long grass and one small house with a light on.
+- **Here Comes the Next One**: Five long tubes of cloud roll over the core one behind the other, wound out of ropes of mist. They are hollow. The first is ragged and nearly done, and the last is the smoothest.
+- **What the Sea Left Standing**: Sixteen pillars stand in the sea where there was once a cliff, with the same layers of rock running through them all. One pair still has a bridge across the top, two have a hole through them, and one came down last winter.
+
 **It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It** (2026-12-25), three cells:
 
 - **It Has Got the Other Sock**: This is the inside of a tumble dryer. The drum goes all the way round the core, and the shirts and trousers and towels are carried up one side of it and then let go and fall down the other. There are thirteen socks.
