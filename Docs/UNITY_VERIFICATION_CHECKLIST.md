@@ -2304,6 +2304,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 160. **Colinus**: ride each in all four elements. Colinus in the Fauna Possession Lab: one egg rocks, then the next, and the sticks of the nest stay still.
 161. **Lycosa, Cymothoa**: ride each in all four elements. Lycosa and Cymothoa in the Fauna Possession Lab: the spider's legs go four and four while the young stay put on her back; the fish's tail sweeps and the louse in its mouth stays between the jaws.
 162. **Vipera**: ride each in all four elements. Vipera in the Fauna Possession Lab: the rope of two turns as it goes, the heads lean in and out, and the two never come apart.
+163. **Helostoma, Cygnus**: ride each in all four elements. Helostoma and Cygnus in the Fauna Possession Lab: from the side, the two fish push and give without their lips coming apart, and the two swans bow while their bills stay together. From straight ahead both are thin.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
