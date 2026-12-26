@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Sunrise, RingedPlanet, IceComet (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RingedPlanet**: go in by the round storm on the near side. Is the door wide enough, and do the ring spokes get in the way?
+2. **Sunrise**: the way in is behind the sun, below the rays. Does the sun read from behind too?
+3. **IceComet**: does it still read as a comet when it hangs still?
+
 ## 🔴 Thundercloud, MapleLeaf, IcicleBough (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -5714,6 +5714,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 04865eac3512f3dc118dcbd848ab9227, type: 2}
     - {fileID: 11400000, guid: ad48b16477d92628dbc7b43e3d5c6357, type: 2}
     - {fileID: 11400000, guid: 1cab6b3b79f60d6e231d030ef793e4de, type: 2}
+  - Name: Sunrise
+    ElementConfigs:
+    - {fileID: 11400000, guid: 29ee3a8523d0ab782a50357a32322323, type: 2}
+    - {fileID: 11400000, guid: b324f4604526828538a2d2fda30a16c5, type: 2}
+    - {fileID: 11400000, guid: e3cbfcb6a6ebdf74232ce1044229d293, type: 2}
+    - {fileID: 11400000, guid: 96fb5a4dcb475b7dfcd93139f284194e, type: 2}
+  - Name: RingedPlanet
+    ElementConfigs:
+    - {fileID: 11400000, guid: c1c3e0d609c293b63de4171e8fac960a, type: 2}
+    - {fileID: 11400000, guid: e70cef2449793604d33959044543a8fa, type: 2}
+    - {fileID: 11400000, guid: beb59b00f3f12aed6c6a09ed24c72145, type: 2}
+    - {fileID: 11400000, guid: b8a4d16f4a0fe7b2bd8b0ac85bcef868, type: 2}
+  - Name: IceComet
+    ElementConfigs:
+    - {fileID: 11400000, guid: f5f91d56627a02474e5b2976b8e07886, type: 2}
+    - {fileID: 11400000, guid: fd520489dde5e5e7811ea1d8fd4c9124, type: 2}
+    - {fileID: 11400000, guid: 6f967ac1aef1fc259662234ff13bf43b, type: 2}
+    - {fileID: 11400000, guid: 3f5b9503674580d5037ee3b20ca8ca31, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7651,6 +7669,12 @@ MonoBehaviour:
     Description: "It let go when it was ready. Each element is its own plant."
   - Species: IcicleBough
     Description: "It is only dripping very, very slowly. Each element is its own plant."
+  - Species: Sunrise
+    Description: "It has never once been late. You have. Each element is its own plant."
+  - Species: RingedPlanet
+    Description: "The rings are mostly gaps. So is everything. Each element is its own plant."
+  - Species: IceComet
+    Description: "See you in seventy-six years. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
