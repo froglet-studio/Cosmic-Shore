@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Hurt If You Do Not Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Hurt If You Do Not Look
+  Description: She has had it for forty years. It was made to look like a tomato. Nobody knows why, but they all are. The core has sixty-one pins in it, and four needles, and a badge. It has been very brave. It does not hurt if you do not look. The first one was the worst, and then you get so that you know them. The blue one is for hems. That bent one was a zip. There was one that went in for a wedding dress, in the middle of the night, by a girl who was crying, and it held as hard as it could until the morning, and it was all right in the end, there are photographs. Every time that one comes out there is a small moment when it is lighter. And then it goes in again somewhere else. She always says sorry. She does not know that she says it. The pins do not say anything, but they do have very nice heads.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0f53e36c5e1935a39c7cec74e1ff4f84, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3551450ee30da9a2924a02b3629e6385, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 566c74b3b38520e026f5a95994c489b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15700
+    RestlessExit: 15500
+    FrenzyEnter: 30000
+    FrenzyExit: 29400
+    RestlessEnterVolume: 192403200
+    RestlessExitVolume: 192400000
+    FrenzyEnterVolume: 192455600
+    FrenzyExitVolume: 192446000

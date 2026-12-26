@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ladders Are Older Than He Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ladders Are Older Than He Is
+  Description: The birds here build with spit, which is all they have, and they build on the roof, which is as far away as they can get. It is not far enough. There is soup in it. So for five hundred years there have been ladders. They are made of cane and bamboo, and they go up into the dark further than a light goes, and they sway. The core is an egg. It is in the last nest, the one that everybody leaves, so that there will be birds next year. That is the rule, and it is older than the ladders. The man on the long one is seventy. His father took him up when he was nine, and he did not look down. He has not looked down yet. The birds click as they fly, to find out where the walls are. They click round him very politely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f9abe33b52c2cc6a137b8a4eeee46c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c4e3e4ba270fa5dde2bea5d8d327c07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 320132200
+    RestlessExitVolume: 320129000
+    FrenzyEnterVolume: 320228600
+    FrenzyExitVolume: 320219000

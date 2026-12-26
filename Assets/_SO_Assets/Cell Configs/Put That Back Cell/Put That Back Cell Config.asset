@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Put That Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Put That Back
+  Description: Explorers have been coming for the treasure for four hundred years, and every one of them has got as far as putting out a hand, and has then looked up. Fly in under one elbow, round the core, up past the teeth, and out by the hole in the ear. It has never done anything to anybody. It only looks at you as though it knew your mother.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5676ff031e3b6d095f911b2b1d4ba6f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3266651a95e256ba1d913f4039a8f42b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 68189200
+    RestlessExitVolume: 68186000
+    FrenzyEnterVolume: 68235600
+    FrenzyExitVolume: 68226000

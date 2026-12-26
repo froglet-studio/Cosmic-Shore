@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Tendrils Cell Config
+  m_EditorClassIdentifier:
+  CellName: Tendrils
+  Description: Vines joined by giant springs, each wound left at one end and right at the other. Corkscrew down the middle of a coil and slip out where it changes its mind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11b8c42211e496451aa85d2bb82c551f, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b04ce524fae3c689f24cdfd52fee205, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef500af0021fba7858639fd56e9f8037, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15100
+    RestlessExit: 14900
+    FrenzyEnter: 32700
+    FrenzyExit: 32100
+    RestlessEnterVolume: 10136200
+    RestlessExitVolume: 10133000
+    FrenzyEnterVolume: 10230600
+    FrenzyExitVolume: 10221000

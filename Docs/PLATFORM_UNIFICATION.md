@@ -612,6 +612,10 @@ number is a field there):
 **Known limits.**
 - Picking a preset ABOVE Low does not put AA or render scale back. The player sets them, or presses
   Auto-Detect. High+ rows write nothing, so desktop players who pick High keep their settings exactly.
+- PC GPUs built into the CPU (`SettingsAutoDetector.IsIntegratedGpu`, 2026-12-23) keep their preset, so its content,
+  but are drawn at a 1.3 M pixel budget (79% at 1080p, Linear) with FXAA instead of full resolution at 4x MSAA.
+  Settings v4 moves a machine whose graphics were never changed by hand. They still draw High's procedural sky; the
+  baked one (Medium) stops its drift, so whether they should start on Medium is Garrett's call.
 - First-run auto-detect is unchanged: MobileLow still recommends Very Low with **4x MSAA** (Garrett's
   Round 8: with HDR off it fits tile memory), and the render cuts of Very Low apply on top. Only a hand
   pick of Very Low or Low writes AA Off. Which one a MobileLow phone should start on is Garrett's call.

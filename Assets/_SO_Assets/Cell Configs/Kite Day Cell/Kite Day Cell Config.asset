@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Kite Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: Kite Day
+  Description: One wind blows round this world and every kite leans on it. Follow a line up from its reel through the box kites, ride the back of the dragon, and weave the tails.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8982d57f3545ce0fe291cb4381e0cd41, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed72f1cd2bb816f4417d00c5ff4eacf4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e932588783d30289fcd9783d644ea4aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 15375200
+    RestlessExitVolume: 15372000
+    FrenzyEnterVolume: 15450600
+    FrenzyExitVolume: 15441000

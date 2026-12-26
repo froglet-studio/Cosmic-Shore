@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Painted Cave Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 27c274fe966cf860adb8c73241412037, type: 2}
+  - {fileID: 11400000, guid: 3e81f8f7e0ca4a52c9afa6dd3d4947f4, type: 2}
+  - {fileID: 11400000, guid: fa42902f88ba21f5f2f25a425cf49215, type: 2}
+  - {fileID: 11400000, guid: ccc0db06a9844bf3d848a11efb4fd6f6, type: 2}
+  - {fileID: 11400000, guid: 9e6095a82751a02c15f07753be04408a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 97bacb3ef8e23e8ef0bedecb5357cb3c, type: 2}
+  - {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+  - {fileID: 11400000, guid: 811e5116cfe0c0a90c57966f8a80c41e, type: 2}
+  - {fileID: 11400000, guid: 570a8bd6599cf0bd7decd09dc1ce7e33, type: 2}
+  - {fileID: 11400000, guid: 7fe18eca22599c1cb3a0c07ffc7a4464, type: 2}
+  - {fileID: 11400000, guid: af853e67f4ab2d16a50a74fb797a391c, type: 2}

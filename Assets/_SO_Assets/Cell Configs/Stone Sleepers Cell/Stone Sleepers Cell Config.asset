@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Stone Sleepers Cell Config
+  m_EditorClassIdentifier:
+  CellName: Stone Sleepers
+  Description: Someone hollowed a temple out of solid rock and left eight giants asleep in its walls. Come in under a doorway of seven frames, weave between the lotus pillars, and fly close enough to a face to count its eyelashes. So far nobody has woken one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb0aca27436138f18b3f924b269c7ace, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be118b4b9d8e88cfce9b965b5b222621, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 18200
+    RestlessExit: 18000
+    FrenzyEnter: 32600
+    FrenzyExit: 32000
+    RestlessEnterVolume: 160413200
+    RestlessExitVolume: 160410000
+    FrenzyEnterVolume: 160634600
+    FrenzyExitVolume: 160625000

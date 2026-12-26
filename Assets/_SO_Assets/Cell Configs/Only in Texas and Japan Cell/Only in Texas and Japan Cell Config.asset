@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Only in Texas and Japan Cell Config
+  m_EditorClassIdentifier:
+  CellName: Only in Texas and Japan
+  Description: It is brown, it is about as long as your finger, it stands up out of a dead stump, and it is shut. It looks exactly like a cigar that somebody has put down. And if you happen to be there on the right afternoon it says ssss. And the top goes, and it splits, and it opens out flat into a star, and a puff of smoke comes out. That is all it does. There is no fire. It lives in Texas. It lives in a few counties in Texas, on one sort of elm, and then it does not live anywhere else in the world at all, until you get to Japan. They have the same one. Nobody can explain it. They have both been very polite about it. There is nineteen million years between them, and it still says ssss. Fly in with the smoke, down on to the star, round the light, and off by a point. If you hear it go, do not say anything. Somebody in Japan has just looked up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14f702d543bbb3179b529ddd509d8255, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 090776c93e1b3d587540de71f8cf11c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 49012200
+    RestlessExitVolume: 49009000
+    FrenzyEnterVolume: 49058600
+    FrenzyExitVolume: 49049000

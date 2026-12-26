@@ -1,12 +1,10 @@
-"""Minnow (Mirror Minnow): a little school of silver fish swimming as one body round a shared crystal.
+"""The Minnow: a school of three silver fish, one ahead and one at each shoulder, turning as a single body.
 
-THE REAL ANIMAL: a child draws a minnow as a lens (two arcs) with a forked tail, and draws the school as several of
-them side by side. It moves as a flicker: every fish turns at once, the silver flashing.
-THE HYPERSEA'S: 1. Draw: three little lenses with forked tails, nose-in round one heart. 2. Move: a quick shared
-flicker, the flanks beating together. 3. Vessel: no hull is a school; the Sparrow and Manta took the single dart and
-the diamond, so this takes the many. 4. No up: the minnow's own body is one-sided, so the repetition IS the animal: the
-school. Three fish round the axis is the shoal a child draws, and its safety is that it is three.
-Plan: a SCHOOL - small woven lens bodies, each tethered nose-in to the crystal, forked tails out (no existing plan).
+THE REAL ANIMAL (Phoxinus phoxinus): a small smooth lens of a fish with a forked tail, one dark line down its flank, never alone.
+THE HYPERSEA'S: N = 2, seen from above the school: the leader round the Etherion, a wingman off each side, tied to it by a thread of light. (Until 2026-12-24 it was three bare lenses.)
+
+PRISMS: 3 on each side + 1 sting = 7, the count and sizes it always had.
+MOTION: one shared flicker, tails all together.
 """
 import math
 import os
@@ -15,110 +13,61 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
+N, LONG = 2, 20.0
+FLICK = {"dir": [0, 1, 0], "amp": 1.6, "waves": 0.8, "pow": 1.5}
 
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -7.0], [0, 0, -14.0], [0, 0, -20.0]], girth=(1.2, 0.4), design="core")
-wake = K.grown("Wake", "Core", [[0, 0, -20.0], [0, 0, -26.0], [0, 0, -31.0], [0, 0, -35.0]], girth=(0.3, 0.08), design="whip",
-               sway={"dir": [0, 1, 0], "amp": 2.0, "waves": 1.4})
-flick = {"dir": "tangent", "amp": 2.2, "waves": 0.8}
-limbs, prisms = [], []
-for k, a in enumerate(K.angles(N, phase=45.0)):
+
+def fish(name, parent, first, X, r, z, half, long, side):
+    """One flank of a fish as a closed line: from its lip (r, z) round the outer side of its body and tail fork, back to its middle."""
+    q = [(0.0, 0.0), (0.55, -0.10), (1.0, -0.30), (0.92, -0.50), (0.45, -0.72), (0.22, -0.80), (1.05, -1.02), (0.0, -0.90)]
+    return K.grown(name, parent, ([first] if first else []) + [X(r + side * half * u, z + long * v) for u, v in q], girth=(1.3, 0.8), design="rib", section=2, step=1.5, sway=FLICK)
+
+
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -7.0], [0, 0, -14.0], [0, 0, -LONG]], girth=(1.2, 0.5), design="core", step=2.2)
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 6.0], [0, 0, -LONG - 12.0]], girth=(0.35, 0.1), design="spar", step=2.4)
+limbs, membranes, prisms = [], [], []
+for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    tether = K.grown(f"Tether{k}", "Core", [P(0.0, -3.0), P(5.0, -3.4), P(10.0, -4.6), P(13.5, -6.0)], girth=(0.4, 0.25), design="rib")
-    outer = K.grown(f"FlankOut{k}", f"Tether{k}", [P(13.5, -6.0), P(16.5, -9.0), P(17.5, -13.0), P(16.0, -17.0), P(14.0, -19.5)],
-                    girth=(0.5, 0.25), design="spar", sway=flick)
-    inner = K.grown(f"FlankIn{k}", f"Tether{k}", [P(13.5, -6.0), P(10.8, -9.0), P(10.0, -13.0), P(11.6, -17.0), P(13.6, -19.5)],
-                    girth=(0.5, 0.25), design="spar", sway=dict(flick, phase=0.3))
-    fork_o = K.grown(f"ForkOut{k}", f"FlankOut{k}", [P(14.0, -19.5), P(15.5, -22.0), P(17.8, -24.5), P(19.0, -27.0)],
-                     girth=(0.35, 0.1), design="vein", sway=dict(flick, phase=0.6, amp=3.0))
-    fork_i = K.grown(f"ForkIn{k}", f"FlankIn{k}", [P(13.6, -19.5), P(12.6, -22.0), P(10.6, -24.5), P(9.6, -27.0)],
-                     girth=(0.35, 0.1), design="vein", sway=dict(flick, phase=0.6, amp=3.0))
-    limbs += [tether, outer, inner, fork_o, fork_i]
-    for limb, t in ((outer, 0.5), (inner, 0.5)):
-        at, axis = K.along(limb, t)
-        prisms.append({"name": f"Scale{limb['name']}", "spindle": limb["name"], "kind": "health", "at": at,
-                       "size": [0.5, 1.2, 3.0], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Wake", "kind": "danger", "role": "stinger", "at": [0, 0, -38.0],
-               "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
-membranes = [{"name": f"Silver{k}", "a": f"FlankOut{k}", "b": f"FlankIn{k}", "across": 5} for k in range(N)]
-
-# ---- THE FOUR ELEMENT FORMS (elements.py): the Minnow's own anatomy for each element, on the school above ----
-FISH = K.angles(N, phase=45.0)
-flanks = [K.find(limbs, f"FlankOut{k}") for k in range(N)]
-out_of = lambda a: [round(v, 6) for v in K.polar(1.0, a, 0.0)]
-
-
-def dart():
-    """TIME, the dart: quick joy. From every fish's widest flank a silver streamer flies out and back, so the school
-    scatters light as it turns."""
-    add = []
-    for k, a in enumerate(FISH):
-        T = lambda r, d, z, a=a: K.polar(r, a + math.radians(d), z)
-        add.append(K.grown(f"Glint{k}", f"FlankOut{k}", [T(17.5, 0.0, -13.0), T(23.0, 7.0, -17.0), T(29.0, 3.0, -21.5), T(35.0, 9.0, -26.0), T(40.0, 5.0, -31.0)],
-                           girth=(0.2, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.0}))
-    return {"feeling": "the dart: quick joy. Silver streamers scatter light as the school turns.", "add": add}
-
-
-def pike():
-    """CHARGE, the sword school: bright and dangerous. Every fish raises one great dorsal spine straight out, raked
-    back like a sail-fish's first ray, and its flanks bristle. Three silver blades round one heart."""
-    add, change = [], {}
-    for k, a in enumerate(FISH):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        add.append(K.grown(f"Spine{k}", f"FlankOut{k}", [P(17.5, -12.0), P(24.0, -12.5), P(30.0, -14.0), P(37.0, -16.5)],
-                           girth=(0.55, 0.04), design="spar", step=2.0,
-                           barbs={"count": 5, "length": [2.0, 0.6], "angle": 40.0, "sides": 2, "dir": [0, 0, -1], "flutter": 0.1}))
-        change[f"FlankOut{k}"] = {"barbs": {"count": 6, "length": [1.6, 0.5], "angle": 62.0, "sides": 1, "dir": out_of(a), "flutter": 0.5}}
-    return {"feeling": "the sword school: bright and dangerous. Three spined blades round one heart.",
-            "add": add, "change": change}
-
-
-def shoal():
-    """MASS, the bait ball: old and calm. Struts lock the three fish flank to flank into one braced triangle, and
-    every forked tail fills in to a broad short fan. The school is one heavy body now."""
-    add, membranes = [], []
-    for k, a in enumerate(FISH):
-        p = K.along(flanks[k], 0.5)[0]
-        q = K.along(flanks[(k + 1) % N], 0.5)[0]
-        mid = [(p[c] + q[c]) / 2 * 1.2 for c in range(2)] + [(p[2] + q[2]) / 2 - 1.0]
-        bar = K.grown(f"Lock{k}", f"FlankOut{k}", [p, mid, q], girth=(0.5, 0.5), design="rib", step=2.0)
-        bar["to_limb"] = f"FlankOut{(k + 1) % N}"
-        add.append(bar)
-        membranes.append({"name": f"Fluke{k}", "a": f"ForkOut{k}", "b": f"ForkIn{k}", "across": 4})
-    return {"feeling": "the bait ball: old and calm. Three fish locked into one heavy, fanned body.",
-            "add": add, "membranes": membranes}
-
-
-def scatter():
-    """SPACE, the scatter: vast and lonely. From every fish's flank and tail long threads fall away outward and drift,
-    far apart: the school spread thin across open water."""
-    add = []
-    for k, a in enumerate(FISH):
-        T = lambda r, d, z, a=a: K.polar(r, a + math.radians(d), z)
-        for i, (limb, t, drop, d) in enumerate(((f"FlankOut{k}", 0.35, 18.0, -10.0), (f"ForkOut{k}", 0.95, 7.0, 10.0))):
-            r, z = K.rz(K.along(K.find(limbs, limb), t)[0])
-            add.append(K.grown(f"Strand{k}{i}", limb, [T(r, 0.0, z), T(r + 5.0, d * 0.4, z - drop * 0.35), T(r + 10.0, d * 0.8, z - drop * 0.7), T(r + 15.0, d, z - drop)],
-                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.0, "waves": 1.4, "pow": 1.2, "phase": 0.6 + 0.7 * i}))
-    return {"feeling": "the scatter: vast and lonely. Threads drift off a school spread thin.", "add": add}
+    U = lambda r, z, a=a: K.lifted(r, a, z, 0.10 * r)
+    flank = fish(f"Flank{k}", None, P(0.3, -1.6), P, 0.2, 7.4, 4.6, 31.0, 1)
+    fin = K.grown(f"Fin{k}", f"Flank{k}", [K.along(flank, 0.44)[0], P(7.4, -6.6), P(6.4, -8.4), P(4.2, -6.6)], girth=(0.8, 0.6), design="rib", section=2, step=1.4)
+    lamp = K.grown(f"Lamp{k}", f"Flank{k}", [K.along(flank, 0.0)[0]] + [P(1.9 - 0.8 * math.cos(i * math.pi / 4), 3.4 + 0.8 * math.sin(i * math.pi / 4)) for i in range(9)], girth=(0.8, 0.8), design="rib", section=2, step=0.7)
+    limbs += [flank, fin, lamp]
+    tie = K.grown(f"Tie{k}", "Core", [P(0.6, -6.0), U(5.0, -5.2), U(10.0, -3.2), U(15.4, -1.4)], girth=(0.4, 0.3), design="spar", step=2.2)
+    near = fish(f"Near{k}", f"Tie{k}", None, U, 15.4, -1.4, 3.7, 25.0, -1)
+    far = fish(f"Far{k}", f"Near{k}", None, U, 15.4, -1.4, 3.7, 25.0, 1)
+    look = K.grown(f"Look{k}", f"Far{k}", [K.along(far, 0.06)[0]] + [U(16.9 - 0.7 * math.cos(i * math.pi / 4), -4.6 + 0.7 * math.sin(i * math.pi / 4)) for i in range(9)], girth=(0.7, 0.7), design="rib", section=2, step=0.7)
+    limbs += [tie, near, far, look]
+    membranes.append(K.web(near, far, 4))
+    prisms += K.plates(flank, (0.52,), (0.5, 1.2, 3.0)) + K.plates(near, (0.36,), (0.5, 1.2, 3.0)) + K.plates(far, (0.36,), (0.5, 1.2, 3.0))
+membranes.append(K.web("Flank0", "Flank1", 5))
+prisms.append(K.sting(tail, -LONG - 11.6, 5.0))
+SKIN = ["Lamp{k}", "Look{k}", "Fin{k}", "Near{k}", "Tie{k}"]
+FORMS = {
+    "Time": K.form(limbs, N, "the dart: silver, and then not there.", grow=[("stream", "Far{k}", 0.86, (0.5, 0.0, -1.0), 18.0)]),
+    "Charge": K.form(limbs, N, "the sword school: bright and dangerous.", grow=[("blade", "Far{k}", 0.34, (1.0, 0.0, -0.4), 9.0)], thorns=["Far{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "the bait ball: closed up, shoulder to shoulder.", grow=[("prop", "Flank{k}", 0.56, (0.9, 0.0, -0.6), 6.0)]),
+    "Space": K.form(limbs, N, "the scatter: a school spread thin across open water.", grow=[("thread", "Far{k}", 0.86, (0.4, 0.0, -1.0), 24.0)]),
+}
 
 
 SPEC = {
     "species": "Minnow",
-    "premise": "A Mirror Minnow: three little silver fish swimming nose-in round one Etherion, a school that is one "
-               "body. It is for the safety of numbers: the flash of many turning together.",
+    "premise": "Three little silver fish in close order round one Etherion, a school that is one body. It is for the safety of numbers: the flash of many turning at once.",
     "role": "herbivore",
     "symmetry": N,
     "sway_hz": 1.1,
+    "lead": 7.6,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "minnows, shiners, sardines in a bait ball", "kept": ["the lens and forked tail", "the school's shared flicker"],
-              "changed": ["three fish round one crystal: the school is the body"],
+    "clade": {"real": "minnows, shiners, sardines in a bait ball", "kept": ["a smooth lens of a body", "the forked tail", "the school"],
+              "changed": ["three fish share one heart", "a thread of light holds the order"],
               "vessel": "no hull is a school"},
-    "spindles": [core] + limbs + [wake],
+    "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": dart(), "Charge": pike(), "Mass": shoal(), "Space": scatter()},
+    "forms": FORMS,
     "possession": {"top_speed": 28.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 7.0, "speed_ease": 3.5,
                    "feel": "A school under you: quick to dart and quicker to stop. Turn sharp; stay together."},
 }

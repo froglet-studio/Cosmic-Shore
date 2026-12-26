@@ -28,6 +28,10 @@ namespace CosmicShore.Gameplay
     /// a ten times heavier jerk penalty on jostled turns (less jitter, stiffer). A low-pass of the turn history
     /// (<see cref="History.Smoothing"/>) takes out the rest of the jitter at a cost in follow-through.</para>
     ///
+    /// <para>Each network has a SINGLE-MATRIX twin in the bank (version 2, <c>fit_matrix.py</c>): the same basis, and
+    /// A = clip(z) Wz in place of the network (a field with <see cref="Field.Hz"/> 0). It explains ~99.5% of the
+    /// network's output; <see cref="FaunaTurnTrial"/> picks it for side-by-side comparison in the game.</para>
+    ///
     /// <para>Pure C# (no Unity type), so the shapeshifter harness holds it to the bench (bar B24).</para>
     /// </summary>
     public static class FaunaTurnField
@@ -65,11 +69,15 @@ namespace CosmicShore.Gameplay
                 Dense(_h2, Hid, P3, B3, phi, M, false, at);
             }
 
+            /// <summary>True for a single-matrix twin: A = clip(z) Z2, no hidden layer.</summary>
+            public bool IsMatrix => Hz == 0;
+
             /// <summary>A (6 x M, row-major: row r holds component r's weights on phi) from the turn history z, which
             /// is clamped first to the range the field was trained on.</summary>
             public void Weights(float[] z, float[] a)
             {
                 for (int i = 0; i < ZDim; i++) z[i] = Math.Max(-ZMax[i], Math.Min(ZMax[i], z[i]));
+                if (IsMatrix) { Dense(z, ZDim, Z2, null, a, 6 * M, false); return; }
                 Dense(z, ZDim, Z1, null, _hz, Hz, true);
                 Dense(_hz, Hz, Z2, null, a, 6 * M, false);
             }
@@ -112,7 +120,7 @@ namespace CosmicShore.Gameplay
 
         // ---------------------------------------------------------------- the bank
         public const int Magic = 0x44465446;     // "FTFD"
-        public const int Version = 1;
+        public const int Version = 2;     // 2 adds the single-matrix twins (hz 0); 1 still reads
 
         /// <summary>Every field in a bank written by export_fields.py (little-endian, not compressed).</summary>
         public static Field[] Parse(byte[] bytes)
@@ -120,7 +128,7 @@ namespace CosmicShore.Gameplay
             using var r = new System.IO.BinaryReader(new System.IO.MemoryStream(bytes), System.Text.Encoding.UTF8);
             if (r.ReadInt32() != Magic) throw new FormatException("not a fauna turn field bank");
             int v = r.ReadInt32();
-            if (v != Version) throw new FormatException($"turn field bank version {v}, this reader knows {Version}");
+            if (v < 1 || v > Version) throw new FormatException($"turn field bank version {v}, this reader knows 1..{Version}");
             var fields = new Field[r.ReadInt32()];
             for (int f = 0; f < fields.Length; f++)
             {
@@ -132,7 +140,7 @@ namespace CosmicShore.Gameplay
                 {
                     Name = name, Rotation = rot != 0,
                     P1 = A(nin * hid), B1 = A(hid), P2 = A(hid * hid), B2 = A(hid), P3 = A(hid * m), B3 = A(m),
-                    Z1 = A(zd * hz), Z2 = A(hz * 6 * m), ZMax = A(zd),
+                    Z1 = A(zd * hz), Z2 = A((hz > 0 ? hz : zd) * 6 * m), ZMax = A(zd),
                 };
             }
             return fields;
@@ -160,6 +168,27 @@ namespace CosmicShore.Gameplay
             public int Count => _n;
 
             public void Clear() { _n = 0; _head = -1; _clock = 0f; _zsInit = false; }
+
+            /// <summary>Seconds since the newest sample (0 to <see cref="Dt"/>): where a game frame sits between two samples.</summary>
+            public float Clock => _clock;
+
+            /// <summary>
+            /// The samples a game frame of <paramref name="dt"/> seconds owes (at most 8; the clock restarts after a longer
+            /// hitch), for a caller that places each sample itself (<see cref="Take"/>). <paramref name="firstAfter"/> is
+            /// how far into the frame the first one falls, in seconds; each next one is <see cref="Dt"/> later.
+            /// </summary>
+            public int Owe(float dt, out float firstAfter)
+            {
+                firstAfter = Dt - _clock;
+                _clock += dt;
+                int owed = 0;
+                while (_clock >= Dt && owed < 8) { _clock -= Dt; owed++; }
+                if (_clock >= Dt) _clock = 0f;
+                return owed;
+            }
+
+            /// <summary>One sample at this pose, and z from it (what <see cref="Advance"/> does per sample owed).</summary>
+            public void Take(float x, float y, float z, float[] rot, float bodyLength) { Push(x, y, z, rot); Sample(bodyLength); }
 
             /// <summary>Add one sample (the bench's frame): place and world-from-body rotation (row-major, columns =
             /// the body's right, up, forward).</summary>

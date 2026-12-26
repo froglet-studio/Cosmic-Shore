@@ -22,6 +22,17 @@ namespace CosmicShore.Gameplay
     {
         public sealed class Settings
         {
+            /// <summary>
+            /// The transitions model's controller search of 2026-12-24 under the game's rules as built (2 CMA seeds,
+            /// held-out flora error 0.161 / 0.162 against 0.173 for these defaults; more merges and Kaiju). Offered to
+            /// the game's default since Garrett's yes (2026-12-24); these class defaults stay the lab page's tuning (the A/B control, bar B23).
+            /// </summary>
+            public static Settings Tuned20261224(float target, float stepsPerSecond) => new()
+            {
+                Target = target, StepsPerSecond = stepsPerSecond,
+                Ema = 0.0185f, TauD = 610f, HoldBreak = 17f, HoldMerge = 390f, Band = 0.22f, SplitMid = 6,
+            };
+
             /// <summary>The flora stock the cell holds, a share of its capacity.</summary>
             public float Target = 0.5f;
             /// <summary>Lab steps over which a stock away from the target is brought back.</summary>

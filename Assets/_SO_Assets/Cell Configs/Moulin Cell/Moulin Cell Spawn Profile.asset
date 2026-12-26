@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Moulin Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: debfe4e034e7d4049acd772c2c384138, type: 2}
+  - {fileID: 11400000, guid: cb9961f36c86dc2114f4c828d12e6bf7, type: 2}
+  - {fileID: 11400000, guid: f756a87a023bba3a6e4f855c2944e7ca, type: 2}
+  - {fileID: 11400000, guid: c7c6f6c7a576faf39287df74f9feef29, type: 2}
+  - {fileID: 11400000, guid: c8cb62e6f332aa0e6a5b076d5e2c8e05, type: 2}
+  - {fileID: 11400000, guid: f9b88f5401e5d2813cc41c8002cc3f5d, type: 2}
+  - {fileID: 11400000, guid: 9750321c7e524178d80e2458cab57328, type: 2}
+  - {fileID: 11400000, guid: b4ca3cafb1c205686f9c584bde21c097, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 1e0240c4d0d24a2f2628aed9bf95f96f, type: 2}
+  - {fileID: 11400000, guid: 4bca66c600292dc6eb0cc78117e52b93, type: 2}
+  - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+  - {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+  - {fileID: 11400000, guid: 9335501356f12d679217a8b423c83d39, type: 2}
+  - {fileID: 11400000, guid: 431990906a4d6e97a6718ac3dc67681a, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: As Old as You Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: As Old as You Are
+  Description: The lens of an eye, with a slice taken out so that you can get in. It is made of cells as long as your eyelashes, laid side by side in skins, one skin over another. To be clear they had to throw everything away, even the part that says how to mend yourself. So nobody ever repairs it and nobody ever takes any of it out. The skins only go on. The outside is from this year. The middle was there before you were born, and it has seen everything you have. Fly in through the slice and follow one cell from the front of the eye to the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d3d151e8b1dc4241eadaaf8d5e43fb9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28d592460ce77975c38eb867206f8adc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 83316200
+    RestlessExitVolume: 83313000
+    FrenzyEnterVolume: 83363600
+    FrenzyExitVolume: 83354000

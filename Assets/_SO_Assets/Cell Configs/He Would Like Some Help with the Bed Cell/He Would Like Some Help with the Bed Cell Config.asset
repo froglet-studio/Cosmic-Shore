@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like Some Help with the Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like Some Help with the Bed
+  Description: Everybody runs away. They see the teeth. He is twelve metres long, and the ground shakes, and there are sixty of the teeth, and nobody has ever once stopped to ask him anything. The core is him. He has been trying to make the bed. He has got hold of the one corner, and it is a very good corner now, but to get to the other one he would have to let go of it. His arms are as long as that. He has never clapped. He has an itch, and it is on his nose, and he has had it since the spring. There is a light that he can not turn off. There is a jar up there. There is a hat that he put on once. He would only like somebody to come in, for ten minutes, and he would lie down, and he would shut his mouth. Somebody very small has stopped outside, just now, and has not run. She has got two hands. She is looking at the bed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b95810d030b9d844cfc5fbfac25096cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d1f2185265ecd9b9b95fc610f316ad2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 270483200
+    RestlessExitVolume: 270480000
+    FrenzyEnterVolume: 270556600
+    FrenzyExitVolume: 270547000

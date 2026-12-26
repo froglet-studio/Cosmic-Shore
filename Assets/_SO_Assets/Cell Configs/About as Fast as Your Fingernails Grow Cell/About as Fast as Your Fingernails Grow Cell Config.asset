@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: About as Fast as Your Fingernails Grow Cell Config
+  m_EditorClassIdentifier:
+  CellName: About as Fast as Your Fingernails Grow
+  Description: The whole ground is going somewhere. It comes up hot along one crack in the middle of the sea, half of it goes left and half of it goes right, and every so often the north changes its mind and the new piece is striped the other way, so that both sides of the crack have the same stripes, like a book that has been opened. It takes a hundred million years to get to the edge. There it runs into a country that was not looking where it was going, and it goes underneath, and melts, and some of it comes out again at the top of a volcano. A man on the beach says that nothing ever happens round here. Go down through the crack and fly along below, and come up again behind the slab as it goes under.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d584ce5410cc037c9cdc95b8f5a70c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 026ad8293876f70753c01e54ba4050f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 72225200
+    RestlessExitVolume: 72222000
+    FrenzyEnterVolume: 72271600
+    FrenzyExitVolume: 72262000

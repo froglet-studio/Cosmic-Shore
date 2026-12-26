@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Where All the Little Circles Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: Where All the Little Circles Go
+  Description: They go here. You knew that. You have known since you were five that if you open the bottom of a hole punch it snows. The core is a circle that got turned round on the way down, and is taking its time. Two steel posts come through the ceiling, hollow at the end like a biscuit cutter, each in its own spring, and between them is this morning's page with two holes in it that were words a minute ago. Below that it is circles all the way down, every page anybody ever kept. Fly in at one of the holes. Come out of the other. There is a small rubber door at the bottom, and it has not been shut properly. It is only a matter of who picks it up next, and over whose carpet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f41bd9b08a9cf694109d10d551a50fc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 589570807c177f678914a42e872e83c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 83553200
+    RestlessExitVolume: 83550000
+    FrenzyEnterVolume: 83600600
+    FrenzyExitVolume: 83591000

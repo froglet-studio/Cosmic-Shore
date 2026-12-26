@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Back by Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: Back by Tuesday
+  Description: A base on a small grey moon, with home hanging in the sky and nobody in much of a hurry. There are gardens under glass domes joined up by tunnels, a lander on its thin gold legs, two rovers and the tracks they came by, and people crossing the craters in long slow bounds. Slip into a dome between the ribs, round the trees, and out along a tunnel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94f795377212932c76b8cab595db59e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab5a104907728da15fe103566282e93b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 12705200
+    RestlessExitVolume: 12702000
+    FrenzyEnterVolume: 12753600
+    FrenzyExitVolume: 12744000
