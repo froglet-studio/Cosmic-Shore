@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Had Hydrants, and Nobody Had Asked the Trees Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 3192a8b1bd6298d99636d7ea8bead5ed, type: 2}
+  - {fileID: 11400000, guid: 5792fbf8253e61473617982ac6892272, type: 2}
+  - {fileID: 11400000, guid: 620b05e482422acee2c4fdb0f1d93aed, type: 2}
+  - {fileID: 11400000, guid: 560e31eee941d510235d1517428ab02a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4955645372236019919f0478401edc4b, type: 2}
+  - {fileID: 11400000, guid: e9c170fcc82d4751cad3faf4d5a58c9e, type: 2}
+  - {fileID: 11400000, guid: cca290ed7f770b476c75563a2775e1de, type: 2}
+  - {fileID: 11400000, guid: 408fb684e9596903bc50c204ed298ee6, type: 2}
