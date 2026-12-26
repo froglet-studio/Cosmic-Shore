@@ -5028,6 +5028,44 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: It Is All Still Dust and Somebody Has Started Sweeping and 32 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **It Is All Still Dust and Somebody Has Started Sweeping**: Fly round in one of the clean lanes. Can you find the clump that swept it?
+2. **It Is Mostly Gaps and We Are on One of the Strings**: Follow one thread from knot to knot, then sit in a gap. Is there really nothing in it?
+3. **It Could Have Been Anything Until About There**: Start at the top of the hill and roll down. Does each fork feel like a choice?
+4. **It Loses a Bit Off the End Every Time and Says It Is Fine**: Fly out to the ends of the threads. Can you tell the old pair from the young ones?
+5. **It Has Been Flying for Six Years, Lower Than a Hair**: Get down between a head and its mirror. Is there a gap?
+6. **Half Go Ahead, Half Go Behind, and He Never Looks**: Fly round with the big planet. Do the two crowds keep their places?
+7. **It Has Got a Kink in It, So It Is Raining on You**: Ride the river of wind the whole way round. Did you find the storms on its bends, and the aeroplane?
+8. **It Breathes Every Five Days, So We Know How Far**: Fly in through the skins of the star one after another. Does it look as if it breathes?
+9. **It Came Down the Chimney and Went Round the Table**: Follow the ball from the chimney to the keyhole. Is everybody leaning back?
+10. **If Yours Is the Left One Then Mine Is the Right One**: Open one box and then fly to the other. Which glove is it?
+11. **It Is Not Being Born and It Is Not Getting Married**: Go in at the dent and right through. Can you tell the inside from the outside?
+12. **Two Plates Being Pushed Together by Nothing**: Fly between the two plates, then outside them. Where are there more waves?
+13. **Twenty Minutes, and Do Not Scratch Your Nose**: Follow one line out of the head to the two windows that lit.
+14. **They Had to Have Good Weather in Eight Places at Once**: Fly from one dish to the next round the world, then look where they are looking.
+15. **One Second Out Since the Dinosaurs**: Go up with the ball of atoms and come down with it. How many times is it asked?
+16. **It Took a Little From Everybody and Never Came Back**: Follow the thin road from planet to planet. Does it bend at each?
+17. **It Is Saying Exactly the Opposite as Fast as It Can**: Follow the two waves to the place where they meet. Is it flat?
+18. **It Is Bent, and That Is Why There Is Anybody**: Find the one with its hands full. How many is it holding?
+19. **It Has a List and It Starts at the Head**: Start at the head and count the blocks down to the tail. Can you find the ones not cut yet?
+20. **Nobody Is in Charge and They All Do It at Once**: Fly along the bank from the lit trees to the dark ones. Do they look as though they agreed?
+21. **Do Not Unroll It Whatever You Do**: Go in at the burnt end and round between the leaves. Can you find a letter?
+22. **You Have Never Seen Anything the Right Way Up**: Come in through the hole and look at the back wall. What is on it, and which way up?
+23. **There Is No Wind There and Nobody to Walk on Them**: Walk along the boots to the gold machine. Can you see the Earth?
+24. **One Shape, and It Never Says the Same Thing Twice**: Fly low over the floor. Can you see that all the tiles are one shape, and find two gold ones that touch?
+25. **It Will Let You In but Only One Thread at a Time**: Go down one thread and through the metal. Can you find the one that has slipped out of its row?
+26. **It Can Only Say Two Things and It Said All of This**: Come along the road with the crowd, go through the collar and out on the far side. How many got across?
+27. **It Is Not the Weight That Is Turning, It Is You**: Stand by the pegs. Which one will the ball knock over next?
+28. **It Came All That Way to Knock Somebody Out of a Chair**: Follow the light down to the seats, find the empty chairs, and then find the kettle.
+29. **Here, You Had Better Have a Copy of This**: Follow the arm from one to the other. How much of the note has been copied?
+30. **There Is More of It If You Lean**: Look into two of the pieces, one after the other. Is it the same room seen from somewhere else?
+31. **It Is the Size of a Pea and It Runs the Whole House**: Follow the letters out, then go round the back to where they are sorted. Are the two halves different?
+32. **Four of Them Have to Agree Before You Know Where You Are**: Go to where the four rings cross. Is that where the person is standing?
+33. **It Is Exactly Like You and You Must Never Shake Hands**: Fly between the two hands. Is there still a gap?
+
 ## 🔴 Cell kit: It Splits, and Then They Split and 41 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
