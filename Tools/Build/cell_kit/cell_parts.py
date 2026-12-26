@@ -3,6 +3,7 @@
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
+    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -595,7 +596,32 @@ def crowded(keys):
             for k in keys if k in every and pairs[every[k]] > CROWD]
 
 
+def covered(layout, rays=1500):
+    """How much of the view of the nucleus the cell's own prisms stand in, 0 to 1: rays from the middle, each prism a
+    disc of its broad face's area, everything between the middle and 700 units."""
+    k = np.arange(rays) + .5
+    z, turn = 1 - 2 * k / rays, np.pi * (1 + 5 ** .5) * k
+    ray = np.c_[np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z]
+    at, size = np.asarray(layout["pos"], float), np.sort(np.asarray(layout["size"], float), axis=1)
+    far = np.linalg.norm(at, axis=1)
+    near = (far > 1) & (far < 700)
+    if not near.any():
+        return 0.0
+    width = np.minimum(np.sqrt(size[near, 1] * size[near, 2] / np.pi) / far[near], 1.2)
+    return float((ray @ (at[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
+
+
 def main(argv):
+    if argv[:1] == ["covered"]:
+        import cell
+        import world
+        for m in cell.cells(argv[1].split(",") if argv[1:] else ()):
+            path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    hidden = covered(world.decode(fh.read()))
+                print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+        return 0
     if argv[:1] == ["list"]:
         worn = wearers()
         for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):

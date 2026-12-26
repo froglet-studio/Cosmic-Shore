@@ -59,6 +59,11 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Nest | twigs wound round three eggs | birds, burrows, hay, things with a home |
 | Parasols | twelve beach umbrellas with their feet together | rain, balloons, bells of flowers, fairs |
 
+**Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
+the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
+glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
+600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
+
 **Eight of them move**: Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so

@@ -233,7 +233,7 @@ SHOTS = {
     "between": by(1, 2.4, -190, 48, 6, 96),
     "low": by(0, 3.6, -120, 210, 30),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Ladder", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

@@ -16,7 +16,7 @@ KEY = "weavernests"
 SEED = 17
 NAME = "Weaver Nests"
 DESCRIPTION = "Twelve woven nests hang from one thorny bough, from the first knot to the finished home. Fly up a sleeve into a round chamber, circle the eggs, and slip out between the strands."
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Feather", "streams"),
+PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Feather", "streams"),
          "sky": "Abyss"}
 ORIGIN = {
     "maker": "a colony of living weaver birds, each nest one bird's work, some still being woven",

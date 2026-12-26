@@ -216,7 +216,7 @@ SHOTS = {
     "cymbal": eye([-1010, 480, 420], [-420, 420, -200], 104),
     "through": eye([140, -80, 900], [-60, 60, 0], 112),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Parasols", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

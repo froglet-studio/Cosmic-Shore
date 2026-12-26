@@ -139,7 +139,7 @@ SHOTS = {
     "skin": {"pos": [330, 60, -470], "target": [-120, 180, -430], "fov": 84},
     "vane": {"pos": [690, 330, 60], "target": [520, 520, 170], "fov": 80},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Feather", "layers"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Parasols", "membrane": "Filings", "cytoplasm": ("Feather", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Quill", "element": "Space", "count": 15, "cap": 15, "sites": W.WATER, "scale": 4.3},
     {"species": "Quill", "element": "Time", "count": 36, "cap": 36, "sites": W.BASKET, "scale": 3.4},

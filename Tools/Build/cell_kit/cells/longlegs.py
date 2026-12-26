@@ -17,7 +17,7 @@ KEY = "longlegs"
 SEED = 85
 NAME = "Long Legs"
 DESCRIPTION = "A flock is asleep on one leg, all the way round the core. Slalom the tall legs under a roof of feathers, climb a neck, and burst out over a hundred folded wings."
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living flock that takes the core for a lake and comes down to it at night",
     "today": "birds pass through (Swift, Toucan, Barn Owl); none ever lands",
