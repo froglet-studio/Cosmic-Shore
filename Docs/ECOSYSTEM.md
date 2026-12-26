@@ -15326,6 +15326,14 @@ And three about doing a lot with very little:
 
 They ask for a creature that swings a weight on a line, for a skin across a cell that light things can stand on, and for a creature that puts on another shape to be looked at.
 
+And three from the floor of the sea:
+
+- **Does It Need One More Thing**: a decorator crab with the core under its shell and most of a reef on top, sponges, anemones and weed, holding up one more piece.
+- **It Walked All the Way Here on Its Own**: a sea pig, a see-through balloon on feet, with the core inside for its dinner, and five others all facing the same way.
+- **Nobody Has Ever Spent It**: a sand dollar as wide as the cell, with a flower drawn on it, five holes right through, and the core in the middle of the flower.
+
+They ask for plants that a creature picks and wears, for a creature that walks along the bottom and clears up, and for one with doors right through it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Does It Need One More Thing, It Walked All the Way Here on Its Own and Nobody Has Ever Spent It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Does It Need One More Thing**: look at the crab from the start, then go up and round the garden. Is it a crab at once?
+2. **It Walked All the Way Here on Its Own**: go in at the side, round the core and out between the feet. Is there room?
+3. **Nobody Has Ever Spent It**: fly out through one of the five holes and back in by the next. Are they wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 One Thread Is Plenty, The One Underneath Does Everything It Does and There Was a Bird Here a Minute Ago (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
