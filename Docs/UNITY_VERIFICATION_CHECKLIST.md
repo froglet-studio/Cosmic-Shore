@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can Hear It Groaning From the Next Town**: Fly through the spokes of a wheel, up to the top where the boys jump off, then along the channel over the roofs.
+2. **Mrs Wu Has Got Her Radio On**: Go in at the top and down past the balconies, round the yard between the walls and the core, and out at the bottom.
+3. **It Got Up Behind the Fourth One**: Stand where the person on the step is and look, then fly in and out between the towers and go round the sun.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There". Never run in Unity. Toy Box, Cell Selector.

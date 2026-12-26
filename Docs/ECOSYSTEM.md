@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One** (2026-12-25), three cells:
+
+- **You Can Hear It Groaning From the Next Town**: A river with five great wooden wheels in it, each one as tall as a church, lifting jars of water up to a stone channel in the sky. The channels go off on tall arches over the flat roofs of a town.
+- **Mrs Wu Has Got Her Radio On**: Four walls of flats, nine floors high, folded round a yard. Every balcony has something on it, such as shirts on poles, a tree in a bucket, a bird in a cage or somebody waving. A wedding cake is coming down on a rope.
+- **It Got Up Behind the Fourth One**: Thirteen stone towers in a row along the top of a hill like the teeth of a comb, with the sun coming up behind them, and one person on a step looking at it. Everybody is holding hands. There is a fort with three walls on the other side.
+
 **Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There** (2026-12-25), three cells:
 
 - **Do Not Go Over the Bump**: A car as big as a football pitch, with eight tracks and a man in each corner, taking a rocket and its red tower along a road of river stones. There is a shed with the biggest door in the world, a launch pad on a hill, and crocodiles watching.
