@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back** (2026-12-25), three cells:
+
+- **The Top Does Not Know Yet**: Three blocks of flats that nobody was fond of, and somebody has just pressed the button. One has only heard about it, one is broken in the middle and leaning on itself, and one is a heap with its top floor lying on it in one piece.
+- **It Is Only a Pipe, Gerald**: A pipe that goes right round the world in zigzags, so that it can stretch, and it stands on legs so that the caribou can walk under it. Nearly all of them have. Gerald has stopped to look at it.
+- **They Do Not Answer Back**: A village in the hills where nearly everybody moved away, and somebody made a doll of each of them and put it where they used to be. There are some at the bus stop, some in the field and two at school. One of the people is real, and she is waving.
+
 **It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
 
 - **It Makes Its Own Weather**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.

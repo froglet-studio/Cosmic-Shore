@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Top Does Not Know Yet**: Start on the street in front of the first block and go up past the windows as the bottom goes. Then come down over the heap, and look for the people standing a long way back with their phones up.
+2. **It Is Only a Pipe, Gerald**: Fly under the pipe between the legs, turning when it turns, with the caribou on each side. Then come up over the top and follow it the other way.
+3. **They Do Not Answer Back**: Go down the road past the bus stop, under its roof and along the bench. Then go in over the school desks, and look for the one who is waving.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat". Never run in Unity. Toy Box, Cell Selector.
