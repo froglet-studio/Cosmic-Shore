@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Is Only Looking at Them, It Had to Be Very Careful With Them, Water, Water, Everywhere, It Fetches Its Own Water, It Had to Stop to See Where You Had Got To, It Isn't Really Looking at the Stars, They Had Kept Them Hungry Specially, You Would Never Have Known, It Thought She Was Another One, Somebody Had to Swallow the Stone (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Is Only Looking at Them**: do they read as sheep and a dog, and do you find the one going the wrong way?
+2. **It Had to Be Very Careful With Them**: can you fly in between the two teeth, and does the face read from outside?
+3. **Water, Water, Everywhere**: does it read as a snake with bands, and do you find the flat tail?
+4. **It Fetches Its Own Water**: do you see the bird, the chain and the thimble?
+5. **It Had to Stop to See Where You Had Got To**: do the jaws read as jaws, and do you find the places where it stopped?
+6. **It Isn't Really Looking at the Stars**: does it read as a face looking up, and do you find the worm on its lip?
+7. **They Had Kept Them Hungry Specially**: do they read as fish with teeth, and is the net clear on both sides?
+8. **You Would Never Have Known**: is the inside brighter than the outside, and do you find the holes?
+9. **It Thought She Was Another One**: does it read as a cello, and do you find who is singing?
+10. **Somebody Had to Swallow the Stone**: does it read as an animal hugging something, and do you find the face?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Lets Go and She Turns Over, They Took It in Turns, You Can Wash With It, It Does the Press-Ups First, It Has Not Been Able to Shut the Door Since It Was Three, It Was Not Hungry, As Big As a Car, He Said, He Started It and Now They Are All Doing It, It Is Only Going As Far As the Next Tree, It Comes Off on Your Hands (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
