@@ -2345,6 +2345,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 201. **Hammerkop, Marabou**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (hamerkop; marabou stork).
 202. **Curlew**: ride each in all four elements. Two of two fresh judges named it at the first guess (curlew), with ibis second. The head was rounded afterwards, because both asked where the bill ends.
 203. **Basset, Numida**: ride each in all four elements. Two of two fresh judges named both at the first guess (basset hound, sure 3; helmeted guineafowl).
+204. **RatKing**: ride each in all four elements. Two of two fresh judges named it at the first guess (a rat king), both sure 3.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
