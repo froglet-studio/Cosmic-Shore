@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Came in Two Hundred and Fourteen Boxes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Came in Two Hundred and Fourteen Boxes
+  Description: It is a present. It is from another country, and it came on a ship, and the ship nearly sank. There are two hundred and fourteen boxes, and the paper with the instructions has got wet. She is all copper, and no thicker than two pennies, and inside there is an iron ladder with nothing to do except hold her up. That is her foot. They have done up to the knee. Her face is over there, looking at the sky, and the men eat their sandwiches in the shade of her nose. A boy went up inside her arm and waved out of the top, and his mother saw. Nobody has thought about where to put the box with the ear in it. When she is finished she will be able to see the whole harbour, and she will hold up a light, and people a long way out who are cold and feeling sick will see it, and stop talking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c45cd490755748fabc352450e7d590bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 319f56619831b7587fc8032dd5fb216a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 57081200
+    RestlessExitVolume: 57078000
+    FrenzyEnterVolume: 57127600
+    FrenzyExitVolume: 57118000

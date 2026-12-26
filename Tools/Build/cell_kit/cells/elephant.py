@@ -16,7 +16,7 @@ KEY = "elephant"
 SEED = 227
 NAME = "What She Remembers"
 DESCRIPTION = "An old elephant holds the core before her brow like a thought. Dive between her tusks, ride the rings of the trunk down and round, look her in the eye, and slip out through a tear in her ear."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living elephant so old that grass has grown up round where she stands",
     "today": "creatures wander, and no place means more to them than another",

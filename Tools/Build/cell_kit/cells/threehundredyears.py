@@ -176,7 +176,7 @@ SHOTS = {
     "other": look(on(4.2, 0.30) * 1000, X * 0, 90, Y),
     "above": look(Y * 1090, X * 0, 84, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Cilia", "cytoplasm": ("Rain", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "AirPlant", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

@@ -280,7 +280,7 @@ SHOTS = {
     "house": by(2, 2.2, 460, 260, 170, 70),
     "track": by(3, 0.4, 300, 260, 420, 30, 86),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

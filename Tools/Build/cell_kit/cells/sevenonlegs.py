@@ -299,7 +299,7 @@ SHOTS = {
     "roof": look(spots(0)[2] * 900 + W.tangent_pair(SETS[0])[1] * 120, spots(0)[4] * 720, 102, SETS[0]),
     "far": look(eye(3.4, 1020, -420), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Feather", "streams"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

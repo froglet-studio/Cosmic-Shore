@@ -204,7 +204,7 @@ SHOTS = {
     "above": {"pos": P(-420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-120, -300, 1050).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Strata", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Strata", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "MossCampion", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Edelweiss", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

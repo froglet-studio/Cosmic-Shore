@@ -258,7 +258,7 @@ SHOTS = {
     "milking": eye(-A * 760 + UP * 760 + S * 380, UP * 560 - A * 60, 96),
     "inside": eye(S * 700 + UP * 20 - A * 40, S * 200 - A * 220, 100),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Drizzle", "cytoplasm": ("Drop", "layers"), "sky": "Frost"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

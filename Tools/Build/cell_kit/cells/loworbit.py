@@ -214,7 +214,7 @@ SHOTS = {
     "telescope": by(3, 0, -230, 150, 80),
     "listener": by(4, 0, 230, 170, 110),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

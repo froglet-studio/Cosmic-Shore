@@ -276,7 +276,7 @@ SHOTS = {
     "rims": look(dirn(2.9, 0.75) * 575, dirn(3.5, 0.50) * 500, 104, dirn(3.1, 0.7)),
     "far": look(eye(4.3, 760, -420), eye(4.3, 440, -40), 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Drop", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Drop", "clumps"), "sky": "Marbling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

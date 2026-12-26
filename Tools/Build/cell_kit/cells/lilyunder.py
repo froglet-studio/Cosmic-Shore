@@ -157,7 +157,7 @@ SHOTS = {
     "ropes": {"pos": (D0 * 640 - Y0 * 60).tolist(), "target": (D0 * 780 + X0 * 500).tolist(), "fov": 94},
     "ribs": {"pos": (D0 * 960 + Y0 * 250).tolist(), "target": (D0 * 1070 - Y0 * 60).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Minnow", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Tendril", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

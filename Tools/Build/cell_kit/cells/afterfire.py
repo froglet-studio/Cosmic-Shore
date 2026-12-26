@@ -133,7 +133,7 @@ SHOTS = {
     "flowers": {"pos": (W.unit(A + UA * 0.5) * 505).tolist(), "target": (W.unit(A + VA * .3) * 540).tolist(), "fov": 88},
     "over": {"pos": (W.unit(A + UA * .5 + VA * .3) * 900).tolist(), "target": (A * 560).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Spillikins", "cytoplasm": ("Ash", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Morel", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.5},
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 28, "sites": W.BED, "scale": 1.3},

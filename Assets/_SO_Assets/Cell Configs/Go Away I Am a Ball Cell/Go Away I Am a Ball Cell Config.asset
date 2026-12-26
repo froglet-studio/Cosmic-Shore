@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Go Away I Am a Ball Cell Config
+  m_EditorClassIdentifier:
+  CellName: Go Away I Am a Ball
+  Description: Turn over a stone and there is one of these, and before you have looked at it properly it is round. Eleven plates slide over each other, the head tucks in, the legs fold away, and there is nothing left to get hold of. This one has the core inside and has not quite shut. Fly in at the gap past its face, among the legs, and round under the plates.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58e2d1a546f5af17fb08126e284e8e3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1bbe09c23ba2a544f92c44da4b5ba67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 57543200
+    RestlessExitVolume: 57540000
+    FrenzyEnterVolume: 57589600
+    FrenzyExitVolume: 57580000

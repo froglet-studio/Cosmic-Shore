@@ -100,7 +100,7 @@ SHOTS = {
     "split": {"pos": (Y * 880 + AX * 120).tolist(), "target": (Y * 300 + AX * 260).tolist(), "fov": 96},
     "crack": {"pos": (Y * 1020 + X * 330 + AX * 420).tolist(), "target": (Y * 500 + AX * 330).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Brambles", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "StarMoss", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.7},

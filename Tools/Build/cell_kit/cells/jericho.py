@@ -98,7 +98,7 @@ SHOTS = {
     "shower": {"pos": (C * 800 - RAIN * 560).tolist(), "target": (C * 620 + RAIN * 60).tolist(), "fov": 98},
     "open": {"pos": (A * 900 + W.tangent_pair(A)[1] * 420).tolist(), "target": (A * 520).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Tendrils", "cytoplasm": ("Drop", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "MossCampion", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.9},
     {"species": "Poppy", "element": "Space", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.8},

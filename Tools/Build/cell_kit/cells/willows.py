@@ -106,7 +106,7 @@ SHOTS = {
     "door": {"pos": (D0 * 640 + O0 * 470).tolist(), "target": (D0 * 640).tolist(), "fov": 78},
     "above": {"pos": (D0 * 1130 + O0 * 300).tolist(), "target": (D0 * 760).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Rootball", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 10, "cap": 14, "sites": W.WATER, "scale": 0.9},
     {"species": "Cattail", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},

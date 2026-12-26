@@ -179,7 +179,7 @@ SHOTS = {
     "jet": {"pos": at(4.4, 330, 640), "target": at(0.0, 10, 900), "fov": 92, "up": Z.tolist()},
     "halo": {"pos": at(5.6, 760, 210), "target": at(0.3, 420, 380), "fov": 96, "up": Z.tolist()},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Storm", "membrane": "Swirl", "cytoplasm": ("Splinter", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.6},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},

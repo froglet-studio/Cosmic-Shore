@@ -183,7 +183,7 @@ SHOTS = {
     "door": eye(_d * 600 + _u * 60, _d * 1000, 104, _v),
     "under": eye(_d * 520 + _u * 260, _d * 760 - _u * 160, 106, _v),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Labyrinths", "cytoplasm": ("Spore", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "TubeSponge", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.45},
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

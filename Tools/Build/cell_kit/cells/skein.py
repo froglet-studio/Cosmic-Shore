@@ -15,7 +15,7 @@ KEY = "skein"
 SEED = 467
 NAME = "Room for One More"
 DESCRIPTION = "Seven geese are coming over the core in a V, with one place empty on the left. Fly the line from wing tip to wing tip, take the empty place, or drop down to the rivers and look up at them."
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Nest", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "eight living geese, one of which stopped to rest",
     "today": "creatures that travel together gain nothing by the shape they fly in",

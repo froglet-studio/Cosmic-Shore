@@ -238,7 +238,7 @@ SHOTS = {
     "cross": by(8, 330, 560, 150, 2.0, 88),
     "far": by(2, 640, 300, 190, 4.0, 90),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Samara", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tussock", "cytoplasm": ("Samara", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

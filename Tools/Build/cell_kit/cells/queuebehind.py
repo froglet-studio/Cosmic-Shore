@@ -257,7 +257,7 @@ SHOTS = {
     "legs": look(at(4.2, 1000, -230)[0], at(4.9, 760, -50)[0], 94, -Y),
     "ladder": look(at(-0.62, 960, 170)[0], at(-0.20, 790, 330)[0], 92),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Ripples", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Ripples", "cytoplasm": ("Boat", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
