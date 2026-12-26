@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Angels Have Had Some of This Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 00c68c21a3a6146efc76accb0e499d5e, type: 2}
+  - {fileID: 11400000, guid: 6e19a188b978025aa24719bc221e1238, type: 2}
+  - {fileID: 11400000, guid: 4cd897a5c0da4176e31ae91c2427f4af, type: 2}
+  - {fileID: 11400000, guid: 61ec189f0afaad9826ef9158501331bc, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b13131f5dc3aaf9b37dc8cd053583014, type: 2}
+  - {fileID: 11400000, guid: e76f38def2457894eba5849123ef6c6b, type: 2}
+  - {fileID: 11400000, guid: 7c117cd544a0e9f9e9774b20c025ee59, type: 2}
+  - {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}

@@ -1829,6 +1829,137 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Eight Hundred Horses and One Bucket, They Walked Here for Six Thousand Years for the Blue, The Mountain Is Breathing Out and Brother Fintan Has Gone Down for the Milk (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Eight Hundred Horses and One Bucket**: does the core read as a horse, and can you find Tom and the bucket?
+2. **They Walked Here for Six Thousand Years for the Blue**: do the blue seams and the gold in them stand out, and can you find the painter's spoon?
+3. **The Mountain Is Breathing Out**: look up at the roof, and count the socks.
+4. **Brother Fintan Has Gone Down for the Milk**: is the lamp in the big hut the first thing that you see, and can you find Brother Fintan?
+
+## 🔴 They Are Having an Argument About a Branch, Hermit Wanted, Must Have Own Beard, The Angels Have Had Some of This and You Get Used to Stopping in the Middle of a (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Are Having an Argument About a Branch**: does the core read as a face the wrong way up, and can you find the mango?
+2. **Hermit Wanted, Must Have Own Beard**: find the kettle behind the skull, and the ladies at the window.
+3. **The Angels Have Had Some of This**: look up as soon as you are in, and find the shoe.
+4. **You Get Used to Stopping in the Middle of a**: fly in towards the horn and out again through the rings, and find the sheep.
+
+## 🔴 Nobody Has Told Him It Is Round, Everybody's Bath for a Week, There Is a Door Behind That Somewhere and She Likes to Look at It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Told Him It Is Round**: follow the mule's track all the way round, and find the owl.
+2. **Everybody's Bath for a Week**: fly between the pillars, and find the spoon and the duck.
+3. **There Is a Door Behind That Somewhere**: find the saint, the bicycle and the bit of floor that is clean.
+4. **She Likes to Look at It**: fly out at the top past the sails, and find the miller asleep.
+
+## 🔴 Nobody Has Told the Pigs, The Swan Is Bigger Than He Is, Do Not Sneeze on Square Nine and It Looks Just Like Water (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Told the Pigs**: find the three pigs who are leaving, and the guard with the bowl of water.
+2. **The Swan Is Bigger Than He Is**: does the core read as an elephant, and can you find the one that is swimming?
+3. **Do Not Sneeze on Square Nine**: do you see the octopus in the jar at once, and can you find the boat?
+4. **It Looks Just Like Water**: fly behind the bubble to the wall of wolves, and find the traffic cone.
+
+## 🔴 They Will Notice When They Get to the Top, The Lamb Comes In When It Is Minus Thirty, They Both Went Round It and He Will Want His Spoons (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Will Notice When They Get to the Top**: do the shoes read as shoes, and can you find the lost ring?
+2. **The Lamb Comes In When It Is Minus Thirty**: fly up the stove pipe to the wheel in the roof, and find the lamb and the horse.
+3. **They Both Went Round It**: follow the two lines of footprints all the way round.
+4. **He Will Want His Spoons**: does the helmet read as a face, and can you find both of the spoons?
+
+## 🔴 They Were All Rich Until Lunch, He Was Put In Upside Down, She Was Flat Ten Minutes Ago and It Is Supposed to Be the Wrong Way Round (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Were All Rich Until Lunch**: do the cubes read as cubes from every side, and can you find the old man on the box?
+2. **He Was Put In Upside Down**: find the green shoot at the bottom of the big bulb and follow it round.
+3. **She Was Flat Ten Minutes Ago**: fly up to the top where the stripes meet, and find the shadows of the cows.
+4. **It Is Supposed to Be the Wrong Way Round**: is the letter e back to front, and can you find the boots on the grating?
+
+## 🔴 Nobody Is Flying Until June, The Skirt Is Still Going, It Has Kept a Diary and No, That One's Mine (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Is Flying Until June**: does the core read as the front of a jet engine, and can you find the nest?
+2. **The Skirt Is Still Going**: fly round the skirt. Do the frills look as if they are turning?
+3. **It Has Kept a Diary**: look at one flat face of the big crystal. Do the stripes sit neatly inside each other?
+4. **No, That One's Mine**: does the core read as a baby bat hanging upside down, and can you find the mother?
+
+## 🔴 Nobody Say It, The Last One Was a Raven, The Cello Has Its Own Boat and She Said Wait Here (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Say It**: find the crack from the way in, and check that all of the men are looking at it.
+2. **The Last One Was a Raven**: does the wall look like something shaken, and can you find the raven?
+3. **The Cello Has Its Own Boat**: fly low over the lake and look at the lights in the water.
+4. **She Said Wait Here**: does she read as a lynx, and can you find the half kitten at the door?
+
+## 🔴 It Is Nine Seconds to the Bottom, Hold Still, She Is Not Finished, Nobody Has Ever Got Hungry Enough and I Have Sent My Man Four Times (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Nine Seconds to the Bottom**: follow the ribbon of parrots up and round to the top.
+2. **Hold Still, She Is Not Finished**: fly along one set of four lines. Can you follow it all the way round?
+3. **Nobody Has Ever Got Hungry Enough**: look into all seven of the holes in the wall.
+4. **I Have Sent My Man Four Times**: do the letters read as letters, and does he look as if he has not seen them?
+
+## 🔴 It Used to Be a Mouse's, Nobody Was Supposed to See This Bit and The Wind Goes Straight Through It (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Used to Be a Mouse's**: does she read as a bumblebee, sitting on the wax?
+2. **Nobody Was Supposed to See This Bit**: fly between the ribs, and find the face of the bishop.
+3. **The Wind Goes Straight Through It**: look at the gaps between the stones. Can you see the sky, and can you get lost?
+
+## 🔴 It Was Supposed to Be Grey, Eleven Thousand and One, Mind Your Elbows, The Mice Are in the Low Notes and It Went Behind the Drill (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Supposed to Be Grey**: follow the washing line from one end of the submarine to the other, and find the hen.
+2. **Eleven Thousand and One, Mind Your Elbows**: do the birds on the walls read as birds, and does the face on the door smile?
+3. **The Mice Are in the Low Notes**: fly along the pipes and look in at the top of the big ones.
+4. **It Went Behind the Drill**: does the core read as a football? Then look behind the drill.
+
+## 🔴 Everybody Comes Out Red, It Is Coming, but Not Today and They Got In When They Were Small (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Everybody Comes Out Red**: look at the core. Is it a hand? Then follow the red footprints up.
+2. **It Is Coming, but Not Today**: fly between the folds, and find the goat that is upside down.
+3. **They Got In When They Were Small**: look out through the squares, then find the one with the broom.
+
+## 🔴 Nobody Has Found the Other Side, Knock First and He Has Walked as Far as Spain (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Found the Other Side**: fly along a row of jets, then follow the footprints round.
+2. **Knock First**: find the drill, then the table laid for tea.
+3. **He Has Walked as Far as Spain**: does the face read as a donkey, inside the wheel?
+
+## 🔴 Who Untied That One, They Are All Asleep, Mind, She Collects Things and Take Your Boots Off, Please (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Who Untied That One**: follow the wind that has got out, round the cave and back to the sack.
+2. **They Are All Asleep, Mind**: do they read as ladybirds, close together and one alone?
+3. **She Collects Things**: find something in the heap that is not a bone.
+4. **Take Your Boots Off, Please**: follow the string round the core, and count the boots.
+
+## 🔴 He Only Threw a Stone, All Eight Were Very Clean and It Ticks Once a Year (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Only Threw a Stone**: follow the loose scroll round the cave, and look for the goat.
+2. **All Eight Were Very Clean**: do the cars read as cars from above, and from close to?
+3. **It Ticks Once a Year**: go up the stairs past the bells, and find the cuckoo.
+
 ## 🔴 How Did You Get Down There, As Long as Two Buses and Sit Down and Let Go (2026-12-25)
 
 Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
