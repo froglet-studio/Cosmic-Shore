@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**One Breath Each, Every One of Them Has Got a Hat On, Pull** (2026-12-25), three cells:
+
+- **One Breath Each**: The bottom of the sea, with round pieces of the top of it overhead and a boat on each. Twenty women are going up and down between the two with a hook and a net and no air at all. An octopus is watching them do it.
+- **Every One of Them Has Got a Hat On**: A city of towers, and on every roof a wooden water tank on four legs with a pointed hat. There is washing between the roofs that are the same height, and the pigeons are going round once more before they go home.
+- **Pull**: A clay pigeon shoot. Two little houses throw orange plates at one another, and most of them burst in the middle. One has got clean through, and nobody is talking about it. The real pigeon is sitting on the roof.
+
 **Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not** (2026-12-25), three cells:
 
 - **Everybody Off the Ice Please**: A skating rink with a machine going round it in long laps, laying a wet shining stripe over all the scratches. Everybody is leaning on the boards waiting, except one who has not noticed and one who is lying down.

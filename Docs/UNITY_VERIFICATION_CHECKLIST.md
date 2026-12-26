@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 One Breath Each, Every One of Them Has Got a Hat On, Pull (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "One Breath Each, Every One of Them Has Got a Hat On, Pull". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Breath Each**: Start on the sea bed and look up through the ripples at the boats. Then follow an orange line up from a diver to the float, past the bubbles, and round the octopus on the way back.
+2. **Every One of Them Has Got a Hat On**: Fly along the street between the taxis looking up, then climb the side of a tower to the roofs and go from tank to tank under the washing.
+3. **Pull**: Follow a line of orange plates out of the high house to the place where it bursts and go through the pieces, then come back down the line of shot to the person who did it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not". Never run in Unity. Toy Box, Cell Selector.
