@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Ask Who Was Inside It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Ask Who Was Inside It
+  Description: Nobody in here is anybody. The boy at the desk can write a letter, and it is a nice letter, and it is always the same one. The duck eats a grain of corn and then does what a duck does, and it was shown to two kings. The lady plays the flute, and she really does play it, with her fingers, and there is a small leather lung in her that needs doing with butter. They have all got their backs open. There are wheels on the wall, in sizes, from one that would do for a church to one that you have to hold your breath to look at. There are four hundred keys and there is no label on any of them. At six he goes round and he lets them all run down, and it goes tick, and then tick, and then there is a very long one. The core is the famous one. It plays at chess. It has beaten a general, and a bishop, and everybody at the university, and it goes all round the world in a box with straw in. He has had it on the bench since March. He cannot find the spring. He has looked everywhere, and it is very heavy, and this morning there was a crumb. There is a little door in the side, and it is open by about a finger, and somebody in there would very much like to know if he has gone home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1403020d1928c960e5e632fe087651f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80825b153b510adeb5c9adf15d990ec8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 92239200
+    RestlessExitVolume: 92236000
+    FrenzyEnterVolume: 92305600
+    FrenzyExitVolume: 92296000

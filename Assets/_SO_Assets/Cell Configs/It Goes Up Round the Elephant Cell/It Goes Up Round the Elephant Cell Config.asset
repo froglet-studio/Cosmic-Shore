@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Up Round the Elephant Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Up Round the Elephant
+  Description: There is an order to it. First you put the elephant where you want the middle. Then you put the tent up round her. People have tried it the other way. She holds the big rope, and somebody says hup, and she walks backwards four steps, and there it is, there is a roof. It weighs as much as a house and it is as thin as a shirt. Outside there are sixty men with hammers, and they all hit the same peg one after another, round and round, and they never miss, and nobody knows who started it. Inside it is stripy. The light comes in red, and then yellow, and then red. There is a man up on the king pole with a mouthful of string. The clown has not got his face on yet, and he is quite cross, and he is looking for a kettle. There was a very small boy asleep in this field with a kite. He is still asleep. The core is Mabel. She has put up four thousand tents. She has never once been told that it was good. She does look up, though, when it goes tight, every time, and so do they all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5190e97425853d85aa856b5873d051d6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d556a3db88069194676178c02647d012, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 626301268e3f81ed8c9a9a60fc6e5039, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 93837200
+    RestlessExitVolume: 93834000
+    FrenzyEnterVolume: 93896600
+    FrenzyExitVolume: 93887000

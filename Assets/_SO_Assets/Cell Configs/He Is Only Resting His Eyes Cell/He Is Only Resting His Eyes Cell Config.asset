@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Resting His Eyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Resting His Eyes
+  Description: It takes ten hours to dry a floor of hops and somebody has got to sit with them. If it is too hot they go brown, and if it is too cold they go off, and there is about as much between the two as there is in a cup of tea. So he has a stool, and he has a thermometer, and he has sat up with them every night in September for forty-one years. The trouble is the smell. It is a lovely smell. It is so lovely that people put it in pillows. It comes up off the floor like a warm green cat and it gets on your lap. The owl has gone. The boy went at nine o'clock, standing up, holding a shovel. There is a man in the big sack who is meant to be treading it down, and he has not moved for some time. Up at the top the white hat goes round to put its back to the wind, and it creaks, and that is all that anybody can hear. The core is the one who is in charge. He is not asleep. He would like that to be quite clear. He has got one of them open. He is only resting the other one, and then he is going to swap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76239801fbc754ad469a8c7e7ccefbf2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69c9ea1c94485e3d65b98dbd51304b33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 27400
+    FrenzyExit: 26800
+    RestlessEnterVolume: 172030200
+    RestlessExitVolume: 172027000
+    FrenzyEnterVolume: 172089600
+    FrenzyExitVolume: 172080000

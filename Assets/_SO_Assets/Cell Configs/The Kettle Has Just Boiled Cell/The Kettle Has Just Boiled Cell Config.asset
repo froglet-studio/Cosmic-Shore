@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Kettle Has Just Boiled Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Kettle Has Just Boiled
+  Description: It always does it. They have been sitting here since breakfast, and they have polished the hose. They have polished the dog. Nobody has rung up about anything since a week last Tuesday, and that was a tortoise. So Brian put the kettle on, and he got eight mugs out, and he found the good biscuits, that somebody had hidden behind the bandages. And it boiled, and it clicked, and that was that. Now there are three of them on the pole at once. There is one with his trousers on and nothing else, and one with everything on except for his trousers. They stand the boots inside the trousers, all ready, in a row, so that you can jump in, and today somebody has jumped in the wrong ones, and they both have, and there is a leg in there that nobody is owning up to. The dog is in the front seat. He has got his hat on. He is always the first. The core is the bell. It has a very loud voice, and it feels awful about it. It has only ever wanted to say that dinner is ready. It is a cat. She is up a tree. She went up when she heard the engine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e887f94585b826c04ab4ea9fb990da95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f8ceb9f1c74402ccecc11b177b69189, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 134074200
+    RestlessExitVolume: 134071000
+    FrenzyEnterVolume: 134211600
+    FrenzyExitVolume: 134202000

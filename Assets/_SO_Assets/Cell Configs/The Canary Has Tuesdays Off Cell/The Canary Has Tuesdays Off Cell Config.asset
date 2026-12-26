@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Canary Has Tuesdays Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Canary Has Tuesdays Off
+  Description: She goes down with them in the morning in a cage with a brass ring on the top. She is the smallest person in the mine and she has got the most important job in it, which is to sing. If she is singing then everything is all right. If she stops singing then everybody has got a minute and a half. She knows this. She has never once stopped without a reason. She has got a special house, with glass in it and a small bottle of air on the top, in case, and four big men who would get her into it before they had a thought for themselves. It says so in the rules. They made her a swing. On Tuesdays she does not come. She has a bath in a saucer and sits in the sun. So on Tuesdays it is Mr. Evans who has to do it. He has got a nice voice, but he only knows the one, and it has nine verses, and it is sad. Nobody has ever wished so hard for a Wednesday. The core is the canary. She has come down after all. She had left her seed behind. But she has heard the third verse now, and she is thinking of having a word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7c7e788bb7a7ac103544a18b64f9c17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c19a1e4698a79e561f9b0a903d25f303, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 290851200
+    RestlessExitVolume: 290848000
+    FrenzyEnterVolume: 290903600
+    FrenzyExitVolume: 290894000

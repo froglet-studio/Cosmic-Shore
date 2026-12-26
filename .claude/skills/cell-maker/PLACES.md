@@ -342,6 +342,151 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Rows of things with round ends that face the pilot** (The Angels Have Had Some of This): three rows of barrels, 60 in all, with the end of each one drawn as a ring and three bars. The ends run away on both sides like a street.
 - **A crowd hanging from three wavy branches** (They Are Having an Argument About a Branch): 70 bats at 75 prisms each, one in eleven with both wings out. A dark sky behind and no wall.
 - **A row that climbs** (Eight Hundred Horses and One Bucket, 2026-12-26): one ramp of 2.6 turns with an arch and a horse every few steps. The arches must be one bright colour. In the colour of the wall they were lost.
+- **A thing seen in a spoon** (You Can Sit on It but Do Not Drink It, 2026-12-26): level rings round the line of sight for a core, a red roof and a pool bent round its edge, and one small gold person in the middle with their arms up. The pilot sees themselves.
+- **A collar under a face** (This Is Doing You Good, 2026-12-26): five flat rings of mud, wider and wider, just under the chin. The core stops being a ball and becomes a head that is in something.
+- **Stripes that lean** (It Has Been Holding That In, 2026-12-26): a shaft of level courses that rise and fall twice on the way round, every fourth one in a colour. From the way in they run to one point behind the core. No parts of its own, and the best first picture of the batch.
+- **A ghost needs a colour** (There Used to Be a Door There): in neutral blue he was not there at all. Three folds in four in one colour, with rings of another for eyes.
+- **Honeycomb in curved sheets** (There Are Bees in the General): six-sided cells 47 across, in eight tongue-shaped sheets round the core, neutral at the top and one team below, a gold plate in one cell in four. It costs 6,600 prisms, and the rest of the cell has to be small. A bronze face needs green in half of its plates or it is only a blue ball.
+- **A picture woven into a wall** (Is There Room for One More Behind Here, 2026-12-26): bitmaps of 12 by 10, each dot two stitches by two, on a wall of 104 by 24 plates. One plate to a dot was too small to read. Three pictures, one to a side and one behind.
+- **Prints in mud** (It Was the Best Puddle): a floor of plates with holes left where a big foot went, a ring of plates for its edge, rings of water in it, and little feet running to it from all sides.
+- **Hills inside out** (They Hit It and It Rang, 2026-12-26): 27 stacks of four rings standing in from the wall, each stack in one colour, on a wall of small neutral plates. The best first picture of its batch, for 1,300 prisms.
+- **Shelves of eggs** (One of Them Is Tapping, 2026-12-26): cups in level rows on the inside of a ball, 150 apart, with a thin ledge between two rows. From the way in the ledges run to one point like the petals of a flower. The best first picture of its batch, and the fullest cell of the day at 10,900 prisms.
+- **A pipe that you look along** (There Is a Ferret in the Palace, 2026-12-26): rings of plates round the line of sight and not round the up line, every fifth ring closer in and in two colours turn about. It is 1,060 prisms and it is the deepest first picture we have made. Cables that sag from hook to hook along both sides lead the eye in.
+- **A hole in the shape of somebody** (They Get Down When Everybody Has Gone, 2026-12-26): a wall of 3,300 small plates with drawings of 16 by 10 on it, and for two of the animals the plates are left out and not coloured. The dark comes through in the shape of a bull. Some of the others stand 34 in front of the rock.
+- **Foam spikes, laid like a basket** (He Can Hear His Own Elbows, 2026-12-26): each spike is two long plates that meet in an edge, three to a square, and every other square is turned by a right angle. 1,900 plates cover the wall, the roof and the dark under the floor. Seen along the wall they make a deep pattern of lines that no flat wall has.
+- **Beams from wall to wall** (You Have Got Ten Minutes and a Suit Full of Ice, 2026-12-26): thirteen straight crystals with six flat sides and pointed ends, 60 to 96 wide, each from one wall to another and past the core at 560 or more. They cut the room into deep spaces with only 490 prisms.
+- **Hang one thing up two hundred times** (Never Open One in Here, 2026-12-26): folded umbrellas on five rails of rock, each a hook and three thin leaves, in all sizes and with half of them neutral. Hanging things in rows on several levels fill the top of a cave without closing it, and a few open ones in the air show what they are.
+- **Rings of stones that lean in** (Only for Eleven Minutes, drawn again on 2026-12-26): fifteen rings of flat stones, each a little smaller than the one below, with every stone sticking out by a different amount. Lying flat, they show their ends as a deep pattern of lines, and the roof closes by itself. 390 prisms.
+- **Bottles by the hundred** (It Needs Something and It Is Not Lemon): nine shelves that step back as they rise, like seats in a theatre, with 330 bottles of four plates each. Four shapes and one stopper are enough, when the colours come in bands and not one by one.
+- **A whole town upside down** (There Is a Duck on the Church): houses, a church and trees hang from a street at 430, with their roofs at the height of the core. The core hangs the same way, so nobody in the picture is the right way up but the visitors. Hung at 520 the houses were above the picture from the way in, and only the empty wall showed.
+- **Dials** (They Had One Bar of Chocolate): a ring, a flat face and one long needle in another colour. A hundred of them on a golden spiral over the inside of a ball, with switches and small wheels between, look like a machine at any distance. 2,600 prisms.
+- **Point at the player** (He Only Scratched His Nose): one arm with a finger that comes out towards the way in, and everybody else looking the same way. The first picture is a joke about you.
+- **Books** (The Last Page Is About Him): one plate to a book, with its width, its height and its colour from two hashed numbers, some leaning and some lying flat, and two gold bands on the wider ones. 330 books are 1,500 prisms, and it is the richest wall for the price.
+- **A rope round the core**: give the core a plain neutral coat. Gold on a gold coat was a muddle, and one bright rope over plain blue is a knot at once.
+- **A map round the walls** (He Has Left That Bit Blank): a grid of flat plates, and one small function that says how far inside a coast each plate is. Raised plates for land in two colours, thin plates for sea, three stacked bars for a mountain. The first try had the land a third smaller and read as patches; land wants about half of the wall.
+- **Flat walls that lean** (She Is the Only One Having a Good Holiday): a tent is two sloping sheets in broad stripes, and they must pass at least 130 units outside the core. The first try had them 20 outside it, and the cow had no room to be in.
+- **Letters** (W Hav Run Out of That On): a five by seven alphabet, drawn as bars: first every upright of three or more squares, then what is left as level strokes. A letter costs five to eight prisms and not fifteen, so 120 of them cover the walls for 900.
+- **Wood grain** (It Has Got to Go Over the Ears): bands that follow the height and bend round the two eyes, in two colours. A plain ball becomes a turned block of wood, and the eyes become knots.
+- **A core that is a thing, not a face** (four of them in this batch): a beach ball in stripes, a brass case with a small door, a sea snail shell, a swan with its neck out to one side. We had drawn faces for weeks, and these look fresh next to them.
+- **Fat pipes** (The King Is Coming Round by the Left): eight long sides and a collar every 150, bent with round corners, in three colours. Six vertical ones with the core between them make a hall of pillars that nobody has to explain.
+- **Big bricks** (The Fourth Panel from the Left): lay the core in courses by hand, panes 40 thick and as long as a hand, each pushed out a little more or less than the next. It is 200 prisms in place of 1,400, and it is plainly a wall.
+- **Come in through something** (They Keep It Right with Pennies): the clock face at the front has no glass in it, so its two gold rings and its numbers stand all round the picture from the way in, and the core sits in the middle of them. Two more faces, one on each side, show what it is. The first draft had the faces at the corners, where you only saw their edges.
+- **Rings of blocks that get smaller** (It Is Not Him, but It Is Very Like): a stone beehive is twenty rings, each block 58 thick, with the front left open and one long row of stones over the gap. It reads as a tomb before you have seen what is in it.
+- **A face that is not a cartoon**: shut eyes, a long straight nose, a thin mouth and a beard in lines, all gold on gold with violet between. It looks nothing like our other faces.
+
+- **A small door with a light round it** says more than a face. So do shoes outside it.
+- **A mesh** (The Horse Is Two Halves of a Coconut): every other pane left out, in front only, and bars over it.
+- **Sound you can see** (It Has Not Played That One Before): rings that grow as they come out of a hole. Only at the sides. In front of the core they turn everything into a muddle.
+- **People at the way in** need to be 450 tall to be seen at all.
+
+- **Curling petals** (It Grows from the Wrong End): a strip that turns tighter and tighter. The first draft was a muddle, with flowers in four colours on a rough wall. Then the core had the two warm colours to itself, the wall flowers had one cold one, and the wall was plain and smooth.
+- **Roots** (It Was Here Before Any of Them): wide flat rods round the core at four heights that cross over and under, and thinner ones that come in through the roof. Keep them away from the way in.
+- **Paintings** (Nobody Has Looked to See What Is in It): a gold frame, two flat panes for the sky and the land, and one simple thing in front. Seven kinds, a hundred frames, under 6,000 prisms.
+- **Pillars in front**: leave out the two beside the way in, or they hide everything that stands between them.
+- Gold frames on everything put one team far ahead. The rope and the shelves took the other two colours, and it was fair again.
+
+- **A spiral shell** (You Can Hear a Person if You Hold It Up): colour the coat by how far across the turn each pane is, run a ridge along the seam, stand knobs on the ridge and smaller and smaller rings on the point. Turn the mouth to the side, or it hides the spiral.
+- **A door ajar** (They Did Not Ask Who Was Inside It): a hole in the coat with a frame, the door on a hinge at an angle to you, and two gold rings a little way inside.
+- **A long neck** (They Are Only Swans in the Daytime): take it out to the side of the core and back over the top. In front of the core it hides its own head, because the way in only sees 0.7 up.
+- **Somebody in a costume**: six rings in two colours for a stout body, with legs, arms and a head. The thin person of the kit cannot be seen from the way in at that size.
+
+- **A dome** (One of the Angels Owes Him Money): rows of broad plates that lean in to the top, a rib every thirty degrees, and a chequered floor far below. Leave out the ribs that cross the way in, or they stand in front of the core like bars.
+- **Half finished** (the same cell): one half of a face in full and the other in short dashes says somebody is still working on it.
+- **A lean** (Excuse Me, I Think That Is My Foot): everything that hangs leans the same way by the same amount, and the room is moving.
+- **Many small heads**: panes as long as three quarters of the radius. The first draft was 12,300 prisms, and the second 7,400, and from the rim they are the same.
+
+- **One big plain sign in front of the core** (the same cell): a letter e as wide as the core, in one bright colour, with the face behind its bar. It reads from the rim in one look.
+- **Hanging cloth** (She Puts a Peppermint in Every One): a parachute is four rings of fourteen thin plates in two colours and seven lines to one point. Fifty of them at four heights are 3,700 prisms, and the room is full and can still be flown through.
+- **Things in stacks** (It Has Started Playing the Tune Again): give each one its own squash, tilt and depth from one hashed number, and leave some out of the upper rows. Straight rows of cars look like a car park.
+- **One lit lamp** out of two makes a wink, and sixteen gold rods round it make it light up.
+
+- **A stage** (The Back Half of the Donkey Is Not Speaking to the Front): heavy curtains in folds on both sides of the way in, a painted wall behind, a ring of floor with a hole in it. The curtains frame the core from the first second.
+- **Shelves all round** (They Are Saving It for Something Nice): seven rings of shelf, and nine kinds of goods chosen by one hashed number. The first draft was 13,800 prisms, because an egg was a ball. An egg is two crossed plates, and at that size nobody can tell.
+- **Foam and froth**: about thirty balls with panes as long as half of the ball. Small panes cost three times as much and look the same.
+- **Look for the core as well as for the place.** The larder was free and its trifle was not, because a glass bowl of trifle is already a cell.
+
+- **A picture woven into a cloth** (They Are Still Going to Want a Veil): a bitmap of sixteen by ten letters, filled plates where it is drawn and one thin slanting plate to a square everywhere else. The net stays see-through and the swan does not.
+- **Threads that fan out from under the core** with something on each end make a skirt of light, and lead the eye to the middle.
+- **An object for a face** (There Are Sixty-Three of Them and One Blinked): a lens of six rings looks at the player as hard as two eyes do.
+- **A crowd** (the same cell): one person drawn sixty-three times, with its size, coat and hat each from a different remainder, so no two next to each other match.
+
+- **A shelf in a cliff**: people on a ledge need the rock behind them pushed back 130 units, or the rock buries the ledge.
+- **Hanging things by the hundred** (The Cat Is Friends with the Ladder): four kinds of bunch, each with its own outline, on five beams and round the edge. Small drawers with one gold knob and one gold label make a whole wall for two plates more each.
+- **A bed as big as the cell** (Nobody Wants to Be the One to Say It): the quilt pours down towards the way in, four posts frame the face, and the canopy closes the top. It is a stage with a front.
+- **Ears** (They Would Like Their Shed Back): make them more than half as wide as the head, because the core hides their roots.
+
+- **Waves as walls** (It Only Wanted to Ask the Way): one surface that starts under the core and rises towards the rim, steeper all the time, with three crests round it. The player is at the bottom of a wave. A ship lying on its side on the slope tells how high it is.
+- **A machine in eight states** (It Has Always Made That Noise): the same engine eight times round the room, with its piston and its crank at a different place each time. It looks as if it is moving.
+- **Floors with railings** (It Is Mummy Who Is Lost): five rings with a thin gold rail in front of each, a different kind of goods on each floor, and stairs that cross from one to the next. 8,000 prisms, and all of it can be flown through.
+- **An object for a face** (The Last Page Is About Him): a book with a lock for a mouth and two eyes that look to one side. It is a rest after a row of people.
+
+- **A roof that hangs down in a bulge** (Did You Leave Anything Running): rings of plates on a curve that drops 250 over the core, wet ones in another colour, with cracks going out. It fills the sky and stays open at the sides.
+- **Fish in rows by colour** (He Only Scratched His Nose): four plates and a two-pronged tail, six of a kind side by side on a sloping bed of ice. Two hundred of them read as a market.
+- **A dust sheet** (There Is a Moth in the Bear): four rings of plates that lean in, plain, with two coloured feet below. What is hidden is funnier than what is shown, and it is cheap.
+- **A skeleton overhead** (the same cave): forty-six small rings along a curve with ribs from the fifth to the twenty-first. It leads the eye all the way round the room.
+- **Search with the finished story, before the first plate** (2026-12-26): a Roman bath was searched for as "steam, a mosaic, senators in towels", which was free. The story that was then written had a goddess and letters about gloves in it, and that cave was there already. Write the name and the whole story first, search with that, and only then draw.
+
+- **A face that is not even** (the same cave): both eyes on one side and a crooked mouth. A flat fish is known at once, and it is funnier than a face that is the same on both sides.
+- **Rows of heads** (There Is Somebody Living in the Tall One): a plain oval, a cap of 22 thick plates and a few curls at each side. Fewer and larger is better: 51 small ones were 10,000 prisms and only looked busy.
+- **A shop is its shelves** (Do Not Sit Down, It Is Only Pinned): rolls of cloth are three square ends in two or three colours, and every sixth one is plain.
+- **Search for the thing by what it is made of and by what it is for** (2026-12-26): a palace of ice was drawn, and then taken out, because a hotel made of the river was there already, with the same pillars, swan and bed. The search had asked for "ice palace", and the older cell says "hotel" and "river". Ask for the house, the inn, the hall and the shop as well, and for ice, snow and water.
+
+- **Cloth that falls in hills** (He Nearly Got It Then): one surface of 13 by 17 plates with a wave that grows towards the floor, and small gold stitches along every fourth seam. Five of them are 1,100 prisms and fill a room.
+- **Rows of cups want colour in them** (It Is Mostly in the Noise): two hundred plain cups were a grey step. A flat disc of tea in each, wider than the inside of the cup, made them cups.
+- **A rack of rockets** (Please Put the Lid Back on the Blue): six plates and a stick, a hundred and ten of them in three rows, with the colours in bands of five.
+- **Something big held in front of the core, to one side** (the needle, the spoon): it gives the first picture a near thing, a middle thing and a far thing.
+
+- **Feet from above** (He Has Been Told That It Is Quite an Honour): a bare foot, a leg and a rolled trouser come down past the rim, ten times. A giant is only ever seen as far as the knee. Keep every leg away from (560, 0, 480), where the flight goes in.
+- **Tunnels that wind round one another** (There Is Nothing Wrong with This Boat): a smooth curve through five points, with plain rings on it and a coloured ring now and then. The worm at the end of each one has the same hat as the core.
+- **Hops, and anything with scales** (He Is Only Resting His Eyes): five rings of 5, 6, 7, 6 and 4 leaning plates make a cone that reads at any size. Fifty of them are 1,500 prisms.
+- **A nose hides a face** (It Needs Something and It Is Not Lemon): at the way in, a thing that stands out 280 from the core covers all of it. 150 is enough to be enormous.
+
+- **Two spirals are eyes** (the same cave): one curl to the left and one to the right, three turns each, in one colour on plain neutral. It is the simplest face that we have, and it reads from the way in.
+- **A big wheel over the head** (Everybody Lift Your Bottoms): a flat ring of 800 with spokes at 545 above the core, seen from below. It fills the top of the first picture and leaves the sky in between.
+- **Rivets** (Everybody in Town Has Drunk This): nine rows of small gold blocks on large plain plates. The rows bend with the wall and show how round and how large the tank is.
+- **A double can be a better version** (the same day): a new drawing turned out to be a cave that we already had. The two were laid side by side, and the better inside went into the older cell, which kept its name and its story. The other one was thrown away.
+
+- **Coloured glass** (He Used the Cat for the Face): tall pointed windows of small panes, each pane turned a little from the next, with stone round the edge and the same colours lying on the floor in front. Keep one colour in two neutral, or the figure in the middle is lost.
+- **Horns that come at you** (They Are Still on the First Note): two long pipes of rings from the back of the hall to the door, wider at the end. They point the eye at the core.
+- **Shelves of beds** (She Will Not Ask How It Came Off): one bed with four kinds of patient, sixty times, reads as a ward from far away and has something to find in each one.
+
+- **A wall of one bent bone** (The Door Is a Tusk and So Is the Other Side of the Door): the same U drawn 240 times in nine rings, each ring moved by half. It locks like egg boxes and looks nothing like bricks. The roof is 22 tusks that lean in and cross over.
+- **Bellows** (It Only Knows Nine Songs): nine square frames of plates that tilt out and then in, in two colours, under one gold board.
+- **Search with the whole story, not with its name** (2026-12-26): "the inside of a piggy bank" found nothing over 0.18, and a cave of a china pig was there all the time. Give `near` three full sentences with every thing that will be in the room, then search the files for each plain noun and its other names (piggy, money box, china pig), and read the answers before drawing.
+
+- **A floor of wires** (the same cave): thin bars 84 apart in two colours, one way and then the other, 9 units lower. You see through it to what is below, and it shows how far away things are.
+- **Leaning people** (It Is Thirty-Four Degrees and the King Is Going): one figure drawn from a lean, a colour and a hat, with drips, a pool and a box. Nineteen of them read as a crowd of different people. Keep the last one away from where the inside view starts.
+- **Read the two best answers of `near`, also under 0.3** (Number Four Is Humming a Different Tune): it was first drawn as the turbine hall of a dam, and one older cave had the same dam, wheel and kettle at 0.27. The same wheel went into a cavern of fans over a road tunnel.
+
+- **A striped roof** (It Goes Up Round the Elephant): seven rings of 48 plates from a small ring at the top to a wide edge, in stripes three plates wide, one in two neutral. 310 prisms, and it fills the whole top of the first picture.
+- **Grain that goes down the middle** (She Has Been Told That There Is One Rat): nine arms, each turning by 3.4 on the way in, with plates laid along the way that it flows.
+- **A keyboard is a grin** (Everybody Has Got Hold of a Corner): 26 tall white keys bent round the core with a gold lip above and below, and two candles for eyes.
+
+- **Bosses of dust** (That One Has Come Out with a Ring On): 60 half balls standing in from the wall, 90 to 150 across, plain neutral, with everything in colour in front of them.
+- **People as pillars** (She Has Been Looking at the Back of His Head): a skirt of 15 flat folds, one in five in a colour, eight rows high, then a belt, a body and a small head. 260 prisms each, and they read from across the cell.
+- **Rails on viaducts** (The Ten Fifteen Is Late Because of the Cat): one path for each level, and everything (sleepers, arches, trains, houses) asks the same path where it is.
+
+- **Belts that cross** (He Is Only Between Flights): five closed rings, each going up and down and in and out by a wave of its own, with rollers across and a rail on both sides. Bags of 5 to 8 prisms ride on them.
+- **A cage round the core** (the same cave): 14 bars at 640 with a gap for the door. It holds a face together and costs 300 prisms.
+- **Sticks to one point** (Do Not Light It Yet): 180 branches in three lays, each leaning a little to one side, up to a ring at the top. It is a tent from the inside, at once.
+
+- **A shaft with flutes** (Do Not Turn Over in the Night): 64 columns of plates, each turned by the slope of a wave with 16 crests. Keep the corners inside 1,130, or the top and the bottom of the shaft are taken away and it is only a fence.
+- **Shelves are seen from the side** (They Only Do It When You Are Not Looking): a board along the front hid every mushroom. Few and big, with the colours in the caps, and no board.
+- **Fruit in a spiral** (She Only Got On to Have a Look): a stem with five hands of seven, each finger two prisms at different tilts. It reads from 40 across upwards; at 24 it was grass.
+
+- **Washing that goes round** (The Sheets Come Down at Half Past Nine): five arms of plates in three colours, curling out from the middle, on the core's face. Lay them outside 470, as prisms nearer the middle than 416 are taken away without a word.
+- **Do not colour a face like its body** (No, That Is Not the Rain): rolls in gold all over hid the eyes. Gold rolls behind, neutral in front.
+
+
+- **One thin line round a plain wall** (The Lift Goes Down for Four Minutes): 230 prisms in one bright colour, up a bit and down a bit, on a wall with nothing else in that colour. The eye follows it without being asked.
+- **Layers** (They Were Only Putting In a Lift): thin bright bands between thick neutral ones, and one kind of thing in each. The ribs of a ship all the way round are the best band of the five.
+- **An audience** (Nobody Can Whistle Down Here): sixty fish on four ledges, all turned to the core. When everybody looks at the core, so does the pilot.
+
+- **Drops that run** (the same cave): half drops of two rings and a cap, 13 prisms each, growing on the way down. Whole balls cost 13,000 prisms.
+- **Seventeen tall windows on a dark sky** (The Band Is Still on at Eleven): the wall is only what is between them. Weed in each one, and a gold arch.
+- **The top of the water, from below** (There Is a Pike in the Post Office): seven flat rings with a small wave in them, high up, in two colours. A boat's bottom among them tells the pilot which way up they are.
+- **A big thing that has come through the roof** (It Was Fine Until the Bus Fell In) needs its long side to the way in, a torn hole behind it, and wheels.
+
 - **Seams in the wall** (They Walked Here for Six Thousand Years for the Blue): three wavy bands in the courses of the rock, in one colour, set back a little, with small gold flecks along them. No part of its own, 0 prisms more, and it carries the whole cell.
 - **A roof of shallow cups** (The Mountain Is Breathing Out): 62 cups of three rings each on an open sky read as melted ice.
 - **A light in a door** (Brother Fintan Has Gone Down for the Milk): a round hut for a core with one hole and one gold lamp in it. Leave the hole wider than the frame, or the frame breaks up.

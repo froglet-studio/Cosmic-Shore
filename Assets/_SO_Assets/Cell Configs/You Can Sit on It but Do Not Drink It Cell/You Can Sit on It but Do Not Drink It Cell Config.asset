@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Sit on It but Do Not Drink It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Sit on It but Do Not Drink It
+  Description: The rock is red, and if you warm it, it cries. That is the best way to put it. Little silver drops come out and run down, and when one of them meets another one there is only one. They do not get anything wet. They all go downhill to the same place, and there is a pool there now as heavy as a church. You cannot sink in it. The king used to have it in his garden. He had an air bed made and lay on it at night with a silk rope at each corner, because he could not sleep. Senor Vidal has sat down on it. He weighs ninety kilos and he has gone in as far as his pockets. He has got his newspaper. There is an iron ball next to him, and that is floating too. He has been told not to stay for long. It is not good for you. All of the hat makers went strange, and the emperor who drank it to live for ever did not. The core is the biggest drop. You can see the whole mine in it, bent, and somebody very small in the middle with their mouth open. That is you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 72df775db93553fc0d14f606bfde0dc9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f94ad405f27cfa9c14e531181657ecb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17100
+    RestlessExit: 16900
+    FrenzyEnter: 31700
+    FrenzyExit: 31100
+    RestlessEnterVolume: 236326200
+    RestlessExitVolume: 236323000
+    FrenzyEnterVolume: 236379600
+    FrenzyExitVolume: 236370000

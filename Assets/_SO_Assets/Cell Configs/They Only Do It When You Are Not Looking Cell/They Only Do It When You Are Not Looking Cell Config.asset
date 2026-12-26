@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Do It When You Are Not Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Do It When You Are Not Looking
+  Description: They dug the stone out to build the city with, and it left a lot of holes, and nobody could think what to do with them. Then in the time of the last king but two, a gardener came down here with a barrow of old straw and left it, because it was raining. He came back on the Friday. Well. There are eleven miles of them now. It is dark, it is a little bit damp, and it is always the same day. The people who pick them have a lamp each and a small sharp knife, and they talk quietly. What nobody has done, in two hundred years, is see one grow. You can sit and look at it all night. You can get the special chair. It will be just as big as it was. Then you sneeze. The core is the biggest one in the place. She was as small as a button at dinner time. Everybody has got their back to her now, on purpose, and they are counting to a hundred. She has got her eyes shut. She is trying not to laugh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cce1c7a2b138d0d84dca39a35a0e05a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0235a1488f04cd71ff1893bee44c480b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 155270200
+    RestlessExitVolume: 155267000
+    FrenzyEnterVolume: 155346600
+    FrenzyExitVolume: 155337000

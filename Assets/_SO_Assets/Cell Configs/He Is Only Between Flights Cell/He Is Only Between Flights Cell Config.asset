@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Between Flights Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Between Flights
+  Description: It is seventeen miles of belt. It goes up and over and under and round, and it was made by a clever man who has since moved to a farm. A bag comes in at the top, and something looks at its label, and it is told which way to go, and nine times in ten that is the right way. There is a grandfather clock down here, and it is right twice a day. There is a tuba. There is one brown case that has been to Reykjavik four times and has never been let off. And there is a parrot. Nobody packed him. There is no label. He was first seen on a Monday, on Belt Nine, in a cage, facing forwards. The men take it in turns to give him a grape as he goes by. He has learned to do the voice. He says would the last few passengers for Lisbon please go to Gate Forty, and they do. The core is the parrot. His name may be Colin. He is having a very nice time. He is not lost. He would like that to be understood.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b97833ec338106045606106524bd0ca1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d492962a0a1fa9c2595742a5ccd2bf1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 105407200
+    RestlessExitVolume: 105404000
+    FrenzyEnterVolume: 105459600
+    FrenzyExitVolume: 105450000

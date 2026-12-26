@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody in Town Has Drunk This Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody in Town Has Drunk This
+  Description: It stands on six legs at the end of the town with the name of the town on it, spelled wrong. There are ninety-one steps up the outside, and then a round lid. You are not allowed. It says so on the lid, and underneath it says Billy, and Ruth, and Class of 1958. Inside it is as big as a church and as dark as a pocket, and it is all water. It is so cold that you can hear it. When somebody down there runs a bath the whole lake goes down by the thickness of a hair. Everything that you do comes back off the iron. If you say hello there are nine of you. The pigeons have been walking about on the roof all night with their shoes on. There is a catfish at the bottom. He was very small when he came up the pipe, in the war, and now he is not. He has never seen anybody. He did not know that they had feet. The core is a girl called Ruth. She said that she could swim right round it under the water. She is nearly round. In the morning everybody in town will have a cup of tea, and say that it has got a bit of a taste, and that it is rather nice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d7af2b9c1c7839cd90ec2420cc12951, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7963c879b59e06e97d8def79f66d714, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 132163200
+    RestlessExitVolume: 132160000
+    FrenzyEnterVolume: 132259600
+    FrenzyExitVolume: 132250000

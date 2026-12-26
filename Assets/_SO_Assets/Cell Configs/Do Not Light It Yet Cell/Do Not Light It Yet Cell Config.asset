@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Light It Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Light It Yet
+  Description: They have been building it since half term. It is as high as a house. There are two sheds in it, and a wardrobe, and a door, and somebody's piano stool, and all of last winter, and right on the top there is a man made of trousers. From the outside it is only a heap. But from the inside it is dry, and it is dark, and there are leaves right up to the ceiling, and it is far and away the best bedroom in the parish. Mrs. Prickett could not believe that it was free. She moved in on Tuesday. She has done a room for each of the children, and she has eaten four hundred slugs, and she has said good night until April. There is a rule in the village, and it is older than the church. Before you light it, you get down on your knees in the mud, all of you, in your good coats, with a torch, and you have a look. The core is Mrs. Prickett. There is a very bright light in her bedroom. She is going to say something about it in a minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76058db68ac940afee3e82f8cdc335e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7f03d5d876e8d51b6de7af7e2bfd9a20, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 139529200
+    RestlessExitVolume: 139526000
+    FrenzyEnterVolume: 139588600
+    FrenzyExitVolume: 139579000

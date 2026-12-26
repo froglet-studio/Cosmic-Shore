@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is the Only One Having a Good Holiday Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is the Only One Having a Good Holiday
+  Description: It is for four people. There are five of them, because of the dog. Do not touch the sides. If you touch the sides then it comes in. Somebody has touched the sides. There is a torch on a string from the pole, and it goes round, and so do all of the shadows. They have played every game in the tin, and there is a six missing, and everybody knows who had it last. The sausages are cold, and they are from Tuesday. Dad says that people would pay a lot of money for quiet like this. Nobody has said anything back. That is why it is quiet. There is a river now. It comes in by the zip, and it goes out by the other corner, and it has taken a flip-flop, and a book about birds. The core is a cow. It was raining, and she saw a light, and she put her head in at the door. That was an hour ago. She has had the map. She is very warm, and she breathes out like somebody opening an oven, and one by one, without anybody saying so, they have all moved up a bit closer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f34c0adca3bda7ccdf339b422362422, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 399edf54b81d045860648e5dda819760, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 65754200
+    RestlessExitVolume: 65751000
+    FrenzyEnterVolume: 65813600
+    FrenzyExitVolume: 65804000
