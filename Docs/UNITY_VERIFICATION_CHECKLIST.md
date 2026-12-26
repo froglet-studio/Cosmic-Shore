@@ -2369,6 +2369,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 225. **Ouranosaurus, Oviraptor**: ride each in all four elements. Two of two fresh judges named both at the first guess (all sure 2). Both had been dropped in an older pose. Weak spots they named: the Oviraptor's crest does not show as one, and the Ouranosaurus's four legs look alike.
 226. **Gorilla**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2) on the second drawing in this pose. On the first, both said musk ox, because its small ears looked like drooping horns. It had been dropped in an older pose. Both found the wire hind legs hard to read.
 227. **Okapia, Chalicotherium**: ride each in all four elements. Two of two fresh judges named both at the first guess (okapi sure 3 and 3, Chalicotherium sure 2 and 2). The Chalicotherium took three drawings: the judges first said mandrill, then horse, until its claws stood apart from the arm. Weak spots they named: the okapi's front legs are bare outlines, and the Chalicotherium's hind legs tangle with its claws.
+228. **Chromobotia, Vanellus**: ride each in all four elements. Two of two fresh judges named both at the first guess on the first drawing (clown loach sure 3 and 3, lapwing sure 2 and 2). Weak spots they named: the lapwing's bill is thin and splits when seen from ahead, and the loach's tails merge at the heart.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
