@@ -2271,6 +2271,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 127. **Macrochelys, Alectis**: ride each in all four elements. Do the pennant fish's long streamers ripple without tangling in the fork of its tail? Do the snapping turtle's limbs stay outside its shell?
 128. **Lophius**: ride each in all four elements. Do the goosefish's teeth stay inside its jaw while it swims? Does the rod sway without crossing the jaw?
 129. **Lepas**: ride each in all four elements. Do the goose barnacle's feet curl in and out between its two valves without passing through them?
+130. **Kentrosaurus, Cucumaria**: ride each in all four elements. Do the Kentrosaurus's plates and tail spikes read as two different things at a distance? Do the sea apple's feelers bend in one after another?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

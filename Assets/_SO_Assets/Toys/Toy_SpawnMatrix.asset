@@ -2601,6 +2601,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c4c734a87d6333a997710cce1448e078, type: 2}
     - {fileID: 11400000, guid: 68f97690eeb61680aa357d3ab7971046, type: 2}
     - {fileID: 11400000, guid: 4ad5e8cc16d4c647168b71a24ebef963, type: 2}
+  - Name: Kentrosaurus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 57ecc18b9f58f03a40d4b12c3996dcef, type: 2}
+    - {fileID: 11400000, guid: e0795de3bc1ade3d589ae9c375238151, type: 2}
+    - {fileID: 11400000, guid: be4b1d59cbe8b65f12eac7dbced4811e, type: 2}
+    - {fileID: 11400000, guid: 45f5192eb14cb556caa2fbd4e16a9924, type: 2}
+  - Name: Cucumaria
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0dad866661c3f82be860a5c3e5e23087, type: 2}
+    - {fileID: 11400000, guid: 41376b82553d36a1af07211288f61177, type: 2}
+    - {fileID: 11400000, guid: 1acac8d66a35f9e2ee36836aa4e30318, type: 2}
+    - {fileID: 11400000, guid: 38697a4cee593af5869227ca24de4fbd, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4557,6 +4569,10 @@ MonoBehaviour:
     Description: "A goosefish: a mouth, with enough fish behind it to move it about, and a flag on a rod to bring you closer."
   - Species: Lepas
     Description: "A goose barnacle: a shrimp standing on its head in a china box, kicking food into its mouth. It has let go."
+  - Species: Kentrosaurus
+    Description: "A Kentrosaurus: plates in front, spikes behind, and a tail that knows where you are."
+  - Species: Cucumaria
+    Description: "A sea apple: ten trees for a mouth, licked clean one at a time, and four rows of feet that hold on to nothing."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
