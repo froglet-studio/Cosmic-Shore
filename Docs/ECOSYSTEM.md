@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday** (2026-12-25), three cells:
+
+- **Eighty Miles, and They Have All Got Boots On**: A road that goes right round the world full of white geese, with more than a hundred and fifty of them walking to market in little purple boots. There are trays of tar and sand that they go through first, drovers with sticks, inns, and trees with turkeys sitting in them. The one at the front is as big as a house
+- **An Hour Up and a Minute Down**: A black volcano with a glowing mouth and a tower of smoke, as big as half of the world. People in orange suits are sliding down it on planks in clouds of ash, and on the other side a long line of people is walking up in zigzags with planks on their backs
+- **He Has Knitted a Sock Since Tuesday**: A flat wet country of pools and moor where the shepherds live on stilts. The biggest one is leaning on a third stick and has a very long striped sock hanging down from the needles, and all the others stand about over their sheep and knit
+
 **He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland** (2026-12-25), three cells:
 
 - **He Is in It Twice**: The whole school standing in six rows round a clockwork camera on a tripod, the small ones on the grass and the tall ones on tables. The same boy stands at both ends, and behind the benches you can see him running from one to the other. The school building stands behind that

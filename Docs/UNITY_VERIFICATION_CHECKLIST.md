@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eighty Miles, and They Have All Got Boots On**: Meet the first goose, go down the road over everybody's heads, and stop at the trays to see how the boots are made
+2. **An Hour Up and a Minute Down**: Go up the zigzag path over the people, look down into the mouth, and then drop straight down the slide beside the biggest one
+3. **He Has Knitted a Sock Since Tuesday**: Fly between the stilts under the big shepherd, go up along the sock to the needles, and then off across the pools from one shepherd to the next
+4. Frame rate in each with the plants grown.
+
 ## 🔴 He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland". Never run in Unity. Toy Box, Cell Selector.
