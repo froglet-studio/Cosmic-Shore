@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No Grown-Ups Cell Config
+  m_EditorClassIdentifier:
+  CellName: No Grown-Ups
+  Description: It took all of the Easter holidays. There is a door in it, and that is the floor. There is a road sign, and nobody is going to say anything about the road sign. It has been up for one winter and it only leans. There are rules, they are on a bit of card. No grown-ups. No spitting. No Kevin, and that has been crossed out, because he has got a torch. And you have to be hauled up, or you have to do the ladder, and you have to say the word, and the word is changed on Tuesdays. And last night when it was all quiet somebody went out in his slippers to get them in for their tea, and there was nobody in it. They had gone in. And he looked at it. He looked at the ladder. Fly in where the door ought to be, round the light, up through the hole in the roof, and down by the bucket. He is up there now. He has pulled the ladder up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8581060df92904f9e2ca5f2bc40bf7ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10846718c04cc1773330052984da9695, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 93308200
+    RestlessExitVolume: 93305000
+    FrenzyEnterVolume: 93354600
+    FrenzyExitVolume: 93345000

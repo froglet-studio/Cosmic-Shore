@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants Watering Twice a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants Watering Twice a Day
+  Description: It was a present. It had got a label in it that said trailing. And she put it up by the door, and it was very nice, there was some pink, and she did it in the morning, and she did it at night, on a chair, with the little can. Nobody had said when to stop. It has got oaks in it now. The chair will not do, it has to be the long ladder, and the postman has to go round. And there is something living in the back. She has seen it going in with a worm. So you cannot water it at the back, you have to go very steady and do it all from the one side, and it has started to lean, and she does not dare to go away. Fly in over the edge between the trunks, round the light, down through where the moss has gone, and out along the ivy. She only went in for a pint of milk. She has not been on a holiday for nine years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d4ad84da41836a9dbf1f920234c8f0a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd7c2c25a09fde11156447e6480f57ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 12842200
+    RestlessExitVolume: 12839000
+    FrenzyEnterVolume: 12888600
+    FrenzyExitVolume: 12879000
