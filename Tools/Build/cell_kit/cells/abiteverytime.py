@@ -12,6 +12,7 @@ KEY = "abiteverytime"
 SEED = 2686
 NAME = "It Loses a Bit Off the End Every Time and Says It Is Fine"
 DESCRIPTION = "The threads that say how to make you have caps on their ends that say nothing at all, the same six letters over and over, like the plastic tip on a shoelace. Every time a cell divides, the copying cannot quite reach the end, and a piece of the cap is left off. That is what the cap is for. Here are four pairs of the threads, tied in the middle, with long caps on the young ones and hardly any on the old. In one corner something is patiently putting the letters back on."
+SUBJECT = "A telomere, the cap on the end of a chromosome, growing shorter every time the cell divides."
 ORIGIN = {
     "maker": "a copying machine that needs somewhere to stand",
     "today": "forty one times copied, and it says it is fine",

@@ -12,6 +12,7 @@ KEY = "stoleabit"
 SEED = 2698
 NAME = "It Took a Little From Everybody and Never Came Back"
 DESCRIPTION = "It was thrown as hard as anybody could throw, and that was not enough. But for once in a hundred and seventy six years the four big planets stood in a row, so it fell towards the first one, and missed, and came out faster, and the planet was slowed down by a foot in a million million years. It did it again at the next, and the next. The road bends once at each. It is the furthest thing that anybody has ever made, and there is a gold record on its side with whales on it, and somebody laughing, and how to find us."
+SUBJECT = "The Voyager space probe passing the giant planets, stealing speed by gravity assist, with the golden record."
 ORIGIN = {
     "maker": "four big planets that stood in a row for once",
     "today": "further than anything that anybody ever made",
