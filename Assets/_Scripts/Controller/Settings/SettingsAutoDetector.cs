@@ -185,15 +185,19 @@ namespace CosmicShore.Core
         /// which is also what every device got before tiers existed, and what Desktop and MobileHigh
         /// still get).
         /// </summary>
-        public static GraphicsSettingsData RecommendSettings()
+        public static GraphicsSettingsData RecommendSettings() => RecommendSettings(NativePixelCount());
+
+        /// <summary><see cref="RecommendSettings()"/> for a display of <paramref name="nativePixels"/>.</summary>
+        public static GraphicsSettingsData RecommendSettings(long nativePixels)
         {
             var profile = PlatformProfile.Current;
-            if (!profile) return RecommendByCapability();
+            bool integratedGpu = IsIntegratedGpu(SystemInfo.graphicsDeviceName);
+            if (!profile) return RecommendByCapability(integratedGpu, nativePixels);
 
             var auto = profile.AutoDetect;
             return auto.UseCapabilityHeuristic
-                ? RecommendByCapability()
-                : RecommendFromProfile(auto, NativePixelCount(), MonitorRefreshHz(), SystemInfo.processorCount);
+                ? RecommendByCapability(integratedGpu, nativePixels)
+                : RecommendFromProfile(auto, nativePixels, MonitorRefreshHz(), SystemInfo.processorCount);
         }
 
         /// <summary>
@@ -226,6 +230,19 @@ namespace CosmicShore.Core
             return d;
         }
 
+        /// <summary>True when the two draw the picture equally finely: the same render scale, upscaler and AA, the three
+        /// values that are fitted to the display.</summary>
+        public static bool SameFit(GraphicsSettingsData a, GraphicsSettingsData b) =>
+            a.RenderScalePercent == b.RenderScalePercent && a.Upscaling == b.Upscaling && a.AntiAliasing == b.AntiAliasing;
+
+        /// <summary>Gives <paramref name="to"/> the render scale, upscaler and AA of <paramref name="from"/>.</summary>
+        public static void CopyFit(GraphicsSettingsData from, GraphicsSettingsData to)
+        {
+            to.RenderScalePercent = from.RenderScalePercent;
+            to.Upscaling = from.Upscaling;
+            to.AntiAliasing = from.AntiAliasing;
+        }
+
         /// <summary>The display's refresh rate in Hz, or 0 when unknown.</summary>
         static int MonitorRefreshHz() =>
             Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
@@ -239,7 +256,10 @@ namespace CosmicShore.Core
             RecommendByCapability(IsIntegratedGpu(SystemInfo.graphicsDeviceName));
 
         /// <summary><see cref="RecommendByCapability()"/> for a GPU that is, or is not, built into the CPU.</summary>
-        public static GraphicsSettingsData RecommendByCapability(bool integratedGpu)
+        public static GraphicsSettingsData RecommendByCapability(bool integratedGpu) =>
+            RecommendByCapability(integratedGpu, NativePixelCount());
+
+        static GraphicsSettingsData RecommendByCapability(bool integratedGpu, long nativePixels)
         {
             var d = new GraphicsSettingsData
             {
@@ -260,7 +280,7 @@ namespace CosmicShore.Core
             // Pixel budget: a high-DPI panel (any Retina Mac, any 4K monitor) renders far more
             // pixels than the capability score knows about. Scale down to the tier's budget and
             // pick an upscaler when we do, so the display still gets a full-resolution image.
-            FitToPixels(d, NativePixelCount(), integratedGpu);
+            FitToPixels(d, nativePixels, integratedGpu);
             return d;
         }
 

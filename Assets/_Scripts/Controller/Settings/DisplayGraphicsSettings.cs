@@ -24,9 +24,22 @@ namespace CosmicShore.Core
         /// Schema version of the persisted snapshot. Bump it whenever a saved value needs a
         /// one-time fix-up, and handle that bump in <see cref="Migrate"/>.
         /// </summary>
-        const int SettingsVersion = 4;
+        const int SettingsVersion = 5;
 
         GraphicsSettingsData _data = new();
+
+        /// <summary>
+        /// The native pixel count the auto-detected render scale, upscaler and AA were fitted to; 0 once the player
+        /// (or a benchmark) has set any of the three. Saved, so a device with two screens (a foldable: 2.6 M pixels
+        /// closed, 4.3 M open) is fitted again on the screen in use instead of keeping the first run's.
+        /// </summary>
+        long _fittedPixels;
+
+        // The surface size last seen, and when a new one has stood long enough to fit to (a fold passes through
+        // several sizes).
+        int _seenWidth, _seenHeight;
+        float _refitAt = -1f;
+        const float RefitSettleSeconds = 0.5f;
 
         /// <summary>Live snapshot. Treat as read-only; mutate through the setters so changes persist + apply.</summary>
         public GraphicsSettingsData Current => _data;
@@ -61,17 +74,62 @@ namespace CosmicShore.Core
             {
                 Load();
                 Migrate();
+                RefitToScreen();
             }
             else
             {
-                _data = SettingsAutoDetector.RecommendSettings();
+                AdoptRecommendation();
             }
+            _seenWidth = Screen.width;
+            _seenHeight = Screen.height;
 
             GraphicsSettingsApplier.ApplyAll(_data);
             Save(); // persists the first-run auto-detect snapshot too
         }
 
+        void Update()
+        {
+            if (Screen.width != _seenWidth || Screen.height != _seenHeight)
+            {
+                _seenWidth = Screen.width;
+                _seenHeight = Screen.height;
+                _refitAt = Time.unscaledTime + RefitSettleSeconds;
+                return;
+            }
+            if (_refitAt < 0f || Time.unscaledTime < _refitAt) return;
+            _refitAt = -1f;
+            if (RefitToScreen()) Commit(reapplyQuality: true);
+        }
+
         #region Apply / persistence
+
+        void AdoptRecommendation()
+        {
+            _data = SettingsAutoDetector.RecommendSettings();
+            _fittedPixels = SettingsAutoDetector.NativePixelCount();
+        }
+
+        /// <summary>
+        /// Fits the render scale, upscaler and AA to the display in use, when they are still auto-detect's and the
+        /// display is not the one they were fitted to. True when they changed. Everything else stays as saved.
+        /// </summary>
+        bool RefitToScreen()
+        {
+            if (_fittedPixels <= 0) return false;
+            // A SIMULATED tier must not rewrite this machine's saved graphics (see ReseedUntouchedTierGraphics).
+            if (PlatformProfile.TierOverride.HasValue) return false;
+            long native = SettingsAutoDetector.NativePixelCount();
+            if (native <= 0 || native == _fittedPixels) return false;
+
+            _fittedPixels = native;
+            var fit = SettingsAutoDetector.RecommendSettings(native);
+            if (SettingsAutoDetector.SameFit(_data, fit)) return false;
+            SettingsAutoDetector.CopyFit(fit, _data);
+            CSDebug.LogVerbose(CSLogChannel.Boot,
+                $"[Settings] Fitted to a display of {native} pixels: " +
+                $"{_data.RenderScalePercent}% {_data.Upscaling}, {_data.AntiAliasing}.");
+            return true;
+        }
 
         void Save()
         {
@@ -88,6 +146,7 @@ namespace CosmicShore.Core
             PlayerPrefs.SetInt(P + "AA", (int)_data.AntiAliasing);
             PlayerPrefs.SetInt(P + "RenderScale", _data.RenderScalePercent);
             PlayerPrefs.SetInt(P + "Upscale", (int)_data.Upscaling);
+            PlayerPrefs.SetInt(P + "FittedPixels", (int)_fittedPixels);
             PlayerPrefs.SetInt(P + "Texture", _data.TextureQuality);
 
             PlayerPrefs.SetInt(P + "Adaptive", (int)_data.AdaptivePerformance);
@@ -132,6 +191,7 @@ namespace CosmicShore.Core
             d.VfxDensityPercent = PlayerPrefs.GetInt(P + "Vfx", d.VfxDensityPercent);
 
             _data = d;
+            _fittedPixels = PlayerPrefs.GetInt(P + "FittedPixels", 0);
         }
 
         /// <summary>
@@ -176,7 +236,29 @@ namespace CosmicShore.Core
             // v3: only while the fields still hold exactly what that auto-detect wrote.
             if (version < 4)
                 ReseedUntouchedIntegratedGpuGraphics();
+
+            // v5: remember which display the fit was made for (see _fittedPixels).
+            if (version < 5)
+                AdoptUntouchedFit();
         }
+
+        /// <summary>
+        /// Marks a saved fit as auto-detect's when it is exactly what auto-detect gives on this device: for the display
+        /// in use, or for one small enough to be drawn in full (a foldable first run closed: 100% with full AA, kept
+        /// on the inner screen since). The second is marked as fitted to one pixel, so the next refit corrects it. A
+        /// hand-set value does not match, because every graphics setter turns the preset to Custom.
+        /// </summary>
+        void AdoptUntouchedFit()
+        {
+            if (PlatformProfile.TierOverride.HasValue) return;
+            long native = SettingsAutoDetector.NativePixelCount();
+            if (native <= 0) return;
+            if (IsUntouched(SettingsAutoDetector.RecommendSettings(native))) _fittedPixels = native;
+            else if (IsUntouched(SettingsAutoDetector.RecommendSettings(1))) _fittedPixels = 1;
+        }
+
+        bool IsUntouched(GraphicsSettingsData auto) =>
+            _data.QualityPreset == auto.QualityPreset && SettingsAutoDetector.SameFit(_data, auto);
 
         /// <summary>
         /// Moves a PC whose GPU is built into the CPU from the old auto-detected render scale, upscaler and AA to the
@@ -304,14 +386,16 @@ namespace CosmicShore.Core
             if (preset != QualityPresetSetting.Custom)
             {
                 _data.BasePreset = preset;
+                var before = _data.Clone();
                 GraphicsCuts.For(preset)?.ApplyPickTo(_data);
+                if (!SettingsAutoDetector.SameFit(before, _data)) _fittedPixels = 0;   // the preset's own values now
             }
             Commit(reapplyQuality: true);
         }
 
-        public void SetAntiAliasing(AntiAliasingSetting aa) { _data.AntiAliasing = aa; MarkCustomPreset(); Commit(reapplyQuality: true); }
-        public void SetRenderScalePercent(int pct) { _data.RenderScalePercent = Mathf.Clamp(pct, 25, 200); MarkCustomPreset(); Commit(reapplyQuality: true); }
-        public void SetUpscaling(UpscalingSetting u) { _data.Upscaling = u; MarkCustomPreset(); Commit(reapplyQuality: true); }
+        public void SetAntiAliasing(AntiAliasingSetting aa) { _data.AntiAliasing = aa; _fittedPixels = 0; MarkCustomPreset(); Commit(reapplyQuality: true); }
+        public void SetRenderScalePercent(int pct) { _data.RenderScalePercent = Mathf.Clamp(pct, 25, 200); _fittedPixels = 0; MarkCustomPreset(); Commit(reapplyQuality: true); }
+        public void SetUpscaling(UpscalingSetting u) { _data.Upscaling = u; _fittedPixels = 0; MarkCustomPreset(); Commit(reapplyQuality: true); }
         public void SetTextureQuality(int mipLimit) { _data.TextureQuality = Mathf.Clamp(mipLimit, 0, 3); MarkCustomPreset(); Commit(reapplyQuality: true); }
 
         #endregion
@@ -360,7 +444,7 @@ namespace CosmicShore.Core
         /// <summary>Apply the instant SystemInfo heuristic and persist it.</summary>
         public void ApplyAutoDetect()
         {
-            _data = SettingsAutoDetector.RecommendSettings();
+            AdoptRecommendation();
             GraphicsSettingsApplier.ApplyAll(_data);
             Save();
             OnAnySettingChanged?.Invoke(_data);
@@ -372,6 +456,7 @@ namespace CosmicShore.Core
         {
             if (data == null) return;
             _data = data.Clone();
+            _fittedPixels = 0;
             GraphicsSettingsApplier.ApplyAll(_data);
             Save();
             OnAnySettingChanged?.Invoke(_data);
@@ -380,6 +465,7 @@ namespace CosmicShore.Core
         public void ResetToDefaults()
         {
             _data = new GraphicsSettingsData();
+            _fittedPixels = 0;
             GraphicsSettingsApplier.ApplyAll(_data);
             Save();
             OnAnySettingChanged?.Invoke(_data);
