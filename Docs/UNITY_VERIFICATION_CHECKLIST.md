@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Waited Years for This Puddle, It Has Got Itself in a Knot About It and It Has Been Up and Down the Row Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Waited Years for This Puddle**: go in at the back and out under the eyes. Is there room between the legs and the core?
+2. **It Has Got Itself in a Knot About It**: follow the body from tail to head. Can you keep to it where it goes over and under?
+3. **It Has Been Up and Down the Row Twice**: do the two birds read as passing the core, and can you fly between a bill and the core?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Two Summers, Not Before the Bluebells and It Has Got Legs Now (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
