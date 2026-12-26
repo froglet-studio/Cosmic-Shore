@@ -15958,6 +15958,14 @@ And three that do something odd with their faces:
 
 They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
 
+And three that would rather do it their own way:
+
+- **Nobody Here but Us Branches**: a family of frogmouths pretending to be a branch, with the core sitting in the row and pretending as well.
+- **It Would Rather Walk**: a handfish climbing over the core on its hands, looking cross.
+- **That Noise Is His Chest**: a sage grouse in the middle of his dance, with the core for the middle of his chest.
+
+They ask for a creature that is safe only while it keeps perfectly still, for a creature that has one way to get about and prefers another, and for one that plays its own chest like a drum.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
