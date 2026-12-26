@@ -3022,6 +3022,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Vorticella, GlobeThistle, Tubularia (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three stand on the ground.
+
+1. **Vorticella**: about 710 prisms, 150 units tall, five glass bells on wound stalks from one foot. Do the springs read as springs from a distance, and can a vessel reach the crystal in the large bell from above?
+2. **GlobeThistle**: about 1,020 prisms, 165 units tall, a ball of needles over spined leaves. Does the ball stay round in all four elements, and does the frame rate hold with several in a cell?
+3. **Tubularia**: about 820 prisms, 170 units tall, a flask-shaped flower with a skirt of long feelers and two younger ones beside it. Do the bunches of grapes read as bunches?
+
 ## 🔴 Stentor, Pollen, Clematis (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Pollen drifts; Stentor holds on by its foot; Clematis stands on the ground.

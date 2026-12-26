@@ -4466,6 +4466,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0a6609f3079806b5354ee41c4727dce0, type: 2}
     - {fileID: 11400000, guid: fab07ccc2d0a757a711136ac39e432f1, type: 2}
     - {fileID: 11400000, guid: e0fbad0025b6907e81eff4757ef19d9a, type: 2}
+  - Name: Vorticella
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2652aa9ebbbe927109364d905f90ea0c, type: 2}
+    - {fileID: 11400000, guid: 9cd6708fa85ac40328cf7ed87e8aa79a, type: 2}
+    - {fileID: 11400000, guid: 1018ce62867a61276d3642d3677183a0, type: 2}
+    - {fileID: 11400000, guid: d9c510797f834f2e680820bf91016bbc, type: 2}
+  - Name: GlobeThistle
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0e1785377f071746dc2f83bdc9202f37, type: 2}
+    - {fileID: 11400000, guid: 2e176801bc4bfc9bd61306be5bc08356, type: 2}
+    - {fileID: 11400000, guid: 2be18d7088fd1a2f295866d8475ec74b, type: 2}
+    - {fileID: 11400000, guid: fdf0a72781c52f1294c4ef72524e869b, type: 2}
+  - Name: Tubularia
+    ElementConfigs:
+    - {fileID: 11400000, guid: f0c5672a42d1a2b5c7753d3a3dfc109a, type: 2}
+    - {fileID: 11400000, guid: 440686e53f2a1709f13e77e61a22e3f9, type: 2}
+    - {fileID: 11400000, guid: 8dd4b4032275c95bb5f720341f6e8095, type: 2}
+    - {fileID: 11400000, guid: 86cd79356bcfcc27a4e1be6e1e301167, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5987,6 +6005,12 @@ MonoBehaviour:
     Description: "It was meant for one particular flower. It has got into everything else. Each element is its own plant."
   - Species: Clematis
     Description: "The flower was nothing much. This is what it was for. Each seed has packed a feather. Each element is its own plant."
+  - Species: Vorticella
+    Description: "A bell with a beating fringe on a long coiled spring. Come too close and the spring snaps shut."
+  - Species: GlobeThistle
+    Description: "It is the same from every side, including the one you were hoping for. Each element is its own plant."
+  - Species: Tubularia
+    Description: "It looks like a flower and it eats. The grapes are not grapes. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
