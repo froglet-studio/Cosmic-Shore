@@ -194,7 +194,7 @@ SHOTS = {
     "burst": by(3, 360, 210, 60, 88),
     "two": by(4, -300, 260, 80),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Filings", "cytoplasm": ("Splinter", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

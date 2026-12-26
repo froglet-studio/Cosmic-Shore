@@ -248,7 +248,7 @@ SHOTS = {
     "peacock": by(3, 400, 4.4, 400, 350),
     "cup": look(W.unit(H @ np.array([-1, 0.45, 0.3])) * 820, H[:, 0] * -560, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Foxglove", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

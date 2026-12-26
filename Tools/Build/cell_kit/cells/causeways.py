@@ -271,7 +271,7 @@ SHOTS = {
     "road": look(LANES[0][12] * (G0 + 90), LANES[0][46] * (G0 + 80), 88),
     "hut": look(LANES[3][14] * (G0 + 130), LANES[3][32] * (G0 + 80), 84),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Shattered", "membrane": "Rigging", "cytoplasm": ("Gull", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

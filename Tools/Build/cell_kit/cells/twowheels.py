@@ -267,7 +267,7 @@ SHOTS = {
     "belly": eye((250, -400, 250), (-60, 120, -500), 98),
     "thread": eye((-560, -930, -500), (300, 200, -800), 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.3},
     {"species": "Sunflower", "element": "Space", "count": 5, "cap": 7, "sites": W.BED, "scale": 0.35},

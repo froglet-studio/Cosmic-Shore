@@ -181,7 +181,7 @@ SHOTS = {
     "broom": look(BROOM * 760 + W.tangent_pair(BROOM)[0] * 210, BROOM * 580, 90, Y),
     "far": look(W.unit(Z - Y * 0.7) * 1000, Y * -80, 94, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Helix", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

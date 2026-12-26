@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think It Is a Draught Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think It Is a Draught
+  Description: Something keeps taking the buttons. The people here have thought about it, and they have decided that it is a draught. It is not a draught. It is a family of nine, and they are doing very nicely. There is a cotton reel for a table, and a matchbox each, and a thimble for the washing up. There is a picture of the Queen on every wall, because people will keep putting her on letters. At night there is a light in the doorway, and that is the fridge. The core is the moon. It came in one afternoon under the door, rolling, with a twist of three colours in it, and a big wet eye looked in after it for a long time, and somebody cried. They did wonder if they ought to give it back. But you do not get given a moon twice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bd0e165ef077fc3ca0483cd61175b2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f3329f05cb92e623c01b50b1c8bc00b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 229378200
+    RestlessExitVolume: 229375000
+    FrenzyEnterVolume: 229431600
+    FrenzyExitVolume: 229422000

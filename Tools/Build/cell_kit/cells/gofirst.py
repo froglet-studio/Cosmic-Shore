@@ -171,7 +171,7 @@ SHOTS = {
     "under": look(FEET[4] * 510 + frame(4)[1] * 220 + frame(4)[2] * 130, FEET[4] * 900, 92, frame(4)[1] * -1),
     "round": look(W.unit(FEET[5] + FEET[6]) * 1090 + Y * 160, W.unit(FEET[5] + FEET[6]) * 300 - Y * 60, 98, Y),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Windings", "membrane": "Clockwork", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

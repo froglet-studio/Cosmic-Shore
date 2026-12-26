@@ -204,7 +204,7 @@ SHOTS = {
     "nose": eye(-UP * 1130 + FRONT * 260 + SIDE * 200, -UP * 300, 104),
     "hairs": eye(-FRONT * 960 + UP * 520 + SIDE * 420, UP * 480, 104),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Upwelling"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

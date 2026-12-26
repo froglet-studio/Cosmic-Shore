@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Page Two Hundred and Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: Page Two Hundred and Six
+  Description: It was a dictionary. And I was after a word, and it fell open by itself, and it was not at the word. It was at page two hundred and six. And there was a flower in it. It was as flat as a stamp, and it had gone the colour of tea. And on the other page there was another one, only that one was not there, it was just where it had been leaning. They had been looking at each other in the dark for sixty years. And there was a bus ticket. A number nine. And there was not a name on it, or a date. But somebody had got off a bus, one day, and picked that. And had not wanted it to stop. And had looked round for the heaviest thing in the house. And I never told anybody. I put it back, and I was careful. I still do not know how to spell the word. Fly in between the pages, round the light, along the lines, and out over the top. Shut it gently.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e31ae583a815e8fe7bbca500b96bb2b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75fc2a291ed63a9a77b70f473d2a23c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 15311200
+    RestlessExitVolume: 15308000
+    FrenzyEnterVolume: 15357600
+    FrenzyExitVolume: 15348000

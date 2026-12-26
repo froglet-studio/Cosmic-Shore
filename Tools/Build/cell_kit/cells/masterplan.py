@@ -305,7 +305,7 @@ SHOTS = {
     "ray": front(RAY, 0.8, 700, 460, 620, 0),
     "button": front(BUTTON, 0.3, 680, 330, 540, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Circuit", "nucleus": "Windings", "cytoplasm": ("Splinter", "clumps"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

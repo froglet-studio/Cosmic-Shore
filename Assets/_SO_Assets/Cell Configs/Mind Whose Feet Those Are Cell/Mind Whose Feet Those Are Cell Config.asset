@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Whose Feet Those Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Whose Feet Those Are
+  Description: It is noisy upstairs. So everybody has come down here, and they have brought the baby, and a blanket, and the bird. They lie all along the platform with their heads to the wall, and when that was full they lay down on the stairs, and when that was full somebody hung up a hammock between the rails. Somebody has got an accordion and has been asked to stop. There is a lady going round with a very big teapot. You get to know people. The man at number forty talks about ferrets. The core is Mrs Pike. She said that she would not sleep a wink. She said so to everybody, and she had them all move up, and she put her net on, and that was a quarter to nine. They can hear her at the next station. They think that it is a train.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3bc93eaed00323f651d784baa71f3d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9dbbb966f9351192a071d5297531d99b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 126138200
+    RestlessExitVolume: 126135000
+    FrenzyEnterVolume: 126214600
+    FrenzyExitVolume: 126205000

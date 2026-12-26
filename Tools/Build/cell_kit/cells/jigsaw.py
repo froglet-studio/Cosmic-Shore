@@ -159,7 +159,7 @@ SHOTS = {
     "inside": eye((-0.6, 0.1, -0.9), 575, (-0.9, 0.35, -0.3), 700, 98),
     "loose": eye((-0.3, 0.45, 1.0), 1090, (-0.35, 0.9, 0.6), 860, 90),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bud", "membrane": "Spillikins", "cytoplasm": ("Splinter", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

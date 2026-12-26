@@ -138,7 +138,19 @@ namespace CosmicShore.Tests
                 }
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 18);
+            Assert.GreaterOrEqual(seen, 37);
+        }
+
+        [Test]
+        public void EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff()
+        {
+            var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength" })
+            {
+                Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
+                Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");
+            }
+            Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
         }
 
         [Test]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Hold On to Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Hold On to Something
+  Description: It has gone out again. It does this. One minute there is a whole sea in here, and everybody has got their arms out and is having lunch, and then somebody shouts, and it goes off down the beach and leaves you. So you pull your arms in. You shut the lid. You keep one mouthful of water back, because you are not a fool. Six hours, that is all it is. The ones at the top say that you get used to it. The ones at the bottom say that they would never live up there, the noise, the birds. There is one mussel who has not shut, and everybody is telling him. The core is a sea anemone, and it has put itself away so well that it looks like a sweet somebody has sucked. A small child has come in with a bucket. Nobody move. It is only going to look. It says hello, one at a time, to all of them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36947c8075abebd5e1e68ec0b1909600, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7720287debba8fc4b238ad8af01f996a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15000
+    RestlessExit: 14800
+    FrenzyEnter: 28100
+    FrenzyExit: 27500
+    RestlessEnterVolume: 232923200
+    RestlessExitVolume: 232920000
+    FrenzyEnterVolume: 232982600
+    FrenzyExitVolume: 232973000

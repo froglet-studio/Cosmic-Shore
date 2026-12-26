@@ -190,6 +190,141 @@ namespace CosmicShore.Tests
         }
 
         [Fact]
+        public void APerParticleTrail_PastItsPointCap_DropsItsOldestPoint_AndKeepsFollowing()
+        {
+            // 256 points is the cap: at 30 steps a second, 10 s pushes 300. The old cap wrote one past the end.
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 60f; main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var trails = ps.trails; trails.enabled = true; trails.mode = ParticleSystemTrailMode.PerParticle; trails.ratio = 1f;
+            trails.lifetime = 1f; trails.minVertexDistance = 0f;
+            ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 1f) });
+            var thrown = Record.Exception(() => ps.Simulate(10f));
+            Assert.Null(thrown);
+            Assert.Equal(1, ps.particleCount);
+            var verts = new ParticleSystem.TrailVertex[4];
+            var strips = new System.Collections.Generic.List<int>();
+            int n = ps.GetRenderTrails(ref verts, strips);
+            Assert.Single(strips);
+            Assert.Equal(257, n); // the particle, then 256 points
+            // The newest point is where the particle is now (it kept being pushed past the cap); the oldest lies back toward the emitter.
+            Assert.True((verts[0].Position - verts[1].Position).magnitude < 0.1f, $"{(verts[0].Position - verts[1].Position).magnitude}");
+            Assert.True(verts[n - 1].Position.magnitude < verts[1].Position.magnitude);
+        }
+
+        [Fact]
+        public void RibbonTrails_JoinOnlyTheParticlesTheRatioPicks()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f; main.maxParticles = 1000;
+            var trails = ps.trails; trails.enabled = true; trails.mode = ParticleSystemTrailMode.Ribbon; trails.ratio = 0.2f;
+            ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 400f) });
+            loop.Tick(Dt);
+            Assert.Equal(400, ps.particleCount);
+            var verts = new ParticleSystem.TrailVertex[4];
+            var strips = new System.Collections.Generic.List<int>();
+            int n = ps.GetRenderTrails(ref verts, strips);
+            Assert.InRange(n, 40, 140); // about 80 of 400
+        }
+
+        [Fact]
+        public void APerParticleTrail_OutlivesItsParticle_OnlyWhenDieWithParticlesIsOff()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            ParticleSystem Trailed(bool die)
+            {
+                var ps = Make(loop);
+                var main = ps.main; main.startLifetime = 0.5f; main.simulationSpace = ParticleSystemSimulationSpace.World;
+                var trails = ps.trails; trails.enabled = true; trails.mode = ParticleSystemTrailMode.PerParticle; trails.ratio = 1f;
+                trails.lifetime = 1f; trails.minVertexDistance = 0f; trails.dieWithParticles = die;
+                ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 1f) });
+                return ps;
+            }
+            var dies = Trailed(true);
+            var lingers = Trailed(false);
+            for (int i = 0; i < 36; i++) loop.Tick(Dt); // 0.6 s: both particles are gone
+            Assert.Equal(0, dies.particleCount);
+            Assert.Equal(0, lingers.particleCount);
+            var verts = new ParticleSystem.TrailVertex[4];
+            var strips = new System.Collections.Generic.List<int>();
+            Assert.Equal(0, dies.GetRenderTrails(ref verts, strips));
+            Assert.True(lingers.GetRenderTrails(ref verts, strips) >= 2);
+            Assert.Single(strips);
+            Assert.True(lingers.IsAlive());
+            for (int i = 0; i < 60; i++) loop.Tick(Dt); // a second more: the trail has run its own 0.5 s out
+            Assert.Equal(0, lingers.GetRenderTrails(ref verts, strips));
+            Assert.Equal(0, lingers.orphanTrailCount);
+            Assert.False(lingers.IsAlive());
+        }
+
+        [Fact]
+        public void SizeBySpeed_ReadsTheSpeedTheParticleMovesAt()
+        {
+            // No start speed; velocity over lifetime moves it at 5 m/s, so size by speed (0..5 m/s -> 0..1) is full size.
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f; main.startSpeed = 0f; main.startSize = 1f;
+            var vol = ps.velocityOverLifetime; vol.enabled = true; vol.x = 5f;
+            var sbs = ps.sizeBySpeed; sbs.enabled = true; sbs.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 1f)); sbs.range = new Vector2(0f, 5f);
+            loop.Tick(Dt);
+            ps.Emit(1);
+            for (int i = 0; i < 3; i++) loop.Tick(Dt);
+            var buffer = new ParticleSystem.RenderParticle[1];
+            ps.GetRenderParticles(ref buffer);
+            Assert.True(buffer[0].Size.x > 0.9f, $"size {buffer[0].Size.x}");
+        }
+
+        [Fact]
+        public void InheritVelocity_DoesNothingInLocalSpace()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f; main.startSpeed = 0f; main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            var iv = ps.inheritVelocity; iv.enabled = true; iv.mode = ParticleSystemInheritVelocityMode.Initial; iv.curve = 1f;
+            for (int i = 0; i < 3; i++) { ps.transform.position += new Vector3(10f * Dt, 0, 0); loop.Tick(Dt); }
+            ps.Emit(1);
+            var buffer = new ParticleSystem.RenderParticle[1];
+            ps.GetRenderParticles(ref buffer);
+            Assert.True(buffer[0].Velocity.magnitude < 0.01f, $"v {buffer[0].Velocity}");
+        }
+
+        [Fact]
+        public void APooledEffect_MovedWhileInactive_InheritsNoSpeedFromTheJump()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f; main.startSpeed = 0f; main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var iv = ps.inheritVelocity; iv.enabled = true; iv.mode = ParticleSystemInheritVelocityMode.Initial; iv.curve = 1f;
+            loop.Tick(Dt); loop.Tick(Dt);
+            ps.gameObject.SetActive(false);
+            loop.Tick(Dt);
+            ps.transform.position = new Vector3(100f, 0, 0);
+            ps.gameObject.SetActive(true);
+            loop.Tick(Dt);
+            ps.Emit(1);
+            var buffer = new ParticleSystem.RenderParticle[1];
+            ps.GetRenderParticles(ref buffer);
+            Assert.True(buffer[0].Velocity.magnitude < 0.01f, $"v {buffer[0].Velocity}");
+        }
+
+        [Fact]
+        public void NoiseScroll_KeepsGoingAcrossALoop()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop, loopIt: true); // a 1 s loop
+            var noise = ps.noise; noise.enabled = true; noise.scrollSpeed = 1f;
+            float last = -1f;
+            for (int i = 0; i < 150; i++)
+            {
+                loop.Tick(Dt);
+                Assert.True(ps.noiseScrollOffset > last, $"step {i}: {ps.noiseScrollOffset} after {last}");
+                last = ps.noiseScrollOffset;
+            }
+            Assert.True(last > 2.3f, $"{last}");
+        }
+
+        [Fact]
         public void TheCrackleTrails_LoadAsRibbonsInTheirTrailMaterial()
         {
             if (ContentYamlTests.ProjectRoot == null) return;

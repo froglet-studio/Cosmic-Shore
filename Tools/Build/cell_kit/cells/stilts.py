@@ -278,7 +278,7 @@ SHOTS = {
     "ruff": meet(3, 320, 220, 330, 320),
     "umbrella": meet(4, 280, 330, 260, 350),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

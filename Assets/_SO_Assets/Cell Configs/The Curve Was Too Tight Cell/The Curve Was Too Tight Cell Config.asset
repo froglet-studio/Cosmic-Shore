@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Curve Was Too Tight Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Curve Was Too Tight
+  Description: They did this one first, so that everybody would see how it was going to be. It has got coloured tiles, and brass lamps, and windows of coloured glass in the ceiling with real daylight in them. People came down in their best hats and did not go anywhere. They only looked. Then the trains got longer. The platform goes round in a curve, and on a long train the doors in the middle came to a stop a yard from the edge, and a lady lost a shoe. So it was shut. Nobody took anything out. The train still has to turn round somewhere, though, so it still comes through here, empty, every nine minutes, rather slowly. The core is the big lamp. It is still on. Drivers are not supposed to look up from the rails at that bend. Every one of them does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89ca1408389ebb0a95e448cf94b15c65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8d3d38217ddd85c882ba25b6c803f50, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 319509200
+    RestlessExitVolume: 319506000
+    FrenzyEnterVolume: 319562600
+    FrenzyExitVolume: 319553000

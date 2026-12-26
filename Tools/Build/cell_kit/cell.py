@@ -638,12 +638,15 @@ def main(argv):
         return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
+        out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
+        sheet = os.path.join(out, f"{argv[1]}_sheet.png") if len(argv) > 1 else ""
+        if os.path.exists(sheet):
+            os.remove(sheet)                                                 # a look that fails must not leave the last picture there to be taken for this one
         m = cells(argv[1:2])[0]
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
         print(crush_note(w) + turn_note(w), end="")
-        out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)
@@ -671,6 +674,8 @@ def main(argv):
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
+    if not check and keys and (note := cell_parts.crowded(keys)):
+        print("\nBackdrops many cells share already (advice)\n" + "\n".join(note))
     print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells passed")
     return 0 if all(ok) else 1
 

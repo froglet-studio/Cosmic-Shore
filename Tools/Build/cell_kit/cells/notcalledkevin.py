@@ -210,7 +210,7 @@ SHOTS = {
     "back": eye(-Z * 820 + UP * 520 + X * 160, UP * 20, UP, 100),
     "label": eye(at(0.16, -1.25) * 600, at(0.06, -1.05) * 1084, UP, 108),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Wicker", "cytoplasm": ("Splinter", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Flames", "cytoplasm": ("Splinter", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

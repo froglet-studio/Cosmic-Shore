@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Come in the Night for the Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Come in the Night for the Salt
+  Description: There is no light at all, so they do it with their feet. They come up through the wood in a line, and the big one goes first, and she puts her trunk down flat on the path and reads it. Then it is inside. They walk in a long way. There is a hole in the floor on the left, and she knows about the hole, and she stands beside it until they have all gone by. The salt is in the wall. They lean, and they push a tusk in, and a bit comes off, and they put it in their mouths and grind it up. You can hear it from outside. They have been doing it for so long that they have made the cave. It goes in as far as two football pitches, and all of it is tooth marks. The core is the next bit. Somebody small has got hold of the wrong end of a tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d22203098c1dc3710a9750f2b89a0cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2c52155686459a4ec630c84e1e939dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 155389200
+    RestlessExitVolume: 155386000
+    FrenzyEnterVolume: 155448600
+    FrenzyExitVolume: 155439000

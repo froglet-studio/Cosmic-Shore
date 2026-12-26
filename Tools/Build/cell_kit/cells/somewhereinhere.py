@@ -177,7 +177,7 @@ SHOTS = {
     "thread": look(W.unit(Q - N * 0.2 + P * 0.35) * 1030, W.unit(Q * 0.3 - N + P * 0.1) * 860, 92, P),
     "along": look(N * 1080 + P * 260 + Q * 60, N * 560, 90, Y),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Brambles", "cytoplasm": ("Splinter", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

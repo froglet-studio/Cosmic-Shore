@@ -275,7 +275,7 @@ SHOTS = {
     "stand": front(STAND, 0.8, 620, 420, 600, 0),
     "snakes": front(SNAKES, 0.8, 760, 330, 500, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "PuzzleBall", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "BirdOfParadise", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

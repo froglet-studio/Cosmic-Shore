@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Them Square Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Them Square
+  Description: There is only one animal in the world that does this. It is not a big animal. It lives in a hole and it eats grass, and it is a wombat, and every night it does about a hundred, and every one of them is square. They are not nearly square. They have got corners. Some very clever people went into it for years, with a tape measure. It is so that they do not roll away. He puts one on a rock, and he puts one on a log, and he put one on top of a toadstool once and it stayed there, and then everybody who comes past knows who lives here. The core is the wombat. He has never seen what the fuss is about. He has heard that other animals do round ones, and he does not like to say anything, but he does wonder how they stack them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 660e3bf835206adb38af26b3ae9ab90b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da677e617b1e661253755bc87141a77c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 27700
+    FrenzyExit: 27100
+    RestlessEnterVolume: 224169200
+    RestlessExitVolume: 224166000
+    FrenzyEnterVolume: 224228600
+    FrenzyExitVolume: 224219000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing to Report Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing to Report
+  Description: I had the summer. It is a hundred and twelve steps, and everything you want you carry up. And there is a bed, and a stove, and there is a stool with glass feet, and you stand on it when there is lightning. And you look. That is what it is. You look all the way round, and then you do it again. And at six o'clock you pick up the radio, and you say, nothing to report. And she says, thank you, nothing to report. And that was the only person I spoke to. And it was all trees. And you think you would get sick of it, and about the third week I did, and then it went. And I noticed there was a bit that went blue before the rest. And there was an eagle who was underneath me. And one night the moon came up out of the trees and I thought it was a fire, I had my hand on the radio. And I did not say. And I said, nothing to report. And it was the biggest lie I ever told. Fly in between the legs, round the light, up with the stairs, and once round the walkway. All the way round. Then do it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32f324edbb5ecd20aef527b6f137d3ec, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06c502c8053d97ae0b0739c1da7996fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aeb02fe51a9e9c2953bfd975fa5fc283, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 26014200
+    RestlessExitVolume: 26011000
+    FrenzyEnterVolume: 26060600
+    FrenzyExitVolume: 26051000

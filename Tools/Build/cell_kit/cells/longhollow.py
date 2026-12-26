@@ -135,7 +135,7 @@ SHOTS = {
     "inside": {"pos": PATH[36].tolist(), "target": PATH[48].tolist(), "fov": 104},
     "back": {"pos": (PATH[60] + OUT[60] * 340 + SIDE[60] * 150).tolist(), "target": PATH[76].tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Spillikins", "cytoplasm": ("Spore", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "LanternCap", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.5},
     {"species": "GlowThreads", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

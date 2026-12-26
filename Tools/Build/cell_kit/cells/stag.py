@@ -17,7 +17,7 @@ KEY = "stag"
 SEED = 229
 NAME = "The Crown"
 DESCRIPTION = "A stag carries the core in his antlers. Thread the tines, duck the strips of velvet hanging from them, cut the webs strung between the points, and drop past his face into the bracken."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Spillikins", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 ORIGIN = {
     "maker": "a living stag, and the living spiders that found his antlers standing still at dusk",
     "today": "a body keeps the parts it has until something eats them",
