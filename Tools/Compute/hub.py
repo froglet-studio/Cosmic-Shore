@@ -227,7 +227,7 @@ class Hub:
         return bool(self.github_token) and not self.app
 
     def sync_ai(self):
-        """bleeding-edge into ai and Ys-bleeding-edge's AI paths replayed, pushed with the VM's token (the clone's
+        """bleeding-edge into ai and Ys-work's AI paths replayed, pushed with the VM's token (the clone's
         remote carries it). A failure is shown on the page and tried again next hour; it never stops the hub."""
         self.ai_sync_at = time.time()
         buf = io.StringIO()

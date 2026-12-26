@@ -258,7 +258,7 @@ def install_info(cwd=None):
 def recordings(cwd=None):
     """Every flight people's play sent (origin/bugledger/*), and whether the AI learning sweep learned from it."""
     seen = {}
-    for ref in (L.AI_REF, "origin/Ys-bleeding-edge", "origin/bleeding-edge"):
+    for ref in (L.AI_REF, "origin/Ys-work", "origin/bleeding-edge"):
         raw = L.git_ok("show", f"{ref}:{SEEN}", cwd=cwd)
         if raw:
             try:
@@ -336,7 +336,7 @@ def ai_branch_status(cwd=None):
 def git_snapshot(cwd=None, n=8):
     """What the terminal's `git` commands show: recent commits on the branches the console is about."""
     out = {"branches": {}}
-    for ref in ("origin/bleeding-edge", L.AI_REF, "origin/Ys-bleeding-edge"):
+    for ref in ("origin/bleeding-edge", L.AI_REF, "origin/Ys-work"):
         log = L.git_ok("log", f"-{n}", "--format=%h%x09%an%x09%ct%x09%s", ref, cwd=cwd) or ""
         rows = []
         for line in log.splitlines():
@@ -420,7 +420,7 @@ def build(local=False, fetch=True, cwd=None, prs=None, url=None, queue=None):
     global LAST_JOBS
     refs = [q if q.startswith("origin/") else "origin/" + q for q in queue] if queue else default_queue(cwd)
     if fetch:
-        L.fetch([r.replace("origin/", "") for r in refs] + ["Ys-bleeding-edge"], results=True, cwd=cwd, quiet=True)
+        L.fetch([r.replace("origin/", "") for r in refs] + ["Ys-work"], results=True, cwd=cwd, quiet=True)
         L.git_ok("fetch", "--quiet", "--no-tags", "origin", "+refs/heads/bugledger/*:refs/remotes/origin/bugledger/*",
                  cwd=cwd)
     jobs = L.load_jobs(local=True, cwd=cwd) if local else L.load_jobs(refs, cwd=cwd)

@@ -198,10 +198,10 @@ person. Every compute AI job reads it.
 
 - `python3 Tools/Compute/ai_branch.py status` shows how far `ai` is behind and what AI work is waiting;
   `sync --push` brings it in: it merges `bleeding-edge` into `ai`, then replays ONLY the AI paths (`AI_PATHS` in the
-  tool) that changed on `Ys-bleeding-edge` since the last sync (the `AI-Sync-Ys:` trailer). Plumbing only: nobody's
+  tool) that changed on `Ys-work` (Yash's branch, `Ys-bleeding-edge` until 2026-12-26) since the last sync (the `AI-Sync-Ys:` trailer). Plumbing only: nobody's
   checkout is touched. A file edited differently on both sides stops it; that one is resolved by a pull request into
   `ai`. **The VM's hub runs this sync every hour on its own** (section 15); a person runs it only to see it work.
-- The hourly AI learning sweep (`Docs/AI_SYSTEM/AUTO_LEARNING.md`, Yash's) still pushes to `Ys-bleeding-edge`, so the
+- The hourly AI learning sweep (`Docs/AI_SYSTEM/AUTO_LEARNING.md`, Yash's) pushes to `Ys-work`, so the
   sync is the bridge until the sweep pushes to `ai`. Moving the sweep is the next step and needs Yash.
 - `ai` reaches `bleeding-edge` by an ordinary pull request.
 - Compute promotions (section 8) are written on `ai`.
@@ -284,7 +284,7 @@ button (title bar, Home, Computers) opens a sheet with the one line for macOS, W
 | Searches | every job, grouped by what it waits for: the best find against today's value as a percentage, a best-so-far line; a search's sheet adds race time per intensity, its runs, the settings found, the model's limits, and "Yes, put it in" / "Not this one" |
 | Computers | every `compute/<user>/<host>` branch: running now or not, last heard, runs, cores, what it can run |
 | Recordings | every race the editor sent (`origin/bugledger/*`), learned / waiting / not seen yet by the AI learning sweep, by vessel and mode |
-| AI branch | `origin/ai` against bleeding-edge and Ys-bleeding-edge's AI work, and its recent commits |
+| AI branch | `origin/ai` against bleeding-edge and Ys-work's AI work, and its recent commits |
 | Terminal (`⌘J`) | `help`, `status`, `jobs`, `job <id>`, `open`, `machines`, `recordings`, `ai`, `git log`, `git branches`, `prs`, `approve` / `decline`; `ask <question>` (Claude reads the console's data); `task <prompt>` (starts a Claude Code cloud session on the repo on the viewer's account, after a typed `yes`: GitHub, pushes, anything a session does), `sync`, `refresh`, `sessions`, `env` |
 
 **How it is built.** No server. `python3 Tools/Compute/compute.py console --out DIR [--prs FILE] [--url URL]` reads
@@ -649,7 +649,7 @@ Unity trainer also has a scenario for offers both in New run: "Offline race mode
 **People's races per pair**: New run says how often people raced the chosen vessel in that mode, and how many races the
 hourly AI learning sweep (Yash's, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) learned from. That sweep is how the game's own AI
 (AIPilot and its drives) learns from play: recordings go to `bugledger/<user>`, the sweep learns them into
-`Ys-bleeding-edge`, and `ai_branch.py sync` brings AI files to `ai`. The Unity trainer (TrainingPilot genomes) is a
+`Ys-work`, and `ai_branch.py sync` brings AI files to `ai`. The Unity trainer (TrainingPilot genomes) is a
 second, separate AI: it does not learn from recordings yet.
 
 **Verification**: the self-test's end to end runs a hub and an agent: the agent outside its hours shows so live, takes
