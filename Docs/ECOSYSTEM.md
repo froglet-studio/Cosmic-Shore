@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes** (2026-12-25), three cells:
+
+- **Closed on Account of the Volcano**: A smoking mountain with a railway up one side and a cafe all the way round the top. The chairs are stacked and the last train is going down with everybody in it. There is one man still at a table, who has not decided between the cake and the other cake, and the waiter is being very good about it.
+- **It Has No Brakes, It Is a Bath**: A race down a very steep hill with straw along both sides, for things that were not made to race. There is a bath, a piano, a bed, a sofa, a shed and a banana. One of them took that bend perfectly, and then there was another bend.
+- **You Go In Between the Toes**: A rock with straight sides and a palace on the top, with a swimming pool. The only way up is a stair that begins between two enormous stone paws and goes on round the outside. The rest of the lion fell off some time ago. The gardens at the bottom are perfectly square and the water still works.
+
 **They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt** (2026-12-25), three cells:
 
 - **They Have Put the Cup on the Library**: A model of a new town, made of white card, with bits of sponge on pins for trees and blue paper for the river. A very big hand is putting in one more tower. There is a cup of coffee where the library goes, and the cat has sat down on the hospital.

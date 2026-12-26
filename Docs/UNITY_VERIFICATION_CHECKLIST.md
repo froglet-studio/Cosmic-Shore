@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Closed on Account of the Volcano**: Go up beside the railway between the two trains, round the tables on the rim, through the smoke, and look down the middle on your way past.
+2. **It Has No Brakes, It Is a Bath**: Start under the first gate and follow the road down round the hill between the bales, overtaking everybody, to the gate at the bottom.
+3. **You Go In Between the Toes**: Come in low along the pools, between the paws, up the stairs round the rock past the painted ladies, and in through the palace.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt". Never run in Unity. Toy Box, Cell Selector.
