@@ -31,7 +31,9 @@
       squads can race the Ark Race, each for its own Ark, on one host''s session (Docs/Voyages/ARK_RACE.md, "Three squads",
       step 1 of 4; not run in Unity). Strikes on another squad''s Ark, rival people in the world and meetings outside the
       race are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves only at the dock,
-      where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md).'
+      where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md).
+      Since 2026-12-25 (PR #3110) each world on the way shows its own sky while the camera is inside it (CellConveyor, SkyPassage;
+      seen in Amoebius, not opened in Unity).'
   plan:
     note: 'V2 to V4: squads meet on arrival, placed by galactic traffic control so the meeting makes sense to both sides''
       missions. 3 to 6 legs, 20 to 40 minutes.'
@@ -73,12 +75,12 @@
   - 'on': np
     q: 'Garrett''s progression design (Docs/PROGRESSION_REWARDS.md section 3, 2026-12-16) makes each domain a loop of its
       own: a Jade voyage pays credibility, which raises rank in Jade and opens better Jade work, and is lost on tempting
-      voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage pays
-      the most crystals, whose holding is the crew''s wealth, spent and risked on richer Gold missions and on faction shares.
-      The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.'
-    fill: 'Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend
-      or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml''s flows; notoriety is live today
-      (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned.'
+      voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage
+      pays the most crystals, whose holding is the crew''s wealth, spent and risked on richer Gold missions and on faction
+      shares. The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.'
+    fill: Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend
+      or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml's flows; notoriety is live today
+      (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned.
   src:
   - Docs/PROGRESSION_REWARDS.md
   - Docs/Voyages/VOYAGES.md
@@ -230,18 +232,18 @@
       entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator
       who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant
       to be part of 'the Ark regrows', and how does a player learn it?
-    fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the
-      volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the
-      nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause.
+    fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the volume
+      indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the nucleus pulsing
+      in the danger colour is the lesson, and a crew line the first time it happens names the cause.
   - 'on': nx
     q: 'Since 2026-12-19 a locked rule says only a party game breaks the rules of the HyperSea (Docs/claude/LOCKED_RULES.md,
       PR #3007), and Docs/ECOSYSTEM.md now names the voyage harbour''s MissionCellRules overlay (fauna every 120 s, no Ark
       regrowth in a Frenzy, laid over every cell by VoyageHarbour through Cell.SetModeRules) as the next exception under
       review. The step "The Ark regrows" leans on that overlay: if it goes, what stops an Ark healing in a Frenzy?'
-    fill: 'Derive it instead of laying it on: an Ark heals from its held nucleus, and a nucleus in a Frenzy cell is
-      contested by every creature and rival, so it is not held while the cell is in Frenzy. Then the no-heal rule falls
-      out of what a held nucleus means in every cell, the harbour overlay keeps only what is truly ecology (or goes),
-      and MissionFrenzyRulesTests checks the derived rule.'
+    fill: 'Derive it instead of laying it on: an Ark heals from its held nucleus, and a nucleus in a Frenzy cell is contested
+      by every creature and rival, so it is not held while the cell is in Frenzy. Then the no-heal rule falls out of what
+      a held nucleus means in every cell, the harbour overlay keeps only what is truly ecology (or goes), and MissionFrenzyRulesTests
+      checks the derived rule.'
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md

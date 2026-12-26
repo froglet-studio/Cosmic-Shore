@@ -132,16 +132,30 @@
       on the lab page. The prey carries the heart and the hunter is after it too, so the step "Wither or kill it" becomes
       a race against the hunter.
   - 'on': x
-    q: 'Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a
-      sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the
+    q: 'Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony
+      a sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the
       spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of
       the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart
       pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?'
-    fill: An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's
-      departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before
-      it leaves is the cell's shared hunt.
+    fill: An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's departure
+      is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before it leaves
+      is the cell's shared hunt.
+  - 'on': x
+    q: 'Since 2026-12-23 a hunted giant leaves its body (PR #3053, ECOSYSTEM.md section 26.11; Garrett: "bodies stay, stingers
+      too"). A joust takes one crystal and the body swims on carrying its dead, and when the last crystal goes the whole
+      body stands where it stopped. That makes a giant a hunt of several hearts with a landmark at the end, and this loop
+      stops at "Take it". Two things are open: what a pilot does with the standing body, and who clears it. Inside a cell
+      it is mass that counts, so several dead giants raise the cell''s phase until grazers eat them, but a Kaiju circles
+      outside the membrane, where no grazer reaches, so its body stands until a vessel takes it apart. Since 2026-12-24
+      there is a third place: in the Volvox cell six living globes of thirty crystals swim in seats inside the membrane
+      (PR #3076), a globe that dies stands on the circle the others swim, and they pass through it until it is eaten or
+      broken.'
+    fill: 'Add a last step, "The body stays", for giants only. It is a new place in the cell, ribs and stings to thread
+      as in Whale Fall, and a meal that draws grazers with hearts of their own, so one big hunt starts the next small ones.
+      Watch two bodies first in play: a Kaiju''s, out where nothing eats it, and a Volvox globe''s, on its sisters'' path,
+      where the living should turn aside or push the body off the lane.'
   src:
-  - Docs/ECOSYSTEM.md
+  - Docs/ECOSYSTEM.md (hearts; section 26.11, a giant leaves its body standing)
   - Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs
   - Docs/Studios/SHAPESHIFTERS.md section 13
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
@@ -185,10 +199,10 @@
     fill: Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt,
       so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen.
   - 'on': x
-    q: 'Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel''s path and the
-      Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They
-      are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and
-      their reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.'
+    q: 'Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel''s path and
+      the Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They
+      are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and their
+      reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.'
     fill: Seat the two reacting flocks in Mass-Space cells and let the phase set how hard they react (agility and burst
       reach rising from Calm to Frenzy), so a pilot reads the cell's mood from how the flocks scatter before any hunter
       arrives.
