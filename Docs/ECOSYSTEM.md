@@ -16486,6 +16486,21 @@ And ten more, each with one odd habit that is true:
 
 They ask for creatures with one habit that nobody else has: sweeping a road, washing in dust, telling a hunter that it has been seen, or letting somebody else have the salt.
 
+And ten more, the last five of them about animals that people have told stories about:
+
+- **It Has Not Got Anything Else**: a blue-tongued skink curled round the core with its tongue out as far as it goes.
+- **He Has Turned Himself Inside Out**: a great bustard showing off, with the core in the middle of the froth.
+- **It Stirs It First**: a phalarope spinning on the water, and the core in the hole that it has made.
+- **She Took It Out of Her Own Coat**: an eider on a nest of her own feathers, with the core for an egg.
+- **There Were Only Nine of Us**: nine lemmings running round the core on a turntable, for a film.
+- **Who Does the Picture Belong To**: a black macaque with somebody's camera, and the core is the lens.
+- **He Is Watching Your Eyebrows**: a horse doing sums with its foot, with the core in the bend of its neck.
+- **Nobody Has Sung Back Yet**: a whale that sings too high, with its song going out from the core in rings that you can fly through.
+- **That Was the Last One in the Basket**: a pigeon coming down through smoke with a note on its leg.
+- **She Has Two Hundred Head**: an ant milking a greenfly on a rose stem that goes round the core.
+
+They ask for a creature that is paid for what it makes, one that can tell what you are thinking, one that calls and waits for an answer, and one that always finds its way home.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
