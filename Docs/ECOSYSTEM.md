@@ -15302,6 +15302,14 @@ And three about having too much, or not enough, of oneself:
 
 They ask for a creature that leaves its old body standing for something smaller to move into, for one that carries things off by accident, and for one that comes to be looked after.
 
+And three about going to a very great deal of trouble:
+
+- **Somebody Has to Eat the Rock**: the five jaws of a sea urchin from underneath, shut round the core with their points together.
+- **Well, What Do You Think**: a great argus with his wings opened into a funnel of golden balls round the core. His head is looking round the edge, and she is standing in front.
+- **Can Anybody Hear Me**: a kakapo blown up like a ball in the bowl that it has dug, booming, with the core for its breath.
+
+They ask for a creature that eats the ground and lives in the hole, for one that can make a flat thing look round, and for one that uses the ground to be louder.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

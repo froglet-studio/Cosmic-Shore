@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Somebody Has to Eat the Rock, Well, What Do You Think and Can Anybody Hear Me (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has to Eat the Rock**: go in between two jaws, once round inside, and out where the points meet. Does it read as one machine?
+2. **Well, What Do You Think**: fly down the funnel to the core. Do the balls look round? Can you find his head?
+3. **Can Anybody Hear Me**: fly in past the edge of the feathers and out along the rings of sound. Is it funny?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Left Itself Behind, You Have Something on Your Antlers and That Is All There Is of It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
