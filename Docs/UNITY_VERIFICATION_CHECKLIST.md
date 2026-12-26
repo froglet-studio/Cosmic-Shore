@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Soup Does That by Itself**: Fly down the middle of a ring, out underneath, and up between two of them.
+2. **Everybody Backs the Straight One**: Fly down with the ball that is winning, and look back at the others.
+3. **They Are All Looking at Something**: Fly along the row at the height of their eyes, then find out what is behind them.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere". Never run in Unity. Toy Box, Cell Selector.

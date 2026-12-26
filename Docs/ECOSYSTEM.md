@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something** (2026-12-25), three cells:
+
+- **The Soup Does That by Itself**: Warm soup comes up in the middle, spreads out and goes down round the edge, all over the core, in twenty-six fat rolling rings that press against each other. A thin layer heated from below really does this. There are croutons, leeks and a spoon.
+- **Everybody Backs the Straight One**: Four sets of five slides, all from the same start to the same finish, with a ball on each let go at the same moment. The marks show where each ball was. The straight slide is the slowest, and the real curve of quickest fall wins.
+- **They Are All Looking at Something**: Eleven giant stone heads stand on the core and look over the top of you. One still lies on its back where it was carved, and one is being walked along with ropes.
+
 **I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere** (2026-12-25), three cells:
 
 - **I Only Went In to Make the Tea**: A star has exploded and one person missed it. The gas has come out in forty fingers that roll over into mushrooms at the end, as it does in real ones, and a small star in the middle spins with two beams.
