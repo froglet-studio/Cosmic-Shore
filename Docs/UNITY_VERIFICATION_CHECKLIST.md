@@ -2322,6 +2322,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 178. **Delphinapterus**: ride each in all four elements. Delphinapterus in the Fauna Possession Lab: the beaks stay together, the flukes beat up and down (not side to side), and the paddles follow.
 179. **Pachycephalosaurus**: ride each in all four elements. Pachycephalosaurus in the Fauna Possession Lab: the domes stay touching, the legs stride in turn, and the tails stay straight.
 180. **Threskiornis, Tapirus**: ride each in all four elements. Threskiornis and Tapirus in the Fauna Possession Lab: the bill tips and the trunks stay touching, the legs walk in turn, and the ibis's plumes trail last.
+181. **Dryocopus**: ride each in all four elements. Dryocopus in the Fauna Possession Lab: the bills meet at the heart, the feet stay near the trunk as it sways, and the tails do not cross it.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
