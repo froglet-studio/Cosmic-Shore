@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol". Never run in Unity. Toy Box, Cell Selector.
+
+1. **His Hair Has to Touch the Grass**: Go up the inside of the tower, stand on the top plank, and come down beside him.
+2. **We Only Want It a Little Bit Straighter**: Go round and round inside the arches, and come out at the bells.
+3. **We Only Stopped for Petrol**: Go along the road behind the caravans, and stop at every single one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since". Never run in Unity. Toy Box, Cell Selector.

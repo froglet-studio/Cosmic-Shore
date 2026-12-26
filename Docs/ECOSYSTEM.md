@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**His Hair Has to Touch the Grass, We Only Want It a Little Bit Straighter, We Only Stopped for Petrol** (2026-12-25), three cells:
+
+- **His Hair Has to Touch the Grass**: Men are jumping off a tall tower of sticks with vines round their ankles that are exactly the right length. The best one goes off the top. The ground has been dug over so that it is soft, and everybody is round the bottom, dancing.
+- **We Only Want It a Little Bit Straighter**: A marble bell tower that started leaning when they had built three floors, so it leans and it is bent as well. There is lead on the high side to pull it back. Everybody on the lawn has their hands up for a photograph.
+- **We Only Stopped for Petrol**: A long road round a big dry country, with something gigantic beside it at every town. There is a pineapple, a prawn, a sheep with a shop in it, a guitar, a banana and a potato.
+
 **It Swings Round with the Water Still In, He Swallows the Soprano in Act Two, It Has Not Been Cold Enough Since** (2026-12-25), three cells:
 
 - **It Swings Round with the Water Still In**: A small canal crosses a big canal on a bridge, and the whole bridge is turning round with the water still in it, so that a tall ship can go by underneath. There is a man in a tower in the middle who does it with a lever.
