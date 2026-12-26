@@ -2942,6 +2942,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 67fd93db0c49b506007ead21202e6ff8, type: 2}
     - {fileID: 11400000, guid: cf826e814a4657b9b9e04b3f09bf1e67, type: 2}
     - {fileID: 11400000, guid: e767947388722073fb4c54ac62f1e8c2, type: 2}
+  - Name: LotusPod
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2179d71c101ef8ce1540f7ec5c83ceba, type: 2}
+    - {fileID: 11400000, guid: c00974b7455df53c8a45d7f1ca149225, type: 2}
+    - {fileID: 11400000, guid: e2bbe3f1d3504135c706571b805e51e6, type: 2}
+    - {fileID: 11400000, guid: 4fcc0533091aa95c1d8543c9bea5b8ce, type: 2}
+  - Name: PineCone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6d2e76b9ce307ca6b55d2e9e9d91c2b0, type: 2}
+    - {fileID: 11400000, guid: f66f061cb566e8b359c43bfe8a1897b8, type: 2}
+    - {fileID: 11400000, guid: 4a73a90c96ced6f5e2c640579b192b2a, type: 2}
+    - {fileID: 11400000, guid: 408a8bf7f92b2a5d2828bbeb5fd7e114, type: 2}
+  - Name: PussyWillow
+    ElementConfigs:
+    - {fileID: 11400000, guid: d98041905f72ddc4dc7a47342f0df445, type: 2}
+    - {fileID: 11400000, guid: 5b90cb8e41a4f124f077664ca1a11d8f, type: 2}
+    - {fileID: 11400000, guid: d42b384f5e7250aaead16bf2310d58d3, type: 2}
+    - {fileID: 11400000, guid: 6e71b9114fc05833fe0a4bd1e941e93f, type: 2}
+  - Name: BubbleCoral
+    ElementConfigs:
+    - {fileID: 11400000, guid: d3ae26892a97dba0ebfb612e57fe336c, type: 2}
+    - {fileID: 11400000, guid: 73a8f77432c7bc7cc2448c2050bfff08, type: 2}
+    - {fileID: 11400000, guid: d8939c34f7a215d1216e0392ec0e4dcf, type: 2}
+    - {fileID: 11400000, guid: 54e0cdc9b5075b4588b3e20d4116e86e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3955,6 +3979,14 @@ MonoBehaviour:
     Description: "It has no roots, no ground and no plans to look for either. Each element is its own plant."
   - Species: SpiralGinger
     Description: "Mind the step. Mind the next one too. Each element is its own plant."
+  - Species: LotusPod
+    Description: "Something is looking at you out of every hole. It is a seed. Each element is its own plant."
+  - Species: PineCone
+    Description: "It opens when the weather is good. It has opened. Each element is its own plant."
+  - Species: PussyWillow
+    Description: "Every paw is asleep. Fly quietly. Each element is its own plant."
+  - Species: BubbleCoral
+    Description: "Nobody has popped one yet, and everybody has thought about it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

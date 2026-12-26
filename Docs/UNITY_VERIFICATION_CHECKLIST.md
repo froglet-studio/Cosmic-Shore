@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants that carry something round and full: LotusPod, PineCone, PussyWillow, BubbleCoral (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LotusPod**: do the seeds stand out of the flat tops, and do the pods read as open-topped cones from below?
+2. **PineCone**: do the cones read as open, with gaps between the scales, and does the smaller one hang clear of the bough?
+3. **PussyWillow**: do the paws read as soft and closed at a distance, or as cages up close?
+4. **BubbleCoral**: at about 800 prisms it is the heaviest of these. Does it grow without a hitch, and can the crystal still be reached between the blades?
+
 ## 🔴 One plant each for a cave, a dune, open water and a forest: LionsMane, Hoodia, Sargassum, SpiralGinger (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
