@@ -380,6 +380,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "episyrphus": ("a hoverfly", ["hoverfly", "hover fly", "flower fly", "syrphid", "drone fly"], ["fly", "bee", "wasp", "horsefly"]),
  "aglais": ("a peacock butterfly", ["butterfly", "peacock"], ["moth"]),
  "vanessa": ("a red admiral", ["butterfly", "admiral"], ["moth"]),
+ "zygaena": ("a burnet moth", ["burnet", "zygaena"], ["moth", "butterfly", "beetle"]),
+ "heliconius": ("a zebra longwing", ["butterfly", "longwing", "heliconi"], ["moth", "dragonfly"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
