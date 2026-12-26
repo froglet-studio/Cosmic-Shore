@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Six Sides, and Nobody Drew Them**: Ride the orange arrows round all six corners, then drop into the hole and wind down its wall.
+2. **Is Anybody Going to Be Sick**: Take the road bend by bend, or fly straight up over it, cross the pass by the hut and drop down the other side.
+3. **It Is Cooler in the Basement**: Follow an orange wind in through the slots of a tower, go down inside it, and come out in the street where it is blue.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof". Never run in Unity. Toy Box, Cell Selector.

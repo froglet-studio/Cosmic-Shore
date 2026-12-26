@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement** (2026-12-25), three cells:
+
+- **Six Sides, and Nobody Drew Them**: The top of Saturn. Bands of cloud go round a hole in the middle, and the fast wind among them has six straight sides, with an Earth hung beside one corner to show the size.
+- **Is Anybody Going to Be Sick**: Four mountainsides with one road over all of them and forty-eight bends in it. There is a bus stuck on a bend, some people on bicycles, and soup at the top.
+- **It Is Cooler in the Basement**: A mud town in the desert with a tall wind tower on every big house. The wind goes in hot at the top and comes out cold at the bottom, over the water that is the core.
+
 **It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof** (2026-12-25), three cells:
 
 - **It Is Trying to Undo Itself**: A rope being made all the way round the core. Three strands of yarn, each twisted one way, are let go together and wind round each other the other way, under the beams of a long shed.
