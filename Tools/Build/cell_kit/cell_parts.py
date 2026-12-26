@@ -64,6 +64,18 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Cats": "cats sitting up, walking, and one asleep",
+    "Dice": "dice in the air, no two showing the same",
+    "Post": "letters shut and open, parcels, a pillar box",
+    "Hands": "hands: open, pointing, waving, a thumb up",
+    "Telephones": "telephones with dials, some off the hook",
+    "Shears": "scissors, blades out",
+    "Flasks": "a chemist's flasks and tubes, some bubbling over",
+    "Cakes": "tiered cakes, slices and little ones in paper",
+    "Ducks": "ducks and their ducklings",
+    "Hearts": "plump hearts, some with an arrow through",
+    "Padlocks": "padlocks, sprung and shut",
+    "Candles": "candles alight in their saucers",
     "Hats": "bowlers, top hats, sun hats, a witch's and a crown",
     "Books": "books fallen open, and piles of shut ones",
     "Gramophones": "gramophones, horns out, a record on each",

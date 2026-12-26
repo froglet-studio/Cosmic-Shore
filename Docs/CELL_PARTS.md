@@ -138,6 +138,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Cattle | cows standing out all over | farmyards, plains, beasts of burden |
 | Signposts | signposts, no two agreed about the way | roads, crossings, the lost |
 | Chairs | kitchen chairs, ladder backs and stools | rooms, audiences, houses that move |
+| Cats | cats sitting up, walking, and one asleep | cats, houses, anything curious |
+| Dice | dice in the air, no two showing the same | chance, games, sums |
+| Post | letters shut and open, parcels, a pillar box now and then | messages, offices, copying |
+| Hands | hands: open, pointing, waving, a thumb up | people, helping, holding on |
+| Telephones | telephones with dials, some off the hook | calls, hearing, waiting |
+| Shears | scissors, blades out | hair, hedges, cloth, cutting |
+| Flasks | a chemist's flasks and tubes, some bubbling over | chemistry, kitchens, bright ideas |
+| Cakes | tiered cakes, slices and little ones in paper | parties, sharing, layers |
+| Ducks | ducks and their ducklings | ponds, baths, parks |
+| Hearts | plump hearts, some with an arrow through | love, blood, valentines |
+| Padlocks | padlocks sprung and shut, some with a key or a dial | safes, gates, lock and key |
+| Candles | candles alight in their saucers | night, birthdays, mirrors |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
