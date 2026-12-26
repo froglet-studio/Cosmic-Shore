@@ -46,7 +46,7 @@ def stack(w, i):
             p = c + d * 112 + UP * y
             if fits(p, 455, 1165):
                 w.part = "wheel"
-                w.plate(p, d, UP, (66, 5, 50), PAPER if k == figure else BRASS if (k + j) % 2 else W.BLUE)
+                w.plate(p, d, UP, (66, 4.4 if k == figure else 4, 50), PAPER if k == figure else BRASS if (k + j) % 2 else W.BLUE)
             if k % 2 == 0:
                 p = c + d * 96 + UP * (y + 36)
                 if fits(p, 455, 1165):
@@ -75,7 +75,7 @@ def frame(w):
                 d = np.array([math.cos(g), 0, math.sin(g)])
                 if fits(d * r + UP * y, 455, 1168):
                     w.part = "frame"
-                    w.plate(d * r + UP * y, UP, np.cross(UP, d), (58 if r == 800 else 26, 14, 5.24 * r / n - 3), STEEL if r != 800 else W.BLUE)
+                    w.plate(d * r + UP * y, UP, np.cross(UP, d), (58 if r == 800 else 26, 9, 5.24 * r / n - 3), STEEL if r != 800 else W.BLUE)
     for i in range(COLUMNS + 1):
         c, o, _ = spot(i - 0.5)
         for k in range(22):
@@ -106,7 +106,7 @@ def handle(w):
     d = W.unit(a * 0.7 + b * 0.6)
     for m in range(9):
         w.part = "crank"
-        w.plate(c + n * 40 + d * (26 * m), n, d, (34, 20, 24), PAPER)
+        w.plate(c + n * 40 + d * (26 * m), n, d, (34, 34, 24), PAPER)
     for m in range(6):
         for k in range(8):
             g = math.tau * k / 8
@@ -136,7 +136,7 @@ def printer(w):
             q = p + s * 34 * i
             if fits(q, 455, 1165):
                 w.part = "paper"
-                w.plate(q, n, s, (18, 16, 31 if (m * 5 + i * 3) % 7 else 14), PAPER if m % 3 == 1 and abs(i) < 4 else W.BLUE)
+                w.plate(q, n, s, (18, 26, 31 if (m * 5 + i * 3) % 7 else 14), PAPER if m % 3 == 1 and abs(i) < 4 else W.BLUE)
 
 
 def build(w):
@@ -161,7 +161,7 @@ SHOTS = {
     "stacks": eye([-240, 260, -420], [80, -40, 700], 104),
     "above": eye([120, 1110, -330], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Crazing", "cytoplasm": ("Snowflake", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Gears", "membrane": "Crazing", "cytoplasm": ("Snowflake", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
