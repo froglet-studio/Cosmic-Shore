@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Long Is the Seaside Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Long Is the Seaside
+  Description: He was asked how long the seaside was. It is not a silly question. So he got a long stick, and he went round it end over end, and he wrote it down. But the stick had gone straight across all the little bays. So he went round again with a short one, and went in and out of them, and it had got longer. There were rocks in the bays. He got a ruler. It was longer again. A winkle came round after him, and it went in and out of every crack in every rock, and it got a number that he did not like at all. It never settles down. It is all the same island, and you can walk round it in a week, and it has got as much edge as you want. He wrote back and asked them how long they would like it to be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a69da9bbdeb6c6c842e5b4ea2c0aa01, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 037ae9d55ec7e64d18bda9a5991baaa8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05c312321501cab0a7ce5377e9e61e6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 32187200
+    RestlessExitVolume: 32184000
+    FrenzyEnterVolume: 32233600
+    FrenzyExitVolume: 32224000
