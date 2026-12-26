@@ -35990,12 +35990,13 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
-## 🔴 Twelve forests, Everybody Pull to That Is for the Birds (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
+## 🔴 Twenty-one forests, Everybody Pull to She Thought It Looked Cold (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
 
-Data only, no new C#: `Tools/Build/cell_kit/cells/{weaverants,treebike,leafminer,leafcutterbee,beanjar,broadbean,initials,daisychain,stickytape,pressedflower,likebutter,fatball}.py`.
+Data only, no new C#: `Tools/Build/cell_kit/cells/{weaverants,treebike,leafminer,leafcutterbee,beanjar,broadbean,initials,daisychain,stickytape,pressedflower,likebutter,fatball,
+rubbertree,familytree,persimmons,pincushion,witchesbroom,campfire,woodpile,stuckup,treejumper}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
-- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+- [ ] Toy Box, Cell Selector: each of the twenty-one builds with its own sky, core, wall and motes, and nothing stands inside the core or
       outside the membrane.
 - [ ] Everybody Pull: in at the gap that is not sewn yet, round the core, and out past the ants on top.
 - [ ] He Was Only Going to Be a Minute: in at the hollow under the crossbar, round the core, and out past the front wheel.
@@ -36009,6 +36010,15 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Page Two Hundred and Six: in between the pages, round the core, along the lines, and out over the top.
 - [ ] Do You Like Butter: in over the edge of a petal, round the core, up the shine, and round the chin.
 - [ ] That Is for the Birds: in where they have pecked it, round the core, out between the tits, and up past the squirrel.
+- [ ] It Only Wants a Cupful: in through the cut, round the core, and down along it to the cup.
+- [ ] They Are Not All Mine: in between the boughs, round the core in the fork, out along one and in along another.
+- [ ] You Have to Rub Them: in between the strings, round the core, along the row, and out under the pole.
+- [ ] The Rose Thinks It Was Her Idea: in through the moss, round the core, past the rooms, and out along the briar.
+- [ ] She Has Parked It: in at the bottom of the twigs, round the core, up past the hat, and out past the cat.
+- [ ] It Is Following Me: in between the logs, round the core, up with the sparks, and back down along a stick.
+- [ ] It Warms You Three Times: in where the door is, round the core, up the middle, and out under the bark.
+- [ ] That Was to Get the Other One Down: in through the branches, round the core, past the chair, and out by the boy.
+- [ ] She Thought It Looked Cold: in at the hole, round the core, up inside, and out of the neck.
 
 ## 🔴 Eighteen forests, The Rent Is Very Reasonable to It Was in a Ditch (2026-12-26, `claude/forest-cells-98`, NOT RUN IN EDITOR)
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Rub Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Rub Them
+  Description: If you eat one now it is like eating a jumper. Your whole mouth goes. So you do not. You pick them, with a bit of twig on, like a handle. And you peel them, and you tie them on a string, and you hang them up where there is a wind. And then you leave them, and everyone thinks that is it. It is not it. After a week you go along, and you take hold of each one, and you give it a little rub. Between the finger and the thumb. You are breaking up the hard bit. You are saying, it is all right. And you do that every few days, and there are three hundred of them. And they go small, and dark, and they go soft all the way in. And then one morning they have all got frost on, only it is not frost. It is the sugar, it has come out by itself to see who it was. Fly in between the strings, round the light, along the row, and out under the pole. Mind them. You can touch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52360a0b5275fa602a81c32baf4c03ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bfad50432072d4888171b32285f221be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 24762200
+    RestlessExitVolume: 24759000
+    FrenzyEnterVolume: 24809600
+    FrenzyExitVolume: 24800000
