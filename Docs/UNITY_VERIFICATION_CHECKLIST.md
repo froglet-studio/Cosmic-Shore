@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Are All the Same One, It Grows Its Own on Its Arms and There Is Always One Who Brings a Fork (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Are All the Same One**: fly along the chain from the small end to the big end, then in at the front of a barrel and out of the back. Is a big one wide enough?
+2. **It Grows Its Own on Its Arms**: fly up between the arms. Do they read as furry arms, and can you find the crab they belong to?
+3. **There Is Always One Who Brings a Fork**: fly in between the prongs and out down its back. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Can Throw Its Face, That One Is Not Square and You Can Hear It from the Road (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

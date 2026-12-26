@@ -15382,6 +15382,14 @@ And three that are proud of one thing:
 
 They ask for a creature that can send its jaws on ahead of it, for one that builds in squares and leaves a wall behind it, and for one that is as loud as the room it digs.
 
+And three from the bottom of the sea and the middle of it:
+
+- **They Are All the Same One**: a chain of salps winding up round the core, clear barrels with their dinner showing, the smallest first.
+- **It Grows Its Own on Its Arms**: a yeti crab holding its two furry arms up on either side of the core, which is the hot water its garden needs.
+- **There Is Always One Who Brings a Fork**: a trilobite with three long prongs on the front of it, and the core sitting in them.
+
+They ask for a creature that is one or fifty and comes apart in lengths, for one that is somebody else's ground, and for one that carries a thing in front of it because the others have not got one.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
