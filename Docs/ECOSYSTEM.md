@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out** (2026-12-25), three cells:
+
+- **They Have Been Seen off Iceland**: A box fell off a ship in a small storm, and the lock was not much of a lock. Twenty-eight thousand ducks got out. They have been going round and round the sea ever since, over the top and back underneath, and all of them are smiling.
+- **Pull Number Nineteen**: There is a hut with a stove in it, and one man, and a row of long levers. He knows which. When he pulls one, a wire goes tight over the fields, an arm drops a mile away, and a train that has been waiting since ten past sets off.
+- **It Was Eleven Yards Out**: They measured the whole country in triangles, from one hill to another hill to another hill, and it took them thirty-one years. When they had got all the way round they were standing eleven yards from where they had started. Nobody is going round again.
+
 **It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin** (2026-12-25), three cells:
 
 - **It Has Got the Name All the Way Through**: It starts as a lump as fat as a cottage, with the letters in it as big as you are. Then they pull it, and lean back, and pull it, until it has gone nearly three times round the world and you can put it in your pocket. It says the same thing all the way.

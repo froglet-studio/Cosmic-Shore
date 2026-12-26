@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Been Seen off Iceland**: Get in line behind a duck and go where it is going. It goes past the ship, past the box, and up to the ice, where some of them have stopped to look.
+2. **Pull Number Nineteen**: Go through the hut over the tops of the levers, pick a wire and follow it from post to post, and duck under the arm at the other end.
+3. **It Was Eleven Yards Out**: Go in through one of the triangles and out through another, along the lines from tower to tower, and find the hill with two flags on it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin". Never run in Unity. Toy Box, Cell Selector.
