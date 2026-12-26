@@ -10,7 +10,7 @@ import world as W
 
 KEY = "theygoahead"
 SEED = 2688
-NAME = "Half of Them Go Ahead and Half of Them Follow and He Has Never Looked"
+NAME = "Half Go Ahead, Half Go Behind, and He Never Looks"
 DESCRIPTION = "The largest planet has company. A sixth of the way round in front of it is a crowd of thousands of stones, and a sixth of the way round behind it is another, and they keep that distance and have done since there were planets. Those are the two places where the pull of the star and the pull of the planet come out even, so whatever drifts in there stays, going slowly round and round nothing. The ones in front are called after the Greeks and the ones behind after the Trojans, with one spy in each camp. Somebody has sent one of the camps a horse."
 ORIGIN = {
     "maker": "two pulls that come out even",

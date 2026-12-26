@@ -10,7 +10,7 @@ import world as W
 
 KEY = "akinkinit"
 SEED = 2689
-NAME = "It Has Got a Kink in It and That Is Why It Is Raining on You"
+NAME = "It Has Got a Kink in It, So It Is Raining on You"
 DESCRIPTION = "Ten miles up a river of wind goes round the top of the world, faster than a train and thinner than a county is wide. On a good day it runs nearly straight and keeps the cold in. Today it has five great bends in it. Where it swings down the cold comes down inside it, and where it swings up the warm goes up, and on the edge of each bend a storm is winding itself round. One aeroplane is riding along in it and will be an hour early. One is coming the other way."
 ORIGIN = {
     "maker": "the cold and the warm, leaning on each other",
