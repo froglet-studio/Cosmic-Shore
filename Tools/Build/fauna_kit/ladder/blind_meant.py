@@ -195,6 +195,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "yi": ("Yi qi, the bat-winged dinosaur", ["yi", "yi qi", "scansoriopterygid", "ambopteryx", "bat-winged dinosaur", "epidexipteryx"], ["feathered dinosaur", "microraptor", "archaeopteryx", "pterosaur"]),
  "babirusa": ("a babirusa", ["babirusa", "babyrousa", "deer-pig", "deer pig"], ["boar", "pig", "warthog", "hog"]),
  "spinosaurus": ("Spinosaurus", ["spinosaurus", "spinosaurid", "ichthyovenator"], ["dimetrodon", "sail-backed", "suchomimus"]),
+ "notonecta": ("a backswimmer", ["backswimmer", "back swimmer", "notonecta", "water boatman", "boatman", "corixid"], ["diving beetle", "water bug", "water beetle"]),
+ "casuarius": ("a cassowary", ["cassowary"], ["emu", "ostrich", "ratite", "guineafowl"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
