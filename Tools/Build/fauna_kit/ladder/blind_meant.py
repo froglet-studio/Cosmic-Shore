@@ -414,6 +414,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "automeris": ("an io moth", ["io moth", "automeris", "emperor moth", "polyphemus", "silk moth"], ["moth", "butterfly", "peacock"]),
  "histriophoca": ("a ribbon seal", ["ribbon seal", "histriophoca", "seal"], ["sea lion", "walrus", "penguin"]),
  "saturnia": ("an emperor moth", ["emperor moth", "saturnia", "polyphemus", "silk moth", "saturniid", "cecropia", "peacock moth"], ["moth", "butterfly", "io moth"]),
+ "eresus": ("a ladybird spider", ["ladybird spider", "ladybug spider", "eresus", "velvet spider"], ["spider", "tick", "mite", "orb weaver"]),
+ "eurytides": ("a zebra swallowtail", ["zebra swallowtail", "swallowtail", "swordtail", "eurytides", "scarce swallowtail"], ["butterfly", "moth"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
