@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way** (2026-12-25), three cells:
+
+- **They Set Off Together**: Two roads start side by side and follow exactly the same rule, the one that shows why weather cannot be foretold. They keep together for a while, then part for good, winding round two great wings.
+- **You Can Go Upstairs by Boat**: A canal climbs twice round the core by a staircase of twenty-two locks, with painted boats in the steps and people pushing the gates. One person has left both gates open.
+- **That Was Ours, Going the Other Way**: Four glass pipes loop round the core, carrying letters in brass cans both ways, past nine clerks who are all waiting for the same one. One can has a sandwich in it.
+
 **It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before** (2026-12-25), three cells:
 
 - **It Has No Inside and We Are In It**: A Klein bottle as big as the room. Its neck comes out at the top, bends over, goes in through its own wall, runs down past the core and opens as the hole in the bottom, so it has only one side.

@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Set Off Together**: Follow one road from the butterfly at the start, and see where the other one leaves you.
+2. **You Can Go Upstairs by Boat**: Fly up the canal over the gates, and look for the step where the water is getting out.
+3. **That Was Ours, Going the Other Way**: Fly along inside a pipe with the cans, all the way round, and look for the sandwich.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before". Never run in Unity. Toy Box, Cell Selector.
