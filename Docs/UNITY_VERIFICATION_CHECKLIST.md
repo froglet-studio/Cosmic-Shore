@@ -39611,6 +39611,29 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Fifteen forests, It Is Not for You to One More and Then I Will Have My Lunch (2026-12-26, `claude/forest-cells-113`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wildbridge,daphne,nextgoal,heronry,kitetree,logdrive,foghill,bremenband,longnosewood,hesperides,birnam,tortoisewood,leopardtree,cellowood,onemanwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is Not for You: up the fast lane, under the bridge, round the light, and then come over the top with the others.
+- [ ] He Only Wanted a Word: in past him, up the side of her from the roots, along under her arms, and out through her fingers.
+- [ ] Next Goal Wins: in from the jumpers, round the dog, once round the ball, and hit it, low, between them.
+- [ ] Everybody Has Brought a Stick: in with your stick, up the trunk, round behind the light, and stop at every nest until somebody takes it.
+- [ ] It Is Never Coming Down: up past the boot, in under the leaves, once round the light, and out by the tail of the blue one.
+- [ ] The Whole Wood Is Going to Town: in with the current, up on one log and down off the next, once round the light, and under the pole.
+- [ ] He Is Fishing for a Cloud: in with the fog, through the net, you will not feel it, once round the light, and down the gutter to the wood.
+- [ ] They Never Did Get to Bremen: in over the top of the cockerel, once round the light, in at the window, and out of the back with the rest of them.
+- [ ] I Was at School: in past his ear, out along the top of it, mind the nest, right round the light, and sit on the very end.
+- [ ] He Has Counted Them Twice: in over his back, he knows that you are there, up through the leaves, once round the light, and count them.
+- [ ] Do Not Look Now but the Wood Is Nearer: in low with the wood, keep in step, once round the light, and stop dead whenever he turns round.
+- [ ] He Only Sat Down for a Minute: in down the road, over the top of the tortoise, up through the wood, once round the light, and go past the hare very quietly.
+- [ ] He Has Put His Supper on the Top Shelf: in under his feet, mind the tail, up through the flat bit at the top, once round the light, and go along the bough on tiptoe.
+- [ ] There Is Somebody in the Hedge Who Knows the Tune: in along the wire, under her elbow, up to the bough where he is, once round the light, and then be quiet.
+- [ ] One More and Then I Will Have My Lunch: in with the boat, along the new ones, up over the old ones, once round the light, and out behind the elephants.
+
 ## 🔴 Sixteen forests, I Am Only Telling You What He Said to On. Off. On. (2026-12-26, `claude/forest-cells-112`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{worldtree,watertree,tuletree,batroost,monarchwood,bottletree,iceapple,treeparade,coinlog,treesit,ringplanting,upsidemaples,tallhedge,pitchtree,poleclimb,fireflytrees}.py`.
