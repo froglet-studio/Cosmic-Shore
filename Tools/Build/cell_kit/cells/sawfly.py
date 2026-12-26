@@ -150,7 +150,7 @@ SHOTS = {
 FLORA = [
     {"species": "Birch", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

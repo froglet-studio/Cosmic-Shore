@@ -219,7 +219,7 @@ FLORA = [
     {"species": "Anemone", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.6},
     {"species": "TubeWorm", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

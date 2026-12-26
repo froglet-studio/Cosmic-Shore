@@ -4,6 +4,7 @@ The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Pyth
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
     python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -910,6 +911,18 @@ def main(argv):
                 with open(path, "rb") as fh:
                     hidden = covered(world.decode(fh.read()))
                 print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+        return 0
+    if argv == ["twins"]:
+        import cell
+        same_look = collections.defaultdict(list)
+        for m in cell.cells(()):
+            parts = getattr(m, "PARTS", None) or {}
+            if parts.get("membrane"):  # a cell with no wall of its own is a room, and hides all three
+                same_look[tuple(parts.get(k, "shared") for k in ("nucleus", "membrane", "sky"))].append(m.KEY)
+        twins = sorted((look_, keys) for look_, keys in same_look.items() if len(keys) > 1)
+        for look_, keys in twins:
+            print(f"  {' / '.join(look_):<40}{' '.join(keys)}")
+        print(f"{sum(len(keys) - 1 for _, keys in twins)} cells wear what another cell wears")
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()

@@ -190,7 +190,7 @@ PARTS = {"nucleus": "Kusudama", "membrane": "Dominoes", "cytoplasm": ("Endgame",
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.45},
     {"species": "RockJasmine", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.7},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Coral", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 1.1},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

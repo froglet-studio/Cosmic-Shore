@@ -184,7 +184,7 @@ SHOTS = {
 PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Dust", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
-    {"species": "Diatom", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "FrostFlower", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Edelweiss", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.9},
 ]

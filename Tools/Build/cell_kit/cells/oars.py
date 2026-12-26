@@ -222,7 +222,7 @@ PARTS = {"nucleus": "Splash", "membrane": "Drizzle", "cytoplasm": ("Pond", "laye
 FLORA = [
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Mass", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
-    {"species": "Quill", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Quill", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.6},
     {"species": "Navicula", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
