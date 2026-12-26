@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has No Mouth and It Has Never Seen the Sun Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has No Mouth and It Has Never Seen the Sun
+  Description: Two miles down there is a crack, and out of it comes water hot enough to melt lead, black as soot, building itself chimneys as it cools. Round the chimneys there are white tubes as tall as a door, with a red plume out of the top of each. There is no mouth on it anywhere, and no stomach. The red plume picks up the smell of bad eggs, and inside there is a town of very small lodgers who can make a dinner out of that. The rest of us are all living on the sun, one way or another. These have not heard of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5538e2c4f87ab26e1265aa882fb78e5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7ee66d77e65e85f97e307bbbaf5be5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 25484200
+    RestlessExitVolume: 25481000
+    FrenzyEnterVolume: 25531600
+    FrenzyExitVolume: 25522000
