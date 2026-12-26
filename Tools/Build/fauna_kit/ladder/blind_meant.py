@@ -442,6 +442,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "mellivora": ("a honey badger", ["honey badger", "ratel", "mellivora"], ["badger", "skunk", "wolverine", "zorilla"]),
  "alectoris": ("a chukar partridge", ["chukar", "partridge", "alectoris"], ["quail", "grouse", "francolin", "plover"]),
  "genetta": ("a genet", ["genet", "genetta"], ["civet", "ringtail", "ocelot", "cat", "linsang"]),
+ "loxia": ("a crossbill", ["crossbill", "loxia"], ["finch", "parrot", "grosbeak"]),
+ "synchiropus": ("a mandarinfish", ["mandarinfish", "mandarin fish", "mandarin dragonet", "dragonet", "synchiropus"], ["goby", "blenny", "lionfish", "mudskipper"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

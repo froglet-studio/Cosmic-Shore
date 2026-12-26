@@ -2412,6 +2412,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 268. **Charadrius, Taeniopygia**: ride each in all four elements. Two of two fresh judges named each at the first guess (killdeer, sure 3 and 3; zebra finch, sure 1 and 1, at its second drawing).
 269. **Mellivora**: ride each in all four elements. Two of two fresh judges named it at the first guess (honey badger, sure 2 and 2). Weak spot: the ear and the muzzle are small.
 270. **Alectoris, Genetta**: ride each in all four elements. Two of two fresh judges named each at the first guess (chukar partridge, sure 3 and 2; common genet, sure 2 and 2). Weak spot: the genet's spots read as ticks.
+271. **Loxia, Synchiropus**: ride each in all four elements. Two of two fresh judges named each at the first guess (red crossbill, sure 3 and 3; mandarinfish, sure 2 and 2). Weak spots: both tails are pinched thin at the heart, and the crossbill's eye sits on a stalk.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
