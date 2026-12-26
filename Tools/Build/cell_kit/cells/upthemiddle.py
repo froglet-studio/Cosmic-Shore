@@ -105,7 +105,7 @@ SHOTS = {
     "side": eye([-1110, 260, -260], [0, 0, 0], 102),
     "simmering": eye([860, -560, -420], [120, -90, 60], 102),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Cone", "membrane": "Beads", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

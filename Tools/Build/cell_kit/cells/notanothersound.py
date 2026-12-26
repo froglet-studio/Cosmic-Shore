@@ -124,7 +124,7 @@ SHOTS = {
     "pipe": eye([870, -330, -640], [180, -60, 0], 104),
     "from the bowl": eye([330, -960, -470], [-40, -60, 0], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Beads", "cytoplasm": ("Grain", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

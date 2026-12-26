@@ -134,7 +134,7 @@ SHOTS = {
     "side": eye([-690, 330, -840], [0, 60, -200], 104),
     "tail": eye([330, -930, -560], [0, -560, 60], 98),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

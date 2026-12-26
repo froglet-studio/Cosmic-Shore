@@ -193,7 +193,7 @@ SHOTS = {
     "derek": eye([420, 60, -1040], [650, -240, -640], 84),
     "above": eye([-320, 1010, -400], [40, 0, 60], 104),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Spore", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Turbine", "membrane": "Circuit", "cytoplasm": ("Spark", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

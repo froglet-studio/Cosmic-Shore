@@ -133,7 +133,7 @@ SHOTS = {
     "under": eye([420, -920, -520], [0, -260, 40], 100),
     "above": eye([360, 1040, -420], [0, 330, 0], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Beads", "cytoplasm": ("Drop", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Coccolith", "element": "Space", "count": 4, "cap": 5, "sites": W.WATER, "scale": 0.7},
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

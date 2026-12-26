@@ -149,7 +149,7 @@ SHOTS = {
     "river": eye([330, 60, -1160], [0, 40, 0], 108),
     "bottom": eye([-420, -880, -560], [0, -100, 0], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Dinobryon", "element": "Charge", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.7},
     {"species": "Asterionella", "element": "Space", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.7},
