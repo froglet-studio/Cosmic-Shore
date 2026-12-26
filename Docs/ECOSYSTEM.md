@@ -15238,6 +15238,14 @@ And three about having a great deal of one thing, whether that is neck, skin or 
 
 They ask for a creature whose head and body are in two different places, for one with no engine that spreads itself out and falls a long way sideways, and for a wall that a creature can put up and take down.
 
+And three about not being worried, whether or not one should be:
+
+- **Nobody Had Ever Bothered It**: a dodo, open on one side, with the core in its stomach and a great hooked bill.
+- **Just a Twig, Thank You**: a stick insect standing over the core on six thin legs among the bramble that it eats.
+- **Nobody Look at the Stoat**: a stoat dancing over the core, its white front winding round it, and three rabbits who have stopped to watch.
+
+They ask for a creature with no fear in it, which walks up to a pilot to see what it is, for one that is taken for a plant until nobody is near, and for a hunter that is watched on purpose while it comes a little closer.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
