@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whoever Had B Has Not Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whoever Had B Has Not Put It Back
+  Description: It is every tree there is. There is one of each. They are in little drawers, and every drawer has got a brass handle, and every drawer has got a label in very small brown writing, and it is kept nice and dry and it is kept nice and cold, so that nobody gets any ideas. And there is a lady, and she goes round with a cloth. And if there is ever a flood, or a fire, or somebody very silly with a saw, they will come here, and she will say, which one. And somebody has left some of them open. It was only for a minute. It was only to have a look. And O has gone right up. And W has got a bird in it. And there are two in the same drawer down there, look, that were never supposed to meet. And she has got her hands on her hips. Fly in by the empty one, round the light, up along the rows, and out over the top. And shut it. Shut it properly. Until it clicks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1df32b9bf55414101db7831fef5b5c09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9bfc667b673855c45eccab070fd1e50b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 69503200
+    RestlessExitVolume: 69500000
+    FrenzyEnterVolume: 69549600
+    FrenzyExitVolume: 69540000

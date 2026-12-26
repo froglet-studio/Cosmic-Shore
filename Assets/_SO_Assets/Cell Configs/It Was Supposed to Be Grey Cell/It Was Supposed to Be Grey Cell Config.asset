@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Supposed to Be Grey Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Supposed to Be Grey
+  Description: You need a good deal of paint to do a submarine. They had half enough red, and they had half enough white. So they put them both in the bath, and stirred it with an oar, and thought that it would probably dry darker. It has not dried darker. She is hiding in a cave under a cliff until it gets dark or somebody finds some grey. She is a hundred paces long. She has got washing out from one end of her to the other, because it was a nice morning, and there are sixty pairs of socks. There is a hen on the periscope. The cook is fishing off the back. The core is the big mine that she came in here to get away from. It followed her in. It has been bobbing about in the doorway with its horns out ever since, and nobody has liked to say anything to it. The boy did its horns with what was left in the bath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2baa68a2a9426f9c11cd9a8c2749a2f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25a6cf84d0ccbb10d91e2e379ea4ab4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 251085200
+    RestlessExitVolume: 251082000
+    FrenzyEnterVolume: 251144600
+    FrenzyExitVolume: 251135000
