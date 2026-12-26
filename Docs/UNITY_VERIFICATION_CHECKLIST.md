@@ -2263,6 +2263,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 119. **Notonecta**: ride each in all four elements. Do the two oars pull and glide without their hairs crossing the short legs or the body, and do the hairs stay on the oar at full stretch?
 120. **Casuarius**: ride each in all four elements. Does the haystack of quills swing after the stride without crossing the legs, and does the helmet sit still on the head?
 121. **Gerris**: ride each in all four elements. Do the four rings stay round and stay at the ends of the legs as it skates, and does it look right with no water under it?
+122. **Remipes, Chlamydoselachus**: ride each in all four elements. Does the wave run up the remipede's oars from tail to head without the oars tangling? Do the shark's back fins stay whole as it winds?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
