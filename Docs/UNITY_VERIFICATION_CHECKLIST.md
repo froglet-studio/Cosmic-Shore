@@ -2809,6 +2809,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Standing in a crowd: GooseBarnacle, SeaSquirt, Banyan (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GooseBarnacle**: do the feathers come out of the open side of the beak and not through its plates?
+2. **SeaSquirt**: do the urns read as closed and round, with both mouths open?
+3. **Banyan**: can a vessel fly between the pillars and under the roof? Do the pillars reach the ground, except the ones still on their way?
+
 ## 🔴 The orchard: StarFruit, Durian, Rambutan, Carrot (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
