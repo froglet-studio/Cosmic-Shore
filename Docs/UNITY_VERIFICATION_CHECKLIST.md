@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is a Vegetarian, It Does Its Thinking With the Outside and He Would Like You to See His Feet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Vegetarian**: go in between any two claws, round the core, and up the neck. Is there room between the claws?
+2. **It Does Its Thinking With the Outside**: get out of its way, and go round behind the knobs and along its back. Does the core read as the top of its head?
+3. **He Would Like You to See His Feet**: go in under the foot that is up, round the core, and out beneath a wing. Does it read as a foot?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Everybody Else That Is Upside Down, It Likes to Keep the Road Clear and They Were Meant to Go Down (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15494,6 +15494,14 @@ And three that do a thing their own way round:
 
 They ask for a creature that is a boat, keel up, and takes the top of the water for the ground, for one with roads of its own that it keeps clear, and for one whose teeth grow up through its nose and round again.
 
+And three with one part far too big:
+
+- **It Is a Vegetarian**: a therizinosaur with three great claws on each side of the core, reaching past it for a branch of ginkgo.
+- **It Does Its Thinking With the Outside**: a pachycephalosaur running at you with its head down, and the core for the thick round bone on top.
+- **He Would Like You to See His Feet**: a blue-footed booby standing on the core, which is the present, and holding up one foot.
+
+They ask for a creature with terrible claws that uses them for leaves, for one that settles things with the outside of its head, and for one that is judged by its feet and holds them up.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

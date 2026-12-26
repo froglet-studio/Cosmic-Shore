@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Vegetarian Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Vegetarian
+  Description: When they dug up the claws, and only the claws, they were very worried. Each is as long as a person, and curved, and there are six. They drew it in the dark, with its mouth open. Then they found some more of it. It had a small head, and a large stomach, and little teeth for leaves, and the claws were for pulling the branch down. It is reaching for some now. It has not noticed that the core is in the way. Go in between any two claws, round the core, out under its arm, and up the neck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea3fac7befc7e2cb7af5dec3d1b7b946, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91a1af41f200e7bcddf9c534e0df2bc2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 51218200
+    RestlessExitVolume: 51215000
+    FrenzyEnterVolume: 51269600
+    FrenzyExitVolume: 51260000
