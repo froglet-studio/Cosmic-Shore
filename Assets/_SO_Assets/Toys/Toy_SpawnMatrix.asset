@@ -3966,6 +3966,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 51614df4d96847dacc9acbbbf8ffb7af, type: 2}
     - {fileID: 11400000, guid: c5ef4c6e3dfa32f0d425a443e2bccff8, type: 2}
     - {fileID: 11400000, guid: 977fcb02fe37ca7d77f6a845162d6d4c, type: 2}
+  - Name: Mellivora
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8093f62bcb6e5bf58353e3714d3387c1, type: 2}
+    - {fileID: 11400000, guid: eed9d3e82dcd9b134bfd0f9b145eb2fc, type: 2}
+    - {fileID: 11400000, guid: a7f7bdf0a26f366f38afa3fd4930a40d, type: 2}
+    - {fileID: 11400000, guid: 3e67fcca6ed72b317d1b5afc7d91e403, type: 2}
+  - Name: Alectoris
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7a0c888e6f84b5668d893e2562fb5db4, type: 2}
+    - {fileID: 11400000, guid: 33d9853e600985b101aaea966c1bb566, type: 2}
+    - {fileID: 11400000, guid: 3e4d16b9253941414cecfbf1e1671cef, type: 2}
+    - {fileID: 11400000, guid: 11d3e8468f6ecebc0632b652bc0b4976, type: 2}
+  - Name: Genetta
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7ea994de960d85bbc038eba1d73a6b52, type: 2}
+    - {fileID: 11400000, guid: 87867d06ad9f734bc07aeacf71c49e32, type: 2}
+    - {fileID: 11400000, guid: 16f80be93e390dbf961ee307eb4142c3, type: 2}
+    - {fileID: 11400000, guid: f39dde61e0678f3c5fb3529f42a6b7eb, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -6376,6 +6394,12 @@ MonoBehaviour:
     Description: "two killdeer side on, tail to tail: two solid black bands across a white breast, a round head, a straight beak and long thin legs"
   - Species: Taeniopygia
     Description: "two zebra finches side on, tail to tail: a short fat solid beak, a solid round cheek, a breast band and a tail in broad solid bars"
+  - Species: Mellivora
+    Description: "two honey badgers side on, rump to rump: one solid pale cloak from brow to tail with a straight hem, the half below it open, short legs and very long front claws"
+  - Species: Alectoris
+    Description: "two chukar partridges side on, tail to tail: one solid band from the beak through the eye and round the throat, and a row of bold solid bars down the flank"
+  - Species: Genetta
+    Description: "two genets side on, rump to rump: rows of spots along the side and a very long tail in solid rings carried up over the back"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

@@ -2410,6 +2410,8 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 266. **Cyanocitta**: ride each in all four elements. Two of two fresh judges named it at the first guess (blue jay, sure 2 and 2). Weak spot: the lines of the face tangle.
 267. **Troglodytes, Melopsittacus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Eurasian wren, sure 2 and 1; budgerigar, sure 2 and 2, at its second drawing). The wren's eye was moved off its stripe after the judging; that version was filmed, not judged again. Weak spot: the budgerigar's solid beak can read as a crest.
 268. **Charadrius, Taeniopygia**: ride each in all four elements. Two of two fresh judges named each at the first guess (killdeer, sure 3 and 3; zebra finch, sure 1 and 1, at its second drawing).
+269. **Mellivora**: ride each in all four elements. Two of two fresh judges named it at the first guess (honey badger, sure 2 and 2). Weak spot: the ear and the muzzle are small.
+270. **Alectoris, Genetta**: ride each in all four elements. Two of two fresh judges named each at the first guess (chukar partridge, sure 3 and 2; common genet, sure 2 and 2). Weak spot: the genet's spots read as ticks.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
