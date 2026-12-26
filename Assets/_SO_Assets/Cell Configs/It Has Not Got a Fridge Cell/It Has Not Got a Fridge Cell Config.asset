@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Got a Fridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Got a Fridge
+  Description: It is a songbird, and sings quite well. It has the bill for the other sort of work and not the feet, so it cannot hold a thing down to carve it. It takes it to a thorn bush. There are beetles up already, and a grasshopper from Tuesday, all hung in rows. It has found somewhere to put the core and is looking about for who might have seen. Fly round inside the thorns, past the beetles, and up behind its mask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 937db14f6f25d610da2176cde263e78f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 021feb8bd22cfb8bcfcc88f8d323cb7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 21350200
+    RestlessExitVolume: 21347000
+    FrenzyEnterVolume: 21401600
+    FrenzyExitVolume: 21392000

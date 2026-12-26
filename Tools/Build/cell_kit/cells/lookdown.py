@@ -219,7 +219,7 @@ SHOTS = {
     "up": look(yard(0)[0] - yard(0)[1] * 190 + yard(0)[2] * 84 + yard(0)[3] * 60, yard(0)[0] + yard(0)[1] * 60 - yard(0)[2] * 10, 110, yard(0)[2]),
     "under": look(eye(2.0, 575, -60), eye(3.0, 590, 90), 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Samara", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Samara", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rest Is Exaggeration Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rest Is Exaggeration
+  Description: There were such things as unicorns, and this is one. It ate grass. It weighed as much as an elephant, it had a hump, and it needed a haircut, and right in the middle of its forehead was a horn as long as a man. People saw it, and told other people, who told other people, and somewhere along the way it lost a good deal of weight. Go in under the hair, past the core, over the nose, and up the horn to the very end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db7434d97aad0a19f58d41d2e2915ec7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c041423eb1f2ec1ac5c7cf33d108513, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 48085200
+    RestlessExitVolume: 48082000
+    FrenzyEnterVolume: 48134600
+    FrenzyExitVolume: 48125000

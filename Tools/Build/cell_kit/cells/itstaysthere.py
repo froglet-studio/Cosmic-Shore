@@ -244,7 +244,7 @@ SHOTS = {
     "queue": look(ways(0.35 - 0.75, 190, 210), ways(0.30, 150, 60), 100, ways(0)),
     "bridge": look(ways(0.35 + 1.2, -60, 170), ways(0.35 + 0.6, 0, 120), 102, ways(1.2)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

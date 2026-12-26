@@ -2947,6 +2947,672 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Come Out Again Later, Please Do Not Pop It and There Is a Nose at the Door (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Come Out Again Later**: come in under the front teeth, round the core, and out over the nose. Do the cheeks read as cheeks?
+2. **Please Do Not Pop It**: go in between two seams of the balloon, round the core and out again. Are the gaps wide enough?
+3. **There Is a Nose at the Door**: come up past the core to his chin, then round a paw and out over the top of the ice. Can you see his whole face from below?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Eaten Something Round, She Will Not Be Going Out Again and Nobody Has Caught Him Yet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Eaten Something Round**: go in where the scales have parted, round the core inside the snake, and out along the thin part to the head. Can you get in and out?
+2. **She Will Not Be Going Out Again**: come in along an arm, round behind the core between the strings of eggs, and up past an eye. Is there room between the strings?
+3. **Nobody Has Caught Him Yet**: go in at the parting under his chin and round the core inside the wool. Does it read as a sheep from the outside?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Doing It for No Reason, Go Under, It Will Not Notice and He Is Only Saying Good Morning (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Doing It for No Reason**: go through the three rings one after another, with the core in the second. Is there room between the core and its ring?
+2. **Go Under, It Will Not Notice**: go in between two legs, round the core underneath and out between two more. Can you find the crab at the top?
+3. **He Is Only Saying Good Morning**: come up through the beard to the core and in under his chin. Does the face read as shouting?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 There Is Somebody in My Place, She Is Standing Right Next to Him and It Has Never Once Had a Drink (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Is Somebody in My Place**: come along the front of the row, round behind the core and out over the top. Do they read as birds sitting in a row?
+2. **She Is Standing Right Next to Him**: come in under the bill, up past the core and in and out of the three danglers. Is there room between them?
+3. **It Has Never Once Had a Drink**: go up the back, along the neck over the core and off the end of the nose. Does it read as an animal standing up?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Will Use Them, Somebody Has Been Twisting It and All of Them Have One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Will Use Them**: come in between the two anemones, past the core and over the crab. Do they read as anemones, held in claws?
+2. **Somebody Has Been Twisting It**: go up round one horn to the point, across, and down round the other. Can you follow the twist?
+3. **All of Them Have One**: come up between the two halves of the moustache, past the core and over the nose. Can you find the face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Sorry About Your Window, It Was Bigger Than the Door and It Is Being a Snake at the Moment (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Sorry About Your Window**: come in between the fans, past the core, over the head and out under a wing case. Do the fans read as part of the face?
+2. **It Was Bigger Than the Door**: come in between the claws, past the core and along the back to the spike. Is there room between the claws and the core?
+3. **It Is Being a Snake at the Moment**: go along one arm to the end, round the core, and back down the other. Can you find the eyes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Only Opening a Letter, It Has Never Been Dusted and Some of Them Go Left (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Opening a Letter**: come down a wing, along the bill to the point, and follow the cut past the core. Can you pass through the water without trouble?
+2. **It Has Never Been Dusted**: go in at the slit between the teeth, round the core and out over the flaps. Is the slit wide enough?
+3. **Some of Them Go Left**: come up through the strings, into the float, past the core and out along the sail. Can you find a way into the float?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nobody Knew Where It Went, It Must Not Let Go and He Has Brought His Own Crane (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Knew Where It Went**: start at the core with the smallest teeth and follow the spiral out. Can you follow it to the end?
+2. **It Must Not Let Go**: come up past the shell, along the foot, and in among the bubbles. Is there room between them?
+3. **He Has Brought His Own Crane**: go up the neck, over the hinge, along to the head and down into the roll. Is the way into the roll clear?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Rest Is Exaggeration, You Will Not Feel a Thing and They All Do It at Once (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Rest Is Exaggeration**: go in under the hair, past the core, over the nose and up the horn. Does it read as one animal from the way in?
+2. **You Will Not Feel a Thing**: go in between two jaws, round the core and down the throat. Is there room at the narrow end to turn round?
+3. **They All Do It at Once**: go round the leaf, in and out of the tails, then through the hole past the core. Is the hole wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Eyes Are Made of Stone, It Walks on Its Fingers and It Has Tied Itself Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Eyes Are Made of Stone**: go in where it has not quite closed, round under the plates, and out along the skirt. Can you tell the plates apart?
+2. **It Walks on Its Fingers**: come up between the fingers, past the core, and along a wing. Is there room between the fingers?
+3. **It Has Tied Itself Down**: fly down between the ropes and up into the shells. Are the ropes easy to see coming?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Been Lived in Twice, The Small One Is a Melon and You Made It Jump (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Lived in Twice**: fly in at the mouth of the shell and once round the core. Is there room between the core and the roof?
+2. **The Small One Is a Melon**: pass the calf's face, go along its stripes, then up between the mother's legs. Do you see that they belong together?
+3. **You Made It Jump**: follow the worm round to its mouth, then the tree over the core. Can you see out between the branches?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Somebody Has Hold of the Other End, The Sand Moved and The Feet Are the Right Size (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Hold of the Other End**: start at the robin and follow the worm round the core to its hole. Can you follow it without losing it?
+2. **The Sand Moved**: come up out of the hole, along the rings, and down between the jaws past the core. Is there room inside the jaws?
+3. **The Feet Are the Right Size**: go under one foot, past the core, along the belly and up to the ears. Do the feet look large from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Does Not Keep the Rain Off, People Keep Saying Hummingbird and It Can Wash Its Own Ears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Does Not Keep the Rain Off**: fly under the umbrella, down the tie, round the core and up the back. Can you see it is a bird from the way in?
+2. **People Keep Saying Hummingbird**: follow the tongue from the moth's face to the core, go out between two petals and come back through the wings. Do the wings read as beating?
+3. **It Can Wash Its Own Ears**: go in between the striped legs, round the core and up over the shoulder to the ear. Is there room between the legs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Not Hit Anything Yet, There Is a Smell of Cow and It Has One More Than You Do (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Hit Anything Yet**: come in under the chin and follow the bends round the core to the tail. Is it one line you can follow?
+2. **There Is a Smell of Cow**: go in under a wing, past the core, up the neck and through the crest. Can you find the chick?
+3. **It Has One More Than You Do**: land on the nose, go up between the eyes, round the core and down along the spines. Does it read as a face from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 He Is Only Moving It, It Never Got Round to Teeth and It Only Knows One Note (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Is Only Moving It**: come in between the horns, over the shoulders and down the back. Does it read as a beetle holding the core?
+2. **It Never Got Round to Teeth**: fly in between the blades, round the core inside the mask, and out by the tail. Is there room inside?
+3. **It Only Knows One Note**: fly in through the hoops, round the core, up the neck and along the crest. Can you see the head from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 This Face Is for Visitors, Mind the Rug and Nobody Told Its Feathers (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **This Face Is for Visitors**: go in through the face, past the core, down the back, and up between the whips. Does it read as a face from the front?
+2. **Mind the Rug**: go in under the fringe and round the core. Is there room under the rug?
+3. **Nobody Told Its Feathers**: come in low, up under one wing, between chest and core, and out over the other. Is there room behind the core?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Will Hear About It Shortly, It Does Not Look Like This at Home and They Are Only Comparing (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Will Hear About It Shortly**: fly up the tail, along the back, down the neck, and home between the legs. Does it read as one animal all the way?
+2. **It Does Not Look Like This at Home**: go in at the corner of the mouth, behind the core, and out over the top. Is there room behind the core?
+3. **They Are Only Comparing**: go between the two lips, round the core, and down one throat. Do they read as two open mouths?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is a Vegetarian, It Does Its Thinking With the Outside and He Would Like You to See His Feet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Vegetarian**: go in between any two claws, round the core, and up the neck. Is there room between the claws?
+2. **It Does Its Thinking With the Outside**: get out of its way, and go round behind the knobs and along its back. Does the core read as the top of its head?
+3. **He Would Like You to See His Feet**: go in under the foot that is up, round the core, and out beneath a wing. Does it read as a foot?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Everybody Else That Is Upside Down, It Likes to Keep the Road Clear and They Were Meant to Go Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Everybody Else That Is Upside Down**: come along under an oar, up between its hands and the core, and out through the rings. Does it read as rowing on its back?
+2. **It Likes to Keep the Road Clear**: fly down the road and under the chin. Is the road clear all the way round the core?
+3. **They Were Meant to Go Down**: go in over the snout, between the tusks, and round behind the core. Can you find the eyes from the front?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Thinks It Is Hidden, Some of the Leaves Are Smiling and This Is Just How It Walks (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Thinks It Is Hidden**: go in under the edge at the front, round the core between the legs, and out through a hole in the leaf. Is there room all the way?
+2. **Some of the Leaves Are Smiling**: go in over the lip, past the core, and out at the neck. Does it read as one wide smile from far off?
+3. **This Is Just How It Walks**: go under it between its feet and follow the marks. Does it read as jumping, and not as standing?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Used to Have a Brain, That Is Not the Way It Is Going and It Was Called That First (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Used to Have a Brain**: go in at the big spout, past the core through the slits, and out at the other. Is there room all the way?
+2. **That Is Not the Way It Is Going**: fly under the loop and along the marks. Do the marks read as a trail?
+3. **It Was Called That First**: follow the rings of the tail down and round, and come up at the face. Does it read as a red panda?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Not Got a Fridge, It Is Mostly Feet and She Can Hear It Through the Wood (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Got a Fridge**: fly round between the thorns and the core. Do the beetles read as hung up, and the bird as masked?
+2. **It Is Mostly Feet**: go in under a foot and round behind. Does it read as a frog from in front and from behind?
+3. **She Can Hear It Through the Wood**: fly along inside the log, past the core and out of the end. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Born With One in Its Mouth, He Built It Himself and Nothing Has Tried It Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Born With One in Its Mouth**: fly along the bill and between the two halves of the spoon. Is there room beside the core?
+2. **He Built It Himself**: go in at the front door and out at the back. Can you get past the core inside the nest?
+3. **Nothing Has Tried It Twice**: fly along the back, up the tail and out past the club. Does it read as one animal?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Cut It in Half If You Like, It Does Not Go Out to Eat and Four Wings Seemed Like a Good Idea (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Cut It in Half If You Like**: fly out along one head and in along the next. Do the crossed eyes read as faces?
+2. **It Does Not Go Out to Eat**: go round between the stilts and up past its hands. Is there room under the fish?
+3. **Four Wings Seemed Like a Good Idea**: do the arms and the legs read as four wings, and can you fly up between the legs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Waited Years for This Puddle, It Has Got Itself in a Knot About It and It Has Been Up and Down the Row Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Waited Years for This Puddle**: go in at the back and out under the eyes. Is there room between the legs and the core?
+2. **It Has Got Itself in a Knot About It**: follow the body from tail to head. Can you keep to it where it goes over and under?
+3. **It Has Been Up and Down the Row Twice**: do the two birds read as passing the core, and can you fly between a bill and the core?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Two Summers, Not Before the Bluebells and It Has Got Legs Now (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Two Summers**: follow the terns from the bottom ice to the top. Is the line easy to keep, and do the birds read?
+2. **Not Before the Bluebells**: does it read as a dormouse asleep, and is there room to fly between the tail and the belly?
+3. **It Has Got Legs Now**: go round from the jelly. Does each step read as the next one?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Does Not Bite and It Does Not Sting, She Thinks It Is Dinner and There Are Quite a Few of Them (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Does Not Bite and It Does Not Sting**: fly up between the arms. Are the thorns fair to pass, and does the body at the bottom read?
+2. **She Thinks It Is Dinner**: does the core read as a jellyfish, and can you fly down through the strings?
+3. **There Are Quite a Few of Them**: go in between two legs of the basket and out by the tail. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 She Throws It, It Is Not a Branch After Nine and It Will Be Along in a Minute (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Throws It**: fly in over the edge of the net and out between two of her feet. Are the meshes and the way out easy to tell apart?
+2. **It Is Not a Branch After Nine**: does it read as a bird with its mouth open, and is there room to fly round behind the core?
+3. **It Will Be Along in a Minute**: does the glue read as glue, and can you get through the tangle?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Always Comes Back to the Same Place, It Has Not Been Down Since Tuesday and It Can Fly, It Cannot Be Bothered (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Always Comes Back to the Same Place**: does it read as a limpet from below, and is there room to fly between the foot and the roof?
+2. **It Has Not Been Down Since Tuesday**: follow one wing from shoulder to tip and jump to the other. Do the bird and the chick read?
+3. **It Can Fly, It Cannot Be Bothered**: do the legs read as one pair running, or as a tangle?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Please Do Not Upset It, It Is All One Piece and She Never Had a Lesson (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Please Do Not Upset It**: does it read as a lizard squirting from its eyes, and is there room to fly between a jet and the core?
+2. **It Is All One Piece**: fly in at the gap and follow the caterpillar round inside. Is there room between it and the silk?
+3. **She Never Had a Lesson**: fly in at the hole in the side of the jug and out of the neck. Is the neck wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Already Seen You, Everybody Is Behind Her and It Has Put Some By (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Already Seen You**: does the core read as an eye from the front, and can you get in through the ring of plates and round behind it?
+2. **Everybody Is Behind Her**: fly along the line against the traffic. Can you find the one in front?
+3. **It Has Put Some By**: fly in at the front of the stack and out of the top. Does it read as hay?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 They Are All the Same One, It Grows Its Own on Its Arms and There Is Always One Who Brings a Fork (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Are All the Same One**: fly along the chain from the small end to the big end, then in at the front of a barrel and out of the back. Is a big one wide enough?
+2. **It Grows Its Own on Its Arms**: fly up between the arms. Do they read as furry arms, and can you find the crab they belong to?
+3. **There Is Always One Who Brings a Fork**: fly in between the prongs and out down its back. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Can Throw Its Face, That One Is Not Square and You Can Hear It from the Road (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Throw Its Face**: fly in through the teeth on one side and out on the other. Is there a gap you can see to aim for?
+2. **That One Is Not Square**: is it clear at once that the wombat is looking at the core?
+3. **You Can Hear It from the Road**: fly in at one trumpet and out of the other. Does the way through the round room work?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nothing to Hide, Nobody Knows What the Plates Are For and It Has Been There the Whole Time (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nothing to Hide**: fly in under the skirt, round the core and out of the top. Does the glass read as something you can see through?
+2. **Nobody Knows What the Plates Are For**: slalom through the plates from the neck to the tail. Is there room between them?
+3. **It Has Been There the Whole Time**: follow the tail from the tip round to the face. Is it a surprise when you get there?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Mostly Leg, It Has Two Hundred Eyes and No Head and It Did Say Not to Touch (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Mostly Leg**: fly in under the body and between the legs. Can you tell it is off the ground?
+2. **It Has Two Hundred Eyes and No Head**: fly in between the two halves and along a row of eyes. Do they read as eyes?
+3. **It Did Say Not to Touch**: come at the core from the toad's side. Does it read as a bang, and can you find the beetle behind it?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Only Wants the Small Ones, It Will Be Ready in a Minute and Mine Are Further Apart (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Wants the Small Ones**: go in at the front and out between the gills. Is there a way out that you can see?
+2. **It Will Be Ready in a Minute**: fly up a spine and along the top of the sail. Does the light come through it?
+3. **Mine Are Further Apart**: fly out along a stalk to the eye. Is it clear at once that the core is a head?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 They Had It in the Book Upside Down, They Thought the Mouth Was a Jellyfish and The Professors Laughed (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Had It in the Book Upside Down**: fly along between the spines, then under between the legs. Is there room?
+2. **They Thought the Mouth Was a Jellyfish**: go in between the arms and out along a fin. Does it read as one animal?
+3. **The Professors Laughed**: follow the hose from the face to the hand. Can you count five eyes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Came in the Box, It Only Eats Salad and Somebody Has Left the Bath Running (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Came in the Box**: go in by one window and out by another. Are they wide enough, and does it read as a fish?
+2. **It Only Eats Salad**: fly up between the horns and round the edge of the collar. Is it a face at once?
+3. **Somebody Has Left the Bath Running**: go in between the bubbles. Can you find the way, and can you find the froghopper?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Does It Need One More Thing, It Walked All the Way Here on Its Own and Nobody Has Ever Spent It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Does It Need One More Thing**: look at the crab from the start, then go up and round the garden. Is it a crab at once?
+2. **It Walked All the Way Here on Its Own**: go in at the side, round the core and out between the feet. Is there room?
+3. **Nobody Has Ever Spent It**: fly out through one of the five holes and back in by the next. Are they wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 One Thread Is Plenty, The One Underneath Does Everything It Does and There Was a Bird Here a Minute Ago (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One Thread Is Plenty**: fly down the thread and once round the core. Is it clear that she is holding it?
+2. **The One Underneath Does Everything It Does**: skim the water between the legs, then go through to the other side. Does the water read as a surface from both?
+3. **There Was a Bird Here a Minute Ago**: look at it from the start, then fly along the smile. Does it read as a face at once?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Mind You Do Not Wake Them, You Can See What It Is Thinking and There Is Nobody Here (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mind You Do Not Wake Them**: go round close to the heads and down past the tails. Is there room? Which one of them is awake?
+2. **You Can See What It Is Thinking**: go in under the dome and round the barrels. Do the hoops read as glass?
+3. **There Is Nobody Here**: fly round behind the stems. How long is it before you see the bird?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Somebody Has to Eat the Rock, Well, What Do You Think and Can Anybody Hear Me (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has to Eat the Rock**: go in between two jaws, once round inside, and out where the points meet. Does it read as one machine?
+2. **Well, What Do You Think**: fly down the funnel to the core. Do the balls look round? Can you find his head?
+3. **Can Anybody Hear Me**: fly in past the edge of the feathers and out along the rings of sound. Is it funny?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Left Itself Behind, You Have Something on Your Antlers and That Is All There Is of It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Left Itself Behind**: fly into the empty skin, round the core and out. Do you see that there are two spiders, and which is the live one?
+2. **You Have Something on Your Antlers**: fly up between the antlers and under the weed. Does the face read as a moose from where the round starts?
+3. **That Is All There Is of It**: fly out along the tall fin and down past the face. Does it look finished?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Not Enjoying That, It Seems to Be Going Our Way and It Had Not Made Up Its Mind (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Enjoying That**: fly in at the open front, round the core, and up under one arm. Does it look pleased to see you?
+2. **It Seems to Be Going Our Way**: fly down the stream between the fish from the heads to the tails. Is there room between them?
+3. **It Had Not Made Up Its Mind**: from the start, can you see a bird on the stone? Fly low along the wing over the feathers.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 I Will Have That Open in a Minute, They Can Hear Him in the Next Bay and Have the Lot (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **I Will Have That Open in a Minute**: fly out along a wing over the three bands of colour. Do the feet read as holding the core?
+2. **They Can Hear Him in the Next Bay**: fly in under the nose and round behind the core. Do you see a face from where the round starts?
+3. **Have the Lot**: follow the threads from the tail to the crab. Can you fly between them without catching on every one?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 So That Is Where It Keeps It, Pretty, but Put It Down and I Thought I Felt Something (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **So That Is Where It Keeps It**: go in at the open side and follow the tongue all the way round. Does it read as one long tongue?
+2. **Pretty, but Put It Down**: go in by the slit of the shell, round the core and out along the nose. Do you see the harpoon before you are in front of it?
+3. **I Thought I Felt Something**: fly round the core close to her back. Do the young read as somebody looking out? Can you find her face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Only Has a Week, Do Not Step on the Train and Nobody Has Asked About the Horns (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Has a Week**: fly out along a wing and down the twist of a tail. Does the core look like the moon with a moth on it?
+2. **Do Not Step on the Train**: go down the length of the cloak between the folds. Can you find him?
+3. **Nobody Has Asked About the Horns**: fly up one horn, down the other, and out along a thread of the web. Do you see the spider before the horns, or after?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 One of Them Got Out of Hand, Both Eyes on You and It Took Me Twenty Minutes (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One of Them Got Out of Hand**: fly in between the fingers, round the core, and down the arm to the crab. Do you see at once that the claw is his?
+2. **Both Eyes on You**: fly low over it from nose to tail. How long is it before you see the eyes?
+3. **It Took Me Twenty Minutes**: go in between the seams of the balloon and round the core. Is there room? Does the bird behind it read as a bird?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Rude to Stare, Room for One More Under Here and It Does Not Do Hedges (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Rude to Stare**: start in front of it. Do you see a face at once, with the core as its nose? Then fly along a cheek between the ridges.
+2. **Room for One More Under Here**: go in between the curtains of hair and round the core. Is there room, and does it feel like being indoors?
+3. **It Does Not Do Hedges**: fly along the saw between the teeth. Can you see the mouth and the gills from below?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nobody Had Ever Bothered It, Just a Twig, Thank You and Nobody Look at the Stoat (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Had Ever Bothered It**: fly in between the feathers, once round the inside, and out along the bill. Is there room inside?
+2. **Just a Twig, Thank You**: fly along its back, down a leg and past the bitten leaf. Do you see an insect, or a frame?
+3. **Nobody Look at the Stoat**: follow the white stripe from the tail to the nose. Do the rabbits look as if they are watching?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nobody Got a Clear Picture, Falling Very Nicely Indeed and It Is Not for the Wind (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Got a Clear Picture**: follow the neck from the shoulders, over the core, to the face. Do the paddles look like paddles from where you start?
+2. **Falling Very Nicely Indeed**: fly from hand to foot across the blanket and behind the ears. Do you see a glider at once, or a kite?
+3. **It Is Not for the Wind**: fly between the spines of the sail, then down the bill to the sardines. Is there room between the spines?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Could Also Fly, That Is Where the Stories Come From and Go Away I Am a Ball (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Could Also Fly**: fly between its legs, round the core and along the bill. Do you see folded wings, or extra legs?
+2. **That Is Where the Stories Come From**: follow the mane from the tail, twice round, to the face. Is the ribbon easy to follow?
+3. **Go Away I Am a Ball**: fly in at the gap past its face, among the legs, and round under the plates. Is there room inside?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Everybody Had the Same Idea, Perfectly Happy Up Here and Whatever You Do Do Not Stop (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Had the Same Idea**: fly down beside one bird from its splash to its bill, then out between the fish. Do they read as birds diving?
+2. **Perfectly Happy Up Here**: fly in under its chin, between its arms and up over the sail.
+3. **Whatever You Do Do Not Stop**: fly along behind it through the rings, under its feet and up past its chin.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Do Not Tell Her It Is Heavy, He Has Not Flapped All Day and Pretend to Be a Sponge (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Tell Her It Is Heavy**: fly in between her legs, round the core and up behind a wing. Is there room between the legs?
+2. **He Has Not Flapped All Day**: fly the whole length of a wing and slip between the fingers at the end.
+3. **Pretend to Be a Sponge**: fly under the rod past the bait, then up to the mouth. Do you see a fish or a sponge first?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 May I Have the Pleasure, It Has to Come Up Sometime and We Thought You Were Dead (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **May I Have the Pleasure**: fly under the arch of their necks and round each bird. Do they read as a pair?
+2. **It Has to Come Up Sometime**: fly in under the ice, round the core and up past the bear's nose.
+3. **We Thought You Were Dead**: fly along its back from the nose, then down to the fossil. Do you see that it is the same fish?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Stings Everybody Else, Has Everybody Got a Seat and Nobody Has Cleaned in There (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Stings Everybody Else**: fly in among the arms, round the core and out past the biggest fish. Is there room between the arms?
+2. **Has Everybody Got a Seat**: fly along under the bough, then over the top. Do the nine on her back read as young ones?
+3. **Nobody Has Cleaned in There**: fly in at the door past the bill, round the core, and out of the split at the back.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Saw You First, So They Cannot Eat Each Other and Leave Some and It Grows Back (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Saw You First**: fly straight up to its face, then under its chin and round the core. Does it look back at you?
+2. **So They Cannot Eat Each Other**: fly in and out among the eggs, then up between the wings.
+3. **Leave Some and It Grows Back**: do the three bodies read as animals with their teeth in the root?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 They Do Not Eat It, Nearly All Legs and Worth a Nibble (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Do Not Eat It**: join the line of ants and fly along the road under the leaves, down to the garden.
+2. **Nearly All Legs**: fly in and out of the legs and count them. Can you see the purple line inside each one?
+3. **Worth a Nibble**: fly in under her chin and between her flippers. Does it read as a manatee?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Was the Bubble That Did It, Never Needed a Jaw and With Her Own Bill (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was the Bubble That Did It**: fly out from between the fingers of the claw and through the rings one after another.
+2. **Never Needed a Jaw**: fly straight in past the teeth, round the core and out between the slats of the head.
+3. **With Her Own Bill**: fly down in between the leaves, round the core and out through a gap in the stitches.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 She Made It Herself, Mostly Mouth and You Can See His Supper (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Made It Herself**: fly in under her chin, past the eggs and round the core inside the shell. Can you get out between two ribs?
+2. **Mostly Mouth**: fly into the mouth, round the core and out again, then follow the tail to its light.
+3. **You Can See His Supper**: from the front, does it read as a frog with the core inside it?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Do Not Make Her Laugh, It Is Wearing Them and All It Does Is Row (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Make Her Laugh**: fly round the core, up between her feet and along the roof to her sisters. Does the core read as part of her?
+2. **It Is Wearing Them**: fly over the heap and in between the ants. Can you tell they are ants?
+3. **All It Does Is Row**: fly in between two rows of combs, round the core and out at the mouth. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Do Come In, Knock, Knock and That Makes Ten Legs (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Come In**: fly round the rim, down the slope past the ant and in between the jaws. Does it read as a pit?
+2. **Knock, Knock**: fly along the long finger to the tip, then up the arm and into one ear.
+3. **That Makes Ten Legs**: fly under him, between his legs and round the core. Do you notice the chicks' feet?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Mind the Children, Mostly Tail and Nobody Has Liked to Ask (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Children**: fly in between the claws, up under the tail to the sting and along her back past the young. Is there room?
+2. **Mostly Tail**: fly beside the plumes the whole way round. Do they read as a tail, and does the bird read as a bird?
+3. **Nobody Has Liked to Ask**: fly out along each stalk and round its ball, then down the neck to the face.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Brought the Air Down Itself, That Is Not Its Head and Falling Slowly, on Purpose (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Brought the Air Down Itself**: fly up into the bell from below, round the core and out past the spider. Is there room?
+2. **That Is Not Its Head**: which head did you go for first? Then fly down the back between the thorns.
+3. **Falling Slowly, on Purpose**: fly up the rings, along the fish and out between the ribs of a wing.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 An Angel Until Lunchtime, Two Short and One Long and It Kept the Stings (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **An Angel Until Lunchtime**: fly in through its side, round the core and out again. Can the core be seen from every side?
+2. **Two Short and One Long**: fly between the bands of the tail and round the lamp. Does it read as a firefly from the start?
+3. **It Kept the Stings**: fly along the slug's back between the flames, then down past the horns to the anemone. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Heard You Take Off, It Got Up and Left and Do Not Tap on the Glass (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Heard You Take Off**: does it read as a fennec from the start? Fly into one ear and out again, then round the tail.
+2. **It Got Up and Left**: fly out along one arm between the feathers and back down the next. Is there room?
+3. **Do Not Tap on the Glass**: fly through the rings, over the club and up to the eyes, then down the back to the tail.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has All Day, It Lets Go on Purpose and All Night, Every Night (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has All Day**: from the start, does the bill read as a shoebill's? Fly along its edge to the hook and up between the eyes.
+2. **It Lets Go on Purpose**: fly up the arm to the hand on the branch, then along the other arm. Does the face read?
+3. **All Night, Every Night**: fly in through a pane of one wing and out through the other. Do you fit?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Ten More Minutes, Not Before Thursday and It Has Never Got Its Feet Wet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Ten More Minutes**: from the start, does the face read as a lemur? Fly along the striped tail behind it and over the soles of its feet.
+2. **Not Before Thursday**: does it read as a koala? Fly round the ears, past the nose and down among the gum leaves.
+3. **It Has Never Got Its Feet Wet**: fly under the arches of the legs and low over the water. Do the rings round the feet show?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Quite Comfortable Up Here, Nearly Through and She Has Never Been in Anybody's Ear (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Quite Comfortable Up Here**: from the start, does it read as an ibex with its horns over the core? Fly along the ridges, then between the wall and the kid.
+2. **Nearly Through**: fly down the nose from between the eyes to the hole, then out through the husk. Is there room between the legs?
+3. **She Has Never Been in Anybody's Ear**: fly in between the pincers and over the back. From above the nest, can you find her head and the eggs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Had Just Swept, It Is Moving House and Mind Your Father (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Had Just Swept**: from the start, does the striped face read as a badger? Fly over it from nose to neck and round the tunnel behind.
+2. **It Is Moving House**: fly along one arm beside the suckers, under the bowl and up between the eyes. Is there room everywhere?
+3. **Mind Your Father**: fly in under the feathers and up the neck to the helmet. Do you find all four chicks?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Fly Away Home, Four Hundred Million Years and Then This and Just Right (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Fly Away Home**: fly up between the wing cases and round behind the wings. Is there room between a case and the wing under it?
+2. **Four Hundred Million Years and Then This**: weave through the ten legs without touching one. Is it hard in a good way? Does its long name fit in the selector?
+3. **Just Right**: fly in between two flames and along the salamander's back. Does the fire read as fire?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Do Not Close Yet, I Know You Are Under There and This Is a Good One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Close Yet**: fly in over the moray's lower jaw, round behind the shrimp and out. Is there room, and can you tell what the shrimp is doing?
+2. **I Know You Are Under There**: from the start, can you tell it is a hammerhead? How many of the seven rays do you find?
+3. **This Is a Good One**: fly up one arm, behind the head and down the other. Do the rings read as sound?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Was Only Sitting There, Somebody Sewed This Together and It Is a No (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only Sitting There**: fly up the jet from the fish to the leaf, then drop under the water. Does the surface read as water from both sides?
+2. **Somebody Sewed This Together**: from the start, is it plain that this is a platypus, and that the bill and tail were sewn on?
+3. **It Is a No**: fly in and out between two rows of quills. Is there room, and does the face over the top read as a face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 No Hurry on My Account, Not That One and It Is Not Even Angry (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **No Hurry on My Account**: fly up inside the cloak and out along the neck to the bill. Does the head read as a head from the start?
+2. **Not That One**: fly between the legs and along the snake. Is it plain which foot is about to come down, and on whom?
+3. **It Is Not Even Angry**: follow one line of the field from the head all the way over to the tail. Is there always room to fly beside it?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 That Is Not Its Face, Room Service and You Were Told Twice (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
@@ -3867,6 +4533,321 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **Geyser Field**: are there terraces round the foot of each geyser?
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
+## 🔴 You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Would Not Know It Was a Bridge**: Go along the street between the houses, under the three gates, until you come to a gap. Then go over the side and come back underneath, through the arches, where the boats are in rather a hurry.
+2. **It Brings Its Own Lake**: Meet it from the front, where the buckets are digging, go over the top to the long arm that throws out the stones, then follow the trail that it has left all the way round to the one house in its way
+3. **One of Them Is Upside Down**: Get in line behind the bottles at the top and go round with them, through the washing, past the filling and the lids, to the person on the stool, and down to the crates at the bottom.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Too Hot Indoors**: Go along the street, low down, through the water, and then up between the fire escapes and the washing to the tanks on the roofs. Mind the ladders. Everybody is asleep.
+2. **Do Not Kink It**: Fly down the inside of the pipe. There are gaps to get in by where the last pieces have not been joined on yet, and it comes up, goes over, and then goes down into the trench. Come out before they fill it in.
+3. **There Was No Barn at Breakfast**: Fly in under the piece that is going up, over the heads of the people pushing, and straight on through all the others, one frame after another, and out of the back of the barn.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Keep Left, Keep Left**: Fly in at the mouth, over the tops of the lorries, all the way down the deck and out at the other end, and then follow the road round the world until you come to the ship again.
+2. **It Works If Nobody Stops**: Come down one of the six streets, under the washing, and go straight over the middle without slowing down. That is the whole trick of it. There is another one just like it on the other side.
+3. **Mind Your Tomatoes**: Go along the line under the awnings, with the stalls on both sides, until you meet the train coming the other way. Then go up. Follow it, and you can see them all putting their awnings out again.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Desert Is Leaking**: Go along behind the falls, between the sand and the rock, all the way round, and then up over the edge and across the dunes to see the camels, who are going the other way.
+2. **Everybody Is Looking the Wrong Way**: Come up the pole and over the bar with her, down on to the track in front of the runners, and round past the people in the stands, who would like you to get out of the way.
+3. **So That Is Where It Went**: Go round the bottom of the moat, under the bridge, past everything that anybody ever dropped, and then up between the towers to where it was dropped from.
+4. Frame rate in each with the plants grown.
+
+## 🔴 None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **None of Them Go Anywhere**: Start at the door by the gate and go through all of them, one after another, up and round, as far as the last one. Then come down and look at the others.
+2. **Is He Allowed to Do That**: Go along the road over everybody's heads, through three bridges and under the arch, and keep on until you get to the rhinoceros. Give him a wave.
+3. **It Is a Green One**: Go down the beam of the torch between the tents, over the queue, and up to the stage, where the last song is on and the lights go up through the rain.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Been Seen off Iceland**: Get in line behind a duck and go where it is going. It goes past the ship, past the box, and up to the ice, where some of them have stopped to look.
+2. **Pull Number Nineteen**: Go through the hut over the tops of the levers, pick a wire and follow it from post to post, and duck under the arm at the other end.
+3. **It Was Eleven Yards Out**: Go in through one of the triangles and out through another, along the lines from tower to tower, and find the hill with two flags on it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got the Name All the Way Through**: Look at the fat end first and read what it says, then go along the top of it, round and round and down, past everybody pulling, until it is only a stick.
+2. **Whose Is the Red Sock**: Go round the ring in front of the windows, and in at any door to go round with the washing. The one with its door open has nothing in it now but soap.
+3. **There Is a Space by the Bin**: Fly in low over the umbrellas, a row at a time, down to where the people are standing in the sea, and then have a look at the place by the bin. You do not have to stay.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Boat That Does Not Go Anywhere**: Come in down the beam of the lamp, go round the mast and along the deck by the buckets, and then follow the chain over the front and down, to the anchor on the other side.
+2. **Somebody Has Let a Dog In**: Fly in through the bandstand between the players, down over the rows of deckchairs, and then catch the tune and go along between its lines, round the notes, until it runs out.
+3. **It Only Goes Forwards**: Go over the table while they are pushing, down any of the twelve lines into the shed, past an engine that is only breathing, and up after the train that has already left.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Is to Look**: Go along between the rows under the tall hats, over the one who is lying down, up the front of the palace past the balcony, and then away round the three ribbons of smoke that the aeroplanes have left.
+2. **There Is a Handkerchief in the Middle**: Start at the handkerchief, over the water, and follow the rope between the two lines of people leaning back, until you come to the two big ones at the end with their backs to each other.
+3. **She Is Winning All of Them**: Fly round between the tables and the world, with the boards on one side of you and the carpet on the other, then up to look at the cup, and out over the people on the benches.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Is That All of It, It All Came Out of There, Lane Four Has a Seal in It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is That All of It, It All Came Out of There, Lane Four Has a Seal in It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is That All of It**: Go under the strip of paper that is hanging off, round the world inside its brass ring, and out among the little ones on their strings.
+2. **It All Came Out of There**: Fly through the rooms, which have not got any walls, over the bath with the duck in it, past the piano, and straight into the back of the van.
+3. **Lane Four Has a Seal in It**: Go down a lane with the swimmers, round the seal, out under the wave while it is still standing up, and back along the beach in front of the little huts.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Yours Is the Third Drawer Up**: Go round the outside past the drawers that are open, over the feet, in through one of the gaps, and back round the inside past the man bringing the tea.
+2. **Has Everybody Washed Their Feet**: Fly over the rim and round among the dancers, out again and under the tub between its legs, past the pipe, and down the hill along the rows of vines.
+3. **It Is Only Raining on Number Six**: Fly in low past the numbers to table six, up through the rain round the umbrella and into the cloud, and come out over all the people who are pretending not to look.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Has This Got a Second Floor**: Go up between two handrails over the hats, change at a floor, come down underneath the next one past the works, and find the man with nowhere to get off.
+2. **There Are No Brakes As Such**: Get in among the sails and go round with them between the flags, low over the sand, then pull up along a kite string to see who is winning.
+3. **Bring Your Other Shoes**: Come in over the roofs to the square, follow the planks to the five doors, go once round the bell tower, and leave down the canal between the striped poles and the black boats.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Took a Thousand Years to Make One**: Drop into the cuttings and fly along the water between the brown walls, then up over the edge and in and out of the little castles to the house with the smoke.
+2. **It Went In With a Red Sock**: Fly between the lines with the sheets on one side and the shirts on the other, down along the river between the tubs, and up through the steam over the copper.
+3. **Third One Along, With the Bear on It**: Come in with the bees past the painted doors, over the flowers and round behind, where the bear has got one paw full of honey and has not heard the man coming.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Goes Over Every Single Hill**: Fly along the top of the wall between its teeth and through the towers, over one hill after another, until you come to the bit that fell down.
+2. **You Can See Them From Space**: Skim along the top of the sea, drop through the hole under a boat where the light gets in, and go round with the squid before you come up under the next one.
+3. **It Only Wants the Tins**: Go under the magnet with your head down, along the lanes between the stacks of flat cars, through the press while it is up, and out by the gate past the dog.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Sneeze Down There**: Go up the tower floor by floor to the hand at the top, look down at all the hats, and come back round under the balconies to see how the other one is doing.
+2. **Good Evening, Everyone**: Go along the road between the two walkers, off it in among the heaps, through under the long racks, and see if you can find the one that has turned round.
+3. **Nobody Step on It Yet**: Follow the carpet along the street and through the flower arches, square by square, over the people on their knees and under the canopy, then up past the bell.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pull, and Do Not Stand Underneath**: Come up the rope over the crowd, round the tower from floor to floor to the gold on the top, then down between the roofs to find the other one.
+2. **Do Not Look at the Blue Bit**: Follow the rope along over everybody's heads and the ladders, and then drop into a crack and fly along the bottom of it between the walls.
+3. **That Was One Ring**: Go round the men with the hammers, along the five tables, in and out of the sheets that blew away, and up between the pillars round the gold roof.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pass the Salt Along, Would You**: Fly down the table between the two rows of people, under the flags and over the candles, following the arrows all the way to the salt.
+2. **After the Drum, Not on the Drum**: Come up behind a boat over the paddles, go between the horns, cross to the next one, and finish through the lanterns on the quay.
+3. **It Needs a Bit More of Something**: Dive in under the oars and skim the rice between the prawns, go out over the edge, and come back underneath through the fire.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Closed on Account of the Volcano**: Go up beside the railway between the two trains, round the tables on the rim, through the smoke, and look down the middle on your way past.
+2. **It Has No Brakes, It Is a Bath**: Start under the first gate and follow the road down round the hill between the bales, overtaking everybody, to the gate at the bottom.
+3. **You Go In Between the Toes**: Come in low along the pools, between the paws, up the stairs round the rock past the painted ladies, and in through the palace.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Put the Cup on the Library**: Fly down a street between the card towers, up under the hand, round the rim of the cup through the steam, and past the cat before it notices.
+2. **It Goes On the End of That One**: Fly in through the open end and along between the floors, out under the slice on the crane, and back underneath between the wooden blocks.
+3. **Undo Your Seat Belt**: Follow the road between the banks of snow, over the lorries, under the lights in the sky, round the cafe's chimney and down to see the thin bit.
+4. Frame rate in each with the plants grown.
+
+## 🔴 He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Had That Pole Since His Father**: Follow the line of poles round between the seats and the tops of the waves, under the rods, and then down to the beach at the bottom.
+2. **He Was Only Cooking His Supper**: Follow the arrows over the roofs from fire to fire, round each tower as you pass it, down to the man in bed at the bottom.
+3. **It Is Only a Kind of Grass**: Go up between the poles and the windows, along a floor of boards, out over the roof under the long pole, and down round the back through the grove.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Does That When You Sit on It**: Go up over the top through the rings, slide down one of the arms behind the trays, and turn round at the bottom past the horns.
+2. **The Tomatoes Have Drifted**: Go down the water between two gardens, follow the loose one up, over the houses, and round underneath to go through the hoop behind the cat.
+3. **It Is Two Seconds Slow**: Fly up the long staircase to the little dome, drop off the end through the curved arm, then go in and out of the two bowls and round the ring of twelve.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Rained Once This Year**: Follow a stripe of bushes round the world with the bare ground on each side, go through the rain, and pass between the legs of the well.
+2. **We Counted Them Twice**: Weave between the hills low over the water, never the same way twice, then climb the steps round the tall one to the top.
+3. **It Might Come in Useful**: Come along the queue to the armchair, go under the piano and through the crane's long arm, and round the heaps in order.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Other Half Must Be Somewhere**: Go straight up the flat side past the tents, over the top and down the round side, and then all the way round to find the other half.
+2. **He Wanted Somewhere Quiet**: Follow the steps round and up between the puffins, go behind the huts along the ledge, and over the top.
+3. **It Is a Bit Breezy Out There**: Come in low over the waves and between the legs, round the pipe, then up past the edge of the deck and between the helicopter and the tower.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Drop Your Keys**: Dive into the hole beside the rope, go round the bottom past the big bunch of keys, and climb back out along the wall between the stone teeth.
+2. **It Is All Tomatoes**: Go in at the end of a tunnel, along between the tomatoes, out where the doors are, and once round the little house.
+3. **The Small Ones Are at That End**: Start at the end with the small stones and follow the beach round until they are bigger than you are, between the boats and the wave.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Set Your Watch by It**: Weave between the bolts under the cloud, skim over the water past the houses on legs, and go up through the storm to the top.
+2. **Do Not Get It in Your Eyes**: Go between the towers at the level of the water, up the steps of the old shore, and under the jetty past the boat.
+3. **Nobody Was Playing**: Fly down the hole in the middle of the biggest roll and out at the other end, then follow its track back to where it started.
+4. Frame rate in each with the plants grown.
+
+## 🔴 He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Only Meant to Land for a Minute**: Go round the aeroplane, drop over the edge beside a waterfall, and wind between the cliffs from one mountain to the next.
+2. **Stand Back a Bit Further Than That**: Fly between the falling piece and the hole it left, out over the waves with the boats, and back along the bottom of the ice wall.
+3. **Excuse Me**: Weave between the cones near the ground, then go up the side of a tall one and over the top of its bubble before it goes.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Put Them There Either**: Follow the lanes of stones between the rings, go round the columns of ice, and thread between the needles under a boulder.
+2. **It Never Gets to the Bottom**: Come up from the valley underneath the falling cloud, go over at a low place, and skim along the top of the cloud from one peak to the next.
+3. **A Hill With the Top Rubbed Off**: Go in where the slice has been cut, pass between one layer and the next all the way round, and come out through the hole at the top.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Moon Does Most of the Work**: Go in through one of the open gates, along the pond to the mill, round its wheel, and then out to the moon between the ropes.
+2. **It Is a Bridge and Also a Ferry**: Go under the beam with the ship, up between the wires, along inside the beam, and down past the queue on the other bank.
+3. **Let It Go Over**: Follow the rails in under the roof with the snow going over your head, look out between the posts, and come out in front of the train.
+4. Frame rate in each with the plants grown.
+
+## 🔴 You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can Hear It Groaning From the Next Town**: Fly through the spokes of a wheel, up to the top where the boys jump off, then along the channel over the roofs.
+2. **Mrs Wu Has Got Her Radio On**: Go in at the top and down past the balconies, round the yard between the walls and the core, and out at the bottom.
+3. **It Got Up Behind the Fourth One**: Stand where the person on the step is and look, then fly in and out between the towers and go round the sun.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Go Over the Bump**: Go under the car between the tracks, climb round the rocket to its nose, then follow the road to the pad.
+2. **Whatever You Do, Do Not Let Go**: Fly down the street between the houses, under the dog and past the teapot, and come up over the duck and the band.
+3. **Hello, Can You Hear Me Over There**: Start at the ship and follow the cable down, along the bottom over the hills, and up the island to the man in the hut.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Next Bend Is on Thursday**: Fly along beside the trailers from the back to the front, then go on down the road to the cloud of dust that is somebody coming.
+2. **It Has Only Ever Been to the Other Side**: Dive between the waves and follow the chain along the bottom, then up out of the water beside the ferry and on to the road.
+3. **It Has Been Told to Move Back a Bit**: Come in from the sea over the cliff, go along the rails between the chairs, then climb round the tower to the top.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hello, Is Anybody There**: Dive into the dish and round it, up past the cabin, then over the rim and back underneath between the posts.
+2. **Mind the Chimney**: Follow the river under a bridge to the house, go up between the slings to the hook, and come down along the arm of the crane.
+3. **This Used to Be Somebody's Shirt**: Go through the water wheel and along under the hammers, then climb into the loft and fly between the rows of paper.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Not Here on Wednesday**: Climb the side of the cone between two streams of lava, look into the top, dodge the rocks, and come down through the steam to the ships.
+2. **You Can Only See It From Up There**: Fly along the horse from the tail to the eye, then go up beside an aeroplane and look back.
+3. **The Daisies Are a Bit Slow**: Go round over the numbers with the big hand, then dive over the edge and come back underneath between the gears.
+4. Frame rate in each with the plants grown.
+
+## 🔴 She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Came in Two Hundred and Fourteen Boxes**: Go up inside her robe beside the iron ladder and out at the top, then along the nose and round the scaffold to the torch.
+2. **They Are Not Really There for the Fish**: Come in over the roofs, drop down a hole past the string, and go along under the ice with the pike.
+3. **The Boats Go By Upstairs**: Fly low over the fields between the houses, go up the wall and between the mills, and you are on the sea.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are All Going the Other Way**: Follow the fish up the stair from pool to pool, then go up the face of the dam and out over the lake.
+2. **They Do Not Like to Be Hurried**: Fly under a raft and along between the ropes, then up through the poles and past the man.
+3. **It Is Only an Island If It Has a Tree**: Go under one bridge and over the next, once round the castle, then low across the water between the boats.
+4. Frame rate in each with the plants grown.
 
 ## 🔴 Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On (2026-12-25)
 

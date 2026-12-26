@@ -251,7 +251,7 @@ SHOTS = {
     "tower": look(eye(1.75, 690, 330), spot(2)[0] + Y * 640, 100, Y),
     "between": look(eye(4.55, 1010, -250), eye(5.3, 800, 0), 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Grain", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Grain", "even"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

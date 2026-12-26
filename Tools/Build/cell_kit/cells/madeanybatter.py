@@ -213,7 +213,7 @@ SHOTS = {
     "seal": look(W.unit(np.array([0.4, 0.75, 0.5])) * 930 + X * 130, W.unit(np.array([0.4, 0.75, 0.5])) * 700, 96, Y),
     "up": look(eye(5.2, 480, -40), eye(5.4, 720, 180), 112, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Flames", "cytoplasm": ("Snowflake", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Snowflake", "even"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
