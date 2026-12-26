@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Biscuits With It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Biscuits With It
+  Description: You had two biscuits. Nobody else knows. In here everybody knows. The round town in the middle is an islet, and all it does all day is count the grains of sugar going by in the blood. Fly in with the blood. It goes in at one side, winds between the houses and comes out at the other. When there are too many grains a house opens its door and puts its small parcels out in the road, and everywhere else in you a lot of cupboards open. When there are not enough, the houses round the edge put out a different parcel, and the cupboards give some back. The bunches of grapes outside have never been asked about sugar. They do gravy. Pint after pint of it, down the pipe, for whatever you eat next. It is a biscuit. It will be all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c3c2fb49ec1df84637f09a15de0bdef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db606648edf1c4b6b4e6d8bffc54638a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 40851200
+    RestlessExitVolume: 40848000
+    FrenzyEnterVolume: 40898600
+    FrenzyExitVolume: 40889000
