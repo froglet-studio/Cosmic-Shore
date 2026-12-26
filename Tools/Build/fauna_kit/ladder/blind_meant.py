@@ -313,6 +313,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "hydrochoerus": ("a capybara", ["capybara"], ["guinea pig", "rodent", "hippo", "bear"]),
  "crocuta": ("a spotted hyena", ["hyena", "hyaena"], ["dog", "wolf", "bear"]),
  "bullterrier": ("a bull terrier", ["bull terrier"], ["dog", "pit bull"]),
+ "dromedary": ("a dromedary", ["dromedary", "arabian camel", "one-humped camel", "one humped camel"], ["camel", "bactrian", "llama"]),
+ "pug": ("a pug", ["pug"], ["dog", "bulldog", "french bulldog"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
