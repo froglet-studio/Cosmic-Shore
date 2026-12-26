@@ -2809,6 +2809,189 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants that carry something round and full: LotusPod, PineCone, PussyWillow, BubbleCoral (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LotusPod**: do the seeds stand out of the flat tops, and do the pods read as open-topped cones from below?
+2. **PineCone**: do the cones read as open, with gaps between the scales, and does the smaller one hang clear of the bough?
+3. **PussyWillow**: do the paws read as soft and closed at a distance, or as cages up close?
+4. **BubbleCoral**: at about 800 prisms it is the heaviest of these. Does it grow without a hitch, and can the crystal still be reached between the blades?
+
+## 🔴 One plant each for a cave, a dune, open water and a forest: LionsMane, Hoodia, Sargassum, SpiralGinger (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LionsMane**: do the icicles read as hanging, and do they stop short of the ground?
+2. **Hoodia**: do the dishes read as whole flowers from in front, with no gaps at the rim?
+3. **Sargassum**: sow it in open space, not on a floor. Does it hold together with nothing under it?
+4. **SpiralGinger**: can you fly up inside the taller corkscrew without touching a leaf?
+
+## 🔴 Plants grown for what they carry: Nigella, OakSprig, Milkweed, BottleGourd (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Nigella**: do the balloons read as round and closed, and do the forked threads stay clear of them?
+2. **OakSprig**: do the three acorns hang clear of the bough and of the crystal, and do the leaves read as lobed?
+3. **Milkweed**: can you see into the open side of the pods, and do the parachutes read as leaving?
+4. **BottleGourd**: does the arch hold together from the ground to its far end, about 160 units, while it grows?
+
+## 🔴 Plants known by how they hold themselves: QuiverTree, SpiderPlant, Maidenhair, TurksCap (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **QuiverTree**: does its trunk stand on the ground beside the crystal, and do the eight stars of leaves read apart?
+2. **SpiderPlant**: do the five runners stay in one piece, and do the young ones clear the ground?
+3. **Maidenhair**: about 1,000 prisms, the heaviest of the four. Does a patch of three hold the frame rate, and do the flat hands read from below?
+4. **TurksCap**: do the petals read as rolled back, and do the stamens hang clear?
+
+## 🔴 Plants with one broad thing to show: FanPalm, ElephantEar, KangarooPaw, MushroomCoral (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FanPalm**: do the fans read as pleated, and do they shade the ground they stand over?
+2. **ElephantEar**: do the five leaves hang clear of each other, and can you fly behind one and hide?
+3. **KangarooPaw**: do the tubes read as a paw with claws, seen from in front?
+4. **MushroomCoral**: do its blades shimmer or alias when you fly past, since there are many thin ones side by side?
+
+## 🔴 Plants that look like something else: DollsEyes, BuddhasHand, OrganPipe, DevilsClaw (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DollsEyes**: does each berry read as an eye, with its dark spot, at a normal flying distance?
+2. **BuddhasHand**: do the fingers stay apart, and can you fly between them?
+3. **OrganPipe**: is there room to fly between the pipes, and is it not too heavy in Mass?
+4. **DevilsClaw**: do the two hooks of each pod nearly meet at the tips, and can you fly through the loop?
+
+## 🔴 Plants that hold something: NestFern, CandelabraTree, HoodLily, SeaGrapes (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NestFern**: can you drop into the vase and out again, and do the rippled edges read as ripples?
+2. **CandelabraTree**: is there room to fly down between the arms, and is the crystal easy to find among the roots?
+3. **HoodLily**: can you see the club inside the cup from the front?
+4. **SeaGrapes**: do the bunches read as round beads at a normal flying distance?
+
+## 🔴 Known by their outline: FanAloe, TortoisePlant, GhostOrchid, DutchmansPipe (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FanAloe**: does each hand of leaves stay in one flat plane, and can you fly between the hands?
+2. **TortoisePlant**: can you see the crystal through the cracks in the shell, and is there a way in to it from the top?
+3. **GhostOrchid**: do the wires hold the flowers up visibly, or do the flowers seem to float?
+4. **DutchmansPipe**: does the wide face sit on the end of its pipe with no gap?
+
+## 🔴 One odd idea each: Houseleek, Moonwort, Hydnora, ParachuteFlower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Houseleek**: is the crystal easy to see down inside the rosette, and do the three chicks sit on the ground rather than in it?
+2. **Moonwort**: from across a cell, do the fans still read as separate half-moons?
+3. **Hydnora**: can a small vessel pass between the lobes to the crystal, and do the bristles feel like a warning rather than a wall?
+4. **ParachuteFlower**: can you fly between the posts, under the umbrella, without touching the fringe?
+
+## 🔴 For a hand lens: Salvinia, Clubmoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Salvinia**: do the egg-beaters on its leaves read as open whisks, and does it look right floating with its roots hanging in the open?
+2. **Clubmoss**: do the runners lie along the ground rather than in it, and do the candelabras stand clear of one another?
+
+## 🔴 The forest floor made large: Liverwort, LadderLichen, NoddingMoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Liverwort**: can you fly under the umbrellas without touching a finger?
+2. **LadderLichen**: do the small goblets look as if they grow out of the rims, with no gap you notice?
+3. **NoddingMoss**: do the wires still read as thin lines from across a cell, or do the capsules seem to float?
+
+## 🔴 Three trees by their outline: Cedar, SausageTree, Spruce (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Cedar**: is there room to fly between two shelves?
+2. **SausageTree**: do the sausages hang clear of the trunk, and is there a way in between the roots to the crystal?
+3. **Spruce**: do the seven skirts read as separate tiers from across a cell?
+
+## 🔴 Two giants: StiltPalm, Hogweed (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StiltPalm**: can you fly in between two stilts to the crystal and out again?
+2. **Hogweed**: do the small umbrellas read apart from one another on the big one, from below and from the side?
+
+## 🔴 Three plants with an outline: Pitaya, SeaHolly, Birch (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Pitaya**: do the hanging stems clear the ground with their fruit on, and can you fly under the arch?
+2. **SeaHolly**: does each cone sit in a clear flat ruff, without the ruffs of two heads crossing?
+3. **Birch**: do the dark bands show on the trunks, and do the fine boughs hold up at a distance?
+
+## 🔴 Four odd-habit plants: Bottlebrush, Cannonball, LadySlipper, Bladderwrack (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Bottlebrush**: do the bristles read as round brushes, not as noise, when you fly past close?
+2. **Cannonball**: do the fruit hang clear of the trunk and of one another, with the crystal in plain sight?
+3. **LadySlipper**: can you see into the pouch from above, and do the two ribbons hang free of it?
+4. **Bladderwrack**: do the bubbles sit in pairs on the edges of the straps, and do the fronds fan apart?
+
+## 🔴 Four plants of the wood: InkCap, NestCup, Chilli, Chestnut (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **InkCap**: do the drips hang from the rim of the two old bells and stay joined to it?
+2. **NestCup**: can you see the eggs from above and from the side, and fly over a cup without touching its lip?
+3. **Chilli**: do the peppers hang clear of one another and of the ground?
+4. **Chestnut**: are the three burrs plain to see under the leaves, two of them split with nuts inside?
+
+## 🔴 Five garden plants: Hyacinth, Cabbage, CorkscrewHazel, MorningGlory, Coneflower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Hyacinth**: do the open stars stand apart from one another, with the stem seen between the rings?
+2. **Cabbage**: is the round heart plain to see above its open leaves, and does it sit on the ground, not in it?
+3. **CorkscrewHazel**: do the twigs read as springs, and do the catkins hang down?
+4. **MorningGlory**: does the coil stand up with nothing inside it, and can you see into the funnels?
+5. **Coneflower**: do the petals hang round the spiked dome without touching the stem?
+
+## 🔴 Three ancient plants: ScaleTree, Cooksonia, Dinomischus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ScaleTree**: do the diamonds tile the pole without gaps, and is the forked crown clear of it?
+2. **Cooksonia**: from above, is each tip an open cup with a lid, and can you fly between the forks?
+3. **Dinomischus**: do the outer blades lean out and the inner ones stand, so each head reads as a goblet?
+
+## 🔴 Four plants of wings, claws, fruit and spines: BatFlower, JadeVine, Pomegranate, BarrelCactus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BatFlower**: from in front, do the two wings stand up behind the bells, and do the whiskers fall in clean separate lines?
+2. **JadeVine**: sow it with up pointing down, off a bough. Do the claws hang in tiers with their tips turned back up?
+3. **Pomegranate**: find the split fruit. Can you see the rows of seeds inside it?
+4. **BarrelCactus**: from above, do the open flowers on its crown stand clear of the spines?
+
+## 🔴 Four plants for heights and ledges: Kapok, AngelTrumpet, BeadString, Cotton (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Kapok**: fly into a bay between two of its root walls. Is there room for a vessel, and can the crystal be reached there?
+2. **AngelTrumpet**: fly underneath and look up. Is each trumpet open, and do the five tails curl away from the lip?
+3. **BeadString**: sow it with up pointing down, off a ledge. Do the strings hang apart from each other instead of forming one block?
+4. **Cotton**: does each boll read as a round tuft, not a pile of boxes, from about 200 units?
+
+## 🔴 Four plants of ropes, bells, runners and stars: Amaranth, CrownImperial, Strawberry, Stapelia (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/rope_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Amaranth**: do the ropes hang clear of the floor, and can a pilot fly between them and the stem?
+3. **CrownImperial**: from a hundred units, do the bells hang apart, or close into one skirt?
+4. **Strawberry**: is the berry the first thing seen, and does the runner's small plant sit on the floor?
+5. **Stapelia**: seen from in front, is each flower a five-pointed star?
+
 ## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
