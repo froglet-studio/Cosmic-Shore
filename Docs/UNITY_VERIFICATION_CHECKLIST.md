@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Not Counted the Floorboards**: Come in at the attic window and go along the wing. Then go up on the roof, along the tables, and off the end over the bath full of concrete.
+2. **The Boat Goes by Train from Here**: Go up the rails behind a boat, over the top, and splash in at the other side.
+3. **It Is All Downhill Till You Have to Come Back**: Go down the path behind the last mule, look over the edge, and finish up in the pool under the waterfall.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet". Never run in Unity. Toy Box, Cell Selector.

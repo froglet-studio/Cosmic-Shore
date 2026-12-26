@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Not Counted the Floorboards, The Boat Goes by Train from Here, It Is All Downhill Till You Have to Come Back** (2026-12-25), three cells:
+
+- **They Have Not Counted the Floorboards**: A castle on a rock where they lock up the people who keep getting out. They have put a pretend wall across the attic, and behind it they are building a glider out of floorboards, bed slats and checked sheets.
+- **The Boat Goes by Train from Here**: Boats that go up a grassy hill on a railway, out of one canal, over the top and down into the next, with everybody still sitting on them having their coffee. A water wheel pulls the wire. The cows do not look round.
+- **It Is All Downhill Till You Have to Come Back**: A village at the bottom of a very deep canyon, with no road to it. The post goes down on ten mules in a string, along a path that goes back and forward down the wall.
+
 **Eight Miles on the Clock, It Goes Straight Over My Aunt's House, Whatever You Do, Do Not Look at Your Feet** (2026-12-25), three cells:
 
 - **Eight Miles on the Clock**: Forty thousand new cars parked in rows beside the sea, sorted by colour, with one white one that nobody has owned up to. A ship like a shoe box, with thirteen floors and no windows, has come to fetch them.
