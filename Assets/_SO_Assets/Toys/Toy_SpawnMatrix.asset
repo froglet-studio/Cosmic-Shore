@@ -4128,6 +4128,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4c9d03fd66c598801cdd96fa88a64eb1, type: 2}
     - {fileID: 11400000, guid: e6423e2f5b5067857fdde3e9611662b5, type: 2}
     - {fileID: 11400000, guid: 769f384c11bd4186d104d52b6dc4f521, type: 2}
+  - Name: Didinium
+    ElementConfigs:
+    - {fileID: 11400000, guid: 730865a094cdc259213a72b0224244e3, type: 2}
+    - {fileID: 11400000, guid: 6a110452e8e685e5c6f39820441e2b39, type: 2}
+    - {fileID: 11400000, guid: 980217a2da93f28948076cfbf2ec589d, type: 2}
+    - {fileID: 11400000, guid: 2b6916e9710a6ff9bfe45ea6939c21eb, type: 2}
+  - Name: Noctiluca
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d9fadad6dd1f0599be81c597f959776, type: 2}
+    - {fileID: 11400000, guid: 71d62261bceaf1acb54975859c64185e, type: 2}
+    - {fileID: 11400000, guid: e4422368cac0d07d53bedb9dd9fc10f2, type: 2}
+    - {fileID: 11400000, guid: 9b52d148c73c573b9ec6b5e943a591c8, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -6592,6 +6604,10 @@ MonoBehaviour:
     Description: "two spinning-top larvae, point to point: a solid belt round the widest part with hairs standing out at the sides, a tall tuft of hairs on the crown, a solid gut inside"
   - Species: Zoea
     Description: "two crab larvae side on, tail to tail: a round open helmet with one huge solid eye, a long solid spike curving up from the back and another down from the nose, a thin jointed tail and feathery rowing legs"
+  - Species: Didinium
+    Description: "two barrels with snouts, back to back: a solid cone of a snout, two belts of hairs standing out at the sides and a solid nucleus like a horseshoe"
+  - Species: Noctiluca
+    Description: "two great open balloons, dents outward: a solid knot at the dent with threads running from it to the skin all round like the ribs of an umbrella, and one curling tentacle"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

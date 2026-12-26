@@ -2427,6 +2427,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 283. **Giardia, Stentor**: ride each in all four elements. Two of two fresh judges named both at the first guess, sure 3 and 3, at the first drawing. One judge said Giardia became clear only after seeing the other picture was a microbe.
 284. **Cyclops, Euglena, Nauplius**: ride each in all four elements. Two of two fresh judges named all three at the first guess (Cyclops 3 and 3 at the second drawing, Euglena 3 and 3 at the second, barnacle nauplius 2 and 2 at the first). The three were judged together, so each judge knew it was looking at pond and sea life.
 285. **Trochophore, Zoea**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (crab zoea 3 and 3, trochophore 3 and 2). Weak spots: the fork of the zoea's tail is lost at the heart, and the trochophore's gut hangs loose.
+286. **Didinium, Noctiluca**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (Didinium 3 and 3, Noctiluca 2 and 3), and one gave the species of each. They were judged together with a snail larva, so the judges knew the scale of the thing.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
