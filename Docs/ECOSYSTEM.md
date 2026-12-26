@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose** (2026-12-25), three cells:
+
+- **He Has Got the Wrong Boots On**: A ski race down the one side of a mountain that is far too steep. There are five of them on the way down, leaning over as far as they can go at every gate. Everybody's grandmother is behind the nets with a bell.
+- **That Is Our Sofa**: A bonfire as tall as a church, made out of doors and chairs and pallets, before anybody has lit it. The whole village is still bringing things, and there are people on the ladders passing them up. Two men are carrying something that looks familiar, and the sofa is already at the top.
+- **That Was My Nose**: A swimming race over a bit of sea that is only four miles across, with no lanes at all. There are canoes down both sides to keep everybody together, and two ferries waiting for them to go past. One of them is going the other way and having a lovely time.
+
 **It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday** (2026-12-25), three cells:
 
 - **It Takes It Eleven Miles to Stop**: A ship as long as a street, with everybody's boxes on it, being turned round in a harbour that was built for fishing boats. Four very small tugs are pulling it with ropes and two are pushing with their noses. The pilot has got as far as the ladder.

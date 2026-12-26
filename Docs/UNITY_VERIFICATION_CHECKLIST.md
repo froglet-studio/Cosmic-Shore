@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Got the Wrong Boots On**: Go out of the hut at the top when it says, and follow the line through the gates, one side and then the other. At the bottom there is a heap of straw for anybody who does not stop.
+2. **That Is Our Sofa**: Go in through the gap at the bottom, where they are going to light it, and straight up the inside. Come out by the sofa, and follow the line of people back to the houses.
+3. **That Was My Nose**: Go out under the banner with everybody else and stay low over the hats, between the canoes. Then go up and look for the one who is going home.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday". Never run in Unity. Toy Box, Cell Selector.
