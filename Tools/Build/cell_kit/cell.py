@@ -193,7 +193,9 @@ def turn_note(w):
 
 
 STUNTED = 4                                   # a plant that has no more prisms than this when it stops
-FLOWN = {("GiantKelp", "Mass"): 0.7}          # smaller than this it stood still in the running game, though L.plant says it grows
+# FloraElementalForm.ReachScale over the reach L.plant draws with (alpine_flora_preview.REACH, which is older): how long a plant's
+# steps really are in the game. A Mass plant's are about half what the pictures show.
+STEP = {"Time": 1.0444, "Charge": 1.0444, "Mass": 0.6684 / 1.2786, "Space": 1.3464 / 1.35}
 
 
 def stunted(m):
@@ -205,11 +207,7 @@ def stunted(m):
         scale = f.get("scale", 1.0)
         if scale >= 1 or L.figure_table(f["species"]):
             continue
-        least = FLOWN.get((f["species"], f["element"]), 0.0)
-        if scale < least:
-            out.append(f"{f['species']} {f['element']} at scale {scale} stops at 1 prism in the game: give it {least} or more")
-            continue
-        count = lambda at: len(L.plant(f["species"], f["element"], scale=at).pos)
+        count = lambda at: len(L.plant(f["species"], f["element"], scale=at * STEP[f["element"]]).pos)
         n = count(scale)
         if n <= STUNTED < count(1.0):
             enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) > STUNTED)
