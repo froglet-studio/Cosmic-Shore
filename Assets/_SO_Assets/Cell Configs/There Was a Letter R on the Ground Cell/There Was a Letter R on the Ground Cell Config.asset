@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Letter R on the Ground Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Letter R on the Ground
+  Description: They had lost a king. He had been in a battle, in 1485, and it had gone badly, and some monks had put him in the ground in a hurry. Then the church fell down, and somebody made a garden, and then there was a school, and in the end there was a car park, for the people who work at the council. Everybody said that his bones had been thrown in the river. There was a lady called Philippa, and she went to have a look at the car park, for a film that she was writing. She stood in one place, and she went cold all over, in the sun, and she said, I am standing on him. She went back the next year. Somebody had painted a letter R on the ground, just there. It is for Reserved. So she saved up, and she got them to dig, and they said that there was hardly any chance. They found him on the first morning, in the first hole, nearly straight away. He had a bend in his back, just as people had said, but it was not as bad as they had said. They found a man in Canada who made cupboards, and he was the king's sister's great, great, and so on, and it was the same blood. He made the coffin. The core is the king. He has been listening to people trying to park for thirty years. He never had a horse in the end, but there were a hundred and forty of them in a Vauxhall Astra.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dd777bec94fe6014475f178589f1101, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a0fb968d02d050d6adb553dc01760dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 135673200
+    RestlessExitVolume: 135670000
+    FrenzyEnterVolume: 135732600
+    FrenzyExitVolume: 135723000

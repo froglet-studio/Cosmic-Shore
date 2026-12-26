@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Could Do Three Stars a Minute Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 86e22752f944fa9fca95d3c9f47b2647, type: 2}
+  - {fileID: 11400000, guid: 76ed45e624c7944ae8bbe74d1648a3d5, type: 2}
+  - {fileID: 11400000, guid: fdd78d6e6c3ae3a490c88b01759eb9ed, type: 2}
+  - {fileID: 11400000, guid: 9e204c29ee539c21af3d47579786beb9, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b13131f5dc3aaf9b37dc8cd053583014, type: 2}
+  - {fileID: 11400000, guid: 97bacb3ef8e23e8ef0bedecb5357cb3c, type: 2}
+  - {fileID: 11400000, guid: 8e38d0c9cdf42efffcb2873b031af38d, type: 2}
+  - {fileID: 11400000, guid: 297cb6787e8cfff9cf8f316ab7cea083, type: 2}

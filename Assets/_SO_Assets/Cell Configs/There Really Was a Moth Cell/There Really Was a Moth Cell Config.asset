@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Really Was a Moth Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Really Was a Moth
+  Description: It is fifty-one feet long and you can go inside it. That is how you mend it. It does sums. It has got thirteen thousand little switches, and they all go up and down by themselves, and it sounds like a room full of ladies knitting. At ten in the morning it was right. At a quarter to four it was wrong. They tried it with a different sum. They tried it with an easy one, and it said that two and two was very nearly four. So they turned it off, and they got a torch and a mirror on a stick, and they went in. It was in panel F, in number seventy. It had come in at the window, because they had left it open, because it is so hot in here. It only wanted to look at the lights. It had put its head in a switch, and then it was a one. They got it out with tweezers. Somebody got the sticky tape, and stuck it in the book, and wrote the time next to it, and put, first actual case of bug being found. They thought that it was the funniest thing that had ever happened. They were right. The book is in a museum, and it is still in there, and so is the tape. The core is all the paper that the sum was on, wound up in a ball. It is four miles long and it has got holes in it. The moth is on the front. It got the next one right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce7cd343cc556d5a4789e0a67f49a82e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74713673bf7601a64c6adc7d930d1e3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 134999200
+    RestlessExitVolume: 134996000
+    FrenzyEnterVolume: 135058600
+    FrenzyExitVolume: 135049000

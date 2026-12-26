@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Where They All Fall Through Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Where They All Fall Through
+  Description: If you have ever dropped something at the fair, it is down here. The floor has a gap in it for every horse, so that the pole can go up and down, and the gap is as wide as a shoe. There are eleven shoes. They are all lefts, because of the way that it goes round. There is a mitten, and a good many teeth, and somebody's glasses, and a bear who was very much loved, and about nine pounds in pennies. The horses do not know. All that they know about is up and down. It is a big wheel that does it, with teeth, and fourteen iron arms, and every arm has a bend in it like an elbow, and the horse stands on the elbow. That is the whole secret of horses. The organ upstairs knows four tunes, and from down here you only get the thumps. A man called Walter comes down on a Monday with a torch and a bag. He puts everything on a table by the gate with a label on, and you can have it back if you can say what it is. Nobody has ever asked for the teeth. The core is a toffee apple. She had one lick and one bite, and then it went round a corner. That was in August. It has got hair on it now, and a ticket, and a wasp. It is stuck in the works, and it goes round when they do. Walter says that it is what is holding the whole thing up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7e5ab251095145c3009cb5a700cc6e9d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19cf4c29b3389f30981a137388a021a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07d90da6b282a7408528b8d68cfd176d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 141594200
+    RestlessExitVolume: 141591000
+    FrenzyEnterVolume: 141653600
+    FrenzyExitVolume: 141644000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Train on a Sheet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Train on a Sheet
+  Description: It cost one franc. There were a hundred chairs, and thirty-three people came on the first night, and one of them only came in because it was raining. It was a billiard room, really. Somebody had hung up a bed sheet. There was a wooden box on a stool, with a handle, and a man was turning it, and he had to turn it two times a second, by hand, and hum, so as to get it even. First it was some people coming out of a factory. They walked out of the wall. There was a dog. Nobody in the room breathed. Then there was a baby having its breakfast, and what everybody talked about afterwards was the leaves, behind it, they were moving. Then they put on the one with the train. It was a long way away. Then it was not. They say that everybody screamed and ran to the back and got under the tables, and that a lady fainted. It is not in any of the papers. It may be that they only leaned over a bit. But after a week there was a queue all the way down the street, and policemen. The two brothers who had made the box said that it was a nice toy, and that there was no future in it. The core is the train. It is not going to stop at the sheet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b82c619de2bb267bbed4f4888ed13bb9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db20a2ea76764172774d264956e33ad3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 155228200
+    RestlessExitVolume: 155225000
+    FrenzyEnterVolume: 155294600
+    FrenzyExitVolume: 155285000

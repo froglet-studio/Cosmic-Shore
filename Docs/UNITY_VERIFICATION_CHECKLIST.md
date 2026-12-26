@@ -1896,6 +1896,307 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 He Would Only Do It When You Had Gone and The Pictures Are Good, Though (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Would Only Do It When You Had Gone**: is the small man holding the chain easy to find?
+2. **The Pictures Are Good, Though**: does the root look asleep?
+
+## 🔴 At Twelve Kilometres It Went Soft and To Whoever Finds This, Hello from Everybody (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **At Twelve Kilometres It Went Soft**: do the three cones of the drill read?
+2. **To Whoever Finds This, Hello from Everybody**: can you name the things that go round?
+
+## 🔴 She Said Not to Stop and The Country Has Sprung a Leak (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Said Not to Stop**: can you tell which stairs stop at the ceiling?
+2. **The Country Has Sprung a Leak**: does the big tank look half full?
+
+## 🔴 He Told Them That It Was for the Post and It Is Still Good, You Just Can Not See It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Told Them That It Was for the Post**: do the carriage and the fan both read from the way in?
+2. **It Is Still Good, You Just Can Not See It**: can you see the canoe above?
+
+## 🔴 Papa, Look, Oxen and We Could Have Just Had a Lamp (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Papa, Look, Oxen**: can you see who is asleep on the big rock?
+2. **We Could Have Just Had a Lamp**: does the planets' ceiling read from the way in?
+
+## 🔴 The General Had Left His Car There and What Did You Think That All the Buckets Were For (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The General Had Left His Car There**: is it clear that the big one hangs upside down?
+2. **What Did You Think That All the Buckets Were For**: does the glass read as a flower?
+
+## 🔴 The Floor Was Roaring and Please Do Not Tell the Ones Who Are Still Outside (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Floor Was Roaring**: does the biggest chandelier stand out from the wall?
+2. **Please Do Not Tell the Ones Who Are Still Outside**: does it fool you from the way in?
+
+## 🔴 There Was Still Some Couscous and They Did Not Tell Anybody for Fourteen Years (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Still Some Couscous**: can you find the screen, and the note?
+2. **They Did Not Tell Anybody for Fourteen Years**: does it feel like the inside of a real cave?
+
+## 🔴 They Came to Look at the Four Hooks and Nobody Is to Open a Window (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Came to Look at the Four Hooks**: do you know who it is without reading the name?
+2. **Nobody Is to Open a Window**: can you see the peg on the nose?
+
+## 🔴 The Dog Found It and There Have Got to Be Six (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Dog Found It**: can you see the dog, and is it a cup?
+2. **There Have Got to Be Six**: does it read as a raven?
+
+## 🔴 There Was Nothing in the Rules about a Bear and It Was Not There on Saturday (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Nothing in the Rules about a Bear**: does it read as a bear in a square hat?
+2. **It Was Not There on Saturday**: is it plain that the car is on a roof?
+
+## 🔴 It Always Rains Fish in June and She Has a Paper to Say That She Is Normal (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Always Rains Fish in June**: does it read as a cloud with something in its mouth?
+2. **She Has a Paper to Say That She Is Normal**: is it plain who is on the scales?
+
+## 🔴 You Do Not Hear It, You Feel It in the Chair and He Ran Out of Water over the Sea (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Do Not Hear It, You Feel It in the Chair**: does it read as a double bass, and is the neck in the picture?
+2. **He Ran Out of Water over the Sea**: can you see that the wing belongs to him?
+
+## 🔴 Then They Hired a Band and Nobody Had Told Him about Snow (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Then They Hired a Band**: does the crowd look as if it is dancing?
+2. **Nobody Had Told Him about Snow**: can you follow the line of elephants down the path?
+
+## 🔴 It Lurched at an Officer and There Was One Stone Left Over (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Lurched at an Officer**: do the chains read as chains, and is the officer holding their head?
+2. **There Was One Stone Left Over**: can you see the bus on the bridge and read the label?
+
+## 🔴 They Would Have Come, but for the Cat and The War Was about a Bucket (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Would Have Come, but for the Cat**: does it read as a cat, and can you find the small faces in the holes?
+2. **The War Was about a Bucket**: does the bucket look like wood?
+
+## 🔴 They Sent the Bell to Siberia and The Emus Won (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Sent the Bell to Siberia**: can you see the people pulling, and the wolves behind?
+2. **The Emus Won**: is the head in the picture from the way in?
+
+## 🔴 The Moon Has Asked for Five Minutes and It Was a Machine, and It Had a Cold (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Moon Has Asked for Five Minutes**: do you know the picture?
+2. **It Was a Machine, and It Had a Cold**: does the core look like a wooden man in a turban?
+
+## 🔴 There Was Always Another Lettuce and He Has Been Up There Since the Middle of June (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Always Another Lettuce**: can you see the stick, and what is on the end of it?
+2. **He Has Been Up There Since the Middle of June**: does it feel high up?
+
+## 🔴 One of Them Blew Out His Candle and Left and It Is the Only Place Where You Cannot See It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One of Them Blew Out His Candle and Left**: does the core look like a violin?
+2. **It Is the Only Place Where You Cannot See It**: does the core look like a silver dish with a lid on?
+
+## 🔴 There Is Nothing in There but Shoes and She Weighed Less Than Fifty Pounds, So That Was All Right (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is Nothing in There but Shoes**: do you know who she is?
+2. **She Weighed Less Than Fifty Pounds, So That Was All Right**: can you see the stamps on her, and the chicks?
+
+## 🔴 Please Do Not Guard Them Too Well and He Had to Be a Soldier or He Could Not Get on the Boat (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Please Do Not Guard Them Too Well**: do the hands read as hands?
+2. **He Had to Be a Soldier or He Could Not Get on the Boat**: does he look careful?
+
+## 🔴 Nobody Is to Say a Word and She Could Do Three Stars a Minute (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Is to Say a Word**: can you see the stone hanging from the ball, half way up?
+2. **She Could Do Three Stars a Minute**: does the core look like a star with lines in it?
+
+## 🔴 He Has Buried the Cheese and He Had Only Wanted to Go Up about Thirty Feet (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Has Buried the Cheese**: can you see the fire over the houses from the bottom of the hole?
+2. **He Had Only Wanted to Go Up about Thirty Feet**: do you find the man in the chair?
+
+## 🔴 You May Come Out When You Have Chosen Somebody and He Was the Only One Who Stood Still (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You May Come Out When You Have Chosen Somebody**: does the red hat read at once?
+2. **He Was the Only One Who Stood Still**: does the core look like a boot, and can you make out the ghosts?
+
+## 🔴 It Is Only the Head So Far and He Was Looking at Your Eyebrows (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Only the Head So Far**: do you see her crown with its seven points, and people at the windows in it?
+2. **He Was Looking at Your Eyebrows**: does it read as a horse looking at you?
+
+## 🔴 It Was Only a Train on a Sheet and She Had a Raincoat Made (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Only a Train on a Sheet**: does the train look as if it is coming through the sheet?
+2. **She Had a Raincoat Made**: do you see a giraffe, with her head up by the roof?
+
+## 🔴 The Beavers Carry Their Babies in Their Arms and They Said That They Would Rather Not Look (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Beavers Carry Their Babies in Their Arms**: do you see a temple with flames of gold on it, and people with wings?
+2. **They Said That They Would Rather Not Look**: do you see the planet and the thin rings that its moons go round on?
+
+## 🔴 Do Not Lean on the Tank and Helix Desertorum, Egypt, Dead (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Do Not Lean on the Tank**: does the core look like a tank that has been blown up like a balloon?
+2. **Helix Desertorum, Egypt, Dead**: do you see the snail, and the shells in the drawers?
+
+## 🔴 The Cat Went First and There Was a Letter R on the Ground (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Went First**: do you see the heart, and does the wall look like a barrel?
+2. **There Was a Letter R on the Ground**: do you see the cars over the edge, from underneath?
+
+## 🔴 They Put a Number on His Ear and Would You Pass the Salt, Please, Over His Tail (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Put a Number on His Ear**: does the core look like an Egyptian king on a hook?
+2. **Would You Pass the Salt, Please, Over His Tail**: do you see the dinosaur, and the gentlemen on both sides?
+
+## 🔴 He Thinks That It Is the Twentieth of August and It Ate the Corn and Everybody Waited (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Thinks That It Is the Twentieth of August**: do you see a tent with somebody looking out?
+2. **It Ate the Corn and Everybody Waited**: do you see a duck, and the wheels in its side?
+
+## 🔴 They Had to Lick the Walls and It Was Only One Hoop (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Had to Lick the Walls**: does it feel round, with frost on one side?
+2. **It Was Only One Hoop**: do you see the split and the wave?
+
+## 🔴 Nobody Spilt Any Coffee and It Would Not Melt in the Bath (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Spilt Any Coffee**: do you see the cup, and the rollers under the floor?
+2. **It Would Not Melt in the Bath**: does the core look like ice?
+
+## 🔴 It Was Five Seconds Out and Mind Your Head, My Lord Bishop (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Five Seconds Out**: can you tell the time from the core?
+2. **Mind Your Head, My Lord Bishop**: does it feel like walking down a tube?
+
+## 🔴 Nobody Had Ever Seen the Back of It and He Would Like to Know Who Did That Button Up (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Had Ever Seen the Back of It**: do you see a moon that is only half drawn?
+2. **He Would Like to Know Who Did That Button Up**: is the penguin the first thing that you see?
+
+## 🔴 They Thought That He Had the Carrots and It Went Very Well for the First Twenty Minutes (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Thought That He Had the Carrots**: do you see the hat first, and then the rabbits?
+2. **It Went Very Well for the First Twenty Minutes**: do you see that there is a ship over your head?
+
+## 🔴 It Started When He Tripped Over It and It Is on the Top Shelf, Behind the Vinegar (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Started When He Tripped Over It**: can you find a giant, an octopus and a wheelbarrow?
+2. **It Is on the Top Shelf, Behind the Vinegar**: does the core read as a flask half full of orange water?
+
+## 🔴 She Asked for One That Had Gone Off and There Really Was a Moth (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Asked for One That Had Gone Off**: does the core read as a melon with fur on it?
+2. **There Really Was a Moth**: do you see the moth at once?
+
+## 🔴 It Knew When the Games Were On and Please Do Not Breathe on It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Knew When the Games Were On**: does the core read as a machine with a dial?
+2. **Please Do Not Breathe on It**: can you see the window and somebody with a big nose in the ball?
+
+## 🔴 Nobody Knows Where the Switch Is and He Only Went for a Cup of Tea (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Knows Where the Switch Is**: does the core read as an old light bulb from the way in?
+2. **He Only Went for a Cup of Tea**: does the core look as if it is about to drop?
+
+## 🔴 The Sheep Was Not Asked and He Lives in the Left Leg (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Sheep Was Not Asked**: does the core read as a grand old paper balloon?
+2. **He Lives in the Left Leg**: do you see three boys in one bed, and the elephant round them?
+
+## 🔴 The Clothes Go Up and the Men Go Down and That Is Where They All Fall Through (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clothes Go Up and the Men Go Down**: can you read the word on the soap, and do the clothes look like clothes?
+2. **That Is Where They All Fall Through**: do you see that the horses are above you, and that the core is a toffee apple?
+
 ## 🔴 They Keep It Right with Pennies and It Is Not Him, but It Is Very Like (2026-12-25)
 
 Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Buried the Cheese Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Buried the Cheese
+  Description: It started in a baker's. By Sunday morning you could see it from the other side of the river, and the Lord Mayor was got out of bed to look, and said that it was nothing much, and went back. That was on Sunday. Now it is Tuesday, and it is at the end of the road. You have to pick what to take. All down the street people are throwing things out of the windows and into boats, and one boat in every three has got a harpsichord in it. The man at the top of this hole works for the navy, and he knows the king, and he writes everything down. He has moved the money, and the plates, and his wife. He did that in a cart, in his night shirt, which he also wrote down. Now there is the wine to do. And then there is the cheese. It is a whole one, from Parma, it takes two men to lift, and it was the best present that anybody ever gave him, and it is not going to be toasted. So he has dug a pit, with a friend, in the dark, with the sky all red. The fire stopped at the church on the corner. His house was all right. He wrote about that, too, and about the cat with no fur on that they got out of a chimney, and it was alive. He never wrote down if he went back for the cheese. The core is the cheese.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16cf8062f63a48a20ed5f51681170e6c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0782a21438776d35991ca03447d4d7c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 123554200
+    RestlessExitVolume: 123551000
+    FrenzyEnterVolume: 123613600
+    FrenzyExitVolume: 123604000

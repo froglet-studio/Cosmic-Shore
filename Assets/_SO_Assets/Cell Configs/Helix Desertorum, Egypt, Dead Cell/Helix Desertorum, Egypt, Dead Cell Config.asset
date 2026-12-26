@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Helix Desertorum, Egypt, Dead Cell Config
+  m_EditorClassIdentifier:
+  CellName: Helix Desertorum, Egypt, Dead
+  Description: Somebody sent it from Egypt, in a box with a lot of other ones. A man took it out and looked it up. He put some glue on it, and stuck it on a card, and he wrote on the card in very small writing, and it went in the case. It was there for four years. People came past and looked at it. There was a school. Then one morning a man was dusting, and he saw that there was something on the paper. It was a sort of a shine, and it went round in a circle. He thought about it for a bit. Then he went and got a bowl of warm water, and he put the card in, and everybody stood round. For ten minutes nothing happened. Then it put its head out. It looked at them. It had been walking about on that card in the night, looking for the way off, and there was not one, and it had gone back in and shut the door and waited. They gave it some cabbage. It lived for another two years, in a jar, and somebody came and painted its portrait, and it is in a book. They did not send it back to Egypt. After that they went along all of the drawers, and they tapped on every single one. The core is the snail. It is looking at you, and it would like to know what year it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bf2a3b36265b9a2ab32829b029ac6736, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c99d4b3859145dab1ccdc217b41a927, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fdd8f9597946bc71bbd0cac8fe566ee7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 124854200
+    RestlessExitVolume: 124851000
+    FrenzyEnterVolume: 124919600
+    FrenzyExitVolume: 124910000

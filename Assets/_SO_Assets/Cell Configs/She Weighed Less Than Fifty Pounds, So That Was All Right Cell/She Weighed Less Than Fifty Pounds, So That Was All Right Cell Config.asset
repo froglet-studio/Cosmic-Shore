@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Weighed Less Than Fifty Pounds, So That Was All Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Weighed Less Than Fifty Pounds, So That Was All Right
+  Description: You could send a parcel by post, that was new, and it was very cheap. You could not send anything that would bite, or smell. You could send chicks. They had to be alive, and under fifty pounds. Her mother and father looked at the price of a ticket on the train, and then they looked at the rules, and then they looked at her. She was going to be six. She weighed forty-eight and a half. So they took her to the post office, and the man weighed her, and he thought about it for some time, and he put her down as a chick. It was fifty-three cents. They stuck the stamps on the back of her coat. She went in the carriage with the letters, with a man from the post, who was a sort of cousin, and he sorted, and she sat on a sack. It is seventy-three miles. The train stopped at every place that there was, and they put off a sack and took on a sack, and at each one he looked to see that he had not put her off. When they got there it was late, and there is a rule, that parcels wait at the office until the morning. He looked at her. He took her round himself. Her grandmother signed for her. They changed the rules after that. The core is her. She has been told not to touch anything, and she is not going to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a45f56e4bfaff8a95967c84aecdf529, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f00120269daa8433cc64df1bb3db5f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 120614200
+    RestlessExitVolume: 120611000
+    FrenzyEnterVolume: 120673600
+    FrenzyExitVolume: 120664000

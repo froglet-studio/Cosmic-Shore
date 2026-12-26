@@ -371,6 +371,170 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Fat pipes** (The King Is Coming Round by the Left): eight long sides and a collar every 150, bent with round corners, in three colours. Six vertical ones with the core between them make a hall of pillars that nobody has to explain.
 - **Big bricks** (The Fourth Panel from the Left): lay the core in courses by hand, panes 40 thick and as long as a hand, each pushed out a little more or less than the next. It is 200 prisms in place of 1,400, and it is plainly a wall.
 - **Come in through something** (They Keep It Right with Pennies): the clock face at the front has no glass in it, so its two gold rings and its numbers stand all round the picture from the way in, and the core sits in the middle of them. Two more faces, one on each side, show what it is. The first draft had the faces at the corners, where you only saw their edges.
+- **A crowd with nobody in it** (The Clothes Go Up and the Men Go Down): thirty empty suits of clothes on hooks, all turned to look at the way in. At one size and facing the middle they were scraps; at 1.25 to 1.75 the size, hung lower towards the wall and turned to the front, you can count the buttons.
+- **True stories are fresh ground** (The Sheep Was Not Asked, He Lives in the Left Leg): of thirteen jokes about places, twelve were already in the game; of twelve true stories, ten were free. Take a real day and tell what the people in it were worried about.
+- **Hang the core from something** (Nobody Knows Where the Switch Is, He Only Went for a Cup of Tea): nine brass rings on top make a ball a light bulb, and a thin neck and a funnel make it a drop. The outline tells you what it is before the coat does. Leave the way over the core empty for it.
+- **A flat dial on the front of a ball** (It Knew When the Games Were On): one ring 352 out with 56 teeth on it, a ring of marks, four little toothed wheels and two pointers, all flat at 500 to 570 in front of the core. It makes the core a machine, and nothing behind it needs explaining.
+- **Something sitting on the core** (There Really Was a Moth): a moth with wings 330 across in rows of scales, gold with two violet bands, 560 out on the front of a plain ball. Fly round it and you see that it is sitting on something.
+- **Half full** (It Is on the Top Shelf, Behind the Vinegar): gold below a wavy blue line and thin pale stripes above it make a ball a flask with something in it. A neck, a stopper and thirty bubbles finish it.
+- **A crowd of one small animal** (They Thought That He Had the Carrots): a rabbit in twelve prisms, a hundred and fifty times, in four colours, every one turned a little differently and one ear in three bent. Put them on every ledge that the room already has.
+- **A thing that is half finished** (Nobody Had Ever Seen the Back of It): draw the top of the core solid and the rest as thin lines, with one bright bar between them. It says that something is still arriving, and it needs no words.
+- **The way in down a tube** (Mind Your Head, My Lord Bishop): rings of plates round the line of sight, a hoop of colour at every second join, and the core hanging in the middle like the end of a corridor. It has more depth than any round room, for very few prisms.
+- **An everyday thing, enormous and dead level** (Nobody Spilt Any Coffee): a cup turned on a lathe, that is rings of plates whose radius follows a curve, reads from anywhere, and a saucer under it gives the room its middle.
+- **Be inside a real ball** (They Had to Lick the Walls): when the thing in the story is round, let the wall of the cell be the thing itself, plate by plate, with round windows on the sky and one side of it different from the other. No floor plan, no corners, and it reads at once.
+- **A lit room inside the core** (He Thinks That It Is the Twentieth of August): leave a door out of the coat, line the hole with a second, smaller coat, and put somebody in it. The core stops being a ball and becomes the only warm place in the cell.
+- **A face needs its hat, its cloth or its hair at both sides** (They Put a Number on His Ear): a gold ball with eyes is a moon. Striped flaps that stand out past the ball, flat to the way in, make it a king.
+- **A heart, a leaf, a star for a core** (The Cat Went First): take the outline as points, fill it with a grid, and give each plate a height from how far it is from the edge. It is a cushion, front and back, and it is still at least 492 from the middle, so the core hides inside it.
+- **A spiral shell** (Helix Desertorum, Egypt, Dead): colour the coat by an angle that grows with the root of the distance from the middle, leave a thin seam out, and lay one bright rod along it. With a foot under it and two eyes on stalks beside it, it is a snail from anywhere.
+- **Flames, leaves or ribbons round the core** (The Beavers Carry Their Babies in Their Arms): rows of flat rods that start on the ball, sway as they climb and lift off it at the tip. The core shows between them, and the outline is no longer a ball.
+- **Something coming through a wall** (It Was Only a Train on a Sheet): a flat sheet across the whole cell a little behind the middle, a torn hole in it with its edges bent towards you in another colour, and the core half way out. Lines on the floor that come straight at the way in do the rest.
+- **A horse from the front** (He Was Looking at Your Eyebrows): a ball alone never reads as a long face. Put a second ball, less than half as wide, low on the front of the core for the muzzle, carry the stripe down over both, and set the eyes right out at the sides.
+- **A hat with a wide brim** (You May Come Out When You Have Chosen Somebody): courses of thin plates out to 720 units, dipping a little at the edge, with a rim in another colour. The whole core changes its outline, and thin plates keep one team from outweighing the others.
+- **A crowd of balloons** (He Had Only Wanted to Go Up about Thirty Feet): walk down a spiral of points, give each a ball, and take it only if it clears all the ones before it. Three distances let the later ones sit behind the first. The strings run round the core and meet under it, and that is what makes it a bunch.
+- **Lines across a ball** (She Could Do Three Stars a Minute): cut the core into fifty-four slices, leave out the slices where a line goes, and stand the lines a little proud in the darkest colour. Thick and thin, at uneven distances, or it is a beach ball.
+- **A creature that is carrying something** (He Had to Be a Soldier or He Could Not Get on the Boat): bring both arms round the front as big plain rings and put a flat box across them, low and close to the way in. A face alone looks at you; a face with its arms full is doing something.
+- **A face everybody knows** (There Is Nothing in There but Shoes): a tall oval, hair in long waves down both sides, lids, no eyebrows, a very small mouth, and the landscape on the core behind it. Put the frame round it a little behind the ball, and people say the name at once.
+- **Ironwork** (It Is the Only Place Where You Cannot See It): one helper, two long bars and the crosses between them, bent along any two curves. Legs in the strong colour, everything behind them in plain blue, and leave the wall out altogether: the sky through the holes is what makes it iron.
+- **A creature that is all shell** (There Was Always Another Lettuce): seventeen middles on the ball, each plate takes the nearest, and a violet line where two are nearly as close. Do not put rings inside the plates as well: with three colours on one shell it is noise. Turn the animal side on, or its head hides everything.
+- **Something stuck in a face** (The Moon Has Asked for Five Minutes): run it out from the ball at a slant, a third as wide as the face and as long as the face is high, with a torn collar round its foot. Leave the other eye very round. The rest of the room can be plain.
+- **A bell, a vase or a pot round the core** (They Sent the Bell to Siberia): write how far out the side is at nine heights, lay level courses to it, and lean every plate with the slope. Wide at the bottom, it is much bigger than the core and still clear of the way in. Keep the plates thin, or one colour outweighs the rest.
+- **A tabby that reads as a cat** (They Would Have Come, but for the Cat): stripes only on the forehead and the cheeks, wide enough for three plates, and the middle of the face left in one colour. Stripes all over are noise.
+- **Real chain** (It Lurched at an Officer): each link an oval of ten small plates, and every second link turned a quarter. About 116 units from link to link. Three of them round a thing say prisoner before anybody reads a word. Leave them out where the padlock is.
+- **A drum round the core** (Then They Hired a Band): a plain barrel in one colour, two hoops in another, and one rope in a zigzag in the third. Three things, three colours, and it can be read from the far wall. The best new shapes are this simple.
+- **A fiddle round the core** (You Do Not Hear It, You Feel It in the Chair): a table of how far out the side is at thirteen heights gives the outline, the waist stays outside the core, and the front is one flat face in one colour with nothing on it but the holes, the bridge, the strings and the bow. Squash the body till the neck is in the picture.
+- **A cloud** (It Always Rains Fish in June): fifteen balls round the core, each keeping only the plates that are outside of all the others. Eyes and full cheeks go on the front one. Leave the balls at the back in plain blue.
+- **An old car from the front** (It Was Not There on Saturday): a tall radiator with an arch on top, two lamps bigger than they should be on each side of it, a bumper, and mudguards. The lamps do the work of eyes, so leave everything else plain. A box round the core needs its floor let down in the middle, or it lies too near.
+- **A cup round the core** (The Dog Found It): how far out the side is at twelve heights, wide at the rim, narrow at the stem, and wide again at the foot. Two handles outside of the ball say cup from any side.
+- **A very famous face** (They Came to Look at the Four Hooks): what is left out matters as much. No eyebrows, heavy lids above and below the eye, a high forehead, hair parted in the middle in long ropes that stand clear of the ball, and a mouth that turns up only at the ends.
+- **A stone column in frills** (They Did Not Tell Anybody for Fourteen Years): fourteen rows of short hanging plates, each row as wide as the column is at that height, every second plate turned the other way, with the bottom edge going up and down. One colour to a row. It holds the core inside it from the floor to the roof, and nobody has to be a face.
+- **Twice** (Please Do Not Tell the Ones Who Are Still Outside): a small class in the way of `plate` that puts every plate down a second time, upside down, under one level. Everything above still water is then under it as well, people too, for no work at all. A few broken rings lie exactly on the level. Put it a little below the way in, or it is only a line.
+- **Upside down** (The General Had Left His Car There): a sleeper that hangs from a beam. Its face is the low part of the core and its ears stick out below it, and nothing else in the room is turned over, so it is read at once.
+- **Pictures on a rough roof** (Papa, Look, Oxen): one function that says which team, if any, a point of a flat square is, then small plates laid along the wall wherever it answers. Fifteen big bison cost under two thousand prisms and stay sharp from the way in. Give half of them a turn and a run.
+- **A thing far bigger than the core** (It Is Still Good, You Just Can Not See It): a stone wheel twice as wide as the ball, with the core showing in the hole. Its faces are rings of plates on a flat cone that just clears the ball, so nothing is lost. Paint only the side you see and leave the back and the rim plain, or one team outweighs the others.
+- **Something half full** (The Country Has Sprung a Leak): leave the skin of the core off above a wavy line and put thick ribs and bands round the whole ball. The ribs say glass and the filled half says water, and you can see right through the top of it.
+- **A tilted disc round the core** (To Whoever Finds This, Hello from Everybody): rings of plates with the core as the label in the middle, leaned towards you so that you see its whole top. Small people standing on it all lean with it. The dark round it may stay almost empty, with one clear thing at a time.
+- **Writing nobody can read** (The Pictures Are Good, Though): five small signs made of one to six thin plates, laid in rows on tall pages with uneven gaps. It reads as handwriting from far away and holds up close. A whole wall of it costs about four thousand prisms, so keep the rest of the cell light.
+- **Tall separate pages** make a better wall than a round one: each is bent a little across and curls over at the top, and the dark shows between them.
+- **Something being lifted** (He Would Only Do It When You Had Gone): three poles, a chain and a very small man. The weight is told by how small he is.
+
+- **Layers of rock** (At Twelve Kilometres It Went Soft): colour the wall by height plus a slow wave, and let one in three layers have a colour. The bands then sweep down both sides of the view and point at the core, which a plain level band does not.
+
+- **Stairs** (She Said Not to Stop): one function lays flat treads along any line of points and a banister down both sides. Straight flights that lean across the view are seen as stairs. Flights that wind round the core are only seen from close by, so have some of each. Where a line of points has a gap, leave the tread out, or one board goes across the whole room.
+
+- **A ball that goes sideways** (He Told Them That It Was for the Post): a round carriage in a round pipe that runs left and right, with the front of the pipe cut away and the fan standing at one end where you see its blades. Windows are gaps in the skin with a gold frame top and bottom and a head in each.
+
+- **A picture on the core** has to leave a wide edge of plain ground round it, and its horn and its outline have to stand up off the skin. The first one filled the ball and was only a purple ball.
+- **A machine in the ceiling** (We Could Have Just Had a Lamp): cut the ceiling into rings with gaps between, hang one planet through each gap, and stand the wheels above it where they show through.
+
+- **Stained glass on a ball** (What Did You Think That All the Buckets Were For): a flower of eight petals, one flat colour to a petal, with thick pale lines along the edges. Twelve petals with a second colour inside each came out as speckles.
+- **Pillars round a core** stand on the arc away from the way in. Two of eight stood in the door and hid the room.
+
+- **Crystal branches** (The Floor Was Roaring): one function that forks into three, then two, each time shorter and thinner, bending down and then up at the last. Hang them from the roof, stand them on the floor, and let the biggest go out from the core on every side.
+- **A blue ball on a blue wall is lost**, also in a cave. The middle needs its own colour.
+
+- **Stone straws**: three hundred thin rods of very different lengths, most short and a few very long, each with one drop of another colour on the end. They make a cave more than any wall does.
+- **Curtains of stone**: eight narrow strips side by side that wave, longer towards the wall, striped across.
+
+- **Pictures on a round wall**: a gold frame of four plates and six patches of two colours inside is enough for a picture. Four rows of thirteen fill a gallery, and one empty place is seen at once.
+- **A curled wig** (Nobody Is to Open a Window): short open barrels, 96 long, two rows down each side and one row over the top, every second one in the wall's own blue.
+
+- **A hedge from the inside**: do not throw leaves at random, because most of them fall on each other and are lost. Two loose lattices, 44 round and 14 up, each leaf moved a little, with some windy gaps for the lamps to show through.
+- **A black bird** (There Have Got to Be Six): there is no black, so violet in front and cyan behind, a head nearly half as wide as the body and turned to the side, or the beak can not be seen. What it is holding needs another colour from the beak.
+
+- **A bear** (There Was Nothing in the Rules about a Bear): one colour all over, a small muzzle in the second colour with fine plates, a wide nose on top of it, and round ears set out at the sides so that no hat can hide them.
+- **A flat square hat**: ten by ten plates turned a little, and the string hanging over the front edge.
+
+- **Things that frame a face** (She Has a Paper to Say That She Is Normal): a hat brim as wide as the way in shows, a collar in pleats under the chin, and one long beam over the top with something hanging at each end. The face can stay simple.
+- **Pleats**: seventy long thin plates laid out from the middle, every second one tipped the other way.
+
+- **One bright side is enough**: when a big box is all one colour that colour outweighs the rest. Paint the front only, and leave the sides and the back in the plain blue.
+- **A face doing something hard** (He Ran Out of Water over the Sea): eyes as wide as they go, brows up in the middle, two rows of teeth shut inside a wide lip, and drops flying off.
+
+- **An elephant from the front** (Nobody Had Told Him about Snow): two bumps for the forehead, eyes far out at the sides, a trunk made of rings that comes at you and turns up at the end, and ears with a different colour inside, or the mountains swallow them.
+- **A crowd that is dancing**: the same small figure thirty times, each turned a random way, with one arm straight up and every second one off the ground.
+
+- **A canopy** seen from below: thirteen branches with a flat puff of leaves at two places on each, and nothing between them, so the sky shows.
+- **An arch over the core** (There Was One Stone Left Over): one big arch, 596 across from the middle, frames the core like a picture, and the bridge can stop where the cell stops.
+
+- **A handle, a halo or a crown behind the rim**: from the way in the front rim of a wide thing hides whatever stands behind it. The handle of a bucket had to go up to 1,080 at the middle before it showed at all.
+
+- **Birch trees**: small pale rings up a pole with dark ticks at uneven heights, no wall behind them at all. Thirty of them are a forest and you can fly between any two.
+- **Shaggy** (The Emus Won): long thin plates combed down and out from a parting, turned by a random bit, in one colour with a few odd ones. How high a head may stand: at the middle of the cell about 1,000 up is still in the picture, but at 500 nearer the way in only 600.
+
+- **A turban or any wound cloth** (It Was a Machine, and It Had a Cold): nine courses in two colours, each tilted the other way from the last, widest at the middle and standing out past the ears.
+- **A board for a floor**: squares of 118 in violet and blue, with chess men as tall as people, and one of them lying down.
+
+- **Something to sit on** (He Has Been Up There Since the Middle of June): a pole that gets thinner on its way down, and a crowd of specks under it, says how high up you are better than any cloud.
+- **Growing one figure**: a small class that hands plates, rings and rods on, k times as big about a point, so a person drawn at the usual size can be the hero.
+
+- **A shiny thing** (the same cave): plain blue plates, two thin pale bands that bend round it, one bright spot, and a dab of another colour low down on the far side. It needs its dish under it to be a lid and not a ball.
+- **An instrument with the core for its body** (One of Them Blew Out His Candle and Left): holes in the skin with a pale edge, strings standing off on a bridge, a neck going right out at the top and a bow across everything.
+
+- **The skin of the core has a limit**: past about 2,500 plates of the usual size they touch along the middle, and the kit takes a whole band out of the face. Stay at 2,450.
+- **Pigeonholes** (She Weighed Less Than Fifty Pounds, So That Was All Right): a grid of thin orange boards down both sides of a tube, a few pale letters in most of the holes.
+
+- **Hands coming down through a roof** (Please Do Not Guard Them Too Well): a violet sleeve, a cyan hand with a flat palm and four fingers a little apart, one and three quarter times as big as you think. Small hands read as roots.
+
+- **Shelves all round** (the same cave): a blue back, a violet board and thin upright plates with some missing. It is the cheapest rich wall we have.
+- **Hundreds of people who are watching** (Nobody Is to Say a Word): one ring and one small ball each, on three steps. Orange heads in rows read as a crowd from right across the cell.
+
+- **A hole with something going on at the top** (He Has Buried the Cheese): dark plain walls below, a lit ring of small houses above, and the flames leaning in over the middle. Keep the top edge low, about 210 up, or the houses go out of the picture.
+
+- **A boot, a shoe or a foot** (He Was the Only One Who Stood Still): the core is only the toe. Straight on it looks like a flask. Turn it until the leg stands clear beside the ball, and let the sole run under both.
+- **People who are not there**: thin blue rings, three deep, each a step behind the last.
+
+- **Points on a crown** (It Is Only the Head So Far): start them at the FRONT rim and lean them out like a fan. From the middle of the crown they stand behind its own front edge and nobody sees them.
+
+- **Patches on an animal** (She Had a Raincoat Made): thirty points on the ball, every plate takes the nearest, and the plates that are nearly as close to a second one are the pale line between. With sixty points the patches turn into noise.
+
+- **Crystals as six flat sides and six leaning ones** are cheap, and a group of them, one in three very tall, makes a wall into a place.
+- **People who are turning away** (They Said That They Would Rather Not Look): everybody in a room looks at the core, so a room where nobody will is a story before a word is read.
+
+- **A wall of drawers** is a grid with a knob and a label on each, one in eight pulled out, and a glass case here and there with something small in it. It is the most detail that a wall can have for four prisms a square.
+- **One soft thing that pretends to be hard** (Do Not Lean on the Tank): seams, a stopper, a patch, and a gun that droops.
+
+- **Layers in a wall tell the time** (There Was a Letter R on the Ground): one thin row in another colour for each age, tiles, bricks, roots, and the way down through them is the story.
+- **Things seen from underneath** (cars, boats, tables) are a cheap surprise: a chassis, four wheels and a pipe.
+
+- **Numbers on blocks** in seven strokes cost about fifteen prisms each, and they tell the whole story of a thing that was taken apart. Work out which side is right as it is read, and look at one in the picture before you make eighty.
+- **A beast with feet** (Would You Pass the Salt, Please, Over His Tail): the core is the whole animal when it has two feet under it, a horn, a wide beak and a tail going round behind. The guests sit on both sides, small, and they make it large.
+
+- **Ice from planes** is good for walls too: 74 planes, the plates near a join left out for the cracks, and one plane in five in cyan.
+- **A machine that is an animal** (It Ate the Corn and Everybody Waited): the outline is the animal and the hole in its side is the machine. Neck, beak and wing go outside the ball, so the shape is there from the door.
+
+- **A disaster at its first second** (It Was Only One Hoop): a split down the front of the core and a low wave that already carries a table, a chair and a cat. The wave stays under the line of sight so that the core is still whole behind it.
+
+- **Cut the floor away at the front** when the story is underneath it: take the floor out where sin(a) is over 0.3, and the way in looks at both storeys at once.
+- **A lump with flat sides** (It Would Not Melt in the Bath): give each plate of the core the direction of the nearest of 46 planes, and colour the plates where two planes meet. It is ice at once, and it costs nothing.
+
+- **A dial needs a pale face** (It Was Five Seconds Out): put the pattern in one colour, the numbers in a second and the hands in a third, and leave the rest of the face the colour of the wall inside two bright rings.
+
+- **The hero is never the colour of the wall** (He Would Like to Know Who Did That Button Up): a blue penguin in a blue rock pool was lost; in cyan it is the first thing that you see, and nobody minds what colour penguins are.
+
+- **A ceiling made of a ship** (It Went Very Well for the First Twenty Minutes): twenty-one rows of planks bent round the way in, with pairs of ropes under them, are both a wall and a story. The ropes hide nothing, because they go round the picture and not across it.
+- **A big hat on the core** is two bent sheets with a gold line along the top; leave the eyes under it and nothing else on the face.
+
+- **Drawers that somebody has been through**: one drawer in seven pulled out 150 with papers over the edge tells the whole story of a wall.
+- **A palace of one arch** (It Started When He Tripped Over It): an arch with a ledge and one of six stone animals in it, eighteen round and three high, never the same twice in a row. Keep the walls blue and let only the animals have a colour.
+- **What is behind the core is hidden**: from the way in, a thing shows only if it stands more than 0.62 of its distance to the side. The giants went from the back to the sides.
+
+- **A wall of small round things** (the same): a rack forty wide and ten high, a ring and a bar, then two lamps and a bar, in turns, with a bundle of three coloured wires every fifth. It looks like a machine from any distance, for 1,500 prisms.
+- **Fur** (She Asked for One That Had Gone Off): thin plates that stand up from the skin, leaning all ways, longest in the middle of the patch. Flat patches of the same gold looked painted on.
+
+- **A reflection** (Please Do Not Breathe on It): a ball is a mirror if it has a window on it that is bent the way the ball is, a bent line for the edge of a table, and somebody with a very big nose.
+- **Ropes and pipes tie a scene together**: two divers a long way apart belong to the same boat because their air pipes meet under it.
+
+- **One bright line on a plain ball**: the wire in the bulb is a single gold line 40 wide with a thin violet one on it, and it reads from the way in better than any face.
+- **A flat side in panels** (`pan` in mk229): six calls draw a fire engine that looks like one.
+- **Shine is a window**: six pale panes high up on one side of a dark ball make it wet.
+
+- **The inside of a statue is a ribcage**: hoops in three colours that get smaller towards the back, on plain blue plaster, with a few holes where the moon comes in. It frames the core better than any wall we have made.
+- **A patchwork needs seams**: patches 0.42 across with a plain blue line between, three colours in turn. Without the seams it is a rash.
+- **A palace is one window, many times**: two panes, a gold line above, a sill, and in two of every three somebody leaning out with an arm up.
+
+- **Write on the core** (the soap): four letters in lines 34 wide, inside an oval of gold, read from the way in. At 44 wide they ran together.
+- **Things above a floor that you look up at are hidden by that floor** (That Is Where They All Fall Through): keep the floor just over eye height, cut its front away, and turn the two nearest horses side on. Nothing up there may be blue, because the sky is.
+
 - **Rings of blocks that get smaller** (It Is Not Him, but It Is Very Like): a stone beehive is twenty rings, each block 58 thick, with the front left open and one long row of stones over the gap. It reads as a tomb before you have seen what is in it.
 - **A face that is not a cartoon**: shut eyes, a long straight nose, a thin mouth and a beard in lines, all gold on gold with violet between. It looks nothing like our other faces.
 

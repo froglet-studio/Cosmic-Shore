@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Do Not Tell the Ones Who Are Still Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Do Not Tell the Ones Who Are Still Outside
+  Description: The volcano finished about four thousand years ago, and when the lava had run out of the middle it left a tunnel behind, going all the way down to the sea. People used to hide in it from pirates. Now you pay and you go down with a guide, forty at a time, and it is all red and black and very well lit. The last bit is the best bit. The guide puts up a hand and everybody stops. You are standing at the edge of the biggest hole that you have ever seen. It goes down as far as the roof goes up. There are people who sit down. There are people who say that they are quite all right where they are, thank you. The guide says to keep hold of the children. And then the guide says, does anybody want to throw a stone. A small one. And there is always one person who does. And nobody is ready for it. It goes plip. And the whole of the hole wobbles. It is a pool, and it is about an inch deep. You were looking at the roof. Then you all laugh, much too loudly, and the guide waits, and then they ask you to do one thing for them, and it is the name of this cell. The core is the bit of the roof that hangs down in the middle. So is the other half of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7beaa256d1b6f01bda6779e25c5d901, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70558cab26f6c6c96120c72a3b7915e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3f06bf1f5a3489a829166f43e5a7374, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 104036200
+    RestlessExitVolume: 104033000
+    FrenzyEnterVolume: 104173600
+    FrenzyExitVolume: 104164000

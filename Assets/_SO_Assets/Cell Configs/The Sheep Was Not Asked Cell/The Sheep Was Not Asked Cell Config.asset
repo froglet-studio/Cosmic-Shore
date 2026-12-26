@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Sheep Was Not Asked Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Sheep Was Not Asked
+  Description: Nobody knew if there was any air up there. Somebody had to go and see, and there was a good deal of looking at shoes, and then somebody said, what about a sheep. So there is a sheep, and there is a duck, who has been up before and does not see what the fuss is about, and there is a cockerel. It is made of paper and sacking. It is blue, and it has got suns on it with the king's face in, because he is paying. There are eighteen hundred buttons holding it together. They filled it up with smoke, and they made the smoke out of straw, wet wool and old shoes, because they believed that it was the smell that did it. The queen has gone in. The king is looking through his telescope and he has got the wrong end of it. A hundred and thirty thousand people are holding their hats. It went up for eight minutes and it came down in a wood. The first person to get there found the sheep eating. The cockerel had hurt his wing, and for a week all of the cleverest men in France wrote to each other about the thin air. It was the sheep. She had sat on him. She was given a field to herself for the rest of her life. She never said anything about it, but she would not go under a tree. The core is the balloon. It has just let go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 27db5069d11dd02850d2f9b19cb590c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cde10f57b1d7d2470075d742b9b73853, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 113952200
+    RestlessExitVolume: 113949000
+    FrenzyEnterVolume: 114016600
+    FrenzyExitVolume: 114007000

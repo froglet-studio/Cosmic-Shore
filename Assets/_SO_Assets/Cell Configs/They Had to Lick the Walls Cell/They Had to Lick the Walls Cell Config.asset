@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Lick the Walls Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Lick the Walls
+  Description: Nobody had ever been that high. So a very tall professor had a ball made, by some people who made barrels for beer, and he painted one half of it black and one half of it white, and hung it under a balloon. If you are cold then you turn the black side to the sun. He and his friend had baskets on their heads, turned upside down, with a cushion in, because they could not get any proper helmets. They went up at four in the morning while they were still asking whether they could. In twenty-eight minutes they were nine miles high. Then it whistled. There was a hole. They filled it up with cotton wool and some grease. Then the motor broke, so the ball stuck with the black side to the sun, and it was a hundred degrees. They had one bottle of water. Then they pulled the rope to come down, and the rope was in a knot. So they sat there. All day. Everybody underneath thought that they were dead, and the newspapers said so. There was some frost on the walls, on the white side, and they licked it. When the sun went down the balloon got cold, and it came down by itself, very gently, on a glacier, in the dark, and they got into the balloon and went to sleep. The core is what was in the window. The sky was black, at lunch time. They were the first two people who had ever seen that it is round. He said that it looked like a dish with the edge turned up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 764cfb7ae4669ef9a96e6b9abd461a0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c70e2db97b2030f8f9716219b7df6376, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 186673200
+    RestlessExitVolume: 186670000
+    FrenzyEnterVolume: 186732600
+    FrenzyExitVolume: 186723000

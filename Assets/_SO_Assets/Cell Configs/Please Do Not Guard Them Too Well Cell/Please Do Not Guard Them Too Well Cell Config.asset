@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Do Not Guard Them Too Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Do Not Guard Them Too Well
+  Description: Nobody would eat them. They were lumpy, and they were not in the Bible, and everybody knew that they gave you spots. There was a chemist who knew better, because he had been in prison in Prussia for three years, and had had nothing else, and was very well. He tried giving dinners. He gave the queen the flowers to put in her hair. People said, how nice, and had some bread. So he asked the king for a field, a bad one, all sand, and he planted it, and then he asked for some soldiers to go round it. They had bayonets, and they were told to look as fierce as they could, and not to let anybody near. And they were told that at six o'clock they could all go home. And that if anyone offered them money, to take it. People came and looked at the soldiers. They thought, well, whatever it is, it must be good. After it got dark the field was full of people, in their stockings, with sacks, all being terribly quiet, and all bumping into each other. He came out in the morning, and there were holes everywhere, and he was so happy that he cried. The core is the best one. Somebody has just got two fingers on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a357e13c203e9741cb3f8b51927b038a, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c1f424d063f4fbeff584eba9c978e12, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f6f58f2d70061ede8b8ab62bfcedd6d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 150911200
+    RestlessExitVolume: 150908000
+    FrenzyEnterVolume: 151008600
+    FrenzyExitVolume: 150999000

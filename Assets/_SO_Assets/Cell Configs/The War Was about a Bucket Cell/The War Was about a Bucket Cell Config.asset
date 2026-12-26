@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The War Was about a Bucket Cell Config
+  m_EditorClassIdentifier:
+  CellName: The War Was about a Bucket
+  Description: It is an ordinary bucket. It is oak, with three iron hoops, and it came from a well by the east gate of Bologna, and some boys from Modena went in one night and took it. That is not why there was a war. There was a war because one lot of towns liked the pope and the other lot liked the emperor, and they had been at it for about two hundred years, and you could tell which was which by the shape of the tops of the walls. But if you ask anybody, they will say that it was the bucket. Bologna said, give it back. Modena said, no. So Bologna came with thirty thousand men, and two thousand horses, and the pope, more or less, and Modena had seven thousand. It took about two hours. Bologna ran away. They ran for fifteen miles, right back into the town, and shut the gates. The men of Modena stood about outside. They did not want the town. They had a horse race, round the walls, to be annoying. Then they went home with the bucket. They hung it up on a chain in the bell tower, and they locked the door, and it is still there. Well, that one is a copy. The real one is in the town hall. You are not allowed to touch it. It has never been used for water again. The core is the bucket. It would not mind some water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b758497962e3f6f506aed680983497fe, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e1f0396bf1bbb1bf0a33a962f4e125c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c745d59de220849ceb4d1206194dfb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 136345200
+    RestlessExitVolume: 136342000
+    FrenzyEnterVolume: 136482600
+    FrenzyExitVolume: 136473000

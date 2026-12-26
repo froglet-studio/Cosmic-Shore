@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Emus Won Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Emus Won
+  Description: There were twenty thousand of them. They had come in from the desert, as they do, and they had found that somebody had planted eight hundred miles of dinner. They ate it, and they sat on what they did not eat, and they left holes in the fences. The farmers had been in the army, most of them, in the real one, so they knew who to write to. The army sent a major, and two men, and two machine guns, and a man with a film camera. They hid by a dam. A thousand emus came along. The gun fired, and then it stopped, and nine hundred and eighty-eight emus were not there. The major thought that perhaps they should be on a lorry. So they tied the gun on to the lorry. The lorry could not catch them, and it bounced so much that nobody could hit anything, and one emu got caught in the steering wheel, and they went through a fence. By the fourth day the emus had made some arrangements. Each lot of them had a tall one, with black feathers, who stood and kept a look out while the others had breakfast. The major said that if he had some soldiers like that he could face any army in the world. Somebody asked in the parliament if there would be a medal. They said that it should go to the emus. The core is the tall one. It has seen you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d139d8a43cce4d58e990a86feb16d3f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e636dd050b629e1725d6a274a799a0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 75084200
+    RestlessExitVolume: 75081000
+    FrenzyEnterVolume: 75136600
+    FrenzyExitVolume: 75127000

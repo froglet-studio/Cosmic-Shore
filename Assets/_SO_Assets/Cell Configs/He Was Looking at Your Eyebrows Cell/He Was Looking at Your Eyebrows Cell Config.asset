@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Looking at Your Eyebrows Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Looking at Your Eyebrows
+  Description: He was called Hans, and he belonged to a man who had taught mathematics, and who had a very big hat and a bad temper. You asked Hans a sum, and he tapped the answer on the stones with his foot. He could do fractions. He could tell you the date, and the time, and which of the ladies had the straw hat on. He got it right nine times out of ten. Generals came, and a man from the circus, and a man from the zoo, and thirteen of them sat on a committee, and they looked for the trick, and there was not one. Then a student thought of asking him something when nobody there knew the answer. He just went on tapping. He tapped and tapped. He looked very worried. It took weeks to see what it was. When he got to the right number, everybody watching him stopped holding their breath. They lifted their heads up, by about the thickness of a coin. They did not know that they did it. The student knew all about it, and he still did it, he could not stop. So Hans had never done a sum in his life. He had only been watching people's faces, very carefully, for four years, to find out what they wanted. The man in the hat never forgave him. He said that Hans had been lying. The core is Hans. He is looking at you. He would like you to know that he is up to eleven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0c36bdba2a3b7696676b2bffe8632fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca1675c00b290c1d42028545c270feac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 110558200
+    RestlessExitVolume: 110555000
+    FrenzyEnterVolume: 110616600
+    FrenzyExitVolume: 110607000
