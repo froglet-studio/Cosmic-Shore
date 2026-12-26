@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Stopped in the Middle**: Follow a wire down from the top of a tower and try to catch somebody up.
+2. **The Wind Made Some Boats**: Fly down the lanes between the hulls, into the wind, and find the one with the sail.
+3. **They Will Be Gone by the Morning**: Fly in under the petals of a flower, then down along the crack.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Quick, Wish for Something, Glop, That Was Not a Whole Minute (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Quick, Wish for Something, Glop, That Was Not a Whole Minute". Never run in Unity. Toy Box, Cell Selector.

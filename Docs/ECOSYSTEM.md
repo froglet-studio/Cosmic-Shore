@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning** (2026-12-25), three cells:
+
+- **Somebody Has Stopped in the Middle**: Six towers stand round the core with long wires between them, and people come down the wires very fast, one of them the wrong way up. On the longest wire somebody has stopped right in the middle, and the next one has already been let go.
+- **The Wind Made Some Boats**: An old lake bed has been cut by one wind into eight long striped hulls, all with their heads into it. Sand streams back along their sides. Somebody has put a mast and a small orange sail on one.
+- **They Will Be Gone by the Morning**: On new sea ice the frost has grown into great curling feathery flowers. A crack runs right round the ice with dark water in it and steam coming off, and a skater has stopped just before it.
+
 **Quick, Wish for Something, Glop, That Was Not a Whole Minute** (2026-12-25), three cells:
 
 - **Quick, Wish for Something**: Thirty big shooting stars all come from the same spot in the sky and open out round the core like the ribs of an umbrella. On the hill there is a blanket with four people lying on it and a flask. One of them is looking the wrong way.
