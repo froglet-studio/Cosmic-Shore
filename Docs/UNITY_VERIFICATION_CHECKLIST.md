@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Stuck**: Go down the queue past the ships that are waiting, look at the digger, and find the way over or round the one that is stuck.
+2. **The Back Row Gets What Is Left**: Go in between the turning arms and fly down the middle of the corkscrew to the next windmill.
+3. **Everybody's Washing Is Grey**: Go in at the door of a cold oven, up past the piles of boxes, and out through the neck at the top.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter". Never run in Unity. Toy Box, Cell Selector.

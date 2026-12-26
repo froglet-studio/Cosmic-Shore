@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey** (2026-12-25), three cells:
+
+- **It Is Stuck**: A canal through sand that goes right round the world, with a very long ship wedged across it from bank to bank, one small digger at its nose, and a queue of ships behind.
+- **The Back Row Gets What Is Left**: Fifteen windmills standing in the sea in rows. A corkscrew of wind comes off the ends of the arms of each one and gets wider and looser until it reaches the next.
+- **Everybody's Washing Is Grey**: A town of brick ovens shaped like bottles. Some are lit and smoking, and some are cold and open, with clay boxes piled up inside them, among small houses and lines of washing.
+
 **Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter** (2026-12-25), three cells:
 
 - **Nobody Told Them Where to Go**: Three tall boards of pins round the core, with slots underneath. Every ball that falls goes left or right by chance ten times, and all of them together always make the same hill.
