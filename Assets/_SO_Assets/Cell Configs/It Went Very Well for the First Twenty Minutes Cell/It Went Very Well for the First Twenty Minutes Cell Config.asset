@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Very Well for the First Twenty Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Very Well for the First Twenty Minutes
+  Description: The king wanted another row of guns. He wrote a letter about it. He wrote quite a lot of letters. They all knew. The man who built it knew, and the captain knew, and they had tried it with thirty men running from one side to the other, and it had rocked so much that somebody said, stop, stop. But nobody liked to be the one to tell him. So off she went, all painted, with seven hundred carved people on, and lions, and everybody in the town had come down to wave. There was not much wind. Then there was a bit. It was all over before they had put the sandwiches away. She was on the bottom for three hundred and thirty-three years. Then a man came in a rowing boat, and he fished for her every weekend with a lump of iron on a string. He found her, and they sent divers down, and they had to dig six tunnels right underneath, to put the ropes through. It was as black as a hat. They lay on their backs in the mud, with a hose, and there was a whole warship over their noses, with all of the stones in. It took two years. Nobody was even scratched. They found some butter. They found a man's hat, in a box, in very nice order. The core is the lion from the front of her. He has got his mouth open. He was in the middle of a roar at the time, and he would like to finish it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9003f59aa3011aa4080d619330717ca7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbd2f4d413667542cbb42568572d1cef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 146180200
+    RestlessExitVolume: 146177000
+    FrenzyEnterVolume: 146239600
+    FrenzyExitVolume: 146230000

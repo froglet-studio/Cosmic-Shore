@@ -1910,6 +1910,530 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 He Would Only Do It When You Had Gone and The Pictures Are Good, Though (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Would Only Do It When You Had Gone**: is the small man holding the chain easy to find?
+2. **The Pictures Are Good, Though**: does the root look asleep?
+
+## 🔴 At Twelve Kilometres It Went Soft and To Whoever Finds This, Hello from Everybody (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **At Twelve Kilometres It Went Soft**: do the three cones of the drill read?
+2. **To Whoever Finds This, Hello from Everybody**: can you name the things that go round?
+
+## 🔴 She Said Not to Stop and The Country Has Sprung a Leak (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Said Not to Stop**: can you tell which stairs stop at the ceiling?
+2. **The Country Has Sprung a Leak**: does the big tank look half full?
+
+## 🔴 He Told Them That It Was for the Post and It Is Still Good, You Just Can Not See It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Told Them That It Was for the Post**: do the carriage and the fan both read from the way in?
+2. **It Is Still Good, You Just Can Not See It**: can you see the canoe above?
+
+## 🔴 Papa, Look, Oxen and We Could Have Just Had a Lamp (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Papa, Look, Oxen**: can you see who is asleep on the big rock?
+2. **We Could Have Just Had a Lamp**: does the planets' ceiling read from the way in?
+
+## 🔴 The General Had Left His Car There and What Did You Think That All the Buckets Were For (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The General Had Left His Car There**: is it clear that the big one hangs upside down?
+2. **What Did You Think That All the Buckets Were For**: does the glass read as a flower?
+
+## 🔴 The Floor Was Roaring and Please Do Not Tell the Ones Who Are Still Outside (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Floor Was Roaring**: does the biggest chandelier stand out from the wall?
+2. **Please Do Not Tell the Ones Who Are Still Outside**: does it fool you from the way in?
+
+## 🔴 There Was Still Some Couscous and They Did Not Tell Anybody for Fourteen Years (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Still Some Couscous**: can you find the screen, and the note?
+2. **They Did Not Tell Anybody for Fourteen Years**: does it feel like the inside of a real cave?
+
+## 🔴 They Came to Look at the Four Hooks and Nobody Is to Open a Window (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Came to Look at the Four Hooks**: do you know who it is without reading the name?
+2. **Nobody Is to Open a Window**: can you see the peg on the nose?
+
+## 🔴 The Dog Found It and There Have Got to Be Six (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Dog Found It**: can you see the dog, and is it a cup?
+2. **There Have Got to Be Six**: does it read as a raven?
+
+## 🔴 There Was Nothing in the Rules about a Bear and It Was Not There on Saturday (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Nothing in the Rules about a Bear**: does it read as a bear in a square hat?
+2. **It Was Not There on Saturday**: is it plain that the car is on a roof?
+
+## 🔴 It Always Rains Fish in June and She Has a Paper to Say That She Is Normal (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Always Rains Fish in June**: does it read as a cloud with something in its mouth?
+2. **She Has a Paper to Say That She Is Normal**: is it plain who is on the scales?
+
+## 🔴 You Do Not Hear It, You Feel It in the Chair and He Ran Out of Water over the Sea (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Do Not Hear It, You Feel It in the Chair**: does it read as a double bass, and is the neck in the picture?
+2. **He Ran Out of Water over the Sea**: can you see that the wing belongs to him?
+
+## 🔴 Then They Hired a Band and Nobody Had Told Him about Snow (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Then They Hired a Band**: does the crowd look as if it is dancing?
+2. **Nobody Had Told Him about Snow**: can you follow the line of elephants down the path?
+
+## 🔴 It Lurched at an Officer and There Was One Stone Left Over (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Lurched at an Officer**: do the chains read as chains, and is the officer holding their head?
+2. **There Was One Stone Left Over**: can you see the bus on the bridge and read the label?
+
+## 🔴 They Would Have Come, but for the Cat and The War Was about a Bucket (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Would Have Come, but for the Cat**: does it read as a cat, and can you find the small faces in the holes?
+2. **The War Was about a Bucket**: does the bucket look like wood?
+
+## 🔴 They Sent the Bell to Siberia and The Emus Won (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Sent the Bell to Siberia**: can you see the people pulling, and the wolves behind?
+2. **The Emus Won**: is the head in the picture from the way in?
+
+## 🔴 The Moon Has Asked for Five Minutes and It Was a Machine, and It Had a Cold (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Moon Has Asked for Five Minutes**: do you know the picture?
+2. **It Was a Machine, and It Had a Cold**: does the core look like a wooden man in a turban?
+
+## 🔴 There Was Always Another Lettuce and He Has Been Up There Since the Middle of June (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Was Always Another Lettuce**: can you see the stick, and what is on the end of it?
+2. **He Has Been Up There Since the Middle of June**: does it feel high up?
+
+## 🔴 One of Them Blew Out His Candle and Left and It Is the Only Place Where You Cannot See It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One of Them Blew Out His Candle and Left**: does the core look like a violin?
+2. **It Is the Only Place Where You Cannot See It**: does the core look like a silver dish with a lid on?
+
+## 🔴 There Is Nothing in There but Shoes and She Weighed Less Than Fifty Pounds, So That Was All Right (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is Nothing in There but Shoes**: do you know who she is?
+2. **She Weighed Less Than Fifty Pounds, So That Was All Right**: can you see the stamps on her, and the chicks?
+
+## 🔴 Please Do Not Guard Them Too Well and He Had to Be a Soldier or He Could Not Get on the Boat (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Please Do Not Guard Them Too Well**: do the hands read as hands?
+2. **He Had to Be a Soldier or He Could Not Get on the Boat**: does he look careful?
+
+## 🔴 Nobody Is to Say a Word and She Could Do Three Stars a Minute (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Is to Say a Word**: can you see the stone hanging from the ball, half way up?
+2. **She Could Do Three Stars a Minute**: does the core look like a star with lines in it?
+
+## 🔴 He Has Buried the Cheese and He Had Only Wanted to Go Up about Thirty Feet (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Has Buried the Cheese**: can you see the fire over the houses from the bottom of the hole?
+2. **He Had Only Wanted to Go Up about Thirty Feet**: do you find the man in the chair?
+
+## 🔴 You May Come Out When You Have Chosen Somebody and He Was the Only One Who Stood Still (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You May Come Out When You Have Chosen Somebody**: does the red hat read at once?
+2. **He Was the Only One Who Stood Still**: does the core look like a boot, and can you make out the ghosts?
+
+## 🔴 It Is Only the Head So Far and He Was Looking at Your Eyebrows (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Is Only the Head So Far**: do you see her crown with its seven points, and people at the windows in it?
+2. **He Was Looking at Your Eyebrows**: does it read as a horse looking at you?
+
+## 🔴 It Was Only a Train on a Sheet and She Had a Raincoat Made (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Only a Train on a Sheet**: does the train look as if it is coming through the sheet?
+2. **She Had a Raincoat Made**: do you see a giraffe, with her head up by the roof?
+
+## 🔴 The Beavers Carry Their Babies in Their Arms and They Said That They Would Rather Not Look (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Beavers Carry Their Babies in Their Arms**: do you see a temple with flames of gold on it, and people with wings?
+2. **They Said That They Would Rather Not Look**: do you see the planet and the thin rings that its moons go round on?
+
+## 🔴 Do Not Lean on the Tank and Helix Desertorum, Egypt, Dead (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Do Not Lean on the Tank**: does the core look like a tank that has been blown up like a balloon?
+2. **Helix Desertorum, Egypt, Dead**: do you see the snail, and the shells in the drawers?
+
+## 🔴 The Cat Went First and There Was a Letter R on the Ground (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Went First**: do you see the heart, and does the wall look like a barrel?
+2. **There Was a Letter R on the Ground**: do you see the cars over the edge, from underneath?
+
+## 🔴 They Put a Number on His Ear and Would You Pass the Salt, Please, Over His Tail (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Put a Number on His Ear**: does the core look like an Egyptian king on a hook?
+2. **Would You Pass the Salt, Please, Over His Tail**: do you see the dinosaur, and the gentlemen on both sides?
+
+## 🔴 He Thinks That It Is the Twentieth of August and It Ate the Corn and Everybody Waited (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Thinks That It Is the Twentieth of August**: do you see a tent with somebody looking out?
+2. **It Ate the Corn and Everybody Waited**: do you see a duck, and the wheels in its side?
+
+## 🔴 They Had to Lick the Walls and It Was Only One Hoop (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Had to Lick the Walls**: does it feel round, with frost on one side?
+2. **It Was Only One Hoop**: do you see the split and the wave?
+
+## 🔴 Nobody Spilt Any Coffee and It Would Not Melt in the Bath (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Spilt Any Coffee**: do you see the cup, and the rollers under the floor?
+2. **It Would Not Melt in the Bath**: does the core look like ice?
+
+## 🔴 It Was Five Seconds Out and Mind Your Head, My Lord Bishop (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Five Seconds Out**: can you tell the time from the core?
+2. **Mind Your Head, My Lord Bishop**: does it feel like walking down a tube?
+
+## 🔴 Nobody Had Ever Seen the Back of It and He Would Like to Know Who Did That Button Up (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Had Ever Seen the Back of It**: do you see a moon that is only half drawn?
+2. **He Would Like to Know Who Did That Button Up**: is the penguin the first thing that you see?
+
+## 🔴 They Thought That He Had the Carrots and It Went Very Well for the First Twenty Minutes (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Thought That He Had the Carrots**: do you see the hat first, and then the rabbits?
+2. **It Went Very Well for the First Twenty Minutes**: do you see that there is a ship over your head?
+
+## 🔴 It Started When He Tripped Over It and It Is on the Top Shelf, Behind the Vinegar (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Started When He Tripped Over It**: can you find a giant, an octopus and a wheelbarrow?
+2. **It Is on the Top Shelf, Behind the Vinegar**: does the core read as a flask half full of orange water?
+
+## 🔴 She Asked for One That Had Gone Off and There Really Was a Moth (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Asked for One That Had Gone Off**: does the core read as a melon with fur on it?
+2. **There Really Was a Moth**: do you see the moth at once?
+
+## 🔴 It Knew When the Games Were On and Please Do Not Breathe on It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Knew When the Games Were On**: does the core read as a machine with a dial?
+2. **Please Do Not Breathe on It**: can you see the window and somebody with a big nose in the ball?
+
+## 🔴 Nobody Knows Where the Switch Is and He Only Went for a Cup of Tea (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Knows Where the Switch Is**: does the core read as an old light bulb from the way in?
+2. **He Only Went for a Cup of Tea**: does the core look as if it is about to drop?
+
+## 🔴 The Sheep Was Not Asked and He Lives in the Left Leg (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Sheep Was Not Asked**: does the core read as a grand old paper balloon?
+2. **He Lives in the Left Leg**: do you see three boys in one bed, and the elephant round them?
+
+## 🔴 The Clothes Go Up and the Men Go Down and That Is Where They All Fall Through (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clothes Go Up and the Men Go Down**: can you read the word on the soap, and do the clothes look like clothes?
+2. **That Is Where They All Fall Through**: do you see that the horses are above you, and that the core is a toffee apple?
+
+## 🔴 They Keep It Right with Pennies and It Is Not Him, but It Is Very Like (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Keep It Right with Pennies**: do you see that you came in through a clock face?
+2. **It Is Not Him, but It Is Very Like**: does the core read as a gold mask with its eyes shut?
+
+## 🔴 The Horse Is Two Halves of a Coconut, It Has Not Played That One Before and The Fourth Panel from the Left (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Horse Is Two Halves of a Coconut**: does the core read as an old microphone hanging on springs?
+2. **It Has Not Played That One Before**: do the pipes read as an organ, and does the core stand out from the sea?
+3. **The Fourth Panel from the Left**: does the core read as a brick chimney with a small door in it?
+
+## 🔴 It Grows from the Wrong End, The King Is Coming Round by the Left, It Was Here Before Any of Them and Nobody Has Looked to See What Is in It (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Grows from the Wrong End**: do the petals read as curling, and does the big one in the middle stand out from the wall?
+2. **The King Is Coming Round by the Left**: do the pipes read as pipes, and can you see the men at the wheels?
+3. **It Was Here Before Any of Them**: do the roots read as roots, and do you see the stone people lying on the tombs?
+4. **Nobody Has Looked to See What Is in It**: does the core read as a parcel tied with rope?
+
+## 🔴 They Are Only Swans in the Daytime, It Fits Four if Nobody Breathes In, They Did Not Ask Who Was Inside It and You Can Hear a Person if You Hold It Up (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Are Only Swans in the Daytime**: do the boats read as swans, and is the real one plainly different?
+2. **It Fits Four if Nobody Breathes In**: does the core read as a beach ball, and can you tell that there are people round the walls?
+3. **They Did Not Ask Who Was Inside It**: do you see the two eyes in the little door without being told?
+4. **You Can Hear a Person if You Hold It Up**: does the core read as a big spiral shell from the way in?
+
+## 🔴 It Has Got to Go Over the Ears, One of the Angels Owes Him Money and Excuse Me, I Think That Is My Foot (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Got to Go Over the Ears**: do the shelves read as heads in hats, and does the core read as a wooden block?
+2. **One of the Angels Owes Him Money**: does it read as a dome, and is one half of the sun's face only dashes?
+3. **Excuse Me, I Think That Is My Foot**: do the walls read as bunks with people in them, and does everything lean the same way?
+
+## 🔴 It Has Started Playing the Tune Again, She Puts a Peppermint in Every One and W Hav Run Out of That On (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Started Playing the Tune Again**: does the core read as a small car with one light on, and can you find the ice cream van?
+2. **She Puts a Peppermint in Every One**: do they read as parachutes, and can you fly up between them?
+3. **W Hav Run Out of That On**: is the core a letter e, and are the letters on the walls back to front?
+
+## 🔴 He Only Comes In Once a Month, She Is the Only One Having a Good Holiday, The Back Half of the Donkey Is Not Speaking to the Front and They Are Saving It for Something Nice (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Only Comes In Once a Month**: does the core read as a hairy face with a peg on its nose, and do the walls read as washing machines?
+2. **She Is the Only One Having a Good Holiday**: does it read as a tent, and is there room to fly between its sides and the cow?
+3. **The Back Half of the Donkey Is Not Speaking to the Front**: does it read as a stage with curtains, and can you find both halves of the donkey?
+4. **They Are Saving It for Something Nice**: do the shelves read as jars, pies and cheeses, and is the back of the rabbit open?
+
+## 🔴 He Has Left That Bit Blank, They Are Still Going to Want a Veil, The Kettle Has Just Boiled and There Are Sixty-Three of Them and One Blinked (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Has Left That Bit Blank**: does the wall read as a map with coasts and mountains, and can you find the octopus?
+2. **They Are Still Going to Want a Veil**: can you see the swans and the ferns in the lace, and does the net stay see-through?
+3. **The Kettle Has Just Boiled**: does the core read as a bell with a face, and can you find three men on the pole?
+4. **There Are Sixty-Three of Them and One Blinked**: does the core read as a camera, and do the rows read as people in hats?
+
+## 🔴 The Cat Is Friends with the Ladder, They Would Like Their Shed Back and Nobody Wants to Be the One to Say It (2026-12-25)
+
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Is Friends with the Ladder**: do the bunches read as four different plants, and can you find the cat?
+2. **They Would Like Their Shed Back**: does the core read as a fox with one eye shut, and can you find four cubs?
+3. **Nobody Wants to Be the One to Say It**: does it read as a very big bed, with a small worried face in the middle?
+
+## 🔴 The Last Page Is About Him, It Only Wanted to Ask the Way, It Is Mummy Who Is Lost and It Has Always Made That Noise (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Last Page Is About Him**: does the core read as a book with a lock on, and do the walls read as books?
+2. **It Only Wanted to Ask the Way**: does the core read as a friendly sea monster, and do the walls read as waves?
+3. **It Is Mummy Who Is Lost**: does the core read as a small boy in a woolly hat, and does the room read as a shop with floors?
+4. **It Has Always Made That Noise**: does the core read as an old man listening with a screwdriver in his ear, and do the engines read as engines?
+
+## 🔴 There Is a Moth in the Bear, Did You Leave Anything Running and He Only Scratched His Nose (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is a Moth in the Bear**: does the core read as a stuffed bear, and does the thing overhead read as a whale's skeleton?
+2. **Did You Leave Anything Running**: does the core read as a man with a colander on his head, and does the ceiling read as wet and hanging down?
+3. **He Only Scratched His Nose**: does the core read as an auctioneer pointing at you, and do the stalls read as rows of fish?
+
+## 🔴 Do Not Sit Down, It Is Only Pinned, There Is Somebody Living in the Tall One and They Had One Bar of Chocolate (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Do Not Sit Down, It Is Only Pinned**: does the core read as a man with pins in his mouth, and do the shelves read as rolls of cloth?
+2. **There Is Somebody Living in the Tall One**: does the core read as a grand lady under a very tall wig, and do the shelves read as heads with wigs on?
+3. **They Had One Bar of Chocolate**: does the core read as a flat fish at a window, and do the walls read as dials?
+
+## 🔴 There Is a Duck on the Church, It Is Mostly in the Noise, He Nearly Got It Then and Please Put the Lid Back on the Blue (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is a Duck on the Church**: does the core read as an old lady upside down, and does the wall read as a town upside down?
+2. **It Is Mostly in the Noise**: does the core read as a man slurping from a spoon, and do the steps read as rows of cups of tea?
+3. **He Nearly Got It Then**: does the core read as a man threading a needle, and do the hills read as cloth?
+4. **Please Put the Lid Back on the Blue**: does the core read as somebody in goggles, and do the walls read as rockets?
+
+## 🔴 It Needs Something and It Is Not Lemon, There Is Nothing Wrong with This Boat, He Has Been Told That It Is Quite an Honour and He Is Only Resting His Eyes (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Needs Something and It Is Not Lemon**: does the core read as a man with a very big nose and his eyes shut, and do the shelves read as bottles?
+2. **There Is Nothing Wrong with This Boat**: does the core read as a worm in a helmet, and do the tunnels read as tunnels in wood?
+3. **He Has Been Told That It Is Quite an Honour**: does the core read as a worried grape, and do the feet read as feet?
+4. **He Is Only Resting His Eyes**: does the core read as a man with one eye open, and do the cones read as hops?
+
+## 🔴 Everybody Lift Your Bottoms and Everybody in Town Has Drunk This (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Everybody Lift Your Bottoms**: does the core read as a big dog with a barrel, and do the chairs read as a ski lift?
+2. **Everybody in Town Has Drunk This**: does the core read as a girl who is holding her breath, and can you find the catfish?
+
+## 🔴 They Are Still on the First Note, She Will Not Ask How It Came Off, He Used the Cat for the Face and Never Open One in Here (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Are Still on the First Note**: does the core read as a yak who is singing?
+2. **She Will Not Ask How It Came Off**: does the core read as a rabbit with one ear coming off, and can you find the red boots?
+3. **He Used the Cat for the Face**: do the windows read as coloured glass, and is the face a cat's?
+4. **Never Open One in Here**: do the rows on the roof read as umbrellas that are asleep?
+
+## 🔴 You Have Got Ten Minutes and a Suit Full of Ice, It Only Knows Nine Songs and The Door Is a Tusk and So Is the Other Side of the Door (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **You Have Got Ten Minutes and a Suit Full of Ice**: do the beams read as clear crystal, and is there room to fly between them?
+2. **It Only Knows Nine Songs**: can you see the face that the pins make?
+3. **The Door Is a Tusk and So Is the Other Side of the Door**: does the wall read as bones, and can you find who is going past outside?
+
+## 🔴 He Can Hear His Own Elbows, It Is Thirty-Four Degrees and the King Is Going, It Came Over the Fence on Sunday and Number Four Is Humming a Different Tune (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Can Hear His Own Elbows**: do the walls read as foam spikes, and does the wire floor stay see-through?
+2. **It Is Thirty-Four Degrees and the King Is Going**: does the core read as a king who is melting?
+3. **It Came Over the Fence on Sunday**: does the village read as tiny, and can you find the eye at the fence?
+4. **Number Four Is Humming a Different Tune**: does the core read as a big fan with a face that is asleep?
+
+## 🔴 They Get Down When Everybody Has Gone, Everybody Has Got Hold of a Corner, It Goes Up Round the Elephant and She Has Been Told That There Is One Rat (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Get Down When Everybody Has Gone**: do the shapes read as painted bulls and horses, and can you find the two holes?
+2. **Everybody Has Got Hold of a Corner**: does the core read as a piano that is grinning?
+3. **It Goes Up Round the Elephant**: does it feel like the inside of a tent, and does the core read as an elephant?
+4. **She Has Been Told That There Is One Rat**: does the core read as a barn owl, and can you find the choir?
+
+## 🔴 The Ten Fifteen Is Late Because of the Cat, That One Has Come Out with a Ring On, There Is a Ferret in the Palace and She Has Been Looking at the Back of His Head (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Ten Fifteen Is Late Because of the Cat**: does the core read as a happy cat, and can you find the ten twenty behind it?
+2. **That One Has Come Out with a Ring On**: do the hanging things read as stars, and does the core read as a smith?
+3. **There Is a Ferret in the Palace**: does it feel like a pipe, and can you find the dancing feet?
+4. **She Has Been Looking at the Back of His Head**: do the pillars read as people, and does the core look a little bit pink?
+
+## 🔴 He Is Only Between Flights, One of Them Is Tapping, The Front Is Not Speaking to the Back and Do Not Light It Yet (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Is Only Between Flights**: does the core read as a parrot in a cage, and can you find the open suitcase?
+2. **One of Them Is Tapping**: does the core read as an egg with somebody looking out, and can you find a chick?
+3. **The Front Is Not Speaking to the Back**: does the core read as a cloth horse, and can you find the back of it?
+4. **Do Not Light It Yet**: do the sticks read as a bonfire from the inside, and does the core read as a hedgehog?
+
+## 🔴 They Hit It and It Rang, Do Not Turn Over in the Night, They Only Do It When You Are Not Looking and She Only Got On to Have a Look (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **They Hit It and It Rang**: does the core read as somebody with a finger in each ear?
+2. **Do Not Turn Over in the Night**: do the tents read as tents hanging on ropes, and can you find the spoon?
+3. **They Only Do It When You Are Not Looking**: does the core read as a mushroom trying not to laugh?
+4. **She Only Got On to Have a Look**: does the core read as a spider, and do the green bunches read as bananas?
+
+## 🔴 Is There Room for One More Behind Here, It Was the Best Puddle, The Sheets Come Down at Half Past Nine and No, That Is Not the Rain (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Is There Room for One More Behind Here**: can you read the lion and the castle, and does the core say ssh?
+2. **It Was the Best Puddle**: do the big holes read as footprints with water in them, and can you find the sloth?
+3. **The Sheets Come Down at Half Past Nine**: does the core read as a washing machine with washing going round?
+4. **No, That Is Not the Rain**: do the racks read as trays of leaves, and does the core read as somebody eating a leaf?
+
+## 🔴 The Canary Has Tuesdays Off, There Used to Be a Door There, It Has Been Holding That In and There Are Bees in the General (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Canary Has Tuesdays Off**: does the core read as a canary with something to say, and can you find Mr. Evans?
+2. **There Used to Be a Door There**: does the core read as a ghost, and can you find the hole in the shape of him?
+3. **It Has Been Holding That In**: does the face look relieved, and can you see the reindeer when you look up?
+4. **There Are Bees in the General**: does the core read as a statue, and do the sheets read as honeycomb?
+
+## 🔴 This Is Doing You Good, The Lift Goes Down for Four Minutes, They Were Only Putting In a Lift and Nobody Can Whistle Down Here (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **This Is Doing You Good**: does the core read as a lady with cucumber on her eyes, and can you find the hippopotamus?
+2. **The Lift Goes Down for Four Minutes**: follow the thin gold line all the way round the wall.
+3. **They Were Only Putting In a Lift**: do the layers read as layers, and is the core a dog?
+4. **Nobody Can Whistle Down Here**: can you see the men in the big window, and the fish with the chin?
+
+## 🔴 It Was Fine Until the Bus Fell In, You Can Sit on It but Do Not Drink It, The Band Is Still on at Eleven and There Is a Pike in the Post Office (2026-12-25)
+
+Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Was Fine Until the Bus Fell In**: does the bus read as a bus, and can you find the boat?
+2. **You Can Sit on It but Do Not Drink It**: does the core read as a drop with you in it, and can you find the man with the newspaper?
+3. **The Band Is Still on at Eleven**: follow the long fish round the floor, and find the eel.
+4. **There Is a Pike in the Post Office**: does the core read as a pike in a cap, and can you find the fishing line?
+
 ## 🔴 Eight Hundred Horses and One Bucket, They Walked Here for Six Thousand Years for the Blue, The Mountain Is Breathing Out and Brother Fintan Has Gone Down for the Milk (2026-12-25)
 
 Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
@@ -4304,6 +4828,69 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 129. **Lepas**: ride each in all four elements. Do the goose barnacle's feet curl in and out between its two valves without passing through them?
 130. **Kentrosaurus, Cucumaria**: ride each in all four elements. Do the Kentrosaurus's plates and tail spikes read as two different things at a distance? Do the sea apple's feelers bend in one after another?
 131. **Balistoides**: ride each in all four elements. Do the triggerfish's two swimming fins ripple in turn? Do its spots stay round when it bends?
+132. **Deinocheirus, Centrocercus**: ride each in all four elements. Do the Deinocheirus's claws stay clear of its bill as the arms reach? Do the sage grouse's sacs swell and settle inside the ruff?
+133. **Synthetoceras, Gnathonemus**: ride each in all four elements. Does the Synthetoceras's nose horn read as one stem and a fork from every side? Does the elephantnose's finger tap from side to side without splitting in two?
+134. **Henodus**: ride each in all four elements. Does the Henodus's shell stay one flat tile as its feet paddle? Can a vessel pass between two rows of its tiles?
+135. **Edestus**: ride each in all four elements. Do the Edestus's two blades open and close without crossing? Do the saw teeth stay on the inside edges?
+136. **Gerrothorax**: ride each in all four elements. Do the Gerrothorax's gills wave clear of its front hands? Does the broad head stay in one piece as it turns?
+137. **Cotylorhiza, Cyanea**: ride each in all four elements. Cotylorhiza and Cyanea in the Fauna Possession Lab: the fried egg's dish claps while its dome keeps still, and its buttons bob on their stalks; its attack is a lunge, not a whip. The lion's mane's bell shuts first and its hair follows later, without the bundles tangling into one rope.
+138. **Zanclus**: ride each in all four elements. Zanclus in the Fauna Possession Lab: the side fins row, the plate glides, and the two long ribbons bend late and never cross the tail. Seen from ahead it nearly vanishes, as the fish does.
+139. **Caprella, Apalone**: ride each in all four elements. Caprella and Apalone in the Fauna Possession Lab: the skeleton shrimp's stick bows as one piece and its great claws grip without passing through its body. The softshell's paddles row corner and corner, its rim ripples, and its disc shows no gap down the middle.
+140. **Betta, Thunnus**: ride each in all four elements. Betta and Thunnus in the Fauna Possession Lab: the fighting fish's veils ripple as cloth and never pass through its body or tail. The tuna's front half stays still while its stalk and crescent beat, and it is one of the fastest things in the lab.
+141. **Hapalochlaena, Amphiprion**: ride each in all four elements. Hapalochlaena and Amphiprion in the Fauna Possession Lab: the octopus's rings lie on its skin and travel with the arms, without floating off as they curl. The clownfish's side fins row, its three bars stay across the body, and its fin reads as two humps.
+142. **Dytiscus**: ride each in all four elements. Dytiscus in the Fauna Possession Lab: both oars pull together and glide between strokes, and the hairs on them bend with the oar. The line round the edge stays inside the body's outline.
+143. **Nematistius**: ride each in all four elements. Nematistius in the Fauna Possession Lab: the seven plumes ripple one after another and never touch, while the forked tail does the work. Beside Alectis it must read as a different fish: a comb in front, not streamers behind.
+144. **Ceratophrys**: ride each in all four elements. Ceratophrys in the Fauna Possession Lab: the round body fills and empties like a breath without tearing its skin, and the folded back legs push without passing through it.
+145. **Anhinga**: ride each in all four elements. Anhinga in the Fauna Possession Lab: the wings beat from the shoulder with the open fingers following, the neck stays straight and thin, and the bars on the tail stay on the tail.
+146. **Laphria**: ride each in all four elements. Laphria in the Fauna Possession Lab: the single pair of wings blurs while the body keeps still, the bristled legs hang and gather, and the two round eyes look solid from ahead.
+147. **Chelodina**: ride each in all four elements. Chelodina in the Fauna Possession Lab: the neck is as long as the shell and leads the body, the four feet paddle corner and corner, and from the side the shell has depth.
+148. **Triturus, Calopteryx**: ride each in all four elements. Triturus and Calopteryx in the Fauna Possession Lab: the newt's tail does the swimming while the ragged crest stands clear of the back; the damselfly beats its front pair and then its back pair while the needle stays still.
+149. **Actias, Brachypelma**: ride each in all four elements. Actias and Brachypelma in the Fauna Possession Lab: the moth's ribbons follow a beat behind its wings; the tarantula walks four feet down and four up on legs that stay thick to the pad.
+150. **Spirobranchus, Balaena**: ride each in all four elements. Spirobranchus and Balaena in the Fauna Possession Lab: the worm's two spiral crowns are solid ramps that sway gently; the whale beats its flukes slowly and light shows through the bristle in its open mouth.
+151. **Caligo, Musca**: ride each in all four elements. Caligo and Musca in the Fauna Possession Lab: the butterfly's two ringed eyes stay flat in the wing through a whole beat; the fly's wings blur while its body holds still.
+152. **Uca, Tridacna, Chiton**: ride each in all four elements. Uca, Tridacna and Chiton in the Fauna Possession Lab: the crab waves both claws, up and out and back; the clam's two shells open and close a little and the lips would fit; the chiton's eight plates hold their shape while the belt ripples.
+153. **Enhydra**: ride each in all four elements. Enhydra in the Fauna Possession Lab: the otter lies still and only the webbed hind feet paddle, and the shell stays put between its two short arms.
+154. **Myrmeleon, Euprymna**: ride each in all four elements. Myrmeleon and Euprymna in the Fauna Possession Lab: the antlion keeps still while its jaws open and shut; the bobtail hovers on its two round fins and its eight arms curl one after another.
+155. **Solaster, Acherontia**: ride each in all four elements. Solaster and Acherontia in the Fauna Possession Lab: the star's arms lift one after another; the moth beats fast and shallow and the skull on its back keeps its shape while the wings move.
+156. **Phrynosoma, Symphysodon**: ride each in all four elements. Phrynosoma and Symphysodon in the Fauna Possession Lab: the lizard waits flat and steps with its short legs; the discus hangs still, rows with its two small fins, and a slow wave runs round its long fins.
+157. **Chelmon, Artemia**: ride each in all four elements. Chelmon and Artemia in the Fauna Possession Lab: the butterflyfish hangs and rows with its small fins; a wave runs up the shrimp's leaves from back to front and never stops.
+158. **Torpedo, Scyliorhinus**: ride each in all four elements. Torpedo and Scyliorhinus in the Fauna Possession Lab: the ray's disc stays still while the fan of its tail sweeps; the purse's strings curl slowly while the shark inside keeps rowing.
+159. **Macrotermes, Argyroneta**: ride each in all four elements. Macrotermes and Argyroneta in the Fauna Possession Lab: the queen barely moves while her attendants fuss round her; the spider's front legs feel about while its bell stays round.
+160. **Colinus**: ride each in all four elements. Colinus in the Fauna Possession Lab: one egg rocks, then the next, and the sticks of the nest stay still.
+161. **Lycosa, Cymothoa**: ride each in all four elements. Lycosa and Cymothoa in the Fauna Possession Lab: the spider's legs go four and four while the young stay put on her back; the fish's tail sweeps and the louse in its mouth stays between the jaws.
+162. **Vipera**: ride each in all four elements. Vipera in the Fauna Possession Lab: the rope of two turns as it goes, the heads lean in and out, and the two never come apart.
+163. **Helostoma, Cygnus**: ride each in all four elements. Helostoma and Cygnus in the Fauna Possession Lab: from the side, the two fish push and give without their lips coming apart, and the two swans bow while their bills stay together. From straight ahead both are thin.
+164. **Japonensis**: ride each in all four elements. Japonensis in the Fauna Possession Lab: from the side, the two cranes bow and lift their wings while their bills stay together, and the lifted legs step.
+165. **Helix**: ride each in all four elements. Helix in the Fauna Possession Lab: a slow wave runs along each foot, the horns feel about, and the two faces stay together.
+166. **Podiceps, Tursiops, Agapornis**: ride each in all four elements. Podiceps, Tursiops and Agapornis in the Fauna Possession Lab: the grebes sway and their weed swings a beat late, the dolphins' tails beat up and down, the lovebirds nibble. In all three the faces stay together at the heart.
+167. **Giraffa, Equus**: ride each in all four elements. Giraffa and Equus in the Fauna Possession Lab: the giraffes' necks sway slowly with their muzzles together, the horses' manes and tails blow, and nobody's legs cross.
+168. **Amblyrhynchus**: ride each in all four elements. Amblyrhynchus in the Fauna Possession Lab: the two foreheads stay together while the long tails swim, and the ragged crest stands up all along each back.
+169. **Zalophus, Aix**: ride each in all four elements. Zalophus and Aix in the Fauna Possession Lab: the sea lions sway with their noses together, the ducks bob and their sails stay up.
+170. **Ceratotherium**: ride each in all four elements. Ceratotherium in the Fauna Possession Lab: the two horn tips stay together while the bodies step forward and back.
+171. **Bactrianus**: ride each in all four elements. Bactrianus in the Fauna Possession Lab: the two noses stay together while the long legs walk, and the humps keep their shape.
+172. **Phoenicopterus**: ride each in all four elements. Phoenicopterus in the Fauna Possession Lab: the two bent bills stay together, the necks sway, and the long legs step.
+173. **Diplodocus**: ride each in all four elements. Diplodocus in the Fauna Possession Lab: the two small heads stay together, the pillars walk, and the lash runs down each long tail.
+174. **Smilodon**: ride each in all four elements. Smilodon in the Fauna Possession Lab: the noses stay together, the long teeth hang clear of the legs, and the thick forelegs walk.
+175. **Velociraptor**: ride each in all four elements. Velociraptor in the Fauna Possession Lab: the jaws stay together, the arm feathers fan, and the lifted claws stay clear of the ground foot.
+176. **Saiga**: ride each in all four elements. Saiga in the Fauna Possession Lab: the noses stay touching, the legs walk in turn, and the horns stay on the brow.
+177. **Merops**: ride each in all four elements. Merops in the Fauna Possession Lab: the bill tips stay together, the folded wings lie along the back, and the tail streamers trail last.
+178. **Delphinapterus**: ride each in all four elements. Delphinapterus in the Fauna Possession Lab: the beaks stay together, the flukes beat up and down (not side to side), and the paddles follow.
+179. **Pachycephalosaurus**: ride each in all four elements. Pachycephalosaurus in the Fauna Possession Lab: the domes stay touching, the legs stride in turn, and the tails stay straight.
+180. **Threskiornis, Tapirus**: ride each in all four elements. Threskiornis and Tapirus in the Fauna Possession Lab: the bill tips and the trunks stay touching, the legs walk in turn, and the ibis's plumes trail last.
+181. **Dryocopus**: ride each in all four elements. Dryocopus in the Fauna Possession Lab: the bills meet at the heart, the feet stay near the trunk as it sways, and the tails do not cross it.
+182. **Micromys**: ride each in all four elements. Micromys in the Fauna Possession Lab: hands and feet stay by the stalk as it sways, and the tails stay wound round it.
+183. **Ailurus**: ride each in all four elements. Ailurus in the Fauna Possession Lab: the paws stay by the trunk, and the ringed tails swing without crossing it.
+184. **Hylobates**: ride each in all four elements. Hylobates in the Fauna Possession Lab: the hands stay on the heart while the bodies swing, and the free arms do not cross the sting.
+185. **Litocranius**: ride each in all four elements. Litocranius in the Fauna Possession Lab: the muzzles stay together, the bodies stay upright either side of the sting, and the folded forelegs do not cross it.
+186. **Raphus, Meleagris**: ride each in all four elements. Raphus in the Fauna Possession Lab: the bills stay together, the tail curls bob, and it waddles. Meleagris: the fan stays whole while it sways, and the dragged wings do not cross the legs.
+187. **Dachshund, Quetzalcoatlus**: ride each in all four elements. Dachshund in the Fauna Possession Lab: the noses stay together, the tails wag, and the short legs trot without crossing. Quetzalcoatlus: the furled wings stay shut and clear of the hind legs.
+188. **Poodle, Greyhound**: ride each in all four elements. Poodle in the Fauna Possession Lab: the wool balls stay on the legs and the tail while it prances. Greyhound: the flung forelegs do not cross the sting.
+189. **Geococcyx, Antilope**: ride each in all four elements. Geococcyx in the Fauna Possession Lab: the legs run without crossing the sting and the tail steers. Antilope: the horns stay clear of the other animal while it stamps.
+190. **Llama, Paradisaea**: ride each in all four elements. Llama in the Fauna Possession Lab: the ears stay up and clear of the other animal. Paradisaea: the plumes shiver without tearing, and the wires stay clear of the sting.
+191. **Elasmotherium, Carnotaurus**: ride each in all four elements. Elasmotherium in the Fauna Possession Lab: the horns stay clear of each other as it sways. Carnotaurus: it runs without its feet crossing the sting, and the tail steers.
+192. **Deinotherium, Macrauchenia**: ride each in all four elements. Deinotherium in the Fauna Possession Lab: the trunk tips stay together and the tusks stay clear of the forelegs as it walks. Macrauchenia: the trunks stay at the heart and the toes do not cross the sting.
+193. **Corgi, Corythosaurus**: ride each in all four elements. Corgi in the Fauna Possession Lab: the ears stay apart and stiff while the short legs trot. Corythosaurus: the bills stay together, and the arms and hind legs do not cross as it walks.
+194. **Protoceratops, Hydrochoerus**: ride each in all four elements. Protoceratops in the Fauna Possession Lab: the frills keep clear of the shoulders as it walks. Hydrochoerus: a gap stays open between the two muzzles below the noses, seen from the side.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -4336,6 +4923,43 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Fig, Hollyhock (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Hollyhock stands on the ground. Fig is a cut bough, so it also suits a cell with no floor.
+
+1. **Fig**: about 660 prisms, 205 units across, half a fig with the crystal at its heart and a whole one beside it. Can a vessel take the crystal from the open side, and does the ring of seeds round it still read in the Mass form?
+2. **Hollyhock**: about 900 prisms, 283 units tall, the crystal in its lowest and greatest flower. Can a vessel take it from the front? The judges found the round leaves at the foot a muddle: do they read in motion?
+
+## 🔴 Lemon, SnakePlant (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. SnakePlant stands on the ground. Lemon is a cut bough, so it also suits a cell with no floor.
+
+1. **Lemon**: about 660 prisms, 185 units across, half a lemon with the crystal at the middle of its eight wedges, and a whole one beside it. Can a vessel take the crystal from the open side, and do the wedges still read in the Mass form?
+2. **SnakePlant**: about 610 prisms, 210 units tall, nine stiff leaves round the crystal. Can a vessel drop in from above, and do the leaves stay upright rather than lean together?
+
+## 🔴 Holly, Poinsettia, Avocado (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Poinsettia and Avocado stand on the ground. Holly is a cut sprig, so it also suits a cell with no floor.
+
+1. **Holly**: about 510 prisms, 180 units across and 85 tall, three spiny leaves round six berries, two more down the twig. Can a vessel reach the crystal between the berries, and do the spines still sit on the leaf edge in the Mass form?
+2. **Poinsettia**: about 640 prisms, 165 units across, three tiers of pointed bracts with a ring of small cups on top. Does it read as a star from above in all four elements?
+3. **Avocado**: about 630 prisms, 185 units tall, a fruit cut open on a bent bough with the crystal in the hollow, and one whole fruit beside it. Can a vessel take the crystal from the open side without hitting the cut face?
+
+## 🔴 Cashew, Nutmeg (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Both stand on the ground.
+
+1. **Cashew**: about 930 prisms, 160 units tall and across, a crooked trunk, three boughs, and under each tuft an apple with a curved nut hanging below it. Can a vessel fly in between the boughs to the crystal, and does the nut stay curved in all four elements?
+2. **Nutmeg**: about 560 prisms, 125 units tall, a fruit in two open halves with a seed in a net of lace. Is there still a gap between the lace and the seed in the Charge form?
+
+## 🔴 VeiledLady, Mandrake, Peanut (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. VeiledLady stands on the ground. Mandrake and Peanut are shown lifted out of it, root and all, so they also suit a cell with no floor.
+
+1. **VeiledLady**: about 660 prisms, 140 units tall, a pitted cap on a white stalk with a net skirt round it. Can a vessel fly under the hem and up between the net and the stalk, and does the net still read in the Mass form?
+2. **Mandrake**: about 640 prisms, 170 units tall, a root with two arms and two legs under a rosette of broad leaves. Does it stand on its feet rather than sink to the knees where a cell has ground?
+3. **Peanut**: about 1,460 prisms, 130 units tall and 155 across, seven netted shells hanging on pegs from a low bush. Does the frame rate hold with several in a cell?
 
 ## 🔴 Vorticella, GlobeThistle, Tubularia (2026-12-26)
 

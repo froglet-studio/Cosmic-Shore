@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Emus Won Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8d2688bb0a61294e784e8e2a6c6ea415, type: 2}
+  - {fileID: 11400000, guid: ed0d7b30a8067ad2757659b0b17c0bb5, type: 2}
+  - {fileID: 11400000, guid: 0180e41d7548b8a8aa669968e5c6951e, type: 2}
+  - {fileID: 11400000, guid: 9ac4dbcbc6dbbd513a7ff9d763563c03, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 9b40c85744b0f212bf7deccdde24e365, type: 2}
+  - {fileID: 11400000, guid: a61818a8f98c1cd206c018b9cd765f9f, type: 2}
+  - {fileID: 11400000, guid: 41705a1737321876ec153fa916514f6b, type: 2}
+  - {fileID: 11400000, guid: 82ef08da9fc51e96e274917eb8c1ed48, type: 2}

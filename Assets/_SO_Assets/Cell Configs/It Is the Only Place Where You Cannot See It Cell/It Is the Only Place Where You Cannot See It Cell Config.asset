@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Only Place Where You Cannot See It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Only Place Where You Cannot See It
+  Description: Everybody who was anybody had signed the letter. There were three hundred of them, one for every metre, painters, and poets, and the man who built the opera house, and it was in all the papers. It said that it was a chimney. It said that it was a lamp post, and a skeleton, and a ladder, and that even America would not want it. It said that for twenty years they would have to look at the shadow of it, lying over the whole city like a blot of ink. They built it anyway. It took two years, and two and a half million rivets, and each one needed four men, one to heat it, one to hold it, one to shape it, and one to hit it. One of the men who had signed was a writer, a very good one, with a very big moustache. He had lunch there every day. He did not like the food much. The waiters thought that he had changed his mind, and one of them got up the courage to say so. He said no. He said, it is the only place in Paris where I do not have to look at it. It was meant to come down after twenty years. Somebody put an aerial on it, and it turned out to be useful. The core is his lunch. It has a lid on. He hopes that it is not the veal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 168f68be23e766ea3be8e02148aaa6e7, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57b3bea827198089d10ba7eae66af778, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfbea377d0eb6ae74026ff061b734008, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 63065200
+    RestlessExitVolume: 63062000
+    FrenzyEnterVolume: 63131600
+    FrenzyExitVolume: 63122000

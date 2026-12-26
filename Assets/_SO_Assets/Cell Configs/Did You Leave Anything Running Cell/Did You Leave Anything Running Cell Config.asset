@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Did You Leave Anything Running Cell Config
+  m_EditorClassIdentifier:
+  CellName: Did You Leave Anything Running
+  Description: It was a small brown mark, and it looked a bit like Portugal. That was at two o'clock. By three it was all of Spain. Then it began to hang down. There is a great soft bulge up there with wallpaper on it, and it is getting rounder, and it has got a duck in it, because you can hear the duck. He has put out the saucepan and the other saucepan. He has put out the teapot, and a vase, and a hat, and a boot, and they are all on slightly different notes. It is coming down the light. There is a goldfish in the lampshade, going round, and it is not his goldfish. The sofa has started to move about. One foot of a bath has come through, very slowly, like somebody trying the water. The core is Mr Bannister. He has got a colander on his head, and that is not going to work. He has rung the people upstairs. He can hear it ringing. He can hear the machine come on, and a lady's voice, and it is a very nice voice, and she says that they cannot come to the phone just now, because they have gone to the seaside.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 761151026009c9ec255558ffacfbff0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23072b46423705986f7d2e5310a6f3c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 114039200
+    RestlessExitVolume: 114036000
+    FrenzyEnterVolume: 114094600
+    FrenzyExitVolume: 114085000

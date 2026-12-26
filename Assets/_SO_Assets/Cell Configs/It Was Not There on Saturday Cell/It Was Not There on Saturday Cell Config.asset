@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not There on Saturday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not There on Saturday
+  Description: It was there when they opened the curtains. It is a very grand building, with pillars, and nobody is let on the grass, and there was a car on the roof. It was not on the edge. It was right on the top, on the pointed bit, looking down at everybody, eighty feet up. A small old black one. It looked as if it had parked. People came out of church and they stood there with their hats on the backs of their heads. The university said that it was very serious, and that it wanted to know who, and it also wanted to know how. The fire brigade came, and the police, and the army had a think about it. They had a crane. The crane was not tall enough. In the end they had to cut it up and bring it down in bits, and that took them most of a week. It had gone up in one night. It took twelve people, and some rope, and some poles, and a plank, and they had to get across the gap at the top where people jump. Two policemen had walked past, and there were some girls whose job it was to talk to them. Nobody told. They waited fifty years, and then they had a dinner, and they told everybody how they did it. One of them built bridges by then. The core is the car. It has never been anywhere so nice. It is not sure about the handbrake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69ef89620c5f1e39f0731467d9b0f1eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff07db171e9821eef3bd97a913ccb325, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 120467200
+    RestlessExitVolume: 120464000
+    FrenzyEnterVolume: 120604600
+    FrenzyExitVolume: 120595000

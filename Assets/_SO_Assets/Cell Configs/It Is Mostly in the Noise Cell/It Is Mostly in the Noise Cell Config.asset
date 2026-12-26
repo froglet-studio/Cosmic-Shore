@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly in the Noise Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly in the Noise
+  Description: There are two hundred and six cups and he has to try them all before lunch. You do not drink it. That would be a disaster. You take a spoon, and you make a noise. It is a very loud noise and it is quite rude, and it goes from a low sort of rip up to a whistle, and the tea arrives in the mouth as a kind of weather. Then you look at the ceiling. Then you say a word. The words are bright, and brisk, and biscuity, and there is one that is only used for teas that have let themselves down. Then you turn round and there is a bucket on wheels. The new boy laughed on his first day. He has been practising at home since then, with soup, and his mother has asked him to stop. The core is the taster. He can tell you which hill it was, and which side of the hill, and whether it rained on the Tuesday. He has got to number ninety-one. He has gone very quiet. He has looked at the ceiling for quite a long time. He is going to say biscuity. No. He is going to have to make the noise again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8413f16645c39b36690cb2e355896fbb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84d98971023400883651dccb4afbb093, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 131971200
+    RestlessExitVolume: 131968000
+    FrenzyEnterVolume: 132035600
+    FrenzyExitVolume: 132026000

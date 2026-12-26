@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Excuse Me, I Think That Is My Foot Cell Config
+  m_EditorClassIdentifier:
+  CellName: Excuse Me, I Think That Is My Foot
+  Description: There are six to a side, in threes, and there is a curtain, and you have to undress lying down. Everybody has said good night. Nobody has gone to sleep. There is a man with a suitcase full of cheese. There is a lady with a bird in a cage with a cloth over it, and it is not asleep either, and it knows two words. There is a soldier who has got the top one, and his feet stick out as far as the lamp, and people have been hanging things on them. And it goes, and it goes, over all the joins, and it says the same thing over and over, and if you listen to it then it says your name. It is on a bridge now. You can tell, because the noise has dropped away and there is only air. When it goes round the bend everything leans. All the coats lean, and all the boots go across the floor together, like somebody dancing. The core is the snorer. He was asleep before they had gone past the signal box. It started off small. He has got the whole carriage breathing in time with him now, and nobody has noticed, and one by one they have all gone off. The guard has put his lamp down. He is only going to sit for a minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f062818354a9ea8b83ab793a05bf9c12, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a3f1124994ec7ec2b35678df7228534, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 158832200
+    RestlessExitVolume: 158829000
+    FrenzyEnterVolume: 158902600
+    FrenzyExitVolume: 158893000

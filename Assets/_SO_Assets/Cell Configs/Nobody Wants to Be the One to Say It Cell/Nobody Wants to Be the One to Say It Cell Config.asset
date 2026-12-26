@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Wants to Be the One to Say It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Wants to Be the One to Say It
+  Description: He is not ill. They have all looked. One of the doctors has listened to him through a tube, and one of them has looked at his tongue, and there is one who has brought some leeches in a jar and keeps on holding it up hopefully. He is hot, they say, and that is because he has got nineteen blankets on. They have tried a trumpet. They have tried a pudding. There is a bishop. There is a painter in the corner, who was told that it would only take a morning. It is a very big bed, with four posts, and curtains with gold on, and nine steps up to it. His father got out of it every day for fifty-one years, and people were quite frightened of his feet. The core is the King. He is nine. He has got the crown on, because it only stays up when he is lying down. He has been thinking about it, and he has decided that if he does not get up then it will not be today, and if it is not today then he does not have to do it. There is a dog under the bed. It is the only one who has asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eccd6e2f675388a8222f8b2c1fe7bec2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25edc3c5f10fbd10e8f66627f4f6258d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04f0a07a63c7bf8988a991229c0600fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 154987200
+    RestlessExitVolume: 154984000
+    FrenzyEnterVolume: 155052600
+    FrenzyExitVolume: 155043000
