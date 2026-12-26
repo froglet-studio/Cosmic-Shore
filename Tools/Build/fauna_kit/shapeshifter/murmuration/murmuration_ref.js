@@ -42,4 +42,15 @@ fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration
   const thinUp = list.map((it, i) => (i % 2 ? 1 : 0));
   for (let t = 1; t <= 40; t++) { rs.step(); if (t === 1 || t === 10 || t === 40) rsteps.push({ t, roll: Array.from(rs.roll), px: Array.from(rs.px), py: Array.from(rs.py), pz: Array.from(rs.pz) }); }
   fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_roll_reference.json'), JSON.stringify({ thinUp, steps: rsteps })); }
+// the same swarm with the CONVEYOR on (whole-body travel, 2026-12-25): every member's place after 1, 10, 40, 120 steps and
+// the medial line at two phases. Bar B30 holds the game's conveyor to it.
+{ const PC = Object.assign({}, P, { conv: 1, cend: 0.15 }), cs = S.makeSchool(F, G, BODIES, list, PC, S.mulberry(7)), csteps = [];
+  for (let t = 1; t <= 120; t++) { cs.step(); if (t === 1 || t === 10 || t === 40 || t === 120) csteps.push({ t, px: Array.from(cs.px), py: Array.from(cs.py), pz: Array.from(cs.pz), cdir: Array.from(cs.cdir) }); }
+  const med = [0, 3].map((k) => ({ k, x0: F.med[k].x0, x1: F.med[k].x1, t: Array.from(F.med[k].t) }));
+  fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_conveyor_reference.json'), JSON.stringify({ conv: 1, cend: 0.15, med, steps: csteps })); }
+// the conveyor turning by body MASS (cmass 1): same swarm, places after 1, 10, 40, 120 steps and the mass share line at two phases
+{ const PC = Object.assign({}, P, { conv: 1, cend: 0.12, cmass: 1 }), cs = S.makeSchool(F, G, BODIES, list, PC, S.mulberry(7)), csteps = [];
+  for (let t = 1; t <= 120; t++) { cs.step(); if (t === 1 || t === 10 || t === 40 || t === 120) csteps.push({ t, px: Array.from(cs.px), py: Array.from(cs.py), pz: Array.from(cs.pz), cdir: Array.from(cs.cdir) }); }
+  const med = [0, 3].map((k) => ({ k, x0: F.med[k].x0, x1: F.med[k].x1, t: Array.from(F.med[k].t), cm: Array.from(F.med[k].cm) }));
+  fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_conveyor_mass_reference.json'), JSON.stringify({ conv: 1, cend: 0.12, cmass: 1, med, steps: csteps })); }
 console.log('m', sw.m.toFixed(4), 'far after 40:', Array.from(sw.far).reduce((a, b) => a + b, 0), 'of', sw.N);
