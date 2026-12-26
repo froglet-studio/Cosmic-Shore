@@ -34662,4 +34662,4 @@ Toy Box > Cell Selector > Shifting Sea. Wait for a crowd to swim as a Big or Gia
 2. **Sailfish**: do members turn back before the bill rather than piling into it?
 3. **Speed**: members now run closer to their speed cap (about 0.8 of it). Does it still read as a liquid surface, not a rush?
 4. **Shape**: does the outline still read as the creature (lab shape loss within 5% of before)?
-Lab comparison page: https://claude.ai/artifact/JmBTNCg1CZEqy8A9CF4bNo. Harness B30/B30m match the lab exactly; the 11 colonies not listed in the PR are unchanged.
+Lab comparison page: https://claude.ai/artifact/JmBTNCg1CZEqy8A9CF4bNo. Harness B30/B30m match the lab exactly; 6 colonies keep their old recipe (see PR 3492).
