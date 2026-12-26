@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping** (2026-12-25), three cells:
+
+- **There Is Only the One Rope**: Three steep hills with a railway up each. Two cars hang on the two ends of one rope that goes round a wheel at the top, so they always pass each other in the middle.
+- **Mind the Anchor**: A beach where great ships are being taken apart. One is whole, one is cut into slices, one is half gone, and one has only its ribs left, with a football inside.
+- **Do Not Look Now, but the Ladder Is Slipping**: A ladder slipping down a wall, drawn at every moment of it, twelve times over. The straight ladders make a curved star with six points round the core, and the man half way up goes round a perfect circle.
+
 **They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain** (2026-12-25), three cells:
 
 - **They Go Along Together for Six Miles**: A dark warm river and a pale cold one that have met and run along in one bed, side by side, with curls all down the line between them.

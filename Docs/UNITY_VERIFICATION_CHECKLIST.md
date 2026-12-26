@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Only the One Rope**: Go up beside one car, through the place in the middle where they meet, round the wheel, and come down with the other.
+2. **Mind the Anchor**: Go in where a ship has been cut open, fly along between its floors, and come out through the ribs of the last one.
+3. **Do Not Look Now, but the Ladder Is Slipping**: Fly along under the ladders where the curve is, from one point of the star to the next, and look for the men with the paint.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain". Never run in Unity. Toy Box, Cell Selector.
