@@ -2817,6 +2817,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f2b9ad15aac0a1136a2d269988782074, type: 2}
     - {fileID: 11400000, guid: f958b505dd63409932371279a9f9c4cb, type: 2}
     - {fileID: 11400000, guid: d2db1b77653b49b9611741e195391db0, type: 2}
+  - Name: Enhydra
+    ElementConfigs:
+    - {fileID: 11400000, guid: 32f2603848943cc82cf4adb8d30904a6, type: 2}
+    - {fileID: 11400000, guid: 2318351c27e7ff0977ec8eaf0c1c4e72, type: 2}
+    - {fileID: 11400000, guid: fcc844f7a13ad2ffb34d33663102d077, type: 2}
+    - {fileID: 11400000, guid: e36e9a803e19bf23af401a6604d790f0, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4845,6 +4851,8 @@ MonoBehaviour:
     Description: "a giant clam: two great ridged shells gaping in front, zigzag lips that fit each other, a soft frilled edge inside"
   - Species: Chiton
     Description: "a chiton: eight arched plates in a row, overlapping, with a wide belt round them"
+  - Species: Enhydra
+    Description: "a sea otter on its back: a round whiskered face with small ears, short arms holding a shell on its chest, two great webbed hind feet"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
