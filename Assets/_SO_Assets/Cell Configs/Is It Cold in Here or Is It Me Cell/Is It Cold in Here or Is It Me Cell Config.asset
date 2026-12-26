@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Cold in Here or Is It Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Cold in Here or Is It Me
+  Description: It is about the size of a bow tie and it sits just where a bow tie would. The core is what it has put by, enough for two months, in a round room with a wall of tall patient cells all looking in. Every one of them has a gate on the outside, and the blood goes past with hardly anything in it, one grain in a million, the kind you get out of the sea, and the gate waits, and waits, and grabs. Go in between two of them where one has stepped back. When a note comes down from upstairs that says a bit faster, they put out their fingers and take a sip. That is all, just a sip, and in a kitchen a long way from here somebody opens a window. Or puts on a second cardigan. Is it cold in here, or is it me?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 980e6c8ae37061048897e81ea8c3e702, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1b044e13240a99bb215fc84d734aede, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 67579200
+    RestlessExitVolume: 67576000
+    FrenzyEnterVolume: 67627600
+    FrenzyExitVolume: 67618000
