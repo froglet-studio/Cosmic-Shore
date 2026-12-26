@@ -603,8 +603,16 @@
    "now": {
     "s": "built"
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Nothing sends a player to a new world. The Cell Selector lists 22 cells since 2026-12-21, when Medusae and Combwild came in as its last two entries (PR #3038), and Garrett asked for dozens. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one, the shuffle can only land on one by chance, and the list does not say which worlds are new. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
+     "fill": "The newest cell is offered once as the day's activity, with its description as the thing to do there ('thread their open crowns'), and the list marks the worlds a player has not entered. A new cell then gives the toy-only player a reason to come back, as a new painting does."
+    }
+   ],
    "src": [
-    "Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)"
+    "Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)",
+    "Docs/ECOSYSTEM.md section 72 (the cell kit); Assets/_Scripts/System/Toys/DailyToyActivity.cs; PR #3038"
    ],
    "prop": {
     "s": "change",
@@ -735,6 +743,13 @@
    "plan": {
     "note": "Stays a toy. Voyages reuse its machinery and do not change it."
    },
+   "holes": [
+    {
+     "on": "n",
+     "q": "The new cells joined the corridor without being judged there. Wander_WithArk.asset authors no cell list, so the Arkway draws from the Cell Selector's own rotation, and Medusae and Combwild entered it on 2026-12-21 (PR #3038). It builds each cell at prismStride 4, about one prism in four, with half the life. Both were judged only whole: Medusae is one closed loop of tentacle rods and Combwild is comb walls, and the entry's hand tests cover the Cell Selector only.",
+     "fill": "Give the cell kit a corridor picture (cell.py look with the Arkway's stride) beside its whole-cell shots, and add an Arkway leg through each new cell to its hand tests. A world that does not hold at one prism in four stays out of the corridor through the toy's own cell list."
+    }
+   ],
    "src": [
     "Docs/ToySystem/ARKWAY_PLAN.md",
     "Docs/Voyages/VOYAGES.md section 1"
@@ -12108,6 +12123,20 @@
    },
    "src": [
     "Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673"
+   ]
+  },
+  {
+   "id": "cell-lineup-pick",
+   "name": "Pick the next cells from the lineup",
+   "area": "art",
+   "is": "Choose which of the 24 drawn cells are built next, and in what order.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-21 a cell is one Python file (PR #3038, Docs/ECOSYSTEM.md section 72), and Tools/Build/cell_kit/lineup.py holds 24 cells drawn as rough worlds with what a pilot does in each, their plants and creatures, and what they lack. Garrett asked for dozens, quality first, and nothing says which comes next. Nine lack nothing and can be built now: Nautilus, Radiolaria, Volvox, Lotus, Plumes, Curtains, Fiddleheads, Double Helix and Siphonophore. The other fifteen wait on a creature or a plant, so picking one also orders work from /fauna-maker or /flora: Kraken's octopus is built in the lab and not in the game, and Sea Fans waits on the Spanish dancer in open PR #3039. Draw the lineup sheet, let Garrett mark each cell build, reshape or cut, and take the picks through /cell-maker in that order, after Medusae and Combwild have been flown in Unity."
+   },
+   "src": [
+    "Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; .claude/skills/cell-maker/SKILL.md; PR #3038"
    ]
   }
  ],

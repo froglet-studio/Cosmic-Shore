@@ -405,3 +405,20 @@ items:
       the game work it competes with, and lets an editor plan it like any other idea.'
   src:
   - 'Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673'
+- id: cell-lineup-pick
+  name: Pick the next cells from the lineup
+  area: art
+  is: Choose which of the 24 drawn cells are built next, and in what order.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-21 a cell is one Python file (PR #3038, Docs/ECOSYSTEM.md section 72), and Tools/Build/cell_kit/lineup.py
+      holds 24 cells drawn as rough worlds with what a pilot does in each, their plants and creatures, and what they lack.
+      Garrett asked for dozens, quality first, and nothing says which comes next. Nine lack nothing and can be built now:
+      Nautilus, Radiolaria, Volvox, Lotus, Plumes, Curtains, Fiddleheads, Double Helix and Siphonophore. The other fifteen
+      wait on a creature or a plant, so picking one also orders work from /fauna-maker or /flora: Kraken''s octopus is built
+      in the lab and not in the game, and Sea Fans waits on the Spanish dancer in open PR #3039. Draw the lineup sheet,
+      let Garrett mark each cell build, reshape or cut, and take the picks through /cell-maker in that order, after Medusae
+      and Combwild have been flown in Unity.'
+  src:
+  - 'Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; .claude/skills/cell-maker/SKILL.md; PR #3038'
