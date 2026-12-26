@@ -46,8 +46,8 @@ older build says nothing about the newest code.
 
 Load `/perf-hunt` for a performance item and `/bug-ledger` for an error; their checklists apply, and so does `CLAUDE.md`'s team rule
 (`who_works_where.py query <files>` first; never re-tune another person's work unasked). One item per commit, on a branch off
-`Ys-bleeding-edge`, where Yash's performance work lands first; it reaches `bleeding-edge` by PR. Never push to `bleeding-edge` directly.
-The logs stay on `bugledger-android/<user>` and are never merged: only fixes go into `Ys-bleeding-edge`, so megabytes of logs per session
+`Ys-work`, where Yash's performance work lands first; it reaches `bleeding-edge` by PR. Never push to `bleeding-edge` directly.
+The logs stay on `bugledger-android/<user>` and are never merged: only fixes go into `Ys-work`, so megabytes of logs per session
 never enter every clone of the game.
 
 ## 3. Retest what can be retested

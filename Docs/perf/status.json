@@ -58,12 +58,12 @@
   ],
   "branchFlow": [
     {
-      "branch": "Ys-bleeding-edge",
+      "branch": "Ys-work",
       "role": "Performance work lands here first (Yash runs the performance work)"
     },
     {
       "branch": "bleeding-edge",
-      "role": "The team's shared branch: performance work arrives here from Ys-bleeding-edge"
+      "role": "The team's shared branch: performance work arrives here from Ys-work"
     }
   ],
   "bugs": {

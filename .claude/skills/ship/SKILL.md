@@ -50,7 +50,7 @@ brought anything in.
 | A small, already-reviewed branch out the door | `/ship-quick` | Trims the §2 review and §3 doc passes. **Never** trims §2.5, and keeps §3.55's minimum (the lab's CATALOG row plus any costly lesson). |
 | A big branch, a LOCKED system, or a long session | `/ship-deep` | Adds an adversarial re-read, a blast-radius sweep, a doc-drift sweep, a mechanical refactor-opportunity sweep (D8) over §3.6, and a lab audit (D9) over §3.55. |
 | Only to land an editor tool's OUTPUT (no PR) | `/ship-tools` | Runs §2.5 alone, then retires the tool and pushes. |
-| PROMOTE an integration branch that was already reviewed PR by PR (Yash's `Ys-bleeding-edge`) | `/ship promote [branch]` | Runs §1.5 (merge bleeding-edge in, resolve, gates, push) and §5-§5.7 (the PR, CI, the Fleet Codex, the merge) and nothing else - no review, no go/no-go. Was `/to-bleeding-edge`, folded in 2026-10-26 (Garrett: one shipping process, "to avoid confusion, drift"); that name stays as an alias. |
+| PROMOTE an integration branch that was already reviewed PR by PR (Yash's `Ys-work`) | `/ship promote [branch]` | Runs §1.5 (merge bleeding-edge in, resolve, gates, push) and §5-§5.7 (the PR, CI, the Fleet Codex, the merge) and nothing else - no review, no go/no-go. Was `/to-bleeding-edge`, folded in 2026-10-26 (Garrett: one shipping process, "to avoid confusion, drift"); that name stays as an alias. |
 
 `/ship <mode>` works too (`/ship quick`, `/ship deep`, `/ship tools`, `/ship promote <branch>`).
 
@@ -558,7 +558,7 @@ branches at once on `bleeding-edge` instead of checking out each one. Skip this 
    (§5 Hand-offs) stay in `Docs/UNITY_VERIFICATION_CHECKLIST.md` after the merge: they are the list the team
    batch-tests on `bleeding-edge`. Whatever fails there is fixed on a new branch, shipped the same way.
 
-Someone else's branch (`/ship promote Ys-bleeding-edge`, a teammate's branch) merges only when §1.5 already confirmed
+Someone else's branch (`/ship promote Ys-work`, a teammate's branch) merges only when §1.5 already confirmed
 with the person that you may push onto it; a merge is that same decision.
 
 ## 6. Report
