@@ -161,7 +161,7 @@ SHOTS = {
     "bridge": ride(3, 0.36, 90, 0.62, 0, 0.1),
     "under": ride(4, 0.60, -110, 0.85, 0, -0.1, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Dust", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Dust", "whorl"), "sky": "Spiral"}
 FLORA = [
     {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Thistledown", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},

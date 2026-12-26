@@ -65,6 +65,30 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
+- [ ] The wheels' teeth pass between each other and never drift out of step, after ten minutes too.
+- [ ] Take the nucleus in one of them: every part takes your colour together, and gives it back when you lose it.
+- [ ] The control zone feels the same size as in a cell with a still nucleus.
+- [ ] Astro League still shows its court and nothing else inside it.
+- [ ] EditMode: `CellPartsTests` green (`ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn` is new).
+
+### 🔴 Shards that draw a figure: rings, rays, braid, whorl (`claude/cell-parts-4`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: Fireworks and Flare (beams out from the core), Linked Rings and Clockwork (three leaning hoops), Serpent Knot and Smoke Ring (one plaited ring), Dust Devils and the galaxies cell (two winding arms).
+- [ ] The shards still point at the crystal in each, and you can still find it by them.
+- [ ] A cell with another layout (Whale Fall) and one with no parts look as before: same shards, same size.
+- [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
+- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
+
+### 🔴 The third set of cell parts (`claude/cell-parts-3`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: The Smallest Motor (toothed wheels, circuit wall), Labyrinth (brickwork), Orb Webs (webs, soap froth), Curtains (folded paper, bead curtains, bees), Linked Rings (constellations, a galaxy edge on), Contrails (a flock, girders, paper planes), Whale Fall (ribs, whelks), Fireworks (sparks, a level horizon).
+- [ ] Bead curtains in Curtains swing and the webs in Orb Webs tremble, with no jump where the loop closes.
+- [ ] Frame rate in Orb Webs and Two Koi against Glass Sponge, on a PC and a phone. The walls are the thing to suspect.
+- [ ] EditMode: `CellPartsTests` green.
+
 ### 🔴 A sky for each world on a voyage (`claude/voyage-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (an escort flown past a River and a Nursery world), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 - [ ] Set sail on a voyage whose open sea has Snowfall, Combwild, Thistledown or Lotus (or give any corridor world a `Sky`). Crossing the wall, the scene's sky goes down and the world's own comes up, with no jump; leaving, the scene's returns.
 - [ ] In a world with no `Sky`, and for the whole of a voyage that has none, the sky never changes.
