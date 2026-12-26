@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: CannonballFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 36ce918e23faf56228e58be36306f0a7, type: 2}
+  - {fileID: 11400000, guid: 4332374d2aafff33b5a50080f9b46502, type: 2}
+  - {fileID: 11400000, guid: 9eb2865d217ba37805d291f025e6c577, type: 2}
+  - {fileID: 11400000, guid: cb0b1a73c759d5e3400c4eec2658d7e8, type: 2}

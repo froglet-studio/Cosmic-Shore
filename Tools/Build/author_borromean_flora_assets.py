@@ -44,6 +44,9 @@ inheriting it.
 """
 import hashlib, os, re, sys, argparse
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import species_refs  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 assert os.path.isdir(os.path.join(ROOT, 'Assets')), \
     f'repo root resolved to {ROOT}, which has no Assets/ - this script lives two levels down'
@@ -375,8 +378,9 @@ def register_in_matrix(prefab_guid_unused, cfg_guids):
         sys.exit('Toy_SpawnMatrix.asset is missing')
     t = open(MATRIX).read()
     row = ('  - Name: Borromean\n'
-           '    ElementConfigs:\n'
-           + ''.join(f'    - {{fileID: 11400000, guid: {g}, type: 2}}\n' for g in cfg_guids))
+           '    configs:\n'
+           + ''.join(species_refs.item('    ', 'BorromeanFlora', f'Borromean Flora {n}', g)
+                     for (n, _value), g in zip(ELEMENTS, cfg_guids)))
     # Drop any row we wrote before, then append to the FLORA list - located by its own
     # key and terminated by the next top-level key, so a new kingdom added above or below
     # cannot make this splice land in the wrong list.

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Trapdoor
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 002ed3fc02d50d8b6a03c2177feb323e, type: 2}
+  - {fileID: 11400000, guid: 1270552aa7f0697b068a873ed6796ee1, type: 2}
+  - {fileID: 11400000, guid: 238dd6e808bcc9562f5fe25ce27ce35b, type: 2}
+  - {fileID: 11400000, guid: 889fd706fc6d2a13af772db90b6e29ad, type: 2}
+  floras: []

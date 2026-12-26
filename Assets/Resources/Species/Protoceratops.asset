@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Protoceratops
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 49a367ed9629ea28bd9af4878478286c, type: 2}
+  - {fileID: 11400000, guid: 8978a750084e5195d9f81ab3550084c7, type: 2}
+  - {fileID: 11400000, guid: a2a4e275d9712f375143f906f14c173f, type: 2}
+  - {fileID: 11400000, guid: aec31acde5c1f05faf284c2476e0adbb, type: 2}
+  floras: []

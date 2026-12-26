@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-26-the-species-catalog-the-spawn-matrix-and-82607f",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-26T20:39:11+00:00",
+  "area": "the ecosystem network sync (EcologySpeciesCatalog) and the Spawn Matrix",
+  "summary": "The species catalog, the Spawn Matrix and the shapeshifters' library now name their species (SpeciesRef) and load one from Assets/Resources/Species/ when it is asked for. Catalog indices, their order and what goes over the wire are unchanged.",
+  "why": "Each list referenced every species, so the menu and every game scene with a cell loaded about 23,000 creature meshes.",
+  "branch": "claude/species-on-demand",
+  "commit": "13ca88f5a",
+  "paths": [
+    "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
+    "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset",
+    "Assets/_Scripts/Utility/DataContainers/EcologySpeciesCatalog.cs"
+  ]
+}

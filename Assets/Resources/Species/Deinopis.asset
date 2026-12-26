@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Deinopis
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 0c999bd686e78c9573a6a3190c2d58e1, type: 2}
+  - {fileID: 11400000, guid: 2b835bdf18dbddf27afe0a4bee2767da, type: 2}
+  - {fileID: 11400000, guid: 3923f42fc3089b155fa9789447cf417a, type: 2}
+  - {fileID: 11400000, guid: dc66bb5037b9b89e9ef9f25939d8391f, type: 2}
+  floras: []

@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mandelbulb_flora_model as M  # noqa: E402
 import measure_mandelbulb_flora as measure  # noqa: E402
+import species_refs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFABS = ROOT / "Assets/_Prefabs/FloraAndFauna"
@@ -353,9 +354,10 @@ def config_text(p, elem):
 
 def toy_row(p):
     assets = SPECIES_ASSETS[p["species"]]
-    guids = [assets["configs"][e] for e in ("Charge", "Mass", "Space", "Time")]
-    body = "\n".join(f"    - {{fileID: 11400000, guid: {g}, type: 2}}" for g in guids)
-    return f"  - Name: {assets['toy_row']}\n    ElementConfigs:\n" + body + "\n"
+    shelf = species_refs.shelf_of(assets["prefab"])
+    return f"  - Name: {assets['toy_row']}\n    configs:\n" + "".join(
+        species_refs.item("    ", shelf, f"{assets['asset_prefix']} {e}", assets["configs"][e])
+        for e in ("Charge", "Mass", "Space", "Time"))
 
 
 def upsert_toy_row(toy, p):

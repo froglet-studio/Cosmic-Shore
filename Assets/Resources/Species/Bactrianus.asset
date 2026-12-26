@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Bactrianus
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 370cb2f3456d5b1b809f578eda7da0a9, type: 2}
+  - {fileID: 11400000, guid: 37678431acdd1ccb9c6b424c1c855570, type: 2}
+  - {fileID: 11400000, guid: 4765a05fd1102760c417ee9b20280c94, type: 2}
+  - {fileID: 11400000, guid: 95ee0ac7412c87fd07993b3fdabdb1d1, type: 2}
+  floras: []

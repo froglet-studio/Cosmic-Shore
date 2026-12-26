@@ -65,7 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+### 🔴 The menu loads a species only when it is wanted (2026-12-26)
+
+The Spawn Matrix, the species catalog and the shapeshifters' library name their species (`SpeciesRef`) and load one from
+`Assets/Resources/Species/` on demand. Checked offline: the generators, the two-peer ecology harness, and Amoebius (menu
+reached, five species released from the Spawn Matrix). Not opened in Unity.
+
+1. Test Runner, EditMode: `SpeciesShelfTests`, `EcologySpeciesCatalogTests`, `VirtualBodyWireTests`, `ShapeshifterTests`.
+2. Main menu, then Memory Profiler (or Profiler > Memory): Mesh memory should be far lower than before this change.
+3. Toy Box > Spawn Matrix > Fauna: move through several species. Each picture appears; watch for a hitch on the first look.
+4. Release a Smilodon (Mass) and a Hibiscus (Time). Both should stand as before, with their own materials.
+5. Shapeshifters cell: hold beside a shapeshifter at rest in a species' form until it converts. It becomes that species.
+6. Two players: the host releases a creature that the cell does not list; the guest should see the same one.
+7. Codex > Life: every species is still listed, with its description.
+
+## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
 - [ ] The wheels' teeth pass between each other and never drift out of step, after ten minutes too.

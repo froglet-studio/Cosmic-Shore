@@ -336,11 +336,15 @@ namespace CosmicShore.Gameplay
         public float Match(int form) => _body != null ? _body.Match(form) : 0f;
 
         /// <summary>The species it could be converted to right now (null unless it rests at a form that is a fauna of
-        /// the game, its match is at least the library's bar and that species' config is authored for its element).</summary>
-        public FaunaConfigurationSO ConvertibleTo =>
+        /// the game, its match is at least the library's bar and that species' config is authored for its element).
+        /// Loads the species; <see cref="ConvertibleRef"/> is the one to ask each frame.</summary>
+        public FaunaConfigurationSO ConvertibleTo => ConvertibleRef?.Fauna;
+
+        /// <summary><see cref="ConvertibleTo"/> as a name, with nothing loaded.</summary>
+        public SpeciesRef ConvertibleRef =>
             _body == null || _leaving || _body.Changing || _body.Match(_body.Form) < _lib.MatchMin
                 ? null
-                : shapes.SpeciesFor(_body.Form, Element);
+                : shapes.SpeciesRefFor(_body.Form, Element);
 
         public override void Initialize(Cell cell)
         {

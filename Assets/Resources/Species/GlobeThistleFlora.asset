@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: GlobeThistleFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0e1785377f071746dc2f83bdc9202f37, type: 2}
+  - {fileID: 11400000, guid: 2be18d7088fd1a2f295866d8475ec74b, type: 2}
+  - {fileID: 11400000, guid: 2e176801bc4bfc9bd61306be5bc08356, type: 2}
+  - {fileID: 11400000, guid: fdf0a72781c52f1294c4ef72524e869b, type: 2}

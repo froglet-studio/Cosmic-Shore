@@ -30,11 +30,16 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent))
+import author_species_shelves as shelves  # noqa: E402
+import species_refs as refs  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SO = ROOT / "Assets/_SO_Assets"
 TOY = SO / "Toys/Toy_SpawnMatrix.asset"
 
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
+PREFABS = {}          # {prefab guid: name}, read once
 
 
 def lifeform_set(name):
@@ -931,6 +936,13 @@ def guid_of(rel):
     return m.group(1)
 
 
+def place_of(rel):
+    """(shelf, asset name) of a config: the row names it, so the menu does not load it (Tools/Build/species_refs.py)."""
+    if not PREFABS:
+        PREFABS.update(shelves.prefab_names(ROOT))
+    return shelves.shelf_for((SO / rel).read_text(), PREFABS), Path(rel).stem
+
+
 def element_of(rel):
     m = re.search(r"^  Element: (\d+)$", (SO / rel).read_text(), re.M)
     return int(m.group(1)) if m else 0
@@ -945,8 +957,7 @@ def row_text(name, paths):
         if e in seen:
             sys.exit(f"author_spawn_matrix_roster: row '{name}' has two configs for element {e}")
         seen.add(e)
-    body = "\n".join(f"    - {{fileID: 11400000, guid: {guid_of(p)}, type: 2}}" for p in paths)
-    return f"  - Name: {name}\n    ElementConfigs:\n{body}\n"
+    return f"  - Name: {name}\n    configs:\n" + "".join(refs.item("    ", *place_of(p), guid_of(p)) for p in paths)
 
 
 def section_bounds(toy, key):
@@ -1064,7 +1075,10 @@ def main():
         m = re.search(r"^guid: ([0-9a-f]{32})$", meta.read_text(errors="ignore"), re.M)
         if m:
             known.add(m.group(1))
-    dangling = [g for g in re.findall(r"guid: ([0-9a-f]{32}), type: 2", toy) if g not in known]
+    if "ElementConfigs:" in toy:
+        sys.exit("author_spawn_matrix_roster: a row references its configs; name them (Tools/Build/species_refs.py), or the "
+                 "menu loads those species")
+    dangling = [g for g in refs.ids(toy) if g not in known]
     if dangling:
         sys.exit(f"author_spawn_matrix_roster: toy references missing assets: {dangling}")
 
@@ -1078,6 +1092,7 @@ def main():
         print("author_spawn_matrix_roster: Toy_SpawnMatrix.asset has drifted; run without --check")
         sys.exit(1)
     TOY.write_text(toy)
+    shelves.run(ROOT, False)
     print(f"author_spawn_matrix_roster: wrote Toy_SpawnMatrix.asset ({fauna_rows} fauna, {flora_rows} flora rows)")
 
 

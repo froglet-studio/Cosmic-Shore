@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Polliwog
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 42c38eb30a324d4ce192f3e43e989107, type: 2}
+  - {fileID: 11400000, guid: 72e50217afbec80f4e13e6e46ddcb387, type: 2}
+  - {fileID: 11400000, guid: 780cd2793347fc34ea0625dfb97edb4b, type: 2}
+  - {fileID: 11400000, guid: b5a67a723d62fd50eac08837ec6580fa, type: 2}
+  floras: []

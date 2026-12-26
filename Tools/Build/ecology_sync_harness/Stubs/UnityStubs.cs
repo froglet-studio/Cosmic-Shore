@@ -187,6 +187,7 @@ namespace UnityEngine
             foreach (var f in original.GetType().GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic))
                 f.SetValue(copy, f.GetValue(original));
             copy._destroyed = false;
+            copy.name = original.name + "(Clone)";      // as Unity names it
             return copy;
         }
 
@@ -208,6 +209,13 @@ namespace UnityEngine
     {
         public static T CreateInstance<T>() where T : ScriptableObject, new() => new T();
         public static new void DestroyImmediate(Object o) => Destroy(o);
+    }
+
+    /// <summary>Nothing stands in Resources here: a world's species are handed to its catalog already loaded.</summary>
+    public static class Resources
+    {
+        public static T Load<T>(string path) where T : Object => null;
+        public static void LoadAsync<T>(string path) where T : Object { }
     }
 
     public class GameObject : Object

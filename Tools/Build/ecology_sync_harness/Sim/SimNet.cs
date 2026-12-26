@@ -244,8 +244,8 @@ namespace EcologySyncHarness
             Cactus = P("Cactus"); Gyroid = P("Gyroid"); Toy = P("ToyPlant");
 
             Catalog = new EcologySpeciesCatalog { name = "catalog" };
-            Set(Catalog, "faunas", new List<FaunaConfigurationSO>(FaunaSpecies));
-            Set(Catalog, "floras", new List<FloraConfigurationSO>(FloraSpecies));
+            Set(Catalog, "faunas", FaunaSpecies.ConvertAll(c => new SpeciesRef(c)));
+            Set(Catalog, "floras", FloraSpecies.ConvertAll(c => new SpeciesRef(c)));
 
             // Two worlds whose profiles list the SAME species at DIFFERENT indices, and neither lists the toy plant.
             var a = new CellConfigDataSO { name = "Garland", SpawnProfile = new SpawnProfileSO() };

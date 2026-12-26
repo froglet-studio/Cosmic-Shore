@@ -164,6 +164,15 @@ ones, and until then a guest releases them locally). This is what lets a creatur
 swapped lava-lamp cell) replicate. The palette index is still carried, because with `SpreadElements` the
 tuning comes from a palette SIBLING.
 
+**A list that names every species never references one** (2026-12-26). Unity loads everything a scene references, and the
+menu reaches three such lists: this catalog, the Spawn Matrix and the shapeshifters' library. When they held the configs
+themselves, Menu_Main reached 23,225 creature meshes. They now hold `SpeciesRef`s (shelf, asset name, guid as plain text).
+The configs stand on `Assets/Resources/Species/<species>.asset` (`SpeciesShelf`), and `FaunaAt`, `FloraAt` and a matrix row's
+`ElementConfigs` load that species' shelf the first time they are asked. So ask only for a species that is wanted:
+`IndexOf`, `ConfigName`, `IsSet`, `HasConfigs` and `ConvertibleRef` load nothing. `Tools/Build/author_species_shelves.py`
+writes the shelves, and the three lists' generators run it. The catalog's `--check` fails on a stale shelf and on any
+asset that references more than 150 species configs.
+
 ### 3.4 Death — the wither replicates, each peer removes its own husk
 
 1. Server: the sealed `Fauna.Die` runs as always (crystal drop + `OnDeath`). Before that it sends the

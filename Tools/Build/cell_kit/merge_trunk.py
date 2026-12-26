@@ -15,6 +15,9 @@ appended. Those files are written by scripts, so the answer is never to edit the
 trunk's order is already in people's hands (the species catalog's index is a network id), and runs the scripts again, which
 append this branch's part. Any other conflict is yours: it is listed, and nothing is rebuilt until it is resolved.
 
+The species lists hold names; the configs stand on Assets/Resources/Species/ (author_species_shelves.py). The catalog's and the
+Spawn Matrix's scripts below write those shelves too, so a new species' shelf comes with them.
+
 A scene is only taken when every conflict in it is in the cell list. Anything else in a scene stays a conflict.
 """
 from __future__ import annotations

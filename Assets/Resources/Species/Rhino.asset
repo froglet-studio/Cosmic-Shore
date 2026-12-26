@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: Rhino
+  m_EditorClassIdentifier: 
+  faunas:
+  - {fileID: 11400000, guid: 0a223f64aa5086272a9dcfae71be1ead, type: 2}
+  - {fileID: 11400000, guid: 47da33c57cf6adafe4bd7691397ec271, type: 2}
+  - {fileID: 11400000, guid: 72db620f2c6aecf1aa4906bbd83422b2, type: 2}
+  - {fileID: 11400000, guid: c3db0f58d11bf6739df3e8af972dc3d1, type: 2}
+  floras: []

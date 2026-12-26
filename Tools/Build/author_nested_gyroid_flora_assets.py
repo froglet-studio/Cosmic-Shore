@@ -53,6 +53,9 @@ content; each is asserted to be owned by no other .meta before anything is writt
 """
 import argparse, hashlib, importlib.util, os, re, sys
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import species_refs  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 assert os.path.isdir(os.path.join(ROOT, 'Assets')), \
     f'repo root resolved to {ROOT}, which has no Assets/ - this script lives two levels down'
@@ -182,8 +185,9 @@ def asset_meta(g):
 
 def upsert_matrix_row(text, cfg_guids):
     row = (f'  - Name: {ROW_NAME}\n'
-           '    ElementConfigs:\n'
-           + ''.join(f'    - {{fileID: 11400000, guid: {g}, type: 2}}\n' for g in cfg_guids))
+           '    configs:\n'
+           + ''.join(species_refs.item('    ', species_refs.shelf_of(os.path.basename(PREFAB)[:-len('.prefab')]),
+                                       f'Nested Gyroid Flora {n}', g) for (n, _value), g in zip(ELEMENTS, cfg_guids)))
     m = re.search(r'^  floraSpecies:\n((?:  - Name: .*\n(?:    .*\n)+)*)', text, re.M)
     if not m: sys.exit('floraSpecies list not found in Toy_SpawnMatrix.asset')
     flora = re.sub(rf'^  - Name: {re.escape(ROW_NAME)}\n(?:    .*\n)+', '', m.group(1), flags=re.M)
@@ -239,7 +243,7 @@ def main():
     # The matrix must carry the row exactly once, with exactly these four, before Borromean if present.
     t = files[MATRIX]
     rows = re.findall(rf'^  - Name: {re.escape(ROW_NAME)}\n((?:    .*\n)+)', t, re.M)
-    if len(rows) != 1 or re.findall(r'guid: ([0-9a-f]{32})', rows[0]) != guids:
+    if len(rows) != 1 or species_refs.ids(rows[0]) != guids:
         print('  FAIL: the Spawn Matrix row did not splice as one row of these four configs')
         return 1
     if '  - Name: Borromean\n' in t and t.index(f'  - Name: {ROW_NAME}\n') > t.index('  - Name: Borromean\n'):
