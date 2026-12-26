@@ -2418,6 +2418,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 274. **Spatula**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern shoveler, sure 2 and 2, at the second drawing). Weak spot: the short line that holds the eye comes from the back of the crown.
 275. **Eublepharis, Alytes**: ride each in all four elements. Two of two fresh judges named each at the first guess (leopard gecko, sure 2 and 2; common midwife toad with its eggs, sure 2 and 2). Weak spots: the gecko's spots read as bow ties, and the eggs are five-sided.
 276. **Tiktaalik**: ride each in all four elements. Two of two fresh judges named it at the first guess, as Tiktaalik roseae (sure 3 and 3, at the first drawing). Weak spot: the tail pinches to nothing at the heart.
+277. **Baryonyx, Psittacosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Baryonyx, sure 2 and 2; Psittacosaurus, sure 2 and 2, both at the first drawing). Weak spots: Baryonyx's teeth tangle in the narrow mouth, and the arms of Psittacosaurus are thin.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
