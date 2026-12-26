@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Does Not Like Umbrellas**: Fly under it between its legs, up past the ears, over the people on the roof, and out through the water.
+2. **Nobody Has Told Them How to Stop**: Follow the race round between the wheels, over the hats, and past the bandstand.
+3. **They Have Left Out New Zealand**: Cross the Atlantic between the ducks, step over to Africa, go over the highest mountains and find who is standing where New Zealand ought to be.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish". Never run in Unity. Toy Box, Cell Selector.

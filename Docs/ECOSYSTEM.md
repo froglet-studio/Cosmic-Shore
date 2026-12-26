@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Does Not Like Umbrellas, Nobody Has Told Them How to Stop, They Have Left Out New Zealand** (2026-12-25), three cells:
+
+- **It Does Not Like Umbrellas**: A wooden elephant as high as a house walking through a town with fifty people on its back, a staircase inside it, and water coming out of its trunk.
+- **Nobody Has Told Them How to Stop**: A race round a town square on bicycles with one enormous wheel and one tiny one, everybody in stiff collars, and one who has just come off over the front.
+- **They Have Left Out New Zealand**: A map of the whole world made of concrete in a pond, with people walking about on it, one asleep on most of Russia, and somebody standing in the sea with a sign.
+
 **It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish** (2026-12-25), three cells:
 
 - **It Would Not Go Up the Stairs**: A grand piano hanging on a rope outside a tall thin house with a very small front door, on a street of houses along a canal that goes all the way round the world.
