@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It** (2026-12-25), three cells:
+
+- **It Has Got the Other Sock**: This is the inside of a tumble dryer. The drum goes all the way round the core, and the shirts and trousers and towels are carried up one side of it and then let go and fall down the other. There are thirteen socks.
+- **And the Cups Are Still There**: A long table goes round the core, laid for twenty-four. Somebody in a cape has just pulled the cloth off it, and the cloth is on its way across the sky in one long wave. Everything is still where it was, except for one cup.
+- **Nobody Has Ever Caught It**: Once a year they let a big round cheese go at the top of the hill and run after it. The hill is the core, so it has no bottom, and the people are coming down it head over heels. The cheese has come all the way round and is just behind them.
+
 **It Was Milk, You Will Get Wet, You Can Still See the Numbers** (2026-12-25), three cells:
 
 - **It Was Milk**: There was one thing to remember, so it was written on a note. Then there was a note to say where that one was, and another to say where that was, and now they go all the way round the sky, each one with an arrow pointing to the next.

@@ -3000,6 +3000,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got the Other Sock, And the Cups Are Still There, Nobody Has Ever Caught It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got the Other Sock**: Go in by the round door and round with the washing, and find the jumper that has shrunk.
+2. **And the Cups Are Still There**: Fly along under the cloth while it is in the air, and then down the middle of the table.
+3. **Nobody Has Ever Caught It**: Follow the track from the arch, get past the runners, and look back.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Milk, You Will Get Wet, You Can Still See the Numbers (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Milk, You Will Get Wet, You Can Still See the Numbers". Never run in Unity. Toy Box, Cell Selector.
