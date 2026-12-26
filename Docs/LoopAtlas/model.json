@@ -12165,6 +12165,20 @@
    "src": [
     ".github/workflows/unity-ci.yml; Docs/QA/QA_BACKLOG.md QA-EDITMODE-TESTS; Yash, 2026-12-26"
    ]
+  },
+  {
+   "id": "qa.idle-menu-speed",
+   "name": "Time the idle menu on bleeding-edge, then with a game's window open (two short captures)",
+   "area": "qa",
+   "is": "Two automatic captures of Menu_Main in the Unity editor, one with every window closed and one with Skim Race's configure window open.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "About 6 minutes, on Yash's PC. Code Optimization = Release, Third Eye closed, Game view focused. 1) Idle: play Menu_Main, close every window so only Home shows, and leave it alone until the badge says the S2-4min capture is done (about 4:30). Stop Play; the capture sends itself. Pass: CPU busy about 12 ms or less and fps near the 75 cap (baseline 11.6 ms, 74 fps), KitRectMask2D.Clip called once or twice a frame, TrailDiagnostics.Update under 0.1 ms or not listed (the check #2892 still owes). 2) Window: play again, open Arcade > Skim Race and leave its configure window up until the S2-1min capture is done (about 1:30). Stop Play. Record UGUI.Rendering.UpdateBatches and the KitRectMask2D.Clip calls. Why two: Yash's 2026-12-24 capture (41 fps, 22.1 ms CPU) was not an idle menu. It had the mode preview camera on and 18 masks awake, the same as beautifulb628's 31 fps capture that day; idle captures have 1 or 2 awake. The one menu capture since #3083 (beautifulb628, 2026-12-24 16:33, one mask awake) reads 57 fps under a 60 cap, 13.9 ms CPU. If step 2 still shows about 18 masks and 8 ms or more: the likely cause is that the Arcade window stays drawn behind the solid configure window, so its cards' masks stay awake (ScreenSwitcher only switches off its input). Likely fix, not started: let a window that a solid one covers sleep (ModalWindowManager, KitRectMask2D)."
+   },
+   "src": [
+    "bugledger/yskha capture_Menu_Main_S2-4min_20261224_151323; bugledger/bidipta capture_Menu_Main_S2_20261224_151156 and _163358; Docs/perf/baselines.json; PRs #2892, #3083; Yash, 2026-12-26"
+   ]
   }
  ],
  "genes": {
