@@ -15366,6 +15366,598 @@ And three that are telling you something:
 
 They ask for a creature with two sides, one that its prey sees and trusts and one that is watching, for a pair where one shuts itself in and the other does nothing but feed it, and for a creature with three warnings, each plainer than the last, before the thing it is warning about.
 
+And three with something on their minds:
+
+- **No Hurry on My Account**: a vulture has settled in a dead tree right behind the core, and is leaning over with its head on one side to see how it is getting on. The core is perfectly well.
+- **Not That One**: a snake has come for the core, and a secretary bird is standing over it with one foot in the air.
+- **It Is Not Even Angry**: an electric eel lying round the core with the current on. Its head is one end of the battery and its tail the other, and every line runs between them the way the field of two such poles does.
+
+They ask for a creature that settles beside whoever is weakest and only waits, for a creature with nothing sharp on it that lifts a foot where everybody can see it and then stamps, and for a creature with a field: lines that stand in the space round it and bend when a pilot flies through them.
+
+And three that nobody would have made up:
+
+- **It Was Only Sitting There**: an archerfish has just put its nose out of the water and shot a beetle off a leaf, right over the top of the core. Three others saw it too.
+- **Somebody Sewed This Together**: a platypus curled round the core, made of the bill, coat and tail of three other animals, with big stitches where they join and a label on its ankle.
+- **It Is a No**: a porcupine has turned its back and put up every quill, with the core in the middle of them. It is looking over its shoulder to see whether you have understood.
+
+They ask for a creature that throws a mouthful of what it lives in at whatever sits out of reach, for a patchwork that comes apart along its seams, and for a creature that is all edges when it is worried and all fur when it is not.
+
+And three that are busy:
+
+- **Do Not Close Yet**: a moray eel has gone over the top of the core and opened its mouth, and a shrimp has climbed in to do its teeth. Two more shrimps are waiting.
+- **I Know You Are Under There**: a hammerhead going round the core, sweeping its head over the sand. Seven rays are buried down there, and all that shows of each is an outline and two eyes.
+- **This Is a Good One**: a gorilla has found out what noise the core makes. One fist has just landed on it, the other is on its way, and the sound is going out in rings.
+
+They ask for a truce, in which a small creature feeds on what sticks to a big one that holds still for it, for a hunter that feels where living things are through whatever they hide under, and for a sound that is also a place: rings that go out from a blow and push whatever they pass.
+
+And three in a situation:
+
+- **Fly Away Home**: a ladybird has thrown its wing cases open round the core and is about to go. It has seven spots, and there was a rhyme about its house. The greenfly on the stem are very pleased.
+- **Four Hundred Million Years and Then This**: a wave has turned a horseshoe crab over, and all ten legs are going. You look into the bowl of its shell with the core in the middle.
+- **Just Right**: somebody has lit a fire round the core, and a salamander has come in out of the cold and gone to sleep in it.
+
+They ask for a lid, a creature that is a smooth hard dome until it opens and can only fly while it can be hurt, for an armoured creature with a right way up that somebody could be kind enough to flip, and for a warm place that some creatures keep out of and one sleeps in.
+
+And three with something to look after:
+
+- **It Had Just Swept**: something round has rolled down the hill and stopped in a badger's front door. It has both paws on the core and its nose down to it, and the clean straw is out to air.
+- **It Is Moving House**: an octopus is walking across the sea bed on the tips of two arms, with half a coconut held under it and the core inside for furniture.
+- **Mind Your Father**: a cassowary is standing over the core as if it had just hatched, and his four striped chicks are all going different ways.
+
+They ask for a home that a creature digs, keeps clean and comes to the door of, for hands that gather hard things others have left and fit them together, and for a parent whose small ones wander off a little way and run back under it.
+
+And three that are busy with something hard:
+
+- **Quite Comfortable Up Here**: an ibex has walked up the front of a dam to lick the salt out of the stones, and stands on one of them with all four feet. Its ridged horns go up over the core and down the other side.
+- **Nearly Through**: a nut weevil has its arms round a hazelnut, which is the core, and is drilling into it with a nose longer than itself.
+- **She Has Never Been in Anybody's Ear**: an earwig mother is minding her eggs, and has bent right over backward to put her pincers round the biggest one, which is the core.
+
+They ask for a grip that holds on a wall, for a drill that works at one spot until it is through and leaves the hole for others, and for a mother who gathers her eggs into one heap and stands over them.
+
+And three that are in no hurry:
+
+- **Ten More Minutes**: a ring-tailed lemur is sitting in the sun, which is the core, with its arms open. Its striped tail goes round everything.
+- **Not Before Thursday**: a koala is fast asleep on the core in the fork of a gum tree, holding on with both arms and both legs.
+- **It Has Never Got Its Feet Wet**: a pond skater is standing over the core on the skin of the water, with rings going out from each of its feet.
+
+They ask for a creature that is slow until it has warmed itself at the core, for a sleeper that everything else can live round, and for a surface that light creatures stand on and feel ripples through.
+
+And three that are each very good at one thing:
+
+- **It Has All Day**: a shoebill is standing among the papyrus with its enormous bill over the core, not moving.
+- **It Lets Go on Purpose**: a gibbon is hanging from a branch by one hand with the core in its feet, and its other arm is already on its way to the next branch.
+- **All Night, Every Night**: a cricket has put up its wings and is singing, with the core between them. The clear panes in the wings can be flown through, and its feelers go right round the cell.
+
+They ask for a hunter that waits in one place and moves once, for a swinger that goes from spindle to spindle by its hands, and for a singer that its own kind can hear across the cell.
+
+And three that notice things:
+
+- **It Heard You Take Off**: a fennec is sitting on a dune at night with the core between its paws. Its ears are bigger than its head, and can be flown into.
+- **It Got Up and Left**: a feather star has let go of the reef and is swimming, half its arms up and half down, with the core in the middle.
+- **Do Not Tap on the Glass**: a mantis shrimp has unfolded one club and hit the core with it. The rings between them are the water boiling.
+
+They ask for ears that know what moves on the far side of the cell, for a plant that lets go and swims somewhere better, and for a hammer that hits one prism once and has to wait.
+
+And three that carry something:
+
+- **An Angel Until Lunchtime**: a sea angel, clear all through, with the core where its heart is. Six orange arms come out of its head when it sees food.
+- **Two Short and One Long**: a firefly over long grass with the core for its lamp. Somebody in the grass has answered.
+- **It Kept the Stings**: a flame sea slug arched over the core, on its way to an anemone. The stings it eats end up in the tips along its back.
+
+They ask for a glass creature whose crystal shows from every side, for a light that one creature uses to talk to another, and for a thief that eats danger prisms and wears them.
+
+And three that have found a way round it:
+
+- **It Brought the Air Down Itself**: a water spider climbing into its silk bell, and the core is the air it has carried down.
+- **That Is Not Its Head**: a thorny devil on top of the core with its real head tucked down and the false one held up.
+- **Falling Slowly, on Purpose**: a flying fish going over the core with all four wings open and the tip of its tail still beating the water.
+
+They ask for a creature that carries small crystals to one place, for a decoy with a second crystal that is empty, and for a glider that leaves its hunter by going where it cannot follow.
+
+And three that carry more than they need to:
+
+- **Mind the Children**: a scorpion with her young asleep on her back, her claws open round the core and her tail up over it.
+- **Mostly Tail**: a quetzal leaving its branch, with two plumes so long that they go right round the core.
+- **Nobody Has Liked to Ask**: a treehopper with four hairy balls on stalks on its head, and the core for the fifth. Nobody knows what they are for.
+
+They ask for young that ride on their mother, for a living trail that others can follow to find the creature, and for a part that does nothing at all and that other creatures cannot stop looking at.
+
+And three that are waiting for something:
+
+- **Do Come In**: an ant lion's pit in dry sand, with its jaws open round the core and an ant on the slope, walking up and going down.
+- **Knock, Knock**: an aye-aye on a bough, tapping on the core with its one long finger and listening for something inside.
+- **That Makes Ten Legs**: a jacana on the lily pads who has picked up all of his chicks under his wings. Only their legs show.
+
+They ask for a hunter that never moves and shapes the ground instead, for a listener that finds what is hidden by tapping, and for a parent that picks up its young and carries them off.
+
+And three that carry the core about with them:
+
+- **Do Not Make Her Laugh**: a honeypot ant hanging from the roof of the nest, so full of honey that the core is her tail end. Her sisters hang beside her.
+- **It Is Wearing Them**: an assassin bug walking home with the core on its back and eight of the ants it has eaten stuck over it.
+- **All It Does Is Row**: a comb jelly with the core inside it, eight rows of combs beating in waves, and two long fishing lines out.
+
+They ask for a creature that stores food for its own kind and gives it back, for a hunter that wears what is left of its meals and can shed the lot, and for one whose prisms change colour in waves that show which way it is about to go.
+
+And three with the core inside them:
+
+- **She Made It Herself**: an argonaut, an octopus in the paper shell she makes for her eggs, with the core for a lamp inside it.
+- **Mostly Mouth**: a gulper eel with its mouth open round the core, and a long thin tail with a light on the end.
+- **You Can See His Supper**: a glass frog on the back of a leaf, clear underneath, so the core shows as what he has inside. His eggs are beside him.
+
+They ask for a creature that builds a shell round something it wants to keep and can leave it behind, for a mouth that closes on a whole patch of the cell, and for a clear body that shows what it ate last.
+
+And three of animals with one very good tool:
+
+- **It Was the Bubble That Did It**: a pistol shrimp that has just let its big claw go, with the core for the bubble and rings going out through the water.
+- **Never Needed a Jaw**: a lamprey from the front, ring after ring of teeth and the core going down.
+- **With Her Own Bill**: a tailorbird sewing two living leaves together round the core, with the thread still in her bill.
+
+They ask for a creature that throws a bubble which bursts a moment later and pushes everything away, for one that fastens on to something bigger and rides along, and for one that joins two living plants with a thread.
+
+And three about what animals do with their dinner:
+
+- **They Do Not Eat It**: leafcutter ants on the road home, round and round the core, each with a piece of leaf held up like a sail, down to the mushroom garden at the bottom.
+- **Nearly All Legs**: a sea spider with the core for a body. It has no room for a stomach, so it keeps that in its legs, and you can see it there.
+- **Worth a Nibble**: a manatee holding the core in her flippers and trying it with her lips, with her calf above.
+
+They ask for creatures that cut one plant to feed another, for one that is nearly all limb and can lose any of them and go on, and for one that takes hold of a new thing and feels it all over before deciding.
+
+And three about good manners:
+
+- **It Saw You First**: a jumping spider that has turned round to look at you, with the core between its front legs and a thread tied on behind.
+- **So They Cannot Eat Each Other**: a lacewing with her wings folded over the core like a tent, laying each egg on the end of its own thread.
+- **Leave Some and It Grows Back**: three naked mole rats round one big root, which is the core. They eat the middle and leave the skin on, so it lives.
+
+They ask for a creature that turns to look at the nearest pilot, for one that hangs each egg on a stalk out of reach of the others, and for creatures that eat a plant only as fast as it grows.
+
+And three about home and family:
+
+- **It Stings Everybody Else**: four clownfish living in an anemone, with the core for its mouth.
+- **Has Everybody Got a Seat**: an opossum going along a bough with all nine young on her back and her tail round the core.
+- **Nobody Has Cleaned in There**: a hoopoe bringing a grub to the door of an old hollow tree. The core lives inside.
+
+They ask for one creature that can live among the danger prisms of another, for small creatures that ride on a big one and drop off when they are grown, and for a smell that turns bigger creatures away from a nest.
+
+And three about waiting for somebody:
+
+- **May I Have the Pleasure**: two grebes standing up on the water with weed in their bills and the core between them.
+- **It Has to Come Up Sometime**: a white bear lying by a gap in the ice with her nose over the edge. The core is what she is waiting for.
+- **We Thought You Were Dead**: a coelacanth arched over the core, with a stone fossil of the same fish underneath.
+
+They ask for a dance that makes two creatures a pair, for a hunter that lies still beside an opening and strikes only at what comes through, and for a kind that everybody has stopped counting and that comes back up from the deep.
+
+And three about effort, and doing without it:
+
+- **Do Not Tell Her It Is Heavy**: a bumblebee flying home with the core slung underneath her in all six legs.
+- **He Has Not Flapped All Day**: a condor with his wings bent right round the core and his fingers spread over the mountains.
+- **Pretend to Be a Sponge**: a frogfish sitting among the sponges on its hands, with its fishing rod out over the core.
+
+They ask for a creature that picks up what it has found and carries it home whole, for air that rises over the core so wide wings can stay up for nothing, and for a creature that takes on the form of the plant it sits beside until it moves.
+
+And three about where water stops:
+
+- **Everybody Had the Same Idea**: nine gannets going into the sea at once, every one pointed at the core, and the fish leaving underneath.
+- **Perfectly Happy Up Here**: a mudskipper propped on its elbows over the core with its sail up, a long way from the sea.
+- **Whatever You Do Do Not Stop**: a basilisk lizard running across a pond on its back legs. The core is the next step.
+
+They ask for hunters that all go for one place the moment one of them does, for a creature of the water that can spend a while out of it, and for one that can cross what would drown it as long as it keeps its speed up.
+
+And three about being bigger, longer and rounder than anybody expects:
+
+- **It Could Also Fly**: a pterosaur as tall as a giraffe, walking over the core on the knuckles of its folded wings.
+- **That Is Where the Stories Come From**: an oarfish winding up past the core, a silver ribbon with a mane down the whole of its back.
+- **Go Away I Am a Ball**: a woodlouse most of the way to being a ball, with the core shut up inside it among its legs.
+
+They ask for a creature that folds its wings and walks when the ground is worth looking at, for one so rarely seen that only its passing is known, and for one that closes into a ball when something big comes near, and rolls.
+
+And three about having a great deal of one thing, whether that is neck, skin or fin:
+
+- **Nobody Got a Clear Picture**: a plesiosaur rowing under the core on four paddles, with its neck most of the way round it.
+- **Falling Very Nicely Indeed**: a sugar glider with its arms and legs out, and the core under its chin.
+- **It Is Not for the Wind**: a sailfish arched over the core with its sail up, and the sardines on the other side.
+
+They ask for a creature whose head and body are in two different places, for one with no engine that spreads itself out and falls a long way sideways, and for a wall that a creature can put up and take down.
+
+And three about not being worried, whether or not one should be:
+
+- **Nobody Had Ever Bothered It**: a dodo, open on one side, with the core in its stomach and a great hooked bill.
+- **Just a Twig, Thank You**: a stick insect standing over the core on six thin legs among the bramble that it eats.
+- **Nobody Look at the Stoat**: a stoat dancing over the core, its white front winding round it, and three rabbits who have stopped to watch.
+
+They ask for a creature with no fear in it, which walks up to a pilot to see what it is, for one that is taken for a plant until nobody is near, and for a hunter that is watched on purpose while it comes a little closer.
+
+And three about a face, a coat and a nose, each taken a good deal further than usual:
+
+- **It Is Rude to Stare**: a mandrill's face filling one side of the cell, with ridged cheeks, an orange beard, and the core for its nose.
+- **Room for One More Under Here**: a yak standing over the core, its hair hanging to the ground all round and parted at the front like curtains.
+- **It Does Not Do Hedges**: a sawfish going over the core, showing its smile, with a saw as long as a door and a shoal below it.
+
+They ask for a face whose colours come up brighter as a pilot comes nearer, for shelter that walks, with a space beneath it where the wind does not reach, and for one long blade that both feels for a heartbeat and does what happens next.
+
+And three about one part of an animal that has gone much further than the rest:
+
+- **One of Them Got Out of Hand**: a fiddler crab with the core between the fingers of its enormous claw, and the rest of it at the far end of the arm.
+- **Both Eyes on You**: a flounder lying flat under the core with a floor's worth of spots on its back, both eyes on one side and a fringe that ripples.
+- **It Took Me Twenty Minutes**: a frigatebird with its head back and its wings out, and the core inside its blown-up throat.
+
+They ask for a creature that is lopsided on purpose, for one that takes its colours up from the ground and is found only when it moves, and for something enormous that is kept folded away until the right week.
+
+And three about dressing up, for a week, for a fright and for no reason at all:
+
+- **It Only Has a Week**: a moon moth spread out behind the core, with an eye that is not an eye on each wing and two long twisted tails.
+- **Do Not Step on the Train**: a blanket octopus trailing her spotted cloak round under the core, and him, actual size.
+- **Nobody Has Asked About the Horns**: a long-horned orb weaver in its web, with the core between two horns three times as long as the spider.
+
+They ask for a part that is made to be lost, for a creature that is suddenly ten times the size and can leave a piece of itself behind, and for something magnificent that does nothing at all.
+
+And three about what is going on inside something, or under its skin:
+
+- **So That Is Where It Keeps It**: a woodpecker's head with one side open and the core for its brains, and a tongue so long that it goes right round them and in again at the nose.
+- **Pretty, but Put It Down**: a cone snail with the core inside its patterned shell, its nose up, and its harpoon out.
+- **I Thought I Felt Something**: a Surinam toad from above, with the core in the middle of her back and thirty young looking out of it all round.
+
+They ask for a creature that uses its own head as a hammer, for something slow with one fast part, and for a parent that is itself the nest.
+
+And three about what a creature does with the core once it has got it:
+
+- **I Will Have That Open in a Minute**: a macaw with its wings thrown up, holding the core in both feet while it looks for the place to lean.
+- **They Can Hear Him in the Next Bay**: a bull elephant seal face on, with his nose hanging down over his open mouth and the core for the roar. His wives are asleep underneath.
+- **Have the Lot**: a sea cucumber that has thrown its insides at a crab, with the core in among the threads.
+
+They ask for a creature that can work a shell open and leave the inside whole, for a sound that pushes, and for a creature that throws what it is made of and grows it again.
+
+And three about getting hold of the wrong idea:
+
+- **It Is Not Enjoying That**: a slow loris with both arms up and the core for its stomach. It looks delighted, and is reaching for the poison in its elbows.
+- **It Seems to Be Going Our Way**: eleven remoras stuck to the core by the tops of their heads, all streaming the same way, waiting for it to go somewhere.
+- **It Had Not Made Up Its Mind**: the first bird, teeth, claws, feathers and all, in a split slab of stone, with the core where its heart was.
+
+They ask for a creature with a warning that looks like a welcome, for one that travels by holding on to whatever is going past, and for a dead creature that leaves its print.
+
+And three about having too much, or not enough, of oneself:
+
+- **It Has Left Itself Behind**: a tarantula's old skin with its legs in the air and the core inside, the lid off, and the new tarantula underneath.
+- **You Have Something on Your Antlers**: a moose just up from under a lake, wearing most of it, with the core between its antlers and a frog.
+- **That Is All There Is of It**: an ocean sunfish on its side, all face and fins and no tail, with the core in its middle and five small fish going over it for lice.
+
+They ask for a creature that leaves its old body standing for something smaller to move into, for one that carries things off by accident, and for one that comes to be looked after.
+
+And three about going to a very great deal of trouble:
+
+- **Somebody Has to Eat the Rock**: the five jaws of a sea urchin from underneath, shut round the core with their points together.
+- **Well, What Do You Think**: a great argus with his wings opened into a funnel of golden balls round the core. His head is looking round the edge, and she is standing in front.
+- **Can Anybody Hear Me**: a kakapo blown up like a ball in the bowl that it has dug, booming, with the core for its breath.
+
+They ask for a creature that eats the ground and lives in the hole, for one that can make a flat thing look round, and for one that uses the ground to be louder.
+
+And three about keeping very still:
+
+- **Mind You Do Not Wake Them**: seven sperm whales and a small one asleep, standing on their tails round the core, with the light coming down between them.
+- **You Can See What It Is Thinking**: a barreleye, a fish with a glass forehead, with the core inside and its two green barrels of eyes looking up through the top.
+- **There Is Nobody Here**: a bittern beside the core with its bill straight up, being a reed, in a bed of real ones.
+
+They ask for a creature that hangs still and can be flown among, for one that is clear in one place, and for one that is taken for a plant until it moves.
+
+And three about doing a lot with very little:
+
+- **One Thread Is Plenty**: a bolas spider on a twig, swinging the core on the end of one thread, and a moth on its way to it.
+- **The One Underneath Does Everything It Does**: a pond skater standing on the water, and another standing on the other side of the same water, with the core half way through.
+- **There Was a Bird Here a Minute Ago**: a superb bird of paradise in the middle of his dance, a black oval with two eyes and a wide smile, and the core for the nose.
+
+They ask for a creature that swings a weight on a line, for a skin across a cell that light things can stand on, and for a creature that puts on another shape to be looked at.
+
+And three from the floor of the sea:
+
+- **Does It Need One More Thing**: a decorator crab with the core under its shell and most of a reef on top, sponges, anemones and weed, holding up one more piece.
+- **It Walked All the Way Here on Its Own**: a sea pig, a see-through balloon on feet, with the core inside for its dinner, and five others all facing the same way.
+- **Nobody Has Ever Spent It**: a sand dollar as wide as the cell, with a flower drawn on it, five holes right through, and the core in the middle of the flower.
+
+They ask for plants that a creature picks and wears, for a creature that walks along the bottom and clears up, and for one with doors right through it.
+
+And three that are safe where they are:
+
+- **It Came in the Box**: a cowfish, a square fish with horns at both ends, with the core inside the box and six-sided windows to go in by.
+- **It Only Eats Salad**: the face of a triceratops as wide as the cell, three horns and a painted collar, with the core on the end of its nose.
+- **Somebody Has Left the Bath Running**: a young froghopper head down on a stalk, in a heap of a hundred bubbles, with the core for the big one.
+
+They ask for a creature with a hard box that can be flown into, for one that harms nobody until it is crowded, and for one that builds a wet house round itself.
+
+And three from half a billion years ago:
+
+- **They Had It in the Book Upside Down**: Hallucigenia walking over the top of the core on seven pairs of thin legs, with seven pairs of spines on its back.
+- **They Thought the Mouth Was a Jellyfish**: Anomalocaris from in front, two great spiny arms and a round mouth, with the core in the middle of the mouth.
+- **The Professors Laughed**: Opabinia, five eyes on stalks and a nose like a hose with a hand on the end, going round under the core to pick it up.
+
+They ask for a creature with no right way up, for one that is three creatures until it is seen whole, and for one with a long arm for a nose.
+
+And three that look worse than they are:
+
+- **It Only Wants the Small Ones**: a basking shark coming straight on with its mouth open and the core in the doorway, with five hoops of gills to fly out by.
+- **It Will Be Ready in a Minute**: a dimetrodon side on to the core with its sail up behind it, warming.
+- **Mine Are Further Apart**: a stalk-eyed fly with the core for its head and its two eyes a long way out on either side, and another fly come to measure.
+
+They ask for a creature that is a net, for one that has to be warmed by the core before it can do anything, and for creatures that settle a quarrel by looking.
+
+And three that leave in a hurry:
+
+- **It Is Mostly Leg**: a jerboa in the middle of a hop, with the core for its round body, very long ears and a flag on the end of its tail.
+- **It Has Two Hundred Eyes and No Head**: a scallop standing open with the core in its doorway and a row of eyes along each edge, and the starfish it is leaving because of.
+- **It Did Say Not to Touch**: a bombardier beetle firing, with the core for the bang, and a toad on the wrong end of it.
+
+They ask for a creature that is never where it was going to be, for one that sees all along its edge and has nobody in charge, and for one with a bang in it that pushes away whatever has hold of it.
+
+And three that are easy to miss, or very hard to:
+
+- **Nothing to Hide**: a glass octopus with its eyes, its nerves and its supper showing, and the supper is the core.
+- **Nobody Knows What the Plates Are For**: a stegosaur side on, with the core for the round middle of it and a row of tall plates to slalom through.
+- **It Has Been There the Whole Time**: a snow leopard lying along a ledge over the core, with its tail hung all the way round.
+
+They ask for a creature that can be seen through, for one that opens a row of plates when it is looked at, and for one that nobody sees until it moves.
+
+And three that are proud of one thing:
+
+- **It Can Throw Its Face**: a goblin shark with its jaws out in front of its head and shut round the core, and the rest of it still arriving.
+- **That One Is Not Square**: a wombat that has stacked up its cubes, and has come back to look at the round one.
+- **You Can Hear It from the Road**: a mole cricket under the burrow it sings in, two trumpets on one round room, with the core for the note.
+
+They ask for a creature that can send its jaws on ahead of it, for one that builds in squares and leaves a wall behind it, and for one that is as loud as the room it digs.
+
+And three from the bottom of the sea and the middle of it:
+
+- **They Are All the Same One**: a chain of salps winding up round the core, clear barrels with their dinner showing, the smallest first.
+- **It Grows Its Own on Its Arms**: a yeti crab holding its two furry arms up on either side of the core, which is the hot water its garden needs.
+- **There Is Always One Who Brings a Fork**: a trilobite with three long prongs on the front of it, and the core sitting in them.
+
+They ask for a creature that is one or fifty and comes apart in lengths, for one that is somebody else's ground, and for one that carries a thing in front of it because the others have not got one.
+
+And three that are keeping an eye on something:
+
+- **It Has Already Seen You**: an ichthyosaur going past with the core for its eye, inside the ring of bone plates that kept the eye in shape.
+- **Everybody Is Behind Her**: seven echidnas nose to tail in a ring round the core, the biggest in front and the smallest last.
+- **It Has Put Some By**: a pika with a mouthful of flowers on top of its haystack, and the core in the middle of the hay.
+
+They ask for a creature that turns the whole of itself to point one great eye at you, for creatures that make a line behind whoever is in front, and for one that carries living things home and dries them.
+
+And three that make something out of themselves, or out of mud:
+
+- **Please Do Not Upset It**: a horned lizard flat on the sand under the core, squirting two jets from its eyes that meet over the top.
+- **It Is All One Piece**: a silkworm curled round the core inside its own cocoon, which is one thread wound in eights, with a gap still open.
+- **She Never Had a Lesson**: a potter wasp finishing the lip of a mud jug that has the core inside it, and two small pots further along the branch.
+
+They ask for a creature that goes through its answers one at a time and has a last one nobody would guess, for one that makes a room round itself out of one line, and for one that throws a pot, stops it up and goes on to the next.
+
+And three that go round and come back, two of them in a hurry:
+
+- **It Always Comes Back to the Same Place**: a limpet seen from underneath, with the core as the foot it holds on with and the ribbed shell as a roof.
+- **It Has Not Been Down Since Tuesday**: an albatross with its wings right round the core, bringing a squid to the chick on its nest.
+- **It Can Fly, It Cannot Be Bothered**: a roadrunner with a lizard in its bill, and eleven legs going round the core like spokes.
+
+They ask for a creature that comes home to one place and wears the ground there to its own shape, for one that takes its height from the wind and pays nothing for it, and for one so fast that its legs are in all their places at once.
+
+And three that hunt in the dark, each without chasing anything:
+
+- **She Throws It**: a net-casting spider hanging head down, holding her net open by its corners with the core in it.
+- **It Is Not a Branch After Nine**: a potoo on a stump with its mouth wide open and the core inside, and its eyes open too.
+- **It Will Be Along in a Minute**: a velvet worm curled round one side of the core, with the glue it has just squirted tangled all round the other.
+
+They ask for a creature that carries its web in its hands and throws it, for one that hides by being the next piece of whatever it is sitting on, and for one that ties up its dinner from across the room and walks over in its own time.
+
+And three that are not quite what they look like:
+
+- **It Does Not Bite and It Does Not Sting**: a whip spider with its two thorny arms in a ring round the core, and its two long whips feeling the walls.
+- **She Thinks It Is Dinner**: a leatherback turtle coming down on the core, which has a frill and strings on and looks like a jellyfish.
+- **There Are Quite a Few of Them**: one krill with the core in the basket of its legs, and thirty more going by.
+
+They ask for a creature that finds everything out by touch and is gentle about it, for one that goes by the look of a thing and can be wrong, and for one that makes a basket of itself and strains a whole sea through it.
+
+And three about waiting for the right time of year:
+
+- **It Has Two Summers**: Arctic terns going round the core from the bottom ice to the top ice, two of them close to.
+- **Not Before the Bluebells**: a dormouse asleep in its nest with the core in its lap and its tail up beside it.
+- **It Has Got Legs Now**: a frog in five steps round the core, from jelly to tadpole to legs to frog.
+
+They ask for a creature that follows the summer from pole to pole of its cell, for one that turns itself down to almost nothing for half the year, and for one that is one animal in the water and another out of it.
+
+And three with an odd habit each:
+
+- **It Has Waited Years for This Puddle**: a tadpole shrimp with the core under its shield, among more legs than anybody has the patience for.
+- **It Has Got Itself in a Knot About It**: a hagfish tied in a real knot round the core, over and under, with its slime everywhere.
+- **It Has Been Up and Down the Row Twice**: two waxwings with the core between their bills, each trying to give it to the other.
+
+They ask for a creature that can wait for years as a speck of dust, for one that can tie a knot in itself and slide out of it, and for one that hands its dinner along until somebody will take it.
+
+And three built on an unusual plan:
+
+- **Cut It in Half If You Like**: a flatworm that somebody cut up, five heads out from the core like a star, each with crossed eyes.
+- **It Does Not Go Out to Eat**: a tripod fish on its three stilts at the bottom of the sea, hands out, with the core underneath.
+- **Four Wings Seemed Like a Good Idea**: a microraptor coming down with feathers on its arms and its legs, and the core in the middle of them.
+
+They ask for a creature that can be made again from any piece of itself, for one that stands still on stilts and lets the sea bring things, and for one with a wing on every limb.
+
+And three with a tool of its own each:
+
+- **Born With One in Its Mouth**: a spoonbill in the shallows that has shut its bill on the core.
+- **He Built It Himself**: a stickleback's nest woven round the core, open at both ends, with him over the door and her having a look.
+- **Nothing Has Tried It Twice**: an ankylosaur under the core, with its tail swung right over and the club about to come down.
+
+They ask for a creature that feels for its food and never looks, for one that builds a house out of the plants of the cell, and for one that answers with its tail.
+
+And three that found a way round something:
+
+- **It Has Not Got a Fridge**: a masked shrike on a thorn bush wound round the core, with its beetles hung up on the thorns.
+- **It Is Mostly Feet**: a flying frog seen from underneath, all four webbed feet spread, with the core for a stomach.
+- **She Can Hear It Through the Wood**: an ichneumon wasp drilling into a log, with the front of the log cut away and the core inside.
+
+They ask for a creature that hangs its food on the thorns of the cell, for one that opens its feet and comes down as slowly as it likes, and for one that can reach what is hidden inside something solid.
+
+And three that are not what they look like:
+
+- **It Used to Have a Brain**: a sea squirt on its rock, a jar with two spouts and the core in the basket inside, and one of its young swimming past.
+- **That Is Not the Way It Is Going**: a horned sidewinder thrown over the core in one great loop, with the marks of where it has been on the sand.
+- **It Was Called That First**: a red panda along a bough, with its ringed tail hung down and round under the core.
+
+They ask for a creature that is quick when it is young and then turns into a jar, for one that touches the ground in two places only and goes off to one side, and for one that hangs itself over a bough and stays there.
+
+And three that do not know how they look:
+
+- **It Thinks It Is Hidden**: a tortoise beetle on a leaf with holes in it, under a shell that is gold on top and clear all round, with the core for its body.
+- **Some of the Leaves Are Smiling**: a matamata on a river bed, a turtle got up as a heap of leaves, with its wide mouth open and the core on the way in.
+- **This Is Just How It Walks**: a sifaka crossing open ground in one sideways jump over the core, arms out, with thorn trees behind it.
+
+They ask for a creature that shuts itself in under a window, for one that is a heap of leaves with a mouth in it and lets the river bring its food, and for one that has to dance across wherever there are no trees.
+
+And three that do a thing their own way round:
+
+- **It Is Everybody Else That Is Upside Down**: a backswimmer rowing on its back under the top of a pond, with the core on its belly and rings in the water over it.
+- **It Likes to Keep the Road Clear**: an elephant shrew on the road it sweeps every morning, with its long nose over the core, feeling which end to push.
+- **They Were Meant to Go Down**: a babirusa's face, with the core on the bridge of its nose and its four tusks grown up round it.
+
+They ask for a creature that is a boat, keel up, and takes the top of the water for the ground, for one with roads of its own that it keeps clear, and for one whose teeth grow up through its nose and round again.
+
+And three with one part far too big:
+
+- **It Is a Vegetarian**: a therizinosaur with three great claws on each side of the core, reaching past it for a branch of ginkgo.
+- **It Does Its Thinking With the Outside**: a pachycephalosaur running at you with its head down, and the core for the thick round bone on top.
+- **He Would Like You to See His Feet**: a blue-footed booby standing on the core, which is the present, and holding up one foot.
+
+They ask for a creature with terrible claws that uses them for leaves, for one that settles things with the outside of its head, and for one that is judged by its feet and holds them up.
+
+And three that are much larger or odder than they need to be:
+
+- **It Will Hear About It Shortly**: a diplodocus standing right over the core, head on the ground at one end of the cell and tail at the other, and somebody has trodden on the tail.
+- **It Does Not Look Like This at Home**: the face of a blobfish that has been brought up to the top, all slid down, with the core for its nose.
+- **They Are Only Comparing**: two fringeheads with their mouths open at each other like umbrellas, the core between them, and the shell they both want underneath.
+
+They ask for a creature so long that it takes a while to hear from its own tail, for one that is kept in shape by where it lives, and for one that settles a fight by whose mouth is wider.
+
+And three that are spread out for everybody to see:
+
+- **This Face Is for Visitors**: a puss moth caterpillar with its neck pulled up into a large red face with two false eyes, and the core for the small real head in the middle.
+- **Mind the Rug**: a wobbegong, a shark with a pattern and a fringe, lying over the core like a rug thrown over a chair.
+- **Nobody Told Its Feathers**: a cormorant on a post with both wings hung out to dry and the core in front of its chest.
+
+They ask for a creature with a second face that it keeps for visitors, for one that takes the shape of what it lies on, and for a diver that gets wet and has to be hung up afterwards.
+
+And three with something remarkable on the front of their heads:
+
+- **He Is Only Moving It**: a Hercules beetle on a rotten bough, with the core picked up between its two horns.
+- **It Never Got Round to Teeth**: Dunkleosteus, a fish in a mask of bone plates, with the core half way through its jaws.
+- **It Only Knows One Note**: Parasaurolophus calling through the long pipe on its head, and the sound going away round the core in hoops.
+
+They ask for a creature that settles things by picking the other one up, for a hunter that sharpens its own jaw, and for one that carries an instrument about.
+
+And three that ought not to be able to do what they do:
+
+- **It Has Not Hit Anything Yet**: a flying snake, flat as a belt, swimming through the air in wide bends round the core.
+- **There Is a Smell of Cow**: a hoatzin on a branch over a river, with its crest up, its wings out, and its chick climbing back up by the claws on its wings.
+- **It Has One More Than You Do**: a tuatara's head from above, with the core for the third eye in the top of it.
+
+They ask for a snake that flies without anything to do it with, for a bird whose children have hands, and for a creature with an eye that only knows whether it is day.
+
+And three that are easily taken for something else:
+
+- **It Does Not Keep the Rain Off**: an umbrellabird with its umbrella up and its long feathered tie hanging down, and the core between the tie and its chest.
+- **People Keep Saying Hummingbird**: a hawk moth hanging in the air at a flower, its wing drawn three times over, with its tongue on the core.
+- **It Can Wash Its Own Ears**: an okapi standing over the core on striped legs, its head turned right round and its tongue on the way to its ear.
+
+They ask for a bird that wears things that are not for the weather, for a moth that stands still in the air to drink, and for a creature that looks put together from two others.
+
+And three that come down to who is holding on to the ground:
+
+- **Somebody Has Hold of the Other End**: a robin with its heels dug in, pulling at an earthworm that goes once round the core and is still half in its hole.
+- **The Sand Moved**: a bobbit worm out of the sea bed, with its jaws thrown open on either side of the core.
+- **The Feet Are the Right Size**: a lynx crossing deep snow over the core, on feet as wide as its face.
+
+They ask for a long creature that holds on to its own front door, for a hunter that lives in a hole in the floor, and for a creature on snowshoes it grew itself.
+
+And three that wrap something round the core and keep it there:
+
+- **It Has Been Lived in Twice**: the empty shell of a glyptodon, every tile a flower, with the core lit inside it like a hearth.
+- **The Small One Is a Melon**: a tapir standing over the core, with her striped calf in front.
+- **You Made It Jump**: a ribbon worm that has thrown its branching tree round the whole core.
+
+They ask for a shell somebody else can move into, for a young one that looks nothing like its mother, and for a creature that throws a tree out of its face.
+
+And three from the shore and the sea bed:
+
+- **The Eyes Are Made of Stone**: a chiton picked off its rock and curling up round the core, with eyes set into its eight plates.
+- **It Walks on Its Fingers**: a gurnard on the sea bed, with its fins thrown open like wings and six fingers down to the sand.
+- **It Has Tied Itself Down**: a mussel with the core between its shells, held to the rock by forty ropes it made itself.
+
+They ask for a creature that sees with its armour, for a fish that walks and tastes with its fingers, and for a creature that ties itself down.
+
+And three with one very good trick each:
+
+- **The Rest Is Exaggeration**: an elasmotherium, the hairy one-horned rhinoceros behind the unicorn, with its horn going up over the core.
+- **You Will Not Feel a Thing**: down the throat of a leech, with three round saws set about the core.
+- **They All Do It at Once**: fourteen sawfly grubs round the edge of a leaf, tails up, with the core in the hole they have eaten.
+
+They ask for a creature a story could have started from, for a bite that takes the pain away first, and for a row of creatures that all do the same thing at the same moment.
+
+And three that carry some very odd equipment:
+
+- **Nobody Knew Where It Went**: a helicoprion in profile, with the core at the middle of its spiral saw of teeth.
+- **It Must Not Let Go**: a violet snail hanging from the raft of bubbles it blew, with the core for the biggest bubble.
+- **He Has Brought His Own Crane**: a giraffe weevil reaching over the core with its hinged neck, and the leaf half rolled.
+
+They ask for a creature that keeps every tooth it ever had, for one that builds the thing that keeps it afloat, and for one with a crane on the front.
+
+And three from the top of the sea and just under it:
+
+- **It Is Only Opening a Letter**: a skimmer flying with its long lower bill in the water, slitting the sea beside the core.
+- **It Has Never Been Dusted**: a cowrie from underneath, the core inside, with its cloak coming up both sides to polish the shell.
+- **Some of Them Go Left**: a Portuguese man o' war under sail, with the core inside the float and its strings spread below.
+
+They ask for a creature that finds its dinner by running a finger along the water, for one that wears itself outside its own house, and for a creature that is a crew with a sail.
+
+And three that hold something up on either side of the core:
+
+- **It Is Sorry About Your Window**: a may bug taking off, with the core between its two open fans.
+- **It Was Bigger Than the Door**: a sea scorpion longer than a man, with the core between its claws.
+- **It Is Being a Snake at the Moment**: a mimic octopus with six arms down a hole and two held out in stripes, all the way round the core.
+
+They ask for a creature with a fan on each side of its face, for a jointed creature big enough to be frightened of, and for one that decides what to pretend to be when it sees who is asking.
+
+And three that carry something splendid on either side of the core:
+
+- **It Will Use Them**: a boxer crab with a live sea anemone in each claw, and the core behind its guard.
+- **Somebody Has Been Twisting It**: a markhor on a ledge, with the core between its two corkscrew horns.
+- **All of Them Have One**: an emperor tamarin looking down over its moustache, which goes down both sides of the core.
+
+They ask for a creature that arms itself with other creatures and looks after them, for a goat whose horns nobody could possibly explain, and for a very small creature with something very large on its face.
+
+And three that have made room for the core:
+
+- **There Is Somebody in My Place**: bee-eaters lined up on one twig to keep warm, with the core in the warm place in the middle, and one more who wants to be let in.
+- **She Is Standing Right Next to Him**: a bellbird singing the core out of its open bill at his mate, with three long wattles hanging down in front.
+- **It Has Never Once Had a Drink**: a gerenuk standing on its hind legs, with its neck over the core, eating the top of a thorn tree.
+
+They ask for small bright creatures that keep warm by sitting in a row, for a creature so loud that the one it is singing to has to lean back, and for a creature that gets to the top of things by standing up.
+
+And three that have the core in the middle of what they are doing:
+
+- **It Is Doing It for No Reason**: a beluga under the ice blowing rings, each bigger than the last, with the core in the second.
+- **Go Under, It Will Not Notice**: a Japanese spider crab standing over the core on its long banded legs.
+- **He Is Only Saying Good Morning**: a howler monkey at sunrise with his mouth wide open, the core for his throat and his beard standing out all round it.
+
+They ask for a creature that makes something round and pretty, looks at it, and makes another, for a creature that is a very small roof on a very large set of pillars, and for one that shouts in the morning so that nobody has to fight.
+
+And three that have the core inside, or in their arms:
+
+- **It Has Eaten Something Round**: a python that has swallowed the core and is lying very still, stretched until you can see in between its scales.
+- **She Will Not Be Going Out Again**: an octopus mother in her den, her arms round the core and her eggs hung in strings behind it.
+- **Nobody Has Caught Him Yet**: a sheep that got out six years ago and has not been shorn since, with the core under the wool.
+
+They ask for a creature that takes on more than it can manage and then has to lie down, for a creature that stays in for as long as it takes, and for one that is mostly what it is wearing.
+
+And three that do something odd with their faces:
+
+- **It Can Come Out Again Later**: a chipmunk with both cheeks full, trying to get the core in as well.
+- **Please Do Not Pop It**: a hooded seal blowing a balloon out of his own nose, with the core inside it, and the seal it is meant to impress.
+- **There Is a Nose at the Door**: a polar bear looking down through a hole in the ice, with the core coming up for air.
+
+They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

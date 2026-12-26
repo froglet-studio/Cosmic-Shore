@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Made It Jump Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Made It Jump
+  Description: It is a flat soft thing with no eyes to speak of, and it has nothing to fight with, so it keeps a sort of tree rolled up inside its face. If you make it jump, the whole tree comes out at once, sticky, and branches as it comes, and branches again, until you are inside it. Then it sucks it all back in like spaghetti. It would rather you had knocked. Come along the worm to its mouth and out through the branches, all the way round the core to the last twig.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2bb34bd0a41e4e3415ca896dfee598e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd124e54dd054c6ef346d56dd3202afc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 40356200
+    RestlessExitVolume: 40353000
+    FrenzyEnterVolume: 40406600
+    FrenzyExitVolume: 40397000
