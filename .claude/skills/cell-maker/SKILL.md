@@ -581,6 +581,8 @@ Lessons from the pictures so far:
 - **When one team is far too heavy, first move a whole part to the light team, then change thicknesses.** The castanets' floor went from teal to purple in one word; thinning alone had left them three times apart.
 - **Draw what a thing does to the air.** The theremin (`donottouchit`) is a rod and a box; its field lines, pressed in where the hand is, are the cell. The metronome (`youarerushing`) shows one rod in five places of its swing, four of them pale and thin.
 - **A rope is three strands laid round one another**, one of them pale (`headsorheels`, `rope`). A single rod with the same length reads as a pipe.
+- **Let the core do something to the thing.** The best of its batch, the trampoline (`onemorejump`), is a flat mat until the core lands in it; the sail (`holdontosomething`) is a flat cloth until the core fills it. Draw the moment when the core pushes hardest.
+- **A path drawn in places needs few and big ones.** Eighteen small boomerangs were confetti; nine larger ones, eight pale and one painted (`itcomesback`), are one throw.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
