@@ -133,6 +133,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "mantispa": ("a mantidfly", ["mantidfly", "mantisfly", "mantid fly", "mantis fly", "mantispid"], ["mantis", "lacewing", "owlfly"]),
  "bathypterois": ("a tripod fish", ["tripod fish", "tripodfish", "spiderfish", "bathypterois"], ["flying fish", "threadfin", "catfish"]),
  "chimaera": ("a ghost shark (chimaera)", ["chimaera", "ghost shark", "ratfish", "rabbitfish", "spookfish"], ["shark", "ray", "gurnard", "sculpin"]),
+ "watusi": ("an Ankole-Watusi cow", ["watusi", "ankole", "longhorn cattle", "texas longhorn", "longhorn cow", "longhorn steer"], ["cattle", "cow", "bull", "ox", "buffalo", "aurochs"]),
+ "tanystropheus": ("a Tanystropheus", ["tanystropheus"], ["plesiosaur", "nothosaur", "long-necked lizard", "sauropod"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

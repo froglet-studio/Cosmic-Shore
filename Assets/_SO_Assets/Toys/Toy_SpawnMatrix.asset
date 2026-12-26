@@ -2145,6 +2145,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7ed5764ab8db35608c49ff963f765aa9, type: 2}
     - {fileID: 11400000, guid: bcb107c46a36a9fbcf895665b1fba6d7, type: 2}
     - {fileID: 11400000, guid: 58b7133bb646c3a34af18c90b36bf8b6, type: 2}
+  - Name: Watusi
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9d925149d7ac857b31c29412cff274dc, type: 2}
+    - {fileID: 11400000, guid: b8e3236b437ae95059ac62c25a9aa102, type: 2}
+    - {fileID: 11400000, guid: f0faefb010892e5530602b27d4648755, type: 2}
+    - {fileID: 11400000, guid: e8fc555e53adbb95cad5f5b2d59a890d, type: 2}
+  - Name: Tanystropheus
+    ElementConfigs:
+    - {fileID: 11400000, guid: fbe9685556c2b649342204cdd35db006, type: 2}
+    - {fileID: 11400000, guid: 206360af2fb522c89c741e97ef6ddb14, type: 2}
+    - {fileID: 11400000, guid: 72e5aa6bca7c961b1cea43a4076215c3, type: 2}
+    - {fileID: 11400000, guid: e260da3a48f6a0d56b235ed80602683c, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3949,6 +3961,10 @@ MonoBehaviour:
     Description: "The tripod fish: stilts longer than the whole fish, and a spray of feelers held forward"
   - Species: Chimaera
     Description: "The ghost shark: great wings of fins, a stitched face, and a body that thins away to a whip"
+  - Species: Watusi
+    Description: "Horns wider than the cow is long, sweeping out and round to the front. It turns its head slowly, for good reason."
+  - Species: Tanystropheus
+    Description: "A small web-footed lizard behind a neck as long as the rest of it. The head arrives first and the body follows later."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
