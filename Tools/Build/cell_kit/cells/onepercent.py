@@ -141,7 +141,7 @@ SHOTS = {
     "home": eye(at(180, 260, 960), at(760, -40, -200), 100),
     "back": eye(at(-60, 700, -860), at(160, -60, 0), 108),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Columns", "cytoplasm": ("Spore", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Molecule", "membrane": "Columns", "cytoplasm": ("Solution", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Lithops", "element": "Charge", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
     {"species": "LatticeCage", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

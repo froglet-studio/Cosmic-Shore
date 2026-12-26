@@ -164,7 +164,7 @@ SHOTS = {
     "holding": eye([-420, -160, 960], [-640, 40, 100], 104),
     "roof": eye([360, -380, 640], [100, 420, -80], 106),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Pawprints", "cytoplasm": ("Burr", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Reels", "membrane": "Pawprints", "cytoplasm": ("Burr", "disc"), "sky": "Hush"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

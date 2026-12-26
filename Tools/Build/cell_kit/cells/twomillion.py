@@ -187,7 +187,7 @@ SHOTS = {
     "wall": eye(-X * 900 + Z * 560 - UP * 240, road(0.25), 100),
     "back": eye(-Z * 1040 + UP * 420 - X * 200, -UP * 200, 106),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Dig", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Molecule", "membrane": "Germs", "cytoplasm": ("Dig", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "Poppy", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "JugVine", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.3},

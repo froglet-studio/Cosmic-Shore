@@ -130,6 +130,29 @@ SKIES = {
     # a weather map: level lines, and a cell riding over them
     "Barometer": {**ALONE, "_CurrentStrength": 0.24, "_CurrentScale": 0.8, "_CurrentLines": 22.0, "_CurrentWidth": 0.0022, "_SisterStrength": 0.5, "_SisterCount": 1.0,
                   "_SisterSize": 0.22, "_SisterDirection": (0.75, 0.30, 0.55)},
+    # ---- two things at once, each named for what the pair looks like; no new shader work in any of them ----
+    # a light with rays standing out all round it
+    "Sunburst": {**ALONE, "_CoreBrightness": 1.0, "_CoreSize": 0.012, "_CoreHaloSize": 0.24, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (0.78, 0.34, -0.52),
+                 "_GalacticNormal": (-0.4, 0.92, 0.0), "_ShaftStrength": 0.30, "_ShaftScale": 12.0, "_ShaftFalloff": 3.4, "_ShaftDirection": (0.78, 0.34, -0.52)},
+    # lamps along a shore, seen from the water at night
+    "Harbour": {**ALONE, "_AtmosphereStrength": 0.07, "_AtmosphereHeight": -0.10, "_AtmosphereFalloff": 11.0, "_StarDensity": 26.0, "_StarBaseProb": 0.05, "_StarBrightness": 1.3},
+    # a few wide beams from high up, as through the windows of something very large
+    "Nave": {**ALONE, "_ShaftStrength": 0.30, "_ShaftScale": 2.2, "_ShaftFalloff": 1.0, "_ShaftDirection": (0.55, 0.80, 0.25), "_AtmosphereStrength": 0.03, "_AtmosphereHeight": -1.0,
+             "_AtmosphereFalloff": 2.0},
+    # weather coming: heavy cloud low down, one light under it
+    "Stormfront": {**ALONE, "_NebulaStrength": 0.38, "_NebulaScale": 2.0, "_AtmosphereStrength": 0.10, "_AtmosphereHeight": -0.22, "_AtmosphereFalloff": 8.0, "_CurtainStrength": 0.20,
+                   "_CurtainScale": 1.4, "_CurtainHeight": -0.30},
+    # frost on a pane, and the northern lights through it
+    "Rime": {**ALONE, "_CellOverlayStrength": 0.06, "_CellOverlayScale": 21.0, "_CellEdgeSharpness": 12.0, "_CurtainStrength": 0.30, "_CurtainScale": 2.2, "_CurtainHeight": 0.15},
+    # two lights that will never meet: a warm heart on one side, a whole galaxy on the other
+    "Parting": {**ALONE, "_CoreBrightness": 0.8, "_CoreSize": 0.018, "_CoreHaloSize": 0.28, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.02, "_CoreDirection": (0.80, 0.20, 0.56),
+                "_GalacticNormal": (-0.24, 0.97, 0.0), "_AndromedaBrightness": 0.9, "_AndromedaSize": 0.24, "_AndromedaDirection": (-0.80, 0.22, -0.56)},
+    # far cells going up through long beams, like bubbles in a tank
+    "Aquarium": {**ALONE, "_SisterStrength": 0.55, "_SisterCount": 8.0, "_SisterSize": 0.075, "_SisterSeed": 27.0, "_SisterDirection": (0.60, 0.10, 0.75), "_ShaftStrength": 0.30, "_ShaftScale": 7.0,
+                 "_ShaftFalloff": 1.8, "_ShaftDirection": (0.1, 1.0, 0.1)},
+    # one close cell filling a third of the sky, veined, with stars round it
+    "Overhang": {**ALONE, "_SisterStrength": 0.42, "_SisterCount": 1.0, "_SisterSize": 0.92, "_SisterVeins": 3.0, "_SisterDirection": (0.15, 0.95, -0.25), "_StarBaseProb": 0.02, "_StarBrightness": 0.7,
+                 "_StarDensity": 60.0},
 }
 
 

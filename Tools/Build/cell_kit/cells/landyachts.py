@@ -320,7 +320,7 @@ SHOTS = {
     "turn": look(course(4.4) * 760 + Y * 150, course(4.7) * 520, 104, course(4.6)),
     "far": look(-X * 820 + Y * 330 - Z * 660, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Kites", "cytoplasm": ("Drought", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

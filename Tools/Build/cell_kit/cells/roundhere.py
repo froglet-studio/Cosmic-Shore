@@ -166,7 +166,7 @@ SHOTS = {
     "tip": eye(at(760, -240, 640), at(200, -120, -200), 104),
     "home": eye(at(-240, 420, 860), at(-560, 200, -100), 104),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Mudflat", "cytoplasm": ("Pappus", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Molecule", "membrane": "Mudflat", "cytoplasm": ("Solution", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "RootCurtain", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Sundew", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},

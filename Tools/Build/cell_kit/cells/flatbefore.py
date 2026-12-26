@@ -211,7 +211,7 @@ SHOTS = {
     "folds": on(-0.35, 5.0, 130, -0.05, 5.8, 20, 96),
     "steam": on(0.95, IRON - 0.05, 330, 0.30, IRON, 190, 88),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Flames", "cytoplasm": ("Drop", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Druse", "membrane": "Flames", "cytoplasm": ("Laundry", "funnel"), "sky": "Coal"}
 FLORA = [
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

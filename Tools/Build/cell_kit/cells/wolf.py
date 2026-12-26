@@ -15,7 +15,7 @@ KEY = "wolf"
 SEED = 347
 NAME = "The Answer"
 DESCRIPTION = "A wolf has thrown its head back beside the core and called. Fly up the rings the sound makes, round the core, and find the three on the far ridges who are answering."
-PARTS = {"nucleus": "Gyroid", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Moon", "membrane": "Fangs", "cytoplasm": ("Tracks", "streams"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living wolf, and the rest of its family a long way off",
     "today": "creatures of a kind only find each other by bumping into each other",

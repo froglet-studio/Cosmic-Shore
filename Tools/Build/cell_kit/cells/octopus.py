@@ -16,7 +16,7 @@ KEY = "octopus"
 SEED = 659
 NAME = "It Is Moving House"
 DESCRIPTION = "An octopus is walking across the sea bed on the tips of two arms, with half a coconut held under it and the core inside for furniture. The other half of the coconut is on its head. Fly along an arm with the suckers beside you, under the bowl, and up between its eyes."
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Eelgrass", "layers"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living octopus and a coconut that had finished with its coconut",
     "today": "nothing in the cell picks anything up",

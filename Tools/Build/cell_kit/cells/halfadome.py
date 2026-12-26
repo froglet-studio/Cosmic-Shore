@@ -298,7 +298,7 @@ SHOTS = {
     "lost": look(-Z * 1110 + X * 280 - Y * 330, -Z * 760, 104, Y),
     "far": look(X * 1010 - Z * 260 + Y * 200, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Leaf", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Strata", "cytoplasm": ("Leaf", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

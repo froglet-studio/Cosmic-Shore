@@ -158,7 +158,7 @@ SHOTS = {
     "over": eye(Y * 1020 + F * 460, -Y * 60, 108),
     "side": eye(ring_dir(math.pi * 0.9) * 1130 + Y * 100, Y * 20, 110),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Lampions", "cytoplasm": ("Bubbles", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Feast", "membrane": "Lampions", "cytoplasm": ("Bubbles", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

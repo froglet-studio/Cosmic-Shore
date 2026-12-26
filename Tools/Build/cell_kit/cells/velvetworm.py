@@ -16,7 +16,7 @@ KEY = "velvetworm"
 SEED = 1124
 NAME = "It Will Be Along in a Minute"
 DESCRIPTION = "It cannot run and it cannot bite much. It feels its way up to you in the dark with two soft feelers, so gently that you think it is the wind, and works out how big you are, and whether you are worth it. Then it squirts two lines of glue out of its face and waves them about, and they are dry before you can turn round. The core is what it was worth. Fly out along the glue, count the feet on the way back, and there are forty."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Marchers", "membrane": "Roots", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living velvet worm under a rotten log after rain",
     "today": "a creature has to reach what it catches",

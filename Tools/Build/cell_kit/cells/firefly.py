@@ -16,7 +16,7 @@ KEY = "firefly"
 SEED = 769
 NAME = "Two Short and One Long"
 DESCRIPTION = "A firefly is going by over the long grass with the core for its lamp. It says two short and one long, which is its name, and then it waits. Fly between the bands of its tail and round the lamp, out under the wings, and down into the grass, where somebody has said it back."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Lamp", "membrane": "Wheat", "cytoplasm": ("Spore", "even"), "sky": "Harbour"}
 ORIGIN = {
     "maker": "a living firefly and one like it that cannot fly, sitting on a stem below",
     "today": "the core gives light, and no creature uses it to say anything",

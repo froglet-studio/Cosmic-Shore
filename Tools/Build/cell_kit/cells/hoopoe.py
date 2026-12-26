@@ -16,7 +16,7 @@ KEY = "hoopoe"
 SEED = 977
 NAME = "Nobody Has Cleaned in There"
 DESCRIPTION = "A hoopoe has a crown, a long curved bill and the worst kept house in the wood. The smell keeps everybody else away, so nobody has ever cleaned it. The core lives in the hollow of the tree, and he has come to the door with something to eat. Fly in at the door past the bill, round the core inside the trunk, and out through a split in the bark."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Acorns", "membrane": "Wheat", "cytoplasm": ("Feather", "funnel"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living hoopoe and an old hollow tree",
     "today": "a nest is guarded by whoever is in it",

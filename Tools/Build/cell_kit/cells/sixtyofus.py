@@ -163,7 +163,7 @@ SHOTS = {
     "floor": eye([820, -480, -640], [-60, -520, 60], 104),
     "above": eye([300, 1090, -330], [0, 0, 0], 104),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Girders", "cytoplasm": ("Spore", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Molecule", "membrane": "Girders", "cytoplasm": ("Solution", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Globigerina", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.8},
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

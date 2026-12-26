@@ -16,7 +16,7 @@ KEY = "hallucigenia"
 SEED = 1094
 NAME = "They Had It in the Book Upside Down"
 DESCRIPTION = "When they first found it nobody could say which side was the top. They tried it walking on the spines. They tried the back end for the head. It has been looked at again since, and it turns out to have a small face with a smile on it, at the other end. The core is what it is walking on. Fly along between the spines, or go under and count the legs."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Clutch", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living hallucigenia and the sponges it walks between",
     "today": "a creature that is still alive is one that the cell has room for",

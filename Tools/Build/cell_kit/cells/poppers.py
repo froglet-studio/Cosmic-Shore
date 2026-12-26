@@ -235,7 +235,7 @@ SHOTS = {
     "bow": look(H[:, 1] * 900 + H[:, 0] * 420 + H[:, 2] * 330, H[:, 1] * 590, 78, H[:, 1]),
     "below": by(6, 520, 5.2, 260, 300),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Ring", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Balloons", "membrane": "Filings", "cytoplasm": ("Fairground", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

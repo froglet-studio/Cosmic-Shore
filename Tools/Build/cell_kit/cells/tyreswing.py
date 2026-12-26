@@ -153,7 +153,7 @@ SHOTS = {
     "inside": {"pos": tyre(2.25, 0.0, -150).tolist(), "target": tyre(1.45, 0.2, -90).tolist(), "fov": 104},
     "under": {"pos": P(-420, -780, 640).tolist(), "target": P(20, 30, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Rigging", "cytoplasm": ("Samara", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Firs", "membrane": "Rigging", "cytoplasm": ("Samara", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "FallFern", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

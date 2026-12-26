@@ -16,7 +16,7 @@ KEY = "python"
 SEED = 1201
 NAME = "It Has Eaten Something Round"
 DESCRIPTION = "It has no arms, so it does everything with its face, and this time it has gone too far. The thing went in, and the jaw went back together, and now there is a snake with a ball in the middle, wondering how long it is going to be. It might be six months. It has stretched until you can see between the scales, and what you can see is the core. Come in where the scales have parted, round the core inside the snake, out behind, along the thin part to the tail, and back up to its face, which is not saying anything."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Geckos", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living python after a meal",
     "today": "a creature eats something smaller than itself",

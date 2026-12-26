@@ -115,7 +115,7 @@ SHOTS = {
     "one of them": eye([-1060, 150, -420], [-300, 120, 0], 104),
     "side": eye([1010, -330, -480], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Constellation", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Molecule", "membrane": "Constellation", "cytoplasm": ("Solution", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Coccolith", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},
     {"species": "Micrasterias", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.8},

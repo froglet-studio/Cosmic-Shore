@@ -16,7 +16,7 @@ KEY = "fringehead"
 SEED = 1157
 NAME = "They Are Only Comparing"
 DESCRIPTION = "It is a small cross fish that lives in a shell, and there is another one that would like the shell. So they come out, and face each other, and open their mouths, and go on opening them, a good deal further than you would think, until each has a mouth like an umbrella. Then they push them together to see. Whoever has the smaller one goes home. It has been a draw since this morning, because of the core. Go through the gap between the two lips, round the core, and down one throat a little way, and out by the gills."
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Ring", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Cilia", "cytoplasm": ("Ring", "funnel"), "sky": "River"}
 ORIGIN = {
     "maker": "two living fringeheads and one shell",
     "today": "a fight is settled by who is hurt",

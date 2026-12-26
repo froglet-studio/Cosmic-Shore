@@ -299,7 +299,7 @@ SHOTS = {
     "wheels": look(ring(0.10, 640, 420), ring(0.75, 480, 330), 92, A),
     "between": look(ring(4.75, 900, 60), ring(4.19, 760, 60), 88, A),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Rigging", "cytoplasm": ("Snowflake", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Cone", "membrane": "Pendulums", "cytoplasm": ("Vespers", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

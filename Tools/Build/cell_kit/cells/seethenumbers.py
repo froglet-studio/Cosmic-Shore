@@ -228,7 +228,7 @@ SHOTS = {
     "boat": look(X * 160 - Z * 1010 + Y * 420, X * 120 - Z * 660, 92, Z),
     "edge": look(X * 1030 + Y * 300 + Z * 260, -X * 200, 96, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Puzzle", "cytoplasm": ("Petal", "even"), "sky": "Aurora"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Rose", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

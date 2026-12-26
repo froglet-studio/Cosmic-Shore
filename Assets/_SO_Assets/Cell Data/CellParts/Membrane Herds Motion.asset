@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d9220aab7e4f5ba434905d014dbec3, type: 3}
+  m_Name: Membrane Herds Motion
+  m_EditorClassIdentifier: 
+  capsuleCount: 37
+  frameCount: 2
+  loopDuration: 12
+  signature:
+    subdivisions: 3
+    radius: 1200
+    seed: 0
+    placementJitter: 0
+    radialJitter: 0
+    noiseFrequency: 0
+    noiseAmplitude: 0
+    pulseSpeed: 0
+    loopDuration: 12
+    bakeFps: 2
+  capsuleOffsets:
+  - {x: -558.1848, y: 1055.577, z: -119.1092}
+  - {x: 704.2925, y: 941.0529, z: -241.6433}
+  - {x: -365.3735, y: 944.8445, z: -643.2504}
+  - {x: -625.6418, y: 914.2194, z: 461.2757}
+  - {x: 408.8879, y: 363.1794, z: -1068.135}
+  - {x: 319.1287, y: -326.4441, z: 1109.771}
+  - {x: -841.5367, y: 731.4837, z: -443.5624}
+  - {x: 762.7307, y: 876.7705, z: 299.1911}
+  - {x: -855.8955, y: 465.7911, z: 700.3439}
+  - {x: 1092.46, y: 444.9076, z: 220.4278}
+  - {x: 579.0916, y: 750.6812, z: -735.6158}
+  - {x: -52.81716, y: 415.2681, z: 1124.617}
+  - {x: -547.8286, y: 350.6701, z: -1008.422}
+  - {x: 1029.206, y: 514.0075, z: -341.3683}
+  - {x: -1075.679, y: 497.9779, z: 186.9019}
+  - {x: 779.942, y: 21.1096, z: -911.7263}
+  - {x: 460.2138, y: 203.3528, z: 1089.427}
+  - {x: 1163.294, y: -0.3615189, z: -294.5301}
+  - {x: -889.4088, y: -168.6056, z: 787.7335}
+  - {x: -21.83348, y: 72.97106, z: -1197.58}
+  - {x: 778.4252, y: -541.1215, z: 735.6914}
+  - {x: -1180.095, y: -180.7201, z: 121.3094}
+  - {x: -543.9615, y: 169.3623, z: 1056.136}
+  - {x: -307.4054, y: -1157.89, z: 69.231}
+  - {x: -977.7725, y: -572.3626, z: -395.4264}
+  - {x: 332.8776, y: -353.1065, z: -1097.501}
+  - {x: -790.4354, y: -902.8801, z: 4.423532}
+  - {x: -285.3227, y: -383.6294, z: 1100.645}
+  - {x: -76.04872, y: -835.3184, z: -858.1723}
+  - {x: -15.98927, y: -1084.279, z: 513.8906}
+  - {x: 825.5148, y: -463.7051, z: -737.2265}
+  - {x: -957.0968, y: -583.5595, z: 428.2802}
+  - {x: -267.6835, y: -393.6755, z: -1101.529}
+  - {x: -363.4756, y: -1052.209, z: -448.0417}
+  - {x: 180.9757, y: -1097.957, z: -449.1517}
+  - {x: 545.9554, y: -963.5712, z: 462.0208}
+  - {x: 249.2005, y: -1172.358, z: 58.94928}
+  pieceScales:
+  - {x: 1.394677, y: 1.394677, z: 1.394677}
+  - {x: 1.394265, y: 1.394265, z: 1.394265}
+  - {x: 1.479069, y: 1.479069, z: 1.479069}
+  - {x: 1.56434, y: 1.56434, z: 1.56434}
+  - {x: 1.421471, y: 1.421471, z: 1.421471}
+  - {x: 1.338942, y: 1.338942, z: 1.338942}
+  - {x: 1.423035, y: 1.423035, z: 1.423035}
+  - {x: 1.437248, y: 1.437248, z: 1.437248}
+  - {x: 1.444342, y: 1.444342, z: 1.444342}
+  - {x: 1.179384, y: 1.179384, z: 1.179384}
+  - {x: 1.514417, y: 1.514417, z: 1.514417}
+  - {x: 1.377603, y: 1.377603, z: 1.377603}
+  - {x: 1.167344, y: 1.167344, z: 1.167344}
+  - {x: 1.449418, y: 1.449418, z: 1.449418}
+  - {x: 1.471368, y: 1.471368, z: 1.471368}
+  - {x: 1.599115, y: 1.599115, z: 1.599115}
+  - {x: 1.519415, y: 1.519415, z: 1.519415}
+  - {x: 1.227764, y: 1.227764, z: 1.227764}
+  - {x: 1.582061, y: 1.582061, z: 1.582061}
+  - {x: 1.490147, y: 1.490147, z: 1.490147}
+  - {x: 1.569578, y: 1.569578, z: 1.569578}
+  - {x: 1.222049, y: 1.222049, z: 1.222049}
+  - {x: 1.207547, y: 1.207547, z: 1.207547}
+  - {x: 1.457558, y: 1.457558, z: 1.457558}
+  - {x: 1.506698, y: 1.506698, z: 1.506698}
+  - {x: 1.280344, y: 1.280344, z: 1.280344}
+  - {x: 1.176506, y: 1.176506, z: 1.176506}
+  - {x: 1.191042, y: 1.191042, z: 1.191042}
+  - {x: 1.369481, y: 1.369481, z: 1.369481}
+  - {x: 1.158349, y: 1.158349, z: 1.158349}
+  - {x: 1.470613, y: 1.470613, z: 1.470613}
+  - {x: 1.427068, y: 1.427068, z: 1.427068}
+  - {x: 1.279534, y: 1.279534, z: 1.279534}
+  - {x: 1.56249, y: 1.56249, z: 1.56249}
+  - {x: 1.203294, y: 1.203294, z: 1.203294}
+  - {x: 1.356814, y: 1.356814, z: 1.356814}
+  - {x: 1.533331, y: 1.533331, z: 1.533331}
+  rotationData: GfmOPhbQLz/Y4Nw+wZkDv2rkSb704T8/RzHJPmdg/T4QLeo9sm5eP35u2D4eYmy+/Q+wvtjp3r54hH2+6lZLP7GeIDzs2ng/8DIhPo7XMT7/XQk+GFwPPpNFA730AXs/xt4SPrCkUD8IHpQ+klf2vjp8nL5X7Qc/1BmEPh8/Pz+bIyG+CEjbvujPBL6SXWE/atX6vWaEID+Pvxc+kUFBP4cpcr1lZ2U/luGoPhkBlT7hKDO+S3znvK18B70ezns//3sgPXdddT8n5BE+zNV5vsoTtL1B60s/9uJTPueqDz8W3Qe+J9IivybgL74Dkz0/OdcfPQPtbz+x0cI8LAexPgfOrb3p4kk+ZHMZPJAFej8BHBE9ENBJP61V4DwvFh0/jJCqPSLgz77gRF+8evNoP4cuyDxgy38/gk33PANEIbzS+V4+l6rDPg1/pL1b/GQ/RYatPe0/Kr/HY5k8auM9P5XKcb05UHO+yoRnvVrJdz9OOSk/b1k9vuD4HTzIJjo/Nc0nvgt3TD/4kT6+sFsMvy3icD1XBXo/rPoQvoInGj4Xxao+1TwfvyE2fz41wik/3fIoPo3Y872ljWa8gp56P/U2WzxkC20/DarAvkbL67wO0wg/8ytzPB8XE72eI1g//KoAPt28Yz98OCO+/n3RPmx2dD56rAO/hC6+PZeEUT8NwX+78rB6P8gOK763n+q9Bmk6vrP0Tj+1tfO+x8uWvnpXQz6Gg04/uiEEv/qzXD7T2NQ+MuS7Pla6L77wdFA/ybg0PhmjKj+lcyW/fV+nPhn5jj4W0C8/2ODcPsGZA79q5Em+9OE/P0cxyT5nYP0+EC3qPbJuXj9+btg+HmJsvv0PsL7Y6d6+eIR9vupWSz+xniA87Np4P/AyIT6O1zE+/10JPhhcDz6TRQO99AF7P8beEj6wpFA/CB6UPpJX9r46fJy+V+0HP9QZhD4fPz8/myMhvghI277ozwS+kl1hP2rV+r1mhCA/j78XPpFBQT+HKXK9ZWdlP5bhqD4ZAZU+4Sgzvkt857ytfAe9Hs57P/97ID13XXU/J+QRPszVeb7KE7S9QetLP/biUz7nqg8/Ft0HvifSIr8m4C++A5M9PznXHz0D7W8/sdHCPCwHsT4Hzq296eJJPmRzGTyQBXo/ARwRPRDQST+tVeA8LxYdP4yQqj0i4M++4ERfvHrzaD+HLsg8YMt/P4JN9zwDRCG80vlePpeqwz4Nf6S9W/xkP0WGrT3tPyq/x2OZPGrjPT+VynG9OVBzvsqEZ71ayXc/TjkpP29ZPb7g+B08yCY6PzXNJ74Ld0w/+JE+vrBbDL8t4nA9VwV6P6z6EL6CJxo+F8WqPtU8H78hNn8+NcIpP93yKD6N2PO9pY1mvIKeej/1Nls8ZAttPw2qwL5Gy+u8DtMIP/MrczwfFxO9niNYP/yqAD7dvGM/fDgjvv590T5sdnQ+eqwDv4Quvj2XhFE/DcF/u/Kwej/IDiu+t5/qvQZpOr6z9E4/tbXzvsfLlr56V0M+hoNOP7ohBL/6s1w+09jUPjLkuz5Wui++8HRQP8m4ND4Zoyo/pXMlv31fpz4=

@@ -258,7 +258,7 @@ SHOTS = {
     "hat": over(4, 215, 240, 0, 40),
     "stop": over(2, 270, 190, -90, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Masks", "membrane": "Hands", "cytoplasm": ("Vespers", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "BarrelCactus", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "DevilsClaw", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "combjelly"
 SEED = 863
 NAME = "All It Does Is Row"
 DESCRIPTION = "A comb jelly has eight rows of little combs, one after another, and it rows with all of them. The waves run down it like lights round a sign. Fly in between two rows and round the core, out again at the mouth, and then follow one of the two long lines, with a hundred short ones hanging off it, right round to the end."
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jellies", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living comb jelly, and clear water",
     "today": "a creature lights up when it is touched, or not at all",

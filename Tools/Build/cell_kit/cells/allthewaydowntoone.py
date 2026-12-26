@@ -106,7 +106,7 @@ SHOTS = {
     "pile": eye([300, -260, -960], [120, -520, 300], 104),
     "above": eye([90, 1110, -260], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Girders", "cytoplasm": ("Spark", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Molecule", "membrane": "Girders", "cytoplasm": ("Spark", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

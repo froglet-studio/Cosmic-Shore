@@ -131,7 +131,7 @@ SHOTS = {
     "down": eye(AX * 1060 + np.array([120, 0, 260]), [0, 0, 0], 108, [0, 0, -1]),
     "beside": eye([900, -260, 620], [-100, 60, 0], 106),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Canopy", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Molecule", "membrane": "Canopy", "cytoplasm": ("Drop", "pillars"), "sky": "River"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

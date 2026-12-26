@@ -16,7 +16,7 @@ KEY = "silkworm"
 SEED = 1117
 NAME = "It Is All One Piece"
 DESCRIPTION = "There is half a mile of thread in this, and there is only one end. The caterpillar has made it out of its own spit, by standing in the middle and moving its head from side to side in an eight, about once a second, for three days. When it gets to the end of the thread it will be shut in, and that is the idea. The core is in there with it. Get in at the gap while there is one, and follow the caterpillar round."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Pappus", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Reels", "membrane": "Veins", "cytoplasm": ("Pappus", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living silkworm in a mulberry tree",
     "today": "a creature finds a place to hide in",

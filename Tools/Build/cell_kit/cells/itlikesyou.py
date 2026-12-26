@@ -134,7 +134,7 @@ SHOTS = {
     "line": eye(-X * 1130 + UP * 260, UP * 120, 104),
     "back": eye(-Z * 1130 - UP * 220, UP * 0, 108),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Ripples", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Linked", "membrane": "Compasses", "cytoplasm": ("Splinter", "funnel"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Teasel", "element": "Mass", "count": 2, "cap": 4, "sites": W.CLIMB, "scale": 0.4},

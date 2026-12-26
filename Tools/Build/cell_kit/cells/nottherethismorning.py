@@ -263,7 +263,7 @@ SHOTS = {
     "kettle": eye(at(0.02, 3.55) * 560, PLACE["kettle"][0] * 1048, AXIS, 92),
     "planets": eye(at(0.10, 3.05) * 860, at(0.05, 4.05) * 830, AXIS, 92),
 }
-PARTS = {"nucleus": "Orrery", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Orrery", "cytoplasm": ("Dust", "disc"), "sky": "Parting"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

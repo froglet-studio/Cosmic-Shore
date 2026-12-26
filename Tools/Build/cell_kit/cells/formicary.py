@@ -175,7 +175,7 @@ SHOTS = {
     "well": eye(_d * 1090 + _u * 20, _d * 500, 92),
     "ramp": eye(W.unit(_d + 0.24 * _u) * 860, W.unit(_d - 0.1 * _u + 0.16 * _v) * 790, 92),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Circuit", "cytoplasm": ("Grain", "clumps"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Circuit", "cytoplasm": ("Foragers", "clumps"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.2},
     {"species": "LanternCap", "element": "Time", "count": 12, "cap": 16, "sites": W.BASKET, "scale": 1.56},

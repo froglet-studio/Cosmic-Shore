@@ -14,7 +14,7 @@ KEY = "salamander"
 SEED = 643
 NAME = "Just Right"
 DESCRIPTION = "Somebody has lit a fire round the core and a salamander has come in out of the cold and gone to sleep in it. Fly in between two flames, along its back from the tail to the nose, and out over the logs. It does not wake up."
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Clutch", "membrane": "Geckos", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "five logs, a flame, and a living salamander that has read about itself",
     "today": "heat and cold are the same to everything that lives here",

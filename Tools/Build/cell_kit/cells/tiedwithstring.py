@@ -324,7 +324,7 @@ SHOTS = {
     "grove": look(-Z * 700 + X * 300, -Z * 560 - Y * 160, 108, -Z),
     "far": look(-X * 860 + Y * 480 + Z * 360, Z * 300, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Leaf", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Village", "membrane": "Wicker", "cytoplasm": ("Leaf", "even"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

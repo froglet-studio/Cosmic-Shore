@@ -250,7 +250,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Mudflat", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Basalt", "membrane": "Kites", "cytoplasm": ("Drop", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

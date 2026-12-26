@@ -16,7 +16,7 @@ KEY = "parasaurolophus"
 SEED = 1163
 NAME = "It Only Knows One Note"
 DESCRIPTION = "The thing on the back of its head is a pipe as long as you are, doubled over, and all of it is nose. When it blows, everybody in the valley knows about it, and where it is, and that it is well. It only has the one note. Another one always answers. Fly in along the note, round the core, up the neck, and out by the end of the pipe."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Pappus", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Herds", "cytoplasm": ("Pappus", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living crested dinosaur, calling at first light",
     "today": "a creature keeps its weapons on its head",

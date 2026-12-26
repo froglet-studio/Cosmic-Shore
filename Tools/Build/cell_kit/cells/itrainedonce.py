@@ -246,7 +246,7 @@ SHOTS = {
     "cloud": look(CLOUD * 860 + W.tangent_pair(CLOUD)[1] * 470 + W.tangent_pair(CLOUD)[0] * 120, CLOUD * 800, 86, CLOUD),
     "into": by(4, 250, 620, 330, 4.0),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.4},

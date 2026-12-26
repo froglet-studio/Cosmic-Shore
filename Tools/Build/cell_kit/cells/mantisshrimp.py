@@ -16,7 +16,7 @@ KEY = "mantisshrimp"
 SEED = 757
 NAME = "Do Not Tap on the Glass"
 DESCRIPTION = "A mantis shrimp has unfolded one club and let the core have it. The rings between them are the water boiling. Fly through the rings, over the club and up to the eyes, which are on stalks and each looking at a different part of you; then down the back to the fan of the tail. It has another club."
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Coral", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living mantis shrimp and a snail that had thought it was safe in there",
     "today": "a shield is broken by going through it often enough",

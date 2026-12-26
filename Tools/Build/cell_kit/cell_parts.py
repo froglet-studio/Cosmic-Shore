@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import base64
 import collections
+import functools
+import glob
 import hashlib
 import os
 import re
@@ -34,9 +36,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR  # noqa: E402
 
-MB.MEMBRANES.update(WL.WALLS)
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -61,6 +63,125 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Fly": "flies",
+    "Eggshell": "broken halves of eggshell",
+    "Tooth": "sharks' teeth, point first",
+    "Fishbone": "fish bones, head to tail",
+    "Toadcap": "small toadstools",
+    "Ladybird": "ladybirds with their wing cases up",
+    "Dragonfly": "dragonflies",
+    "Trio": "water molecules, one large ball and two small",
+    "Umbrella": "open umbrellas",
+    "Envelope": "letters in envelopes",
+    "Balloon": "balloons on strings",
+    "Teacup": "teacups",
+    "Paw": "paw prints",
+    "Scallop": "scallop shells",
+    "Duckling": "bath ducks",
+    "Gingerbread": "gingerbread men",
+    "Mitten": "mittens",
+    "Brick": "toy bricks",
+    "Pawn": "chess pawns",
+    "Cherries": "cherries in pairs",
+    "Pip": "pips",
+    "Amphora": "jars with two handles",
+    "Candle": "candles, lit",
+    "Seahorse": "seahorses",
+    "Sock": "odd socks",
+    "Emmet": "ants",
+    "Tumbleweed": "tumbleweeds",
+    "Pumpkin": "small pumpkins",
+    "Snowman": "snowmen",
+    "Cobweb": "down, and now and then a fly",
+    "Hatchery": "feathers and eggshell",
+    "Feeding": "fish bones and teeth",
+    "Quayside": "rain and fish bones",
+    "Toadwood": "spores and toadstools",
+    "Lawn": "sprigs and ladybirds",
+    "Reedbed": "drops and dragonflies",
+    "Solution": "bubbles and water molecules",
+    "Downpour": "rain and umbrellas",
+    "Mailroom": "confetti and letters",
+    "Fairground": "confetti and balloons",
+    "Teatime": "petals and teacups",
+    "Tracks": "dust and paw prints",
+    "Seabed": "sand grains and scallops",
+    "Bathtime": "bubbles and bath ducks",
+    "Bakery": "sugar and gingerbread men",
+    "Snowday": "snow and lost mittens",
+    "Playroom": "scraps and toy bricks",
+    "Endgame": "draughts and pawns",
+    "Cordial": "juice and cherries",
+    "Harvest": "leaves and small pumpkins",
+    "Slicing": "juice and pips",
+    "Tomb": "sherds and whole jars",
+    "Vespers": "soot and candles",
+    "Eelgrass": "bubbles and seahorses",
+    "Laundry": "suds and odd socks",
+    "Foragers": "cut leaves and ants",
+    "Drought": "dust and tumbleweeds",
+    "Snowmen": "snow and snowmen",
+    "Clutch": "a clutch of speckled eggs, points inward",
+    "Moon": "a small moon's crater rims, open between",
+    "Coral": "staghorn coral forking outward",
+    "Bones": "long bones crossed, a spine wound round them",
+    "Web": "orb webs across a frame of twigs, a spider or two",
+    "Scallops": "scallop shells standing out like a grotto's roof",
+    "Tuft": "tufts of bent grass, a few in flower",
+    "Acorns": "acorns in their cups, on twigs with oak leaves",
+    "Plumes": "plumes with barbed vanes, all lying one way",
+    "Cactus": "round cacti, ribbed and spined, a few in flower",
+    "Jaws": "two round jaws of teeth facing one another",
+    "Molecule": "a folded molecule, balls on sticks",
+    "Caps": "toadstools with their feet together",
+    "Jellies": "jellyfish drifting round on three levels",
+    "Firs": "a wood of small firs in skirts",
+    "Grove": "round-headed trees, as a child draws them",
+    "Posy": "open flowers on short stalks",
+    "Band": "horns, drums and bells pointing outward",
+    "Toolbox": "hammers, spanners, saws and screwdrivers",
+    "Reels": "cotton reels, each one's thread going to the next",
+    "Flutter": "butterflies going round on three tilted ways",
+    "Marchers": "ants in file on hoops of twig, some with a leaf",
+    "Clocks": "six clock faces, no two agreeing",
+    "Atom": "balls racing round a knot of balls on tilted hoops",
+    "Lamp": "the lens out of a lighthouse, going round",
+    "Village": "houses, steeples and lanes, right round the ball",
+    "Waterwheel": "a waterwheel turning between its trestles",
+    "Flotilla": "three fleets sailing past each other",
+    "Feast": "six places laid, a glass at every corner",
+    "Icebloom": "snow crystals edge to edge, no two alike",
+    "Ziggurat": "six step pyramids back to back",
+    "Vault": "the ribs and rose windows of a round church",
+    "Railway": "three round railways with a train on each",
+    "Balloons": "hot air balloons, all let go at once",
+    "Pomegranate": "a pomegranate torn open on its seeds",
+    "Masks": "six faces in six moods",
+    "Pendulums": "rows of pendulums, each a little faster than the last",
+    "Weathercocks": "weathercocks swinging to one wind",
+    "Sunflowers": "sunflowers turning to a sun that goes round them",
+    "Watchers": "pairs of eyes, following something behind you",
+    "Compasses": "compasses hunting for a north that wanders",
+    "Brollies": "umbrellas from above, being twirled",
+    "Carillon": "bells rung in rounds",
+    "Mobiles": "hanging mobiles, arms under arms",
+    "Dominoes": "rows of dominoes going down and getting up",
+    "Kites": "kites leaning on one wind",
+    "Cranes": "tower cranes slewing over a town",
+    "Herds": "a painted cave's bulls, horses and deer",
+    "Hands": "hands stencilled on a cave's wall",
+    "Starfish": "starfish on a rock at low water",
+    "Slices": "oranges and lemons cut across, tipping",
+    "Fishbones": "backbones and ribs, head and tail",
+    "Beetles": "a collector's beetles in level rows",
+    "Autumn": "maple leaves rocking down",
+    "Whales": "pods of whales, calves beside",
+    "Puzzle": "a jigsaw half done, its loose pieces turning over",
+    "Cutlery": "a place laid, over and over",
+    "Planets": "ringed worlds, a moon round each",
+    "Germs": "rods with tails, shivering",
+    "Wheat": "ripe wheat in gusts",
+    "Geckos": "geckos going up a wall",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -213,6 +334,14 @@ ABOUT = {
     "Marbling": "a chart's lines, crowded close",
     "Drifters": "many small cells a long way off", "Twilight": "the last light, and a curtain over it", "Veil": "one slow veil across lit water",
     "Window": "light coming in from one side", "Barometer": "a weather map, and one cell over it",
+    "Sunburst": "a light with rays all round it",
+    "Harbour": "lamps along a shore at night",
+    "Nave": "a few wide beams from high up",
+    "Stormfront": "heavy cloud low down, a light under it",
+    "Rime": "frost on a pane with northern lights behind",
+    "Parting": "a warm light on one side, a galaxy on the other",
+    "Aquarium": "far cells going up through long beams",
+    "Overhang": "one veined cell filling a third of the sky",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -252,6 +381,17 @@ def chosen(m):
     return parts
 
 
+@functools.lru_cache(None)
+def strewn():
+    """Every (mote, layout) some cell names, read from the cell files."""
+    out = set()
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        out |= set(re.findall(r'"cytoplasm":\s*\(\s*"(\w+)",\s*"(\w+)"', line[0])) if line else set()
+    return out
+
+
 def refs(m):
     """{slot: (fileID, guid)} of the prefabs a cell's config points at, for the slots it names."""
     out, p = {}, chosen(m)
@@ -262,7 +402,10 @@ def refs(m):
     if "sky" in p:
         out["sky"] = (2100000, guid(f"Sky {p['sky']}"))
     if "cytoplasm" in p:
-        out["cytoplasm"] = (IDS["a"], guid("Cytoplasm %s %s" % p["cytoplasm"]))
+        name = "Cytoplasm %s %s" % p["cytoplasm"]
+        if p["cytoplasm"][1] in SH.WORN_ONLY and not os.path.exists(os.path.join(REPO, PREFABS, name + ".prefab")):
+            raise SystemExit(f"{m.KEY}: {name} is not written yet: run cell_parts.py write first")
+        out["cytoplasm"] = (IDS["a"], guid(name))
     return out
 
 
@@ -520,7 +663,7 @@ def emit():
             f"Shard {name} Mesh", "CellPartShard", 1), prefab_meta)
     for mote in [*SH.SHARDS, *SH.PAIRS, "Dust"]:
         for layout in SH.LAYOUTS:
-            if (mote, layout) != ("Dust", "even"):
+            if (mote, layout) != ("Dust", "even") and (layout not in SH.WORN_ONLY or (mote, layout) in strewn()):
                 name = f"Cytoplasm {mote} {layout}"
                 add(PREFABS, name, ".prefab", cytoplasm_prefab(mote, layout), prefab_meta)
     return out
@@ -631,7 +774,6 @@ def look(names, folder):
 
 def wearers():
     """How many cells name each part, read from their PARTS lines."""
-    import glob
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:
@@ -642,7 +784,9 @@ def wearers():
 
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
-QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
+QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes", "Herds", "Hands", "Starfish", "Slices", "Fishbones", "Beetles", "Autumn",
+         "Whales", "Puzzle", "Cutlery", "Planets", "Germs", "Wheat", "Geckos",
+         "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
          "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
@@ -651,7 +795,6 @@ CROWD = 12                                    # cells that may share one wall an
 
 def backdrops():
     """What each cell stands in front of: {key: (membrane, sky)}, the shared part being None."""
-    import glob
     out = {}
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:

@@ -172,7 +172,7 @@ SHOTS = {
     "pocket": {"pos": (POCKETS[1] * 860 + B[:, 2] * 150).tolist(), "target": (POCKETS[1] * 450).tolist(), "fov": 86, "up": B[:, 2].tolist()},
     "rack": by(1.0, 0.62, 1010, 3.9, 0.2, 700, 88),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Orbits", "cytoplasm": ("Drop", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Knot", "membrane": "Orbits", "cytoplasm": ("Endgame", "globes"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

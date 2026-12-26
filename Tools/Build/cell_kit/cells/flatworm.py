@@ -16,7 +16,7 @@ KEY = "flatworm"
 SEED = 1134
 NAME = "Cut It in Half If You Like"
 DESCRIPTION = "You can cut it in two and there are two of it. You can cut it in two hundred. The piece with the tail grows a head and the piece with the head grows a tail, and if you only slit it part of the way you get both, side by side, and they do not always agree. It has crossed eyes and means no harm. The core is where the student left it. Fly in between two heads, round under the skirts, and say good morning to each."
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Germs", "cytoplasm": ("Spore", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living flatworm under a stone in a clean stream",
     "today": "a creature that loses a piece has lost it",

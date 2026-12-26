@@ -294,7 +294,7 @@ SHOTS = {
     "sheets": {"pos": [int(x) for x in _cut(1.05) * 1090], "target": [int(x) for x in _cut(0.62) * 560], "fov": 84},
     "bowls": {"pos": [int(x) for x in BOWLS * 700 + frame(BOWLS)[1] * 620], "target": [int(x) for x in BOWLS * 700], "fov": 80},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Splinter", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Germs", "cytoplasm": ("Splinter", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "Radiolarian", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},
     {"species": "GlowThreads", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.0},

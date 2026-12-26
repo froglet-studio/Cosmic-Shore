@@ -323,7 +323,7 @@ SHOTS = {
     "lady": look(dirn(0.3, -0.12) * 600 - np.cross(dirn(0.3, -0.12), frame(0.3)[1]) * 290, dirn(0.3, -0.12) * 540, 100, dirn(0.3, -0.12)),
     "far": look(eye(4.0, 1010, 60), Y * 230, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Spore", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Lamp", "membrane": "Canopy", "cytoplasm": ("Spore", "disc"), "sky": "Parting"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

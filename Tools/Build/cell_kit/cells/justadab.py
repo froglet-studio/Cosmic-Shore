@@ -185,7 +185,7 @@ SHOTS = {
     "mist": eye(at(-1010, 420, 380), at(-260, 560, 0), 108),
     "above": eye(at(-240, 1090, 300), at(60, 200, 0), 108),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Posy", "membrane": "Wicker", "cytoplasm": ("Petal", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

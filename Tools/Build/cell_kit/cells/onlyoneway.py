@@ -133,7 +133,7 @@ SHOTS = {
     "bag": eye(AX * -1000 + np.array([0.0, 120.0, 620.0]), AX * -300, 104),
     "above": eye([200, 1100, 160], [0, 0, 0], 112, [0, 0, -1]),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Plumes", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

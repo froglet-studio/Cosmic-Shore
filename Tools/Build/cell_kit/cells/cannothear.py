@@ -158,7 +158,7 @@ SHOTS = {
     "fan": eye(T * 760 - AX * 520 + UP * 60, AX * -520, 104),
     "front": eye(AX * 1130, UP * 0, 112),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Band", "membrane": "Plumage", "cytoplasm": ("Feather", "funnel"), "sky": "Window"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

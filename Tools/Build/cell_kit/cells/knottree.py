@@ -192,7 +192,7 @@ SHOTS = {
     "above": {"pos": P(160, 840, 640).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -560, 820).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Webs", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Webs", "cytoplasm": ("Leaf", "clumps"), "sky": "Parting"}
 FLORA = [
     {"species": "NestFern", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

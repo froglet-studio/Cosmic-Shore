@@ -16,7 +16,7 @@ KEY = "pangolin"
 SEED = 67
 NAME = "Pangolin"
 DESCRIPTION = "A great scaled sleeper has curled up round the core. Race along its back, duck under the raised scales, then drop into the warm hollow by its belly where the ants run. Its claws hurt."
-PARTS = {"nucleus": "DesertRose", "membrane": "Scales", "cytoplasm": ("Grain", "layers"),
+PARTS = {"nucleus": "DesertRose", "membrane": "Scales", "cytoplasm": ("Drought", "layers"),
          "sky": "Marbling"}
 ORIGIN = {
     "maker": "a living pangolin, curled round the one warm thing it found",

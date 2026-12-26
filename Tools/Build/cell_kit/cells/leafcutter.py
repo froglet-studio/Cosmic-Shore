@@ -16,7 +16,7 @@ KEY = "leafcutter"
 SEED = 919
 NAME = "They Do Not Eat It"
 DESCRIPTION = "Leafcutter ants are farmers. They cut up a tree and carry it home a piece at a time, and none of them eats a bite of it. The road goes twice round the core and down to the garden, which is a mushroom, and which is what all of this is for. Join the line, fly along it under the leaves, and mind the little ones who ride on top."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Marchers", "membrane": "Roots", "cytoplasm": ("Foragers", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living leafcutter ants and the fungus they grow",
     "today": "a creature eats the plant it finds",

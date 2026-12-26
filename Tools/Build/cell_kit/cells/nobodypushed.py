@@ -237,7 +237,7 @@ SHOTS = {
     "crack": look(W.unit(TILES[20] + TILES[near(20)[0]]) * 530, W.unit(TILES[20] + TILES[near(20)[3]]) * 560, 108, TILES[20]),
     "plain": after(2, 6, 720, 36, 640, 104, -90),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Drought", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

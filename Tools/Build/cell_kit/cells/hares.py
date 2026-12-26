@@ -16,7 +16,7 @@ KEY = "hares"
 SEED = 359
 NAME = "Mad in March"
 DESCRIPTION = "Two hares are up on their hind legs, boxing over the core. Fly between their raised paws while the fur comes off, up one pair of long ears and down the other, and low along the rows of new wheat."
-PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Feather", "clumps"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Tuft", "membrane": "Canopy", "cytoplasm": ("Lawn", "clumps"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "two living hares, on the first warm morning of the year",
     "today": "creatures of two teams meet and one eats the other, or they pass",

@@ -16,7 +16,7 @@ KEY = "glyptodon"
 SEED = 1173
 NAME = "It Has Been Lived in Twice"
 DESCRIPTION = "It was an armadillo about as big as a small car, and it never once came out of its shell. The shell is a thousand little tiles, and every tile is a flower. When it had finished with it there it was, waterproof, facing out of the wind, and just the right size. Somebody moved in, and scratched about on the floor, and lit the fire. Come in over the tail, go round the fire, and see how the roof is made."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Herds", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "the shell of a giant armadillo that died on the plain, and whoever found it",
     "today": "what a creature leaves behind is a skeleton",

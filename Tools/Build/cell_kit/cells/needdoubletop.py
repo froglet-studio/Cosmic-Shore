@@ -146,7 +146,7 @@ SHOTS = {
     "slices": eye(at(860, -330, 480), at(260, -60, 0), 106),
     "back": eye(at(-200, 200, -1080), at(0, 0, 0), 110),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Canopy", "cytoplasm": ("Ash", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Canopy", "cytoplasm": ("Ash", "disc"), "sky": "Window"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

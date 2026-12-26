@@ -261,7 +261,7 @@ SHOTS = {
     "ring": by(5, 280, -200, 640, 520, 90),
     "beam": by(3, -230, 60, 600, 560, 94),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Grain", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Telegraph", "cytoplasm": ("Grain", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Time", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.6},

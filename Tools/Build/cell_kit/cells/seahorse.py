@@ -15,7 +15,7 @@ KEY = "seahorse"
 SEED = 77
 NAME = "Seahorse"
 DESCRIPTION = "A seahorse holds on to the core with his tail while his young drift out of the pouch. Fly down through the coil, up his ridged back, and under his long bowed snout."
-PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Helix", "clumps"),
+PARTS = {"nucleus": "Coral", "membrane": "Kelp", "cytoplasm": ("Helix", "clumps"),
          "sky": "Pleats"}
 ORIGIN = {
     "maker": "one living seahorse that took the core for something to hold on to",

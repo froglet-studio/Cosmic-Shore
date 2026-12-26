@@ -16,7 +16,7 @@ KEY = "mimicoctopus"
 SEED = 1191
 NAME = "It Is Being a Snake at the Moment"
 DESCRIPTION = "A damselfish came to shout at it. So it put six of its arms down a hole and held out the other two, one each way, and made them go in stripes, and now it is a sea snake, which is what damselfish are afraid of. If you were a sole it would have been something else. It has not said how it knows. Try not to look at the eyes, which are doing their best. Go along one arm to the end, round the core, and back down the other to the hole."
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Coral", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living mimic octopus on a muddy sea bed",
     "today": "a creature pretends to be one thing",

@@ -16,7 +16,7 @@ KEY = "dodo"
 SEED = 1055
 NAME = "Nobody Had Ever Bothered It"
 DESCRIPTION = "This is what happens to a pigeon that is left on an island with a great deal of fruit and nobody to run away from. It gave up its wings, and it kept the best part of its breakfast. The core is in its stomach. Fly in between the feathers and once round the inside, then out and along that remarkable bill."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Petal", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Cutlery", "cytoplasm": ("Petal", "layers"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living dodo and the fruit that it is following along the beach",
     "today": "everything that moves is ready to run",

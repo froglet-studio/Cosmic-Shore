@@ -140,7 +140,7 @@ SHOTS = {
     "tip": eye(_L[-11] + AXIS * 30, _L[-5] + AXIS * 10, 96),
     "loop": eye(CANALS[1][2][6], CANALS[1][2][11], 94),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Helix", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Planets", "cytoplasm": ("Helix", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.7},

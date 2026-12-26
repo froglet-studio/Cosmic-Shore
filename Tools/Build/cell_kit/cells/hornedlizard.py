@@ -16,7 +16,7 @@ KEY = "hornedlizard"
 SEED = 1116
 NAME = "Please Do Not Upset It"
 DESCRIPTION = "First it keeps still and is a stone. Then it blows itself up and is a bigger stone. Then it puts its horns up. If you are still there after that, and especially if you are a dog, it squirts blood at you out of the corners of its eyes, which is horrible, and works. The core is what it has been upset by. Fly under one of the jets, go up through the horns, and keep saying nice things."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Grain", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Cactus", "membrane": "Beetles", "cytoplasm": ("Drought", "layers"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living horned lizard on the hot sand with a dog somewhere about",
     "today": "a creature that is attacked runs or bites",

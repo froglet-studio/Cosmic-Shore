@@ -268,7 +268,7 @@ SHOTS = {
     "candles": look(Y * 850 + X * 330 + Z * 180, Y * 590, 88, Y),
     "table": look(W.unit(cloth(1.9, 0)) * 650 + Y * 420, W.unit(cloth(1.1, 0)) * 470 + Y * 240, 100, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "PaperChains", "cytoplasm": ("Petal", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Feast", "membrane": "PaperChains", "cytoplasm": ("Petal", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

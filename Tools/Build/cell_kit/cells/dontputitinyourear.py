@@ -122,7 +122,7 @@ SHOTS = {
     "crust": eye([860, 560, 1130], [0, 0, 300], 100),
     "face": eye([400, 250, -640], [-130, -20, 440], 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Constellation", "cytoplasm": ("Spark", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Molecule", "membrane": "Constellation", "cytoplasm": ("Spark", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

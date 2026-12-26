@@ -415,7 +415,7 @@ SHOTS = {
     "tractor": eye(ride(-200, 0.25, 500)[0], ride(-330, 5.75, 545)[0], AXIS, 90),
     "down": eye(ride(690, 5.0, 700)[0], ride(-300, 6.0, 560)[0], AXIS, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Leaf", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Vespers", "funnel"), "sky": "Murk"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

@@ -133,7 +133,7 @@ SHOTS = {
     "room": {"pos": (A * 500 - FA * 50 - SA * 30).tolist(), "target": (A * 640 + SA * 60 + FA * 30).tolist(), "fov": 100, "up": A.tolist()},
     "crown": {"pos": (A * 1040 + SA * 330).tolist(), "target": (A * 800).tolist(), "fov": 78, "up": A.tolist()},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Mudflat", "cytoplasm": ("Grain", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Grove", "membrane": "Mudflat", "cytoplasm": ("Grain", "pillars"), "sky": "Elder"}
 FLORA = [
     {"species": "Lantern", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 0.9},
     {"species": "RockJasmine", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.5},

@@ -292,7 +292,7 @@ SHOTS = {
     "up": by(5, 30, 95, 40, 330, 96),
     "over": by(7, 260, 260, 480, 40),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Dust", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Lamp", "membrane": "Rails", "cytoplasm": ("Dust", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

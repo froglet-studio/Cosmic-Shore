@@ -21,6 +21,14 @@ namespace CosmicShore.Gameplay
         Braid = 6,
         /// <summary>Two arms winding out, like a galaxy's.</summary>
         Whorl = 7,
+        /// <summary>A flat ring round the core with gaps in it, like a planet's.</summary>
+        Disc = 8,
+        /// <summary>Eight hollow balls of shards, no two the same size.</summary>
+        Globes = 9,
+        /// <summary>Three ribbons winding up a throat that opens.</summary>
+        Funnel = 10,
+        /// <summary>A wood of columns, all one way.</summary>
+        Pillars = 11,
     }
 
     /// <summary>
@@ -66,7 +74,14 @@ namespace CosmicShore.Gameplay
             new(0.4319f, 0.8639f, 0.2592f, 0.56f), new(-0.8536f, 0.2988f, 0.4268f, 0.72f), new(0.2261f, -0.3618f, 0.9044f, 0.88f),
         };
 
-        // Braid and Whorl: the axis they turn round, leaning so that neither lies flat to any pilot, and two directions across it.
+        // Globes: each ball's centre, and its radius in w.
+        static readonly Vector4[] Balls =
+        {
+            new(0.52f, 0.18f, -0.35f, 0.30f), new(-0.45f, 0.42f, 0.25f, 0.34f), new(0.05f, -0.62f, 0.22f, 0.27f), new(-0.38f, -0.30f, -0.52f, 0.25f),
+            new(0.28f, 0.50f, 0.55f, 0.22f), new(0.15f, 0.55f, -0.62f, 0.17f), new(0.62f, -0.38f, 0.42f, 0.19f), new(-0.72f, -0.25f, 0.42f, 0.16f),
+        };
+
+        // Braid, Whorl, Disc, Funnel and Pillars: the axis they turn round, leaning so that neither lies flat to any pilot, and two directions across it.
         static readonly Vector3 Axis = new(0.379f, 0.7581f, 0.5307f);
         static readonly Vector3 AcrossA = new(0.8945f, -0.4472f, 0f);
         static readonly Vector3 AcrossB = new(0.2373f, 0.4747f, -0.8476f);
@@ -141,6 +156,40 @@ namespace CosmicShore.Gameplay
                     float arm = Mathf.Cos(2f * Mathf.Atan2(b, a) - 10f * r);
                     d = Mathf.Clamp01((arm - 0.2f) / 0.6f);
                     d *= d * Mathf.Exp(-h * h * 9f);
+                    break;
+                }
+                case CytoplasmLayout.Disc:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float r = Mathf.Sqrt(a * a + b * b);
+                    float gaps = Mathf.Clamp01((Mathf.Cos(34f * r + 2.2f * Mathf.Sin(9f * r)) + 0.35f) / 0.6f);
+                    d = gaps * Mathf.Exp(-h * h * 160f) * Mathf.Clamp01((r - 0.30f) / 0.05f);
+                    break;
+                }
+                case CytoplasmLayout.Globes:
+                {
+                    d = 0f;
+                    foreach (Vector4 ball in Balls)
+                    {
+                        float off = Vector3.Distance(p, ball) - ball.w;
+                        d = Mathf.Max(d, Mathf.Exp(-off * off * 2200f));
+                    }
+                    break;
+                }
+                case CytoplasmLayout.Funnel:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float wide = (h + 0.9f) / 1.8f;
+                    float off = Mathf.Sqrt(a * a + b * b) - 0.10f - 0.62f * wide * wide;
+                    d = Mathf.Exp(-off * off * 260f) * Mathf.Clamp01((Mathf.Cos(3f * Mathf.Atan2(b, a) - 13f * h) + 0.25f) / 0.8f);
+                    break;
+                }
+                case CytoplasmLayout.Pillars:
+                {
+                    float a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float c = Mathf.Sin(9.5f * a + 1.2f * Mathf.Sin(4f * b)) * Mathf.Sin(9.1f * b + 1.2f * Mathf.Sin(4.4f * a));
+                    d = Mathf.Clamp01((Mathf.Abs(c) - 0.62f) / 0.25f);
+                    d *= d;
                     break;
                 }
                 default:

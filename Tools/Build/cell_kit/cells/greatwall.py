@@ -337,7 +337,7 @@ SHOTS = {
     "gap": look(spot(55)[1] * 1.36, spot(61)[1], 104, spot(58)[0]),
     "far": look(-X * 860 + Y * 330 + Z * 560, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Lamp", "membrane": "Strata", "cytoplasm": ("Ash", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

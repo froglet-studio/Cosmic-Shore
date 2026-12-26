@@ -172,7 +172,7 @@ SHOTS = {
     "up": by(2, 60, 60, -60, 0, 460, 0, 104),
     "rope": by(0, 470, 540, 160, -200, 330, 0, 92),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "PaperChains", "cytoplasm": ("Coin", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Mobiles", "cytoplasm": ("Coin", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Foxglove", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

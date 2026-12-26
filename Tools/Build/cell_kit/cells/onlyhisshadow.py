@@ -228,7 +228,7 @@ SHOTS = {
     "weeks": eye(X * 620 + Z * 120 + UP * 100, X * 500 - Z * 900 + UP * 60, UP, 112),
     "back": eye(-Z * 860 + X * 200 + UP * 60, -X * 500 + UP * 80, UP, 118),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Autumn", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

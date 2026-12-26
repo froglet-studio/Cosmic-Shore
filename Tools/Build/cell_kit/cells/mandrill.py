@@ -16,7 +16,7 @@ KEY = "mandrill"
 SEED = 1058
 NAME = "It Is Rude to Stare"
 DESCRIPTION = "This face fills the whole of one side of the cell, and the core is the end of its nose. The cheeks are ridged like a ploughed field, the beard is orange, and the eyes are small and a long way in and are looking at you. Fly up the bridge of the nose, along a cheek from ridge to ridge, and out through the mane."
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Masks", "membrane": "Watchers", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living mandrill and the figs that it has just been sitting on",
     "today": "a creature's colours are the same whatever it is feeling",

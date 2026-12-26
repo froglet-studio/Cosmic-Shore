@@ -149,7 +149,7 @@ SHOTS = {
     "lid": eye(at(-260, 640, -620), at(60, 380, 500), 100),
     "below": eye(at(120, -980, -160), at(0, 0, 60), 112, up=Z),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Band", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Muguet", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Reed", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.4},

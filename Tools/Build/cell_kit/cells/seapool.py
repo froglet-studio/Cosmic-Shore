@@ -344,7 +344,7 @@ SHOTS = {
     "beach": look(SHORE * 800 + Z * 60 + X * 130, SHORE * 540 + Z * 80, 104, SHORE),
     "far": look(-Z * 620 + Y * 760 + X * 360, Z * 120, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Ripples", "cytoplasm": ("Bathtime", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

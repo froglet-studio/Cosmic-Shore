@@ -16,7 +16,7 @@ KEY = "kakapo"
 SEED = 1081
 NAME = "Can Anybody Hear Me"
 DESCRIPTION = "It is a parrot, it weighs as much as a cat, and it cannot fly. It walks up a hill, digs a bowl to sit in, blows itself up until it is round, and booms, once every two seconds, all night, for three months. There are not many of them left. The core is the breath it is holding. Fly in past the edge of the feathers and out along the sound."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Balloons", "membrane": "Watchers", "cytoplasm": ("Spore", "layers"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living kakapo and the hill that it walked up",
     "today": "a call reaches as far as the caller can",

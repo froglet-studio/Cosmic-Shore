@@ -16,7 +16,7 @@ KEY = "elasmotherium"
 SEED = 1180
 NAME = "The Rest Is Exaggeration"
 DESCRIPTION = "There were such things as unicorns, and this is one. It ate grass. It weighed as much as an elephant, it had a hump, and it needed a haircut, and right in the middle of its forehead was a horn as long as a man. People saw it, and told other people, who told other people, and somewhere along the way it lost a good deal of weight. Go in under the hair, past the core, over the nose, and up the horn to the very end."
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Snowflake", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bones", "membrane": "Herds", "cytoplasm": ("Snowflake", "layers"), "sky": "Rime"}
 ORIGIN = {
     "maker": "a living elasmotherium in winter grass",
     "today": "a story starts with nothing",

@@ -158,7 +158,7 @@ SHOTS = {
     "along": eye(tilt(np.array([-860.0, 90, -560])), tilt(np.array([100.0, 0, -800])), 92),
     "back": eye([700, 420, 860], [0, 0, 0], 100),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Stitches", "cytoplasm": ("Helix", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Molecule", "membrane": "Stitches", "cytoplasm": ("Helix", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

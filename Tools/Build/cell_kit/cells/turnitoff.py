@@ -315,7 +315,7 @@ SHOTS = {
     "coil": eye(at(0.0, 1.6) * 655 + AXIS * 34, at(0.0, 2.0) * 655 + AXIS * 45, AXIS, 92),
     "stalk": eye(at(0.0, 0.0) * 520 + AXIS * -330, AXIS * -650, AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Spore", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Spore", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

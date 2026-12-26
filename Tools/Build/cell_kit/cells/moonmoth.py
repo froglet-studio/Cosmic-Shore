@@ -16,7 +16,7 @@ KEY = "moonmoth"
 SEED = 1064
 NAME = "It Only Has a Week"
 DESCRIPTION = "It came out of its case this evening, and it has a week. It has no mouth, because there was never going to be time to stop for lunch. It has two long tails that spin as it flies, so that a bat goes for those and misses the moth. Fly out along a wing, round the eye that is not an eye, and down the twist of a tail."
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Pappus", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Planets", "cytoplasm": ("Tracks", "layers"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living moon moth and the walnut leaves that it was made out of",
     "today": "a creature protects all of itself equally",

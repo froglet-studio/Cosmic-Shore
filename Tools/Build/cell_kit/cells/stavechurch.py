@@ -216,7 +216,7 @@ SHOTS = {
     "dragons": {"pos": P(560, 800, 640).tolist(), "target": P(0, 560, 60).tolist(), "fov": 100},
     "gallery": {"pos": P(1010, -480, -330).tolist(), "target": P(400, -340, 0).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Tracery", "cytoplasm": ("Snowflake", "layers"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Knot", "membrane": "Tracery", "cytoplasm": ("Vespers", "pillars"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "LanternCap", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

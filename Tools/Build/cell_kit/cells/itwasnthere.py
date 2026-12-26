@@ -326,7 +326,7 @@ SHOTS = {
     "sea": look(dirn(0.3, -0.35) * 700, dirn(1.2, -0.05) * 520, 106, dirn(0.6, -0.2)),
     "far": look(eye(3.7, 1040, 260), Y * 300, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ash", "clumps"), "sky": "Sunburst"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

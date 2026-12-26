@@ -267,7 +267,7 @@ SHOTS = {
     "herd": eye(W.unit(_b[1] - _b[2] * 0.55 - _b[3] * 0.1) * 640, W.unit(_b[1] + _b[2] * 0.25) * 1030, _b[1], 92),
     "mouth": eye(MOUTHS[2][0] * 1340 + W.tangent_pair(MOUTHS[2][0])[0] * 90, MOUTHS[2][0] * 600, None, 74),
 }
-PARTS = {"nucleus": "Druse", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "cytoplasm": ("Spore", "clumps"), "sky": "Nave"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.5},
     {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},

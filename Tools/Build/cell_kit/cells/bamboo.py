@@ -124,7 +124,7 @@ SHOTS = {
     "side": {"pos": (P0 * 690 + S0 * 330).tolist(), "target": (P0 * 640).tolist(), "fov": 78},
     "above": {"pos": (P0 * 1130 - G0 * 200).tolist(), "target": (P1 * 600 + G0 * 100).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Wicker", "cytoplasm": ("Splinter", "pillars"), "sky": "Shafts"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 28, "sites": W.BED, "scale": 1.3},
     {"species": "Lotus", "element": "Time", "count": 8, "cap": 10, "sites": W.WATER, "scale": 0.9},

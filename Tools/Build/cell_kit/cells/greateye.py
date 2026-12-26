@@ -17,7 +17,7 @@ KEY = "greateye"
 SEED = 93
 NAME = "The Great Eye"
 DESCRIPTION = "The core is the pupil. Skim the folds of the iris, weave the lashes, then cut through behind and follow the forking veins to the great nerve."
-PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Jelly", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Iris", "membrane": "Constellation", "cytoplasm": ("Jelly", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a creature so large that only its eye has come into the cell, to look at what the core is",
     "today": "nothing in a cell ever looks at a vessel",

@@ -367,7 +367,7 @@ SHOTS = {
     "down": eye(at(0.0, MID + math.pi) * 330 + AXIS * 900, AXIS * -200, W.unit(at(0.0, MID)), 104),
     "bottom": eye(at(0.0, 3.2) * 620 + AXIS * -540, at(0.0, 0.4) * 400 + AXIS * -420, AXIS, 104),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Leaf", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Laundry", "even"), "sky": "Murk"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -208,7 +208,7 @@ SHOTS = {
     "inside": look(axis(3, 0.90), axis(3, 0.2), 100, Y),
     "stars": by(8, 0.78, 270, -170, 0.98, 98),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Snowflake", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Ammonites", "cytoplasm": ("Snowflake", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

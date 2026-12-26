@@ -16,7 +16,7 @@ KEY = "badger"
 SEED = 653
 NAME = "It Had Just Swept"
 DESCRIPTION = "Something round has rolled down the hill and stopped in a badger's front door, just after it had swept. It has both paws on the core and is looking at you. Fly in past the claws, over the stripes from nose to neck, and round the tunnel behind, where the clean straw is."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Moon", "membrane": "Autumn", "cytoplasm": ("Tracks", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living badger, its hundred year old front door, and somebody at the top of the hill",
     "today": "no creature has a place that is its own",

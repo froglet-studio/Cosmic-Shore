@@ -296,7 +296,7 @@ SHOTS = {
     "net": look(PILLARS[8][0] * 760 + (W.tangent_pair(PILLARS[8][0])[0] * math.cos(14.6) + W.tangent_pair(PILLARS[8][0])[1] * math.sin(14.6)) * 330, PILLARS[8][0] * 740, 92, PILLARS[8][0]),
     "far": look(eye(3.4, 1060, 420), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Pappus", "layers"), "sky": "Elder"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Canopy", "cytoplasm": ("Pappus", "layers"), "sky": "Elder"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

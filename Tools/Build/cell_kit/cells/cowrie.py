@@ -16,7 +16,7 @@ KEY = "cowrie"
 SEED = 1187
 NAME = "It Has Never Been Dusted"
 DESCRIPTION = "It wears its coat on the outside of its house. Two flaps come out of the slit underneath and go up the sides until they very nearly meet at the top, and they stroke, and stroke, and lay on a little more polish, all night. In the daytime they go back in and there is the shell, as if somebody had just that minute done it. People used it for money. Go in at the slit between the teeth, round the core, and out over the flaps, which are rough so that you will not notice the shell."
-PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Spore", "even"), "sky": "River"}
+PARTS = {"nucleus": "Scallops", "membrane": "Shoal", "cytoplasm": ("Seabed", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living cowrie on a reef at night",
     "today": "a shell gets old and dull",

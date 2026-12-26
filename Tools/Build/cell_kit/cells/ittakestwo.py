@@ -132,7 +132,7 @@ SHOTS = {
     "from behind": eye([560, 520, 860], [0, 0, 60], 106),
     "along the ring": eye([330, 980, -360], [60, 260, 40], 104),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Constellation", "cytoplasm": ("Star", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Atom", "membrane": "Constellation", "cytoplasm": ("Star", "even"), "sky": "Edge"}
 FLORA = [
     {"species": "Asterionella", "element": "Charge", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.6},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

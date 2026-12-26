@@ -16,7 +16,7 @@ KEY = "fennec"
 SEED = 743
 NAME = "It Heard You Take Off"
 DESCRIPTION = "A fennec is sitting on top of a dune at night with the core between its paws, and has known you were coming for some time. Its ears are bigger than its head. Fly into one of them, all the way to the bottom, and out again; then down over the nose and round the brush of its tail. Whisper."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Watchers", "cytoplasm": ("Tracks", "even"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living fennec and a desert with nothing else in it to listen to",
     "today": "every creature finds things by bumping into them or by sight",
