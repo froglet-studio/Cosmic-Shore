@@ -143,7 +143,7 @@ FLORA = [
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Rosette", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Time", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.4},
+    {"species": "Diatom", "element": "Time", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
     ("Phage", "Charge", 4), ("Vorticella", "Time", 5), ("Tripos", "Space", 3), ("Tardigrade", "Mass", 3))]

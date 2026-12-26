@@ -204,7 +204,7 @@ FLORA = [
     {"species": "BrainCoral", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "SeaFan", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Diatom", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Diatom", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("WhaleShark", "Space"), ("Krill", "Charge"), ("Copepod", "Time"), ("Ray", "Mass"))]

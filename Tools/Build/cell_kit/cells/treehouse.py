@@ -208,7 +208,7 @@ SHOTS = {
 PARTS = {"nucleus": "Stairwell", "membrane": "Rigging", "cytoplasm": ("Dart", "even"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Lemur", "Time"), ("Macaw", "Space"), ("StagBeetle", "Mass"),
