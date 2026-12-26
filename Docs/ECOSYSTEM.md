@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose** (2026-12-25), three cells:
+
+- **Mind the Blue**: A dyers' yard with more than a hundred round vats of colour set side by side, men treading in them, and long wet cloths hung over tall frames so that they come down on both sides.
+- **It Is Not a Lake, It Is Lunch**: A bog full of cranberries on the one day of the year that it is flooded, with the berries floating in great round rafts, a yellow rope round each, and pipes lifting them over the bank into lorries.
+- **We Put Them Like That on Purpose**: A sea wall right round the world, made of concrete things with four legs that are heaped up three deep. Waves come in on one side and lose their way in the gaps, and there is a quiet harbour on the other.
+
 **It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round** (2026-12-25), three cells:
 
 - **It Opens in the Middle on Thursdays**: Two roads of planks laid over boats, going right round a sea and crossing twice, so that they rise and fall in waves. One of them has been opened, with its loose boats floated to one side, and a ship under full sail is in the gap.

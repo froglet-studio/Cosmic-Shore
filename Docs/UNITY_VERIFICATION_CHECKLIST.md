@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Blue**: Fly between the two sides of a hanging cloth under its beam, then low over the rims from the blue vats to the orange ones.
+2. **It Is Not a Lake, It Is Lunch**: Go through the hoops of water that the sprinklers throw, then skim a raft of berries and follow a pipe up and over.
+3. **We Put Them Like That on Purpose**: Fly along the heap in and out of the legs, go between the legs of the big ones, and come round under the waves.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round". Never run in Unity. Toy Box, Cell Selector.
