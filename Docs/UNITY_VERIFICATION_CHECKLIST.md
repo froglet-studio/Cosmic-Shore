@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 There Were Thirty-Two at Breakfast, He Has Them Until Six, You Have to Leave Room for Hers, He Is Trying Not to Laugh, He Has Found Another One, They Always Say Grace First, He Took the Leaves Off First, One Each or There Is Trouble, It Is Having Its Ants Done, He Can't Be Bothered with the Red Ones (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Were Thirty-Two at Breakfast**: do they read as a line of small animals behind a big one, and which one is late?
+2. **He Has Them Until Six**: do you find both babies, and does the tail read as a tail all the way round?
+3. **You Have to Leave Room for Hers**: do they read as animals singing, and can you fly up through the rings?
+4. **He Is Trying Not to Laugh**: do you see a face first and then the bees, and do you find the one on his lip?
+5. **He Has Found Another One**: does it read as a rat, and do you find the medal and the flags?
+6. **They Always Say Grace First**: can you tell that they are two open mouths, and do you find who else is waiting?
+7. **He Took the Leaves Off First**: do you see the chimpanzee and what it's holding, and what's holding on to the stem?
+8. **One Each or There Is Trouble**: does it read as a frog, and do you see who's on her back?
+9. **It Is Having Its Ants Done**: does it read as a bird lying down, and do you see the ants on top of it?
+10. **He Can't Be Bothered with the Red Ones**: can you tell who is chasing whom, and do you find the red one?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Had Been Told It Was the Small One, It Left You a Stick, It Can Do His Voice, It Is His Day Off, It Got Dressed for Something, He Does the Looking, He Is Only Tickling It, It Used to Be a God, It Was Very Shy Before, They Do This Bit Backwards (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

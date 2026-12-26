@@ -16605,6 +16605,21 @@ And ten more, from a show pony to two tropicbirds:
 
 They ask for a creature that pays for what it takes, two that share a house and each do half, one that turns into somebody else in a crowd, and a wind that a bird can stand in.
 
+And ten more, from a tenrec and her thirty-two babies to a pine marten:
+
+- **There Were Thirty-Two at Breakfast**: a tenrec going round the core with all her babies in a line behind her.
+- **He Has Them Until Six**: a marmoset with its striped tail wound round the core and a baby on each shoulder.
+- **You Have to Leave Room for Hers**: two indris in two trees, one on each side of the core, in the middle of a song.
+- **He Is Trying Not to Laugh**: a face with a beard made of bees, and the core for its nose.
+- **He Has Found Another One**: a rat that finds mines, with its nose on the core and its tail all the way round underneath.
+- **They Always Say Grace First**: two Tasmanian devils with their mouths open at each other over the core, which is dinner.
+- **He Took the Leaves Off First**: a chimpanzee beside a termite hill, with one long arm over the core and a grass stem in its fingers.
+- **One Each or There Is Trouble**: straight down into a plant with a pool in it, and a frog on the edge with a tadpole on her back.
+- **It Is Having Its Ants Done**: a jay lying on an ants' nest with its wings spread round the core.
+- **He Can't Be Bothered with the Red Ones**: a pine marten going round the core after a grey squirrel, with a red one looking on.
+
+They ask for a line of creatures that keep in touch by rustling, a father who carries, a song that takes two, a tool made before it's needed, and a pond with room for one.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
