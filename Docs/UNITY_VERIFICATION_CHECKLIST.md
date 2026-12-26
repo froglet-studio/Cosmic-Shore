@@ -40547,3 +40547,26 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 22. **They Did Their Teeth for a Joke**: find the numbers. Can you read any of them?
 23. **There Is Not One of Them Above That Line**: find the thin stripe, then compare what is under it and over it.
 24. **He Only Wanted Something to Write On**: find a page. Do the two lots of writing cross each other?
+
+## 🔴 Eighteen cells that do not look alike (2026-12-26, `claude/small-worlds-39`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Is the One at the Back**: find the man with the telescope at the bottom, then follow where he is pointing it.
+2. **There Is Plenty of Room for Her Toes**: look down into it. Do the bones read as a foot in a shoe?
+3. **It Was Not Even a Hot Day**: fly in through the oven door. Is there room?
+4. **He Was Not in Any Hurry About It**: find his head. Does he look at you?
+5. **He Would Like It Back When You Have Finished**: find the string and see what is on the end of it.
+6. **I Did Stir It the Same as Always**: fly round with the tea, then go down to the leaves.
+7. **They Have Put It On Inside Out**: fly up the moving stairs from the bottom to the top.
+8. **It Was the Pudding That Did It**: stand in the street and look up. Does the wave come over the top of you?
+9. **You Pull Here and Here**: look at the sheet behind the core. Can you see that it is one piece, folded?
+10. **He Had to Be Let Down on a Rope**: find the spring over his head, then the man with the axe.
+11. **They Sent Down Some Cats**: look at the middle from the front. Do you see a cat in a basket?
+12. **It Was for an Egg**: look at the middle. Do the two mittens read as hands? Then find the tent.
+13. **They Know Before You Do**: find the one that has not gone up yet.
+14. **They Dry It in the Sun, Laid Out Nicely**: fly through the spaghetti. Does it hang down?
+15. **She Gave Three Gallons, and They Dropped It**: find the man who is milking her, then look underneath the aeroplane.
+16. **He Put Some Mint In With It**: find the mouse. Does it read as a mouse that is having a wash?
+17. **Mushroom, Mostly**: find the slice that somebody has had.
+18. **He Went Over It on His Back**: fly under him and over the stick. Is there room?
