@@ -2211,6 +2211,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 309c63ed33f12d21956651d0011a18de, type: 2}
     - {fileID: 11400000, guid: 408fb684e9596903bc50c204ed298ee6, type: 2}
     - {fileID: 11400000, guid: 4f61b743e9bfd96d72c8ea1c1b0e4f5f, type: 2}
+  - Name: Chalcosoma
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5cdf59ba84dedca47caa37f040d4d3e1, type: 2}
+    - {fileID: 11400000, guid: 5c41f6eface36444d7df826ebbde2ce3, type: 2}
+    - {fileID: 11400000, guid: c3abf1819363960bf3063ea6e0da1433, type: 2}
+    - {fileID: 11400000, guid: aac47b5e033a3d6b0e74469df2c76901, type: 2}
+  - Name: Myrmecocystus
+    ElementConfigs:
+    - {fileID: 11400000, guid: c747d6f3d272bcfba9ec73b8b8e71bbe, type: 2}
+    - {fileID: 11400000, guid: aed5807b4d382ffd31b08cbc40ffb78e, type: 2}
+    - {fileID: 11400000, guid: f4f60c91165f8461cf25a48322d21ef0, type: 2}
+    - {fileID: 11400000, guid: 1c6332d20c31483bbf9d43524fe347da, type: 2}
+  - Name: Olindias
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2bc3e64327ecbfb023b6bdf527d6c855, type: 2}
+    - {fileID: 11400000, guid: 21664b570a5b672d4148fce3204bbe01, type: 2}
+    - {fileID: 11400000, guid: ce8b90affd6f1b0b4455d257e23cbae2, type: 2}
+    - {fileID: 11400000, guid: 935307ccdfb154346eaecc0816f814e9, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4037,6 +4055,12 @@ MonoBehaviour:
     Description: "The Venus comb: a small round shell with a long tube behind it and a comb of curved spines down each side."
   - Species: Theraphosa
     Description: "A spider the size of a dinner plate, all of it hairy. Four feet move while the other four wait."
+  - Species: Chalcosoma
+    Description: "The Atlas beetle: a smooth split shell, one horn on its nose and two great ones from its shoulders."
+  - Species: Myrmecocystus
+    Description: "The honeypot ant: a small ant towing a glass globe of a belly, wider than its legs can reach."
+  - Species: Olindias
+    Description: "The flower hat jelly: a low striped bell, and round the brim short stalks wound into curls with beads on the ends."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
