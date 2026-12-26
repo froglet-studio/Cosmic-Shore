@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Could Go at Any Moment, It Had Plans for Tomorrow and It Came with Gears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Could Go at Any Moment**: come in over the head, round the core between the two knees, and down one shin past the spikes.
+2. **It Had Plans for Tomorrow**: come up from the river, in between the wings, and round the core. Do the wings read as wings from inside them?
+3. **It Came with Gears**: come in under the chin, round the core, and down between the two wheels where the teeth meet. Do they read as gears?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Wearing Its Dinner, It Is Mostly Skin and He Is Going to Be a Mother (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

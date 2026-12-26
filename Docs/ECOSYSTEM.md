@@ -15982,6 +15982,14 @@ And three that are not finished being what they are:
 
 They ask for a creature that puts on the weapons of whatever it eats, for one that is all sail and carries its young on the way, and for one that takes turns at being each.
 
+And three with not very much time:
+
+- **It Could Go at Any Moment**: a grasshopper with the core on its back and both its knees up.
+- **It Had Plans for Tomorrow**: a mayfly on its one evening, with the core between its wings.
+- **It Came with Gears**: a young planthopper with two gear wheels on its hips, which it really has, about to jump over the core.
+
+They ask for a creature that winds itself up first and lets go all at once, for one that has one evening and dances all of it, and for one that grew a machine part and used it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
