@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Leave a Bit for Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Leave a Bit for Them
+  Description: You never eat the last bit. Ask anybody down here. You eat your dinner, and you hold it by the crust, and when you get to the crust you put it on that ledge there, and you do not look back. It is for them. They are about so high. They were here before the mine. They have got a small hammer each and they are always at it, tap, tap, tap, behind the rock, and mostly it does not mean anything, they are only working. But if it gets quick then you put down your shovel and you walk out. You do not run. You go and stand in the daylight and count each other. The core is the good lump of tin. They have shown him where it is, by knocking on it. It was a very nice crust, that one, with a bit of jam at the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 295afbcc634b8c80b223d40651c93293, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4eb323c171771f31903c49f6f4f18a4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 27900
+    FrenzyExit: 27300
+    RestlessEnterVolume: 226008200
+    RestlessExitVolume: 226005000
+    FrenzyEnterVolume: 226060600
+    FrenzyExitVolume: 226051000

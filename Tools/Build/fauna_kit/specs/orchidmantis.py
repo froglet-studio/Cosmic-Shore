@@ -69,7 +69,7 @@ for k, a in enumerate(K.angles(N)):
         prisms += K.plates(top, (0.62,), (0.5, 1.6, 3.6))
     for j in range(5):          # bands of the drum
         z = -20.0 - 5.6 * j
-        limbs.append(rib(f"Hoop{k}_{j}", "Core", [P(0.2, z), P((5.0, 7.4, 8.6, 8.0, 5.6)[j] * 0.6, z - 0.4), P((5.0, 7.4, 8.6, 8.0, 5.6)[j], z + 1.0)], (1.2, 0.9), 1.9))
+        limbs.append(K.hoop(f"Hoop{k}_{j}", drum, a, z - S, 0.55, (1.0, 0.9), 2.4))          # right over the back, so the drum is round
     prisms += K.plates(drum, (0.40, 0.66), (0.5, 1.7, 3.8))
 membranes += [K.web("Drum0", "Drum1", 3), K.web("Cap0", "Cap1", 2), K.web("Neck0", "Neck1", 2)]
 prisms.append(K.sting(tail, -LONG - 25.6, 5.0))
@@ -100,3 +100,4 @@ SPEC = {
     "forms": FORMS,
     "possession": {"top_speed": 20.0, "mouth_reach": 16.0, "attack": "whip", "turn_rate": 4.6, "speed_ease": 1.4, "feel": "Hang still and rock a little. They come to you."},
 }
+

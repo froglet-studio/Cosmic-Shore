@@ -94,7 +94,7 @@ def build(w):
     k = m = 0
     while m < 26 and k < 500:
         th = k * W.GOLDEN
-        r = 930 + 110 * ((k * 0.618) % 1)
+        r = 930 + 110 * ((k * 0.7549) % 1)
         k += 1
         p = P(r * math.cos(th), 0, r * math.sin(th))
         if any(np.linalg.norm(p - q) < 150 for q in placed) or any(np.linalg.norm(p - np.array(s["pos"]) + U * (np.array(s["pos"]) @ U)) < 250 for s in SHOTS.values()) or p @ S > 480 and p @ G > 330:
@@ -120,7 +120,7 @@ def build(w):
     w.part = "drift"                                            # leaves on that wind, going round between the canes and the grove
     for k in range(150):
         th = k * W.GOLDEN
-        v = -760 + 1500 * ((k * 0.618) % 1)
+        v = -760 + 1500 * ((k * 0.7549) % 1)
         r = min(796 + 16 * math.sin(k * 1.7), math.sqrt(1120 ** 2 - v * v))
         p = P(r * math.cos(th), v, r * math.sin(th))
         if any(np.linalg.norm(p - np.array(s["pos"])) < 180 for s in SHOTS.values()):

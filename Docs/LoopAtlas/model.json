@@ -12109,6 +12109,76 @@
    "src": [
     "Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673"
    ]
+  },
+  {
+   "id": "qa.bughunt-1223-editor",
+   "name": "Editor checks for the 2026-12-24 bug hunt: black-hole depth, Hangar moves, shapeshifter graze",
+   "area": "qa",
+   "is": "Run in the Unity editor what the bug hunt could only compile outside Unity.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Not compiled or played in Unity (no editor on the branch). 1) EditMode tests DepthClaims_TheFirstToLetGoNeverUndoesTheOther and HangarAbilityKindsTests pass. 2) A Goby's vortex rings end beside a lens-lite black hole: what is in front of the hole stays unbent, and each camera's depth texture returns to its own setting once no hole is near. 3) Hangar > Abilities: Goby Dart, Jacks Danger Share, Starling's card picks, Swordfish Energize and Quickdraw play a move, not a glow. 4) A colony grazing in a cell with no flora throws nothing. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md \"Bug hunt\"."
+   },
+   "src": [
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/BLACK_HOLE.md §5.1; branch claude/bughunt-1223"
+   ]
+  },
+  {
+   "id": "qa.ecosync-e8-e10",
+   "name": "Multiplayer: ecology sync hand tests E8-E10 (late joiner and a jousted kaiju, a guest's swarm kill)",
+   "area": "qa",
+   "is": "Two-player MPPM runs for two open ecology-sync bugs found in code review, and one fixed crash.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Not reproduced yet; found by reading the code on 2026-12-24. E8: P1 jousts a member off the kaiju, then P2 joins; expected bug, P2 never sees the carried member (its fix needs a protocol bump). E9: P2 (guest) shoots a swarm member; expected bug, P2 alone sees an extra egg laid and a second member die. E10: a colony grazing in a cell with no flora throws nothing (fixed). Steps: Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; bugs: Docs/Multiplayer/BUGS.md. Send the logs with the editor's Send to Claude, then \"read my multiplayer logs\"."
+   },
+   "src": [
+    "Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; Docs/Multiplayer/BUGS.md; Docs/MULTIPLAYER_START_HERE.md §5.2 #9"
+   ]
+  },
+  {
+   "id": "qa.stoat-hole-hand-test",
+   "name": "Fly the Stoat's black hole and camera in Unity: look, disk, bite, stones, camera, frame time",
+   "area": "qa",
+   "is": "Fly in the Unity editor the Stoat work merged by 2026-12-19, which nobody has checked by hand yet.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On bleeding-edge, never ticked in the editor: the chase camera (#2871, #2882), the lens-lite hole (#2911), the soliton accretion disk (#2972), the bite along the reticle (#2965), the Mass rebalance (#2966) and the lens depth fix (#3065). Slingshot at I4 as the Stoat: 1) The look: a black disc with a thin ring and the prisms behind bent round it; no square, magenta or lens edge; never a black frame flying through; no seam where two lenses overlap. 2) The disk: swallowed prisms circle the hole one way and are gone two seconds after the last. 3) The bite: LT takes the fauna under the reticle, not the one ahead. 4) The stones: judge the new smaller size. 5) The camera: a full-tilt RT swing eases back and in with no snap. 6) Frame time at I4, look 0 against look 2 and the disk on against off; write both numbers in the checklist. Yash flew 7 Slingshot races on 2026-12-23 and Garrett won one at I4 on 2026-12-21; no checklist item is ticked. Steps: the Stoat sections of Docs/UNITY_VERIFICATION_CHECKLIST.md."
+   },
+   "src": [
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md (Stoat sections); Docs/BLACK_HOLE.md §5.5; PRs #2871 #2882 #2911 #2965 #2966 #2972 #3065; Yash, 2026-12-26"
+   ]
+  },
+  {
+   "id": "qa.stoat-hole-editmode-run",
+   "name": "Run the Stoat and black hole EditMode suites in Unity once",
+   "area": "qa",
+   "is": "One batchmode run of the Stoat and black hole edit-mode tests, which GitHub never runs.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Unity CI's unity job is skipped on every run (pull request, schedule and manual) because no Unity runner is set up, so these suites have only run outside Unity: BlackHoleLensLiteTests, BlackHoleSolitonDiskTests, StoatChaseCameraTests, StoatSlingTests, StoatLatchReticleAimTests and StoatLatchTests. Run them in batchmode on bleeding-edge on a machine with the editor (Claude Code on Yash's PC can do it unattended) and record any failure. Part of QA-EDITMODE-TESTS in Docs/QA/QA_BACKLOG.md."
+   },
+   "src": [
+    ".github/workflows/unity-ci.yml; Docs/QA/QA_BACKLOG.md QA-EDITMODE-TESTS; Yash, 2026-12-26"
+   ]
+  },
+  {
+   "id": "qa.idle-menu-speed",
+   "name": "Time the idle menu on bleeding-edge, then with a game's window open (two short captures)",
+   "area": "qa",
+   "is": "Two automatic captures of Menu_Main in the Unity editor, one with every window closed and one with Skim Race's configure window open.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "About 6 minutes, on Yash's PC. Code Optimization = Release, Third Eye closed, Game view focused. 1) Idle: play Menu_Main, close every window so only Home shows, and leave it alone until the badge says the S2-4min capture is done (about 4:30). Stop Play; the capture sends itself. Pass: CPU busy about 12 ms or less and fps near the 75 cap (baseline 11.6 ms, 74 fps), KitRectMask2D.Clip called once or twice a frame, TrailDiagnostics.Update under 0.1 ms or not listed (the check #2892 still owes). 2) Window: play again, open Arcade > Skim Race and leave its configure window up until the S2-1min capture is done (about 1:30). Stop Play. Record UGUI.Rendering.UpdateBatches and the KitRectMask2D.Clip calls. Why two: Yash's 2026-12-24 capture (41 fps, 22.1 ms CPU) was not an idle menu. It had the mode preview camera on and 18 masks awake, the same as beautifulb628's 31 fps capture that day; idle captures have 1 or 2 awake. The one menu capture since #3083 (beautifulb628, 2026-12-24 16:33, one mask awake) reads 57 fps under a 60 cap, 13.9 ms CPU. If step 2 still shows about 18 masks and 8 ms or more: the likely cause is that the Arcade window stays drawn behind the solid configure window, so its cards' masks stay awake (ScreenSwitcher only switches off its input). Likely fix, not started: let a window that a solid one covers sleep (ModalWindowManager, KitRectMask2D)."
+   },
+   "src": [
+    "bugledger/yskha capture_Menu_Main_S2-4min_20261224_151323; bugledger/bidipta capture_Menu_Main_S2_20261224_151156 and _163358; Docs/perf/baselines.json; PRs #2892, #3083; Yash, 2026-12-26"
+   ]
   }
  ],
  "genes": {

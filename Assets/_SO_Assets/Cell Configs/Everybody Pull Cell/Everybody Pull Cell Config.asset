@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Pull Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Pull
+  Description: They wanted to make a house out of leaves, and the leaves were too far apart. You or I would have gone home. And one of them got hold of that leaf, and could not reach the other one. So another one got hold of him, round the middle. And another one got hold of him. And they made a chain, of ants, across nothing, and got hold of the other leaf, and everybody pulled. And it came. And they are holding it, and nobody can let go to do the sewing. So somebody goes and gets the baby. And the baby has got silk, it was saving it up for a cocoon, it was going to be very smart. And they hold it by the middle and dab it, this side, that side, like a tube of glue. And nobody asks the baby. It is quite happy. It gets to come to work. Fly in at the open seam, round the light, up under the stitches, and out where the leaf stalks are. Breathe in as you pass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78089006f221cffa72ac6a35f02531da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b23a38b5de5c05be5b8a8a7555c547d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 15550200
+    RestlessExitVolume: 15547000
+    FrenzyEnterVolume: 15598600
+    FrenzyExitVolume: 15589000

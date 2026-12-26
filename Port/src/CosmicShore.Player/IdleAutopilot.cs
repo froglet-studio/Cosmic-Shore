@@ -38,6 +38,7 @@ namespace CosmicShore.Player
 
         public static void Tick(int frame, bool inputActive, bool scripted, bool controlPort)
         {
+            HoldPauses();
             if (_seconds < 0f)
             {
                 _seconds = Resolve(scripted, controlPort);
@@ -113,6 +114,25 @@ namespace CosmicShore.Player
                 var skim = CosmicShore.Gameplay.SkimRaceAIDeployment.TryInstall(v.gameObject, v, gameData);
                 if (skim) skim.FlyingForHuman = true;
             }
+        }
+
+        /// <summary>
+        /// Keeps the pilot's input paused for as long as the AI flies a hull handed over here. A hand-over before the
+        /// go (`do arcade autopilot` right after Ready, a hull still stationary through the countdown) is undone by
+        /// the game itself: Player.StartPlayer unpauses a human's input at the go. The input strategy (the pad's when
+        /// one is connected, else the keyboard's) then rewrote the resting sticks and triggers every frame before the
+        /// hull read them, and an Urchin, whose throttle is RT - LT and parks at rest, sat at its spawn all match.
+        /// Runs before the game's frame, so the strategy never gets a frame of its own in between.
+        /// </summary>
+        static void HoldPauses()
+        {
+            if (s_paused.Count == 0) return;
+            s_paused.RemoveWhere(v => v == null || v.VesselStatus == null);
+            foreach (var v in s_paused)
+                if (v.VesselStatus.AutoPilotEnabled &&
+                    v.VesselStatus.Player is CosmicShore.Gameplay.Player human && human.InputController != null &&
+                    human.InputStatus != null && !human.InputStatus.Paused)
+                    human.InputController.SetPause(true);
         }
 
         /// <summary>The hull goes back to its pilot, holding nothing the AI was holding.</summary>

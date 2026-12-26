@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wait Until He Turns the Light On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wait Until He Turns the Light On
+  Description: It is grey. He takes you in, and there it is, and it is a wall, and it is grey. There is a boy who says so. The man says that they dug here for a hundred and fifty years, and there is a pump that he would like to show you. He shows you the pump. The boy sits down on the floor. Then he says, now stand still, please, everybody, and he puts his torch out. It is as black as a boot. He has got another one in his other pocket. It is a poor sort of a torch, it is a dull thing, you can hardly see that it is on. He turns it on the wall. And the wall is green. It is green and red and orange, in big splashes, all over, it is up the sides and across the roof, and it is as bright as a shop. It had been doing nothing. He has done this four times a day for thirty years. He was not looking at the wall. He never does. He looks at the boy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e8b675f6023b3f34c8198b14e3ac12f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63ef7ce657f9942dd647aae452958a5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 103017200
+    RestlessExitVolume: 103014000
+    FrenzyEnterVolume: 103093600
+    FrenzyExitVolume: 103084000

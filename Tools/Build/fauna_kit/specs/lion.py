@@ -67,3 +67,6 @@ SPEC = {
     "possession": {"top_speed": 30.0, "mouth_reach": 34.0, "attack": "whip", "turn_rate": 5.0, "speed_ease": 1.2,
                    "feel": "Heavy and easy at a walk, then a short hard rush that it cannot hold for long."},
 }
+
+
+K.solid(SPEC, thin=K.THIN + ("Tassel",))          # drawn flat, then given its thickness

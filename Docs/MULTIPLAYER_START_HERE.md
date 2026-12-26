@@ -204,6 +204,7 @@ Run in this order. The checklist entry named in the last column holds the exact 
 | 6 | Offline: the seven cases | As listed | "Offline mode: the seven cases tested…" |
 | 7 | `net` / `net dump` in the F7 console on host and guest | Each names its role; the host's record holds the lifecycle marks | "Session record…" |
 | 8 | Request discipline: idle 5 min in the menu | No 429s; GETs within the entry's budget | "Party request discipline — review Phases 0–1" |
+| 9 | Ecology sync E8-E10 (2026-12-24): a late joiner and a jousted kaiju member; a guest's swarm kill; a colony grazing in a cell with no flora | As listed; E8 and E9 are open bugs, expected to fail until fixed (`Multiplayer/BUGS.md`) | `Multiplayer/ECOLOGY_SYNC_PLAN.md` §4 |
 
 ### 5.3 The live UGS test (when the owner says go)
 

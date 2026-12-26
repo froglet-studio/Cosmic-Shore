@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Found the Road With a Stick Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Found the Road With a Stick
+  Description: There is a road under there somewhere. Every April they walk about on the top with a long stick, pushing it down, until it hits something that is not snow, and then they put a flag in and dig. It takes them till June. When they have finished there is a corridor with no roof on it, and the walls are as high as five buses, and if you look closely they are in layers, like a cake. Every layer is one night when it snowed. That thick one was in January, and the thin dirty one is a day when the wind blew from the desert. The bus comes along the bottom with everybody's nose on the glass. They are allowed to get out and touch it. Somebody always writes their name, and by August it has gone down the drain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46d384c19aa4e8ebfe75b5bf2ab20984, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02e57ef77b77f833b0fa2502bfa55c5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 83810200
+    RestlessExitVolume: 83807000
+    FrenzyEnterVolume: 83856600
+    FrenzyExitVolume: 83847000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Is Coming and He Is Very Pleased Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Is Coming and He Is Very Pleased
+  Description: It came down the whole mountain and now it is quiet. You have got a hole to sit in, and that is lucky. You can see your own breath. You do not know which way is up, so you dribble, and it goes sideways, and that is how you find out that you are lying down. Then you wait. You think about a sandwich. There are forty people up there in a line with long thin poles, and they push them in, and take one step, and push them in, and nobody is talking. One goes past your ear. And then there is a noise like somebody digging up a flower bed in a great hurry, and a bit of blue falls in, and a nose. The core is the dog. He has found you. He is not interested in how you got here. He would just like to say that it is the best thing that has ever happened to anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82cb031031f26d6e72303958b6e3031a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 468cddab8e51a8898805ede412fbc2f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 323511200
+    RestlessExitVolume: 323508000
+    FrenzyEnterVolume: 323570600
+    FrenzyExitVolume: 323561000

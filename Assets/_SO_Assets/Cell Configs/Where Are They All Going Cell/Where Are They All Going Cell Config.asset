@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Where Are They All Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: Where Are They All Going
+  Description: You part the leaves, and there are mice. There are about a dozen mice, and they have all got their heads down a hole, and all you can see is the back half, brown on the top and white underneath, and a tail. A great long tail, straight up in the air. And you jump, and then you wait, and nobody moves. And they are flowers. It is called the mouse plant. It is not even trying to be a mouse. It is trying to be a mushroom, for a gnat. It has a sort of white sponge inside, and the gnat thinks, that is a nice mushroom, and goes in, and it is all part of the plan. And nobody has mentioned the mouse. It has been doing a perfect mouse, every spring, for about ten million years, and it thinks it is a mushroom. Well, I am not going to be the one. Fly in at the side, round the light, along the white part, and out underneath the tail. Quietly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dee10ef737962dd14d65c4a49388c9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46c1ea4a9b8e2ea3ce3d8834936478a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 74744200
+    RestlessExitVolume: 74741000
+    FrenzyEnterVolume: 74790600
+    FrenzyExitVolume: 74781000

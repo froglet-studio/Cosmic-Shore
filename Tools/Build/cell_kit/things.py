@@ -296,3 +296,53 @@ def roll(x, y, cols, start):
     g = math.tau / cols * x
     back, o = np.array([0, 0, -1.0]), np.array([math.cos(g), math.sin(g), 0.0])
     return back * math.cos(a) + o * math.sin(a), a, o * math.cos(a) - back * math.sin(a)
+
+
+def seen(x, y, radius=1040.0, door=1060.0, zoom=1.0):
+    """Where on the wall of a cave a place in the picture is, for somebody at the door (on +Z, looking at the core).
+
+    x goes right and y goes up in the picture, 1 being 45 degrees off the middle. The core hides everything nearer than 0.46, and there is wall out to
+    about 2.4, but the game's own camera takes in only 1.25 to each side and 0.7 up and down: put what matters there, or draw it large and give a zoom
+    under 1. Gives the place, how long 1 is there, what a step to the right and a step up are, and the way back to the eye. The two steps get shorter
+    than 1 towards the edge, and lean, so that a circle, a square or a straight line in the picture comes out true: lay a plate along W.unit(right * a +
+    up * b), and times the length of that when its length matters.
+    """
+    eye_, ray = np.array([0, 0, door]), np.array([-x * zoom, y * zoom, -1.0])
+    a, b, c = ray @ ray, eye_ @ ray, door * door - radius * radius
+    t = (-b + math.sqrt(max(0.0, b * b - a * c))) / a
+    look = -W.unit(ray)
+    right, up = (d - look * (look @ d) for d in (np.array([-1.0, 0, 0]), np.array([0, 1.0, 0])))
+    return eye_ + ray * t, t * zoom, right, up, look
+
+
+def picture(w, what, step=0.08, radius=1040.0, near=0.53, far=2.35, size=0.95, thick=0.03, brick=False, zoom=1.0):
+    """Fill the wall round the way in with small squares, so that it makes a picture. what(x, y) says what is there, with x, y as in seen().
+
+    It answers None for a hole, or (part, team), or (part, team, way) to turn the square, or (part, team, way, (wide, long)) in squares for another shape.
+    """
+    n = int(far / step / zoom) + 1
+    for j in range(-n, n + 1):
+        for i in range(-n, n + 1):
+            x, y = (i + (0.5 if brick and j % 2 else 0)) * step, j * step
+            if not near < math.hypot(x, y) * zoom < far:
+                continue
+            got = what(x, y)
+            if got is None:
+                continue
+            part, team, way, (wide, long) = (*got, 0.0, (1.0, 1.0))[:4] if len(got) == 2 else (*got, (1.0, 1.0))[:4]
+            p, one, right, up, look = seen(x, y, radius, zoom=zoom)
+            if p[2] > 0.80 * radius:
+                continue
+            o, q = right * math.cos(way) + up * math.sin(way), up * math.cos(way) - right * math.sin(way)
+            w.part = part
+            w.plate(p, look, W.unit(o), (step * size * wide * np.linalg.norm(np.cross(W.unit(o), q)) * one, thick * one, step * size * long * np.linalg.norm(o) * one), team)
+
+
+def near_line(x, y, points):
+    """How far a place in a picture is from a line through some points."""
+    best, p = 9.0, np.array([x, y])
+    for a, b in zip(points, points[1:]):
+        a, b = np.array(a, float), np.array(b, float)
+        t = min(1.0, max(0.0, (p - a) @ (b - a) / max(1e-9, (b - a) @ (b - a))))
+        best = min(best, float(np.linalg.norm(p - a - (b - a) * t)))
+    return best

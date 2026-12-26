@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the Birds Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the Birds
+  Description: People used to run. There was a scream, and then there was a cough, and then there was a sort of a tearing sound, and it came from everywhere, and nobody ever stayed to find out. It is only the birds. They are perfectly nice. They live in the dark because it is quiet, or it was before they moved in, and they find their way about by clicking. You can hear them doing it. Click, and that is a wall. Click click, that is Maureen. They go out at night for fruit, and they give it all to the baby. The core is the baby. It does not do anything but eat. It is nearly twice as heavy as its father, and it is too fat to fly, and he goes on bringing it things, and he looks a bit thinner every day, and he has never been so proud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cbc45be1cba9784a9dd1fe1ceb218d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8440bfb6503002b4ebcb363f1c3fab39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 215826200
+    RestlessExitVolume: 215823000
+    FrenzyEnterVolume: 215902600
+    FrenzyExitVolume: 215893000

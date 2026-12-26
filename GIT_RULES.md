@@ -175,11 +175,38 @@ Notes:
 ### 2.5 Commit Checklist (Before `git push`)
 
 - [ ] Commit message follows `type(scope): summary` format
+- [ ] A Claude session's commit names the person it worked with (2.6)
 - [ ] Only one logical change per commit
 - [ ] Project builds locally in Unity
 - [ ] No leftover debug logs like `Debug.Log("test")`
 - [ ] No commented-out blocks of old code (use git history if needed)
 - [ ] No big accidental asset changes (e.g. unrelated textures, prefabs)
+
+---
+
+### 2.6 Name the person behind a Claude commit
+
+A Claude session's commits are authored by Claude, and the merge commit shows whoever pressed Merge. So when one
+person merges another's pull request, the person who did the work is named nowhere (#3083: beautifulb628's work
+shows only Claude and Yash). A `Co-authored-by:` line on the commits keeps their name on the work, whoever merges.
+
+**Every commit a Claude session makes** ends with a line for the person it is working with, above Claude's own:
+
+```text
+Co-authored-by: <login> <<id>+<login>@users.noreply.github.com>
+Co-Authored-By: Claude ...
+```
+
+- This prints the line's value for the GitHub account the session is connected as:
+  `gh api user --jq '"\(.login) <\(.id)+\(.login)@users.noreply.github.com>"'`
+- Use the GitHub noreply address, never a personal one: this repository is public.
+- The line names the **person**, so check that the account is theirs. If the session runs on a shared or somebody
+  else's account, ask for their GitHub login. If you still do not know, leave the line out; never guess.
+- It credits people for work they drove. It never goes on a commit they had no part in.
+
+**Merging someone else's pull request:** end the merge message with the same line for the person whose work it is,
+so the merge commit names them too. With GitHub's Merge button, paste it into the message box under the title. Or
+approve the pull request and let its author press Merge.
 
 ---
 

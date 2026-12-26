@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All You Need Is a Ruler Cell Config
+  m_EditorClassIdentifier:
+  CellName: All You Need Is a Ruler
+  Description: He had a ruler, and he had a piece of string. That was all. He could not have told you how it worked, not in words. You draw some tiles, and there is nothing to it, they are only squares, and shapes with eight sides. Then you put your ruler on the middle of an edge, and tilt it, and draw until you meet another line. You do that to every edge there is. Then you rub out the tiles. That is the part that nobody tells you. When you have rubbed them out then there are stars, and the stars have got kites round them, and each of the lines goes on through the wall and out at the other side, over one and under the next, and nobody can find where he started. It took him a winter. His boy held the string. The core is what he hung in the middle, so that people would look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 298c998d1305bbe09d8697a67f7c3682, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2d3ae5b5480354cf28cb40e1bbe9de9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 60892200
+    RestlessExitVolume: 60889000
+    FrenzyEnterVolume: 60965600
+    FrenzyExitVolume: 60956000

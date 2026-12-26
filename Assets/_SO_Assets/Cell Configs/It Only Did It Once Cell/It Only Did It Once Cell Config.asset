@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Did It Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Did It Once
+  Description: It was twelve minutes past five in the morning. There was a farm here. There was a road that went straight past it, and a fence, and a row of trees that somebody's grandfather had put in with a piece of string. Then there was a noise. It took about as long as it takes to say so. When they came out with a lamp the road went along as far as the crack and stopped, and it carried on again over there. So did the fence. So did the trees. Nobody had moved them. The whole farm had gone past itself. The core was in the middle, and it has never lined up since. You can see in the walls that it was all one stripe once. The milk was on the other side. They still do not agree about which half it was that moved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 774b6293ee7bb16103ae2135932c2cb6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 786f4e7494ed620de53c02c9970184da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 220741200
+    RestlessExitVolume: 220738000
+    FrenzyEnterVolume: 220800600
+    FrenzyExitVolume: 220791000

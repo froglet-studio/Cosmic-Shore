@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looked Smaller Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looked Smaller Outside
+  Description: It was in a field with the others, and it looked all right. It looked, if anything, a bit small. And he put his hand up in the air and he said, that is about the ceiling. And we got it home on the roof, and we got it through the door, backwards, because you go backwards, and it opened. That is the only way I can put it. It opened, and we lost the settee. And the top went up as far as it could go, and then it went along. And mum looked at it. And she did not say anything about measuring. And he is underneath, and he has been underneath for forty minutes, with the screw. And he says, is it straight now? And we say, left a bit. And the cat has gone up it. And somebody turned the lights on. And everybody stopped. Fly in through the branches, round the light, past the cat, and up to the top and along. Is it straight now? Yes. It is lovely. Come and see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c29bd2f0a15674dff462320109b8e6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e6b30c903f097a5c8a8d9ced4f41135, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 15683200
+    RestlessExitVolume: 15680000
+    FrenzyEnterVolume: 15730600
+    FrenzyExitVolume: 15721000
