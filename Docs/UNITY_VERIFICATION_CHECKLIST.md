@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Take the Second Exit**: Follow the traffic from one roundabout to the next, then drop through one of the gaps and see the town from underneath the roads.
+2. **They Are Only Resting**: Go under a wing and along a row at the height of the windows, then up beside the one that is landing.
+3. **They Change the Rope When It Breaks**: Climb round a pillar with the net, go over the roofs, and follow the bread along the string to the next one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose". Never run in Unity. Toy Box, Cell Selector.

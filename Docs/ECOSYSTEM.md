@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks** (2026-12-25), three cells:
+
+- **Take the Second Exit**: A ball of roads in the air round a town. It has twelve roundabouts, every one has five roads, and every road goes to another roundabout.
+- **They Are Only Resting**: A desert yard full of old aeroplanes, all parked the same way, with silver paper over their windows. One has lost its nose and one has lost a wing, and two more are just coming in.
+- **They Change the Rope When It Breaks**: Thirteen pillars of rock with a small monastery on the top of each one, and somebody half way up beside every pillar in a net.
+
 **Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose** (2026-12-25), three cells:
 
 - **Mind the Blue**: A dyers' yard with more than a hundred round vats of colour set side by side, men treading in them, and long wet cloths hung over tall frames so that they come down on both sides.
