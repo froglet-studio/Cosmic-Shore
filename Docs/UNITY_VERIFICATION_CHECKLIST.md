@@ -36371,6 +36371,49 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Thirty-three forests, Everybody Pull to He Did Not Want Those Bits (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{weaverants,treebike,leafminer,leafcutterbee,beanjar,broadbean,initials,daisychain,stickytape,pressedflower,likebutter,fatball,
+rubbertree,familytree,persimmons,pincushion,witchesbroom,campfire,woodpile,stuckup,treejumper,
+leafpile,bughotel,stickrace,charcoal,grasswhistle,clootie,mushroombasket,hollowoak,drivethrough,birdhide,firetower,owlpellet}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the thirty-three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Everybody Pull: in at the gap that is not sewn yet, round the core, and out past the ants on top.
+- [ ] He Was Only Going to Be a Minute: in at the hollow under the crossbar, round the core, and out past the front wheel.
+- [ ] He Has Never Been Outside: in along the tunnel, round the core, and out by the edge of the leaf.
+- [ ] Somebody Has Been at the Roses: in past the rolled leaves, round the core, and out by the round holes.
+- [ ] It Is on the Windowsill: in over the rim, down past the bean, round the core, and out by the glass.
+- [ ] It Has Got a Fur Coat In: in along the seam, round the core past the beans, and out by the tail.
+- [ ] They Are Both Grandparents Now: in through the heart, round the core, and out past the roots.
+- [ ] She Has Made You One: in under the hoop, round the core, up through the middle, and in and out of the stalks.
+- [ ] It Does Not Count If You Stick One On: in between two of the real leaves, round the core, and out past the join.
+- [ ] Page Two Hundred and Six: in between the pages, round the core, along the lines, and out over the top.
+- [ ] Do You Like Butter: in over the edge of a petal, round the core, up the shine, and round the chin.
+- [ ] That Is for the Birds: in where they have pecked it, round the core, out between the tits, and up past the squirrel.
+- [ ] It Only Wants a Cupful: in through the cut, round the core, and down along it to the cup.
+- [ ] They Are Not All Mine: in between the boughs, round the core in the fork, out along one and in along another.
+- [ ] You Have to Rub Them: in between the strings, round the core, along the row, and out under the pole.
+- [ ] The Rose Thinks It Was Her Idea: in through the moss, round the core, past the rooms, and out along the briar.
+- [ ] She Has Parked It: in at the bottom of the twigs, round the core, up past the hat, and out past the cat.
+- [ ] It Is Following Me: in between the logs, round the core, up with the sparks, and back down along a stick.
+- [ ] It Warms You Three Times: in where the door is, round the core, up the middle, and out under the bark.
+- [ ] That Was to Get the Other One Down: in through the branches, round the core, past the chair, and out by the boy.
+- [ ] She Thought It Looked Cold: in at the hole, round the core, up inside, and out of the neck.
+- [ ] Three Two One: in where somebody else has, round the core, up between the boots, and down with the falling leaves.
+- [ ] The Best Room Has Been Taken: in at the front, round the core, up behind the cones, and out under the eaves.
+- [ ] Mine Is the One With the Bend in It: in under the arch, round the core, out with the current, and up over the rail.
+- [ ] It Has Only Got One Leg: in where the turf has gone, round the core, up the chimney, and down past the ladder.
+- [ ] No, Tighter Than That: in between the fingers, round the core, and up past the thumbs.
+- [ ] You Tie It On and You Go Home: in under the arms, round the core, up through the cloths, and out over the spring.
+- [ ] She Is Not for Eating: in under the handle, round the core, out through the weave, and round the red one.
+- [ ] It Has Had a Door Put On: in at the door, round the core, up where the roof was, and out by the chimney.
+- [ ] Fold Your Mirrors In: in over the bonnet, round the core, through the dark and out the other side.
+- [ ] You Should Have Been Here Yesterday: in along the slot, round the core, over the mud, and up onto the roof.
+- [ ] Nothing to Report: in between the legs, round the core, up with the stairs, and once round the walkway.
+- [ ] He Did Not Want Those Bits: in through the fur, round the core, between the ribs, and out by the skull.
+
 ## 🔴 Eighteen forests, The Rent Is Very Reasonable to It Was in a Ditch (2026-12-26, `claude/forest-cells-98`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{antplant,monkeypot,storksbill,bowiea,pelicanflower,creepingdevil,sandboxpod,trufflepig,yuccamoth,shampooginger,vegetablesheep,mouseplant,dandelion,bucketorchid,jackfruit,agave,shrewpitcher,angelorchid}.py`.

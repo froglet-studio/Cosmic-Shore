@@ -538,6 +538,10 @@ branches at once on `bleeding-edge` instead of checking out each one. Skip this 
    -f commit_message="$(python3 Tools/Build/try_it.py merge-message --title "<PR title>" --body-file <body>)"`.)
    Auto-merge (step 4) takes the same message where the tool has a commit body field.
 
+   **Merging another person's PR:** the merge commit shows only whoever merges, so add a blank line and their
+   `Co-authored-by:` line to the end of that message (`GIT_RULES.md` 2.6). The PR's author has the login and id:
+   `gh api repos/froglet-studio/Cosmic-Shore/pulls/<N> --jq '.user | "\(.login) <\(.id)+\(.login)@users.noreply.github.com>"'`.
+
    The team's readers rely on GitHub's `Merge pull request #N from froglet-studio/<branch>` commits: `who_works_where.py`,
    and `swimlanes.py` read who landed what and which lane opened from them, and a squash merge leaves no such commit,
    so the landed lists miss it.
