@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Drop Your Keys**: Dive into the hole beside the rope, go round the bottom past the big bunch of keys, and climb back out along the wall between the stone teeth.
+2. **It Is All Tomatoes**: Go in at the end of a tunnel, along between the tomatoes, out where the doors are, and once round the little house.
+3. **The Small Ones Are at That End**: Start at the end with the small stones and follow the beach round until they are bigger than you are, between the boats and the wave.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing". Never run in Unity. Toy Box, Cell Selector.
