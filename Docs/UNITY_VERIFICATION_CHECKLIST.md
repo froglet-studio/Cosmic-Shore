@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 No, the Other Right, Nothing Has Come Over Yet, It Only Works If There Is a Bit of Wind (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "No, the Other Right, Nothing Has Come Over Yet, It Only Works If There Is a Bit of Wind". Never run in Unity. Toy Box, Cell Selector.
+
+1. **No, the Other Right**: Follow the orange lane between the cars, cross over with it under the signs, and see where it comes out on the other side
+2. **Nothing Has Come Over Yet**: Fly in through the open slice of the biggest dome, round the dish and out, then follow the tunnels from dome to dome and go out to the moon
+3. **It Only Works If There Is a Bit of Wind**: Go round with the oxen, then up through what is being thrown and follow it on the wind, all the way down to the neighbours' roofs
+4. Frame rate in each with the plants grown.
+
 ## 🔴 That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime". Never run in Unity. Toy Box, Cell Selector.

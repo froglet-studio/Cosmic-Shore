@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**No, the Other Right, Nothing Has Come Over Yet, It Only Works If There Is a Bit of Wind** (2026-12-25), three cells:
+
+- **No, the Other Right**: The morning a whole country changed over from one side of the road to the other. Two lanes of traffic, one orange and one cyan, run right round the world and cross over each other at the top, under two giant signs, with somebody on a box blowing a whistle. There are villages on both sides with people waving in their dressing gowns
+- **Nothing Has Come Over Yet**: Enormous round radar domes in the snow, with tunnels between them. The biggest has a slice out of it, with an orange dish inside and a table tennis table. A big orange moon is coming up, geese are flying over, and everybody is out of bed to look
+- **It Only Works If There Is a Bit of Wind**: A round stone floor on top of a hill, with two white oxen pulling a board round over the corn and people throwing it up in the air with forks. The straw blows away over the wall, down past the terraces and the sheaves, and lands on the village on the other side
+
 **That Is a Hundred and Ninety Before Lunch, It Is Always Dark Just Ahead of Him, Do Not Stop for Petrol in the Daytime** (2026-12-25), three cells:
 
 - **That Is a Hundred and Ninety Before Lunch**: A long tin shed that goes all the way round the world, with thirty-four people bent over in a row, each taking the coat off a sheep. Orange fleeces fly through the air and land on tables. One side of the world is full of sheep with their coats on, and the other side is full of sheep without
