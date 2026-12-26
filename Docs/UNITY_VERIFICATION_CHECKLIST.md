@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Been Lived in Twice, The Small One Is a Melon and You Made It Jump (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Lived in Twice**: fly in at the mouth of the shell and once round the core. Is there room between the core and the roof?
+2. **The Small One Is a Melon**: pass the calf's face, go along its stripes, then up between the mother's legs. Do you see that they belong together?
+3. **You Made It Jump**: follow the worm round to its mouth, then the tree over the core. Can you see out between the branches?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Somebody Has Hold of the Other End, The Sand Moved and The Feet Are the Right Size (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

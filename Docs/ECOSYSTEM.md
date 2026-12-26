@@ -15550,6 +15550,14 @@ And three that come down to who is holding on to the ground:
 
 They ask for a long creature that holds on to its own front door, for a hunter that lives in a hole in the floor, and for a creature on snowshoes it grew itself.
 
+And three that wrap something round the core and keep it there:
+
+- **It Has Been Lived in Twice**: the empty shell of a glyptodon, every tile a flower, with the core lit inside it like a hearth.
+- **The Small One Is a Melon**: a tapir standing over the core, with her striped calf in front.
+- **You Made It Jump**: a ribbon worm that has thrown its branching tree round the whole core.
+
+They ask for a shell somebody else can move into, for a young one that looks nothing like its mother, and for a creature that throws a tree out of its face.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
