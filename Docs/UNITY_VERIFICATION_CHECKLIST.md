@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Will Use Them, Somebody Has Been Twisting It and All of Them Have One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Will Use Them**: come in between the two anemones, past the core and over the crab. Do they read as anemones, held in claws?
+2. **Somebody Has Been Twisting It**: go up round one horn to the point, across, and down round the other. Can you follow the twist?
+3. **All of Them Have One**: come up between the two halves of the moustache, past the core and over the nose. Can you find the face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Sorry About Your Window, It Was Bigger Than the Door and It Is Being a Snake at the Moment (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15598,6 +15598,14 @@ And three that hold something up on either side of the core:
 
 They ask for a creature with a fan on each side of its face, for a jointed creature big enough to be frightened of, and for one that decides what to pretend to be when it sees who is asking.
 
+And three that carry something splendid on either side of the core:
+
+- **It Will Use Them**: a boxer crab with a live sea anemone in each claw, and the core behind its guard.
+- **Somebody Has Been Twisting It**: a markhor on a ledge, with the core between its two corkscrew horns.
+- **All of Them Have One**: an emperor tamarin looking down over its moustache, which goes down both sides of the core.
+
+They ask for a creature that arms itself with other creatures and looks after them, for a goat whose horns nobody could possibly explain, and for a very small creature with something very large on its face.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
