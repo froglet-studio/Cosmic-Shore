@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door** (2026-12-25), three cells:
+
+- **There Is Not Much Behind It**: Five palace fronts, two floors of columns with the roof broken in the middle on purpose, cut into one striped cliff that goes all the way round. Each has a door as high as a cathedral's and one small empty room behind it.
+- **It Goes Over Its Own Tail**: A railway that climbs a mountain in loops, each one coming back over the top of itself. The train is so long that the engine is on the bridge while the last carriage is still underneath, and the driver and the guard are waving.
+- **Do Not Slam the Door**: A village at the bottom of a round valley after nine days of snow. The whole side of the valley is one sheet of it in courses, with fences holding it, a crack that was not there yesterday, and a great curl hanging over the top with nothing under it.
+
 **It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey** (2026-12-25), three cells:
 
 - **It Is Stuck**: A canal through sand that goes right round the world, with a very long ship wedged across it from bank to bank, one small digger at its nose, and a queue of ships behind.

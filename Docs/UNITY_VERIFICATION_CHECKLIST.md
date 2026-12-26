@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Not Much Behind It**: Come along the foot of the cliff behind the seven camels, turn in through a door, and look how soon it stops.
+2. **It Goes Over Its Own Tail**: Follow the line up and go through a loop underneath the train, or down the far side past the pig.
+3. **Do Not Slam the Door**: Go in under the curl and all the way round, or down among the roofs, where somebody is holding the clapper of the church bell.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey". Never run in Unity. Toy Box, Cell Selector.
