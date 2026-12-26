@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident** (2026-12-25), three cells:
+
+- **It Took a Thousand Years to Get to the Beach**: A black beach with clear lumps of ice lying on it, one like a swan, one like a chair and one with a hole. Behind it are a road bridge, a lagoon and the glacier that they fell off.
+- **He Hit the Tree**: The only tree in a desert, with its roots going right round the world and down to the water, and a lorry that is about to drive into it.
+- **Three Hundred and Fifty Ships Have Found It by Accident**: A thin island of sand in the middle of the sea, with wild horses galloping along the top of it and wrecks all the way round.
+
 **It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog** (2026-12-25), three cells:
 
 - **It Is Not Supposed to Have Fish in It**: White dunes with a lake in every dip of them, left by the rain. There are hammocks on poles in the water, fish, a turtle and a line of people walking up the edge.

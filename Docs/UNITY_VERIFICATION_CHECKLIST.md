@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Took a Thousand Years to Get to the Beach**: Go in between them, through the one with the hole in it, and out under the bridge to the ice.
+2. **He Hit the Tree**: Come up the road behind the headlights, go round the tree, and follow a root down to the bottom.
+3. **Three Hundred and Fifty Ships Have Found It by Accident**: Gallop along the top with the horses, go in through the side of a ship, and come out over the surf.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog". Never run in Unity. Toy Box, Cell Selector.
