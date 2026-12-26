@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Walk on It if You Run Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Walk on It if You Run
+  Description: It is only cornflour and water, and there is a whole paddling pool of it. If you put your hand in gently then it goes in, and it is wet, and it drips. Now hit it. It is as hard as the road. It is full of tiny grains with a bit of water between them, and if you go slowly they have got time to get out of each other's way, and if you go fast they all jam. So she is running across. Every time that she puts a foot down there is a floor there, just for that foot, and as soon as she has gone it is soup again. She is nearly over. Her brother was doing very well too. He got to the middle, and somebody shouted his name, and he stopped to see who it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba530e72b0fd8fee9a3013bb247f76c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69700a138929505622be6debeab6bc7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 20843200
+    RestlessExitVolume: 20840000
+    FrenzyEnterVolume: 20889600
+    FrenzyExitVolume: 20880000

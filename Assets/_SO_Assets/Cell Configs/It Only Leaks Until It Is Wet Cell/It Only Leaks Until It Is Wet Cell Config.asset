@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Leaks Until It Is Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Leaks Until It Is Wet
+  Description: It is not nails. People always say, where do the nails go. There is nothing holding it up at all, except that every one of them is leaning on the one next door, and wants to go home. So you stand the first one up, and somebody has to hold it. That is what the boy is for. And you go round. And they are very green, you can see that they are. They are still in leaf. One of them has got a nest on. And then you light a small fire in the middle and walk round it with a hammer, all afternoon, going tock, tock, tock, and it sulks, and it creaks, and then all at once it is a barrel. It will leak. It leaks until it is wet, and after that you could post it to Australia. Fly in at the front where the gap is, round the light, up and out with the leaves, and round under the big hoop before it drops. Hold that one. Do not let go of that one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc60a69b1c9679f4c155274d70b79a17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8541df89ccbc827db687810e34bfdc8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 26615200
+    RestlessExitVolume: 26612000
+    FrenzyEnterVolume: 26662600
+    FrenzyExitVolume: 26653000

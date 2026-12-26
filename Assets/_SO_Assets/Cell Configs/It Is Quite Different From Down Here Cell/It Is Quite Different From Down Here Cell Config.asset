@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Quite Different From Down Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Quite Different From Down Here
+  Description: He has stood the other way up for three hundred and six years. And he thought, well. It was a Tuesday. There was nobody about. And you put your hands down, like that, and you do not think about it, and you kick. And there he was. There is a lot of sky down there, he had not realised. The worms are on the ceiling. There is a lady with a dog going along by her feet. He can feel the air between his toes, and he has never had that, not once, he did not know that he had been missing it. All of his acorns have come out. There was some string, and there was a penknife that he had said he had not got. He is going to stay like it until somebody makes him stop. Fly up between his arms, and past his face, it is the right way up if you roll over, then in at his tummy and round the light, and out by the boots. Do not tickle him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d0e653dc0ced6f941088d46cc3a15e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f7538e0660a5496b2b8ea9f8484a413, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 18796200
+    RestlessExitVolume: 18793000
+    FrenzyEnterVolume: 18842600
+    FrenzyExitVolume: 18833000

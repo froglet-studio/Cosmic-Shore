@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Grain on the First Square Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Grain on the First Square
+  Description: He had invented chess, and the king was so pleased that he said he could have whatever he liked. He said that he would like some rice. One grain on the first square of the board, please, and two on the next, and four on the one after that, and go on doubling it until you come to the end. The king was quite hurt. It did not seem very much. They brought it in a cup. At the end of the first row it was a spoonful, and they had to send out for a bag before they got to the middle, and somebody went to fetch the treasurer. By the last square it is a heap as big as a mountain, and there is not that much rice, and there never has been. They say that the king laughed. They also say that he had the man's head off. It depends who is telling you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de1fa8c7f2e8d45a17cde572191e87c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24edda3036531a304effaba28f2b2a6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 15466200
+    RestlessExitVolume: 15463000
+    FrenzyEnterVolume: 15512600
+    FrenzyExitVolume: 15503000

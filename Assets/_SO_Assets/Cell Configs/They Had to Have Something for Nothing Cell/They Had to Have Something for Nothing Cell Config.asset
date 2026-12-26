@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Have Something for Nothing Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Have Something for Nothing
+  Description: You can count your sheep. There is one, and there is two, and there is a lot. And if you have got none then you do not need to say how many, you just go home. So nobody had a word for it for thousands of years. But then you write down a big number, and there are three hundreds and there are no tens and there are five ones, and you leave a gap. And somebody copies it out and does not leave such a big gap. And you have got thirty-five sheep, and there is a row. So a man put a dot. It was on a bit of bark, to do with camels. It was only to say, mind the gap. And then somebody in India looked at the dot, and he said, what if it is a number too, like the others. You can add it on, he said, and nothing happens. You can take a thing away from itself and there it is. He wrote down what it did. Then he tried to share something out among nobody at all, and he got that one wrong. In one town they made it against the law. It is the hole in the middle. All of the rest of them are standing round it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc2c502927fb216c1b00e94e62d145ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98f2d542885b08b47037a781550020cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 22682200
+    RestlessExitVolume: 22679000
+    FrenzyEnterVolume: 22728600
+    FrenzyExitVolume: 22719000

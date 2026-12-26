@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Go When He Has Got This Bit Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Go When He Has Got This Bit Right
+  Description: There are weights on arms, and when an arm comes over the top it flops out, and it is farther from the middle, so it is heavier. So that side goes down. That brings the next one over. So it will go for ever, and you could have it grind the corn. You can see that it would. He has been in the shed since he was twenty-six. It goes round very nicely if you push it, and then it goes a bit slower, and it thinks about it, and it stops. It only wants a drop of oil. It is that there are fewer on the side where they stick out, and more on the side where they don't, and it comes to the same thing, and it always will. People have been making it for nine hundred years. There is an office in London that will not even open the letter. He has got a new idea about magnets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f1a8bf6ecf1da9e3008d136bee3c432c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e31e5392b34bf56901ea40f4298ddc26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 18726200
+    RestlessExitVolume: 18723000
+    FrenzyEnterVolume: 18773600
+    FrenzyExitVolume: 18764000
