@@ -2259,6 +2259,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 115. **Cestum, Lampris**: ride each in all four elements. Does a wave run from the middle of the Venus's girdle to both ends, and do its prisms stay on the ribbon as it bends? It is about 215 units from end to end: does it turn without cutting through itself? Does the opah fly on its side fins with a stiff body?
 116. **Tomopteris**: ride each in all four elements. Does the stroke run along its paddles from the tail to the head, do the paddles above and below pass each other cleanly, and do the long whiskers trail wide of them?
 117. **Yi**: ride each in all four elements. Do both skin wings beat without tearing away from the wrist rod or the legs, and do the four ribbons with their paddle tips stay clear of the sting?
+118. **Babirusa, Spinosaurus**: ride each in all four elements. Do the babirusa's tusks stay clear of its brow through a whole trot? Does Spinosaurus's tail paddle stay whole as it sculls, with the sail standing still above it?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

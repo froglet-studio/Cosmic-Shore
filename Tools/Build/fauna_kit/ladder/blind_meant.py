@@ -193,6 +193,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "lampris": ("an opah", ["opah", "lampris", "moonfish"], ["sunfish", "fish", "pomfret", "angelfish", "triggerfish"]),
  "tomopteris": ("a Tomopteris", ["tomopteris", "gossamer worm", "gossamer"], ["polychaete", "bristle worm", "ragworm", "centipede", "remipede", "worm"]),
  "yi": ("Yi qi, the bat-winged dinosaur", ["yi", "yi qi", "scansoriopterygid", "ambopteryx", "bat-winged dinosaur", "epidexipteryx"], ["feathered dinosaur", "microraptor", "archaeopteryx", "pterosaur"]),
+ "babirusa": ("a babirusa", ["babirusa", "babyrousa", "deer-pig", "deer pig"], ["boar", "pig", "warthog", "hog"]),
+ "spinosaurus": ("Spinosaurus", ["spinosaurus", "spinosaurid", "ichthyovenator"], ["dimetrodon", "sail-backed", "suchomimus"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
