@@ -2703,6 +2703,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ec3d6ba5fa91be8230f856bb898af841, type: 2}
     - {fileID: 11400000, guid: 7b12d99a83351dffb85d300d4fc92e6d, type: 2}
     - {fileID: 11400000, guid: dc0dda55a9db9cbcbf86d69cba1d09ed, type: 2}
+  - Name: Hapalochlaena
+    ElementConfigs:
+    - {fileID: 11400000, guid: 489bd08d0b704d99837b97bd7ad63e8c, type: 2}
+    - {fileID: 11400000, guid: ff63f0b741c46cff2657a64fb502f35e, type: 2}
+    - {fileID: 11400000, guid: cd6953a89b93541de1f4edae20442935, type: 2}
+    - {fileID: 11400000, guid: 5fd4975d23c3d0f0f2a6c755f64b2493, type: 2}
+  - Name: Amphiprion
+    ElementConfigs:
+    - {fileID: 11400000, guid: 304c010282694a8b1bb077e1610dfa91, type: 2}
+    - {fileID: 11400000, guid: ff802be94e3844cd60aa6173bfae60a8, type: 2}
+    - {fileID: 11400000, guid: ef8036e5a326e61defef80e3216c015d, type: 2}
+    - {fileID: 11400000, guid: e9ad977d0c68bd8590f081bdcd437bfd, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4693,6 +4705,10 @@ MonoBehaviour:
     Description: "a Siamese fighting fish: a small body, a flared collar and three enormous veils of fin"
   - Species: Thunnus
     Description: "a yellowfin tuna: a deep smooth body, long sickle fins, a row of small flags and a crescent tail"
+  - Species: Hapalochlaena
+    Description: "a blue-ringed octopus: a small round body and eight short curled arms, with rings on all of it"
+  - Species: Amphiprion
+    Description: "a clownfish: a stout body crossed by three broad bars, with round fins that wobble it along"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
