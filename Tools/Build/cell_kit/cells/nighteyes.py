@@ -14,7 +14,7 @@ from land import first
 
 KEY = "nighteyes"
 SEED = 4073
-NAME = "There Is Nobody Here"
+NAME = "Those Are Two Holes in a Tree"
 DESCRIPTION = "There is nobody here. It is only a wood. It is only the wood that was here this afternoon, with the lights off. And that is a tree, and that is a tree, and those are two holes in a tree. And they went out. And they came on again. And that is not anybody. And if you say hello, very politely, there is a little bit of shuffling, and then there is nobody here. There are some great big ones over there, low down, that have not blinked since you came in. And there are some tiny ones, a whole row of them, like buttons, all along that branch, and one pair on the end that is late. And they are not cross. They would just like to know what you are doing up. And if you are going to be long. And whether that is a sandwich. Fly in between the two big trees, round the light, along in front of everybody, and out over the top. Do not run. It is only that they will all want to come."
 ORIGIN = {
     "maker": "the dark, and somebody who thought they heard something",
