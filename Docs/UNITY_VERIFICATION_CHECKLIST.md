@@ -4549,7 +4549,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: And Then There Was No Hill and 10 more small worlds (waiting to be listed)
+## 🔴 Cell kit: And Then There Was No Hill and 18 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
 
@@ -4564,6 +4564,14 @@ Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cell
 9. **You Were Supposed to Eat It Sooner**: Go in between two scales, then up to the bees. Does the brush look soft?
 10. **Bring the Sun Down**: Fly along the beam from the core to the eye. Are the two bends clear?
 11. **It Is Chips Again**: Go into the bag, up the corkscrew and down to the chips. Is the way up clear?
+12. **Somebody Said Boo**: Look it over from outside, then go in to where the fright is let go. Can you tell which part is doing it?
+13. **Hotter Than the Sun, Mind the Paint**: Fly right round the ring inside the magnets. Do you lose your way?
+14. **Ten Thousand Eyes and Nothing Yet**: Go in through the door and look round the wall. Do the bulbs feel as if they are watching?
+15. **It Has Not Touched the Pan**: Go underneath, between the drop and the pan. Is there room, and can you see that it is not touching?
+16. **It Undid Itself**: Follow the water right round, out of one colour and into the next, until you are back. Does it read as one line?
+17. **Give It a Push**: Look along the side for the daylight under a puck, then go round the track twice. Are you back the right way up?
+18. **Four Minutes Left**: Fly out along one spiral from a star to the edge. Do the ripples look as if they are moving?
+19. **One Word Wrong**: Go into the open clam and find the two cuts. Is it clear what is being cut?
 
 ## 🔴 Cell kit: Do Not Take Your Eye Off It and 19 more small worlds (waiting to be listed)
 
