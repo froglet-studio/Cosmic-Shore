@@ -15518,6 +15518,14 @@ And three that are spread out for everybody to see:
 
 They ask for a creature with a second face that it keeps for visitors, for one that takes the shape of what it lies on, and for a diver that gets wet and has to be hung up afterwards.
 
+And three with something remarkable on the front of their heads:
+
+- **He Is Only Moving It**: a Hercules beetle on a rotten bough, with the core picked up between its two horns.
+- **It Never Got Round to Teeth**: Dunkleosteus, a fish in a mask of bone plates, with the core half way through its jaws.
+- **It Only Knows One Note**: Parasaurolophus calling through the long pipe on its head, and the sound going away round the core in hoops.
+
+They ask for a creature that settles things by picking the other one up, for a hunter that sharpens its own jaw, and for one that carries an instrument about.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

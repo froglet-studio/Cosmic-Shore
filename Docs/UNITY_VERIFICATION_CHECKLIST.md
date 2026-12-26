@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Is Only Moving It, It Never Got Round to Teeth and It Only Knows One Note (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Is Only Moving It**: come in between the horns, over the shoulders and down the back. Does it read as a beetle holding the core?
+2. **It Never Got Round to Teeth**: fly in between the blades, round the core inside the mask, and out by the tail. Is there room inside?
+3. **It Only Knows One Note**: fly in through the hoops, round the core, up the neck and along the crest. Can you see the head from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 This Face Is for Visitors, Mind the Rug and Nobody Told Its Feathers (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
