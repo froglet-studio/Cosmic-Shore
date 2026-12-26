@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree** (2026-12-25), three cells:
+
+- **They Are All Going the Other Way**: Thirty pools winding up round the core like a stair, with a waterfall from each one to the next and big fish jumping up every one of them, all the way to a dam with a lake behind it.
+- **They Do Not Like to Be Hurried**: Six rafts of poles with hundreds of oysters hanging down from them on ropes over the floor of a bay, and a man on a box on every raft.
+- **It Is Only an Island If It Has a Tree**: Thirty small round islands, each with a house and a tree, joined by little arched bridges, and one with a whole castle on it that somebody began for his wife. Sailing boats go between them.
+
 **Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On** (2026-12-25), three cells:
 
 - **Nobody Has Told Them It Is Over**: Iron forts standing in the sea on long legs, seven to a set, with thin bridges between them. There are cormorants on some of the roofs, and tomatoes on two.

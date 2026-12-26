@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are All Going the Other Way**: Follow the fish up the stair from pool to pool, then go up the face of the dam and out over the lake.
+2. **They Do Not Like to Be Hurried**: Fly under a raft and along between the ropes, then up through the poles and past the man.
+3. **It Is Only an Island If It Has a Tree**: Go under one bridge and over the next, once round the castle, then low across the water between the boats.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On". Never run in Unity. Toy Box, Cell Selector.
