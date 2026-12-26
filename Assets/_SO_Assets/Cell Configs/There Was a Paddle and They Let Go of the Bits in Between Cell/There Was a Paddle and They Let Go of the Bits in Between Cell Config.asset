@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Paddle and They Let Go of the Bits in Between Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Paddle and They Let Go of the Bits in Between
+  Description: You did not grow fingers. You had a paddle, and then somebody drew four lines on it, and everybody who was standing on a line was asked if they would mind. They did not burst or make a mess. They packed. They folded up their own rope and cut it into lengths, and put it all in small bags, and left the bags out for the ones next door, and there were your fingers. A duck asks them not to. It happened to the end of your tail as well, on about a Thursday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85f784e1c15d17d571d63908a5fa8dd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f0bb02727c5fd086a8050f3b7362e0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 16565200
+    RestlessExitVolume: 16562000
+    FrenzyEnterVolume: 16611600
+    FrenzyExitVolume: 16602000
