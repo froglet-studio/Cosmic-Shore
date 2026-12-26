@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Was Allowed to Say Anything**: Go up through the middle of the big wooden frame with the needle beside you, to where the ropes are smoking. Then slide down a rope to the horses, and look for the one with his hands round his mouth.
+2. **You Have to Do That Forty Times**: Join the end of the line at the tents and follow it up the steps, all the way to the scales at the top. Then turn round and come down the slide.
+3. **They Have Been Walking Since Breakfast**: Fly in at the big door and down the middle of the church, under the ribs, past the coloured windows. Then come back up the outside of the tower and go through the wheel with them.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath". Never run in Unity. Toy Box, Cell Selector.

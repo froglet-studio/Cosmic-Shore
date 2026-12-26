@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast** (2026-12-25), three cells:
+
+- **Nobody Was Allowed to Say Anything**: A stone needle being stood on its end in the middle of Rome in 1586, by nine hundred men and a hundred and forty horses. Anybody who made a noise was going to be in terrible trouble. Then the ropes began to smoke, and one sailor shouted to put water on them, and he was right.
+- **You Have to Do That Forty Times**: A line of people going up a mountain of snow in 1898, one behind another, to look for gold. Nobody was let over the top without a ton of food, so all of them had to carry it up in bits, one sack at a time. The way down for the next sack is by shovel.
+- **They Have Been Walking Since Breakfast**: A cathedral that has not got a top yet, with a crane on it which is worked by two men walking round and round inside a wheel. They have not got anywhere. The stone has, and it does not look happy about it.
+
 **The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath** (2026-12-25), three cells:
 
 - **The Elephant Got Off Before the Station**: A railway that hangs upside down over a river, because there was nowhere left in the town to put it. In 1950 they gave a young elephant a ride on it to get in the newspapers. It did not like it, so it jumped out, landed in the river, and was quite all right.
