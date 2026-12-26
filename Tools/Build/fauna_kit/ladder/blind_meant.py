@@ -465,6 +465,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "cyclops": ("a Cyclops, the pond copepod", ["cyclops", "copepod"], ["crustacean", "daphnia", "nauplius"]),
  "euglena": ("a Euglena", ["euglena"], ["paramecium", "flagellate", "phacus"]),
  "nauplius": ("a nauplius larva", ["nauplius", "barnacle larva", "crustacean larva"], ["mite", "crab", "copepod", "horseshoe crab"]),
+ "zoea": ("a zoea, a crab larva", ["zoea", "crab larva", "megalopa"], ["shrimp", "daphnia", "larva", "nauplius"]),
+ "trochophore": ("a trochophore larva", ["trochophore"], ["larva", "veliger", "rotifer", "ciliate", "actinotroch"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

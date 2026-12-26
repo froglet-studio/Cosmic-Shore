@@ -4116,6 +4116,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c23ee683ed870cb28819b45649744b82, type: 2}
     - {fileID: 11400000, guid: 151b49753765c3708ed57f87224b1cea, type: 2}
     - {fileID: 11400000, guid: 7a8be6501f00ee5f25aeb6772f22fc92, type: 2}
+  - Name: Trochophore
+    ElementConfigs:
+    - {fileID: 11400000, guid: 37be5c3b1c35676cbeb8d1ae607f4ed9, type: 2}
+    - {fileID: 11400000, guid: 403cef2810173e2f5580e64c553f878d, type: 2}
+    - {fileID: 11400000, guid: 952071f1351c8dbac70e013a44d24dc8, type: 2}
+    - {fileID: 11400000, guid: 874de03c58c5b78f1ed3392c98bdb257, type: 2}
+  - Name: Zoea
+    ElementConfigs:
+    - {fileID: 11400000, guid: 67c9bc196be9b436caeab6a36503bc1b, type: 2}
+    - {fileID: 11400000, guid: 4c9d03fd66c598801cdd96fa88a64eb1, type: 2}
+    - {fileID: 11400000, guid: e6423e2f5b5067857fdde3e9611662b5, type: 2}
+    - {fileID: 11400000, guid: 769f384c11bd4186d104d52b6dc4f521, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -6576,6 +6588,10 @@ MonoBehaviour:
     Description: "two long pointed cells, tail to tail: solid green discs scattered through an open body, a larger nucleus, a red spot at the front and one long whip"
   - Species: Nauplius
     Description: "two barnacle larvae, tail to tail: a shield with a solid horn at each front corner, one solid eye in the middle and three pairs of rowing legs with hairs"
+  - Species: Trochophore
+    Description: "two spinning-top larvae, point to point: a solid belt round the widest part with hairs standing out at the sides, a tall tuft of hairs on the crown, a solid gut inside"
+  - Species: Zoea
+    Description: "two crab larvae side on, tail to tail: a round open helmet with one huge solid eye, a long solid spike curving up from the back and another down from the nose, a thin jointed tail and feathery rowing legs"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
