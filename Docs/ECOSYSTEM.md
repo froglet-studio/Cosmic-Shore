@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing** (2026-12-25), three cells:
+
+- **Set Your Watch by It**: A warm lake with mountains round it and a storm standing over the middle, throwing ten bolts of lightning at once. It gets here at seven every night and goes home at five in the morning. Everybody has brought a chair out on to the end of their house to watch.
+- **Do Not Get It in Your Eyes**: Towers of salt and stone like cauliflowers, standing in a lake that used to cover them. The shore goes up in steps, one for every year the water went down. There is a good jetty with a good boat tied to it, and they are both a long way up in the air.
+- **Nobody Was Playing**: A field of snow that the wind has rolled up like carpets, fourteen of them, with a hole down the middle of every one and a track behind it. A snowman was there the whole time and did not see anybody do it.
+
 **He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me** (2026-12-25), three cells:
 
 - **He Only Meant to Land for a Minute**: Nine mountains with straight sides and flat tops, like tables, each with plants on it that do not grow on any of the others. Waterfalls come off the edges and turn into nothing on the way down, and two of the tables have a cloth of cloud on. A small aeroplane is stuck in the ground on one of them.

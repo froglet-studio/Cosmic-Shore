@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Set Your Watch by It**: Weave between the bolts under the cloud, skim over the water past the houses on legs, and go up through the storm to the top.
+2. **Do Not Get It in Your Eyes**: Go between the towers at the level of the water, up the steps of the old shore, and under the jetty past the boat.
+3. **Nobody Was Playing**: Fly down the hole in the middle of the biggest roll and out at the other end, then follow its track back to where it started.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me". Never run in Unity. Toy Box, Cell Selector.
