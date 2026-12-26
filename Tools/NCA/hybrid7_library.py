@@ -83,12 +83,22 @@ def rel(r):
     return (sum(x["fid"] / _E0[x["a"]] for x in pu) / len(pu), sum(x["fid"] / _E0[x["a"]] for x in cu) / len(cu))
 
 
+FULL = 0.4     # a hybrid body at least 40% the size of its bigger parent counts as a whole creature
+
+
+def chimera(r):
+    """Share of mixes that stay mixed in a WHOLE body: mixed_time weighted by full size. A hybrid that keeps both
+    genomes by shrinking to a 50-cell blob scores 0 here (the hygiene arm's mixed share was mostly that)."""
+    hy = [h for h in r["runs"] if h["kind"] in ("blend", "splice")]
+    return sum(h["mixed_time"] * (FULL <= h["runaway"] <= 2.5) for h in hy) / max(len(hy), 1)
+
+
 def quality(r):
     """Higher is better: pure animals close to their targets after 900 steps (and after a cut), dust weighted
     heavily (a single stray speck per run costs as much as 2% of a whole animal's error)."""
     s = r["score"]
     a, c = rel(r)
-    return -(a + 0.5 * c) - 0.02 * (s["dust_pure"] + s["dust_hybrid"]) - 0.5 * s["dead"]
+    return -(a + 0.5 * c) - 0.02 * (s["dust_pure"] + s["dust_hybrid"]) - 0.5 * s["dead"] + 0.5 * chimera(r)
 
 
 def elites(rows):
@@ -119,6 +129,8 @@ def describe(h):
 
 
 def interest(h):
+    if not FULL <= h["runaway"]:
+        return -1.0                                     # a shrunken blob is not a creature to show
     return h["mixed_time"] + 0.25 * min(h["flips"], 4) + 2 * (h["third"] > 0.15) + 1.5 * (h["bodies"] >= 2) + 0.5 * (h["runaway"] > 2.5) - 0.002 * h["dust"]
 
 
@@ -179,7 +191,7 @@ def main():
                         "model": r["model"], "forms": r["forms"],
                         "note": f"Seven animals, one rule ({arm.get(r['run'], r['run'])}, step {r['step']}). Shape error {ra:.2f} "
                                 f"(0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). "
-                                f"Across 42 mixes: stays mixed {round(100 * s['mixed_time'])}% of the time, "
+                                f"Across 42 mixes: {round(100 * chimera(r))}% stay a whole two-animal body; mixed genomes {round(100 * s['mixed_time'])}% of the time, "
                                 f"{round(100 * s['third'])}% drift to a third animal's genome, {round(100 * s['multi_body'])}% become several bodies. "
                                 f"Stray cells per run: {s['dust_pure'] + s['dust_hybrid']:.1f}.",
                         "surprises": surprises(r)})

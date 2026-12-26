@@ -94,6 +94,8 @@ class Config7:
     speck_cells: int = 16
     hyg_per_step: int = 0
     hyg_size_w: float = 0.0
+    hyg_floor_w: float = 0.0       # hybrids shrinking below hyg_floor x the bigger parent cost this (a blob is no chimera)
+    hyg_floor: float = 0.4
     hyg_pool: int = 48
     forms_per_step: int = 4
     per_form: int = 2
@@ -236,7 +238,9 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                 xh[torch.from_numpy(new)] = xn; pa[new] = na; pb[new] = nb
                 hpa[hidx[new]] = na; hpb[hidx[new]] = nb
             x0 = torch.cat([x0, xh])
-            cap = torch.from_numpy(np.maximum(cells_t[pa], cells_t[pb]) * 1.6)
+            big = torch.from_numpy(np.maximum(cells_t[pa], cells_t[pb]))
+            cap = big * 1.6
+            floor = big * cfg.hyg_floor
 
         checks = [n - (J - 1 - j) * Pd for j in range(J)]
         x, snaps = rollout_checkpointed(ca, x0, n, set(checks))
@@ -274,11 +278,11 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                 msk = speck_mask(s, cells=cfg.speck_cells)
                 sp = sp + ((s[..., 3].clamp(min=0) ** 2) * msk).flatten(1).mean(1).mean()
             sp = sp / 2
-        if H and cfg.hyg_size_w:
+        if H and (cfg.hyg_size_w or cfg.hyg_floor_w):
             alive = torch.sigmoid((x[B:, ..., 3] - 0.1) * 40).flatten(1).sum(1)
-            hz = (F.relu(alive - cap) / cap).mean()
+            hz = cfg.hyg_size_w * (F.relu(alive - cap) / cap).mean() + cfg.hyg_floor_w * (F.relu(floor - alive) / floor).mean()
         nS = len(snaps)
-        loss = shape_loss + cfg.genome_w * gl / nS * 0.01 + cfg.dust_w * dl / nS + cfg.speck_w * sp + cfg.hyg_size_w * hz * 0.01
+        loss = shape_loss + cfg.genome_w * gl / nS * 0.01 + cfg.dust_w * dl / nS + cfg.speck_w * sp + hz * 0.01
 
         L = float(loss.detach())
         recent = [v for v in log[-50:] if math.isfinite(v)]
