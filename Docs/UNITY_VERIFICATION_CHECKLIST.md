@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Size of Golf Balls**: Fly down with the hailstones, in and out of them, and look at the ones that show their rings.
+2. **Forward, Forward, Too Late**: Get between the banks at the top and run the whole river, round the boulders, to the bottom.
+3. **Somebody Only Had to Brush It Off**: Fly in between the blades to the middle of a rose, and out by another side.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning". Never run in Unity. Toy Box, Cell Selector.

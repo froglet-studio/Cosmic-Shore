@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Size of Golf Balls, Forward, Forward, Too Late, Somebody Only Had to Brush It Off** (2026-12-25), three cells:
+
+- **The Size of Golf Balls**: Huge hailstones are coming down all round the core, and some have been cut in half to show the rings of ice inside, one for every trip up through the storm. Somebody is walking home with a saucepan on their head, and the car had only been washed this morning.
+- **Forward, Forward, Too Late**: A white-water river winds down four times round the core with its banks turned in, so you can see the whole way from the middle. There are three rafts. One is doing well, one has gone in backwards, and one is empty with its crew swimming after it.
+- **Somebody Only Had to Brush It Off**: Seven great roses made of stone blades have been dug out of the sand, each in its own pit. Every petal has pale rings, one for each time it rained. An old lady with a brush has nearly finished a petal.
+
 **Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning** (2026-12-25), three cells:
 
 - **Somebody Has Stopped in the Middle**: Six towers stand round the core with long wires between them, and people come down the wires very fast, one of them the wrong way up. On the longest wire somebody has stopped right in the middle, and the next one has already been let go.
