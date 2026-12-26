@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me** (2026-12-25), three cells:
+
+- **He Only Meant to Land for a Minute**: Nine mountains with straight sides and flat tops, like tables, each with plants on it that do not grow on any of the others. Waterfalls come off the edges and turn into nothing on the way down, and two of the tables have a cloth of cloud on. A small aeroplane is stuck in the ground on one of them.
+- **Stand Back a Bit Further Than That**: The whole front of a glacier, leaning out over the sea, with one piece of it as big as a church already on the way down. There is a ring of splash, three waves going away from it, and three boats that have changed their minds.
+- **Excuse Me**: Thirty small grey volcanoes with cold mud in them. Some have a bubble at the top that is nearly ready, and some have just gone pop. Several people have come to look, and three of them have brought an umbrella.
+
 **Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off** (2026-12-25), three cells:
 
 - **Nobody Put Them There Either**: Frozen ground where every stone has walked to the edge of its own small hill of mud, until they are all standing in rings. In eleven places the ice has grown up in thin needles with a boulder on top. One stone is in the wrong ring and two people are discussing it.

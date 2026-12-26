@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Only Meant to Land for a Minute**: Go round the aeroplane, drop over the edge beside a waterfall, and wind between the cliffs from one mountain to the next.
+2. **Stand Back a Bit Further Than That**: Fly between the falling piece and the hole it left, out over the waves with the boats, and back along the bottom of the ice wall.
+3. **Excuse Me**: Weave between the cones near the ground, then go up the side of a tall one and over the top of its bubble before it goes.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off". Never run in Unity. Toy Box, Cell Selector.
