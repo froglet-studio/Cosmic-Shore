@@ -337,7 +337,7 @@ SHOTS = {
     "bank": look(spot(4.4, 0.40, 545), spot(5.1, 0.52, 560), 104, spot(4.8, 0.4)),
     "far": look(-spot(0.9, 0.40, 1180), UP * 0, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Petal", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Signposts", "membrane": "Kelp", "cytoplasm": ("Petal", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -126,6 +126,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Traffic | toy cars, lorries and buses on three ring roads | roads, towns, machines |
 | Satellites | satellites going round a small striped world | dishes, telescopes, orbits |
 | Carousel | a fairground carousel of horses, two rows going round | fairs, toys, wheels |
+| Hats | bowlers, top hats, sun hats, a witch's and a crown | crowds, shows, things worn |
+| Books | books fallen open, and piles of shut ones | libraries, measuring, anything written down |
+| Gramophones | gramophones, horns out, a record on each | sound, sirens, speeches |
+| Luggage | suitcases, trunks and a hat box in the air | journeys, moving house, lost things |
+| Bells | bells with their clappers flying | churches, races, thresholds |
+| Peaks | a small world all mountains | hills, passes, quarries, volcanoes |
+| Viaducts | three viaducts going right round, arch after arch | bridges, borders, tunnels |
+| Bakes | loaves, plaits, buns, pretzels and long sticks | kitchens, ovens, meals |
+| Sheaves | corn in sheaves, ears out | farms, harvest, gardens |
+| Cattle | cows standing out all over | farmyards, plains, beasts of burden |
+| Signposts | signposts, no two agreed about the way | roads, crossings, the lost |
+| Chairs | kitchen chairs, ladder backs and stools | rooms, audiences, houses that move |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -137,6 +149,9 @@ for every cell) before drawing a set, and draw for the open cells.
 **A thing with a name beats a pattern.** A village, a laid table, a church's ribs are known at a glance and belong to one kind of cell; a lattice belongs to all of
 them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
 its ribs, or as many small copies standing out from the middle.
+
+Broad smooth bodies do not work: a ring of breaking waves (tried for `parts/belongings.py`) was a heap of domes from every side. Water reads by its
+drops, as in Splash. A bridge needs thick piers and a wide deck, or its arches look like the spokes of a wheel.
 
 **Thirty of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body

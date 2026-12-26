@@ -64,6 +64,18 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Hats": "bowlers, top hats, sun hats, a witch's and a crown",
+    "Books": "books fallen open, and piles of shut ones",
+    "Gramophones": "gramophones, horns out, a record on each",
+    "Luggage": "suitcases, trunks and a hat box in the air",
+    "Bells": "bells with their clappers flying",
+    "Peaks": "a small world all mountains",
+    "Viaducts": "three viaducts going right round, arch after arch",
+    "Bakes": "loaves, plaits, buns, pretzels and long sticks",
+    "Sheaves": "corn in sheaves, ears out",
+    "Cattle": "cows standing out all over",
+    "Signposts": "signposts, no two agreed about the way",
+    "Chairs": "kitchen chairs, ladder backs and stools",
     "Fly": "flies",
     "Eggshell": "broken halves of eggshell",
     "Tooth": "sharks' teeth, point first",
