@@ -444,6 +444,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "genetta": ("a genet", ["genet", "genetta"], ["civet", "ringtail", "ocelot", "cat", "linsang"]),
  "loxia": ("a crossbill", ["crossbill", "loxia"], ["finch", "parrot", "grosbeak"]),
  "synchiropus": ("a mandarinfish", ["mandarinfish", "mandarin fish", "mandarin dragonet", "dragonet", "synchiropus"], ["goby", "blenny", "lionfish", "mudskipper"]),
+ "macrotis": ("a bilby", ["bilby", "macrotis"], ["bandicoot", "rabbit", "hare", "jerboa", "elephant shrew"]),
+ "ceratosaurus": ("a Ceratosaurus", ["ceratosaurus"], ["theropod", "allosaurus", "carnotaurus", "dilophosaurus", "tyrannosaurus"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
