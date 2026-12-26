@@ -160,7 +160,7 @@ def build(w):
     w.part = "drop"                                             # leaves coming down
     for k in range(40):
         a = k * W.GOLDEN
-        r = 560 + 320 * ((k * 0.618) % 1)
+        r = 560 + 320 * ((k * 0.7549) % 1)
         p = P(r * math.cos(a), -380 + 800 * ((k * 0.382) % 1), r * math.sin(a))
         if clear(p, 230) and np.linalg.norm(p) < 1100:
             m = T.round_about(U, k)

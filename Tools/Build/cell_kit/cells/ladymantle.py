@@ -146,7 +146,7 @@ def build(w):
     w.part = "drops"                                            # smaller ones that have not run down yet
     for q in range(17):
         a = 2.39996 * q + 0.5
-        t = 0.56 + 0.30 * ((q * 0.618) % 1)
+        t = 0.56 + 0.30 * ((q * 0.7549) % 1)
         r = np.interp(t, [0, 0.2, 0.45, 0.75, 1], [60, 420, 640, 860, 1010])
         z = np.interp(t, [0, 0.2, 0.45, 0.75, 1], [-520, -470, -330, -40, 230])
         b = 26 + 20 * ((q * 0.37) % 1)
@@ -180,7 +180,7 @@ def build(w):
         w.rod([p for p in W.resample([g0, b, top], 38) if 440 < np.linalg.norm(p) < 1100], 20, 18, 37, vein)
         for i in range(22):
             d = W.unit(T.round_about(U, W.GOLDEN * i) + U * (0.2 + 0.7 * ((i * 0.37) % 1)))
-            L = 60 + 100 * ((i * 0.618) % 1)
+            L = 60 + 100 * ((i * 0.7549) % 1)
             p = b + (top - b) * (0.35 + 0.65 * (i / 22)) + d * L
             if np.linalg.norm(p) > 1080:
                 continue

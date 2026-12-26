@@ -121,7 +121,7 @@ def face(w, c, k, d, up, fur, trim, big=True):
     if big:
         w.part = part + " fur"
         for i in range(150):                                    # all the way round, and inside
-            a, t = i * W.GOLDEN, 0.60 + 0.40 * math.sqrt(((i * 0.618) % 1))
+            a, t = i * W.GOLDEN, 0.60 + 0.40 * math.sqrt(((i * 0.7549) % 1))
             p = at(a, t) + d * 18
             e = p + d * 62 + (up * math.cos(a) + s * math.sin(a)) * 34
             if ok(p) and ok(e):

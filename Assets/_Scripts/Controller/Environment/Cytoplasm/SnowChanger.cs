@@ -56,6 +56,10 @@ namespace CosmicShore.Gameplay
                  "in every layout and no part of the cell is left empty.")]
         [SerializeField] CytoplasmLayout layout = CytoplasmLayout.Even;
 
+        [Tooltip("How large the shards are, against the size they have always been. The layouts that draw one figure across " +
+                 "the cell use larger ones, or the figure is lost. The stretch with distance from the crystal is unchanged.")]
+        [SerializeField, Min(0.1f)] float shardSize = 1f;
+
         [Header("Optional Fields")]
         [SerializeField] bool lookAt;
 
@@ -770,9 +774,8 @@ namespace CosmicShore.Gameplay
                         SafeLookRotation.TrySet(shard.transform, targetAxis, shard);
                 }
 
-                shard.transform.localScale = Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
-                                             Vector3.one * (normalizedDistance * nodeScalerOverThree +
-                                                            nodeSize);
+                shard.transform.localScale = shardSize * (Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
+                                                          Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize));
             }
 
             _reorientCursor = end;
@@ -816,8 +819,8 @@ namespace CosmicShore.Gameplay
                 if (SafeLookRotation.TryGet(dir, out var rot, this, logError: false)) rotation = rot;
             }
             float nodeScalerOverThree = nodeScaler / 3;
-            scale = Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
-                    Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize);
+            scale = shardSize * (Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
+                                 Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize));
         }
 
         public void SetOrigin(Vector3 o) => origin = o;
