@@ -282,6 +282,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "diplodocus": ("sauropod", "diplodocus", "brachiosaurus", "apatosaurus", "brontosaurus", "long-necked dinosaur"),
  "smilodon": ("smilodon", "sabre", "saber"),
  "velociraptor": ("velociraptor", "raptor", "dromaeosaur", "deinonychus"),
+ "saiga": ("saiga",),
+ "platax": ("batfish", "platax", "spadefish"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
