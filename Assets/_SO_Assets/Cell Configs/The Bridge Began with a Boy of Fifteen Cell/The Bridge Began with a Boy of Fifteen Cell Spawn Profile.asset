@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Bridge Began with a Boy of Fifteen Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 981d82ab7e72b568fb685413a1dd9801, type: 2}
+  - {fileID: 11400000, guid: 009e410b0d29a05bd2d88ae63a36754a, type: 2}
+  - {fileID: 11400000, guid: da4e2d0a65ad189b319165e4260965dd, type: 2}
+  - {fileID: 11400000, guid: be2f7e7bea1f30f390e32282ba2828dd, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 15646c828798b86ef5ffcfd3df0b5d32, type: 2}
+  - {fileID: 11400000, guid: 8473dbacd9d07b9d3b6173bb6f11be50, type: 2}
+  - {fileID: 11400000, guid: 4c28e04e27f1ddd7f7e4e3c3cefbf823, type: 2}
+  - {fileID: 11400000, guid: ed537dccf289997df3c9100dd3647db0, type: 2}

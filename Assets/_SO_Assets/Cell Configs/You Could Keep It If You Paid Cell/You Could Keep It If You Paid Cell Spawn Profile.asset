@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Could Keep It If You Paid Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 74169560c3e987e2f5b45a06becd6d3c, type: 2}
+  - {fileID: 11400000, guid: 020ec84102c3c708fe342ee631bd8ac1, type: 2}
+  - {fileID: 11400000, guid: bb7f83d1f8ace49c27408c982dc6c35e, type: 2}
+  - {fileID: 11400000, guid: f7eda2fb074202603186b30950dae327, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b344c5432c451e2ed45f56ab9d6c6c91, type: 2}
+  - {fileID: 11400000, guid: 4765a05fd1102760c417ee9b20280c94, type: 2}
+  - {fileID: 11400000, guid: 3aaa55215f9d852307c349a2361e4b95, type: 2}
+  - {fileID: 11400000, guid: c1a55558b923269039e156dcd74a3f78, type: 2}

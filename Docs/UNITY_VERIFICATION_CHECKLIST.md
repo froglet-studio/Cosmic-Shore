@@ -65,7 +65,85 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+### 🔴 Seventy-three caves, from They Are Still Finding Them in the River to It Has Been Following Us Since Crewe (2026-12-26)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Are Still Finding Them in the River**: can you see the letters inside the ball?
+2. **It Was Four Feet Wide and Everybody Was Asked**: is it plainly a cheese?
+3. **You Take the Ones That Are Going Your Way**: do the letters look like letters?
+4. **Bed on the Second and Up on the Fourteenth**: can you read the numbers?
+5. **Three of Them Rang So It Is Going to Be a Bad One**: can you see that the bottles are glass?
+6. **It Has Been a Very Good Year for the Spaghetti**: does the spaghetti hang from the tree?
+7. **Everything in London Came to Number Fifty-Four**: is the 54 on the seal the right way round?
+8. **In Every One of Them You Can See the Ends of His Wings**: does the floor look like a town a long way down?
+9. **He Was the Mayor for Twenty Years and He Was a Cat**: do you know that it is a cat from the way in?
+10. **By Half Past Three the Bottom Had Gone Soft**: do you see that it is a boat made of paper?
+11. **She Took One Bag and Somebody Else Went the Other Way**: is the world wearing a checked coat?
+12. **The Bulbs Are in the Grass and They Are Not Plugged In**: does the lightning look like lightning?
+13. **Everybody Who Saw It Said That It Was an Engraving**: do you see an old man's face from the way in?
+14. **It Was Either Mutton or It Was Venison**: is it raining meat?
+15. **They Had Hydrants, and Nobody Had Asked the Trees**: does the core look like a water tower?
+16. **He Had Been to the Hothouse on a Sunday**: does the jungle come out of the picture?
+17. **The Cow Had Been Up a Ladder**: can you follow the cow over the gate?
+18. **A Lot of Footprints, and They Were All the Left One**: Does it read as a foot with four toes, and can you find the monster on the far side of the loch?
+19. **They Buried Them at Night and Put Concrete on Top**: Does the core read as a television, and can you see the lorry tipping games into the pit?
+20. **They Had Made the Town Up**: Can you read the name on the map from the way in, and find it again over the shop?
+21. **There Was Going to Be a Lamp Post**: Can you see the big wheel and the swimming pool on the top, and the snails racing on the road?
+22. **You Could Keep It If You Paid**: Can you see the half that is gone, and find the goat in the line?
+23. **Please Write in Pencil**: Does the core read as a face in a mask with a cap on, and can you find the post office?
+24. **The Dogs Did Not Say Anything**: Does it read as a goose from the way in, and can you find the Gauls on the cliff at the left?
+25. **He Had Only Gone to Hear Somebody Play the Glasses**: Can you see the two hands and the painted edges, and can you fly through the bowls?
+26. **He Said That It Was the Bananas That Made Him Ill**: Can you see that it is an aeroplane, and find the boiled egg that was sent back?
+27. **They Remembered It for About a Day**: Can you see into the cage and fly in through the door, and do the birds make one long curl?
+28. **It Could Eat as Far as It Could Reach**: the lamb's dark face, its stalk and the ring of short grass are clear from the way in
+29. **So You Could Have One on a Friday**: the goose looks out of the white shell and shells hang from the trees
+30. **There Was a Biscuit Wrapper Under It**: the piano's keys and strings show in the front of the heap of stones
+31. **He Could Never Find the One He Had Just Been Looking At**: the wheel, its gears and an open shelf show from the way in, with walls of books behind
+32. **At Ten to Eleven They All Stopped**: the great clock and the two on posts all say ten to eleven above the water
+33. **The Bible, the Flag, the Peach, and Then the Cat**: the cat's face, eyes and whiskers are clear in the end of the brass tin
+34. **He Had Only Been Tidying the Barn**: the ball is wound in many directions, with a ladder up it and people walking round with string
+35. **They Had Put Down Seventy Places to Lie**: the big sea lion's nose, whiskers and open mouth show, with full platforms on both sides
+36. **He Had Left a Bit of a Gap**: the globe shows a wide sea with an island in it and land at both edges, inside the workshop
+37. **At Twelve They Are Busy Looking at the Sun**: the red ball stands at the top of its pole above the roof, with people on the grass
+38. **It Was Only Supposed to Last Ninety Days**: the rover's arm reaches the big stone, with small round stones all over the red ground
+39. **You Can Take Out a Country and Put In a New One**: countries in coloured glass go all round you, with a bridge and people in front
+40. **It Is Held On by One Hair**: the gold rock has a small tower on top and cloud under one side of it
+41. **He Said That It Had Gone Miles and Miles and Miles**: the ball is covered in dimples, with an astronaut holding a club in front of it
+42. **They Only Meant to Keep It for Six Months**: The balls and tubes read as one box on its corner; the people on the escalators can be seen
+43. **The Duck Had Done It First**: The ball in the middle has a face and sits in the ship; balls come out of the portholes
+44. **They Hardly Changed It After the Napkin**: The napkin and the drawing on it can be read, and there are people at the windows of the cars
+45. **There Is an End to It, but Nobody Has Heard It**: The five lines come out of the trumpet; the big note is broken off on one side
+46. **The Bridge Began with a Boy of Fifteen**: The kite is on the core with its tail over the river; string, cord, rope and cable hang one under the other
+47. **Four Floors Down and There Is None Left**: The core is a glass pot, a third full; every screen has the same small pot on it
+48. **It Was All Right for a Lady**: The umbrella covers the core; it rains only outside it
+49. **Why Not Call It Pluto**: The pale heart on the planet has a notch at the top; toast, eggs and the newspaper can be read on the table
+50. **She Was Still There at the End of July**: The skis stand out round the eyes; the tyres of the mouth can be seen; the scarf goes down her front
+51. **It Had Never Come from Up There Before**: The big cow has hay in her mouth; bales fall in a row from the aeroplane on the right
+52. **No People, Bicycles or Dogs, and Mind the Acorns**: Squirrels can be seen on the bridge below the acorn
+53. **Where Did That Come From, He Said**: fly in through the bite; both men are at the sides and the meeting is below
+54. **He Is Allowed Out to Fish**: the rope runs from the collar to the keeper at the front; the tower is behind and an elephant looks over the wall
+55. **All Thirty-Seven of Them Went Home, in the End**: the ridges of the roofs are a way round; every walking cat has a bag, and one is in a sock on the washing line
+56. **You Could See It from Your Own Garden**: fly down the middle of the ribs, under the balloon between the strings, and up along the message to the horn
+57. **The Man Who Came Fourth Had a Nap**: follow the road; the man in the car and the man being carried are at the front, and the postman is asleep under the apple tree in the middle
+58. **The Library Comes on a Thursday**: fly in between the pages; the ship is on the left, everybody is on the jetty on the right, and page forty has got out
+59. **Afterwards Everybody Gets Soup**: fly along the stage from the pumpkin drum to the marrow; the pot for the soup is on the left
+60. **He Has Been Thinking Since March**: follow the postcards over the top from one house to the other; the pieces that are left stand along the front of the board
+61. **No Proper Swimming Is Allowed**: go along the ditch at the front between the two posts; the queue, the hose and the band are between it and the frog
+62. **Ready, Steady, Slow**: fly from the ring in the middle to the ring on the outside, between the snails; the faces of the crowd are behind the table
+63. **It Is a Very Good Tune and It Is Slightly Wrong**: are the birds on the wires seen as notes?
+64. **It Is Mostly Bubbles but You Can Dance to It**: are the headphones seen from the way in?
+65. **The Same Gnome Weighs Less in Lima**: does the hat hide his eyes from the way in?
+66. **They Took the Wall Down and He Was Asleep in It**: is the shut eye seen as shut?
+67. **The Sheep Are Not Carrying Anything**: does the runner under the sack read as holding it?
+68. **Nobody Locks Their Car in Churchill**: fly through the window frame past the bear: is the street behind it clear?
+69. **They Cannot Agree Whose Nose It Is**: do the two small feet read as your own?
+70. **It Says It Is From the Council**: do the whiskers come in at the sides?
+71. **He Only Wants to Know If Anybody Is In**: does the small dog read as jumping at the slot?
+72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
+73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
+
+## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
 - [ ] The wheels' teeth pass between each other and never drift out of step, after ten minutes too.

@@ -46,7 +46,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **One line to fly.** What the subject gives a vessel: a loop, a lane, a tube, a window, a rail to skim.
 - **A silhouette no other cell has.** Compare with the shipped worlds: Yggdra (tree), Daedala (maze), Orrery (rings),
   Zephyr (wind), Caldera (forge), Geode (crystals), Ourobor (serpent), Garland (knotted boughs), Hesperides (terraces).
-- **Or a place.** A cave, a wood, a dune sea: [PLACES.md](PLACES.md) says what made each of those read.
+- **Or a place.** A cave, a room, the inside of something: [CAVES.md](CAVES.md). A wood, a dune sea: [PLACES.md](PLACES.md).
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
@@ -295,7 +295,7 @@ rich with it in one day. What worked:
   one track, alone in their colour, read at once. When the subject gets lost, take things away before you enlarge it.
 - **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
   at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
-- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
+- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first, and [CAVES.md](CAVES.md) for anything seen from inside. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 

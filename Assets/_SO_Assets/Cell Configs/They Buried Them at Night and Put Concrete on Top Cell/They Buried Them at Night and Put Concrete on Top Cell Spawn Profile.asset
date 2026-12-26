@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Buried Them at Night and Put Concrete on Top Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 536da3f2e844485a9f9232605533fd10, type: 2}
+  - {fileID: 11400000, guid: 91bb2723292e664793e4c3487db7b671, type: 2}
+  - {fileID: 11400000, guid: 61fb038c1d6cf05b1df09f659b78f932, type: 2}
+  - {fileID: 11400000, guid: 1711c74475a86f4664a0d7468e438039, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 7b26dfbef885a6c4c26b44692c972a35, type: 2}
+  - {fileID: 11400000, guid: d85b94204db1b5b46d8fdb3f2b2bf4ba, type: 2}
+  - {fileID: 11400000, guid: 6b623123052de42ce9c77624319bd39d, type: 2}
+  - {fileID: 11400000, guid: 9283fb5ef15a17b3307224a75a7d00ad, type: 2}
