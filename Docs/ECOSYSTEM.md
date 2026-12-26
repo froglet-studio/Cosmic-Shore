@@ -15390,6 +15390,14 @@ And three from the bottom of the sea and the middle of it:
 
 They ask for a creature that is one or fifty and comes apart in lengths, for one that is somebody else's ground, and for one that carries a thing in front of it because the others have not got one.
 
+And three that are keeping an eye on something:
+
+- **It Has Already Seen You**: an ichthyosaur going past with the core for its eye, inside the ring of bone plates that kept the eye in shape.
+- **Everybody Is Behind Her**: seven echidnas nose to tail in a ring round the core, the biggest in front and the smallest last.
+- **It Has Put Some By**: a pika with a mouthful of flowers on top of its haystack, and the core in the middle of the hay.
+
+They ask for a creature that turns the whole of itself to point one great eye at you, for creatures that make a line behind whoever is in front, and for one that carries living things home and dries them.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

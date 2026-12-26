@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Already Seen You, Everybody Is Behind Her and It Has Put Some By (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Already Seen You**: does the core read as an eye from the front, and can you get in through the ring of plates and round behind it?
+2. **Everybody Is Behind Her**: fly along the line against the traffic. Can you find the one in front?
+3. **It Has Put Some By**: fly in at the front of the stack and out of the top. Does it read as hay?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Are All the Same One, It Grows Its Own on Its Arms and There Is Always One Who Brings a Fork (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
