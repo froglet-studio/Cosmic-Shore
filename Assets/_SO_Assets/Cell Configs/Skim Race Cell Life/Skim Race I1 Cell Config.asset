@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Skim Race I1 Cell Config
+  m_EditorClassIdentifier: 
+  CellName: Skim Race - Calm Water
+  Description: Skim Race at intensity 1, Calm Water: the race cell's own plants and creatures round the track
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 2
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a,
+    type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers: []
+  SpawnProfile: {fileID: 11400000, guid: 530ec06de481239ddf9093f882530e71, type: 2}
+  EnvironmentPrefab: {fileID: 5512260000000003, guid: 6b045cd345dc4ad36d0630a53f54aad1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 3000
+  PhaseThresholds:
+    RestlessEnter: 600
+    RestlessExit: 480
+    FrenzyEnter: 2000
+    FrenzyExit: 1600

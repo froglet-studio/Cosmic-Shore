@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Skim Race I3 Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 1
+  FloraSpawnVolumeCeiling: 0
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  SupportedFloras:
+  - {fileID: 11400000, guid: b15d4430f7277924d9c5655aad540068, type: 2}
+  - {fileID: 11400000, guid: 9cfb799bdedbafc73b078937eb66b2cd, type: 2}
+  - {fileID: 11400000, guid: 49d7ddc3bef2d4747f66739fc3796cbc, type: 2}
+  - {fileID: 11400000, guid: dedb26f649e2a0cc817d82a6edfcb022, type: 2}
+  - {fileID: 11400000, guid: fd016796fd20e4e795cc4b78a7683a3a, type: 2}
+  - {fileID: 11400000, guid: f00f7e189f913a2756e20447f4cf375d, type: 2}
+  FaunaExcludeLocalDomain: 1
+  InitialFaunaSpawnWaitTime: 5
+  FaunaSpawnVolumeThreshold: 1
+  BaseFaunaSpawnTime: 30
+  FaunaFoodFloor: 10
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 1
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 25d148d3058b434ea219fe0e5a5783f5, type: 2}
+  - {fileID: 11400000, guid: ab0dc8255c7c41f0a2f94c3e5f094da2, type: 2}
+  - {fileID: 11400000, guid: b3ed82eebbb83ac10a6b6a4b3ba1bf72, type: 2}

@@ -334,6 +334,41 @@ the connecting screen waits for them. Tests: `SkimRaceRuinsTests` (a ribbon buil
 whether the Skim Race AI loses time in them (its chords are kept clear, but it does not know the
 ruins are there).
 
+### 5c. The cell's own life round the track (2026-12-26, not run in Unity)
+
+Bidipta, 2026-12-26: "Dont change the track for now, keep the old track layouts, just add environmental stuffs, maybe
+get inspired from slingshot environment, and general lavalamp cells and floras and faunas. No need of making planets
+and stars as this is our hypersea cell, make sure we dont violate our lexicon rules." On the plan: "Keep the ruins
+too". The tracks, crystal anchors, rings and the I4 garden ruins (§5b) are unchanged. What changed is the cell each
+intensity flies in, the way Thresher Time's four cells were made:
+
+- **Four cell configs** (`Assets/_SO_Assets/Cell Configs/Skim Race Cell Life/`, written by
+  `Tools/Build/author_skimrace_cell_life_assets.py`, `--check` is its drift gate), copied from the Skim Race Cell
+  Config, which is not edited (other generators read it as a donor). The scene's Cell is IntensityWise over them.
+- **Prepared ground, no laid mass.** Each config names `SpawnableSkimRaceLifeformSites` at its own
+  `EnvironmentIntensity`: it lays no prism and sows planting sites (`SkimRaceLifeformSites`, pure) round the ribbon of
+  the baked track (`SkimRaceWaypointTrack.prefab`). The cell's ordinary flora spawner plants into them, so every plant
+  is an ordinary food-web citizen (Regatta's pattern, `RegattaLifeformSites`). Nothing is placed as scenery.
+- **The ladder.** A clear lane round the whole ribbon that no site is sown in: 250, 140, 85, 50 u. I1: far beds only.
+  I2: a wreath of beds round some crystal markers, in the marker's plane, so the lane through it stays open
+  (Slingshot's belts round a corner, grown). I3 and I4: hanging baskets above the lane's edge for the glow threads.
+  No site within 330 u of the centre (the nucleus the I4 track threads) or past 2,900 u (the cell's sensing reach).
+  Sites on the shipped tracks, modelled: 14, 22, 34, 44; plants in the spawn profiles: 10, 20, 28, 40.
+- **Plants**: Tendril, Anemone, Radiolarian, Fiddlehead, Clover and Glow Threads, the Time variants of the shared
+  species, each budget capped at 120-250 prisms (about 6,000 prisms at I4 when all are grown). They do not seed
+  children here (`GrowthPerOffspring` 0): a child lands near its parent and is pulled into the species' band, which
+  can be the lane. The cell's seeder replants grazed plants at the sites.
+- **Creatures**: today's tadpoles and brittlestars on every rung, unchanged; one shark at I3; two sharks and a piranha
+  school at I4 (Thresher Time's donors, live caps 25). At I1 and I2 the creatures keep out of a tube the width of the
+  lane round the ribbon (`ICellFaunaCorridorSource`: steering and diet, never a wall). At I3 and I4 they may cross.
+- **The cell's look** (`Docs/CELL_PARTS.md`): kelp membrane, minnow motes in streams, the murk sky. No starfield,
+  river, hearth or spiral sky: a race cell is open sea, where stars are not seen.
+- **Tests**: `SkimRaceLifeformSitesTests` (the shipped ribbons: lane, nucleus, reach, ground for every plant, the
+  ladder, determinism, the prefab). Written, not run in the editor.
+
+**Not yet checked in the editor:** how it looks, frame cost at I4, whether the AI loses time in the plants (it does
+not know they are there), and whether the kelp wall crowds the I3 track, which runs past the membrane.
+
 ### 6. Ready State & Countdown
 
 ```
