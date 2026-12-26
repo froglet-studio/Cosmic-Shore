@@ -15486,6 +15486,14 @@ And three that do not know how they look:
 
 They ask for a creature that shuts itself in under a window, for one that is a heap of leaves with a mouth in it and lets the river bring its food, and for one that has to dance across wherever there are no trees.
 
+And three that do a thing their own way round:
+
+- **It Is Everybody Else That Is Upside Down**: a backswimmer rowing on its back under the top of a pond, with the core on its belly and rings in the water over it.
+- **It Likes to Keep the Road Clear**: an elephant shrew on the road it sweeps every morning, with its long nose over the core, feeling which end to push.
+- **They Were Meant to Go Down**: a babirusa's face, with the core on the bridge of its nose and its four tusks grown up round it.
+
+They ask for a creature that is a boat, keel up, and takes the top of the water for the ground, for one with roads of its own that it keeps clear, and for one whose teeth grow up through its nose and round again.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

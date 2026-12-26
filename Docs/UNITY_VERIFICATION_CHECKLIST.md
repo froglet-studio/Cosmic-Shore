@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Everybody Else That Is Upside Down, It Likes to Keep the Road Clear and They Were Meant to Go Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Everybody Else That Is Upside Down**: come along under an oar, up between its hands and the core, and out through the rings. Does it read as rowing on its back?
+2. **It Likes to Keep the Road Clear**: fly down the road and under the chin. Is the road clear all the way round the core?
+3. **They Were Meant to Go Down**: go in over the snout, between the tusks, and round behind the core. Can you find the eyes from the front?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Thinks It Is Hidden, Some of the Leaves Are Smiling and This Is Just How It Walks (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
