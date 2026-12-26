@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Ought to Be One Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Ought to Be One Here
+  Description: He wrote all of them on cards. There were sixty-three, one card for every sort of stuff that there is, with what it weighs and what it is like. He took them on the train. He liked playing patience, so he laid them out in rows, and moved them about, and he had been at it for three days and he had not been to bed. If you go from the light ones to the heavy ones then they get more and more like something, and then it starts again. It is like a tune. But it did not quite come out. Anybody else would have pushed them up. He left a hole. He said, there ought to be one here, and nobody has found it yet, and it will be a grey sort of metal, and it will melt if you hold it, and it will weigh this much. They thought that he was a bit much. It took them six years, and somebody found it in a rock, and wrote to say it did not weigh what he had said. He wrote back and told them to weigh it again. He had his hair cut once a year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30cb970c2dc3dd544de120fb6454e499, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bdb853984c364b78c8b5107f2cb81ac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 16764200
+    RestlessExitVolume: 16761000
+    FrenzyEnterVolume: 16810600
+    FrenzyExitVolume: 16801000

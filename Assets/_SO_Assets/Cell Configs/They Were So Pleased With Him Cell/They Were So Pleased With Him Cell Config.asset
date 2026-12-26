@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were So Pleased With Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were So Pleased With Him
+  Description: There was a hole beside a road where they dug up gravel, and a lawyer found some bits of a head in it. And it was just what everybody wanted. It had got a big round top to it, like a professor, and it had got a jaw like an ape. The French had one, and the Germans had one, and now there was an English one, and he was the oldest, and he was the cleverest. They found something beside him that had been cut out of an elephant, and it was the very shape of a cricket bat. You would have thought. They had their picture painted, all standing round him in their white coats. There was a dentist, and he said that is a funny way for teeth to wear down, and nobody asked him to tea. It was forty years. Then somebody looked at him down a microscope, and there were scratches. Somebody had been at him with a file. They had dyed him with tea, or something like it. The top was a man, from about the time of the Romans. The bottom was an orang-utan. Nobody knows who. They have still got the public house.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8aac584ed2875b22257be6cc46c6e91a, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d6e3137ff517023b35ce3d188f068164, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6dccb28d9e3aa80448f0578252afbd02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 38194200
+    RestlessExitVolume: 38191000
+    FrenzyEnterVolume: 38240600
+    FrenzyExitVolume: 38231000
