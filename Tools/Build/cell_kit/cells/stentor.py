@@ -324,7 +324,7 @@ SHOTS = {
     "lip": eye(AX * 745 + (X * math.cos(3.3) + Y * math.sin(3.3)) * 590, AX * 640 + (X * math.cos(4.7) + Y * math.sin(4.7)) * 560, 100, AX),
     "stem": eye(W.unit(-AX * 0.62 - X * 0.75 + Y * 0.1) * 1140, AX * -480 + X * 200, 108, AX),
 }
-PARTS = {"nucleus": "Ladder", "membrane": "Drizzle", "cytoplasm": ("Diatom", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Ladder", "membrane": "Drizzle", "cytoplasm": ("Plankton", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

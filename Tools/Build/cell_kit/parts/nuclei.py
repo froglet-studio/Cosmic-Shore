@@ -4,12 +4,14 @@ origin; `cell_parts` sizes it so its half-extent is the shipped nucleus's 391.91
 doors. No up: seat a form on the sphere's own figures, or let it be one body with an axis."""
 from __future__ import annotations
 
+import functools
 import math
 
 import numpy as np
 
 import world as W
 from . import mesh as M
+from . import working
 from .membranes import thicket, tree
 
 
@@ -1096,7 +1098,7 @@ def rest(make):
 # Those with working parts. Each function returns the still body and its parts, [(the part it hangs from or None, the axis
 # through the centre, degrees a second, triangles)]: NucleusMotion turns them in the game. A part stays inside the ball.
 MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine,
-          "Iris": iris, "Storm": storm, "Orrery": orrery}
+          "Iris": iris, "Storm": storm, "Orrery": orrery, **working.WORKING}
 
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
           "Chromatin": chromatin, "DesertRose": desertrose, "Peel": lambda: rest(peel), "Meander": meander,
@@ -1106,4 +1108,5 @@ NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "W
           "Iris": lambda: rest(iris), "Storm": lambda: rest(storm), "Splash": splash, "Segments": segments, "Orrery": lambda: rest(orrery),
           "Ladder": ladder, "Bronchi": bronchi, "Stairwell": stairwell, "Nest": nest, "Parasols": parasols,
           "Bismuth": bismuth, "Pumice": pumice, "Agate": agate, "Nautilus": nautilus, "Husk": husk, "Croziers": croziers, "Pollen": pollen,
-          "Linked": linked, "Antlers": antlers, "Shields": shields}
+          "Linked": linked, "Antlers": antlers, "Shields": shields,
+          **{name: functools.partial(rest, make) for name, make in working.WORKING.items()}}

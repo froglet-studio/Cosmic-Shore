@@ -296,7 +296,7 @@ SHOTS = {
     "sign": eye(X * 520 - UP * 60 - Z * 200, X * 1070 + UP * 170, UP, 104),
     "bones": eye(-UP * 500 + X * 60, -UP * 900 - Z * 420, -Z, 116),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Bone", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Dig", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

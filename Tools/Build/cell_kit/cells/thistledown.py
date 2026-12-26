@@ -14,7 +14,7 @@ import world as W
 
 KEY = "thistledown"
 SEED = 5
-PARTS = {"nucleus": "Pollen", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Pollen", "membrane": "Geese", "cytoplasm": ("Meadow", "streams"), "sky": "Afterglow"}
 NAME = "Thistledown"
 DESCRIPTION = "Six seed heads as wide as your turn. Burst through the bristles to the bright heart, then ride the stream of loose seeds to the next one."
 ORIGIN = {

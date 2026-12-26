@@ -82,6 +82,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Two kinds of shard in one cell, on 182 cells (`claude/cell-parts-14`, 2026-12-26, Garrett) — NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: It Is Following Me (burnt paper and sparks), Lotus (dandelion seed and butterflies), The Hoard (broken pots and coins). Both kinds of shard show, the second one rarer, and both point at the crystal.
+- [ ] Take crystals and let a plant die in Lotus: limbs still turn into shards and growing limbs still draw them in, with no shard jumping or changing kind.
+- [ ] A mode that tints the cell (`CellVisualTint`) tints both kinds. A cell with one kind (Snowfall) looks as before.
+- [ ] Watch a match replay in one of these cells: the field stands as recorded.
+- [ ] Console: no error from `SnowChanger`. EditMode: `CellPartsTests` green (`TwoKindsOfShardEachFillTheirOwnArray` is new).
+
+### 🔴 Ten nuclei with working parts, on 101 cells (`claude/cell-parts-14`, 2026-12-26, Garrett) — NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector, one cell of each (`grep -l '"Moths"' Tools/Build/cell_kit/cells/*.py` finds them): Swings, Zoetrope, Tumblers, Windcups, Moths, Koi, Sails, Auger, MusicBox, Moire. Every part turns, none passes through another (two moths may brush wings), and the whole takes its holder's colour.
+- [ ] The koi and the moths swim and fly head first; the wind cups turn with their round backs leading.
+- [ ] The musical box's pins pass the comb without touching it. The two balls of wire make a moving third pattern.
+- [ ] Taking control of the nucleus is counted as before: its size is unchanged.
+
 ### 🔴 Ten more nuclei, ten more motes and twelve more walls, on 413 cells (`claude/cell-parts-13`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
 
 - [ ] Toy Box, Cell Selector: a cell with each new nucleus (`grep -l '"Bismuth"' Tools/Build/cell_kit/cells/*.py` finds them): Bismuth, Pumice, Agate, Nautilus, Husk, Croziers, Pollen, Linked, Antlers, Shields. The nucleus reads as what it is, takes its holder's colour, and can be flown through.

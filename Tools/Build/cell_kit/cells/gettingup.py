@@ -156,7 +156,7 @@ SHOTS = {
     "crown": eye([-300, -560, 920], [0, -840, 0], 100),
     "up": eye([420, -900, 480], [0, 200, 0], 108),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Ripples", "cytoplasm": ("Bubbles", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Auger", "membrane": "Ripples", "cytoplasm": ("Bubbles", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

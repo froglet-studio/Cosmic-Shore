@@ -135,7 +135,7 @@ SHOTS = {
     "hoist": by(2, -260, 720, 220, 700, 0, 90),
     "benches": by(3, 90, 960, 330, 480, 0, 92),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Contours", "cytoplasm": ("Sherd", "layers"), "sky": "Pencil"}
+PARTS = {"nucleus": "Basalt", "membrane": "Contours", "cytoplasm": ("Wreck", "layers"), "sky": "Pencil"}
 FLORA = [
     {"species": "Lupin", "element": "Charge", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

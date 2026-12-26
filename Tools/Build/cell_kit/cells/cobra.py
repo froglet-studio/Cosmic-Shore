@@ -16,7 +16,7 @@ KEY = "cobra"
 SEED = 223
 NAME = "The Hood"
 DESCRIPTION = "A king cobra wound round the core on a nest of leaves, her neck up and her hood spread over it. Run the grooves between her coils, climb the back of the hood along its ribs, and drop past her tongue."
-PARTS = {"nucleus": "Croziers", "membrane": "Swirl", "cytoplasm": ("Feather", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Croziers", "membrane": "Swirl", "cytoplasm": ("Birdsong", "even"), "sky": "Coal"}
 ORIGIN = {
     "maker": "a living snake that gathers fallen leaves into a nest and will not leave it",
     "today": "eggs and hives are left to look after themselves",

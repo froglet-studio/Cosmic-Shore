@@ -68,14 +68,24 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Linked | smoke rings, every one through every other | chains, magnets, hoops, fields |
 | Antlers | shed antlers hooked together | deer and other beasts, bare woods, thorns |
 | Shields | oval shields of chalk, spoked like wheels | chalk, wheels, armour, tortoises |
+| Swings | a chair swing at full speed, its seats flown out | fairs, playgrounds, roads that go round |
+| Zoetrope | a drum of slits, and birds turning the other way in it | films, dances, things caught at moments |
+| Tumblers | the wheels of a combination lock on one spindle | locks, vaults, gates, cellars |
+| Windcups | three storeys of wind cups, turning against each other | weather, kites, ships, fields |
+| Moths | a lantern, and moths going round it on five tilted ways | lamps, night flowers, candles, caves |
+| Koi | rings of carp going opposite ways | ponds, tanks, fish |
+| Sails | two crosses of windmill sails, turning against each other | mills, paper windmills, torn leaves |
+| Auger | a water screw climbing in a cage of staves | drills, taps, corkscrews, wells |
+| MusicBox | a pinned drum and its steel comb | music, instruments, songs |
+| Moire | two balls of slanted wire, turning opposite ways: a third pattern moves where they cross | nets, cages, magnets, weaving |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
 glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
 600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
 
-**Eight of them move**: Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
-balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
+**Eighteen of them move**: the last ten above, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
 
@@ -164,6 +174,38 @@ figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from 
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
 broad walls the figure is hidden. The count of motes is the same
 in each, and the emptiest place still gets some.
+
+**Two motes in one field.** A pair is named as a mote is, `"cytoplasm": ("Orchard", "streams")`. `SnowChanger.companion` is the
+second shard and `companionEvery` says how rare it is; the count, the places and the way they point do not change, and both
+wear the first one's material, so a cell's tint reaches both. It costs one more draw call. To add one, write a line in
+`shards.PAIRS`: the first is the weather, the second the thing looked for in it, so make the second the more knowable shape.
+
+| Pair | What it is | Made of |
+|---|---|---|
+| Orchard | petals, and a bee among them | Petal, one in 6 a Bee |
+| Oakfall | leaves coming down with the acorns | Leaf, one in 5 a Acorn |
+| Pinewood | snow, and needles shaken off with it | Snowflake, one in 3 a Needles |
+| Seafront | rain, and gulls out in it | Rain, one in 7 a Gull |
+| Puddle | paper boats among the drops | Drop, one in 6 a Boat |
+| Pond | bubbles, and the tadpoles that made them | Bubbles, one in 3 a Tadpole |
+| Cinders | burnt paper, and what is still alight | Ash, one in 4 a Spark |
+| Wreck | broken pots and loose coins | Sherd, one in 4 a Coin |
+| Workbench | wood shavings and dropped bolts | Shaving, one in 4 a Bolt |
+| Kitchen | spilt salt and the spoons | Salt, one in 4 a Spoon |
+| Meadow | dandelion seed and butterflies | Pappus, one in 6 a Butterfly |
+| Plankton | glass boats, and what grazes on them | Diatom, one in 3 a Copepod |
+| Swarm | krill, and jellyfish drifting through | Krill, one in 6 a Jelly |
+| Birdsong | down, and a tune in it | Feather, one in 3 a Note |
+| Midnight | dust with stars in it | Grain, one in 6 a Star |
+| Dig | sand with bones in it | Grain, one in 6 a Bone |
+| Understorey | spores, and the fern they came from | Spore, one in 3 a Sprig |
+| Culture | corkscrews and rods on one slide | Helix, one in 2 a Rod |
+| Reef | small fish and their bubbles | Bubbles, one in 2 a Minnow |
+| Pockets | buttons and keys | Button, one in 3 a Key |
+| Parade | paper planes through confetti | Confetti, one in 4 a Dart |
+| Tideline | hoops of foam and turret shells | Ring, one in 3 a Whelk |
+| Hedgerow | burrs and winged seeds | Burr, one in 3 a Samara |
+| Cavern | crystal chips and dripping water | Splinter, one in 3 a Drop |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -261,7 +303,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py`, `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

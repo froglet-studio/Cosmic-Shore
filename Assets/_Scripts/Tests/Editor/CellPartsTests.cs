@@ -153,6 +153,21 @@ namespace CosmicShore.Tests
             Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
         }
 
+        /// <summary>Two kinds of shard: each kind's are numbered without gaps at every count, so each fills its own array
+        /// and a field that grows never moves one. An <c>every</c> below 2 is a field of one kind.</summary>
+        [Test]
+        public void TwoKindsOfShardEachFillTheirOwnArray([Values(0, 1, 2, 5)] int every)
+        {
+            int first = 0, second = 0;
+            for (int i = 0; i < 200; i++)
+            {
+                bool companion = CytoplasmKinds.IsCompanion(i, every);
+                Assert.AreEqual(companion ? second++ : first++, CytoplasmKinds.Slot(i, every), $"shard {i}, one in {every}");
+                Assert.AreEqual(second, CytoplasmKinds.Companions(i + 1, every), $"of {i + 1}, one in {every}");
+            }
+            Assert.AreEqual(every > 1 ? 200 / every : 0, second);
+        }
+
         [Test]
         public void ASkyBeginsOutsideTheWallAndIsWholeInside()
         {

@@ -139,7 +139,7 @@ SHOTS = {
     "wall": eye(_a * (FAR + 40) - _s * 10 + _g * 60, _a * (FAR - 20) + _s * 250 - _g * 60, 88),
     "passage": eye((_a + _n) / 2 * FAR - _g * 170, (_a + _n) / 2 * FAR + _g * 400, 92),
 }
-PARTS = {"nucleus": "Nautilus", "cytoplasm": ("Ring", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "Nautilus", "cytoplasm": ("Tideline", "clumps"), "sky": "River"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 0.7},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},

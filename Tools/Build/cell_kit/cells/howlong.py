@@ -150,7 +150,7 @@ SHOTS = {
     "inside": eye([420, 330, 260], [-300, -160, 60], 104),
     "under": eye([-420, -900, 480], [0, -80, 0], 108),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Leaf", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Bud", "membrane": "Shoal", "cytoplasm": ("Parade", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "Magnolia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Bamboo", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

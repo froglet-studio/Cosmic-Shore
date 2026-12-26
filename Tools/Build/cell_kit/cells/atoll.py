@@ -204,7 +204,7 @@ SHOTS = {
     "hole": seen(4, 0.5, 0.20, 890, 0.5, 0.0, 700, 88),
     "hall": seen(1, 2.6, 0.24, 500, 0.6, 0.12, 720, 94),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Minnow", "clumps"), "sky": "Drifters"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Wreck", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},
     {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.8},

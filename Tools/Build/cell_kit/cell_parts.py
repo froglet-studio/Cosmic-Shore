@@ -61,6 +61,40 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Swings": "a chair swing at full speed",
+    "Zoetrope": "a drum of slits, and birds flying on the spot in it",
+    "Tumblers": "the wheels of a combination lock",
+    "Windcups": "three storeys of wind cups, turning against each other",
+    "Moths": "a lantern, and moths going round it",
+    "Koi": "rings of carp going opposite ways",
+    "Sails": "two crosses of windmill sails",
+    "Auger": "a water screw climbing in a cage",
+    "MusicBox": "a pinned drum and its steel comb",
+    "Moire": "two balls of slanted wire, crossing",
+    "Orchard": "petals, and a bee among them",
+    "Oakfall": "leaves coming down with the acorns",
+    "Pinewood": "snow, and needles shaken off with it",
+    "Seafront": "rain, and gulls out in it",
+    "Puddle": "paper boats among the drops",
+    "Pond": "bubbles, and the tadpoles that made them",
+    "Cinders": "burnt paper, and what is still alight",
+    "Wreck": "broken pots and loose coins",
+    "Workbench": "wood shavings and dropped bolts",
+    "Kitchen": "spilt salt and the spoons",
+    "Meadow": "dandelion seed and butterflies",
+    "Plankton": "glass boats, and what grazes on them",
+    "Swarm": "krill, and jellyfish drifting through",
+    "Birdsong": "down, and a tune in it",
+    "Midnight": "dust with stars in it",
+    "Dig": "sand with bones in it",
+    "Understorey": "spores, and the fern they came from",
+    "Culture": "corkscrews and rods on one slide",
+    "Reef": "small fish and their bubbles",
+    "Pockets": "buttons and keys",
+    "Parade": "paper planes through confetti",
+    "Tideline": "hoops of foam and turret shells",
+    "Hedgerow": "burrs and winged seeds",
+    "Cavern": "crystal chips and dripping water",
     "Radiolarian": "a glass skeleton, three nested cages pinned together",
     "Gyroid": "a ball of tunnels, every passage joining three others",
     "SeedHead": "a dandelion clock",
@@ -200,8 +234,8 @@ def guid(name):
 def cytoplasm(choice):
     """("Leaf", "streams"), "Leaf", or ("Dust", "clumps") for the shared mote strewn another way -> (mote, layout)."""
     mote, layout = (choice, "even") if isinstance(choice, str) else choice
-    if mote not in SH.SHARDS and mote != "Dust" or layout not in SH.LAYOUTS or (mote, layout) == ("Dust", "even"):
-        raise SystemExit(f"PARTS cytoplasm {choice!r}: one of {', '.join(SH.SHARDS)} or Dust, with {', '.join(SH.LAYOUTS)}")
+    if mote not in SH.SHARDS and mote not in SH.PAIRS and mote != "Dust" or layout not in SH.LAYOUTS or (mote, layout) == ("Dust", "even"):
+        raise SystemExit(f"PARTS cytoplasm {choice!r}: one of {', '.join([*SH.SHARDS, *SH.PAIRS])} or Dust, with {', '.join(SH.LAYOUTS)}")
     return mote, layout
 
 
@@ -428,10 +462,13 @@ def cytoplasm_prefab(mote, layout):
     t = template("Assets/_Prefabs/Environment/Cytoplasm/SnowChanger.prefab")
     for old, new in zip(re.findall(r"(?m)^--- !u!\d+ &(-?\d+)$", t), IDS.values()):
         t = t.replace(old, str(new))
-    file, g = DUST if mote == "Dust" else (IDS["go"], guid(f"Shard {mote}"))
+    first, second, every = SH.PAIRS.get(mote, (mote, None, 0))
+    file, g = DUST if mote == "Dust" else (IDS["go"], guid(f"Shard {first}"))
     t = t.replace("m_Name: SnowChanger", f"m_Name: Cytoplasm {mote} {layout}")
     t, k = re.subn(r"(?m)^  snow: .*$", f"  snow: {{fileID: {file}, guid: {g}, type: 3}}", t)
     size = f"\n  shardSize: {SH.SIZE_FIGURE}" if layout in SH.FIGURES else ""      # the others keep the field's own 1
+    if second:
+        size += f"\n  companion: {{fileID: {IDS['go']}, guid: {guid(f'Shard {second}')}, type: 3}}\n  companionEvery: {every}"
     t, j = re.subn(r"(?m)^  shardDistance: (.*)$", rf"  shardDistance: \g<1>\n  layout: {SH.LAYOUTS[layout]}{size}", t)
     if k != 1 or j != 1:
         raise SystemExit("SnowChanger.prefab changed: no snow or shardDistance line")
@@ -481,7 +518,7 @@ def emit():
         add(MESHES, f"Shard {name} Mesh", ".asset", mesh_asset(f"Shard {name} Mesh", SH.mesh(name)))
         add(PREFABS, f"Shard {name}", ".prefab", solid_prefab("Assets/_Prefabs/Environment/Cytoplasm/shard.prefab", f"Shard {name}",
             f"Shard {name} Mesh", "CellPartShard", 1), prefab_meta)
-    for mote in [*SH.SHARDS, "Dust"]:
+    for mote in [*SH.SHARDS, *SH.PAIRS, "Dust"]:
         for layout in SH.LAYOUTS:
             if (mote, layout) != ("Dust", "even"):
                 name = f"Cytoplasm {mote} {layout}"
@@ -662,7 +699,7 @@ def main(argv):
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()
-        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
+        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("two motes in one field", SH.PAIRS), ("sky", SK.SKIES)):
             print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {'quiet  ' if n in QUIET else '       '}{ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
         print("  the number is how many cells wear it: of two that suit, take the rarer. Quiet: dark and open, for a busy world")
@@ -687,7 +724,7 @@ def main(argv):
             with open(full, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         print(f"wrote {len(files)} files, {sum(map(len, files.values())) / 1e6:.1f} MB")
-    print(f"{'FAIL' if bad else 'OK'} - {len(NU.NUCLEI)} nuclei, {len(MB.MEMBRANES)} membranes, {len(SH.SHARDS)} motes, {len(SK.SKIES)} skies")
+    print(f"{'FAIL' if bad else 'OK'} - {len(NU.NUCLEI)} nuclei, {len(MB.MEMBRANES)} membranes, {len(SH.SHARDS)} motes, {len(SH.PAIRS)} pairs of motes, {len(SK.SKIES)} skies")
     return 1 if bad else 0
 
 

@@ -403,6 +403,16 @@ def mesh(name):
 
 # ── how they are strewn: the twin of CytoplasmLayout.Density in the game ──────────────────────
 
+# Two motes in one field: (the first, the second, one in how many is the second). SnowChanger draws the second in the first
+# one's material, so both take a cell's tint. The second is the rarer and the one looked for: keep it the more knowable shape.
+PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinewood": ("Snowflake", "Needles", 3),
+         "Seafront": ("Rain", "Gull", 7), "Puddle": ("Drop", "Boat", 6), "Pond": ("Bubbles", "Tadpole", 3), "Cinders": ("Ash", "Spark", 4),
+         "Wreck": ("Sherd", "Coin", 4), "Workbench": ("Shaving", "Bolt", 4), "Kitchen": ("Salt", "Spoon", 4),
+         "Meadow": ("Pappus", "Butterfly", 6), "Plankton": ("Diatom", "Copepod", 3), "Swarm": ("Krill", "Jelly", 6),
+         "Birdsong": ("Feather", "Note", 3), "Midnight": ("Grain", "Star", 6), "Dig": ("Grain", "Bone", 6), "Understorey": ("Spore", "Sprig", 3),
+         "Culture": ("Helix", "Rod", 2), "Reef": ("Bubbles", "Minnow", 2), "Pockets": ("Button", "Key", 3), "Parade": ("Confetti", "Dart", 4),
+         "Tideline": ("Ring", "Whelk", 3), "Hedgerow": ("Burr", "Samara", 3), "Cavern": ("Splinter", "Drop", 3)}
+
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
 FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
@@ -481,5 +491,7 @@ def laid(name, layout="even", crystal=(0, 0, 0), spacing=120, radius=1200.0):
     F = np.stack([x, np.cross(z, x), z], 2)
     xy = d * 10 / 3 + 0.25
     size = np.column_stack([xy, xy, d * 10 + 0.25 + xy]) * (SIZE_FIGURE if layout in FIGURES else 1)
-    s = mesh(name)
-    return (np.einsum("nij,tcj,nj->ntci", F, s, size) + p[:, None, None]).reshape(-1, 3, 3)
+    first, second, every = PAIRS.get(name, (name, None, 0))
+    other = np.arange(count) % every == every - 1 if second else np.zeros(count, bool)       # CytoplasmKinds.IsCompanion
+    stand = lambda mote, at: (np.einsum("nij,tcj,nj->ntci", F[at], mesh(mote), size[at]) + p[at][:, None, None]).reshape(-1, 3, 3)
+    return np.concatenate([stand(first, ~other)] + ([stand(second, other)] if second else []))

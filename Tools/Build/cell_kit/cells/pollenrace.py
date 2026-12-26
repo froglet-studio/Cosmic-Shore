@@ -235,7 +235,7 @@ SHOTS = {
     "winner": eye(_P[-1] * 1.62 + np.array([0, 0, 170]), _P[-3], 90),
     "cup": eye((640, -560, -640), (0, 0, -330), 94),
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Tendrils", "cytoplasm": ("Spore", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pollen", "membrane": "Tendrils", "cytoplasm": ("Orchard", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.3},
     {"species": "Tulip", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

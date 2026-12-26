@@ -158,7 +158,7 @@ SHOTS = {
     "ratchet": eye(-A * 1060 + U * 330, [0, 0, 0], 112),
     "side": eye(W.unit(np.cross(A, UP)) * 660 + A * 760, -A * 100 + UP * 40, 106),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "CityLights", "cytoplasm": ("Dust", "layers"), "sky": "Window"}
+PARTS = {"nucleus": "Tumblers", "membrane": "CityLights", "cytoplasm": ("Dust", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -18,7 +18,7 @@ KEY = "thecall"
 SEED = 111
 NAME = "The Call"
 DESCRIPTION = "The core is the glowing throat of a giant tree frog. Ride its call out through ring after ring, loop the great hands, and find the small frogs that answer."
-PARTS = {"nucleus": "Splash", "membrane": "Bulrushes", "cytoplasm": ("Tadpole", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Bulrushes", "cytoplasm": ("Pond", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living frog that found a light just the size of its own voice and has been singing with it ever since",
     "today": "a creature makes no sound that does anything",
