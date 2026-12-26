@@ -710,16 +710,23 @@ def measure_generic(flights, spec, held=False):
     return m
 
 
+# What the recorder wrote before its 2026-10-24 fix for every match short of a ring target, run out or not. The fixed
+# recorder writes "left before the end", and only when the person quit. The words name the build; the date does not
+# (a 2026-10-25 flight still came from the old one).
+OLD_RECORDER_LEFT = "race left before the finish"
+
+
 def completed(f):
-    """A race finished, or a match without rings that ran to its end (ended "race over"; flights before the recorder's
-    2026-10-24 fix called every match without rings "left", so one of a minute or more counts too)."""
+    """A race finished, or a match without rings that ran to its end (ended "race over"). Flights before the recorder's
+    2026-10-24 fix called every match without rings "left" (OLD_RECORDER_LEFT), so one of those of a minute or more
+    counts too. The fixed recorder's "left before the end" never does: a match someone abandoned teaches nothing."""
     from learn_from_flights import finished_of
     if is_race(f):
         return finished_of(f)
     if f.get("result") or f.get("ended") == "race over":
         return True
     rows = f.get("samples") or []
-    return bool(rows) and "left" in str(f.get("ended")) and (rows[-1][0] - rows[0][0]) >= 60.0
+    return bool(rows) and f.get("ended") == OLD_RECORDER_LEFT and (rows[-1][0] - rows[0][0]) >= 60.0
 
 
 # ---------------------------------------------------------------- what each hull's numbers are, measured
@@ -1648,6 +1655,8 @@ def self_test():
         assert g and g["alignDegrees"] <= 10.5 and g["stickBand"] <= 0.31 and g["engageRunwaySeconds"] >= 1.15, R
         assert g["minSecondsBetweenPellets"] >= 1.45, g
         assert completed(fl[0]) and not is_race(fl[0]), "a match without rings that ran out is complete"
+        assert completed(dict(fl[0], ended=OLD_RECORDER_LEFT)), "the old recorder called every match left"
+        assert not completed(dict(fl[0], ended="left before the end")), "a match the person left is not finished"
         # Matches the person WON teach first: three won rule-flights plus a lost random one learn the rule's numbers.
         wins = [dict(crystal_flight("rule", 120 + i), result={"youWon": True}) for i in range(3)]
         lost = dict(crystal_flight("random", 130), result={"youWon": False})

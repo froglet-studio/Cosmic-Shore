@@ -1,20 +1,20 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-16 22:26 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-24 22:29 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**5 new flight(s)** since the last learn.
+**18 new flight(s)** since the last learn.
 
-## Flitstrike
+## DenBuilder
 
-New flights: Honeyguide 1.
+New flights: Goby 2.
 
-- **Honeyguide: measured, not written** - its boost policy SparrowAIBoostPolicy (HoldBoostAIPolicySO) presses BoostActionSO, which this hull does not bind - the drive cannot act.
+- **Goby: measured, not written** - its boost policy SquirrelAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Honeyguide | I1 | 1 | 0 | - | 1 of 1 | 2026-12-09 01:55 |
+| Goby | I1 | 3 | 0 | - | 2 of 2 | 2026-12-24 01:24 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -22,48 +22,9 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
-## Landslide
+## Joust
 
-New flights: Rhino 2.
-
-- `learn_drives_from_flights --write`: proposed a first `RhinoAIBoostPolicy_Landslide`; **held back by the sweep** (Landslide's controller steers the AI, see below). Landslide is now report only (`REPORT_ONLY_MODES`).
-- `learn_drives_from_flights --check`: OK. check: OK
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Rhino | I1 | 3 | 0 | - | - | 2026-11-21 00:50 |
-| Rhino | I4 | 3 | 0 | - | 3 of 3 | 2026-12-15 23:40 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## Spearline
-
-New flights: Swordfish 1.
-
-- **Swordfish: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy SwordfishAIBoostPolicy).
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Swordfish | I1 | 7 | 0 | - | 1 of 2 | 2026-12-16 13:54 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-swordfish     18      8   12.1   132       0%     0%    2/18   0: 19, 4: 3, 2: 2, 1: 1
-```
-
-## Switchback
-
-New flights: Dolphin 1.
+New flights: Squirrel 2.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -72,44 +33,66 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Dolphin | I1 | 33 | 10 | 58 s | 11 of 20 | 2026-11-20 19:54 |
-| Dolphin | I2 | 20 | 12 | 80 s | 8 of 10 | 2026-12-11 15:29 |
-| Dolphin | I3 | 3 | 0 | - | 0 of 2 | 2026-10-29 07:13 |
-| Dolphin | I4 | 20 | 4 | 106 s | 1 of 9 | 2026-11-04 15:41 |
+| Squirrel | I1 | 4 | 0 | - | - | 2026-12-13 03:04 |
+| Squirrel | I2 | 1 | 0 | - | - | 2026-12-22 00:21 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-dolphin      145     15    7.5    85       4%     3%   30/145  0: 134, 3: 40, 7: 33, 6: 33
+```
+
+## SkimRace
+
+New flights: Squirrel 14.
+
+- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Squirrel | I1 | 46 | 12 | 40 s | 12 of 31 | 2026-12-24 17:03 |
+| Squirrel | I2 | 16 | 1 | 379 s | 1 of 8 | 2026-12-24 03:09 |
+| Squirrel | I3 | 2 | 0 | - | 0 of 1 | 2026-12-10 09:19 |
+| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+squirrel     106      0    0.0   154       2%     2%    0/106  0: 104
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Landslide.md`
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Switchback.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Joust.md`
+- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-12-16)
+## What the sweep judged (2026-12-25)
 
-5 new flights: Landslide 2 (Rhino I4, both won by the person), Switchback 1 (Dolphin I2), Spearline 1 (Swordfish,
-report only), Flitstrike 1 (Honeyguide, report only).
-- **Landslide (dropped, first variant):** the learner proposed a first `RhinoAIBoostPolicy_Landslide`
-  (`alignDegrees` 90, clamped from 113.7; `stickBand` 0.123; `engageRunwaySeconds` 2.668) from the two 2026-12-15 I4
-  races. Checked against how the mode's AI aims: `LandslideController` is a `CleaveController`, whose AI
-  cage-breakers steer each Rhino with `SetExternalTargetProvider` to stations outside the arena (every 4th beat a
-  raid target), never at a crystal; the learner measures the boost angle against the nearest crystal, so the numbers
-  would tune the AI with a measure it does not read (the 114 deg says as much). Not kept; `("Rhino", "Landslide")`
-  added to `REPORT_ONLY_MODES` (the Hood/Jackstraw rule), so later sweeps report it and write nothing. Landslide's
-  rivals record no rows: added to the no-rival-rows item.
-- **Switchback:** nothing written (the one new I2 race moved no number). Dolphin rivals 30 of 145 finished, 134
-  stalls at ring 0: still the start-leg item below.
-- **Spearline:** report only (no `RampBoostAIPolicySO` measure); Swordfish rivals 2 of 18 finished at 12.1 rings/min,
-  19 stalls at index 0 (the Skim Race recorder item).
-- **Flitstrike:** Honeyguide's borrowed `SparrowAIBoostPolicy` cannot act (the borrowed-policy item).
-- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check` and `--self-test`: OK.
+18 new flights: Skim Race 14 (Squirrel, I1, flown 2026-12-24), Joust 2 (Squirrel, I1) and Den Builder 2 (Goby, I1).
+No policy asset changed, so there was no number to keep or drop.
+- **Skim Race (Squirrel, report only): no AI flew, so there is no AI to judge.** The 14 flights are 7 matches between
+  yskha and bidipta, each recorded once per machine (no rival sample carries the AI bit). Six ran to the end: yskha won
+  3 (206.8, 248.9 and 307.3 s) and bidipta won 3 (298.7, 311.6 and 316.9 s). The seventh was stopped in the editor after
+  about 35 to 39 s. All are far slower than the "fastest 3 finished" the learner measures, so those did not change.
+- **Joust (Squirrel): not enough to judge.** Both flights are gradi against one AI, left after 10.2 s each (build
+  `70bd81f7e8`, flown 2026-12-13). The learner still has 1 finished race and writes nothing below 3.
+- **Den Builder (Goby, no measure): no rivals were recorded.** One flight was left early at 105 s; the other ended at 152 s
+  with one row in its result table, the person's, at 0 volume.
+- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK.
 
 ## Waiting on
 
+- **The learner counted abandoned matches as finished** (found and closed 2026-12-23, on Yash's word): `completed()` in
+  `learn_drives_from_flights.py` counted any match without rings left after 60 s or more. It now does so only for the
+  old recorder's wording ("race left before the finish", last written 2026-10-25); the fixed recorder's "left before the
+  end" means the person quit and never counts. That drops 40 flights in 17 modes (Broadside 8, Jackstraw 8, Brood Rush
+  3, Joust 3, the rest 1 or 2 each). Every mode with a learned record was compared under both rules and the 10 whose
+  counts changed were relearned: **no AI number moved**. Joust is back to 1 finished race. Brood Rush proposed its held
+  Dolphin, Manta and Rhino numbers again, as it did under the old rule; dropped again (the arena-game item below). The
+  person table's 0 finished in Friction, Corona, Scurry and Landslide is a separate fault and stays open below.
 - **The Skim Race learner learns from races the AI won** (2026-12-12): `learn_from_flights.py` `done_of` counts a Skim
   Race as finished when it ended "race over", so the race the AI won in 47.7 s (person 10 crystals left) is now one of
   the "fastest 3 finished" it measures. It is report only, so no policy moved; the fix is to require the person's own
@@ -181,3 +164,29 @@ report only), Flitstrike 1 (Honeyguide, report only).
   rival samples) and its person table counts 0 finished while the learner counts 4 of 6 (the "finished" mismatch).
   Flitstrike's Honeyguide (1 race) joins the borrowed-policy item; Spearline adds 1 Swordfish race to the
   `RampBoostAIPolicySO` item (7 now).
+- **2026-12-20:** the Brood Rush arena-game item now also holds a first Rhino variant (proposed and dropped; a
+  third time for the Dolphin and Manta numbers), and the AI seats won 7 of 9 new matches on
+  `claude/project-thread-nntgin`: the "0 broods" item no longer reads that way. Skim Race has a second AI-won race
+  counted as finished (the learner item at the top). Lantern Run's Angler rivals (0 of 5 finished, 2.4 rings/min,
+  stalls spread over rings 0-3) join the Angler measure in To build: look at them with `/vessel-ai` once the Angler
+  has a measure; whoever owns the Angler AI. Kelpwood adds 1 Angler race (3 waiting), Breach 1 Orca race (the Breach
+  item, 3 there), Grizzly Time 1 and Brood Rush 4 Grizzly races (the `grizzly-v3` item).
+- **2026-12-21:** **Windrow's Rhino AI seats scored 0 volume** (two Legendary seats, I2, one match; the person
+  12607): one match, so watch; if a second reads the same, look at it with `/vessel-ai`; whoever owns the Rhino's
+  Windrow AI. Windrow joins the no-rival-rows item (836 rival samples in the flight, no row in the rival report) and
+  the "finished" mismatch item (the flight says not finished, the learner counts 2 of 2). Spearline adds 6 Swordfish
+  races to the `RampBoostAIPolicySO` item (13 now; the AI won 2 of the 3 new matches with a result, so the measure is
+  what is missing, not the AI). Marionette adds 1 Jewel Wasp race to To build (2 there).
+- **2026-12-22:** nothing new to wait on. Skim Race's rival table still reads 0 rings and 0 of 88 finished while an
+  AI seat shared the win (the rival ring progress item above), and the flight's `rivalDifficulty` field said Medium
+  for Easy seats: check that field in the same recorder fix.
+- **2026-12-23:** Riposte adds its first Swordfish race to the `RampBoostAIPolicySO` item (29 s, left early).
+- **2026-12-24:** the rival table in this report counts a human opponent as an AI rival (`regatta_rival_report.py`
+  without `--grid`, which is what `ai_learn.py` runs; `--grid` already drops them by the AI bit): Skim Race's 0 of 92
+  includes four such records. Fix it with the rival ring progress item above. The two matches bidipta lost are also
+  marked finished in the Skim Race learner's table (the "races the AI won" item at the top: same `done_of` fault, here
+  with a person winning); both are far too slow to be learned from.
+- **2026-12-25:** the two recorder and learner faults of 2026-12-24 grew: Skim Race's 0 of 106 rivals now includes 18
+  records of a human opponent, and the learner's table marks as finished the six flights whose pilot lost a match to
+  the other person (their own `finished` field says false). None is fast enough to be learned from. Den Builder adds
+  2 Goby races to the borrowed-policy item (3 there) and joins the no-rival-rows item.
