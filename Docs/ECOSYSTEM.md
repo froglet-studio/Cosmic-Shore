@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That** (2026-12-25), three cells:
+
+- **It Is a Boat Until You Pull the Stick**: A flying boat as big as a house just coming up off the water in a harbour, with four engines, two floors, and everybody still having dinner.
+- **He Only Wanted to See Over the Fence**: A man in a garden chair, tied to forty-two weather balloons, a great deal higher up than he had planned, with two aeroplanes going round him to have a look.
+- **They Are Allowed to Do That**: A bridge full of sheep going right round a city, with three men in very good hats in front, and every bus and taxi waiting behind.
+
 **It Comes at Ten and Goes at Three, It Is Always the Same One That Wins, Pass It On and Do Not Read It** (2026-12-25), three cells:
 
 - **It Comes at Ten and Goes at Three**: A dark village behind a big hill, with three enormous mirrors on the top of it sending the sun down into the square, where everybody has put out a chair.

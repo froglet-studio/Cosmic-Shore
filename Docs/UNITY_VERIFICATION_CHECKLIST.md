@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is a Boat Until You Pull the Stick, He Only Wanted to See Over the Fence, They Are Allowed to Do That". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is a Boat Until You Pull the Stick**: Follow it along the water, go in at the back, and fly right down the middle of the dining room between the tables.
+2. **He Only Wanted to See Over the Fence**: Come up past the chair, straight up the strings and in between the balloons, then dive back down to the gardens.
+3. **They Are Allowed to Do That**: Fly over the backs of the sheep, down one side and under the arches, then along the queue to find out who is complaining.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Comes at Ten and Goes at Three, It Is Always the Same One That Wins, Pass It On and Do Not Read It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Comes at Ten and Goes at Three, It Is Always the Same One That Wins, Pass It On and Do Not Read It". Never run in Unity. Toy Box, Cell Selector.
