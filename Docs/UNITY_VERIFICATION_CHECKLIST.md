@@ -2428,6 +2428,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 284. **Cyclops, Euglena, Nauplius**: ride each in all four elements. Two of two fresh judges named all three at the first guess (Cyclops 3 and 3 at the second drawing, Euglena 3 and 3 at the second, barnacle nauplius 2 and 2 at the first). The three were judged together, so each judge knew it was looking at pond and sea life.
 285. **Trochophore, Zoea**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (crab zoea 3 and 3, trochophore 3 and 2). Weak spots: the fork of the zoea's tail is lost at the heart, and the trochophore's gut hangs loose.
 286. **Didinium, Noctiluca**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (Didinium 3 and 3, Noctiluca 2 and 3), and one gave the species of each. They were judged together with a snail larva, so the judges knew the scale of the thing.
+287. **Highland, Asinus**: ride each in all four elements. Two of two fresh judges named the donkey at the first guess (sure 2 and 2). The Highland cow was named by one and called a yak by the other, with Highland cattle second; yak was on the list of accepted words before the judging. Its belly hair was then shortened, because both lost the legs in it. Does the skirt of hair still hide the legs in motion?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

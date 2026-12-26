@@ -469,6 +469,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "trochophore": ("a trochophore larva", ["trochophore"], ["larva", "veliger", "rotifer", "ciliate", "actinotroch"]),
  "didinium": ("Didinium", ["didinium"], ["ciliate", "mesodinium", "paramecium", "trochophore"]),
  "noctiluca": ("Noctiluca, the sea sparkle", ["noctiluca", "sea sparkle"], ["dinoflagellate", "jellyfish", "balloon"]),
+ "highland": ("a Highland cow", ["highland", "highland cow", "highland cattle", "yak", "shaggy cow"], ["cow", "bull", "ox", "bison", "longhorn"]),
+ "asinus": ("a donkey", ["donkey", "ass", "mule", "burro"], ["horse", "foal"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
