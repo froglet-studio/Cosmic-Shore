@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Drew It and Nobody Believed Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Drew It and Nobody Believed Him
+  Description: They were bolted in. The door had ten bolts on, and each of them was as big as your fist, and they did them up with a hammer, and that was the worst part, they said, the noise. It was a steel ball, and it was not as tall as a man, and there were two of them in it, and it was cold. And they went over the side on the end of a rope. It went green, and it went blue, and then it was a blue that he had not got a word for, and he kept trying to. Then it was black. And there were lights in it, and they were swimming about. He had a telephone. There was a lady on the deck at the other end, and he told her everything, all day, and she wrote it down. There is one with five rows of buttons lit up along its side. There is one as long as the boat. They went down half a mile. Nobody had ever been so far and come up again to say. So he told a painter, and she painted them all, and they are lovely. And nobody has ever seen some of those again. So either he made them up, or they are still down there, and they saw him and they did not care for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2f0e547d3ad1739bf5b69b82b876f73, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b0102375fa5a29adeeba9aeab8c40f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6745de04cb239873fc69186e05342196, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 38300200
+    RestlessExitVolume: 38297000
+    FrenzyEnterVolume: 38346600
+    FrenzyExitVolume: 38337000

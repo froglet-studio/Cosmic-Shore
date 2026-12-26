@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Going So Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Going So Well
+  Description: It is a sandy cat with a long black tassel on each ear, and it can jump twice its own length straight up from sitting down. It goes in among the birds as they leave the ground and hits them out of the air with both hands, two at once if it can, and works out where the floor is afterwards. This time there was a core in the way. Come up from where its back feet left, along its belly, round between its arms, past its ears, and out with the birds, who are going everywhere.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16dead702669f435c2fef6906d4945e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9b090eba5b63c8ef940ba6468801387, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 33582200
+    RestlessExitVolume: 33579000
+    FrenzyEnterVolume: 33631600
+    FrenzyExitVolume: 33622000

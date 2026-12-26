@@ -225,7 +225,7 @@ SHOTS = {
 PARTS = {"nucleus": "Scallops", "membrane": "Ammonites", "cytoplasm": ("Diatom", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
+    {"species": "Diatom", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
     {"species": "Halimeda", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
 ]

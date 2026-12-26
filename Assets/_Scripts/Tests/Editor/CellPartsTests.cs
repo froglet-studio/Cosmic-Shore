@@ -145,7 +145,8 @@ namespace CosmicShore.Tests
         public void EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff()
         {
             var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
-            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength", "_RidgeStrength", "_HaloStrength" })
+            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength", "_RidgeStrength", "_HaloStrength",
+                "_TrunkStrength", "_RockStrength" })
             {
                 Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
                 Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");
