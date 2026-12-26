@@ -2799,6 +2799,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 47ed8fe6d6263ab8ce6fc0877887eb4a, type: 2}
     - {fileID: 11400000, guid: f9624d239b9b9c748bdb3d469fc4ae68, type: 2}
     - {fileID: 11400000, guid: 575a7ba7b5de0c56e54d14fabb6f917d, type: 2}
+  - Name: Uca
+    ElementConfigs:
+    - {fileID: 11400000, guid: e79dc15f708f9c6969180f4aeef020ca, type: 2}
+    - {fileID: 11400000, guid: 0c29e48c0eb8fab2aaa3bfaeb554377d, type: 2}
+    - {fileID: 11400000, guid: 9283fb5ef15a17b3307224a75a7d00ad, type: 2}
+    - {fileID: 11400000, guid: 4c3f16a264232de42b15214000868bb3, type: 2}
+  - Name: Tridacna
+    ElementConfigs:
+    - {fileID: 11400000, guid: 833d76146f79d85ab30753086b3802e5, type: 2}
+    - {fileID: 11400000, guid: da7d92258ba43bb22cd5231c6f29ed41, type: 2}
+    - {fileID: 11400000, guid: 64e75a3c5220d0fa16e086ebbe480268, type: 2}
+    - {fileID: 11400000, guid: f52a889c558f6aee124dc1339236986c, type: 2}
+  - Name: Chiton
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5043e5d81bc000ffb85d800b172b6675, type: 2}
+    - {fileID: 11400000, guid: f2b9ad15aac0a1136a2d269988782074, type: 2}
+    - {fileID: 11400000, guid: f958b505dd63409932371279a9f9c4cb, type: 2}
+    - {fileID: 11400000, guid: d2db1b77653b49b9611741e195391db0, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4821,6 +4839,12 @@ MonoBehaviour:
     Description: "an owl butterfly: four very broad round wings with one huge ringed eye on each hind wing, and knobbed feelers"
   - Species: Musca
     Description: "a housefly: two huge eyes with a narrow face between, a striped chest, one pair of broad clear wings held back, six bristled legs"
+  - Species: Uca
+    Description: "a fiddler crab: a great claw on each side, two eyes on long stalks, a square shell wide at the front"
+  - Species: Tridacna
+    Description: "a giant clam: two great ridged shells gaping in front, zigzag lips that fit each other, a soft frilled edge inside"
+  - Species: Chiton
+    Description: "a chiton: eight arched plates in a row, overlapping, with a wide belt round them"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
