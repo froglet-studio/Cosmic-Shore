@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Tripped Over It, The Brakes Are Their Boots, There Is Nobody Holding It** (2026-12-25), three cells:
+
+- **He Tripped Over It**: A palace that one postman built by himself in thirty-three years, with three giants holding up the front, out of stones that he found on his round.
+- **The Brakes Are Their Boots**: A steep town where it never snows, with sledges made of baskets going down it, and two men in straw hats on the back of each one.
+- **There Is Nobody Holding It**: A pond for a stage, with four dragons dancing on it and spitting fire, and eight people behind the curtain in water up to their waists.
+
 **He Is Not Going In Today, This One Is Leaving Right Now, He Did Not Ask for It** (2026-12-25), three cells:
 
 - **He Is Not Going In Today**: A bridge into the city at half past eight, with two hundred people going over it in the same black hat, and one with a kite going the other way.
