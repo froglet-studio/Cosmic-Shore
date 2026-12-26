@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Only Went In to Make the Tea**: Fly out along a finger to its cap, and round under the rim.
+2. **That Was the Last Tin of It**: Fly down a rope from the tin, round the coil, and in between the drips.
+3. **One Way In, and It Goes Everywhere**: Fly the whole passage from the start, or go up over the walls and cheat.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years". Never run in Unity. Toy Box, Cell Selector.

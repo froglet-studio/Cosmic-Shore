@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere** (2026-12-25), three cells:
+
+- **I Only Went In to Make the Tea**: A star has exploded and one person missed it. The gas has come out in forty fingers that roll over into mushrooms at the end, as it does in real ones, and a small star in the middle spins with two beams.
+- **That Was the Last Tin of It**: Six tins of very thick paint have been knocked over. Each pours in one smooth rope that folds itself into a neat coil at the bottom, as real paint and honey do.
+- **One Way In, and It Goes Everywhere**: One passage visits every place on the outside of the core once and never crosses itself. It is a Hilbert curve folded over the six sides of a box, and its walls change colour so you can tell how far you have come. Somebody has left a string behind them.
+
 **Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years** (2026-12-25), three cells:
 
 - **Somebody Has Put Their Whole Arm In**: A chocolate fountain at the top of the core and another at the bottom. Chocolate falls in long smooth curtains from one dish to a bigger one, and guests stand round with fruit on sticks.
