@@ -15990,6 +15990,14 @@ And three with not very much time:
 
 They ask for a creature that winds itself up first and lets go all at once, for one that has one evening and dances all of it, and for one that grew a machine part and used it.
 
+And three who would rather not:
+
+- **The First Step Is a Hundred Metres**: a day-old barnacle gosling on its way down the cliff, with the core falling beside it.
+- **There Is a Snake on Each Corner**: an atlas moth just out of its cocoon, its wings hanging each side of the core like curtains.
+- **He Is Staying Exactly Where He Is**: a cross lumpsucker stuck to the top of the core, minding his eggs.
+
+They ask for a creature that jumps first and learns to fly a good deal later, for one that has somebody frightening painted on its edges, and for a father that will not let go.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

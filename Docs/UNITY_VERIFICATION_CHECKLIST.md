@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The First Step Is a Hundred Metres, There Is a Snake on Each Corner and He Is Staying Exactly Where He Is (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The First Step Is a Hundred Metres**: come over the edge of the cliff, fall past the big gosling, round the core, and pull out above the grass. Does it read as falling?
+2. **There Is a Snake on Each Corner**: come in between the wings, round the core, and out to a top corner. Does the corner read as a snake's head?
+3. **He Is Staying Exactly Where He Is**: come in at the face, over the knobs, and round under the sucker to the eggs. Does the look on his face read?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Could Go at Any Moment, It Had Plans for Tomorrow and It Came with Gears (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
