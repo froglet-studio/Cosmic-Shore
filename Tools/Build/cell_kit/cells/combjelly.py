@@ -139,7 +139,7 @@ SHOTS = {
     "line": {"pos": at(1040, -160, 420).tolist(), "target": at(260, 40, 0).tolist(), "fov": 108},
 }
 FLORA = [
-    {"species": "Diatom", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Diatom", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MermaidCup", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 1.0},
