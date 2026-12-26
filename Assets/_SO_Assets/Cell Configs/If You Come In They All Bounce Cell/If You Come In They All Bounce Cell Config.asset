@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Come In They All Bounce Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Come In They All Bounce
+  Description: In the day they hang up together in the dark corner under the bank, two or three hundred of them, with their legs hooked through each other's legs until nobody could say whose is whose. If anything touches one of them, that one starts to bounce, and then the next one does, and in a moment the whole crowd is going up and down like one large animal that nobody would care to eat. Come up through the feet into the middle, round the core, and out through a gap in the knees. You will set them off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8174cdfbc3c9a20441999001db1a48d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee394f9608321607ff1f5851b3a54bda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 34676200
+    RestlessExitVolume: 34673000
+    FrenzyEnterVolume: 34729600
+    FrenzyExitVolume: 34720000
