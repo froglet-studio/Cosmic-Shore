@@ -263,6 +263,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "colinus": ("nest", "clutch"),
  "lycosa": ("wolf spider", "wolf-spider", "lycosa"),
  "cymothoa": ("tongue-eating louse", "tongue eating louse", "tongue louse", "tongue-eating isopod", "cymothoa"),
+ "vipera": ("two snakes", "snakes", "caduceus", "adders", "vipers", "pair of snakes"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
