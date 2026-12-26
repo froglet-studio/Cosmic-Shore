@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Always Room for a Smaller One**: Go through from a big one to a smaller one to a smaller one, and see where you have to stop.
+2. **Get Ready, Here It Comes Again**: Fly along with a wave at the height of their hands, and find the person with the pie.
+3. **It Has Got to Be Orange This Time**: Skim round the bowl behind the ball and drop through the pockets.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On". Never run in Unity. Toy Box, Cell Selector.

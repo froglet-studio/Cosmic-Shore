@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time** (2026-12-25), three cells:
+
+- **There Is Always Room for a Smaller One**: The space round the core is packed with balls, always the biggest that would still fit, so that each touches its neighbours and leaves a gap for a smaller one. They are made of hoops, so you can see and fly through them.
+- **Get Ready, Here It Comes Again**: A stadium with the core for its pitch and about a thousand people in two stands. Three waves are running round it, made only of people standing up and sitting down. One person with a pie is not getting up.
+- **It Has Got to Be Orange This Time**: A gambling wheel right round the core with thirty-seven pockets. The ball is on its last lap and everybody has put everything on orange.
+
 **It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On** (2026-12-25), three cells:
 
 - **It Makes Its Own Wind**: A great fire has started to turn, and winds itself up round the core into a hollow rope of flame, faster the nearer it gets to the middle. The fire brigade is underneath, and one person has brought a marshmallow.
