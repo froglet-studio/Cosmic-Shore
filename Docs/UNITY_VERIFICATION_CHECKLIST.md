@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Will Not Let Her on the Bus**: Join in behind one of the big fans of feathers and go down the middle of the road. Go between the legs of the ones on stilts, and up over the bunting to see the whole town.
+2. **He Is Winning, but He Has Not Got Anybody on Him**: Go round the course with them and jump every hedge. Then catch up with the one in front, and come back past the big stand and all of the hats.
+3. **This One Still Goes**: Drop into the ring over the tyres and go round it between the bonnets. Come out up the bank, over the heads of the crowd, and look at the ones that they are planning to drive home in.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go". Never run in Unity. Toy Box, Cell Selector.

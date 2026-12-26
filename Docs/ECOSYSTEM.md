@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes** (2026-12-25), three cells:
+
+- **They Will Not Let Her on the Bus**: A carnival going all the way round a town in the middle of the night, with people in the middle of feather costumes as wide as the street. The steel drums are on the back of two lorries. There is a bus at the stop with its door open, and she has asked it twice.
+- **He Is Winning, but He Has Not Got Anybody on Him**: A horse race over nine hedges, with ten of the horses in the air at the same time. Five of the riders are sitting on the grass. The horse in front is a long way ahead, and has nobody on his back at all.
+- **This One Still Goes**: Fourteen things in a muddy ring, all driving into each other until only one of them is left. One is on its roof, some are steaming, and somebody has brought a caravan. The man on top of the pile has a flag and is trying to see who has won.
+
 **And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go** (2026-12-25), three cells:
 
 - **And the Wardrobe Is Coming on the Next One**: A street with far too many scooters on it, and something enormous tied on the back of every one. There is a wardrobe, a pig, a bath, a tree in a pot and a family of four. Nobody has ever found out which wire belongs to which house.
