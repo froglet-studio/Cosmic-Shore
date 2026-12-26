@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Fits, It Clicks, It Locks Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Fits, It Clicks, It Locks
+  Description: It is one thread, seven thousand letters long, borrowed from a germ. You put it in a tube with two hundred short bits that each know two places they would like to hold together, and you warm it up and let it cool while you go to lunch, and when you come back there are a hundred million boxes. Each has a lid. Each lid has two locks, and the key for them is something that only a sick cell has on its doorstep. So it goes round, shut, minding its own business. Then something says the right word to it, twice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2ac1d9ca69c3e5702944528728d044f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4dd15322a81244f9f7653d2375fde7ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fc82182561ec41a3173c48a2029c324, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 17126200
+    RestlessExitVolume: 17123000
+    FrenzyEnterVolume: 17173600
+    FrenzyExitVolume: 17164000
