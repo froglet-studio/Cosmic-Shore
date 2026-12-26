@@ -64,10 +64,28 @@ def build():
     return np.stack(frames), np.array([f[2] for f in FORMS7], np.float32), [f[0] for f in FORMS7]
 
 
+def thicken(frames, names, which, gain=2.5, grow=0):
+    """Faint thin animals (dragonfly wings, nettle tentacles) are cheap to lose: an empty grid scores almost as well.
+    Make them solid: a (2*grow+1)^3 max filter, then alpha (and premultiplied colour) times gain, capped at 1."""
+    from scipy.ndimage import maximum_filter
+    out = frames.copy()
+    for i, n in enumerate(names):
+        if n not in which:
+            continue
+        for t in range(out.shape[1]):
+            f = out[i, t]
+            f = np.stack([maximum_filter(f[..., c], size=2 * grow + 1) for c in range(4)], -1) if grow else f
+            k = np.minimum(gain, 1.0 / np.maximum(f[..., 3:4], 1e-6))
+            out[i, t] = f * k
+    return out
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--sheet", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--sheet", default=""); ap.add_argument("--thicken", default="")
     a = ap.parse_args()
     fr, codes, names = build()
+    if a.thicken:
+        fr = thicken(fr, names, a.thicken.split(","))
     np.savez_compressed(a.out, frames=fr.astype(np.float16), codes=codes, names=np.array(names))
     for n, f in zip(names, fr):
         print(n, "cells/frame", [int((k[..., 3] > 0.1).sum()) for k in f])
