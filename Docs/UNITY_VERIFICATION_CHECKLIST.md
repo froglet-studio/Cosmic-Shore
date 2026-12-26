@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Rest Is Exaggeration, You Will Not Feel a Thing and They All Do It at Once (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Rest Is Exaggeration**: go in under the hair, past the core, over the nose and up the horn. Does it read as one animal from the way in?
+2. **You Will Not Feel a Thing**: go in between two jaws, round the core and down the throat. Is there room at the narrow end to turn round?
+3. **They All Do It at Once**: go round the leaf, in and out of the tails, then through the hole past the core. Is the hole wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Eyes Are Made of Stone, It Walks on Its Fingers and It Has Tied Itself Down (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
