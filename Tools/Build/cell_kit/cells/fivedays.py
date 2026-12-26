@@ -124,7 +124,7 @@ SHOTS = {
     "glass": eye([-240, 1110, 60], [0, 0, 0], 112),
     "back": eye([420, 660, 840], [0, -40, 0], 110),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Constellation", "cytoplasm": ("Dust", "rays"), "sky": "Beacon"}
+PARTS = {"nucleus": "Clocks", "membrane": "Constellation", "cytoplasm": ("Dust", "rays"), "sky": "Beacon"}
 FLORA = [
     {"species": "CenturyPlant", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Dahlia", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

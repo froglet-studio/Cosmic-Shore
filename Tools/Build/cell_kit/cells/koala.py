@@ -16,7 +16,7 @@ KEY = "koala"
 SEED = 709
 NAME = "Not Before Thursday"
 DESCRIPTION = "A koala has its arms and legs round the core and its chin on top, and is fast asleep. Koalas sleep for twenty hours a day, and this one is behind. Fly round the edges of its ears, past the big smooth nose, and down among the gum leaves. You may be as loud as you like."
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Grove", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living koala and a tree that did its best to be left alone",
     "today": "sleep is something that happens to a creature for a moment",

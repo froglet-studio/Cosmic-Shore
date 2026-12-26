@@ -119,7 +119,7 @@ SHOTS = {
     "column": {"pos": (A * 640 + T.round_about(A, 1) * 190).tolist(), "target": (A * 600).tolist(), "fov": 88},
     "drift": {"pos": (W.unit(A + B) * 500).tolist(), "target": (W.unit(A * 2 - B) * 520).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Geese", "cytoplasm": ("Leaf", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Grove", "membrane": "Geese", "cytoplasm": ("Leaf", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 20, "cap": 30, "sites": W.BED, "scale": 1.5},
     {"species": "Fiddlehead", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.3},

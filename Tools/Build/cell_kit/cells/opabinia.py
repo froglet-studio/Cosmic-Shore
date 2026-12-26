@@ -16,7 +16,7 @@ KEY = "opabinia"
 SEED = 1096
 NAME = "The Professors Laughed"
 DESCRIPTION = "It has five eyes on stalks, and a nose like the hose of a vacuum cleaner with a hand on the end. It has a row of flaps down each side and a tail like a shuttlecock. It is a real animal. The first time a picture of it was put up in front of a room of professors, the room fell about. The core is what it has found. Fly along the hose from the face to the hand."
-PARTS = {"nucleus": "Windings", "membrane": "Kelp", "cytoplasm": ("Drop", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Coral", "membrane": "Kelp", "cytoplasm": ("Drop", "clumps"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living opabinia and the weed it is looking through",
     "today": "a creature has two eyes, or none",

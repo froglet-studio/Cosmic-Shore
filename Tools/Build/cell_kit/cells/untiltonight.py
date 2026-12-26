@@ -165,7 +165,7 @@ SHOTS = {
     "tear": eye(at(-1000, -120, 380), at(200, -520, -60), 104),
     "coil": eye(at(-700, 520, 720), at(100, 0, 0), 106),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Telegraph", "cytoplasm": ("Pappus", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Clocks", "membrane": "Telegraph", "cytoplasm": ("Pappus", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "stalkeyedfly"
 SEED = 1099
 NAME = "Mine Are Further Apart"
 DESCRIPTION = "His eyes are not on his head. They are out on the ends of two long stalks, further apart than he is long, and that is what he is proud of. When two of them want the same blade of grass they do not fight. They stand face to face and see whose eyes are wider. The core is his head. Fly out along a stalk to the eye, and see what he sees from there."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Web", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living stalk-eyed fly, and one that has come to measure",
     "today": "creatures that want the same thing fight for it",

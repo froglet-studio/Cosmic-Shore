@@ -107,7 +107,7 @@ SHOTS = {
     "beak": {"pos": (D0 * 1060 + O0 * 480 + S0 * 90).tolist(), "target": (D0 * 890).tolist(), "fov": 88},
     "below": {"pos": (D1 * 560 + S1 * 330 + O1 * 200).tolist(), "target": (D1 * 800).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Grain", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Flutter", "membrane": "Fronds", "cytoplasm": ("Grain", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "BirdOfParadise", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "Protea", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.8},

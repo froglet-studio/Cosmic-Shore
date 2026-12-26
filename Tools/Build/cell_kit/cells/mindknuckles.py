@@ -151,7 +151,7 @@ SHOTS = {
     "wall": eye(_O * 470 + _S * 420 + A * 330, -_O * 500 - _S * 400, 104, A),
     "outside": eye(-_O * 960 + _S * 560 + A * 100, [0, 0, 0], 104, A),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

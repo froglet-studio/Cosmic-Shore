@@ -145,7 +145,7 @@ SHOTS = {
     "along": eye(at(2.4, 900, 420), at(-0.6, 500, 0), 104),
     "back": eye(-AX * 900 + T * 500, [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Columns", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Columns", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

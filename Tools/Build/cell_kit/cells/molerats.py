@@ -16,7 +16,7 @@ KEY = "molerats"
 SEED = 953
 NAME = "Leave Some and It Grows Back"
 DESCRIPTION = "Naked mole rats look like that because nobody can see them. One root as big as this will feed the whole family for a year, as long as they are careful to eat only the middle and leave it alive. Three of them have dug their way in, teeth first. Fly in past a pair of teeth, round the root under their chins, and out along somebody's very wrinkled back."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Marchers", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living naked mole rats and one very big root",
     "today": "a creature eats a plant until it is gone",

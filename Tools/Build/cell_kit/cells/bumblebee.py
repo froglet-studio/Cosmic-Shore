@@ -16,7 +16,7 @@ KEY = "bumblebee"
 SEED = 1009
 NAME = "Do Not Tell Her It Is Heavy"
 DESCRIPTION = "A bumblebee is not a graceful thing, but she gets there. She has found the core, decided it is hers, picked it up in all six legs and set off home with it. She flies by shoving the air about rather than by gliding. Fly in between her legs, round the core, up behind a wing and along the fur of her back."
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Posy", "membrane": "Cilia", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living bumblebee",
     "today": "a creature eats what it finds where it finds it",

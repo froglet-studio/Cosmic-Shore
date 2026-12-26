@@ -16,7 +16,7 @@ KEY = "flyingfrog"
 SEED = 1141
 NAME = "It Is Mostly Feet"
 DESCRIPTION = "It lives at the top of the forest and has never liked the stairs. When it wants to be somewhere else it jumps, and opens all four of its feet, and each of them is the size of the rest of it. Then it steers with whichever one it likes. It has never been known to look down. The core is its stomach, and is having a lovely time. Fly in under a foot, between two toes, and round behind it to see where it is going."
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Grove", "membrane": "Cilia", "cytoplasm": ("Leaf", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living flying frog in a rainforest",
     "today": "a creature with no wings stays up only while it is standing on something",

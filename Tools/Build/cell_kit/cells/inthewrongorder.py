@@ -116,7 +116,7 @@ SHOTS = {
     "slit": eye([-1010, 330, -420], [80, -60, 0], 104),
     "above": eye([200, 1060, -360], [160, 0, 0], 108),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Atom", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Mistletoe", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Asterionella", "element": "Space", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.6},

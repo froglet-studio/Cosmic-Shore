@@ -144,7 +144,7 @@ SHOTS = {
     "feet": eye([700, 60, -900], [120, -240, -420], 102),
     "side": eye([-1000, 460, -330], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Circuit", "cytoplasm": ("Dust", "rays"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Atom", "membrane": "Circuit", "cytoplasm": ("Dust", "rays"), "sky": "Lanterns"}
 FLORA = [
     {"species": "MushroomCoral", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "BubbleCoral", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

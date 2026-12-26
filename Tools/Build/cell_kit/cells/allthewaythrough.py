@@ -130,7 +130,7 @@ SHOTS = {
     "down the hole": eye([120, 420, -860], [0, 0, 0], 100),
     "outside": eye([900, 660, 420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Sunflowers", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Clocks", "membrane": "Sunflowers", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

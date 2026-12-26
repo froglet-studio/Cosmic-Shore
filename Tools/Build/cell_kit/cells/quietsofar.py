@@ -179,7 +179,7 @@ SHOTS = {
     "volcanoes": eye([700, 850, -620], [150, 700, 0], 98),
     "underneath": eye([330, -860, -640], [-60, -300, 0], 100),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Masonry", "cytoplasm": ("Ash", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Masonry", "cytoplasm": ("Ash", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

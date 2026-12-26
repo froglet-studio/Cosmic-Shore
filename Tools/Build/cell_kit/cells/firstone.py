@@ -132,7 +132,7 @@ SHOTS = {
     "bubble": eye(X * 900 + UP * 480 + Z * 460, X * 200 - Z * 260, 100),
     "above": eye(UP * 700 + Z * 760 - X * 420, -Z * 420 - UP * 120, 104),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Wicker", "cytoplasm": ("Diatom", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Molecule", "membrane": "Wicker", "cytoplasm": ("Diatom", "even"), "sky": "Tissue"}
 FLORA = [
     {"species": "Allium", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Snowdrop", "element": "Time", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},

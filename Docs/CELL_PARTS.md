@@ -104,6 +104,16 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Molecule | a folded molecule, balls on sticks | chemistry, the inside of living cells |
 | Caps | toadstools with their feet together | fungi, damp woods |
 | Jellies | jellyfish drifting round on three levels | open water, drifting things |
+| Firs | a wood of small firs in skirts | conifer woods, snow |
+| Grove | round-headed trees, as a child draws them | broad-leaved woods, orchards |
+| Posy | open flowers on short stalks | one flower or many, gardens |
+| Band | horns, drums and bells pointing outward | music, noise, waves |
+| Toolbox | hammers, spanners, saws and screwdrivers | tools, machines, making and mending |
+| Reels | cotton reels, each one's thread going to the next | sewing, rope, thread, spirals |
+| Flutter | butterflies going round on three tilted ways | meadows, flowers, insects |
+| Marchers | ants in file on hoops of twig, some with a leaf | insects, forest floors |
+| Clocks | six clock faces, no two agreeing | time, waiting, slow things |
+| Atom | balls racing round a knot of balls on tilted hoops | physics, light, stars |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -116,7 +126,7 @@ for every cell) before drawing a set, and draw for the open cells.
 them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
 its ribs, or as many small copies standing out from the middle.
 
-**Twenty-three of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**Twenty-seven of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.

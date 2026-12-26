@@ -181,7 +181,7 @@ SHOTS = {
     "bow": eye(at(0, -0.4, 1.9, 330), at(0, -0.3, 1.0, 0), 92),
     "inside": eye((330, 330, 330), (640, -120, 40), 104),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Score", "cytoplasm": ("Dust", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Band", "membrane": "Score", "cytoplasm": ("Dust", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Trumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},
     {"species": "GlowThreads", "element": "Time", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.3},

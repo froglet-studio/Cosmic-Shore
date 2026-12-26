@@ -16,7 +16,7 @@ KEY = "tamarin"
 SEED = 1194
 NAME = "All of Them Have One"
 DESCRIPTION = "It is a monkey you could keep in a teapot, and it has the moustache of a general. It hangs down on both sides as far as the elbows and turns out at the ends. His wife has one. The baby has one. They were named after an emperor, for a joke, and then the joke went in a book and now it is official. It is looking at you as if you had come about the job. Come up between the two halves of it, past the core, over the nose and into the leaves."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Grove", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living emperor tamarin in a tree",
     "today": "you can tell who is in charge by looking",

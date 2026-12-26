@@ -212,7 +212,7 @@ SHOTS = {
     "along": eye([-90, -900, -560], [30, 0, -420], 100),
     "behind": eye([420, -260, 1040], [-40, -60, 0], 98),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Beads", "cytoplasm": ("Note", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Band", "membrane": "Beads", "cytoplasm": ("Note", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "krill"
 SEED = 1127
 NAME = "There Are Quite a Few of Them"
 DESCRIPTION = "One of them weighs about as much as a paper clip, and all of them together weigh more than all of us. You can see its dinner through its side, which is green, and its lights, which are blue, and it turns those off when something big goes by underneath. It combs the water with its legs and eats what is on the comb. The core has got into the basket. Go in between two legs, round, and out by the tail before it flicks."
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Jellies", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living krill under the ice, one of a cloud",
     "today": "a creature that eats has to go and find one thing at a time",

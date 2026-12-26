@@ -121,7 +121,7 @@ SHOTS = {
     "clean": {"pos": (-HEART * 960 + Y * 520).tolist(), "target": (-HEART * 740).tolist(), "fov": 92},
     "front": {"pos": (X * 980 - HEART * 420).tolist(), "target": (X * 700 + HEART * 160).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Labyrinths", "cytoplasm": ("Barb", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Reels", "membrane": "Labyrinths", "cytoplasm": ("Barb", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Lupin", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
