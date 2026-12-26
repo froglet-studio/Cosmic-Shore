@@ -2906,6 +2906,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 There Is Somebody in My Place, She Is Standing Right Next to Him and It Has Never Once Had a Drink (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Is Somebody in My Place**: come along the front of the row, round behind the core and out over the top. Do they read as birds sitting in a row?
+2. **She Is Standing Right Next to Him**: come in under the bill, up past the core and in and out of the three danglers. Is there room between them?
+3. **It Has Never Once Had a Drink**: go up the back, along the neck over the core and off the end of the nose. Does it read as an animal standing up?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Will Use Them, Somebody Has Been Twisting It and All of Them Have One (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

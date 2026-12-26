@@ -15926,6 +15926,14 @@ And three that carry something splendid on either side of the core:
 
 They ask for a creature that arms itself with other creatures and looks after them, for a goat whose horns nobody could possibly explain, and for a very small creature with something very large on its face.
 
+And three that have made room for the core:
+
+- **There Is Somebody in My Place**: bee-eaters lined up on one twig to keep warm, with the core in the warm place in the middle, and one more who wants to be let in.
+- **She Is Standing Right Next to Him**: a bellbird singing the core out of its open bill at his mate, with three long wattles hanging down in front.
+- **It Has Never Once Had a Drink**: a gerenuk standing on its hind legs, with its neck over the core, eating the top of a thorn tree.
+
+They ask for small bright creatures that keep warm by sitting in a row, for a creature so loud that the one it is singing to has to lean back, and for a creature that gets to the top of things by standing up.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
