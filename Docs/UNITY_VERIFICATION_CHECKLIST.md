@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Said It Would Be Out by Friday**: Go over the lip and round the ledges on the way down, under the fallen drill, and come up past the marshmallows.
+2. **Nobody Is Driving Any of These**: Go over the hill behind the engine, follow a loose wagon through the points, and run along the top of the trains to where the lines come back together.
+3. **They Can Only See the Front of It**: Go round behind the scenery and over the dragon, up the ropes to the lamps, and then find the gap in the curtain.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round". Never run in Unity. Toy Box, Cell Selector.

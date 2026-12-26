@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It** (2026-12-25), three cells:
+
+- **They Said It Would Be Out by Friday**: A great round hole in a desert, going down in ledges, with fires burning on every ledge because somebody lit the gas fifty-four years ago. The drill that began it is lying on its side in there, and people have come with tents to sit round the edge.
+- **Nobody Is Driving Any of These**: A railway yard on the inside of a great hoop, where one line goes over a little hill and splits and splits again into sixteen. An engine pushes the wagons up from behind, and after the top they roll down into the right train by themselves.
+- **They Can Only See the Front of It**: Behind the scenes of a theatre that goes all the way round, with painted trees held up by sticks and bags of sand, ropes going up to a floor made of slots, a sheet of tin for the thunder, a dragon with people in it, and a curtain with somebody peeping through.
+
 **The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round** (2026-12-25), three cells:
 
 - **The Wind Reads Them Out**: Nine mountains with a tall pole on the top of each, and ropes of little flags from every pole to the next one and down to the ground all round. The colours always come in the same order, and the wind blows them all the same way.
