@@ -35427,6 +35427,20 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Six forests, It Was So Cheerful in July to Would Anybody Like One (2026-12-26, `claude/forest-cells-92`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{snapdragonskull,hotlips,duckorchid,swaddledorchid,ballerinaorchid,slipperwort}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was So Cheerful in July: in at the mouth, round the core, and out of an eye.
+- [ ] It Is Not Kissing You: between the lips, round the core, and out at a corner.
+- [ ] Just About to Leave: in at the flank, round the core, up the neck and off the end of the beak.
+- [ ] Only Just Gone Off: in under the hood, round the face, and down inside the blanket to the toes.
+- [ ] On One Leg Since August: in under the skirts, round the core, and out along an arm.
+- [ ] Would Anybody Like One: in over the tray, round the core, and up behind the eyes.
+
 ## 🔴 Three forests, What Are You Looking At to There Was Only One on Monday (2026-12-26, `claude/forest-cells-91`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeyorchid,spiralaloe,waterhyacinth}.py`.
