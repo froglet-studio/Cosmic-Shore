@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine** (2026-12-25), three cells:
+
+- **They Were Trees on Tuesday**: A mountain of fat white monsters, which are fir trees that have been snowed on sideways, lit by coloured lamps. A cable car goes over the top, and skiers come down between them.
+- **He Came Down Here for a Drink**: Tall thin islands standing straight up out of flat water, some with a hole right through, with ribbed brown sails between them and a dragon lying along the bottom.
+- **It Is Not an Engine**: Hills combed all over with purple rows of lavender, with sunflowers next door, one stone house, white boxes and four million bees.
+
 **Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up** (2026-12-25), three cells:
 
 - **Nobody Has Told the Rock That It Is Not Water**: A valley of striped rock that goes up and down like the sea and curls over at the top like a wave.

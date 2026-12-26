@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Were Trees on Tuesday**: Ski down between the monsters, then go up past the cable car and look at which way they are all leaning.
+2. **He Came Down Here for a Drink**: Go in and out between the islands, through one with a hole, and follow his back round to his head.
+3. **It Is Not an Engine**: Fly down one row the whole way, over the top of the hill, and round the house.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up". Never run in Unity. Toy Box, Cell Selector.
