@@ -35,7 +35,8 @@ paper windmills (0.22) and one great windmill with the core for its pin are two 
 **Say in textbook words what it is, too.** A line `SUBJECT = "..."` after DESCRIPTION ("A protein folding: a long chain of amino acids, coils called helices, flat arrows in a sheet"). Our stories go round their subject and never
 name it, so two stories about one thing share no words: a string that folds into a key scored 0.18 against The Fold and was drawn, flown and written; its textbook line scored 0.39. Two hundred oars scored 0.16 against The Pull, and 0.57 in plain
 words. `near` lists under "in plain words" the six cells whose own first line or SUBJECT shares the most, and the rarest, of its words. **Read all six, whatever their place**:
-"Inside a lithium battery" scored 0.13 against "The inside of a phone's battery" and a second battery was drawn. Put every name the thing goes by in the line (water bear, tardigrade; hay fever, pollen allergy): later stories are held against it. Nobody plays it: it is for the next session.
+"Inside a lithium battery" scored 0.13 against "The inside of a phone's battery" and a second battery was drawn. Put every name the thing goes by in the line (water bear, tardigrade; hay fever, pollen allergy): later stories are held against it. Nobody plays it: it is for the next session. The science cells from before these lines have theirs in `Tools/Build/cell_kit/subjects.txt`: a search for kinesin scored 0.12 against The Haul until
+its textbook words were there (0.46 now). When `near` misses a cell you find by hand, add its words there.
 
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:

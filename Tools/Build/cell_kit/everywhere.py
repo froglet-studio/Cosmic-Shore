@@ -80,6 +80,12 @@ def cells():
             yield f"#{number} {title}", texts(ref, new)
 
 
+def older():
+    """{key: textbook words} for the science cells made before there were SUBJECT lines."""
+    with open(os.path.join(REPO, os.path.dirname(HERE), "subjects.txt"), encoding="utf-8") as f:
+        return dict(line.strip().split(": ", 1) for line in f if ": " in line and not line.startswith("#"))
+
+
 def says(path, text):
     """(name, what it is, description) as a cell file states them."""
     name = re.search(r'(?m)^NAME = (["\'])(.+?)\1', text)
@@ -152,10 +158,12 @@ def tell(found):
 
 def near(files):
     """For each cell file, finished or only its first line, NAME and DESCRIPTION, the three cells most like it, and whether its key or its name is gone already."""
-    known = {}
+    known, words = {}, older()
     for _where, told in cells():
         for path, text in told:
-            known[os.path.basename(path)[:-3]] = says(path, text)
+            key = os.path.basename(path)[:-3]
+            name, about, story = says(path, text)
+            known[key] = name, f"{about} {words[key]}" if key in words else about, story
     seen = collections.Counter(w for name, about, told in known.values() for w in set(stems(" ".join((name, about, told)))))
     print(f"read {len(known)} cells. {READ_IT} or more: very likely the same subject. {FREE:.2f} or more: read that cell first. Under that: nearly always free.")
     for file in files:
