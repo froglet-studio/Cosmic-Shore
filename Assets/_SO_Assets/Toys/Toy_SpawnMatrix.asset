@@ -2961,6 +2961,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5198c176f3e89073e1f5e5bcbb24b503, type: 2}
     - {fileID: 11400000, guid: 91a58bf364de4e45112304073ff33aac, type: 2}
     - {fileID: 11400000, guid: 5f18a9b39346557af1fee6e1f19863cf, type: 2}
+  - Name: Giraffa
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5e4dbdef1043bbd4515121e35b3c8c32, type: 2}
+    - {fileID: 11400000, guid: be21926ae57224812835691772d2c7ed, type: 2}
+    - {fileID: 11400000, guid: 840139272030dc59048c2c6493825765, type: 2}
+    - {fileID: 11400000, guid: 241bec4d7221dbfd79f5107a53ba9a41, type: 2}
+  - Name: Equus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 30e8eb136ab0afe1f22f0fa86ec46d83, type: 2}
+    - {fileID: 11400000, guid: 08590a1bc3ecaf4d549c8e32ab459bc1, type: 2}
+    - {fileID: 11400000, guid: 5bb1405001523875b70f27af9ed0662e, type: 2}
+    - {fileID: 11400000, guid: 7abfcd79068788a97a0c7ddd4b549a54, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -5037,6 +5049,10 @@ MonoBehaviour:
     Description: "two bottlenose dolphins beak to beak: each arched like a bow, hooked fin, curved flippers, broad flat flukes"
   - Species: Agapornis
     Description: "two lovebirds: stout little parrots with big round heads and hooked bills touching, a short square tail each"
+  - Species: Giraffa
+    Description: "two giraffes leaning head to head: long necks, knobbed horns, sloping backs, four long legs and a tufted tail each"
+  - Species: Equus
+    Description: "two horses nose to nose: ears pricked, arched necks, a mane down one side, four legs and a long full tail each"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
