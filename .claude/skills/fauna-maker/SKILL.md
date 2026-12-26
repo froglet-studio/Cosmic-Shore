@@ -639,10 +639,10 @@ named in at least one round):
   - **One closed body; a mouth is a wedge cut into its front.** An anglerfish drawn as two mirrored lobes that met
     only at the tail was a moth to both readers: the gap between the halves read as the gap between wings. One solid
     disc with a short wedge mouth, a few thick fangs, a ring for an eye and one plain lamp was an anglerfish to both.
-  E **When judges name the wrong animal, add the part only yours has.** Two long tail streamers with a sharp face
+  - **When judges name the wrong animal, add the part only yours has.** Two long tail streamers with a sharp face
     are a swallow, and with big eyes a goldfish. A blunt snout, four slanting gill slits and the notch near the tail
     tip made the same body a thresher shark to both judges. Improving the parts it shares with the wrong animal
-    (a finer nose, a neater eye) only made the wrong name surer. A narrow neck at the heart also says "bird": for a
+    (a finer nose, a neater eye) only swapped one wrong name for another. A narrow neck at the heart also says "bird": for a
     fish, let the first points of Side and Face leave the heart almost sideways so the two outlines join.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
