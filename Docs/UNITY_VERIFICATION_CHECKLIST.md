@@ -35452,6 +35452,20 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Six forests, He Is Only Stretching to It Began So Well (2026-12-26, `claude/forest-cells-94`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{deadmansfingers,cordycepsant,barrelcactus,mandrake,doveorchid,shaggyinkcap}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] He Is Only Stretching: in between the fingers, across the palm, round the core, and out past the thumb.
+- [ ] Something on Its Mind: in between the legs, over the back, up the stalk, and round inside the head.
+- [ ] Do Sit Down: in by the slice, round the core, down between the ribs, and up through the flowers.
+- [ ] Put It Back: in at the mouth, round the core, and out under one arm.
+- [ ] Everybody Lowers Their Voice: in over the lip, under the wing, round the core, and out.
+- [ ] It Began So Well: up under the hem, between the drips, round the core, and out through the gap in the curls.
+
 ## 🔴 Six forests, Waiting for the Weather to He Has Not Been Back for Them (2026-12-26, `claude/forest-cells-93`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{birdsnestfungus,lionsmanefungus,veiledlady,jellyear,parrotflower,breeches}.py`.
