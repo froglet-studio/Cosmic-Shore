@@ -196,7 +196,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Halimeda", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaPen", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaFan", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

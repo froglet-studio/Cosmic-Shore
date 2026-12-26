@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Back in the Spring Cell Config
+  m_EditorClassIdentifier:
+  CellName: Back in the Spring
+  Description: It is a cricket about the size of a mouse, and it lives under a stone near the top of a mountain where the nights are ten below. It does not hibernate, and it does not go anywhere warm. It just freezes. Its blood goes to ice and its heart stops, and it stands there with one foot up like something in a museum. Then the sun gets round to the stone, and it puts the foot down. Come in between the feelers, over its back, down past the big spiny knees, and in under it where the core is keeping one small part of it warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98160ccd38786f0fee3dba8bcd42b609, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: abf59ab09e60b77f46ee4586251145d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 70331200
+    RestlessExitVolume: 70328000
+    FrenzyEnterVolume: 70378600
+    FrenzyExitVolume: 70369000

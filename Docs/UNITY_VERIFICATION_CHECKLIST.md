@@ -3104,6 +3104,93 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Not Look Up, He Always Reverses In, It Can Manage, Thank You, Help Yourselves, Backwards, and in Yellow Trousers, Back in the Spring, He Has Been Practising, Strictly Speaking, It Is Falling and Everybody Sway (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Look Up**: come up from under the core and meet the falcon. Does it look fast?
+2. **He Always Reverses In**: fly between the tusks and round the core. Do you see a face at once?
+3. **It Can Manage, Thank You**: follow the beetle over the core. Is it clear that it is one beetle, five times?
+4. **Help Yourselves**: fly along her back past the young. Can you tell which end is her head?
+5. **Backwards, and in Yellow Trousers**: fly along the branch. Do the three birds read as birds?
+6. **Back in the Spring**: come in between the feelers and under the knees. Is there room?
+7. **He Has Been Practising**: fly up his front and over the fan.
+8. **Strictly Speaking, It Is Falling**: come up from below. Do the trees on both sides leave enough sky?
+9. **Everybody Sway**: fly down her back and through the real leaves behind the core.
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Only Came In for the Light, If You Come In They All Bounce and It Is Not Sharing That (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Came In for the Light**: come in under the shade, round the bulb, between the crane fly's legs, and out over the rim.
+2. **If You Come In They All Bounce**: come up through the feet into the middle and out through a gap in the knees. Is there room, or is it a net?
+3. **It Is Not Sharing That**: come up the trunk, round the core under the strings, and out over the crab's back into the leaves.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Not a Wasp, You Will Have to Speak Up and That Used to Be Me (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not a Wasp**: come up over the petals, round the core, between the feet and through a wing. Does the fan of thin lines read as a wing going fast?
+2. **You Will Have to Speak Up**: come in down the slope, round the core, and along the long face to the ears.
+3. **That Used to Be Me**: come in under the open lid, round the core, and up over the top to the new crab. Is it clear that the purple one is empty?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 One of These Is Not Grass, It Did the Corners Last and The Nose Is for the Weather (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **One of These Is Not Grass**: come in low through the stems, round the core, and up beside the big pipefish to its eye.
+2. **It Did the Corners Last**: come in through the gap in the front wall, round the core, and up inside to the caterpillar. Is there room to fly inside the house?
+3. **The Nose Is for the Weather**: come in with the dust, up a nostril, and out over the bridge between the eyes. Does it read as a saiga and not as an elephant?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The First Step Is a Hundred Metres, There Is a Snake on Each Corner and He Is Staying Exactly Where He Is (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The First Step Is a Hundred Metres**: come over the edge of the cliff, fall past the big gosling, round the core, and pull out above the grass. Does it read as falling?
+2. **There Is a Snake on Each Corner**: come in between the wings, round the core, and out to a top corner. Does the corner read as a snake's head?
+3. **He Is Staying Exactly Where He Is**: come in at the face, over the knobs, and round under the sucker to the eggs. Does the look on his face read?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Could Go at Any Moment, It Had Plans for Tomorrow and It Came with Gears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Could Go at Any Moment**: come in over the head, round the core between the two knees, and down one shin past the spikes.
+2. **It Had Plans for Tomorrow**: come up from the river, in between the wings, and round the core. Do the wings read as wings from inside them?
+3. **It Came with Gears**: come in under the chin, round the core, and down between the two wheels where the teeth meet. Do they read as gears?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Wearing Its Dinner, It Is Mostly Skin and He Is Going to Be a Mother (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Wearing Its Dinner**: come in between two of its hands, round the bubble, and out along one finger to the tip. Do the hands read as hands?
+2. **It Is Mostly Skin**: come up from the treetops, round the core, slip out past an elbow and over the top of the kite. Is there room at the elbow?
+3. **He Is Going to Be a Mother**: follow the yellow fin from the hole, all the way round the core, and in between the two leaves on his nose.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Came Down the Stairs Like That, Everybody Has the Right of Way and It Is Not Carrying That (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Came Down the Stairs Like That**: come in under the beak, round the core, up along its belly and round the back of the tree. Does it read as going down?
+2. **Everybody Has the Right of Way**: go round with the beetles, then down through a gap between two ripples and round the core underneath. Are the gaps wide enough?
+3. **It Is Not Carrying That**: go up over its nose, round the core between the ropes, and along the blanket. Can you see its face from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nobody Here but Us Branches, It Would Rather Walk and That Noise Is His Chest (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Here but Us Branches**: come in along the bough, go under the core and up past the bird on the left. Do they read as birds at a second look?
+2. **It Would Rather Walk**: come in between its two hands, round the core and up past its chin. Can you get between the fingers and the core, or is it too tight?
+3. **That Noise Is His Chest**: go in between the bags, round the core, up under his chin and out between two feathers of the tail.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Can Come Out Again Later, Please Do Not Pop It and There Is a Nose at the Door (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
