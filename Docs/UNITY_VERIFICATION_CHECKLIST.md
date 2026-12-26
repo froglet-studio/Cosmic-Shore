@@ -7559,6 +7559,114 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: It Was Wearing a Crown All Along and 48 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **It Was Wearing a Crown All Along**: Fly down through the crown. How many points are there, and has each one got a ball on?
+2. **Hands Up Who Was Here**: Go inside and look for the hand with six fingers.
+3. **The Line in the Middle Kept Still**: Fly along the road. Which bit of it keeps still?
+4. **She Gets Bigger as She Goes Along**: Look in through the hole from in front, then go round to the side. Is anything square?
+5. **There Is Somebody Singing in This Stone**: Find the headphones, then the wire that touches the stone.
+6. **Which Way Up Is It Supposed to Be**: Fly round the barrel. Can you find him inside it?
+7. **It Was Only Half a Cat**: Find the cat on the fence, then look at the two eyes.
+8. **He Drew It and Nobody Believed Him**: Find the three windows, then the fish with five rows of buttons.
+9. **Somebody Has to Do the Pouring**: Follow the ropes back to the sledge. Can you find the man with the jug?
+10. **He Had to Do It With His Teeth**: Find the man standing on the ring under the balloon. What has he got in his teeth?
+11. **He Let Go of Them Both Together**: Follow the hammer down one side and the feather down the other. Which is winning?
+12. **This Is Arnold and He Is Never Wrong**: Find the lady, then the red ball on the roof of the house.
+13. **It Goes Ding and That Is You**: Find the handle, then the forty clocks.
+14. **Where Do We Put the Meter**: Go up inside the tower to the lid. Then find the rich man.
+15. **He Only Said He Was Going to Taxi**: Fly under the wing and count the engines.
+16. **Somebody Had Been Burning Something**: Find the two seams in the rock, then follow the water up.
+17. **He Followed Them for Twenty Years**: Follow the little glass leaves round. Do they get bigger or smaller?
+18. **They All Won and Nobody Is Happy**: Go round with the arrows. Is there a best one?
+19. **He Had It on the End of a Kite**: Follow the string down from the kite to the man listening.
+20. **You Would Think It Would Go Down**: Fly up in the wind round the middle, then find the roof that has come off.
+21. **Nobody Had Ever Said a Thing Twice Before**: Fly into the horn.
+22. **It Is Round the Back Somewhere**: Find the little one with three legs. Is it standing up?
+23. **It Is Only Breathing You**: Look in at the window of the tin, then under it for the bellows.
+24. **It Is Because the Table Is Wobbly**: Look at the metronomes. Which way is the table going?
+25. **Whatever It Was, It Had Gone**: Go up above and look which way all the trees have fallen.
+26. **It Knows What Time You Can Paddle**: Follow the one string over all the wheels to the pen.
+27. **There Was Only One When I Started**: Count the balls. Are they the same size as the first one?
+28. **It Would Be Quicker to Do It Yourself**: Start at the soup and follow it along to the napkin.
+29. **He Had to Lie Down to Do It**: Find the man lying down on the wing.
+30. **He Got Up and Wrote It Down, and Then He Could Not Read It**: Look at the page on the table. Can you read it?
+31. **It Will Do It for a Sausage but Not for a Glove**: Find the finger, then look for where the lines cross under it.
+32. **You May Only Ask One of Them, Once**: Look at the two doors and the two guards. Which one would you ask?
+33. **You Can Cut It, but I Am Choosing**: Go round the cake. Which bit would you have?
+34. **Has Anybody Got a Sock**: Find the sock.
+35. **It Does What You Do, Only Bigger**: Move your eye from the little leaf along the sticks to the big one.
+36. **He Was Never Late Before That**: Find where the iron bar went in and where it came out.
+37. **It Made No Difference Which Way They Went**: Follow the light out along both arms and back again.
+38. **They Had to Have Something for Nothing**: Find the nought.
+39. **There Was Not Enough Room to Write It Down**: Look at the edge of the page. Is there any room left?
+40. **They Were So Pleased With Him**: Look at the jaw, then at the skull. Do they go together?
+41. **It Is Keeping the Rain Off**: Fly in under the bubble, between the two skins.
+42. **She Said It Could Do a Tune**: Follow the cards into the wheels.
+43. **The Hot One Froze First**: Find the hot one and the cold one. Which has got the ice?
+44. **Would You Mind Washing Your Hands**: Find the bowl.
+45. **There Is Another One of Her Somewhere**: Count the mothers.
+46. **We Stopped, and It Is Getting Better**: Find the hole in the sky, then look underneath it.
+47. **There Are Fairies at the Bottom of the Garden**: Find the fairies, then look for what is holding them up.
+48. **He Has Been to Every Square but One**: Follow the horse from square to square. Which square has it missed?
+49. **It Only Works While You Are Moving It**: Fly through the coil the way that the magnet goes.
+
+## 🔴 Cell kit: It Says the Same Thing Three Times and 47 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **It Says the Same Thing Three Times**: From in front, find the name with a line round it. Can you see the three kinds of writing?
+2. **He Weighed the World in a Shed**: Follow the stick from one little ball to the other. Which way has it turned?
+3. **She Got It off the Cow**: Find Blossom, then the boy.
+4. **She Could See Out of It**: Find the dog, and look where she is looking.
+5. **It Comes to Exactly the Big One**: Fly through the hole in the middle. How many squares are in each box?
+6. **He Dropped It on the Stove**: Fly through the wheel, then find what is on the stove.
+7. **It Was Only the Bell**: Fly under the bell and look at the dogs. Is there any dinner?
+8. **A Sheep, a Duck and a Cockerel**: Find the basket under the balloon. Who has gone up?
+9. **It Had Got Hold of Its Own Tail**: Follow the snake round to its own mouth.
+10. **There Ought to Be One Here**: Look along the shelves of cards for the ones that are not filled in.
+11. **He Took the Handle Off the Pump**: Fly down the street to the pump. What is the man holding?
+12. **It Was in There, It Only Did Not Say**: Fly along the pod and count the yellow ones and the green ones.
+13. **They Were All Wrong and It Came Out Right**: Fly along the pile of cards to the tall part in the middle. Who is standing on it?
+14. **Nobody Is Pushing and It Is Still Moving**: Fly along the bridge with the people. Which way is everybody leaning?
+15. **There Is a Thousand Dollars if You Can Do It**: Read the numbers along the bottom row, then find the gap.
+16. **It Jumps When You Shut the Other Eye**: Look from one eye along its line past the thumb, then from the other.
+17. **It Is Looking for the Three Big Squares**: From in front, find the three big corners. Then find the jam.
+18. **They Were on the Other Side Last Night**: Find the pipe, then the four moons. Then go round behind and look at the drawings.
+19. **It Has Got Another Side and It Is Not the Back**: Fly in where the paper is opening. What colour is the side that is coming up?
+20. **He Is Not Going to Be Hurried**: Fly from the donkey to one heap of hay, then the other. Is there any reason to choose?
+21. **How Far Out Can You Get Before It Goes**: Fly up the pile and under the top book. How much of the table is under it?
+22. **It Remembers What It Was**: Follow the wire from the tea round to the end that is still bent.
+23. **It Came in From the Edges and Met in the Middle**: Follow one of the little brown bits out from the middle.
+24. **Cross Out Every Second One and Then Every Third**: Follow the row from the middle. Who is still standing up, and who is waving?
+25. **The Cat Is Perfectly Well and the Cat Is Not**: Look at one cat, then the other. Which bits of them are the same?
+26. **It Is the Same Boat and There Is None of It Left**: Fly along one ship, then the other. Which one is his?
+27. **Do Not Leave Him with the Goat**: Find the boat. Then count the crossings over the top.
+28. **He Says That You Have Already Told Them**: Look in at both windows. Has either of them said anything?
+29. **It Knows How Long It Has Been**: Start at the skull and go down the back. Then find a clock that has stopped.
+30. **It Would Rather Stand on Its Head**: Follow the five tops from left to right.
+31. **One Grain on the First Square**: Start at the king's corner of the board and go along the rows.
+32. **Eight Queens and Nobody Is Speaking**: Stand where one queen is and look along every line. Can you see another?
+33. **One Cut and Everybody Gets Half**: Fly along the knife. Is there as much on each side of it?
+34. **You Could Get a Cat Under It**: Fly between the world and the string. Can you find a cat?
+35. **If You Could Only Fold It Again**: Go round the piles of paper from the flattest to the tallest.
+36. **Somebody Is Going to Have to Share**: Count the holes, then count the pigeons.
+37. **You Can Walk on It if You Run**: Fly low over the custard beside whoever is running, then find who stopped.
+38. **How Long Is the Seaside**: Follow the coast. Does it get longer the closer you look?
+39. **They Have Had the Whole of For Ever**: Fly along the typewriters. Has anybody got a word?
+40. **It Is Fairly Sure That It Is a Cat**: Go in at the picture and out at the answer.
+41. **Greenland Is Not As Big As All That**: Find Greenland on the map, then on the ball.
+42. **If You Are Taller Than the Next One Then Swap**: Go along the row. Who has to swap next?
+43. **When They Have Finished It Will Be the End of the World**: Fly round the three poles. Which plate can move?
+44. **He Thought That It Was Boxes**: Fly out through each box in turn.
+45. **He Would Like to Be Home for Tea**: Follow the road round the towns. Is there a shorter one?
+46. **Would Everybody Mind Moving Up One**: Fly down the corridor. Is there an end?
+47. **It Will Go When He Has Got This Bit Right**: Fly round the wheel. Why does it stop?
+48. **What Time Is It at Home**: Find the clock, then the ship.
+49. **Rowing cell with quills, and the sea cells with giant kelp** (`oars`, `spans`): stay for three minutes. The quills and the kelp should stand up and fill out, where they used to stop at two pieces.
+
 ## 🔴 Cell kit: You Will Never Need a Fifth and 41 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.

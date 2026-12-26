@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Fairly Sure That It Is a Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Fairly Sure That It Is a Cat
+  Description: You give it a picture. It is only a lot of dots, and there is somebody looking at each dot, and all that they know is whether it is light or dark. They pull the strings to the ones behind them. Some of the strings are thick and some of them are thin. The ones behind them don't know what it is either, but one of them has got a feeling about an edge, and one has got a feeling about something pointed. So they pull their strings. The ones behind those think it might be an ear. And at the back there are three of them sitting in chairs, and there is a cat, and a dog, and a loaf of bread, and the cat has put his hand up. How did they know how thick the strings had to be? They got it wrong a million times, and every time somebody went round and pulled them all a little bit tighter or a little bit looser. It is ninety-one percent a cat. It is nine percent a loaf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3389abc935fad076c4972abfb204815, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 50b29f0b7ab27647ec5db07ccdae25a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 19145200
+    RestlessExitVolume: 19142000
+    FrenzyEnterVolume: 19191600
+    FrenzyExitVolume: 19182000

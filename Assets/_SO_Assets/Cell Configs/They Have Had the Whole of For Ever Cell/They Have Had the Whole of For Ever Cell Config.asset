@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Had the Whole of For Ever Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Had the Whole of For Ever
+  Description: Somebody said that if you gave a lot of monkeys a typewriter each, and you waited for ever, then one of them would write out all of Shakespeare. It is quite true. It is only hitting the right key, and then hitting the right key again. So here they are. There is paper everywhere. One of them has done nothing but the letter S. One of them is sitting on hers. They gave some real ones a computer in a zoo once, for a month, and they got five pages, and it was mostly S, and then they did something on the keyboard that I shall not tell you about. But that is not for ever. It has been a very long time now, and over there by the window there is one with his tongue out who has got To be or not to be, that is the gazunkle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e4c2e2439019e83c5b7031eecc0217a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e85e7172a81c2f016db702ef8c3517b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 38200200
+    RestlessExitVolume: 38197000
+    FrenzyEnterVolume: 38247600
+    FrenzyExitVolume: 38238000

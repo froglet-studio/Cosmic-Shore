@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Pushing and It Is Still Moving Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Pushing and It Is Still Moving
+  Description: There is a bridge for walking on, very thin and very clever, and they opened it on a Saturday. A great many people came. They were only walking. And after a little while the bridge gave a tiny wobble to the left. So everybody put a foot out to the side to steady themselves, because you do. They all did it at once. And that gave it a push, and it went a bit more, and so they all put the other foot out. Nobody had said anything. There were two thousand people going along like a lot of ducks, left and right and left and right, and holding on to their hats. It was not a wind and it was not a tune. They had got in step because the bridge had, and it had because they had. They shut it on the Monday. It took them two years and thirty-seven big pots of something sticky, and it does not do it now, and people have been quite sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4362ebbe817c01253b414d89d8ac9b98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 948cbb77b38ed9fe55f05010d1b7e93f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 22201200
+    RestlessExitVolume: 22198000
+    FrenzyEnterVolume: 22247600
+    FrenzyExitVolume: 22238000
