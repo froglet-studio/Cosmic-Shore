@@ -3330,6 +3330,213 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Ever Seen One Do It**: Follow a track across the mud to its stone, then drop into the cracks and go along underneath.
+2. **The Wind Did All of This by Itself**: Fly between the rocks down the wind, close to the sand, then turn and come back at their faces.
+3. **Somebody Has Coloured Them In**: Go up a gully with the stripes on both sides, over the ridge by a crayon, and down the next one.
+4. Frame rate in each with the plants grown.
+
+## 🔴 You Should See the Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Should See the Feet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Should See the Feet**: Follow the duck up the middle of her waves, past the seven small ones, then go under the water and look up at the feet.
+2. Frame rate in each with the plants grown.
+
+## 🔴 There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is a Whole Pigeon in There Somewhere**: Fly out along a fold, as big as a railway tunnel, and look for the pigeon, which is behind her head.
+2. **One of Them Is Going the Wrong Way**: Fly along the beam to the place where something was hit, and down the middle of a spiral to where it stopped.
+3. **Two Eggs, and Try Not to Shout**: Fly behind the water, between it and the rock, up over the lip and along the rope to the stove.
+4. Frame rate in each with the plants grown.
+
+## 🔴 All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **All In Together, Never Mind the Weather**: Fly in after a rope has gone by, go round the core among the other jumpers, and get out before the next one.
+2. **He Did Not Know the Cat Was on It**: Fly along the inside of the wave, past the cat, to the uncle who is holding the end of it.
+3. Frame rate in each with the plants grown.
+
+## 🔴 It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Quite Warm Underneath**: Fly down the lane between two curtains to where they come out of the ice, and out again along the ring.
+2. **It Goes Right Round the Room**: Fly along the inside of a chain, from link to link, and down to the table where the strips are.
+3. **You Climb Up and Then You Sit on It**: Fly up the road between the slabs and over the ship. A bear is waiting in front.
+4. Frame rate in each with the plants grown.
+
+## 🔴 There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Always Room for a Smaller One**: Go through from a big one to a smaller one to a smaller one, and see where you have to stop.
+2. **Get Ready, Here It Comes Again**: Fly along with a wave at the height of their hands, and find the person with the pie.
+3. **It Has Got to Be Orange This Time**: Skim round the bowl behind the ball and drop through the pockets.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Makes Its Own Wind**: Fly in between the flames at the bottom and up the middle to the top.
+2. **She Must Be on the Other Stair**: Fly up between one flight and the next, and find the two who are leaning out to look.
+3. **It Is Not Even Stuck On**: Fly in where the bowl is cut away and see how much is in it, then out along a team of horses.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Set Off Together**: Follow one road from the butterfly at the start, and see where the other one leaves you.
+2. **You Can Go Upstairs by Boat**: Fly up the canal over the gates, and look for the step where the water is getting out.
+3. **That Was Ours, Going the Other Way**: Fly along inside a pipe with the cans, all the way round, and look for the sandwich.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has No Inside and We Are In It**: Fly in at the bottom and keep to the pipe. You arrive inside the bottle without ever going through the glass.
+2. **One of Them Is on the Ice Lolly**: Fly up the inside of the cone of light, then find the mirror that is wrong.
+3. **I Have Been in This Room Before**: Go through four doors in a line and you are back where you began. Find the man under the table.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Soup Does That by Itself**: Fly down the middle of a ring, out underneath, and up between two of them.
+2. **Everybody Backs the Straight One**: Fly down with the ball that is winning, and look back at the others.
+3. **They Are All Looking at Something**: Fly along the row at the height of their eyes, then find out what is behind them.
+4. Frame rate in each with the plants grown.
+
+## 🔴 I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Only Went In to Make the Tea**: Fly out along a finger to its cap, and round under the rim.
+2. **That Was the Last Tin of It**: Fly down a rope from the tin, round the coil, and in between the drips.
+3. **One Way In, and It Goes Everywhere**: Fly the whole passage from the start, or go up over the walls and cheat.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Put Their Whole Arm In**: Fly in through a gap in a curtain and go round behind it in the dark.
+2. **Please Send Help, and a Spoon**: Fly in at the neck of a bottle with no cork, round the letter, and over the crests to the next one.
+3. **It Has Been Raining for Three Hundred Years**: Fly along a band of cloud, up over the wall of the big storm and down into the eye.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Starfish Has Plenty of Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Starfish Has Plenty of Time". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Starfish Has Plenty of Time**: Fly up between the fingers, and up the inside of a big one.
+2. Frame rate in each with the plants grown.
+
+## 🔴 One Push, and Then Leave It Alone, Nearly Done on This Side (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "One Push, and Then Leave It Alone, Nearly Done on This Side". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Push, and Then Leave It Alone**: Fly in at the wide end of a drawing and out through the small hole in the middle.
+2. **Nearly Done on This Side**: Fly along the bright cracks between the rafts, up with a fountain and over, and past the sausage.
+3. Frame rate in each with the plants grown.
+
+## 🔴 Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Get Low**: Fly in at the small end, keep low inside the wave, and come out through the spray.
+2. **That Is Just His Hat**: Fly low round the rims and look down into the middles.
+3. **I Can Do a Bigger One**: Fly between the faces and the bubbles, and through the one that has a hole.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only a Small Shout**: Fly down the slope with the skiers, then turn under the curl of the front and climb through the smoke to see where it broke.
+2. **All of It Was Picked This Morning**: Fly down the water between the boats and under the houses.
+3. **It Is Not That One Either**: Fly along the belt with the bags, and out through the rubber strips.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Forward, Forward, Too Late, Somebody Only Had to Brush It Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Forward, Forward, Too Late, Somebody Only Had to Brush It Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Forward, Forward, Too Late**: Get between the banks at the top and run the whole river, round the boulders, to the bottom.
+2. **Somebody Only Had to Brush It Off**: Fly in between the blades to the middle of a rose, and out by another side.
+3. Frame rate in each with the plants grown.
+
+## 🔴 Somebody Has Stopped in the Middle, They Will Be Gone by the Morning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Has Stopped in the Middle, They Will Be Gone by the Morning". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Stopped in the Middle**: Follow a wire down from the top of a tower and try to catch somebody up.
+2. **They Will Be Gone by the Morning**: Fly in under the petals of a flower, then down along the crack.
+3. Frame rate in each with the plants grown.
+
+## 🔴 Quick, Wish for Something, Glop, That Was Not a Whole Minute (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Quick, Wish for Something, Glop, That Was Not a Whole Minute". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Quick, Wish for Something**: Fly up a tail to the spot where they all begin, then turn round and look down at the hill.
+2. **Glop**: Follow the path, then leave it and go down through a crown while it is still up.
+3. **That Was Not a Whole Minute**: Go in between the big hoops and follow a dip all the way round, then find the girl.
+4. Frame rate in each with the plants grown.
+
+## 🔴 That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Is Definitely a Cloud**: Fly between the plates, where the gap goes all the way through, and find the one that is not a cloud.
+2. **Everybody Does the Photo**: Fly under the boulders, through the gap between the stone and the ground.
+3. **Nobody Move Till It Comes Back**: Drop into a pool and go round the inside, under the edge.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Sky Hanging Down**: Fly up between the pouches and weave along a row, from the sunny side round into the rain.
+2. **Here Comes the Next One**: Fly along the front of one, then go in at its gap and right round the inside.
+3. **What the Sea Left Standing**: Go through the arch, under the bridge, and in and out between the pillars where the spray is.
+4. Frame rate in each with the plants grown.
+
+## 🔴 And the Cups Are Still There, Nobody Has Ever Caught It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "And the Cups Are Still There, Nobody Has Ever Caught It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And the Cups Are Still There**: Fly along under the cloth while it is in the air, and then down the middle of the table.
+2. **Nobody Has Ever Caught It**: Follow the track from the arch, get past the runners, and look back.
+3. Frame rate in each with the plants grown.
+
+## 🔴 It Was Milk, You Will Get Wet, You Can Still See the Numbers (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Milk, You Will Get Wet, You Can Still See the Numbers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Milk**: Start at the desk and follow the arrows until you get to the last note.
+2. **You Will Get Wet**: Fly down the drop, through the gap in the splash, and under the bridge.
+3. **You Can Still See the Numbers**: Fly round from the front to the back, and look for the hat.
+4. Frame rate in each with the plants grown.
+
+## 🔴 A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **A Hundred Today**: Fly low between the candles from the side that is out to the side that is not, and find the one that came back.
+2. **That Pole Goes Somewhere**: Fly in at the front of the good tent and out of the back, and then up after the one that got away.
+3. **Every One Round the Wrong Thing**: Fly through as many rings as you can, and then once round inside the big one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean". Never run in Unity. Toy Box, Cell Selector.

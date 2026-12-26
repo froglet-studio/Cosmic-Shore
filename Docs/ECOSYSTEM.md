@@ -14186,6 +14186,141 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In** (2026-12-25), three cells:
+
+- **Nobody Has Ever Seen One Do It**: A dry lake bed cracked into tiles all round the core, and on it stones as big as pianos, each with a long track behind it that nobody saw it make.
+- **The Wind Did All of This by Itself**: A plain that the wind has carved away until only long rocks are left, blunt in front and narrow behind, like a fleet of ships turned over. Bands of hard and soft stone run through all of them at the same heights.
+- **Somebody Has Coloured Them In**: Hills made of layers, every layer a different colour, cut into ridges and gullies by rain, so that the stripes run round every slope. Giant crayons are lying about on the tops.
+
+**You Should See the Feet** (2026-12-25), one cell:
+
+- **You Should See the Feet**: A still pond right round the core and one duck crossing it, with the waves that everything makes as it swims: feathers leaning out on both sides, and ridges straight across in between.
+
+**There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout** (2026-12-25), three cells:
+
+- **There Is a Whole Pigeon in There Somewhere**: The core is a very grand lady in a starched collar so wide that she has not seen her dinner for years. They pass her soup over the edge on a spoon with a handle as long as a boat hook, and things roll into the folds.
+- **One of Them Is Going the Wrong Way**: A tank just about to boil, with a line of bubbles behind everything that went through it. A magnet bends the small ones into spirals that close on themselves.
+- **Two Eggs, and Try Not to Shout**: A horseshoe of waterfall round the core with one rope across it. In the middle of the rope a man in a tall hat sits at a stove, making an omelette.
+
+**All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It** (2026-12-25), two cells:
+
+- **All In Together, Never Mind the Weather**: The core is skipping, with its plaits in the air, between two long ropes that turn opposite ways. Each rope is drawn everywhere it has just been, so the two together make a cage.
+- **He Did Not Know the Cat Was on It**: The trick with the tablecloth, half way through. Everything on the core is still standing, and the cloth has gone right round the room in one long checked wave.
+
+**It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It** (2026-12-25), three cells:
+
+- **It Is Quite Warm Underneath**: A small moon of ice with four cracks at the bottom, and the sea coming out of them as curtains of spray that go up for miles. It falls again as snow and makes a ring. Somebody has parked a flying saucer to look.
+- **It Goes Right Round the Room**: Four paper chains that nobody stopped making, hung round the room from hook to hook in long swags. Every link is a hoop, and each goes through the next.
+- **You Climb Up and Then You Sit on It**: An ice-breaking ship that has gone one and a half times round a frozen core, and is up on the ice again with cracks running out from under it. Behind it is a road of dark water between slabs of ice standing on edge.
+
+**There Is Always Room for a Smaller One, Get Ready, Here It Comes Again, It Has Got to Be Orange This Time** (2026-12-25), three cells:
+
+- **There Is Always Room for a Smaller One**: The space round the core is packed with balls, always the biggest that would still fit, so that each touches its neighbours and leaves a gap for a smaller one. They are made of hoops, so you can see and fly through them.
+- **Get Ready, Here It Comes Again**: A stadium with the core for its pitch and about a thousand people in two stands. Three waves are running round it, made only of people standing up and sitting down. One person with a pie is not getting up.
+- **It Has Got to Be Orange This Time**: A gambling wheel right round the core with thirty-seven pockets. The ball is on its last lap and everybody has put everything on orange.
+
+**It Makes Its Own Wind, She Must Be on the Other Stair, It Is Not Even Stuck On** (2026-12-25), three cells:
+
+- **It Makes Its Own Wind**: A great fire has started to turn, and winds itself up round the core into a hollow rope of flame, faster the nearer it gets to the middle. The fire brigade is underneath, and one person has brought a marshmallow.
+- **She Must Be on the Other Stair**: Two staircases wind round the core in one tower, one inside the turns of the other, and never meet. Two people arranged to meet on the stairs at noon, and each is on the wrong one.
+- **It Is Not Even Stuck On**: Two great copper bowls with the air pumped out from between them, held shut by nothing but the sky, with the core inside. Horses pull on each side and cannot get them apart.
+
+**They Set Off Together, You Can Go Upstairs by Boat, That Was Ours, Going the Other Way** (2026-12-25), three cells:
+
+- **They Set Off Together**: Two roads start side by side and follow exactly the same rule, the one that shows why weather cannot be foretold. They keep together for a while, then part for good, winding round two great wings.
+- **You Can Go Upstairs by Boat**: A canal climbs twice round the core by a staircase of twenty-two locks, with painted boats in the steps and people pushing the gates. One person has left both gates open.
+- **That Was Ours, Going the Other Way**: Four glass pipes loop round the core, carrying letters in brass cans both ways, past nine clerks who are all waiting for the same one. One can has a sandwich in it.
+
+**It Has No Inside and We Are In It, One of Them Is on the Ice Lolly, I Have Been in This Room Before** (2026-12-25), three cells:
+
+- **It Has No Inside and We Are In It**: A Klein bottle as big as the room. Its neck comes out at the top, bends over, goes in through its own wall, runs down past the core and opens as the hole in the bottom, so it has only one side.
+- **One of Them Is on the Ice Lolly**: A hundred and seven mirrors stand round a tall tower, each tilted by exactly the angle that sends the sun to its top. One has been knocked by a ladder and is melting a boy's ice lolly.
+- **I Have Been in This Room Before**: A cube with one more direction than usual, drawn bent so that it fits. Six furnished rooms stand round the core, each with the same table, chair and lamp and doors to four others.
+
+**The Soup Does That by Itself, Everybody Backs the Straight One, They Are All Looking at Something** (2026-12-25), three cells:
+
+- **The Soup Does That by Itself**: Warm soup comes up in the middle, spreads out and goes down round the edge, all over the core, in twenty-six fat rolling rings that press against each other. A thin layer heated from below really does this. There are croutons, leeks and a spoon.
+- **Everybody Backs the Straight One**: Four sets of five slides, all from the same start to the same finish, with a ball on each let go at the same moment. The marks show where each ball was. The straight slide is the slowest, and the real curve of quickest fall wins.
+- **They Are All Looking at Something**: Eleven giant stone heads stand on the core and look over the top of you. One still lies on its back where it was carved, and one is being walked along with ropes.
+
+**I Only Went In to Make the Tea, That Was the Last Tin of It, One Way In, and It Goes Everywhere** (2026-12-25), three cells:
+
+- **I Only Went In to Make the Tea**: A star has exploded and one person missed it. The gas has come out in forty fingers that roll over into mushrooms at the end, as it does in real ones, and a small star in the middle spins with two beams.
+- **That Was the Last Tin of It**: Six tins of very thick paint have been knocked over. Each pours in one smooth rope that folds itself into a neat coil at the bottom, as real paint and honey do.
+- **One Way In, and It Goes Everywhere**: One passage visits every place on the outside of the core once and never crosses itself. It is a Hilbert curve folded over the six sides of a box, and its walls change colour so you can tell how far you have come. Somebody has left a string behind them.
+
+**Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years** (2026-12-25), three cells:
+
+- **Somebody Has Put Their Whole Arm In**: A chocolate fountain at the top of the core and another at the bottom. Chocolate falls in long smooth curtains from one dish to a bigger one, and guests stand round with fruit on sticks.
+- **Please Send Help, and a Spoon**: The core is an island with one tree, one person and one parrot. Nineteen bottles as big as buses go round it on the current, each with a letter rolled up inside.
+- **It Has Been Raining for Three Hundred Years**: The core is a giant planet with no ground, only weather. Bands of wind slide past each other and curl where they rub, and eight storms stand up out of the clouds. The big one has a calm middle with somebody in it under an umbrella.
+
+**The Starfish Has Plenty of Time** (2026-12-25), one cell:
+
+- **The Starfish Has Plenty of Time**: Under the sea ice, very cold salt water drips from the roof and makes itself a pipe of ice on the way down. Eleven of these fingers hang here. Where one has touched the floor the floor freezes, and the starfish are leaving.
+
+**One Push, and Then Leave It Alone, Nearly Done on This Side** (2026-12-25), two cells:
+
+- **One Push, and Then Leave It Alone**: Four drawings made by a pen on a pendulum, each a little smaller at every swing, so that they are ribbons winding in to a small hole. One is a shell, one a knot, one the inside of a rose, and one has a kink in it because of the cat.
+- **Nearly Done on This Side**: The core is a lake of melted rock with a broken black skin and crooked bright cracks. Five fountains go up and over, people look down from a cliff that runs all the way round, and one has a sausage on a very long stick.
+
+**Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One** (2026-12-25), three cells:
+
+- **Everybody Get Low**: One wave goes twice round the core, no higher than a sofa where it starts and a hundred metres round where it ends, and it curls right over so there is a long room inside it. Eleven surfers are in there, and the last few have fallen off.
+- **That Is Just His Hat**: Quicksand. In ten places the ground goes slowly round and down, and something is sinking in the middle of each: a grand piano, a knight, a bus stop with somebody still waiting, a car, a clock, and in one of them just a hat.
+- **I Can Do a Bigger One**: Nine big faces in a ring are blowing bubble gum, one bubble has gone off all over a fringe, and one has another bubble inside it. The core is the biggest bubble, and the girl who is blowing it is underneath.
+
+**It Was Only a Small Shout, All of It Was Picked This Morning, It Is Not That One Either** (2026-12-25), three cells:
+
+- **It Was Only a Small Shout**: There was a winter's worth of snow on top of the core until somebody at the bottom shouted hello. Now it has cracked right round in great blocks, and one rolling front is coming down on every side at once with nine skiers in front of it.
+- **All of It Was Picked This Morning**: A market on a canal that runs right round the core, with houses on legs leaning over it. There are boats of melons, flowers, noodles and fruit, and an old man selling hats who is wearing all of them.
+- **It Is Not That One Either**: A baggage belt goes right round the core and nearly every bag on it is the same bag. There is a cello, a pushchair, a case that has burst and is leaving a trail of socks, and a child who has got on.
+
+**Forward, Forward, Too Late, Somebody Only Had to Brush It Off** (2026-12-25), two cells:
+
+- **Forward, Forward, Too Late**: A white-water river winds down four times round the core with its banks turned in, so you can see the whole way from the middle. There are three rafts. One is doing well, one has gone in backwards, and one is empty with its crew swimming after it.
+- **Somebody Only Had to Brush It Off**: Seven great roses made of stone blades have been dug out of the sand, each in its own pit. Every petal has pale rings, one for each time it rained. An old lady with a brush has nearly finished a petal.
+
+**Somebody Has Stopped in the Middle, They Will Be Gone by the Morning** (2026-12-25), two cells:
+
+- **Somebody Has Stopped in the Middle**: Six towers stand round the core with long wires between them, and people come down the wires very fast, one of them the wrong way up. On the longest wire somebody has stopped right in the middle, and the next one has already been let go.
+- **They Will Be Gone by the Morning**: On new sea ice the frost has grown into great curling feathery flowers. A crack runs right round the ice with dark water in it and steam coming off, and a skater has stopped just before it.
+
+**Quick, Wish for Something, Glop, That Was Not a Whole Minute** (2026-12-25), three cells:
+
+- **Quick, Wish for Something**: Thirty big shooting stars all come from the same spot in the sky and open out round the core like the ribs of an umbrella. On the hill there is a blanket with four people lying on it and a flask. One of them is looking the wrong way.
+- **Glop**: Steam comes up through mud in ten pots. The mud swells into a dome, then it goes glop and throws up a crown of blobs, and then it starts again. No two next to each other are at the same moment. A wooden path with a rail goes round the middle, and somebody has left one boot.
+- **That Was Not a Whole Minute**: The core keeps five big hoops going round its middle, each a bit behind the one below. Eight of the nine people on the lawn are doing their best with one hoop each. A small girl has nine and has not noticed anybody watching.
+
+**That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back** (2026-12-25), three cells:
+
+- **That Is Definitely a Cloud**: The wind goes over seven mountains and leaves a pile of smooth plate-shaped clouds above each one. People have stopped the car and come out to look. One of the seven has windows.
+- **Everybody Does the Photo**: Nine boulders as big as houses stand on stones much too small for them, where the ice left them. By each one somebody pretends to hold it up for the photograph. One of them has really moved, and the man under it is not pretending.
+- **Nobody Move Till It Comes Back**: The tide has gone out and left twelve deep pools in the rocks, with starfish, anemones, urchins, limpets and crabs waiting in them. Somebody small has come with a net and a red bucket.
+
+**The Sky Hanging Down, Here Comes the Next One, What the Sea Left Standing** (2026-12-25), three cells:
+
+- **The Sky Hanging Down**: Behind a big storm the underside of the cloud comes down in pouches, row behind row, all the way round. On one side the sun has got in under them and they are orange, then they go purple, and round the far side it is still raining. Below there is only long grass and one small house with a light on.
+- **Here Comes the Next One**: Five long tubes of cloud roll over the core one behind the other, wound out of ropes of mist. They are hollow. The first is ragged and nearly done, and the last is the smoothest.
+- **What the Sea Left Standing**: Sixteen pillars stand in the sea where there was once a cliff, with the same layers of rock running through them all. One pair still has a bridge across the top, two have a hole through them, and one came down last winter.
+
+**And the Cups Are Still There, Nobody Has Ever Caught It** (2026-12-25), two cells:
+
+- **And the Cups Are Still There**: A long table goes round the core, laid for twenty-four. Somebody in a cape has just pulled the cloth off it, and the cloth is on its way across the sky in one long wave. Everything is still where it was, except for one cup.
+- **Nobody Has Ever Caught It**: Once a year they let a big round cheese go at the top of the hill and run after it. The hill is the core, so it has no bottom, and the people are coming down it head over heels. The cheese has come all the way round and is just behind them.
+
+**It Was Milk, You Will Get Wet, You Can Still See the Numbers** (2026-12-25), three cells:
+
+- **It Was Milk**: There was one thing to remember, so it was written on a note. Then there was a note to say where that one was, and another to say where that was, and now they go all the way round the sky, each one with an arrow pointing to the next.
+- **You Will Get Wet**: It said so on the board, and there was a picture. A log flume goes right round the core with people sitting in hollow logs, up a chain to the top of the sky and then down. At the bottom the log in front has just gone in, and the water has gone up on both sides.
+- **You Can Still See the Numbers**: A very big paint-by-numbers picture goes round the core like a brim. Two people have done nearly half of it, and the other half is still white with all the numbers showing. On the back is what they painted when nobody gave them any numbers.
+
+**A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing** (2026-12-25), three cells:
+
+- **A Hundred Today**: The core has been iced and there are a hundred candles on it, because that is how many it is. Everybody is helping to blow them out. One side has been done, with a curl of smoke going up from every candle, and on the other side they are all still burning. One has lit itself again.
+- **That Pole Goes Somewhere**: They got to the camp site after dark. One tent has gone up perfectly with a light on inside. The others have gone up inside out, or sprung open like a large spider, or fallen in on whoever was in them, and one has blown away with somebody holding on to the ropes.
+- **Every One Round the Wrong Thing**: There are prizes on posts all over the core, and if you get a ring over one you can take it home. A great many rings are in the air. Two have gone round the man who runs it, and one, thrown much too hard, has gone right round the core.
+
 **Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean** (2026-12-25), three cells:
 
 - **Hand the Mat Back at the Bottom**: The core is inside a helter skelter. The slide starts at a little turret at the top of the sky and comes down round and round, getting wider as it goes. One person has stopped half way with a queue behind, one is walking up it, and one has gone a good deal further than the sand.
