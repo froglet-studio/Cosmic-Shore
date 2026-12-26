@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In** (2026-12-25), three cells:
+
+- **Nobody Has Ever Seen One Do It**: A dry lake bed cracked into tiles all round the core, and on it stones as big as pianos, each with a long track behind it that nobody saw it make.
+- **The Wind Did All of This by Itself**: A plain that the wind has carved away until only long rocks are left, blunt in front and narrow behind, like a fleet of ships turned over. Bands of hard and soft stone run through all of them at the same heights.
+- **Somebody Has Coloured Them In**: Hills made of layers, every layer a different colour, cut into ridges and gullies by rain, so that the stripes run round every slope. Giant crayons are lying about on the tops.
+
 **You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time** (2026-12-25), three cells:
 
 - **You Should See the Feet**: A still pond right round the core and one duck crossing it, with the waves that everything makes as it swims: feathers leaning out on both sides, and ridges straight across in between.
