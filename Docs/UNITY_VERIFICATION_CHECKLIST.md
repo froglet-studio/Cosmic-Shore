@@ -35856,6 +35856,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Not Seen Since Chicago to It Has Never Been Struck (2026-12-26, `claude/forest-cells-97`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{thismia,cedarapple,hydnora,ghostorchid,devilscigar,snakeplant,loveliesbleeding,dolphinstring,medlar,papaya,lychee,houseleek}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Not Seen Since Chicago: in between the arms, down the throat, round the core, and out through the glass.
+- [ ] It Came Up in the Rain: in between the tongues, round the core, and out by the other door.
+- [ ] Do Not Lean In: in between two lips past the bristles, round the core, and out by the next gap.
+- [ ] There Is Nothing There: in under the arms, round the core, down one leg and up the other.
+- [ ] Only in Texas and Japan: in over a ray, round the core, and out between two others.
+- [ ] The Dentist Will See You Now: up the aisle between the blades, round the core, and out at the back.
+- [ ] Nobody Has Died: in through the curtain, round the core, and out at the back among the stalks.
+- [ ] They Are Not Going Anywhere: round with the dolphins, over the fins, under the strings, and round the core.
+- [ ] You Have to Let It Go Off: in past the crown, down into the eye, round the core, and out through the side.
+- [ ] Somebody Will Want a Lime: in over the flat of the cut, along the seeds, round the core, and over the top edge.
+- [ ] Wearing Its Coat Half Off: in where the coat is off, round the core, and out through the crack behind.
+- [ ] It Has Never Been Struck: down between the leaves, round the core, off the ridge, and along the tiles to the chimney.
+
 ## 🔴 Six forests, He Said He Would Only Be a Minute to The Fish Is Off (2026-12-26, `claude/forest-cells-96`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bishopscap,batcuphea,mothorchid,lizardorchid,oldmancactus,shrimpplant}.py`.

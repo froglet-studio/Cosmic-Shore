@@ -153,7 +153,7 @@ def build(w):
             w.plate(p + h * 40 - U * 10, n, h, (24, 12, 74 - 8 * abs(q - 2)), gold)
     for k in range(60):                                         # and some of it is on the way down
         a, r = k * W.GOLDEN, 480 + 520 * math.sqrt((k + 0.5) / 60)
-        p = P(r * math.cos(a), -560 + 900 * ((k * 0.618) % 1), abs(r * math.sin(a)) + 120)
+        p = P(r * math.cos(a), -560 + 900 * ((k * 0.7549) % 1), abs(r * math.sin(a)) + 120)
         if 470 < np.linalg.norm(p) < 1090 and clear(p, 200):
             n = W.unit(U + T.round_about(U, k) * 0.9)
             for q in range(3):
@@ -162,7 +162,7 @@ def build(w):
     # the bamboo on the far side
     w.part = "bamboo"
     for k in range(34):
-        a = -math.pi * (0.06 + 0.88 * ((k * 0.618) % 1))
+        a = -math.pi * (0.06 + 0.88 * ((k * 0.7549) % 1))
         r = 640 + 380 * ((k * 0.414 + 0.2) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         if g > -190 or abs(s) < 200 and r < 900:

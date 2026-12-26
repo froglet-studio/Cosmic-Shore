@@ -140,7 +140,7 @@ def build(w):
     for q in range(34):
         a = W.GOLDEN * q
         o = x * math.cos(a) + y * math.sin(a)
-        r = 200 + 190 * ((q * 0.618) % 1)
+        r = 200 + 190 * ((q * 0.7549) % 1)
         b = o * r - AXIS * math.sqrt(478 ** 2 - r * r)
         w.rod([b, b + o * 45 + AXIS * 8, b + o * 92 + AXIS * 26], 24, 20, 38, leaf_)
     w.part = "branch"                                           # bare, and it goes a long way
@@ -171,7 +171,7 @@ def build(w):
     w.part = "coats"                                            # and the coats, on the ground
     for q in range(8):
         a = 2.39996 * q + 0.3
-        r = 330 + 330 * ((q * 0.618) % 1)
+        r = 330 + 330 * ((q * 0.7549) % 1)
         s, g = r * math.cos(a), 130 + r * math.sin(a)
         c = P(s, land(s, g) + 34, g)
         if not 660 < np.linalg.norm(c) < 1080:

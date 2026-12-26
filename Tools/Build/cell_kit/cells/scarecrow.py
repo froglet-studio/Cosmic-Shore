@@ -46,7 +46,7 @@ def sleeve(z, t):
 def straw(w, c, d, n, L, spread_, dom, k0=0):
     for k in range(n):
         o = T.round_about(d, k * W.GOLDEN + k0)
-        h = W.unit(d + o * spread_ * (0.4 + 0.6 * ((k * 0.618) % 1)))
+        h = W.unit(d + o * spread_ * (0.4 + 0.6 * ((k * 0.7549) % 1)))
         l = L * (0.7 + 0.3 * math.sin(k * 2.1))
         w.plate(c + o * 26 * math.sqrt(k / n) * 2 + h * l / 2, o, h, (15, 10, l), dom)
 

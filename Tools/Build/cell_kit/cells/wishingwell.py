@@ -134,7 +134,7 @@ def build(w):
     k = m = 0
     while m < 22 and k < 500:
         a = k * W.GOLDEN
-        r = 850 + 170 * ((k * 0.618) % 1)
+        r = 850 + 170 * ((k * 0.7549) % 1)
         k += 1
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, land(s, g), g)

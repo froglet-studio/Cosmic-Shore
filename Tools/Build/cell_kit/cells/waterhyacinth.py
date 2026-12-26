@@ -191,7 +191,7 @@ def build(w):
     m, rafts = 0, []
     for q in range(26):
         a = q * W.GOLDEN + 0.5
-        r = 800 + 170 * ((q * 0.618) % 1)
+        r = 800 + 170 * ((q * 0.7549) % 1)
         c = T.round_about(n, a) * r - n * (330 + 20 * math.sin(3 * q))
         if not clear(c, 300) or np.linalg.norm(c) > 985 or any(np.linalg.norm(c - e) < 215 for e in rafts):
             continue
