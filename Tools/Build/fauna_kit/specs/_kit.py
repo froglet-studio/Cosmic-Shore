@@ -35,6 +35,26 @@ def polar(r, a, z):
     return [round(r * math.cos(a), 6), round(r * math.sin(a), 6), round(z, 6)]
 
 
+def domed(a, c, wide, high, droop=0.9, vane=0.0, reach=1e9):
+    """P(r, z) for an animal drawn from above, with depth put into the drawing: a point keeps its r and z and is lifted
+    square to the plane. Between c - wide and c + wide the back is a dome `high` tall, highest on the line z = c; past
+    that edge what sticks out bends down by `droop` (legs), or up by `vane` (wings held in a V). Nothing past `reach`
+    is lifted, and the lift grows from nothing at the axis, so the body still starts on the heart."""
+    def P(r, z):
+        d = abs(z - c)
+        up = high * (1.0 - (d / wide) ** 2) if d < wide else -(d - wide) * droop
+        up = (up + vane * d) * min(1.0, max(0.0, r) / 16.0) * min(1.0, max(0.0, 1.0 - (r - reach) / 24.0))
+        return [round(r * math.cos(a) - up * math.sin(a), 6), round(r * math.sin(a) + up * math.cos(a), 6), round(z, 6)]
+    return P
+
+
+def across(P, a, c, p, q):
+    """A band over a domed back: from point p on one edge to q on the other, over the middle line z = c on the way. Drawn
+    straight from edge to edge it would cut through the body and look flat from the side."""
+    r = 0.5 * sum((x[0] * math.cos(a) + x[1] * math.sin(a)) for x in (p, q))
+    return [p, P(r, c), q]
+
+
 def lerp(a, b, t):
     return [round(a[i] + (b[i] - a[i]) * t, 6) for i in range(3)]
 
