@@ -165,7 +165,7 @@ SHOTS = {
     "level": eye([-240, 330, -1120], [0, 20, 0], 104),
     "bent": eye([640, 380, -640], [-160, 60, 60], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Spark", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Constellation", "cytoplasm": ("Spark", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

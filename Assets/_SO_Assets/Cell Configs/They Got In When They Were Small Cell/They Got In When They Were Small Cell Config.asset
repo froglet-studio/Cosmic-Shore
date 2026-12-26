@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Got In When They Were Small Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Got In When They Were Small
+  Description: It is a sponge. It is made of glass, real glass, and it stands on the bottom where it is dark, and it grew itself out of nothing much. Two very small shrimps swam in through a hole in the wall one evening to look round. They liked it. They had their dinner there, because it comes in through the windows. They had some more. And then one day one of them said, shall we go out, and it was too big, and so was the other one. That was the end of going out. So they swept up. They have been sweeping it ever since, and it is the cleanest house in the sea. Their children go out through the holes when they are nobody. They wave. The core is the light that lives in the middle of the glass and shows people where the door is. It is a very small joke, and they have all got used to it, and at night they put it on and read.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7beaa256d1b6f01bda6779e25c5d901, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46973b46b3445d2b20d91e5d9026f5df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df5a2f98ecbaffb0745dfb72943fa105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 75282200
+    RestlessExitVolume: 75279000
+    FrenzyEnterVolume: 75341600
+    FrenzyExitVolume: 75332000

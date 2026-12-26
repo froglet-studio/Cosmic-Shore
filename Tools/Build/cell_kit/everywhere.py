@@ -11,6 +11,7 @@ import math
 import os
 import re
 import subprocess
+import time
 
 HERE = "Tools/Build/cell_kit/cells"
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -25,6 +26,17 @@ def out(*args):
     if r.returncode:
         raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
     return r.stdout
+
+
+def fetch(*what):
+    """Two of these run side by side want the same refs, and git lets only one write each: the loser tries again."""
+    for wait in (1, 2, 4, 8, 0):
+        ran = subprocess.run(["git", "fetch", "-q", "origin", *what], capture_output=True, text=True, cwd=REPO)
+        if not ran.returncode:
+            return
+        if "cannot lock ref" not in ran.stderr or not wait:
+            raise SystemExit(f"git fetch: {ran.stderr.strip()[:200]}")
+        time.sleep(wait)
 
 
 def texts(ref, paths):
@@ -45,7 +57,7 @@ def cells():
     def listed(ref):
         return [p for p in out("git", "ls-tree", "--name-only", ref, HERE + "/").split("\n") if p.endswith(".py")]
 
-    out("git", "fetch", "-q", "origin", "bleeding-edge")
+    fetch("bleeding-edge")
     trunk = listed("origin/bleeding-edge")
     yield f"bleeding-edge, {len(trunk)} cells", texts("origin/bleeding-edge", trunk)
     repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
@@ -58,7 +70,7 @@ def cells():
         page += 1
     yield f"and {len(pulls)} open pull requests", []
     if pulls:
-        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
+        fetch("--no-tags", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
     told_of = set(trunk)                                                     # one pull request is often built on another: a cell is told once, under the first that has it
     for number, title in sorted(pulls, key=lambda pull: int(pull[0])):
         ref = f"refs/cells/pr{number}"

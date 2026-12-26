@@ -190,7 +190,7 @@ SHOTS = {
     "above": {"pos": P(560, 830, 500).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
     "low": {"pos": P(-360, -470, 940).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Strata", "cytoplasm": ("Dust", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Cholla", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

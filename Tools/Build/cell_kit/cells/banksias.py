@@ -145,7 +145,7 @@ SHOTS = {
     "mouth": {"pos": (D0 * 1010 + X0 * 290 - Y0 * 160).tolist(), "target": (D0 * 880).tolist(), "fov": 92},
     "wood": {"pos": (D0 * 640 - Y0 * 480).tolist(), "target": (D0 * 820).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Trellis", "cytoplasm": ("Ash", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Shattered", "membrane": "Trellis", "cytoplasm": ("Cinders", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Protea", "element": "Charge", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.8},
     {"species": "Ocotillo", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

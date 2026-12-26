@@ -249,7 +249,7 @@ SHOTS = {
     "window": {"pos": P(-700, 160, 780).tolist(), "target": P(0, 0, 0).tolist(), "fov": 106},
     "roof": {"pos": P(960, 560, -160).tolist(), "target": P(0, 60, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "CityLights", "cytoplasm": ("Petal", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -237,7 +237,7 @@ SHOTS = {
     "hole": {"pos": P(-430, -430, 930).tolist(), "target": P(0, -80, 0).tolist(), "fov": 108},
     "tree": {"pos": P(960, 480, -260).tolist(), "target": P(0, 60, -120).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Spillikins", "cytoplasm": ("Spore", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "Rootball", "membrane": "Spillikins", "cytoplasm": ("Sprig", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

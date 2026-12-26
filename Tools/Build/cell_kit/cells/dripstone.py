@@ -177,7 +177,7 @@ SHOTS = {
     "forest": eye(PITS[3] * 620, W.unit(PITS[3] - 0.8 * W.tangent_pair(PITS[3])[1]) * 720, 88),
     "pit": eye(PITS[1] * 1330, PITS[1] * 500, 66),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Fangs", "cytoplasm": ("Dust", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Fangs", "cytoplasm": ("Cavern", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 11, "sites": W.WATER, "scale": 2.4},
     {"species": "CaveFlower", "element": "Time", "count": 12, "cap": 14, "sites": W.LEDGE, "scale": 2.24},

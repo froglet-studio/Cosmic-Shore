@@ -278,7 +278,7 @@ SHOTS = {
     "seventeen": eye(TEST * 560 + UP * 120, TEST * 1010, UP, 84),
     "specs": eye(at(0.12, 1.75) * 700, at(0.02, 2.75) * 860, UP, 96),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

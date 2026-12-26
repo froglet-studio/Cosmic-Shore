@@ -225,7 +225,7 @@ SHOTS = {
     "under": look(at(3.6, 860, -430)[0], at(4.3, 780, -110)[0], 94, -Y),
     "towers": look(at(DAD + 3.2, 560, 480)[0], at(DAD + 3.9, 960, 200)[0], 92),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Knitting", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

@@ -62,7 +62,10 @@ def offer(cell, keys):
 
 def set_up(p, query, tries=120):
     """Ask the Toy Box for a world and wait until it is flying. Returns what it could not do, or ''."""
-    print(p.cmd("toybox", query).get("output", "").strip())
+    said = p.cmd("toybox", query).get("output", "").strip()
+    print(said)
+    if "setting up" not in said:                                             # refused: the world before it is still flying, and would be filmed in its place
+        return said or "the Toy Box did not answer"
     for _ in range(tries):
         p.wait(30)
         s = p.cmd("state")

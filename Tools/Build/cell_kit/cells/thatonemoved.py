@@ -232,7 +232,7 @@ SHOTS = {
     "round": eye(-X * 660 + Z * 330 + UP * 60, -X * 700 - Z * 760, UP, 108),
     "back": eye(-Z * 760 + UP * 200 + X * 60, UP * 0, UP, 116),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Columns", "cytoplasm": ("Ash", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Swings", "membrane": "Columns", "cytoplasm": ("Ash", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

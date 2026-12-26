@@ -267,7 +267,7 @@ SHOTS = {
     "street": look(W.unit(TINS[2][0] + TINS[1][0] * 0.95) * 700, TINS[2][0] * 610, 104, TINS[2][0] + TINS[1][0]),
     "far": look(eye(3.3, 1060, -350), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Columns", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Columns", "cytoplasm": ("Ash", "layers"), "sky": "Barometer"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

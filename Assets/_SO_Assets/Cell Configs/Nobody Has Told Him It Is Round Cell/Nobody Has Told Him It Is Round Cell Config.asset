@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Told Him It Is Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Told Him It Is Round
+  Description: He starts at six. He goes past the jars, and past the mats, and past the man with the shovel, and past the owl, and then after a while there are some jars. He has seen a great many jars. It is a very long road, and it is very well kept, and there is no weather on it at all. He has got a cloth over his eyes so that he does not get dizzy. Behind him the stone goes round and the olives go under it, and they come out as a sort of purple mud. They put the mud on flat round mats, and pile up the mats as high as a man, and then four of them lean on the big screw. Nothing happens. Nothing happens. Then there is a noise like somebody getting into a bath, and it comes out of the mats all the way round, green, and so bright that it lights up the ceiling. They have all got a bit of bread ready. The core is the stone. It has never been anywhere either. When they let him off at the end of the day the mule walks straight across the yard, in a circle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7beaa256d1b6f01bda6779e25c5d901, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2fd7885b80643b113aeeede3ab4eb092, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dcdad443c23599249d48554c655f16cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 282880200
+    RestlessExitVolume: 282877000
+    FrenzyEnterVolume: 282944600
+    FrenzyExitVolume: 282935000

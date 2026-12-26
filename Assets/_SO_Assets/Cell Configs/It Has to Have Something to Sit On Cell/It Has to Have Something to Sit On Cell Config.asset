@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Have Something to Sit On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Have Something to Sit On
+  Description: A cloud weighs as much as eighty elephants and it does not come down, because it is in such small bits. It cannot even begin by itself. It has to have something to sit on, salt, off a wave, or a bit of somebody's bonfire. Then it takes a million of them, bumping, to make one that is worth dropping. It is never the shape they draw. It is a ball, and then it is a bun, and if it gets too big for itself the bottom goes in and it blows up like a parachute, and it is all small ones again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 198326458362ccbc0cda1ec329accba6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2525ad0f49b0f719472ab350aa6a5725, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 17615200
+    RestlessExitVolume: 17612000
+    FrenzyEnterVolume: 17667600
+    FrenzyExitVolume: 17658000

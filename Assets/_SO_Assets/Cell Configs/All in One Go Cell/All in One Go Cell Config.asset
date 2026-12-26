@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All in One Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: All in One Go
+  Description: You must not stop. If you stop, it is two. You put your weight on the front, and then you put your weight on the back, and you walk. And it goes ssssss. And it comes up out of the slot, all warm, and it is so thin you can see your hand through it, and it curls over, because that was the inside of something and it has never been out. And it smells like the day it was cut down. That is what it is remembering, it is remembering being out of doors. And there is a leaf on it. He has got his tongue out, he has not seen. There is a leaf, and there is another leaf, and there is a bird that wants to know if it is taken. He is going to have to tell them it is a shelf. Fly in at the loose end, round the light, along the curl with the grain, and out at the slot. Mind the blade. It has only just been done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7691fc5990906fed120f578ad6e28909, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7257d937444a03b98371df833bf569f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 21491200
+    RestlessExitVolume: 21488000
+    FrenzyEnterVolume: 21537600
+    FrenzyExitVolume: 21528000
