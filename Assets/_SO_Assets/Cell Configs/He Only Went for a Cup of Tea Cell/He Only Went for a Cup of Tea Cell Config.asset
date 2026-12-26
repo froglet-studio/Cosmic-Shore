@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Went for a Cup of Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Went for a Cup of Tea
+  Description: It looks like a stone. If you hit it with a hammer then it goes to bits. But it is not a stone, it is only very slow. A professor put it in a funnel to prove it, and he waited three years for it to settle, and then he cut the end off, and he sat down. It has done nine drops. That is one every ten years or so, and nobody has ever seen one go. He never did. The next man looked after it for fifty-two years. In 1979 he had been in on the Saturday, and it went on the Sunday. In 1988 he had stood there all day, and it was hot, and he went to get something to drink, and he was gone for five minutes. In 2000 he was abroad, so there was a camera on it. The camera had not been working. He was very nice about it. So now there are three cameras, and somebody in every country in the world who has got it on a small screen in the corner. There is a drop on the way. It has been on the way since before you started school. It is quite close. Do not shut the door like that. The core is the drop. It is hanging on by a thread. It could be tonight. You have just blinked, have you not?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa4a9c9a96e635f0b043f5e6e6253452, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e2ae8b2df0b8a294c1db7206676d7ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 140462200
+    RestlessExitVolume: 140459000
+    FrenzyEnterVolume: 140558600
+    FrenzyExitVolume: 140549000

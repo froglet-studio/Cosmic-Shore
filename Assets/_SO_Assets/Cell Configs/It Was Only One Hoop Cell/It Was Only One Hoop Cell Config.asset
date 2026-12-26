@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only One Hoop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only One Hoop
+  Description: They were very proud of it. It was as high as a house, and there was another brewery that had a big one, so they had made a bigger one, and when it was finished two hundred people had their dinner in it. It had twenty-nine iron hoops, and at half past four one of them fell off. It weighed as much as a cow. A man called George went to look, and he said that it did that quite often, and he wrote a note to somebody about it, and he was still standing there with the note in his hand. Then it went. It went through the back wall, and it knocked over all of the other ones on the way, and they went as well. There was a wave fifteen feet high going down New Street, and it was beer. It went in at the front doors. People got up on their tables. There were chairs going past, and a cat in a hat box, and a policeman, and somebody's tea. In the newspapers they said that everybody had come running with their jugs and their saucepans, but that was not true. The people who were there said that they had all gone quiet, so that they could hear if anybody was calling. It went to the court, and the judge said that it was nobody's fault. The street smelled for months. The core is the big one. It has got twenty-eight hoops on. It is still making up its mind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c47f70903c044c249c0d02672f3dcb4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c4c5de5815854f9f29143ce417baaf8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 196155200
+    RestlessExitVolume: 196152000
+    FrenzyEnterVolume: 196252600
+    FrenzyExitVolume: 196243000

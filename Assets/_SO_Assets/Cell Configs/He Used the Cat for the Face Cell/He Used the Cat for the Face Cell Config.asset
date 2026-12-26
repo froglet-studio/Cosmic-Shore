@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Used the Cat for the Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Used the Cat for the Face
+  Description: It is a jigsaw, and somebody has to make all the pieces first. He draws it out on the table as big as it is going to be. Then there is the glass, and it comes in sheets, and it is red all the way through like a sweet. You run a wheel along it and give it a tap, and it breaks where you asked it to, or it does not. Then you lead it all up. There are eleven hundred bits in this one. There are two angels, a fish, and a sheep who came out better than anybody. It has taken a year and a half and the bishop is coming tomorrow at ten. And there was one hole left, at the top, in the middle, with a gold ring all round it. He had been putting it off. It is hard, a face. It has to look as if it knows something, and is not cross about it, and has got all the time in the world. He sat and looked at the drawing until it was dark. Then he looked at what was sitting on the drawing. The core is the saint. Everybody says that they feel much better when they have looked at it, and they do not know why. It is thinking about fish.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 68b15f934280de48aefe05f34b5fd57f, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4f258413501aadbef414c4658429cbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 801e28574d54bb4918c22deba113ec04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 84549200
+    RestlessExitVolume: 84546000
+    FrenzyEnterVolume: 84615600
+    FrenzyExitVolume: 84606000

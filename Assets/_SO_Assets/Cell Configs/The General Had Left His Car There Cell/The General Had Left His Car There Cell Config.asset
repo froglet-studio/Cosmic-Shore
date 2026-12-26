@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The General Had Left His Car There Cell Config
+  m_EditorClassIdentifier:
+  CellName: The General Had Left His Car There
+  Description: A dentist was driving home from his holiday. He had been to see some caves with a great many bats in them, and on the car radio he heard that there was a war, and by the time he got home he had had an idea. He wrote it down and he sent it to the President. The President wrote on it, this man is not a nut. So they did it. You get a thousand bats, and you put them in the fridge until they go to sleep, and you give each of them a very small fire to carry, about as heavy as an egg, on a string. Then you let them go over a town made out of wood, and in the morning they all go to bed in the roofs. They did it for two years. It cost two million dollars. They made trays for them, like egg boxes. Then they took six of them outside for a photograph, and it was a warm day. They woke up. There was a new airfield, with a new control tower, and new huts, and nobody in it yet, and it was made out of wood. The bats thought that it was very nice. Nobody was hurt, and the bats had let go of the strings, but there was no airfield after that. There had been a car under one of the huts. The core is still asleep. Everybody would like you to keep it that way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db6be3084ca5febd9fcd3e70214df5e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bcb4fc12aede2dd7821f2c89c36c6749, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 173576200
+    RestlessExitVolume: 173573000
+    FrenzyEnterVolume: 173629600
+    FrenzyExitVolume: 173620000
