@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Somebody Forgot to Let It in for the Night, It Only Looks Like a Heart to Us, It Hasn't Sat Down Since August, They Wrote Off for Another One, It Isn't Brave, It's Just Quicker, They Did Catch It Once, The Dogs Didn't Say Anything, They Always Waited for Him, It Went for the Submarine, He Is Going to Have to Be Very Careful (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Forgot to Let It in for the Night**: does it read as one very wide mouth, and do you find the ears and the eye?
+2. **It Only Looks Like a Heart to Us**: does it look like a heart to you, and can you tell which one is which?
+3. **It Hasn't Sat Down Since August**: do they read as birds, and do you find the church in the town underneath?
+4. **They Wrote Off for Another One**: do the stripes stop half way, and do you find the letter?
+5. **It Isn't Brave, It's Just Quicker**: can you tell the snake from the mongoose, and does the hood read?
+6. **They Did Catch It Once**: do they read as dogs running, and do you catch up with the hare?
+7. **The Dogs Didn't Say Anything**: do they read as geese shouting, and do you see who's coming over the wall?
+8. **They Always Waited for Him**: do you see the dolphin and the ship, and do you find the people at the front?
+9. **It Went for the Submarine**: does the sword go into the hull, and can you fly in through the window?
+10. **He Is Going to Have to Be Very Careful**: does it read as a big bird on two legs, and do you find the head?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Is Only Looking at Them, It Had to Be Very Careful With Them, Water, Water, Everywhere, It Fetches Its Own Water, It Had to Stop to See Where You Had Got To, It Isn't Really Looking at the Stars, They Had Kept Them Hungry Specially, You Would Never Have Known, It Thought She Was Another One, Somebody Had to Swallow the Stone (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

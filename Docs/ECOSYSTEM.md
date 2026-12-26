@@ -16575,6 +16575,21 @@ And ten more, from a sheepdog to a giant ground sloth:
 
 They ask for a creature that moves a flock by looking at it, a sea with fresh water lying on top of it, a creature that answers a sound it likes, and a plant that is still waiting for somebody who has gone.
 
+And ten more, from a thylacine to a moa on its egg:
+
+- **Somebody Forgot to Let It in for the Night**: a thylacine opening its mouth as far as it goes, with the core inside.
+- **It Only Looks Like a Heart to Us**: two damselflies holding on to each other in the shape of a heart, with the core in it.
+- **It Hasn't Sat Down Since August**: a ring of swifts asleep on the wing, two miles up, over a town.
+- **They Wrote Off for Another One**: a quagga standing over the core, with its stripes run out half way along.
+- **It Isn't Brave, It's Just Quicker**: a mongoose and a cobra, nose to nose over the core.
+- **They Did Catch It Once**: greyhounds going round and round the core after a hare on a rail.
+- **The Dogs Didn't Say Anything**: the geese that woke Rome, all round the core, with helmets coming up over the wall.
+- **They Always Waited for Him**: a dolphin that came to meet every ship, going round the core with one behind it.
+- **It Went for the Submarine**: a swordfish with its sword stuck in a submarine, and the core is the window.
+- **He Is Going to Have to Be Very Careful**: a moa standing over the core, which is the egg, deciding how to sit on it.
+
+They ask for two creatures that make one shape when they meet, a flock that sleeps while it goes round, a chase that never ends, and a guide who comes out to meet you.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
