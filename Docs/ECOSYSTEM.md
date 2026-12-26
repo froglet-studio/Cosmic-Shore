@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow** (2026-12-25), three cells:
+
+- **It Does That When You Sit on It**: A very tall sand dune with three twisted arms. When anybody slides down it on a tray, the whole hill hums, and you can see the sound going out in rings. Four people have come with horns to play along, and one is lying down with his ear to the sand. The camels have gone round the other side.
+- **The Tomatoes Have Drifted**: A lake with long gardens floating on it, rows of tomatoes and beans on rafts, with houses on legs at the top. People row with one leg so as to have both hands free. One garden has come undone and is sailing up into the air with somebody still watering it, and underneath there is a cat who jumps through a hoop.
+- **It Is Two Seconds Slow**: A garden of enormous stone things for telling the time. There is a staircase to nowhere as high as a tower, with two curved arms to catch its shadow, two bowls you can stand inside to read the sky, and twelve small ones in a ring. The king has come out with an umbrella and is looking at his watch.
+
 **It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful** (2026-12-25), three cells:
 
 - **It Has Rained Once This Year**: A dry world where all the bushes have ended up in stripes, like a tiger, because each one lives on the water that the last one dropped. There is one cloud and everybody has gone to stand under it with their arms up. The goats have the rest, and there is a long queue at the well.

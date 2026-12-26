@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Does That When You Sit on It**: Go up over the top through the rings, slide down one of the arms behind the trays, and turn round at the bottom past the horns.
+2. **The Tomatoes Have Drifted**: Go down the water between two gardens, follow the loose one up, over the houses, and round underneath to go through the hoop behind the cat.
+3. **It Is Two Seconds Slow**: Fly up the long staircase to the little dome, drop off the end through the curved arm, then go in and out of the two bowls and round the ring of twelve.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful". Never run in Unity. Toy Box, Cell Selector.
