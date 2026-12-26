@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: Cladonia Flora Mass
+  m_Name: Charnia Flora Mass
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: 63bb14a27e161100321ee7850bb1360d, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 87c4f6f9137b1d7d26ffa5f8983b7b12, type: 3}
   SpawnProbability: 1
   InitialSpawnCount: 1
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 1
   MaxLivePopulation: 3
-  GrowthPerOffspring: 335
+  GrowthPerOffspring: 379
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 279
+  OffspringSpread: 128
   PreferredSites: 1
   Element: 2
   Variant:
@@ -34,7 +34,7 @@ MonoBehaviour:
     PlantScale: -1
     ShieldPeriod: 1
     WitherRingInterval: -1
-    MaxTotalSpawnedObjects: 953
+    MaxTotalSpawnedObjects: 1076
     MaxTotalSpawnedObjectsScale: -1
     ItemsPerGrow: -1
     RandomItems: -1

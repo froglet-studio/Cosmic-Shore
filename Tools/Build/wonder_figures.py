@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Odd bodies: a Medusa's head, a crested cactus, a medinilla and a reindeer lichen (FigureFlora).
+"""Odd bodies: a Medusa's head, a crested cactus, a medinilla, a stand of Charnia and a peacock's tail (FigureFlora).
 
     python3 Tools/Build/wonder_figures.py [species ...] [--elements]     # pictures, as fungi_figures.py makes them
 
@@ -131,28 +131,79 @@ def medinilla():
     return f.finish(12.0, heart=ROOM)
 
 
-def cladonia():
-    """A reindeer lichen: a round cushion of hollow stems that fork in three, and fork again, down to tips like fine horns."""
+def charnia():
+    """A stand of Charnia: tall quilted fronds on round holdfasts, the branches of each side meeting in a zigzag down the middle."""
     f = Figure()
+    for i in range(5):
+        a = 0.3 + i * TAU / 5
+        S = (1.0, 0.62, 0.84, 0.54, 0.74)[i]
+        b, v = polar(1, a), polar(1, a + math.pi / 2)
+        foot = b * 18.0 - UP * 18.0
+        for q in range(9):                                       # the holdfast: a low studded disc
+            d = polar(1, a + q * TAU / 9)
+            f.plate(foot + d * 3.6 * S + UP * 0.3, square_to(UP, d), d, (2.6 * S, 1.6, 5.0 * S), "disc", q % 3 == 0)
+        n = 15
+        H = 64.0 * S
+        spine = walk(foot + UP * 0.8, lambda t, b=b: UP + b * (0.02 + 0.55 * t * t) - b * 0.18 * math.sin(math.pi * t), n + 3, H / (n + 3))
+        stalk(f, spine[:3], lambda t, S=S: 3.0 * S, "stem", False)
+        for j in range(2, n + 3):
+            c, g, l, t = spine[j]
+            u = (j - 2) / n
+            L = 21.0 * S * math.sin(math.pi * (0.13 + 0.85 * u) ** 0.82) + 1.6
+            for s in (-1, 1):                                    # a branch each side, half a step apart: the zigzag
+                o = c + g * l * (0.25 * s)
+                d0 = W.unit(v * s + g * (0.55 + 0.5 * u))
+                k = max(2, round(L / 3.4))
+                branch = walk(o + d0 * 0.5, lambda t2, d0=d0, g=g: d0 + g * 0.55 * t2 - b * 0.10 * t2, k, L / k)
+                for m, (cc, h, l2, t2) in enumerate(branch):     # quilted: a plump pad above the branch's own line, a slimmer one below
+                    across = W.unit(W.np.cross(W.np.cross(h, g), h))
+                    face = W.unit(W.np.cross(h, across))
+                    w = l * (0.62 - 0.20 * t2)
+                    f.plate(cc + across * w * 0.36, face, h, (w * 0.74, 2.2 - 1.0 * t2, l2 * 0.90), "quilt")
+                    if m < k - 1:
+                        f.plate(cc - across * w * 0.36, face, h, (w * 0.50, 1.3, l2 * 0.90), "fold")
+        o, g = tip(spine)
+        f.plate(o + g * 1.0, square_to(b, g), g, (1.8 * S, 1.2, 3.4 * S), "tip")
+    return f.finish(12.0, heart=ROOM)
 
-    def grow(at, d, level, L, w, turn, root=False):
-        bend = W.unit(d + UP * 0.10)
-        mid = at + d * L * 0.5
-        f.plate(mid, square_to(polar(1, turn) if abs(d[1]) > 0.6 else UP, d), d, (w, w, L * 0.96), ("stem", "fork", "fork", "twig", "horn")[level], root)
-        end = at + d * L
-        if level == 4:
-            return
-        x, z = frame(bend)
-        m = 3
-        for q in range(m):
-            e = W.unit(bend + ring(bend, x, z, turn + q * TAU / m) * (0.62, 0.66, 0.72, 0.85)[level])
-            grow(end, e, level + 1, L * (0.86, 0.80, 0.74, 0.62)[level], w * 0.70, turn + 1.1 + q)
 
-    for i in range(8):
-        a = i * TAU / 8
-        out = 1.15 if i % 2 else 0.62
-        d = W.unit(polar(out, a) + UP)
-        grow(polar(12.5, a) - UP * 17.0, d, 0, 13.5 if i % 2 else 15.5, 3.0, a, True)
+def padina():
+    """Peacock's tail, a seaweed: a cluster of thin curled fans, banded light and dark in rings, the rim of every one rolled under."""
+    f = Figure()
+    n = 5
+    for i in range(n):
+        a = i * TAU / n
+        S = (1.0, 0.66, 0.86, 0.58, 0.78)[i]
+        foot = polar(16.0 + 6.0 * (i % 2), a) - UP * 18.0
+        turn = a + (0.75, -0.7, 0.55, 0.9, -0.6)[i]             # each fan faces its own way, or together they make a bowl
+        out, v = polar(1, turn), polar(1, turn + math.pi / 2)
+        lean = (0.35, 0.80, 0.20, 0.95, 0.55)[i]
+        axis = W.unit(UP + polar(1, a) * 0.35 + out * lean)
+        face = W.unit(W.np.cross(v, axis))
+        stem = walk(foot, lambda t, axis=axis: axis, 2, 3.0)
+        stalk(f, stem, lambda t: 1.8, "stem")
+        o, _ = tip(stem)
+        R = 44.0 * S
+        rows = 9
+        for r in range(rows):
+            h = (r + 0.5) / rows
+            rad = R * h
+            half = 0.85 + 0.45 * h                               # opens wider toward the rim
+            cup = 0.75 * (h ** 1.5)                              # and curls round into a scoop
+            cnt = max(2, round(2 * half * rad / 4.8))
+            for q in range(cnt):
+                th = -half + 2 * half * (q + 0.5) / cnt
+                wave = 1.1 * math.sin(5 * th + i) * h
+                d = W.unit(axis * math.cos(th) + v * math.sin(th))
+                back = face * (R * 0.42 * cup * (th / half) ** 2 + wave)
+                p = o + d * rad + back
+                side = W.unit(W.np.cross(face, d))
+                tilt = W.unit(d + face * 0.10 * (th / half) ** 2)
+                if r == rows - 1:                                # the rolled rim
+                    f.plate(p, square_to(face, side), side, (2.4, 2.4, 2 * half * rad / cnt * 0.95), "rim")
+                else:
+                    band = r % 2
+                    f.plate(p, square_to(face, tilt), tilt, (2 * half * rad / cnt * (0.96 if band else 0.34), 0.8 if band else 0.6, R / rows * (0.94 if band else 0.80)), "dark" if band else "pale")
     return f.finish(12.0, heart=ROOM)
 
 
@@ -163,8 +214,10 @@ SPECIES = {
         "It was meant to be a column. Something went sideways, beautifully. Each element is its own plant."),
     "Medinilla": (medinilla, "arching stems with broad leaves, and from each a hanging chandelier of bracts over beads",
         "Somebody has hung the good chandeliers outside. Each element is its own plant."),
-    "Cladonia": (cladonia, "a round cushion of stems that fork in three, again and again, down to fine horns",
-        "Two living things in one coat, and slower than either. Each element is its own plant."),
+    "Charnia": (charnia, "tall quilted fronds on round holdfasts, their branches meeting in a zigzag",
+        "It was here before anybody had a front or a back. It never saw the need. Each element is its own plant."),
+    "Padina": (padina, "a cluster of thin curled fans, banded in rings, the rims rolled under",
+        "A peacock's tail with no peacock on the end. It says it is better this way. Each element is its own plant."),
 }
 if __name__ == "__main__":
     fungi_figures.SPECIES = SPECIES

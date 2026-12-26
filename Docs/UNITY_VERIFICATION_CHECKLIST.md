@@ -2842,14 +2842,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
-## 🔴 Odd bodies: MedusasHead, CrestedCactus, Medinilla, Cladonia (2026-12-26)
+## 🔴 Odd bodies: MedusasHead, CrestedCactus, Medinilla, Charnia, Padina (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
 1. **MedusasHead**: about 930 prisms and 125 units wide, but only 20 tall. Do its arms lie on the ground, or float over it?
 2. **CrestedCactus**: the wall curls round the crystal and is open on one side. Can a vessel find the way in?
 3. **Medinilla**: do the chandeliers hang clear of the ground where the plant is sown on a slope?
-4. **Cladonia** (a reindeer lichen; the game already had another plant of that name): about 950 prisms, most of them thin tips. Do the tips still show from 300 units, or does the cushion dissolve?
+4. **Charnia**: about 1,080 prisms in five tall flat fronds. Do the holdfasts sit on the ground? Are the fronds easy to see edge on, or does a pilot fly into one?
+5. **Padina**: five curled fans of about 385 prisms. Do the light and dark bands show from 300 units?
 
 ## 🔴 Tangles and spires: Bramble, QuakingGrass, Silversword (2026-12-26)
 

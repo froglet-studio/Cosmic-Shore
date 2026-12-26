@@ -768,8 +768,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Let one part curl round the crystal.** A wall laid along a line in plan (`plan(u, t)`: an arc with waves in it, wider at the top) gives the crested cactus a room with the crystal in it and one way in.
 * **Hair hangs close and starts at the top.** Loose locks standing off a column read as wire. Eighty locks that leave
   the wall a little and then fall straight down it, most of them near the crown, read as a beard (`OldManCactus`).
+* **Fans that all face the crystal make a bowl.** Nine of them merged into one basket. Five, each turned its own way and
+  set at two distances, read as five fans (`Padina`).
 * **A name search does not find a twin.** A second Chinese lantern plant got as far as a commit because the first is
-  called `PaperLantern`. List `Lifeforms/Figures/*.bytes` and read every name before drawing, and search the drawings'
+  called `PaperLantern`, and a second reindeer lichen was only renamed when the name was taken: a taken name means a taken plant. List `Lifeforms/Figures/*.bytes` and read every name before drawing, and search the drawings'
   docstrings for the plant's common names.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
