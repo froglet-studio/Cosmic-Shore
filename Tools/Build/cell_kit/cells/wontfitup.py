@@ -168,7 +168,7 @@ SHOTS = {
     "milk": eye(T * 760 - S * 760 + AX * 300, -S * 300 + AX * 60, 104),
     "top": eye(AX * 1090 + T * 200, AX * 0, 108, T),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Drop", "globes"), "sky": "Drifters"}
 FLORA = [
     {"species": "Bamboo", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Magnolia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

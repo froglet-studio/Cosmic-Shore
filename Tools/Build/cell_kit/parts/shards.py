@@ -615,14 +615,18 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Tracks": ("Grain", "Paw", 4), "Seabed": ("Grain", "Scallop", 4),
          "Bathtime": ("Bubbles", "Duckling", 4), "Bakery": ("Salt", "Gingerbread", 4), "Snowday": ("Snowflake", "Mitten", 6), "Playroom": ("Confetti", "Brick", 3), "Endgame": ("Coin", "Pawn", 3), "Cordial": ("Drop", "Cherries", 3), "Harvest": ("Leaf", "Pumpkin", 5), "Slicing": ("Drop", "Pip", 2), "Tomb": ("Sherd", "Amphora", 4), "Vespers": ("Ash", "Candle", 5), "Eelgrass": ("Bubbles", "Seahorse", 5), "Laundry": ("Bubbles", "Sock", 4), "Foragers": ("Leaf", "Emmet", 2), "Drought": ("Grain", "Tumbleweed", 5), "Snowmen": ("Snowflake", "Snowman", 6)}
 
-LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
-FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide
+LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
+           "disc": 8, "globes": 9, "funnel": 10, "pillars": 11}
+WORN_ONLY = ("disc", "globes", "funnel", "pillars")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
+FIGURES = ("rings", "rays", "braid", "whorl", *WORN_ONLY)         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
 KEEP_FIGURE = 0.025
 TRIES = 20
 TRIES_FIGURE = 48
 SIZE_FIGURE = 1.8                                    # and need larger motes, or the figure is lost at a cell's distances
 HOOPS = ((0.4319, 0.8639, 0.2592, 0.56), (-0.8536, 0.2988, 0.4268, 0.72), (0.2261, -0.3618, 0.9044, 0.88))
+GLOBES = ((0.52, 0.18, -0.35, 0.30), (-0.45, 0.42, 0.25, 0.34), (0.05, -0.62, 0.22, 0.27), (-0.38, -0.30, -0.52, 0.25),
+          (0.28, 0.50, 0.55, 0.22), (0.15, 0.55, -0.62, 0.17), (0.62, -0.38, 0.42, 0.19), (-0.72, -0.25, 0.42, 0.16))
 AXIS, ACROSS_A, ACROSS_B = (0.379, 0.7581, 0.5307), (0.8945, -0.4472, 0.0), (0.2373, 0.4747, -0.8476)
 
 
@@ -659,6 +663,24 @@ def density(layout, p):
             d = np.clip((strand - 0.1) / 0.6, 0, 1) * np.exp(-tube ** 2 * 160)
         else:                                        # two arms winding out, like a galaxy's
             d = np.clip((np.cos(2 * np.arctan2(b, a) - 10 * r) - 0.2) / 0.6, 0, 1) ** 2 * np.exp(-h * h * 9)
+    elif layout == "globes":                         # eight hollow balls of motes, no two the same size
+        d = np.zeros(len(p))
+        for gx, gy, gz, g in GLOBES:
+            off = np.sqrt((x - gx) ** 2 + (y - gy) ** 2 + (z - gz) ** 2) - g
+            d = np.maximum(d, np.exp(-off * off * 2200))
+    elif layout in ("disc", "funnel", "pillars"):
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r = np.hypot(a, b)
+        if layout == "disc":                         # a flat ring round the core, with gaps in it, like a planet's
+            gaps = np.clip((np.cos(34 * r + 2.2 * np.sin(9 * r)) + 0.35) / 0.6, 0, 1)
+            d = gaps * np.exp(-h * h * 160) * np.clip((r - 0.30) / 0.05, 0, 1)
+        elif layout == "funnel":                     # three ribbons winding up a throat that opens
+            wide = (h + 0.9) / 1.8
+            off = r - 0.10 - 0.62 * wide * wide
+            d = np.exp(-off * off * 260) * np.clip((np.cos(3 * np.arctan2(b, a) - 13 * h) + 0.25) / 0.8, 0, 1)
+        else:                                        # a wood of columns, all one way
+            c = np.sin(9.5 * a + 1.2 * np.sin(4 * b)) * np.sin(9.1 * b + 1.2 * np.sin(4.4 * a))
+            d = np.clip((np.abs(c) - 0.62) / 0.25, 0, 1) ** 2
     else:
         return np.ones(len(p))
     keep = KEEP_FIGURE if layout in FIGURES else KEEP

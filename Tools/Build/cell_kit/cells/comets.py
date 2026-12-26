@@ -183,7 +183,7 @@ SHOTS = {
     "tail": by(6, 470, -60, 60, 0, 0, 0, 92),
     "dust": by(4, 330, -430, 170, 120, -40, 0, 90),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Planets", "cytoplasm": ("Snowflake", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Linked", "membrane": "Planets", "cytoplasm": ("Snowflake", "disc"), "sky": "Colony"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 8, "cap": 11, "sites": W.BED, "scale": 0.9},
     {"species": "RockJasmine", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.4},

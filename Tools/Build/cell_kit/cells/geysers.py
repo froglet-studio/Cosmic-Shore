@@ -159,7 +159,7 @@ SHOTS = {
     "pool": by(POOLS[0], 190, 130, 660, 470),
     "field": by(VENTS[3], 420, -260, 760, 620, 92),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Drizzle", "cytoplasm": ("Drop", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Bud", "membrane": "Drizzle", "cytoplasm": ("Drop", "pillars"), "sky": "Trench"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},
     {"species": "RockJasmine", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.4},

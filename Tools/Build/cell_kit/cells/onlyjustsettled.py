@@ -208,7 +208,7 @@ SHOTS = {
     "looking": eye(X * 300 + Z * 800 - UP * 200, at(0.50, 0.70) * 1080, UP, 92),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Lampions", "cytoplasm": ("Snowmen", "clumps"), "sky": "Coal"}
+PARTS = {"nucleus": "Druse", "membrane": "Lampions", "cytoplasm": ("Snowmen", "globes"), "sky": "Coal"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

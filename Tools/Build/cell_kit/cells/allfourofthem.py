@@ -116,7 +116,7 @@ SHOTS = {
     "level": eye([420, 80, -1080], [-60, 60, 0], 104),
     "off down the street": eye([-1010, 260, -330], [60, 180, -300], 104),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Germs", "cytoplasm": ("Solution", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Molecule", "membrane": "Germs", "cytoplasm": ("Solution", "globes"), "sky": "Smoke"}
 FLORA = [
     {"species": "Mistletoe", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

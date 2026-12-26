@@ -105,7 +105,7 @@ SHOTS = {
     "up": {"pos": (W.unit(A + VA * 0.3) * 500).tolist(), "target": (W.unit(A + UA * 0.2) * 1050).tolist(), "fov": 88},
     "roof": {"pos": (A * 1240 - UA * 520).tolist(), "target": (A * 1040 + UA * 100).tolist(), "fov": 74},
 }
-PARTS = {"nucleus": "Jellies", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Jellies", "membrane": "Kelp", "cytoplasm": ("Minnow", "pillars"), "sky": "Pleats"}
 FLORA = [
     {"species": "GiantKelp", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.0},
     {"species": "Coral", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.3},

@@ -128,7 +128,7 @@ SHOTS = {
     "jet": eye(JET * 700 + np.array([-150, 520, -560]), JET * 720, 98),
     "back": eye([-960, 480, 420], [0, 0, 0], 102),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Constellation", "cytoplasm": ("Star", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Atom", "membrane": "Constellation", "cytoplasm": ("Star", "disc"), "sky": "Beacon"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

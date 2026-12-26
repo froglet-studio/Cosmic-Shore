@@ -186,7 +186,7 @@ SHOTS = {
     "below": shot(3, 118, 660, 700, 0.6, 104),
     "early": shot(0, 460, 760, 770, 2.0, 76),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Pendulums", "cytoplasm": ("Grain", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Pendulums", "cytoplasm": ("Grain", "funnel"), "sky": "Edge"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Lithops", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

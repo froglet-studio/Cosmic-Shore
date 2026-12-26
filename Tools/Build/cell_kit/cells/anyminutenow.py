@@ -342,7 +342,7 @@ SHOTS = {
     "umbrella": eye(stand(1.0, 760, False)[0] + AXIS * 260, stand(1.62, 560, False)[0] + AXIS * 130, AXIS, 88),
     "palm": eye(stand(4.2, 560, True)[0] + AXIS * 240, stand(4.95, 690, True)[0] + AXIS * 190, AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Grain", "clumps"), "sky": "Stormfront"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Grain", "funnel"), "sky": "Stormfront"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

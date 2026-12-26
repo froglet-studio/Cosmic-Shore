@@ -322,7 +322,7 @@ SHOTS = {
     "eye": eye(EYES[3] * 790, EYES[3] * 1090, line(EYES[3], 3 * 2.7), 84),
     "jars": front(JARS[4], 3.93, 600, 290, 550, 0),
 }
-PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Tomb", "clumps"), "sky": "Nave"}
+PARTS = {"nucleus": "Ribcage", "cytoplasm": ("Tomb", "pillars"), "sky": "Nave"}
 FLORA = [
     {"species": "RootCurtain", "element": "Time", "count": 6, "cap": 8, "sites": W.WATER, "scale": 1.3},
     {"species": "Morel", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.1},

@@ -347,7 +347,7 @@ SHOTS = {
     "dunes": look(spot(5.0, 0.62) * 690, spot(5.7, 0.44) * 590, 104, spot(5.3, 0.55)),
     "far": look(-S1 * 860 - UP * 330 + S2 * 540, UP * 60, 108, UP),
 }
-PARTS = {"nucleus": "Ziggurat", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Ripples", "cytoplasm": ("Grain", "funnel"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

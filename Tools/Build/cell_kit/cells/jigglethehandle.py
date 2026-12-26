@@ -154,7 +154,7 @@ SHOTS = {
     "valve": eye(P3(900, 120, 640), P3(420, 200, -120), 104),
     "flap": eye(P3(-60, 330, 1100), P3(0, -60, 0), 114),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Cutlery", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Cutlery", "cytoplasm": ("Drop", "funnel"), "sky": "Abyss"}
 FLORA = [
     {"species": "Fuchsia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Boojum", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

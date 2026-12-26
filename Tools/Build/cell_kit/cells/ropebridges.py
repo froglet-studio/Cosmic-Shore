@@ -200,7 +200,7 @@ SHOTS = {
     "under": deck(16, 0.4, -120, 0.7, 40, 90, 92),
     "high": deck(24, 0.5, 210, 0.9, -40, 60, 90),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Leaf", "pillars"), "sky": "Shafts"}
 FLORA = [
     {"species": "Edelweiss", "element": "Space", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.8},
     {"species": "Gentian", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.8},

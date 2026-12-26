@@ -177,7 +177,7 @@ SHOTS = {
     "inside": {"pos": [860, 150, 170], "target": [780, -30, -40], "fov": 88},
     "bell": {"pos": [330, 560, 720], "target": [560, 500, 470], "fov": 76},
 }
-PARTS = {"nucleus": "Coral", "membrane": "Ammonites", "cytoplasm": ("Diatom", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Coral", "membrane": "Ammonites", "cytoplasm": ("Diatom", "globes"), "sky": "Shallows"}
 FLORA = [
     {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4, "pace": 0.5},
     {"species": "Thistledown", "element": "Charge", "count": 6, "cap": 6, "sites": W.CLIMB, "scale": 0.9},

@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import base64
 import collections
+import functools
+import glob
 import hashlib
 import os
 import re
@@ -379,6 +381,17 @@ def chosen(m):
     return parts
 
 
+@functools.lru_cache(None)
+def strewn():
+    """Every (mote, layout) some cell names, read from the cell files."""
+    out = set()
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        out |= set(re.findall(r'"cytoplasm":\s*\(\s*"(\w+)",\s*"(\w+)"', line[0])) if line else set()
+    return out
+
+
 def refs(m):
     """{slot: (fileID, guid)} of the prefabs a cell's config points at, for the slots it names."""
     out, p = {}, chosen(m)
@@ -389,7 +402,10 @@ def refs(m):
     if "sky" in p:
         out["sky"] = (2100000, guid(f"Sky {p['sky']}"))
     if "cytoplasm" in p:
-        out["cytoplasm"] = (IDS["a"], guid("Cytoplasm %s %s" % p["cytoplasm"]))
+        name = "Cytoplasm %s %s" % p["cytoplasm"]
+        if p["cytoplasm"][1] in SH.WORN_ONLY and not os.path.exists(os.path.join(REPO, PREFABS, name + ".prefab")):
+            raise SystemExit(f"{m.KEY}: {name} is not written yet: run cell_parts.py write first")
+        out["cytoplasm"] = (IDS["a"], guid(name))
     return out
 
 
@@ -647,7 +663,7 @@ def emit():
             f"Shard {name} Mesh", "CellPartShard", 1), prefab_meta)
     for mote in [*SH.SHARDS, *SH.PAIRS, "Dust"]:
         for layout in SH.LAYOUTS:
-            if (mote, layout) != ("Dust", "even"):
+            if (mote, layout) != ("Dust", "even") and (layout not in SH.WORN_ONLY or (mote, layout) in strewn()):
                 name = f"Cytoplasm {mote} {layout}"
                 add(PREFABS, name, ".prefab", cytoplasm_prefab(mote, layout), prefab_meta)
     return out
@@ -758,7 +774,6 @@ def look(names, folder):
 
 def wearers():
     """How many cells name each part, read from their PARTS lines."""
-    import glob
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:
@@ -780,7 +795,6 @@ CROWD = 12                                    # cells that may share one wall an
 
 def backdrops():
     """What each cell stands in front of: {key: (membrane, sky)}, the shared part being None."""
-    import glob
     out = {}
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:

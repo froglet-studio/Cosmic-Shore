@@ -80,7 +80,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] The shards still point at the crystal in each, and you can still find it by them.
 - [ ] A cell with another layout (Whale Fall) and one with no parts look as before: same shards, same size.
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
-- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
+- [ ] Four more on `claude/cell-parts-17` (2026-12-26): in Here Be Dragons the shards lie in a flat ring with gaps; in Volvox they stand in hollow balls; in Hourglasses they wind up a funnel; in Kelp Forest they stand in columns.
+- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers twelve layouts).
 
 ### 🔴 Two kinds of shard in one cell, on 182 cells (`claude/cell-parts-14`, 2026-12-26, Garrett) — NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 

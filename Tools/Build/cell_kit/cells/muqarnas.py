@@ -102,7 +102,7 @@ SHOTS = {
     "tier": eye(_a * 720 + _s * 150, _a * 800 - _s * 240, 92),
     "down": eye(_a * 1130 + _s * 30, _a * 500 - _s * 20, 94),
 }
-PARTS = {"nucleus": "SeedHead", "cytoplasm": ("Snowflake", "layers"), "sky": "Nave"}
+PARTS = {"nucleus": "SeedHead", "cytoplasm": ("Snowflake", "pillars"), "sky": "Nave"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GhostBells", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 0.6},

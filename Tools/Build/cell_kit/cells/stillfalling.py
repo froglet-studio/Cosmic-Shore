@@ -225,7 +225,7 @@ SHOTS = {
     "door": front(WAYS[1], 1.0, 700, 420, 960, 0),
     "shelf": front(SMALL[1], 0.8, 760, 380, 1030, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Leaf", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Leaf", "funnel"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

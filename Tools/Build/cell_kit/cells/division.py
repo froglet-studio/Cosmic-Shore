@@ -14,7 +14,7 @@ KEY = "division"
 SEED = 1882
 NAME = "The Division"
 DESCRIPTION = "One world is about to become two. Fly pole to pole inside the spindle, weave through the banded arms of the chromosomes as they are hauled apart, and slip out under the belt that is closing round the middle."
-PARTS = {"nucleus": "Ladder", "membrane": "Germs", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Ladder", "membrane": "Germs", "cytoplasm": ("Spore", "globes"), "sky": "Colony"}
 ORIGIN = {
     "maker": "a giant's own body, making more of itself: this is one of its cells at the moment it splits",
     "today": "a Volvox carries her young and lets them go; no cell of the game divides",

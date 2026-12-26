@@ -206,7 +206,7 @@ SHOTS = {
     "beside": eye(_n * 960 - 330 * W.unit(_r(0.66) - _r(0.60)), _n * 640, W.unit(_r(0.66) - _r(0.60)), 92),
     "out": eye(_r(0.74) - W.unit(_r(0.74)) * 170, _r(0.97), W.unit(_r(0.8)), 96),
 }
-PARTS = {"nucleus": "Pumice", "cytoplasm": ("Dust", "clumps"), "sky": "Overhang"}
+PARTS = {"nucleus": "Pumice", "cytoplasm": ("Dust", "funnel"), "sky": "Overhang"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},
     {"species": "GhostBells", "element": "Time", "count": 8, "cap": 10, "sites": W.BED, "scale": 1.3},

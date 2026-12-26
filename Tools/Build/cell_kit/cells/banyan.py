@@ -128,7 +128,7 @@ SHOTS = {
     "roof": {"pos": (W.unit(M0 - G0 * 0.40) * 960).tolist(), "target": (W.unit(M0 + G0 * 0.25) * 800).tolist(), "fov": 84},
     "up": {"pos": (W.unit(M0) * 500).tolist(), "target": (W.unit(M0 + G0 * 0.10) * 780).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Leaf", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tendrils", "cytoplasm": ("Leaf", "pillars"), "sky": "Shallows"}
 FLORA = [
     {"species": "Monstera", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},

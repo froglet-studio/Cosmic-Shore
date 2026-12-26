@@ -168,7 +168,7 @@ SHOTS = {
     "along": {"pos": (D0 * 770 - G0 * 60 + S0 * 120).tolist(), "target": (D0 * 560 + G0 * 520).tolist(), "fov": 92},
     "lee": {"pos": (D0 * 900 + S0 * 440).tolist(), "target": (D0 * 560 + G0 * 180).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Firs", "membrane": "Spillikins", "cytoplasm": ("Needles", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Firs", "membrane": "Spillikins", "cytoplasm": ("Needles", "funnel"), "sky": "Spiral"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "FallFern", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

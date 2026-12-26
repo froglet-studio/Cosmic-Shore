@@ -331,7 +331,7 @@ SHOTS = {
     "pipe": eye(PIPES[2] * 480 + AXIS * 420, PIPES[2] * 1090 - AXIS * 60, AXIS, 88),
     "street": eye(MANHOLE * 560 - W.tangent_pair(MANHOLE)[0] * 260, MANHOLE * 1100 + W.tangent_pair(MANHOLE)[0] * 160, W.tangent_pair(MANHOLE)[0], 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "funnel"), "sky": "Murk"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 1.1},
     {"species": "GlowThreads", "element": "Space", "count": 7, "cap": 10, "sites": W.WATER, "scale": 1.2},
