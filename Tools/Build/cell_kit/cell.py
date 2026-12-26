@@ -4,6 +4,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
 
     python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
     python3 Tools/Build/cell_kit/cell.py names mitosis divid chromosome   # only those that say one of these words anywhere, in full
+    python3 Tools/Build/cell_kit/cell.py doubles <key> | --say "a story"  # the cells whose whole story is nearest: run it before you draw
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
@@ -594,7 +595,7 @@ def names(words=()):
         whole = f"{name.group(2) if name else path:<22} {about} {told.group(2) if told else ''}"
         return f"  {whole}" if wanted.search(whole + " " + os.path.basename(path)) else ""
 
-    out("git", "fetch", "-q", "origin", "bleeding-edge")
+    out("git", "fetch", "-q", "origin", "+refs/heads/bleeding-edge:refs/remotes/origin/bleeding-edge")   # spelled out: a clone of one branch leaves the old one
     trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
     print(f"bleeding-edge, {len(trunk)} cells")
     print(show("origin/bleeding-edge", trunk))
@@ -657,6 +658,9 @@ def main(argv):
         return list_waiting()
     if argv[:1] == ["names"]:
         return names(argv[1:])
+    if argv[:1] == ["doubles"]:
+        import doubles
+        return doubles.main(argv[1:])
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "muddle":
