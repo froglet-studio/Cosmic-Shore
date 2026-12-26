@@ -841,6 +841,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Whole small trees and dry things are the best subjects yet.** A papaya, a bonsai, poppy heads, chanterelles, a wheat sheaf, a ponytail palm, porcini and an old stump were each named by
   both judges at the first drawing, five of them at full confidence. They have one outline no other plant has, and open air round it. Flowers with broad petals (amaryllis, pansy) and spices
   known by a small detail (clove, pistachio) failed in the same week.
+* **A plant in use reads at once.** A rose arch, a holly wreath, topiary, a fairy ring and an orange tree with its fruit were named by both judges at the first drawing: people know the
+  arrangement as well as the plant. An arch, a ring or a hollow log also gives the vessel something to fly through.
+* **Two shapes that turn into something else.** A thick bare trunk with a small crown is a baobab, so give a winter oak elbows and fine twigs. A cut round face with spokes is a wheel.
 * **Draw what must stay whole first.** A stump's roots drawn after its bark lost their upper ends to it and floated free. Drawn first, the bark filled in round them.
 * **Broad petals laid in rows are a wall.** A pansy came out as a skull: this kit has one colour, so a flower known by its markings is not a subject.
 * **`lathe()` turns its staves over where the axis passes 30 degrees from level.** A stem that crosses that slope gets long crossed staves and stray prisms: keep each piece

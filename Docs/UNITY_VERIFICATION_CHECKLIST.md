@@ -4910,6 +4910,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Seedling, WinterOak, Potato, FallenLog, CherryBlossom, OrangeTree, PineBough, Topiary, FairyRing, RoseArch, HollyWreath (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** RoseArch (168 x 211 units), HollyWreath (222 x 253) and FallenLog (222 long, hollow). Does a vessel fit without touching? The crystal hangs in each opening.
+2. **FairyRing**: about 1,520 prisms, 238 across, the heaviest. Does it hold frame rate when several stand together? Its crystal hangs over the middle of the ring.
+3. **WinterOak** (1,450 prisms) and **CherryBlossom** (880): do the bare twigs and the petals still read from 300 units?
+4. **OrangeTree** and **Topiary**: do they stand upright on a floor, trunk down?
+5. **Potato** and **Seedling**: roots and tubers hang below the crystal. On a floor, do they sink out of sight?
+6. **PineBough**: can the crystal be reached from the front?
+
 ## 🔴 Papaya, Bonsai, PoppyHead, Chanterelle, WheatSheaf, Ponytail, Porcini, Stump (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, but Papaya, Bonsai, Porcini and Stump look best standing on one.
