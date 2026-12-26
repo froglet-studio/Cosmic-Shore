@@ -16620,6 +16620,21 @@ And ten more, from a tenrec and her thirty-two babies to a pine marten:
 
 They ask for a line of creatures that keep in touch by rustling, a father who carries, a song that takes two, a tool made before it's needed, and a pond with room for one.
 
+And ten more, from a beach of baby turtles to two dancing cranes:
+
+- **It Is That Way, I Think**: straight down on a beach at night, with baby turtles running away from the core, which is the hole they came up out of.
+- **She Would Do the Same for You**: two vampire bats hanging mouth to mouth over the core, one of them feeding the other.
+- **It Has Got Something on Its Chin**: a magpie and its reflection, one on each side of the core, with a yellow spot it has just noticed.
+- **It Is Going Back Up for Another Go**: a raven on its back on a snowy roof, with the core in its feet.
+- **She Said She Was Only Going Down There**: a white seal pup curled round the hole that its mother went down.
+- **They Were Only Looking for the Bottom**: an icefish lying round its nest, which is one of sixty million, and the core is the eggs.
+- **They Are Getting Too Big for This**: a quoll going over the core with her children on her back.
+- **There Are Only Two of Them**: a wolverine on top of the core, which is its dinner, with a wolf on each side.
+- **Some of Them Are Next Door's**: straight down on a caiman lying round the core with everybody's children on her head.
+- **They Did This at Their Wedding**: two cranes dancing in the snow, one on each side of the core.
+
+They ask for a hundred small creatures that all set off at once, one that gives half its dinner away, one that plays, and one so frightening that the small ones ride on it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
