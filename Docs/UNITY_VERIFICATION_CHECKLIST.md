@@ -82,7 +82,12 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
-### 🔴 Ten more nuclei, on 260 cells (`claude/cell-parts-7`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+### 🔴 Twelve more motes, on 311 cells (`claude/cell-parts-8`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: a cell with paper boats, one with spoons, one with bubbles (`grep -l '"Boat"' Tools/Build/cell_kit/cells/*.py` finds them). The motes point at the crystal and read as what they are when one passes close.
+- [ ] Frame rate in a cell with Rod motes (76 triangles, about 4,200 of them) is the same as in one with Drop motes.
+
+### 🔴 Ten more nuclei, on 305 cells (`claude/cell-parts-7`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: a cell with each new nucleus (`grep -l '"nucleus": "Iris"' Tools/Build/cell_kit/cells/*.py` finds them). The nucleus reads as what it is, and the holder's colour paints it.
 - [ ] Iris, Storm and Orrery turn smoothly, and prisms laid inside them stay easy to see.

@@ -213,7 +213,7 @@ SHOTS = {
     "thread": eye(along(0.8), along(1.0), 100, along(0.8, 1.0)),
     "flung": eye(along(0.95, 930) + _N * 260, along(1.4, 1040), 84, along(1.0, 1.0)),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Filings", "cytoplasm": ("Drop", "layers"), "sky": "Trench"}
+PARTS = {"nucleus": "Bud", "membrane": "Filings", "cytoplasm": ("Rod", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Anemone", "element": "Charge", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},

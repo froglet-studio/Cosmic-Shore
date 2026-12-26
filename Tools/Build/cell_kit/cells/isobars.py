@@ -258,7 +258,7 @@ SHOTS = {
     "under": look(W.unit(CENTRES[0][0] + 0.45 * CENTRES[4][0]) * 520, CENTRES[0][0] * 860, 100),
     "between": look(W.unit(CENTRES[3][0] + CENTRES[5][0]) * 760, CENTRES[3][0] * 840, 92),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Contours", "cytoplasm": ("Drop", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Meander", "membrane": "Contours", "cytoplasm": ("Rain", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Willow", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

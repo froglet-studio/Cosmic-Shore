@@ -222,7 +222,7 @@ SHOTS = {
     "under": look(at(2.0, 330, -330)[0], at(2.36, 0, -20)[0], 96, at(2.2)[1]),
     "old": look(at(4.6, -430, 130)[0], at(5.0, 0, 0)[0], 90, at(4.8)[1]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Bolt", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Calla", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

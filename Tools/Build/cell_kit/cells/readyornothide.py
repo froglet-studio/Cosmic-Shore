@@ -291,7 +291,7 @@ SHOTS = {
     "barrel": near(2, 280, 190, 110, 100),
     "statues": near(6, 340, 150, 40, 70),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Key", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

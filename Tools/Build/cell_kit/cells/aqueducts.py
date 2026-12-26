@@ -215,7 +215,7 @@ SHOTS = {
     "channel": eye(2, 2.0, 1090, 40, 2.6, 990),
     "fall": eye(0, 1.38, 640, 260, 1.20, 640, 0, 92),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Gull", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.6},
     {"species": "Cattail", "element": "Space", "count": 8, "cap": 11, "sites": W.WATER, "scale": 0.5},

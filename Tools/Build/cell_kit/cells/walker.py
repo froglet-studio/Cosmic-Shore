@@ -163,7 +163,7 @@ SHOTS = {
     "shields": eye(W.unit([0.9, 0.1, -0.5]) * 960, W.unit([0.1, 0.5, -1]) * 860, 104),
     "along": eye(np.array(great(1)[92]) * 0.93, np.array(great(1)[45]), 108, W.unit(great(1)[92])),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Stitches", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Stitches", "cytoplasm": ("Gull", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Horsetail", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

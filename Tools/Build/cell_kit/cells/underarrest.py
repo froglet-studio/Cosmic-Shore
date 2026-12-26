@@ -223,7 +223,7 @@ SHOTS = {
     "round": eye(X * 700 - Z * 300 + UP * 160, -X * 200 - Z * 1000 - UP * 160, UP, 112),
     "back": eye(-Z * 860 - X * 330 - UP * 40, UP * 40, UP, 114),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Shoal", "cytoplasm": ("Drop", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Shoal", "cytoplasm": ("Boat", "clumps"), "sky": "Starfield"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

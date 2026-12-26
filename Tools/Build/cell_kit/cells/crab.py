@@ -16,7 +16,7 @@ KEY = "crab"
 SEED = 367
 NAME = "Low Tide"
 DESCRIPTION = "A crab holds the core up between its claws, over a beach it has covered in rays of rolled sand. Fly through the open claws, between the eyes on their stalks, and under the arches of its legs."
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living crab, and everything it has rolled up since the water went out",
     "today": "creatures eat and leave nothing behind to show where they ate",

@@ -175,7 +175,7 @@ SHOTS = {
     "turn": eye((800, 60, 330), (100, 420, 0), 108),
     "edge": eye((-640, -330, 10), (260, -560, -10), 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Drop", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Rod", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "TwinHelix", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.2},
     {"species": "Dahlia", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

@@ -141,7 +141,7 @@ SHOTS = {
     "above": eye(UP * 1060 + Z * 420, UP * 60, 106, -Z),
     "side": eye(X * 1120 - UP * 160 + Z * 180, -UP * 100, 104),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Jelly", "streams"), "sky": "River"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "BleedingHeart", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.2},

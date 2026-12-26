@@ -176,7 +176,7 @@ SHOTS = {
     "swing": {"pos": P(-430, 640, -200).tolist(), "target": P(80, 560, 330).tolist(), "fov": 104},
     "vine": {"pos": (out(2.2) * 930 + U * 480).tolist(), "target": (out(1.5) * 500 + U * 180).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Key", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.6},
     {"species": "Haircap", "element": "Charge", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.5},

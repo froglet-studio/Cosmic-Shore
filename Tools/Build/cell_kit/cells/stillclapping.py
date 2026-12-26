@@ -207,7 +207,7 @@ SHOTS = {
     "folded": look(at(math.tau * 17 / 36 - 0.10, 120, 700)[0], at(math.tau * 17 / 36, 70, 1000)[0], 84, Y),
     "thrown": look(at(5.3, -190, 900)[0], at(5.75, 40, 640)[0], 94, Y),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Confetti", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Orchid", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

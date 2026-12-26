@@ -266,7 +266,7 @@ SHOTS = {
     "list": eye(at(0.86, 0.95) * 900, UP * 600, UP, 88),
     "far": eye(at(0.05, STEP * 5.5) * 470 + UP * 40, at(0.03, STEP * 5.5) * 985, UP, 118),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Kelp", "cytoplasm": ("Drop", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Cone", "membrane": "Kelp", "cytoplasm": ("Boat", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

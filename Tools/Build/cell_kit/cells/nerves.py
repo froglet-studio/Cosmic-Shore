@@ -17,7 +17,7 @@ KEY = "nerves"
 SEED = 78
 NAME = "Nerves"
 DESCRIPTION = "Fly the way a thought does, in at one barrel and out at the next, faster and faster down the cable, then jump the gap where it ends and pick up the next one."
-PARTS = {"nucleus": "Gyroid", "membrane": "Filings", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Filings", "cytoplasm": ("Spark", "streams"), "sky": "Pinpricks"}
 ORIGIN = {
     "maker": "the core, while a cell was still small: it grew towards whatever it could feel",
     "today": "crystals and prisms do not know of one another; nothing in a cell passes a signal on",

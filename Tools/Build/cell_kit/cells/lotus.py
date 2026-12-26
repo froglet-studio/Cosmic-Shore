@@ -13,7 +13,7 @@ import world as W
 
 KEY = "lotus"
 SEED = 21
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Butterfly", "streams"), "sky": "Abyss"}
 NAME = "Lotus"
 DESCRIPTION = "Six lotus flowers, each open as wide as your turn. Climb past the pads, drop into the bowl and slip out between two petals. The flowers that stand on the seed pods sting."
 ORIGIN = {

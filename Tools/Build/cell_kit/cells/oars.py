@@ -218,7 +218,7 @@ SHOTS = {
     "front": eye(-AX * 700 + ring(_g - 1.0) * 860, AX * 40, 106),
     "inside": eye(AX * 250 + ring(5.0) * 700, AX * 610 + ring(2.4) * 200, 100),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Splash", "membrane": "Veins", "cytoplasm": ("Tadpole", "layers"), "sky": "River"}
 FLORA = [
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Mass", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

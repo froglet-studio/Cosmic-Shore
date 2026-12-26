@@ -204,7 +204,7 @@ SHOTS = {
     "desk": look(W.unit(way(0)) * 700 + W.unit(np.cross(way(0), Y)) * 330, W.unit(way(0)) * 530, 92, W.unit(way(0))),
     "core": look(W.unit(Z + Y * 0.2) * 720, Z * 460, 98, Y),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

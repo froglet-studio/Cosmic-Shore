@@ -279,7 +279,7 @@ SHOTS = {
     "dog": look(at(0.62, 930, -420)[0], at(0.22, 790, -200)[0], 90, -Y),
     "sprouts": look(at(2.6, 1020, -260)[0], at(3.2, 740, -30)[0], 92, -Y),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Wicker", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Splash", "membrane": "Wicker", "cytoplasm": ("Spoon", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

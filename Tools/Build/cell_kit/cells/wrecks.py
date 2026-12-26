@@ -253,7 +253,7 @@ SHOTS = {
     "ribs": by(2, 215, 0, 95, -100, 0, 60, 92),
     "broken": by(3, 60, -260, 150, -30, 0, 70),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Boat", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 11, "cap": 15, "sites": W.BED, "scale": 1.4},
     {"species": "Anemone", "element": "Charge", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.6},

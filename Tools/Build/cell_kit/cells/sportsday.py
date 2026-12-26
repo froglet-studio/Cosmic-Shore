@@ -360,7 +360,7 @@ SHOTS = {
     "tug": by(4.05, 590, 190, 4.0, 300, 20, 84),
     "boots": by(1.2, 420, 300, 2.0, 160, 210, 90),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Petal", "clumps"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Star", "clumps"), "sky": "River"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 6, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

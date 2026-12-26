@@ -284,7 +284,7 @@ SHOTS = {
     "jet": look(4, 1.0, 300, 170, 230, fov=88),
     "beads": look(5, 0.4, 300, 240, 210, fov=84),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Foam", "cytoplasm": ("Drop", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Shattered", "membrane": "Foam", "cytoplasm": ("Bubbles", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.3},
     {"species": "Coral", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.4},

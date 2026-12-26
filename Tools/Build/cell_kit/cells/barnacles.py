@@ -17,7 +17,7 @@ KEY = "barnacles"
 SEED = 94
 NAME = "Barnacles"
 DESCRIPTION = "Ribbed craters crowd the whole core, and half of them have just opened. Dive into a well, burst out through the feathers, and weave the long stalks between."
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Bubbles", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living crust of drifters that each chose a spot once, glued itself down by the head and never moved again",
     "today": "a hive opens and shuts for no one",

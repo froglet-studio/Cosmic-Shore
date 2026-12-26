@@ -192,7 +192,7 @@ SHOTS = {
     "cup": eye(_c + _o * 330 + UP * 60 - _e * 60, _c, 100),
     "vane": eye(SIDE * 960 - UP * 560 - FROM * 200, [0, -420, 0], 110),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Key", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

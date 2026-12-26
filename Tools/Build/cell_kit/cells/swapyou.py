@@ -101,7 +101,7 @@ SHOTS = {
     "between": eye(turn(0.8) * 1010 + A * 120, -A * 300, 104),
     "other": eye([-520, -160, -1000], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Rod", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "Blowball", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Tulip", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

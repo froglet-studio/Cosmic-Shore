@@ -215,7 +215,7 @@ SHOTS = {
     "platform": see(-0.22, -300, 200, 0.10, -110, 110, 84),
     "along": see(2.0, 0, 400, 2.9, 80, 130, 96),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Drizzle", "cytoplasm": ("Leaf", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Basalt", "membrane": "Drizzle", "cytoplasm": ("Bolt", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

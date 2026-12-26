@@ -298,7 +298,7 @@ SHOTS = {
     "ride": by(3, 95, 20, 545, (-160, 190, 250), 96),
     "pool": by(5, 330, 330, 120, (30, 0, 200), 86),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Veins", "cytoplasm": ("Boat", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Calla", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

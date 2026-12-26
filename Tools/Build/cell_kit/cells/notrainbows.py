@@ -225,7 +225,7 @@ SHOTS = {
     "paint": eye(X * 640 + Z * 40 + UP * 120, X * 560 - Z * 900 - UP * 60, UP, 112),
     "round": eye(-X * 560 - Z * 300 + UP * 60, X * 200 - Z * 960 + UP * 160, UP, 112),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Strata", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Strata", "cytoplasm": ("Rain", "even"), "sky": "River"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

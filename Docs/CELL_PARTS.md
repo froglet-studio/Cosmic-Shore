@@ -107,7 +107,9 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Lace | crocheted roundels, no two alike | still | flowers, chalk plankton, old things, tea |
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
-Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark, and `Dust` for the shared one.
+Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
+Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
+Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times

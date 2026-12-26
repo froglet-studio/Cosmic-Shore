@@ -349,7 +349,7 @@ SHOTS = {
     "giant": giant(1, 210, 230, 110),
     "lunch": ride(140, -90, 130, 4, 0, 10, 80),
 }
-PARTS = {"nucleus": "Segments", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Segments", "membrane": "Veins", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Orchid", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

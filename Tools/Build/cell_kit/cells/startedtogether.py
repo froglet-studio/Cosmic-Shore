@@ -206,7 +206,7 @@ SHOTS = {
     "back": look(-Z * 1090 + X * 200, X * 100, 108, Y),
     "above": look(Y * 1090 + Z * 160, Y * 200, 104, Z),
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Drop", "layers"), "sky": "Trench"}
+PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Rod", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Blowball", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

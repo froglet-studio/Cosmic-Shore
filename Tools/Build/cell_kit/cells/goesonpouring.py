@@ -184,7 +184,7 @@ SHOTS = {
     "rings": eye([-300, 760, 760], [0, 120, 0], 104),
     "behind": eye([-520, 300, -940], [60, -120, 0], 112),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Bee", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Hibiscus", "element": "Time", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

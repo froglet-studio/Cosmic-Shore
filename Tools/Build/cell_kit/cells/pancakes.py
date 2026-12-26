@@ -211,7 +211,7 @@ SHOTS = {
     "ceiling": look(UP * 660 + W.tangent_pair(UP)[1] * 420 + W.tangent_pair(UP)[0] * 200, UP * 900 + W.tangent_pair(UP)[0] * 60, 86, UP),
     "under": look(over(9, 0.5, 200, 620), over(9, 0.8, 0, 860), 96, arc(9, 0.5)[2]),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Spoon", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},

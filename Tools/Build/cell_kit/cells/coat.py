@@ -181,7 +181,7 @@ SHOTS = {
     "frill": by(0.80, 0.55, 190, 0.55, 80),
     "inside": eye(IT.frame(0.72)[0], IT.frame(0.55)[0], 106),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Bubbles", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},

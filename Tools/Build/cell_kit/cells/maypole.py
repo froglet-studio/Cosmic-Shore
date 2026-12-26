@@ -139,7 +139,7 @@ SHOTS = {
     "dancer": {"pos": at(1010, A0 + 0.26, 330, 1).tolist(), "target": at(660, A0, 330, 1).tolist(), "fov": 88},
     "under": {"pos": at(470, 2.0, 430, 1).tolist(), "target": at(150, 2.0, 900, 1).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Note", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Lupin", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

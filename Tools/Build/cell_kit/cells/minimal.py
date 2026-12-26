@@ -185,7 +185,7 @@ SHOTS = {
     "saddle": by(4, 340, 200, 60),
     "monkey": by(7, 260, -260, 160),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Contours", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Knot", "membrane": "Contours", "cytoplasm": ("Bubbles", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Calla", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

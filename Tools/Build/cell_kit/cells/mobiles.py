@@ -144,7 +144,7 @@ SHOTS = {
     "stabile": by(feet()[2], 230, 210, 520, 0, 0, 620, 88),
     "under": by(HOOKS[0], 70, 40, 480, 0, 0, 1000, 96),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Star", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 6, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},

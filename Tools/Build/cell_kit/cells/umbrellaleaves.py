@@ -99,7 +99,7 @@ SHOTS = {
     "between": {"pos": (D0 * 760 + O0 * 480).tolist(), "target": (D0 * 730).tolist(), "fov": 88},
     "over": {"pos": (D0 * 1140 + O0 * 200).tolist(), "target": (D0 * 700).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Jelly", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Heliconia", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},

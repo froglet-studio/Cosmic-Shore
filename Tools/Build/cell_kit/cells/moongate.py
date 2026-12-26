@@ -202,7 +202,7 @@ SHOTS = {
     "tiles": {"pos": P(960, 480, 330).tolist(), "target": P(-120, 160, 0).tolist(), "fov": 106},
     "stones": {"pos": P(560, -420, 830).tolist(), "target": P(-60, -10, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Iris", "membrane": "Tussock", "cytoplasm": ("Leaf", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Iris", "membrane": "Tussock", "cytoplasm": ("Butterfly", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

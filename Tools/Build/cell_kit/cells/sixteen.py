@@ -172,7 +172,7 @@ SHOTS = {
     "bag": eye(W.unit(way(math.tau * 9.5 / 16) * 0.35 + N) * 1120, W.unit(way(math.tau * 9.5 / 16) * 0.86 + N * 0.62) * 860, 96),
     "under": eye(-N * 860 - X * 560, -X * 120, 108),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Lace", "cytoplasm": ("Drop", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Lace", "cytoplasm": ("Rod", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

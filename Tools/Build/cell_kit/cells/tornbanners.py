@@ -124,7 +124,7 @@ SHOTS = {
     "fruit": {"pos": (D0 * 650 + G0 * 400 + np.cross(D0, G0) * 130).tolist(), "target": (D0 * 655 + G0 * 150).tolist(), "fov": 80},
     "under": {"pos": (D0 * 640 - G0 * 260).tolist(), "target": (D0 * 960 - G0 * 210 + np.cross(D0, G0) * 120).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Confetti", "layers"), "sky": "Hearth"}
 FLORA = [
     {"species": "Heliconia", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "BirdOfParadise", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

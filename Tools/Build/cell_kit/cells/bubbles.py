@@ -201,7 +201,7 @@ SHOTS = {
     "inside": by(BUBBLES[1][0], 95, 0, 10, 100),
     "pop": by(BUBBLES[4][0], -250, 190, 50),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Bubbles", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

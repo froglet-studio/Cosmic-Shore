@@ -232,7 +232,7 @@ SHOTS = {
     "inside": eye(at(turn(2) + 0.3, 470, 560), at(turn(3), 640, 300), 104),
     "point": eye(at(2.0, 700, -860), at(2.0, 0, -420), 100),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Jelly", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 7, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

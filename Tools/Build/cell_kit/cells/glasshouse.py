@@ -192,7 +192,7 @@ SHOTS = {
     "outside": by(0.35, 330, 420, 0.3, 60, 0, 86),
     "dome": by(1.35, 60, 330, 0.22, 130, 0, 90),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Spoon", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Orchid", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.55},
     {"species": "Calla", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},

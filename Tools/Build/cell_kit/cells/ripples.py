@@ -182,7 +182,7 @@ SHOTS = {
     "one": by(3, 230, 60, 90, 90, (0, 0, 30)),
     "four": by(5, 50, 30, 390),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Contours", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Windings", "membrane": "Contours", "cytoplasm": ("Minnow", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "Cattail", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
