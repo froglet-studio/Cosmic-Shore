@@ -128,7 +128,7 @@ def build(w):
     for k in range(9):
         a0 = math.pi / 2 + (k - 4) * 0.30
         g0 = 540 + 60 * math.sin(k * 2.3)
-        g1 = 540 - 760 * ((k * 0.618) % 1) + 120
+        g1 = 540 - 760 * ((k * 0.7549) % 1) + 120
         z = 1 if k >= 4.5 else -1
         f = lambda t: barrel(math.pi / 2 + (a0 - math.pi / 2) * 0.5 + z * (0.12 + 2.0 * t) * (0.9 + 0.2 * math.sin(k)), g0 + (g1 - g0) * t ** 0.8 + 40 * math.sin(6 * t + k), 40 + 10 * math.sin(9 * t))
         top = [P(0, 850, 540) + (f(0) - P(0, 850, 540)) * t + W.unit(f(0) - P(0, 660, 540)) * 90 * math.sin(math.pi * t) for t in np.linspace(0, 1, 9)]
@@ -168,7 +168,7 @@ def build(w):
     w.part = "fern"
     for k in range(44):
         a = k * W.GOLDEN
-        r = 640 + 190 * ((k * 0.618) % 1)
+        r = 640 + 190 * ((k * 0.7549) % 1)
         foot = P(r * math.cos(a), -790, r * math.sin(a))
         if abs(foot @ S) < 560 and abs(foot @ G) < 740 or any(np.linalg.norm(foot + U * 100 - np.array(s["pos"])) < 320 for s in SHOTS.values()):
             continue
