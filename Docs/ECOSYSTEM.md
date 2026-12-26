@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time** (2026-12-25), three cells:
+
+- **You Should See the Feet**: A still pond right round the core and one duck crossing it, with the waves that everything makes as it swims: feathers leaning out on both sides, and ridges straight across in between.
+- **Lift It Straight Up, and Do Not Wobble**: A great sheet of marbled paper coming up off its bath and right round the room, wet side in, with the colours combed into long points. Two people have a corner each.
+- **It Also Tells the Time**: A star-finder made of brass: the ground is a ball in the middle, and the sky is a net of rings and curls round it with a flame for every star. The big leaning ring is the road that the sun goes along.
+
 **There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout** (2026-12-25), three cells:
 
 - **There Is a Whole Pigeon in There Somewhere**: The core is a very grand lady in a starched collar so wide that she has not seen her dinner for years. They pass her soup over the edge on a spoon with a handle as long as a boat hook, and things roll into the folds.

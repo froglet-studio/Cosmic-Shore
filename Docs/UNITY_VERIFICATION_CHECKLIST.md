@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Should See the Feet**: Follow the duck up the middle of her waves, past the seven small ones, then go under the water and look up at the feet.
+2. **Lift It Straight Up, and Do Not Wobble**: Fly along the inside of the sheet, close to the colours, from the bath to the hands.
+3. **It Also Tells the Time**: Fly in under the net, go round between the sky and the ground, and follow the leaning ring to the sun.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout". Never run in Unity. Toy Box, Cell Selector.
