@@ -31,7 +31,7 @@ import math
 import os
 import sys
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 
 import numpy as np
 import torch
@@ -96,6 +96,7 @@ class Config7:
     hyg_size_w: float = 0.0
     hyg_floor_w: float = 0.0       # hybrids shrinking below hyg_floor x the bigger parent cost this (a blob is no chimera)
     hyg_floor: float = 0.4
+    forked_from: dict = field(default_factory=dict)   # {"run", "step"}: checkpoints up to step are the parent's copies
     hyg_pool: int = 48
     forms_per_step: int = 4
     per_form: int = 2

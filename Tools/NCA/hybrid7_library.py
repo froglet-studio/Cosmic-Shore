@@ -42,6 +42,9 @@ def score_new(runs_root, threads=1, steps=600, extra=()):
         for m in sorted(glob.glob(os.path.join(d, "model_*.pt"))):
             st = int(re.findall(r"model_(\d+)", m)[0])
             run = os.path.basename(d.rstrip("/"))
+            parent = json.load(open(os.path.join(d, "config.json"))).get("forked_from", {}) if os.path.isfile(os.path.join(d, "config.json")) else {}
+            if parent and st <= parent.get("step", 0):
+                continue                                   # a copy of the parent's checkpoint, scored under the parent
             if (run, st) not in have and st > 0:
                 todo.append((run, st, m))
     for run, st, m in todo:
