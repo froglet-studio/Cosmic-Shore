@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Opens in the Middle on Thursdays**: Run along the planks between the people and the donkeys, up and down with the swell, and through the gap under the sails.
+2. **Four Thousand Front Doors**: Come down the curl of birds to the top of a tower, then drop in through a broken side and fly up past the doors.
+3. **It Takes All Day to Go Round**: Fly under one arm from the pipe to the edge of its field, between the legs and the rain, then skim a ridge of sand to the next field.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves". Never run in Unity. Toy Box, Cell Selector.

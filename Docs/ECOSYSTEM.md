@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round** (2026-12-25), three cells:
+
+- **It Opens in the Middle on Thursdays**: Two roads of planks laid over boats, going right round a sea and crossing twice, so that they rise and fall in waves. One of them has been opened, with its loose boats floated to one side, and a ship under full sail is in the gap.
+- **Four Thousand Front Doors**: Seven round towers built for pigeons, each with a curl of birds coming home to it. Three of them have a side fallen out, so that you can see the rows of square doors and the ladder that turns on a pole.
+- **It Takes All Day to Go Round**: Fifteen round fields in a desert, each drawn by a long arm on wheels with water falling from it. The wheat is one colour behind the water and pale in front of it, and there are lizards at the edges.
+
 **It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves** (2026-12-25), three cells:
 
 - **It Has Not Rained Since 1971**: Fifteen nets stood up along the ridges of a dry mountain while a cloud goes through them in long rolls. The cloud has a gap in it behind every net, and pipes run down to round tanks and tomatoes. There is a very large beetle standing on its head.
