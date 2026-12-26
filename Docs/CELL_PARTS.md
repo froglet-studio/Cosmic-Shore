@@ -407,6 +407,13 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Moonring | a small moon with a ring of light round it | night animals, moons, sleep |
 | Raindrop | nine rings going out from one drop | rain, water, small sounds |
 | Grooves | the whole sky a gramophone record | music, reels, anything that turns |
+| Woodland | old trees all round with mist between them | forests, forest animals, things found in a wood |
+| Redwoods | a few trunks as wide as houses, long beams between | giant trees, treehouses, ladders |
+| Saplings | hundreds of thin stems, a low moon behind | birch, bamboo, reeds, avenues |
+| Cavemouth | deep in a cave, the stars outside its one mouth | burrows, dens, bats, hermits |
+| Skylights | a cavern whose roof has fallen in, in seven places | sinkholes, mines, digging |
+| Icecave | the northern lights through the way out | ice, hoards, anybody awake at night |
+| Lookout | mountains and a lake from a cave above them | ledges, watchers, old stones |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -415,6 +422,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 
 - **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **A sky can be a near thing.** The shader stands four rows of tree trunks round the cell (`_TrunkStrength`, `_TrunkCount`, `_TrunkWidth`, `_TrunkSeed`), or makes the sky the inside of a cave with one to seven openings (`_RockStrength`, `_RockCount`, `_RockOpen`, `_RockSeed`, `_RockDirection`). They cover whatever else the sky draws, hills included, so a mouth of rock with a lake beyond it is two lines. Point the first opening where the cell is open.
 - **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
