@@ -534,6 +534,8 @@ named in at least one round):
 - **Before you draw an animal, ask `twins.py` for its Latin name.** `python3 Tools/Build/fauna_kit/twins.py Acrocinus`
   says who already draws it, whatever we called it; with no name it lists every species drawn twice. A search by our own
   names let through a second harlequin beetle, horned orb weaver and frigatebird. All three were caught late.
+- **Fangs do not survive the view from above.** A sabre-toothed cat was a mole-rat, a rat and an Arsinoitherium to four
+  judges in two rounds: teeth laid forward are a rodent's teeth. Dropped. Choose the part that is wide from above.
 - **To part two look-alikes, change the outline, not the markings.** The second frigatebird became a swallow-tailed kite
   and both judges still said frigatebird; as a magpie (short round wings, long wedge tail) both named it.
 - **Before you name a creature, ask git, not your memory.** `git ls-files Tools/Build/fauna_kit/specs/<name>.py`: a script that writes specs will write straight over a shipped one.

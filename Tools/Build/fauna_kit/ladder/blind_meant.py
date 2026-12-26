@@ -152,6 +152,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "wiwaxia": ("Wiwaxia", ["wiwaxia"], ["cambrian", "burgess"]),
  "hymenocera": ("a harlequin shrimp", ["harlequin shrimp", "hymenocera"], ["shrimp", "lobster"]),
  "cheirotonus": ("a long-armed chafer", ["long-armed chafer", "long-armed scarab", "cheirotonus", "euchirus"], ["beetle", "chafer"]),
+ "styracosaurus": ("a Styracosaurus", ["styracosaurus"], ["ceratopsian", "triceratops", "horned dinosaur"]),
+ "panorpa": ("a scorpionfly", ["scorpionfly", "scorpion fly", "scorpion-fly"], ["snakefly", "lacewing", "antlion", "dobsonfly"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
