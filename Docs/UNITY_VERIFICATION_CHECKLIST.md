@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Digging It Up Again**: Get into the train tunnel or the brick drain through one of the places where the top is open, and follow it right round.
+2. **It Has Never Once Got Out**: Get in at a gap in the tube, choose a colour, and follow it from bounce to bounce.
+3. **Turn It Over and It Will Stand**: Fly in under an arch, look up at the ribs, and then go down through the floor and along one of the chains.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves". Never run in Unity. Toy Box, Cell Selector.

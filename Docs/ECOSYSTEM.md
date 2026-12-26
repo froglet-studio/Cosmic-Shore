@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand** (2026-12-25), three cells:
+
+- **They Are Digging It Up Again**: Everything that is under a street, with the street taken away: a train, a brick drain, a water pipe, a gas pipe and a tray of telephone wires, each going round the core its own way.
+- **It Has Never Once Got Out**: A long bent tube of glass hoops round the core with three beams of light in it, each one bouncing off the inside all the way round.
+- **Turn It Over and It Will Stand**: A church of arches over the core, and hanging under the floor the same arches made of chain with small bags on them.
+
 **Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves** (2026-12-25), three cells:
 
 - **Every Family Has Four**: A bowl of small salt ponds in twelve steps with the core at the bottom of it. Each pond is one colour, and five ditches bring the water down from the rim.
