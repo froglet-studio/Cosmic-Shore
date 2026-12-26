@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Off the Ice Please**: Follow the wet stripe round behind the machine, then cut across the scratched part past the one who is still out there, and go over the boards to where the boots and the chocolate are.
+2. **Somebody Let Go**: Come up through the middle of the flower from underneath, past the person with the camera to the aeroplanes. Then fall with it, round the petals and down among the parachutes to the airfield.
+3. **He Has Got Some, Look, No He Has Not**: Fly up the river low between the people with pans, then under the legs of a channel and along the top of it, and down the street of shops.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground". Never run in Unity. Toy Box, Cell Selector.

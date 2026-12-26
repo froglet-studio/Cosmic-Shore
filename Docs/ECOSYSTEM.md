@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not** (2026-12-25), three cells:
+
+- **Everybody Off the Ice Please**: A skating rink with a machine going round it in long laps, laying a wet shining stripe over all the scratches. Everybody is leaning on the boards waiting, except one who has not noticed and one who is lying down.
+- **Somebody Let Go**: A hundred people have jumped out of four aeroplanes and are holding hands in the shape of a flower, all falling together. One of them is late. The ones who left early are hanging under their parachutes.
+- **He Has Got Some, Look, No He Has Not**: A river full of people shaking pans, with wooden water channels coming down to it from the hills on legs, and tents all over the banks. One of them has got his arms in the air. The shovel shop is doing very well.
+
 **There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground** (2026-12-25), three cells:
 
 - **There Is Another One Round the Outside**: A fort in the shape of a star, with a moat round it in the shape of a bigger star. It has six points so that every wall has another wall to look along it. Nobody ever attacked it, except the sheep.
