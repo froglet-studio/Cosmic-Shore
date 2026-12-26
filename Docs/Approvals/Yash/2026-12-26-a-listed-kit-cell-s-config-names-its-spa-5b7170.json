@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-26-a-listed-kit-cell-s-config-names-its-spa-5b7170",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-26T21:17:29+00:00",
+  "area": "cell configs and spawn profiles",
+  "summary": "A listed kit cell's config names its spawn profile instead of referencing it; CellConfigDataSO.SpawnProfile loads it from Resources/WorldLife on first use. Who lives in a cell is unchanged",
+  "why": "The menu references every listed cell, so it held all their creatures: 6.4 GB in Amoebius with your species lists already lightened, 4.1 GB with this and PR 3496",
+  "branch": "claude/cell-life-on-demand",
+  "commit": "38ea75bdb",
+  "paths": [
+    "Assets/Resources/WorldLife",
+    "Assets/_Scripts/Utility/DataContainers/CellConfigDataSO.cs"
+  ]
+}

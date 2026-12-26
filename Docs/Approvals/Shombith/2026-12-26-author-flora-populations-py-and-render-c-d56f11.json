@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-26-author-flora-populations-py-and-render-c-d56f11",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-26T21:17:29+00:00",
+  "area": "asset generators",
+  "summary": "author_flora_populations.py and render_card_backgrounds.py also read spawn profiles from Assets/Resources/WorldLife, where listed kit cells keep them now",
+  "why": "Those profiles moved out of the cells' own folders",
+  "branch": "claude/cell-life-on-demand",
+  "commit": "38ea75bdb",
+  "paths": [
+    "Tools/Build/author_flora_populations.py",
+    "Tools/Build/render_card_backgrounds.py"
+  ]
+}
