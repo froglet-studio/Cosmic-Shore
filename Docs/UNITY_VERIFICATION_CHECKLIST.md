@@ -40570,3 +40570,33 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 16. **He Put Some Mint In With It**: find the mouse. Does it read as a mouse that is having a wash?
 17. **Mushroom, Mostly**: find the slice that somebody has had.
 18. **He Went Over It on His Back**: fly under him and over the stick. Is there room?
+
+## 🔴 Twenty-five toys, tools and stories (2026-12-26, `claude/small-worlds-40`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Was Meant to Be for a Ship**: follow the spring down. Does it look as if it is walking?
+2. **He Has His Own Napkin**: look at the middle from the front. Do you see a cat with a napkin on?
+3. **He Had Stopped for an Apple**: find the man who went most of the way in a car.
+4. **It Was His Day Off on Sunday**: find the dog in his wheel, then follow the chain to the meat.
+5. **You Can Not Drill a Square Hole, He Said**: look at the bit from the front. Can you tell that it is not a triangle?
+6. **It Is Not Heavy at the Bottom, I Checked**: find the tortoise. It is the same shape.
+7. **You Only Have to Press It a Bit**: fly up the tube with the bubbles.
+8. **It Is Fifteen Whichever Way You Go**: count the dots along any row. Do you get fifteen?
+9. **Put Your Hand on It and Do Not Let Go**: look at the middle from the front. Does it read as a head with its hair up?
+10. **It Has to Be Thrown and Not Pushed**: go in among the hammers. Is there room to fly?
+11. **It Was Pink Because That Was All He Had**: find who is blowing it, then find the cat.
+12. **You Only Have to Keep Turning**: fly up inside it, along the turns.
+13. **He Did It With Two Tins and a Hair Dryer**: go down to the skirt, then find the tins on the scales.
+14. **You Must Not Hurry It**: go round the wheel. Do the candles get fatter?
+15. **He Only Dropped a Tile**: find the cat, the goose, the boat and the one who is running.
+16. **You Have Got to Finish in the Middle**: look from the front. Does the hand read as a hand?
+17. **It Is Two Flat Ones**: look at one picture, then go behind the core and see it for real.
+18. **Do Not Go On It Just After Your Dinner**: find a cup with somebody waving in it, then look up at where it has been.
+19. **She Would Not Look Up From Her Knitting**: follow the sock down to the toe.
+20. **It Goes Behind the Settee and Then It Comes Back**: meet the engine as it comes round. Then look back at the face.
+21. **Go, and Stop, and Go, and Stop**: go behind the wheel and find the man who is walking on the film.
+22. **It Can Do That All Day**: look from the front. Does it read as a bird with a hat on?
+23. **Pick a Colour**: look for the frog, then fly down between two of the beaks.
+24. **Is Your Name Brian**: find the cake, then the pen that has gone mad.
+25. **He Did It While I Waited**: compare the two keys. Is the new one the same as far as the wheel?

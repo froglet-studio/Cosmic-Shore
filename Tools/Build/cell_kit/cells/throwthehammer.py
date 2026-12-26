@@ -138,7 +138,7 @@ def eye(p, q, fov=92, up=UP):
 SHOTS = {
     "whole": eye([0, 0, -1172], [0, 0, 0], 114),
     "hammers": eye([-640, 640, -660], [-300, 330, 0], 104),
-    "keys": eye([700, -820, -420], [500, -500, -120], 100),
+    "keys": eye([420, -960, -520], [300, -300, 0], 104),
     "behind": eye([-260, -300, 1100], [60, 60, 0], 104),
 }
 PARTS = {"nucleus": "MusicBox", "membrane": "Score", "cytoplasm": ("Note", "even"), "sky": "Lanterns"}

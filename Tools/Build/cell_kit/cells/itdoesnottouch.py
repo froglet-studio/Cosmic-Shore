@@ -197,7 +197,7 @@ SHOTS = {
     "whole": eye([-200, 60, -1150], [0, -90, 0], 114),
     "tins": eye([-120, -420, -1080], [130, -560, -720], 84),
     "fans": eye([940, 420, -480], [200, 180, 60], 98),
-    "underneath": eye([-900, -640, -340], [200, -520, 100], 100),
+    "underneath": eye([-1130, -330, -60], [200, -600, 160], 100),
 }
 PARTS = {"nucleus": "Turbine", "membrane": "Dinghies", "cytoplasm": ("Gull", "even"), "sky": "Overhang"}
 FLORA = [
