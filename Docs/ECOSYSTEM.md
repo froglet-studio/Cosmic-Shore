@@ -16635,6 +16635,21 @@ And ten more, from a beach of baby turtles to two dancing cranes:
 
 They ask for a hundred small creatures that all set off at once, one that gives half its dinner away, one that plays, and one so frightening that the small ones ride on it.
 
+And ten more, from a deer under a river to a nautilus going up:
+
+- **It Is Only Until the Eagle Goes**: a water chevrotain walking along the bottom of a river, over the core, with an eagle upstairs.
+- **Is Everybody Here**: swallows sitting along five telephone wires that go round the core, the night before they all go.
+- **It Was a Piece of Carpet**: a white shark right out of the water beside the core, and the seal it was after getting away.
+- **Keep Going, It Is Nearly Stiff**: six tree frogs beating up foam round the core, over a pond.
+- **That Is Everybody**: the last two northern white rhinos, the mother over the core and the daughter with her chin on the grass, and a person who sits up with them.
+- **She Used to Know Where the Water Was**: straight down on seven elephants round the core, with their trunks out to it.
+- **He Does Better Facing North East**: a fox in the air over the core, coming down head first into the snow, and a mouse underneath.
+- **They Have Got Very Flat Feet**: a hen sitting on the core, and the ducklings that she hatched.
+- **Somebody Has Opened the Door**: a dairy cow going over the core with her back legs in the air, on the first day out.
+- **It Moves Into a Bigger Room Every Month**: a nautilus going up at night, with the core in the middle of its shell.
+
+They ask for a small creature that can hold its breath, a crowd that leaves all at once, a foam that sets, and a shell that gets a new room when its owner has grown.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
