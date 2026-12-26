@@ -365,6 +365,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "chalicotherium": ("chalicothere", "chalicotherium", "moropus", "ancylotherium"),
  "chromobotia": ("clown loach", "loach"),
  "vanellus": ("lapwing", "peewit"),
+ "nycticorax": ("night heron", "night-heron"),
+ "equetus": ("jackknife fish", "jackknife-fish", "high-hat", "highhat", "ribbon drum", "equetus"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
