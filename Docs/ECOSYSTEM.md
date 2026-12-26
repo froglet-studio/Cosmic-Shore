@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down** (2026-12-25), three cells:
+
+- **They Are Waiting for It to Let Go**: A ship which was only meant to be there for the summer, held fast by the ice until it feels like letting go. The crew are playing football with goals made out of oars. The penguins have come to see what the noise is, and the dogs have houses made of snow.
+- **They Are Being Paid by the Mile**: Two railways that were being built towards each other from both ends of a country, and have just gone past each other. Nobody had told them where they were meant to meet. They waved, and carried on, because they are paid by the mile.
+- **Somebody Has Got Theirs Upside Down**: A whole crowd in a great big dish, holding up a coloured card each. Together they make one enormous smiling face, and nobody in it can see what it is. One card is wrong, and she has seen it.
+
 **Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast** (2026-12-25), three cells:
 
 - **Nobody Was Allowed to Say Anything**: A stone needle being stood on its end in the middle of Rome in 1586, by nine hundred men and a hundred and forty horses. Anybody who made a noise was going to be in terrible trouble. Then the ropes began to smoke, and one sailor shouted to put water on them, and he was right.

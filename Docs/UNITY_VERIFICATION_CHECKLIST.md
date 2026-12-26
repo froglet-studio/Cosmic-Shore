@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Waiting for It to Let Go**: Go along the pitch and through one of the goals, over the line of penguins. Then go up between the masts to the one in the basket at the top, who has been looking for the sea since January.
+2. **They Are Being Paid by the Mile**: Follow the orange railway until it runs out and you find the people building it. Then turn round, go between the two lines, and see how far the other one has got.
+3. **Somebody Has Got Theirs Upside Down**: Look down at it from the very top first. Then go down and skim over the cards, round the smile, until you find the one that is wrong. After that, go underneath and see how it all stays up.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast". Never run in Unity. Toy Box, Cell Selector.
