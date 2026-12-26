@@ -437,6 +437,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "cyanocitta": ("a blue jay", ["blue jay", "cyanocitta", "steller's jay"], ["jay", "cardinal", "magpie", "titmouse"]),
  "troglodytes": ("a wren", ["wren", "troglodytes"], ["fairywren", "sparrow", "robin", "tailorbird"]),
  "melopsittacus": ("a budgerigar", ["budgerigar", "budgie", "parakeet", "melopsittacus"], ["parrot", "lovebird", "cockatiel", "macaw"]),
+ "charadrius": ("a killdeer", ["killdeer", "charadrius", "ringed plover"], ["plover", "lapwing", "sandpiper", "dotterel"]),
+ "taeniopygia": ("a zebra finch", ["zebra finch", "taeniopygia"], ["finch", "budgerigar", "sparrow", "waxbill"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
