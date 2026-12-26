@@ -59,6 +59,9 @@ namespace CosmicShore.Core
             new("_HaloStrength", new[] { "_HaloCount", "_HaloSize", "_HaloWidth" }, "_HaloDirection"),
             new("_TrunkStrength", new[] { "_TrunkCount", "_TrunkWidth", "_TrunkSeed" }),
             new("_RockStrength", new[] { "_RockCount", "_RockOpen", "_RockSeed" }, "_RockDirection"),
+            new("_TownStrength", new[] { "_TownCount", "_TownRise", "_TownHeight", "_TownRoof", "_TownLit", "_TownSeed" }),
+            new("_CanvasStrength", new[] { "_CanvasCount", "_CanvasReach" }, "_CanvasDirection"),
+            new("_DrapeStrength", new[] { "_DrapeCount", "_DrapeOpen" }, "_DrapeDirection"),
             // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
             new("_AmbientStrength", System.Array.Empty<string>()),
             new("_DustStrength", System.Array.Empty<string>()),

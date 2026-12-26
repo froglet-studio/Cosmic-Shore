@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection"}
 
 
 def numbers(name=None):
@@ -291,12 +291,98 @@ def _rock(m, d):
     return (body * cover * m["_RockStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_RockStrength"], 1.0)
 
 
+def _town(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_TownStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_TownHeight"]
+    on = np.flatnonzero(slope <= m["_TownRise"] * 1.4 + 6 / m["_TownCount"])
+    e, level, slope, pitch = d[on], level[on], slope[on], m["_TownRoof"]
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    for k in range(3):
+        far, many = k / 2, np.floor(m["_TownCount"] * (1 + 0.6 * k) + 0.5)
+        lot, p = 6.2831853 / many, around * many
+        spot = np.floor(p)
+        x, house = p - spot - 0.5, spot - many * np.floor(spot / many) + 0.5
+        roll = lambda n, at=house: hash31(np.stack([at, np.full_like(house, k * 3.0 + m["_TownSeed"]), np.zeros_like(house) + n], -1))
+        broad, kind = 0.43 + 0.07 * roll(9.0), roll(13.0)
+        wall = m["_TownRise"] * (0.25 + 0.75 * roll(5.0)) * (0.65 + 0.70 * far)
+        roof = pitch * lot * np.where(kind < 0.2, 0, 0.45 + 0.35 * kind)
+        top = wall + roof * np.maximum(1 - np.abs(x) / broad, 0)
+        sx, sy = 0.0004 * many / level, 0.0008
+        cover = (1 - step(broad - sx, broad + sx, np.abs(x))) * (1 - step(top - sy, top + sy, slope))
+        pot = wall + (roof + 0.10 * lot) * min(pitch, 1.0)
+        cover = np.maximum(cover, (1 - step(0.05 - sx, 0.05 + sx, np.abs(x - (kind - 0.5) * 0.7))) * (1 - step(pot - sy, pot + sy, slope)) * (pitch > 0.01))
+        across = np.floor(2 + 2.99 * roll(17.0))
+        u, v = (x / broad * 0.5 + 0.5) * across, (wall - slope) / (2 * broad * lot / across * 1.25)
+        lamp, su = roll(np.floor(v) + 21.0, house + 31.0 * np.floor(u)), sx * across
+        pane = (1 - step(0.22 - su, 0.22 + su, np.abs(u - np.floor(u) - 0.5))) * (1 - step(0.26 - su, 0.26 + su, np.abs(v - np.floor(v) - 0.5)))
+        lit = np.where((v > 0) & (lamp < m["_TownLit"]), pane * (0.35 + 0.65 * lamp / m["_TownLit"]) * step(-2 * m["_TownRise"] - 0.02, -0.4 * m["_TownRise"], slope) * (1 - 0.45 * far), 0)
+        rim = np.exp(-np.maximum(top - slope, 0) / (0.05 * lot))
+        body = (0.02 + 0.10 * far * far + rim * (0.16 + 0.26 * far)) * np.exp(np.minimum(slope, 0) * 2.5)
+        glow += (body[:, None] * m["_CellOverlayColor"] + lit[:, None] * 0.17 * m["_CoreColor"]) * (cover * seen)[:, None]
+        seen = seen * (1 - cover)
+    light[on] = glow * m["_TownStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_TownStrength"], 1.0)
+    return light, show
+
+
+def _canvas(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    if m["_CanvasStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    hub, reach = unit(m["_CanvasDirection"]), m["_CanvasReach"]
+    far = np.arccos(np.clip(d @ hub, -1, 1))
+    side = unit(np.cross(hub, (0.0, 1.0, 0.0) if abs(hub[1]) < 0.9 else (1.0, 0.0, 0.0)))
+    many = 2 * np.floor(m["_CanvasCount"] * 0.5 + 0.5)
+    p = (np.arctan2(d @ np.cross(hub, side), d @ side) / 6.2831853 + 0.5) * many
+    spot = np.floor(p)
+    f, pale = p - spot, spot - 2 * np.floor(spot * 0.5)
+    swell = 4 * f * (1 - f)
+    hem = reach - 0.05 + 0.05 * np.sqrt(np.maximum(swell, 0))
+    cover = 1 - step(hem - 0.002, hem + 0.002, far)
+    seam = np.exp(-np.minimum(f, 1 - f) * 6.2831853 / many * np.sin(np.minimum(far, 1.5707)) * 160)
+    border = np.exp(-np.abs(far - reach + 0.15) * 220) + np.exp(-np.maximum(hem - far, 0) * 220)
+    lit = 0.30 + 0.70 * np.exp(-far * 1.4)
+    cloth = ((0.03 + 0.20 * pale) * (0.55 + 0.45 * swell) + 0.16 * seam + 0.30 * border) * lit * step(0.02, 0.05, far)
+    return (cloth * cover * m["_CanvasStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_CanvasStrength"], 1.0)
+
+
+def _drapes(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    if m["_DrapeStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    way = np.array(m["_DrapeDirection"], float)[[0, 2]]
+    way = way / max(np.hypot(*way), 1e-4)
+    x, z = d[:, 0], d[:, 2]
+    aside = np.arctan2(z * way[0] - x * way[1], x * way[0] + z * way[1])
+    slope, a = d[:, 1] / np.maximum(np.hypot(x, z), 0.02), np.abs(aside)
+    gap = m["_DrapeOpen"] * np.where(slope > -0.25, 1 - 0.80 * step(-0.25, 0.95, slope), 1 - 0.22 * step(0.25, 0.6, -slope))
+    inside = a - gap
+    cover, deep = step(-0.002, 0.002, inside), np.maximum(inside, 0)
+    fold = 0.5 + 0.5 * np.sin(((a - gap * 0.7 * np.exp(-deep * 1.3)) * m["_DrapeCount"] + (noise(d * 2.2 + 7.0) - 0.5) * 1.6) * 6.2831853)
+    cloth = 0.02 + 0.24 * fold ** 3 + 0.45 * np.exp(-deep * 90)
+    cloth = cloth + 0.45 * np.exp(-np.abs(slope + 0.25 + 0.5 * deep) * 70) * (1 - step(0.22, 0.30, inside))
+    cloth = cloth * (0.25 + 0.75 * np.exp(-deep * 1.1))
+    hem = 0.66 - 0.05 * np.abs(np.sin(aside * 9))
+    over, above = step(hem - 0.002, hem + 0.002, slope), np.maximum(slope - hem, 0)
+    pelmet = (0.03 + 0.10 * (0.5 + 0.5 * np.sin(aside * 90)) ** 2 + 0.45 * np.exp(-above * 60)) * np.exp(-above * 1.2) * (0.30 + 0.70 * np.exp(-a * 0.8))
+    boards = step(0.90, 0.904, -slope)
+    cloth = cloth + (pelmet - cloth) * over
+    cloth = cloth + (0.010 + 0.14 * np.exp(np.minimum(slope + 0.90, 0) * 40) * np.exp(-a) - cloth) * boards
+    cover = np.maximum(np.maximum(cover, over), boards)
+    return (cloth * cover * m["_DrapeStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_DrapeStrength"], 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
     sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
-    for before in (_ridges, _trunks, _rock):
+    for before in (_ridges, _town, _trunks, _rock, _canvas, _drapes):
         light, show = before(m, d)
         sky = sky * show[:, None] + light
     return sky

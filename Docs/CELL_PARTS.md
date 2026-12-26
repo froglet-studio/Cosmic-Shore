@@ -279,7 +279,7 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Moons | the moon's whole month in rows | still | nights, tides, calendars |
 | Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -441,6 +441,13 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Skylights | a cavern whose roof has fallen in, in seven places | sinkholes, mines, digging |
 | Icecave | the northern lights through the way out | ice, hoards, anybody awake at night |
 | Lookout | mountains and a lake from a cave above them | ledges, watchers, old stones |
+| Rooftops | old streets all round, gables and chimneys, lamps in a few windows | towns, parades, postmen, burglars |
+| Downtown | tall blocks at night, floor on floor of windows | flats, building sites, neon, anything high up in a city |
+| Hamlet | a village on low hills, one light here and there | cottages, gardens, small railways, village affairs |
+| Bigtop | the inside of a striped tent, up to its ring | circuses, fairs, camping |
+| Parasol | one great sunshade seen from under it | beaches, picnics, anything that keeps the sun or the rain off |
+| Curtainup | stage curtains all round, folded and lit from below | theatres, music, magicians, animals that dance |
+| Scenery | painted flats and boards behind a curtain | the back of a stage, pictures, things that are not what they look like |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -452,6 +459,8 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **Look for twins.** `cell_parts.py twins` names the cells that wear the same nucleus, wall and sky as another. Two parts that suit a subject suit its neighbours too, so a family dressed in one sitting comes out alike: change at least the sky and one more for each.
 - **A sky can be a near thing.** The shader stands four rows of tree trunks round the cell (`_TrunkStrength`, `_TrunkCount`, `_TrunkWidth`, `_TrunkSeed`), or makes the sky the inside of a cave with one to seven openings (`_RockStrength`, `_RockCount`, `_RockOpen`, `_RockSeed`, `_RockDirection`). They cover whatever else the sky draws, hills included, so a mouth of rock with a lake beyond it is two lines. Point the first opening where the cell is open. The trunks are the better of the two in play: they stand behind any cell that is open, forest or not. The rock suits a cell with gaps in it; a cell that is itself a cave hides it. Behind the trunks use a wall of small things, never one of level lines.
 - **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
+- **A sky can be a built place.** Streets of roofs with lit windows (`_Town...`), a tent roof of striped cloth (`_Canvas...`) and
+  stage curtains (`_Drape...`), 2026-12-26. Keep the windows dim: at 0.4 they are the brightest thing in the cell, at 0.17 they are a town.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,

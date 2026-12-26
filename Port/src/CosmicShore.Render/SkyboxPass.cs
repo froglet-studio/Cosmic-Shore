@@ -26,7 +26,7 @@ void main(){
 
         // Colours go up as the GPU receives them (Material.GetShaderColor): the plain ones
         // linearised, the [HDR] ones as stored. Vectors are never converted.
-        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection" };
+        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection" };
         static readonly string[] ColorProps =
         {
             "_DeepColor", "_AmbientColor", "_GalacticColor", "_GalacticEmission", "_NebulaColor1", "_NebulaColor2",
@@ -44,6 +44,8 @@ void main(){
             "_ShaftStrength", "_ShaftScale", "_ShaftFalloff", "_CurrentStrength", "_CurrentScale", "_CurrentLines", "_CurrentWidth",
             "_RidgeStrength", "_RidgeHeight", "_RidgeRise", "_RidgeScale", "_RidgeMirror", "_HaloStrength", "_HaloCount", "_HaloSize", "_HaloWidth",
             "_TrunkStrength", "_TrunkCount", "_TrunkWidth", "_TrunkSeed", "_RockStrength", "_RockCount", "_RockOpen", "_RockSeed",
+            "_TownStrength", "_TownCount", "_TownRise", "_TownHeight", "_TownRoof", "_TownLit", "_TownSeed",
+            "_CanvasStrength", "_CanvasCount", "_CanvasReach", "_DrapeStrength", "_DrapeCount", "_DrapeOpen",
         };
 
         // StaticSkyPanorama.shader's fragment: the direction to the panorama's uv exactly as

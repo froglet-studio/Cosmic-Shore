@@ -91,6 +91,21 @@ uniform float _RockCount;
 uniform float _RockOpen;
 uniform float _RockSeed;
 uniform vec4 _RockDirection;
+uniform float _TownStrength;
+uniform float _TownCount;
+uniform float _TownRise;
+uniform float _TownHeight;
+uniform float _TownRoof;
+uniform float _TownLit;
+uniform float _TownSeed;
+uniform float _CanvasStrength;
+uniform float _CanvasCount;
+uniform float _CanvasReach;
+uniform float _DrapeStrength;
+uniform float _DrapeCount;
+uniform float _DrapeOpen;
+uniform vec4 _CanvasDirection;
+uniform vec4 _DrapeDirection;
 uniform float _DriftSpeed;
     float hash31(vec3 p)
     {
@@ -898,6 +913,127 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // ROOFTOPS
+    // Three streets of houses one behind another right round, gabled or flat, with chimneys and some of the windows lit.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeTown(vec3 dir)
+    {
+        if (_TownStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level - _TownHeight;
+        // No roof is higher than this, so most of the sky stops here
+        if (slope > _TownRise * 1.4 + 6.0 / _TownCount) return vec4(0.0, 0.0, 0.0, 1.0);
+        float around = atan(dir.z, dir.x) / 6.2831853 + 0.5;
+        vec3 light = vec3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        // The nearest street first
+        for (float k = 0.0; k < 3.0; k += 1.0)
+        {
+            float away = k / 2.0;
+            float many = floor(_TownCount * (1.0 + 0.6 * k) + 0.5);
+            float lot = 6.2831853 / many;
+            float p = around * many;
+            float id = floor(p);
+            float x = p - id - 0.5;
+            float house = id - many * floor(id / many) + 0.5;
+            float row = k * 3.0 + _TownSeed;
+            float tall = hash31(vec3(house, row, 5.0));
+            float broad = 0.43 + 0.07 * hash31(vec3(house, row, 9.0));
+            float kind = hash31(vec3(house, row, 13.0));
+            float wall = _TownRise * (0.25 + 0.75 * tall) * (0.65 + 0.70 * away);
+            float roof = _TownRoof * lot * (kind < 0.2 ? 0.0 : 0.45 + 0.35 * kind);
+            float top = wall + roof * max(1.0 - abs(x) / broad, 0.0);
+            float softX = 0.0004 * many / level;
+            float softY = 0.0008;
+            float cover = (1.0 - smoothstep(broad - softX, broad + softX, abs(x))) * (1.0 - smoothstep(top - softY, top + softY, slope));
+            float stack = abs(x - (kind - 0.5) * 0.7);
+            float pot = wall + (roof + 0.10 * lot) * min(_TownRoof, 1.0);
+            cover = max(cover, (1.0 - smoothstep(0.05 - softX, 0.05 + softX, stack)) * (1.0 - smoothstep(pot - softY, pot + softY, slope)) * (_TownRoof > 0.01 ? 1.0 : 0.0));
+            // Windows, in floors counted down from the eaves
+            float across = floor(2.0 + 2.99 * hash31(vec3(house, row, 17.0)));
+            float u = (x / broad * 0.5 + 0.5) * across;
+            float v = (wall - slope) / (2.0 * broad * lot / across * 1.25);
+            float lamp = hash31(vec3(house + 31.0 * floor(u), row, floor(v) + 21.0));
+            float softU = softX * across;
+            float pane = (1.0 - smoothstep(0.22 - softU, 0.22 + softU, abs(u - floor(u) - 0.5))) * (1.0 - smoothstep(0.26 - softU, 0.26 + softU, abs(v - floor(v) - 0.5)));
+            float glow = v > 0.0 && lamp < _TownLit ? pane * (0.35 + 0.65 * lamp / _TownLit) * smoothstep(-2.0 * _TownRise - 0.02, -0.4 * _TownRise, slope) * (1.0 - 0.45 * away) : 0.0;
+            float rim = exp(-max(top - slope, 0.0) / (0.05 * lot));
+            float fall = exp(min(slope, 0.0) * 2.5);
+            vec3 body = _CellOverlayColor.rgb * (0.02 + 0.10 * away * away + rim * (0.16 + 0.26 * away)) * fall + _CoreColor.rgb * glow * 0.17;
+            light += body * cover * show;
+            show *= 1.0 - cover;
+        }
+        return vec4(light * _TownStrength, mix(1.0, show, sat(_TownStrength)));
+    }
+
+    // ================================================================
+    // A TENT ROOF
+    // Striped canvas from a hub to a scalloped hem, the sky going on beyond the hem.
+    // rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeCanvas(vec3 dir)
+    {
+        if (_CanvasStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 hub = normalize(_CanvasDirection.xyz);
+        float far = acos(max(-1.0, min(1.0, dot(dir, hub))));
+        if (far > _CanvasReach + 0.06) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 side = normalize(cross(hub, abs(hub.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        vec3 other = cross(hub, side);
+        float many = 2.0 * floor(_CanvasCount * 0.5 + 0.5);
+        float p = (atan(dot(dir, other), dot(dir, side)) / 6.2831853 + 0.5) * many;
+        float id = floor(p);
+        float f = p - id;
+        float pale = id - 2.0 * floor(id * 0.5);
+        float swell = 4.0 * f * (1.0 - f);
+        float hem = _CanvasReach - 0.05 + 0.10 * sqrt(max(swell, 0.0)) * 0.5;
+        float cover = 1.0 - smoothstep(hem - 0.002, hem + 0.002, far);
+        float seam = exp(-min(f, 1.0 - f) * 6.2831853 / many * sin(min(far, 1.5707)) * 160.0);
+        float border = exp(-abs(far - _CanvasReach + 0.15) * 220.0) + exp(-max(hem - far, 0.0) * 220.0);
+        float lit = 0.30 + 0.70 * exp(-far * 1.4);
+        float cloth = (0.03 + 0.20 * pale) * (0.55 + 0.45 * swell) * lit + (0.16 * seam + 0.30 * border) * lit;
+        cloth *= smoothstep(0.02, 0.05, far);
+        return vec4(_CellOverlayColor.rgb * cloth * cover * _CanvasStrength, 1.0 - cover * sat(_CanvasStrength));
+    }
+
+    // ================================================================
+    // STAGE CURTAINS
+    // Two heavy drapes tied back from one opening, a fringed pelmet over it, and the sky on the stage between them.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeDrapes(vec3 dir)
+    {
+        if (_DrapeStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 way = vec3(_DrapeDirection.x, 0.0, _DrapeDirection.z) / max(length(vec3(_DrapeDirection.x, 0.0, _DrapeDirection.z)), 1e-4);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float aside = atan(dir.z * way.x - dir.x * way.z, dir.x * way.x + dir.z * way.z);
+        float slope = dir.y / level;
+        float gap = _DrapeOpen * (slope > -0.25 ? 1.0 - 0.80 * smoothstep(-0.25, 0.95, slope) : 1.0 - 0.22 * smoothstep(0.25, 0.6, -slope));
+        float inside = abs(aside) - gap;
+        float cover = smoothstep(-0.002, 0.002, inside);
+        float q = (abs(aside) - gap * 0.7 * exp(-max(inside, 0.0) * 1.3)) * _DrapeCount + (valueNoise(dir * 2.2 + 7.0) - 0.5) * 1.6;
+        float fold = 0.5 + 0.5 * sin(q * 6.2831853);
+        float cloth = 0.02 + 0.24 * fold * fold * fold + 0.45 * exp(-max(inside, 0.0) * 90.0);
+        // The tie that holds each one back
+        cloth += 0.45 * exp(-abs(slope + 0.25 + 0.5 * max(inside, 0.0)) * 70.0) * (1.0 - smoothstep(0.22, 0.30, inside));
+        cloth *= 0.25 + 0.75 * exp(-max(inside, 0.0) * 1.1);
+        float hem = 0.66 - 0.05 * abs(sin(aside * 9.0));
+        float over = smoothstep(hem - 0.002, hem + 0.002, slope);
+        float swag = 0.5 + 0.5 * sin(aside * 90.0);
+        float pelmet = (0.03 + 0.10 * swag * swag + 0.45 * exp(-max(slope - hem, 0.0) * 60.0)) * exp(-max(slope - hem, 0.0) * 1.2) * (0.30 + 0.70 * exp(-abs(aside) * 0.8));
+        cloth = mix(cloth, pelmet, over);
+        cover = max(cover, over);
+        // The boards of the stage
+        float boards = smoothstep(0.90, 0.904, -slope);
+        cloth = mix(cloth, 0.010 + 0.14 * exp(min(slope + 0.90, 0.0) * 40.0) * exp(-abs(aside)), boards);
+        cover = max(cover, boards);
+        return vec4(_CellOverlayColor.rgb * cloth * cover * _DrapeStrength, 1.0 - cover * sat(_DrapeStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -948,10 +1084,16 @@ uniform float _DriftSpeed;
         color += computeHalos(dir);
         vec4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
+        vec4 town = computeTown(dir);
+        color = color * town.w + town.rgb;
         vec4 trunks = computeTrunks(dir);
         color = color * trunks.w + trunks.rgb;
         vec4 rock = computeRock(dir);
         color = color * rock.w + rock.rgb;
+        vec4 canvas = computeCanvas(dir);
+        color = color * canvas.w + canvas.rgb;
+        vec4 drapes = computeDrapes(dir);
+        color = color * drapes.w + drapes.rgb;
 
         return vec4(color, 1.0);
     }
