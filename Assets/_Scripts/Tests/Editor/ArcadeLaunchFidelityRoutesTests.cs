@@ -139,6 +139,53 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Domains.Gold, _rig.Shown().humans[0].domain);
         }
 
+        /// <summary>A guest in the host's challenge is held to its domain and told so; the next ordinary lobby lets go.</summary>
+        [Test]
+        public void WeeklyChallenge_AGuestIsHeldToTheHostsDomain()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.SkimRace);
+            _rig.HostOpensOnThisGuest(card, 1, (int)Domains.Jade);
+            Assert.IsFalse(_rig.Modal.IsWeeklyChallengeSession, "the attempt stays the host's");
+            _rig.TapSeatCardTeam(Domains.Gold);
+            _rig.TapDomainTile(Domains.Ruby);
+            Assert.AreEqual(Domains.Jade, _rig.Shown().humans[0].domain);
+            Assert.Less(_rig.SeatCardTeamAlpha(Domains.Gold), 0.9f, "the other teams are dimmed");
+            var said = _rig.SeatCardRole;
+
+            _rig.HostOpensOnThisGuest(card, 2);
+            Assert.AreNotEqual(said, _rig.SeatCardRole);
+            _rig.TapSeatCardTeam(Domains.Gold);
+            Assert.AreEqual(Domains.Gold, _rig.Shown().humans[0].domain, "an ordinary lobby leaves the domain to the guest");
+        }
+
+        /// <summary>On the host, every card: the party flies the challenge's domain whatever a guest asks for or
+        /// whenever they join, and the challenge can always be started.</summary>
+        [Test]
+        public void WeeklyChallenge_ThePartyFliesTheChallengesDomain_AndCanStart()
+        {
+            var failures = new List<string>();
+            foreach (var card in _rig.ArcadeGames.Games)
+            {
+                if (!card || card.Mode == GameModes.Maelstrom) continue;
+                _rig.ForgetLaunches();
+                _rig.SetHumanCount(2);
+                _rig.OpenWeeklyChallenge(card, card.MinIntensity, Domains.Ruby);
+                _rig.GuestPicksDomain(1, Domains.Jade);
+                _rig.SetHumanCount(3);   // a late joiner
+                _rig.Frame();
+                _rig.Frame();
+                var shown = _rig.Shown();
+                if (shown.humans.Count != 3) failures.Add($"{card.name}: {shown.humans.Count} humans shown");
+                foreach (var human in shown.humans)
+                    if (human.domain != Domains.Ruby) failures.Add($"{card.name}: human {human.clientId} on {human.domain}");
+                if (_rig.StartHeldByOneTeam) failures.Add($"{card.name}: one team holds Start");
+                var failure = StartAndCheck(card, null, null);
+                if (failure != null) failures.Add($"{card.name}: {failure}");
+                Recover();
+            }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
         /// <summary>The seat card shows the lock: the teams not flown are dimmed and the authored line says why, and
         /// both go again on an ordinary card.</summary>
         [Test]

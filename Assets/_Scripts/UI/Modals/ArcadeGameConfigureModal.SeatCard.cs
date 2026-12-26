@@ -69,7 +69,7 @@ namespace CosmicShore.UI
                 int picked = PickedLineupSeat();
                 var state = new ConfigureSeatCard.State
                 {
-                    Teams = teams, Counts = _teamCounts, SetByChallenge = _weeklyChallengeLocked,
+                    Teams = teams, Counts = _teamCounts, SetByChallenge = DomainSetByChallenge,
                 };
                 if (picked >= 0)
                 {

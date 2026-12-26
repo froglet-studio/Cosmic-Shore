@@ -262,8 +262,11 @@ the challenge left the arm standing (their tap returns before `SetSelectedGame`)
 machine hosted opened as the challenge: header, domain and intensity pinned. Held by `WeeklyChallenge_TheLockNeverReachesAnOrdinaryCard`
 and `WeeklyChallenge_AGuestDoesNotCarryItsOwnEarlierLockIntoAHostsLobby`.
 
-**A guest in the host's challenge lobby is not held to its terms**: they may pick any domain and are not told it is a
-challenge. Whether they should be is an open design question.
+**The whole party flies the challenge's domain** (decided 2026-12-26). The host's lobby carries it
+(`LobbySnapshot.ChallengeDomain`, protocol 60), a guest's panel shows the challenge's header and the same locked teams,
+and the host holds every human on it, late joiners included (`ArcadeGameConfigureModal.ChallengeParty.cs`). In a mode
+that cannot end with one team (`NeedsTwoTeams`: Joust, Dog Fight) the challenge seats one AI rival beyond the party.
+A guest's own weekly attempt is neither started nor spent by the host's.
 
 ### Rollover is a period-key comparison, never a timer
 

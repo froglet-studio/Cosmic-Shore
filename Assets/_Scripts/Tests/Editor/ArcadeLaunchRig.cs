@@ -410,8 +410,10 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>The host's open reaching this machine as a guest (<c>HandleConfigOpenedOnClient</c>).</summary>
-        public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity)
+        public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity, int challengeDomain = 0)
         {
+            Sync.CommitConfiguration((int)card.Mode, intensity, Mathf.Max(1, card.MinPlayersAllowed), card.MaxSeats, 1, 2,
+                                     (int)AIDifficultyRules.Default, challengeDomain);
             Call(Modal, "HandleConfigOpenedOnClient", (int)card.Mode, intensity, Mathf.Max(1, card.MinPlayersAllowed),
                  card.MaxSeats, 2);
             Frame();

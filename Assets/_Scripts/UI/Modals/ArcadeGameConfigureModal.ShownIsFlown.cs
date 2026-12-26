@@ -19,7 +19,7 @@ namespace CosmicShore.UI
         bool SeatCountFollowedTheParty()
         {
             if (IsClientMode || config == null || _selectedGame == null) return false;
-            int humans = CurrentPartyHumanCount;
+            int humans = CurrentPartyHumanCount + ChallengeRivalSeats(_selectedGame);
             if (config.PlayerCount <= 0 || config.PlayerCount >= humans) return false;
 
             HandlePlayerCountSelected(humans);
