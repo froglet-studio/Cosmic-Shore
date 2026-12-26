@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Keep Hold of the Bus, She Is Looking In at the Windows, It Will Not Be Dry for a Hundred Years** (2026-12-25), three cells:
+
+- **Keep Hold of the Bus**: A street full of fog, with a man walking in front of a bus with a flaming torch, and everybody else feeling their way along the railings.
+- **She Is Looking In at the Windows**: A giant girl made of wood walking down a street inside a tall frame, with people in orange coats jumping off it on ropes to lift up her feet.
+- **It Will Not Be Dry for a Hundred Years**: A great curved wall being built across a gorge out of tall blocks, with buckets of concrete flying in on cables and men hanging on the cliffs.
+
 **She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart** (2026-12-25), three cells:
 
 - **She Only Started on Tuesday**: A small town with steep roofs and one long line of dancers going right through it, round and round and down to the other end of the world, because nobody is able to stop.
