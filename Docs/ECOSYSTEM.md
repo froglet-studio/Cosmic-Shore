@@ -16432,6 +16432,30 @@ And nine more, each with one trick of its own:
 
 They ask for creatures whose way of living is a trick: falling, jumping without legs, freezing, being eaten a little, or being mistaken for something else.
 
+And nineteen more, about dinner, about not being dinner, and about looking after the small ones:
+
+- **It Went the Other Way**: a sea hare leaving, and the cloud of ink it has left behind, both going round the core.
+- **There Is One Under Your Left Foot**: a bat-eared fox standing over the core and listening to the termites under the floor.
+- **It Was Going So Well**: a caracal in mid-jump round the core, after a flock of doves.
+- **He Has Brought It on His Front**: a sandgrouse who has carried water home in his chest feathers, and four chicks drinking it.
+- **She Does My Ears on Thursdays**: an old buffalo with the core between his horns, and the oxpeckers who look after him.
+- **It Gets in the Way of Dinner**: a proboscis monkey with the core for his nose.
+- **He Is Only Showing Them That He Could**: a springbok straight up in the air over the core, with its white fan open.
+- **It Is Not a Cold**: a marine iguana lying over the core to get warm, sneezing out the salt.
+- **One Round Bite**: a cookiecutter shark leaving a whale, and the bite is the core.
+- **That Was Not a Rock**: a stonefish on the reef floor, all mouth, with the core on its back.
+- **Please Do Not Stroke It**: a velvet ant, which is a wasp with no wings and a fur coat, standing over the core.
+- **It Makes Its Own Bed Every Night**: a parrotfish asleep on the reef inside the bubble it has blown.
+- **Everybody In, Quickly**: a cichlid with her mouth open and the core in it, and all her young swimming home.
+- **It Has About Nine Seconds Left**: a cheetah with all four feet off the ground and crossed underneath it, and the core inside the bend.
+- **He Came as Soon as He Heard**: a marabou stork in its long coat on a rubbish heap.
+- **Twenty Thousand, and Then Bed**: a numbat bent round the core, out of a hollow log and into a termite corridor.
+- **It Has Somebody Else's Legs On**: a maned wolf standing over the core in long grass.
+- **Is Anybody Sitting Here**: a capybara in a warm river with everybody sitting on it, the core too.
+- **He Will Know When It Is Time**: a midwife toad with his string of eggs wound round the core.
+
+They ask for creatures that eat a little of something large and leave it well, that give away a part of themselves to get out of being eaten, and that carry something home for somebody else.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

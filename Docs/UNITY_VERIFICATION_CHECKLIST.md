@@ -3104,6 +3104,31 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Went the Other Way, There Is One Under Your Left Foot, It Was Going So Well, He Has Brought It on His Front, She Does My Ears on Thursdays, It Gets in the Way of Dinner, He Is Only Showing Them That He Could, It Is Not a Cold, One Round Bite, That Was Not a Rock, Please Do Not Stroke It, It Makes Its Own Bed Every Night, Everybody In, Quickly, It Has About Nine Seconds Left, He Came as Soon as He Heard, Twenty Thousand, and Then Bed, It Has Somebody Else's Legs On, Is Anybody Sitting Here and He Will Know When It Is Time (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Went the Other Way**: fly along its back between the frills and into the ink. Is there a way through the cloud?
+2. **There Is One Under Your Left Foot**: fly up its chest and into an ear, then down to the termites' roads.
+3. **It Was Going So Well**: come up along its belly and between its arms. Does it look like a jump?
+4. **He Has Brought It on His Front**: fly up through the wet feathers. Can you see the core through them?
+5. **She Does My Ears on Thursdays**: go in through one curl of the horns and out through the other. Do you see a buffalo at once?
+6. **It Gets in the Way of Dinner**: do you see the face, and that the core is its nose?
+7. **He Is Only Showing Them That He Could**: fly between the four legs and out through the fan.
+8. **It Is Not a Cold**: fly through the sneeze. Is it too thick?
+9. **One Round Bite**: find the fresh hole in the whale. Does the core look as though it came out of it?
+10. **That Was Not a Rock**: do you see a fish before you see the reef, or after?
+11. **Please Do Not Stroke It**: fly between the legs and along the bands. Does it look furry?
+12. **It Makes Its Own Bed Every Night**: is there room to fly between the bubble and the fish?
+13. **Everybody In, Quickly**: fly in at the mouth with the young ones. Is it a crowd or a wall?
+14. **It Has About Nine Seconds Left**: fly the ring made by the back and the legs. Does it look fast?
+15. **He Came as Soon as He Heard**: come up the front of the coat, past the core, to the bill.
+16. **Twenty Thousand, and Then Bed**: follow the tongue into the corridor. Can you get in behind it?
+17. **It Has Somebody Else's Legs On**: fly low through the grass and between the legs. Can you still see where you are going?
+18. **Is Anybody Sitting Here**: do you see a capybara, and can you tell who is sitting on it?
+19. **He Will Know When It Is Time**: fly the loops of eggs between the toad's arms and the core.
+20. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Do Not Look Up, He Always Reverses In, It Can Manage, Thank You, Help Yourselves, Backwards, and in Yellow Trousers, Back in the Spring, He Has Been Practising, Strictly Speaking, It Is Falling and Everybody Sway (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
