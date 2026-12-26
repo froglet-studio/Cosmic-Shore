@@ -810,6 +810,10 @@ namespace CosmicShore.UI
             _board.RaiseScreenChanged();
         }
 
+        /// <summary>True when the page is laid out for the room it has now, in the window and at rest: another
+        /// <see cref="Tick"/> would only follow the map.</summary>
+        public bool Settled => !IsFull && Root.rect.size == _laidFor;
+
         public void Tick(float dt)
         {
             float goalFull = _full ? 1f : 0f;
