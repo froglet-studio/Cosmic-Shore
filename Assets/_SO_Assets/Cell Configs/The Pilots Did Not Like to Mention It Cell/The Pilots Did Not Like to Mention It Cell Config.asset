@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Pilots Did Not Like to Mention It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Pilots Did Not Like to Mention It
+  Description: Pilots saw them for sixty years and did not say so, because of what would be said. There is a storm, and it goes off downwards, and everybody looks down. But something goes up as well. High over the top of it, where there is hardly any air, there is a red thing standing, as tall as a country, with a frilly head and long legs hanging, and then there is not. It takes less time than a blink. There are often three. Somebody took a picture of one by mistake in 1989, testing a camera, and then all the pilots said oh, those.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa1f563d05296c1d450fe68f2bd9d46a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05aabc0dda880fa44c8fc8c19fe4319b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 13608200
+    RestlessExitVolume: 13605000
+    FrenzyEnterVolume: 13655600
+    FrenzyExitVolume: 13646000

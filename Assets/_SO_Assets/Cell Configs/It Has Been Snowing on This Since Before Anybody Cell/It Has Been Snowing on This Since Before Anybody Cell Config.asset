@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Snowing on This Since Before Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Snowing on This Since Before Anybody
+  Description: You go down with a hollow drill and you pull up a stick of it, and it is as long as a bus, and then you go down for the next one. It is all snow. Every winter is in there, one on top of the other, you can count them with your finger. That grey one is a mountain that went off. That one is the year there was no summer. Here is lead, that is the Romans. And all the way down there are bubbles, and the air in the bubbles is the air they had. You can hold it up to your ear. It crackles. That is somebody's breath from forty thousand years ago getting out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0163578e7b0929fc06617517f1884a14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab99d61e916617460355fc5d3d5d777b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 58966200
+    RestlessExitVolume: 58963000
+    FrenzyEnterVolume: 59013600
+    FrenzyExitVolume: 59004000
