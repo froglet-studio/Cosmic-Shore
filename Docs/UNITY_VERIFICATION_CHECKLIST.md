@@ -2285,6 +2285,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 141. **Hapalochlaena, Amphiprion**: ride each in all four elements. Hapalochlaena and Amphiprion in the Fauna Possession Lab: the octopus's rings lie on its skin and travel with the arms, without floating off as they curl. The clownfish's side fins row, its three bars stay across the body, and its fin reads as two humps.
 142. **Dytiscus**: ride each in all four elements. Dytiscus in the Fauna Possession Lab: both oars pull together and glide between strokes, and the hairs on them bend with the oar. The line round the edge stays inside the body's outline.
 143. **Nematistius**: ride each in all four elements. Nematistius in the Fauna Possession Lab: the seven plumes ripple one after another and never touch, while the forked tail does the work. Beside Alectis it must read as a different fish: a comb in front, not streamers behind.
+144. **Ceratophrys**: ride each in all four elements. Ceratophrys in the Fauna Possession Lab: the round body fills and empties like a breath without tearing its skin, and the folded back legs push without passing through it.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
