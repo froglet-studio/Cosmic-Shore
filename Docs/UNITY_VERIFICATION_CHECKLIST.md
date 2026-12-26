@@ -1762,6 +1762,77 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Whose Idea Was It to Send the Horses, It Is Not Kevin, The Tea Was Still Warm, It Does Not Look a Bit Like Her, They Only Get You on the Lines, Nobody Touch It and There Are Ten Differences (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Whose Idea Was It to Send the Horses** (a broken egg): do the horses read as horses? Which one has the book?
+2. **It Is Not Kevin** (a wall of names): can you read the names? Find the queen at the window.
+3. **The Tea Was Still Warm** (a time traveller): find him young, and find him with a beard.
+4. **It Does Not Look a Bit Like Her** (a passport): do the stamps read as rubber stamps?
+5. **They Only Get You on the Lines** (a pavement): are there eyes in the cracks?
+6. **Nobody Touch It** (pins and needles): do the pins stand in waves? Fly low over them.
+7. **There Are Ten Differences** (a puzzle page): how many can you find?
+
+## 🔴 He Has Been at It Since March, There Was a Sign, Nobody Has Told Him How It Ends, Nobody Has Ever Got to the End, Not for Another Two Hours, You Are Not to Look Straight at It and The Snail Has Never Lost (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Has Been at It Since March** (dominoes): follow the line from the floor up. Where do they start to fall? Find the cat.
+2. **There Was a Sign** (a thumb print): do the lines read as a thumb print?
+3. **Nobody Has Told Him How It Ends** (a tapestry): can you tell a horse, a ship and an archer apart?
+4. **Nobody Has Ever Got to the End** (eight bells): follow the wide line down the wall.
+5. **Not for Another Two Hours** (a bride): are the two big hands clear, with the patterns on them?
+6. **You Are Not to Look Straight at It** (an eclipse): are all the suns bitten on the same side?
+7. **The Snail Has Never Lost** (the margin of an old book): find the knight, the snail and the rabbit.
+
+## 🔴 He Would Like Some Help with the Bed, She Did Ask Not to Be Woken, It Has Gone Quiet, Which Is Worse, It Has to Come Back Up Somehow, She Has Never Seen One Herself, There Is No Wrong Answer and They Are Both Humming (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **He Would Like Some Help with the Bed** (a dinosaur): can you see his two small arms and the corner of the sheet?
+2. **She Did Ask Not to Be Woken** (a castle full of roses): fly between the stems. Find the cup of tea.
+3. **It Has Gone Quiet, Which Is Worse** (a mosquito at night): follow the dotted line to its end.
+4. **It Has to Come Back Up Somehow** (under an escalator): fly round the loop with the steps.
+5. **She Has Never Seen One Herself** (a lake monster): look up. Do you see the undersides of the boats?
+6. **There Is No Wrong Answer** (an ink blot): what do you see? Is it the same on both sides?
+7. **They Are Both Humming** (two sisters): can you see the bands where the two songs add up?
+
+## 🔴 There Are Four Thousand of Him, It Is All Right as Long as It Is Busy, There Is Something Down at the Bottom, There Is Not Enough of Number Nine, He Did Say Thursday and He Is Much Too Ill to Go (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Are Four Thousand of Him** (what a fly sees): is it the same man in every window?
+2. **It Is All Right as Long as It Is Busy** (a spinning top): does the room seem to rush round?
+3. **There Is Something Down at the Bottom** (a sleeping bag): fly up to the opening. Do the walls look soft?
+4. **There Is Not Enough of Number Nine** (paint by numbers): can you read the numbers?
+5. **He Did Say Thursday** (two unicorns): do you see which boat it is?
+6. **He Is Much Too Ill to Go** (a thermometer): does the red go up out of the core?
+
+## 🔴 Whose Elbow Is That, You Will Have to Look Very Closely, One of Them Flashed Its Lights Once, It Has Not Decided, Please Wait for Somebody, Her Feet Are Like Ice, It Does Not Hurt If You Do Not Look and He Will Be Out of the Way in a Minute (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Whose Elbow Is That** (a tin of sardines): do the rows read as fish lying head to tail? Find the key.
+2. **You Will Have to Look Very Closely** (a flea circus): fly through the hoop and under the high wire.
+3. **One of Them Flashed Its Lights Once** (a lighthouse lamp): fly out through a side lens along the beam. Find the gull.
+4. **It Has Not Decided** (a roulette wheel): find the one pocket that is a different colour.
+5. **Please Wait for Somebody** (a shop till): can you read the numbers along the bottom?
+6. **Her Feet Are Like Ice** (a hot water bottle): do they read as two feet?
+7. **It Does Not Hurt If You Do Not Look** (a pincushion): weave between the pins. Is there room?
+8. **He Will Be Out of the Way in a Minute** (an eclipse): does the crown look like light?
+
+## 🔴 She Is Not Going to Stop Now, It Is Always Ten Past Two in Here, Everybody I Meet Goes Down a Hole, There Is Room for One More Name, He Wore Gloves for Everything Else and It Will Stop in a Minute (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Is Not Going to Stop Now** (a bubblegum bubble): do you see that the wall is her face?
+2. **It Is Always Ten Past Two in Here** (a sundial): can you read the numbers and the shadow?
+3. **Everybody I Meet Goes Down a Hole** (a snooker table): fly low between the balls and under the lamps.
+4. **There Is Room for One More Name** (tattoos): can you read MUM, SUE and JO?
+5. **He Wore Gloves for Everything Else** (a fingerprint): follow one ridge. Is it an eye in a magnifying glass?
+6. **It Will Stop in a Minute** (a jelly): do the walls look as if they shake?
+
 ## 🔴 That Is Supposed to Be a Bear, Only for Eleven Minutes, That One Is the Dog, Change in the Middle, It Was Not Drawn for You, One of These Is the Fridge, One Got Left and (2026-12-25)
 
 Never opened in Unity; all seven flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

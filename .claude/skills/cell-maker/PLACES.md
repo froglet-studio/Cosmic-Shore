@@ -253,6 +253,39 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   `zoom`, look at it with a field of view of 71, and leave the outside of the wall for things to find.
 - **Keep thick things out of the first look** (One of These Is the Fridge, 2026-12-25): sixteen cables wind round the core, and every one of them is bent out of a cone round the way
   in, so that the face is clear and the tangle frames it. Without that the first thing you see is the side of a cable.
+- **Crossing lines can be woven** (2026-12-25): the kit takes away a prism that cuts through an earlier one, so lines that cross get holes. Draw a
+  curve so that it goes a little nearer while it runs out and a little further off while it runs back in, and it goes over and under itself like cane. One ring
+  of loops is `middle + reach * cos(petals / turns * angle)`. Three of these at three depths fill a wall for 6,000 prisms.
+- **Rings of glass** (One of Them Flashed Its Lights Once, 2026-12-25): plates in rings, every ring tilted a little more than the last, look like cut glass and are dark enough to
+  see past. Three of these, one round the core and one to each side, fill the first look with 3,600 prisms.
+- **Speed** (It Is All Right as Long as It Is Busy, 2026-12-25): cut every course of the wall into dashes of uneven length, half of them wall colour, each one thin at its tail and thick at its
+  head, all the same way round. Nothing moves and the whole room rushes.
+- **Two sets of rings that cross** (They Are Both Humming, 2026-12-25): one wave has to be at least eight plates long. At four plates to a wave the bright and quiet places turn into scattered
+  dots; at eight they stand up as clear bands.
+- **One line of small plates that changes along its way** (He Has Been at It Since March, 2026-12-25): dominoes standing in plain wall colour below, fallen and bright above. The story is where the
+  one turns into the other, so the eye goes there by itself.
+- **An X-ray** (2026-12-25): all the bones in plain wall colour, one pair of ribs to a joint, and only what was swallowed in colour. Rings of ribs round the way in make
+  a tunnel of their own.
+- **Writing on a wall** (It Is Not Kevin): five letters of five spots each need spots of 0.04 at zoom 0.72 to stay inside the first look; a line struck through a word helps it read as a word.
+- **A core in two halves** (There Are Ten Differences): `floor` may colour the left and the right apart, with a pale seam between them. It is two people at once.
+- **Fields of pins** (Nobody Touch It): 1,700 thin plates with a coloured head on each, their height from one smooth wave. The heads draw the wave; the stalks give the depth.
+- **Something small in every gap** (They Only Get You on the Lines): leave the joints of a paved wall wide and dark, and put a pair of eyes in them. People find the first one, and then all of them.
+- **Curves in a picture are drawn along the curve, not in squares** (There Was a Sign): `line()` lays long plates end to end the way the line goes. A thumb print in squares is noise; in lines it is a thumb print.
+- **Little figures from letters** (Nobody Has Told Him How It Ends): write a horse as thirteen rows of text, one letter to a stitch, and use it nine times in three sets of colours.
+- **Three hundred of one small odd shape** (You Are Not to Look Straight at It): a sun with a bite out of it is seven plates. All of them bitten on the same side is what makes people look twice.
+- **A frame round the core stands level with its middle, not in front of it.** Nearer the eye it covers what stands at both sides.
+- **A flight as one dashed line** (It Has Gone Quiet, Which Is Worse): draw it thicker and in another colour where it comes near, and the ear can be read by the eye.
+- **Thorny stems** (She Did Ask Not to Be Woken): long plates for the stem and thorns at every other place are enough. Thorns everywhere hide the roses and cost four thousand prisms.
+- **An ink blot** (There Is No Wrong Answer): add up a few soft round hills, take a few away, wobble the edge, and use the size of x so both sides match. A thin light border makes it look wet.
+- **The same small picture in every window** (There Are Four Thousand of Him): fifteen plates make a man in a jumper if he is drawn forty times. Repeating makes a small thing readable.
+- **Puffed squares** (There Is Something Down at the Bottom): nine plates to a square, the middle one nearest and the edges leaning away, look soft.
+- **What is drawn on a wall picture must sit inside 1.7 across and 0.95 up at zoom 0.7.** Corners of a page are the first thing to be cut off, so bring the corner drawings in.
+- **Rays round the core** (He Will Be Out of the Way in a Minute): 116 thin rays that get narrower outwards, long ones to the sides and short ones up and down, look like light. Even
+  lengths look like a wheel.
+- **A flat thing pressed against something must be turned half way to the eye** (the feet in Her Feet Are Like Ice): from the side it is only a line. Leave the hollow of the foot in wall
+  colour and make the toes too big, or it reads as a carrot.
+- **Strokes of a letter that cross need two depths as well** (the X and V in `tenpasttwoagain.py`).
+- **The core can be a part of a bigger face**: the bubble in front of a girl whose face is the whole wall. Her eyes go to the sides of the core, not over it, or the camera cuts them off.
 - **A thing that floats in front of a wall picture must be drawn half way to the eye** to be seen from the way in: take the place on the wall and bring it closer
   (`lost` in `whathaseaten.py`). It looks twice the size and parts from the picture as soon as you move.
 - **What could not be read, so do not try it again:** five wallpapers torn back one under another. Small patterns next to small patterns are only noise.
