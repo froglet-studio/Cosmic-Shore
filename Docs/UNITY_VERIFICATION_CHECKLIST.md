@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got the Name All the Way Through**: Look at the fat end first and read what it says, then go along the top of it, round and round and down, past everybody pulling, until it is only a stick.
+2. **Whose Is the Red Sock**: Go round the ring in front of the windows, and in at any door to go round with the washing. The one with its door open has nothing in it now but soap.
+3. **There Is a Space by the Bin**: Fly in low over the umbrellas, a row at a time, down to where the people are standing in the sea, and then have a look at the place by the bin. You do not have to stay.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards". Never run in Unity. Toy Box, Cell Selector.

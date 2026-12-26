@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin** (2026-12-25), three cells:
+
+- **It Has Got the Name All the Way Through**: It starts as a lump as fat as a cottage, with the letters in it as big as you are. Then they pull it, and lean back, and pull it, until it has gone nearly three times round the world and you can put it in your pocket. It says the same thing all the way.
+- **Whose Is the Red Sock**: It is ten past two in the morning, and twelve machines are going round, and one person is reading. Somebody has put a red sock in. Nobody has said anything yet, but everything is coming out pink. Number six has had too much powder.
+- **There Is a Space by the Bin**: The train got in at ten to seven, and by seven everybody was here. It is all umbrellas, in rows, right down to the water. There is one place left on the whole beach, and you can see why. So can the wasps.
+
 **It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards** (2026-12-25), three cells:
 
 - **It Is a Boat That Does Not Go Anywhere**: There is a bank of sand here that has had nineteen ships. So they painted a boat red, wrote HERE on the side of it, and tied it up with a chain that goes half way round the world. Everybody else goes past, and waves. The crew have grown tomatoes.
