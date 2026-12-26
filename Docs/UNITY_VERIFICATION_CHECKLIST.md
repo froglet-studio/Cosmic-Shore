@@ -35831,6 +35831,76 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Six forests, He Said He Would Only Be a Minute to The Fish Is Off (2026-12-26, `claude/forest-cells-96`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bishopscap,batcuphea,mothorchid,lizardorchid,oldmancactus,shrimpplant}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] He Said He Would Only Be a Minute: in by the open side, round the core, up under the point, and out between the ribs.
+- [ ] Somebody Said Cheese: in between the teeth, round the core, down the long tube, and out behind the ears.
+- [ ] One Ice Cube on Sundays: in under the wing, round the core, over the lip, and up along the stem.
+- [ ] It Smells of Goat: along from the nose, round the core and round again, and off at the end of the tail.
+- [ ] He Can See Perfectly Well: in where the hair parts, round the core, up behind the fringe, and out under the flower.
+- [ ] The Fish Is Off: in at the tail, along under the plates, round the core, and out by the feelers.
+
+## 🔴 Six forests, Arriving Since July to It Is Probably Jam (2026-12-26, `claude/forest-cells-95`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{egretorchid,cypressknees,nasturtium,aubergine,moonflower,bleedingtooth}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Arriving Since July: in under one wing, round the core, through the feathers, and away over the head.
+- [ ] They Have Come to Hear It: low between the rows, up round the core, and out through the big trees.
+- [ ] Nobody Gets Past the Greenhouse: in at the gap in front, round the core, along behind the shields, and out over the helmets.
+- [ ] It Is Just How He Grew: round the nose, once round behind the smile, and out past the ear.
+- [ ] People Bring Chairs: in on the turn, round with the folds, round the core, and out as it opens.
+- [ ] It Is Probably Jam: over the top between the beads, round the core, off the edge, and home through the teeth.
+
+## 🔴 Six forests, He Is Only Stretching to It Began So Well (2026-12-26, `claude/forest-cells-94`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{deadmansfingers,cordycepsant,barrelcactus,mandrake,doveorchid,shaggyinkcap}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] He Is Only Stretching: in between the fingers, across the palm, round the core, and out past the thumb.
+- [ ] Something on Its Mind: in between the legs, over the back, up the stalk, and round inside the head.
+- [ ] Do Sit Down: in by the slice, round the core, down between the ribs, and up through the flowers.
+- [ ] Put It Back: in at the mouth, round the core, and out under one arm.
+- [ ] Everybody Lowers Their Voice: in over the lip, under the wing, round the core, and out.
+- [ ] It Began So Well: up under the hem, between the drips, round the core, and out through the gap in the curls.
+
+## 🔴 Six forests, Waiting for the Weather to He Has Not Been Back for Them (2026-12-26, `claude/forest-cells-93`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birdsnestfungus,lionsmanefungus,veiledlady,jellyear,parrotflower,breeches}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Waiting for the Weather: in over the lip, between the eggs, round the core, and out up the wall.
+- [ ] Has Never Been to a Barber: up under the fringe, between the teeth, round the core, and out through the parting.
+- [ ] Dressed by Six, Gone by Lunch: in through the net, round the core, and up under the hat.
+- [ ] It Heard That: in along the fold, round, and down to the middle.
+- [ ] Nobody Believed the Drawing: in under the wing, round the core, up the neck, and out over the beak.
+- [ ] He Has Not Been Back for Them: up the left leg, round the core, and down the right one.
+
+## 🔴 Six forests, It Was So Cheerful in July to Would Anybody Like One (2026-12-26, `claude/forest-cells-92`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{snapdragonskull,hotlips,duckorchid,swaddledorchid,ballerinaorchid,slipperwort}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Was So Cheerful in July: in at the mouth, round the core, and out of an eye.
+- [ ] It Is Not Kissing You: between the lips, round the core, and out at a corner.
+- [ ] Just About to Leave: in at the flank, round the core, up the neck and off the end of the beak.
+- [ ] Only Just Gone Off: in under the hood, round the face, and down inside the blanket to the toes.
+- [ ] On One Leg Since August: in under the skirts, round the core, and out along an arm.
+- [ ] Would Anybody Like One: in over the tray, round the core, and up behind the eyes.
+
 ## 🔴 Three forests, What Are You Looking At to There Was Only One on Monday (2026-12-26, `claude/forest-cells-91`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeyorchid,spiralaloe,waterhyacinth}.py`.
