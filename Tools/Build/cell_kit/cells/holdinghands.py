@@ -110,7 +110,7 @@ SHOTS = {
     "collar": eye([760, 260, 760], [200, 330, 0], 100),
     "under": eye([240, -1080, 200], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Minnow", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Molecule", "membrane": "Cilia", "cytoplasm": ("Solution", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

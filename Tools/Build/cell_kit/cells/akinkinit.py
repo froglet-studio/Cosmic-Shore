@@ -155,7 +155,7 @@ SHOTS = {
     "storm": eye([-1060, 180, -330], [0, 60, -60], 106),
     "beside": eye([1020, 330, -420], [100, 80, -100], 106),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Bunting", "cytoplasm": ("Dust", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Orrery", "membrane": "Bunting", "cytoplasm": ("Dust", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "WindPine", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "MorningGlory", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -15,7 +15,7 @@ KEY = "hornbill"
 SEED = 557
 NAME = "Room Service"
 DESCRIPTION = "A hornbill has walled herself up in a hollow tree to sit on the core, and all that shows of her is the end of her bill. He has brought a fig. He has done this eleven times today. Fly round the mud, between the two bills, and up his back."
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Spore", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Clutch", "membrane": "Canopy", "cytoplasm": ("Hatchery", "even"), "sky": "Tissue"}
 ORIGIN = {
     "maker": "two living hornbills and a hollow tree",
     "today": "a nest is somewhere a creature can leave",

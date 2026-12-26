@@ -16,7 +16,7 @@ KEY = "flyingsnake"
 SEED = 1164
 NAME = "It Has Not Hit Anything Yet"
 DESCRIPTION = "It climbs to the top of a tree and lets go, which for a snake is a surprising thing to do. Then it pulls in its stomach and spreads its ribs until it is as flat as a belt, and it swims, in big slow bends, all the way across the river. It is better at this than the squirrels that do it. Nobody knows what gave it the idea. Come in under its chin, follow the bends round the core, and leave by the tail."
-PARTS = {"nucleus": "Knot", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Moon", "membrane": "Canopy", "cytoplasm": ("Tracks", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living flying snake over a forest river",
     "today": "a creature that flies has something to do it with",

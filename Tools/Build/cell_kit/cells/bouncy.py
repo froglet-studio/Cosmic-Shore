@@ -227,7 +227,7 @@ SHOTS = {
     "down": look(SPOTS[3] * (G0 + 500) + W.tangent_pair(SPOTS[3])[0] * 130, SPOTS[3] * G0, 84, W.tangent_pair(SPOTS[3])[1]),
     "children": near(SPOTS[0] + SPOTS[2] + SPOTS[4], 430, 4.6, 300, 190),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "Pinwheels", "cytoplasm": ("Pappus", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Balloons", "membrane": "Pinwheels", "cytoplasm": ("Fairground", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

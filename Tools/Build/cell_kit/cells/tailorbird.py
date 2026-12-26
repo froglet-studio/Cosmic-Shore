@@ -17,7 +17,7 @@ KEY = "tailorbird"
 SEED = 911
 NAME = "With Her Own Bill"
 DESCRIPTION = "A tailorbird sews. She takes two leaves that are still growing, makes a row of holes down each edge with her bill, and pulls them together with spider silk. The core is where the eggs go. Fly down in between the leaves and round it, out through a gap in the stitches, and up along the thread to the bird, who has not finished."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Foam", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living tailorbird, two leaves and some spider silk",
     "today": "a plant and a creature share a cell and take no notice of each other",

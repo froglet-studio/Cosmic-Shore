@@ -240,7 +240,7 @@ SHOTS = {
     "ship": shot(2, 330, -170, 200, -60, 0, 70, 88),
     "stack": shot(3, 230, 360, 90, -100, 360, 70, 96),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Cranes", "cytoplasm": ("Grain", "layers"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Village", "membrane": "Cranes", "cytoplasm": ("Quayside", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

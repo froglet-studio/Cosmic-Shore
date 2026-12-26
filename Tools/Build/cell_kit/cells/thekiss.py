@@ -155,7 +155,7 @@ SHOTS = {
     "blisters": eye([960, 160, -760], [420, 40, 0], 104),
     "behind": eye([-420, -560, 940], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Beads", "cytoplasm": ("Spore", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Molecule", "membrane": "Beads", "cytoplasm": ("Solution", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "Coccolith", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Micrasterias", "element": "Mass", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.6},

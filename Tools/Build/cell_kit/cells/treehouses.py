@@ -188,7 +188,7 @@ SHOTS = {
     "door": {"pos": (D0 * 670 + O0 * 260).tolist(), "target": (D0 * 640).tolist(), "fov": 84},
     "village": {"pos": (D0 * 900 - O0 * 330).tolist(), "target": (D0 * 560 - O0 * 700).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Woodgrain", "cytoplasm": ("Leaf", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Village", "membrane": "Woodgrain", "cytoplasm": ("Leaf", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Frond", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

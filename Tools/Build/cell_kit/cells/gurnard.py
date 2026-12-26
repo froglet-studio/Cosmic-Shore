@@ -16,7 +16,7 @@ KEY = "gurnard"
 SEED = 1178
 NAME = "It Walks on Its Fingers"
 DESCRIPTION = "It has perfectly good fins, and they are enormous, and it keeps them for showing to people. For getting about it uses its fingers. There are three on each side, and it goes along the sea bed on them like somebody playing a piano, tasting everything as it goes. When something surprises it, it throws both wings open, and there are the colours. It also grunts. Come up between the fingers, past the core, and along the inside of a wing to the last spot."
-PARTS = {"nucleus": "SeedHead", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living gurnard on a sandy bottom",
     "today": "a fish swims",

@@ -16,7 +16,7 @@ KEY = "gannets"
 SEED = 1021
 NAME = "Everybody Had the Same Idea"
 DESCRIPTION = "A gannet folds up in the air and goes into the sea like a dart. When one goes they all go. Here are nine of them, a moment after the splash, every one pointed at the core, and the fish leaving underneath in all directions. Fly down beside one from the ring it made in the water to the tip of its bill, and out between the fish."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Ash", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Plumes", "membrane": "Cilia", "cytoplasm": ("Quayside", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "living gannets and a shoal of living fish",
     "today": "each hunter finds its own food",

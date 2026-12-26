@@ -16,7 +16,7 @@ KEY = "bittern"
 SEED = 1084
 NAME = "There Is Nobody Here"
 DESCRIPTION = "A bittern has stripes like reeds, and when it hears anybody coming it stands up very straight, points its bill at the sky and becomes one. If the wind moves the reeds, it sways with them. It can see you perfectly well, under its own chin. It is standing next to the core, on its nest, where there are no reeds. Say nothing. Fly round behind the stems."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Leaf", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Tuft", "membrane": "Foam", "cytoplasm": ("Reedbed", "streams"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living bittern and the reed bed that it is a part of",
     "today": "a creature can always be told from a plant",

@@ -125,7 +125,7 @@ SHOTS = {
     "above": eye([330, 1100, -200], [0, -60, 0], 104),
     "edge": eye([980, -200, -560], [330, -260, 60], 104),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Mudflat", "cytoplasm": ("Ash", "rays"), "sky": "Horizon"}
+PARTS = {"nucleus": "Splash", "membrane": "Mudflat", "cytoplasm": ("Ash", "rays"), "sky": "Horizon"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

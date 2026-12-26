@@ -16,7 +16,7 @@ KEY = "booby"
 SEED = 1154
 NAME = "He Would Like You to See His Feet"
 DESCRIPTION = "They are very blue. He eats a great deal of fresh fish to keep them that way, and she knows it. So he lifts one up, slowly, and puts it down, and lifts up the other, and looks at the sky as if it were nothing to do with him. If that goes well he fetches her a present. It is a twig, as a rule, or a small stone. Today he has done rather better, and he is standing on it. Go in under the foot that is up, round the present, and out beneath a wing."
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Quayside", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living booby on an island of rock",
     "today": "a creature is admired for its feathers, or its voice",

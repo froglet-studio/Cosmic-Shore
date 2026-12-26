@@ -16,7 +16,7 @@ KEY = "beeeater"
 SEED = 1195
 NAME = "There Is Somebody in My Place"
 DESCRIPTION = "It is early, and it is cold, and they have all lined up on one twig and leaned in. The warm place is the middle. The ones on the ends know this and are thinking about it. Now there is something in the middle that is not a bird, and nobody liked to say anything. The last one has been out for a bee and cannot get back in. Come along the front of the row, in between two of them, round behind the core and out over the top past the one with nowhere to sit."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Roots", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "five living bee-eaters by the sandbank they nest in",
     "today": "a flock flies",

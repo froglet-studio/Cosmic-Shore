@@ -16,7 +16,7 @@ KEY = "sugarglider"
 SEED = 1053
 NAME = "Falling Very Nicely Indeed"
 DESCRIPTION = "It jumped, and then it put its arms and legs out, and it turned out that it was mostly blanket. The core is under its chin. Fly across the blanket from hand to foot, up past the ears, and down the long tail that does the steering. It has never once called this flying, and it has never once hit the ground."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Samara", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Roots", "cytoplasm": ("Samara", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living sugar glider and the wattles that it comes down to",
     "today": "a creature either flies or it does not",

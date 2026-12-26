@@ -15,7 +15,7 @@ KEY = "walrus"
 SEED = 487
 NAME = "Long in the Tooth"
 DESCRIPTION = "An old walrus has come up behind the core and hung its tusks down in front, one on each side. Fly in between the tusks, up through the whiskers, and over the folds of its neck to the ice it climbed out on to."
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Jaws", "membrane": "Fangs", "cytoplasm": ("Feeding", "layers"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living walrus, resting its chin",
     "today": "a heavy creature cannot get up out of the place it lives in",

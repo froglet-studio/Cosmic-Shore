@@ -163,7 +163,7 @@ SHOTS = {
     "floor": eye(at(345, -130, 860), at(-60, -220, 0), 104),
     "behind": eye(at(-520, 500, -520), at(330, -60, 500), 106),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Wicker", "cytoplasm": ("Feather", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Wicker", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

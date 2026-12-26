@@ -15,7 +15,7 @@ KEY = "secretary"
 SEED = 577
 NAME = "Not That One"
 DESCRIPTION = "A snake has come for the core, and a secretary bird is standing over it with one foot up. That foot comes down with five times the weight of the bird behind it. Fly between the legs, along the snake to where it has started to have doubts, and up the back of the neck through the quills."
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Spore", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Clutch", "membrane": "Ripples", "cytoplasm": ("Hatchery", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living secretary bird, a living snake, and one egg",
     "today": "a hunter kills by touching with its danger prism",

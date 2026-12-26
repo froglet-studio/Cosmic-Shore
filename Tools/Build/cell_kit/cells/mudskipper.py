@@ -16,7 +16,7 @@ KEY = "mudskipper"
 SEED = 1031
 NAME = "Perfectly Happy Up Here"
 DESCRIPTION = "Somewhere along the line this fish went for a walk and did not go back. It props itself up on two fins like elbows, keeps a mouthful of water for later, and rolls its eyes to keep them wet. The core is the puddle it is standing over. Fly in under its chin, between its arms, along its belly and up over the sail."
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Drop", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Scallops", "membrane": "Roots", "cytoplasm": ("Seabed", "clumps"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living mudskipper and a bank of mud at low tide",
     "today": "what swims stays in the water",

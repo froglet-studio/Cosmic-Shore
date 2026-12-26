@@ -129,7 +129,7 @@ SHOTS = {
     "roof": eye([620, 960, -330], [60, 420, 60], 104),
     "name": eye([60, -200, -1080], [0, -560, -300], 104),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Beads", "cytoplasm": ("Dust", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Caps", "membrane": "Beads", "cytoplasm": ("Toadwood", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

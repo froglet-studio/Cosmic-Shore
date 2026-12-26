@@ -16,7 +16,7 @@ KEY = "echidnas"
 SEED = 1114
 NAME = "Everybody Is Behind Her"
 DESCRIPTION = "In winter she goes for a walk, and somebody falls in behind her, and somebody falls in behind him. There have been eleven of them at once, in a row, all the way across a car park. Nobody pushes, because of the spines. The one at the back is the smallest and has only just found out about it. The core is what they have been going round. Fly along the line against the traffic, or over the top, but not by touching."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Pappus", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Clutch", "membrane": "Roots", "cytoplasm": ("Hatchery", "clumps"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "living echidnas, in July",
     "today": "creatures of one kind keep apart or flock together",

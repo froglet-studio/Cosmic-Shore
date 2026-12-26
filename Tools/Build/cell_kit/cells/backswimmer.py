@@ -16,7 +16,7 @@ KEY = "backswimmer"
 SEED = 1149
 NAME = "It Is Everybody Else That Is Upside Down"
 DESCRIPTION = "It is a boat, and it has oars, and the keel is on its back. It rows about under the top of the pond, looking down, or up, and hangs there by its tail to breathe. If something falls in, the ripples come and tell it where. It has seen the other beetles going round the right way up, and it is sorry for them. It has got the core on its lap. Come along under an oar, up over the side, between its hands and the core, and out through the ripples where its tail goes through."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Ring", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Reedbed", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living backswimmer in a garden pond",
     "today": "a creature has a top and a bottom, and the top goes at the top",

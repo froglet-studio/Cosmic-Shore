@@ -16,7 +16,7 @@ KEY = "bellbird"
 SEED = 1196
 NAME = "She Is Standing Right Next to Him"
 DESCRIPTION = "It is the loudest bird there is. It has three long worms of skin hanging off its face and nobody can say what they are for. She has come to hear the song and has sat down beside him, and he has swung round and let her have it from a foot away. She has gone back a bit, and shut her eyes, but she has not left. Come in under the bill, up past the core, in and out between the three danglers, and away with the noise."
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Ring", "even"), "sky": "River"}
+PARTS = {"nucleus": "Plumes", "membrane": "Cilia", "cytoplasm": ("Ring", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "two living bellbirds at the top of a rain forest",
     "today": "a song carries",

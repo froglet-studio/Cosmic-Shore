@@ -16,7 +16,7 @@ KEY = "umbrellabird"
 SEED = 1167
 NAME = "It Does Not Keep the Rain Off"
 DESCRIPTION = "There is an umbrella on its head and a feather boa hanging off its neck, as long as the rest of it, and it is standing in a forest where it rains every single day. You would think. It is all for the other umbrellabirds. He puts the umbrella up, lets the tie down, blows into it, and makes a noise like a cow a long way off. Then he is wet. Fly under the umbrella, down the tie, round the core, and up his back."
-PARTS = {"nucleus": "Bud", "membrane": "Brollies", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Plumes", "membrane": "Brollies", "cytoplasm": ("Downpour", "streams"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living umbrellabird in a wet forest",
     "today": "what a creature wears is for the weather",

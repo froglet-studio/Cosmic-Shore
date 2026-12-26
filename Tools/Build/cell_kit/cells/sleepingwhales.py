@@ -16,7 +16,7 @@ KEY = "sleepingwhales"
 SEED = 1082
 NAME = "Mind You Do Not Wake Them"
 DESCRIPTION = "They sleep standing up, heads towards the light, all together and perfectly still, like stones that somebody has set in a ring. It lasts about ten minutes, and that is all the sleep they get before they have to breathe. The core is in the middle with them. There is a small one. Go round slowly, close to the heads, and down past the tails, and try not to bump into anybody."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Jellies", "membrane": "Cilia", "cytoplasm": ("Drop", "layers"), "sky": "River"}
 ORIGIN = {
     "maker": "living sperm whales, and the squid that they were up all night with",
     "today": "a creature is always doing something",

@@ -16,7 +16,7 @@ KEY = "anomalocaris"
 SEED = 1095
 NAME = "They Thought the Mouth Was a Jellyfish"
 DESCRIPTION = "First they found an arm and said it was a shrimp. Then they found a mouth, round, with teeth all the way in, and said it was a jellyfish. Then somebody found the lot in one piece, and it was as long as a table when nothing else was as long as a shoe. The core is in the middle of the jellyfish. Fly in between the arms and out along one of the fins."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Foam", "cytoplasm": ("Feeding", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living anomalocaris and what it lives on",
     "today": "the biggest creature in a cell is as big as the food there is",

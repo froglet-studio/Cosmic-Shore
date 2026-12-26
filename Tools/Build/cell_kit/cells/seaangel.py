@@ -16,7 +16,7 @@ KEY = "seaangel"
 SEED = 761
 NAME = "An Angel Until Lunchtime"
 DESCRIPTION = "A sea angel is flying under the ice, and it is so clear that the core can be seen beating inside it. Go in through its side and round the core, then out along a wing. The six orange arms come out of the top of its head. It only does that when it has seen something it likes."
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jellies", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living sea angel and the sea butterfly that it follows about all winter",
     "today": "nothing in the cell can be seen through, so a pilot never knows what a creature is carrying",

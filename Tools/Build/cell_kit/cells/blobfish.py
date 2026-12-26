@@ -16,7 +16,7 @@ KEY = "blobfish"
 SEED = 1156
 NAME = "It Does Not Look Like This at Home"
 DESCRIPTION = "It lives a very long way down, where the water leans on it from every side, and there it looks like a fish. It has never needed bones, much, or muscle. The water holds it in. Then somebody fetched it up, and the water let go, and it all slid, and that was when they took the photograph. They voted for it, afterwards. It has seen the photograph. The core is about where its nose has got to. Go in at the corner of the mouth, up behind the nose, and out over the top, and do not stare."
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Masks", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living blobfish, a long way down",
     "today": "a creature has a shape of its own, and takes it along",

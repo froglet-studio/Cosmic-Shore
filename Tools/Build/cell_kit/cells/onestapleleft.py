@@ -145,7 +145,7 @@ SHOTS = {
     "whole": eye(at(420, 330, 1010), at(0, -60, 0), 112),
     "spring": eye(at(-940, 420, 430), at(-100, -20, 0), 106),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Strata", "cytoplasm": ("Splinter", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Jaws", "membrane": "Strata", "cytoplasm": ("Feeding", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

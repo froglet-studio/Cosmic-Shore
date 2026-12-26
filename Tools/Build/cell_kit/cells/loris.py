@@ -16,7 +16,7 @@ KEY = "loris"
 SEED = 1073
 NAME = "It Is Not Enjoying That"
 DESCRIPTION = "If you tickle a slow loris it puts both arms up, and everybody says how sweet, it wants some more. It keeps poison in its elbows. It has put its arms up so as to get at it, and next it is going to bite somebody. The core is its stomach. Fly in there if you must, up under one arm and out past the hand, and do not tickle it."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Moon", "membrane": "Foam", "cytoplasm": ("Tracks", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living loris and the fig that it lives in",
     "today": "what a creature is about to do cannot be read from how it stands",

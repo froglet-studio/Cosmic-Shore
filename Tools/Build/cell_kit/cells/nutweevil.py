@@ -16,7 +16,7 @@ KEY = "nutweevil"
 SEED = 677
 NAME = "Nearly Through"
 DESCRIPTION = "A weevil has both arms round a hazelnut and is drilling a hole in it with its nose, which is longer than it is. The nut is the core. Fly down the nose from between its eyes, out along the bent feelers, and through the ragged green husk underneath. There is room in there for one egg."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Acorns", "membrane": "Roots", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living weevil and a hazel tree that had counted its nuts",
     "today": "nothing can get at a crystal while its shell is shut",

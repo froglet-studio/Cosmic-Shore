@@ -16,7 +16,7 @@ KEY = "frogfish"
 SEED = 1019
 NAME = "Pretend to Be a Sponge"
 DESCRIPTION = "A frogfish does not swim if it can help it. It walks on fins that are nearly hands, sits down among the sponges until it looks like one, and then goes fishing with a rod that grows out of its forehead. The bait is made of itself too. Fly under the rod past the bait, round the core, and see how near you can get to the mouth."
-PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Cilia", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living frogfish and a shelf of living sponges",
     "today": "what a creature looks like is what it is",

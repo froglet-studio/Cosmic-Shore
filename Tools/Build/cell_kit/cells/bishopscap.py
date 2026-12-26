@@ -194,7 +194,7 @@ SHOTS = {
     "above": {"pos": P(-500, 860, 500).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
     "low": {"pos": P(-340, -500, 930).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Lattice"}
+PARTS = {"nucleus": "Cactus", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Lattice"}
 FLORA = [
     {"species": "Lithops", "element": "Mass", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.5},
     {"species": "Hoodia", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

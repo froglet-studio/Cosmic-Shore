@@ -312,7 +312,7 @@ SHOTS = {
     "skim": look(BOATS[4] * 800 + W.tangent_pair(BOATS[4])[1] * 420, BOATS[4] * 740, 104, BOATS[4]),
     "far": look(-X * 960 - Y * 260 + Z * 420, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Kelp", "cytoplasm": ("Spore", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Lamp", "membrane": "Kelp", "cytoplasm": ("Quayside", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

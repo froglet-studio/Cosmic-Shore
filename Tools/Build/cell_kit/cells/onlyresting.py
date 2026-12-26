@@ -280,7 +280,7 @@ SHOTS = {
     "bits": look(eye(0.2, 420, 760), Y * 500, 104, Y),
     "far": look(eye(3.7, 960, -480), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Balloons", "membrane": "Strata", "cytoplasm": ("Fairground", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

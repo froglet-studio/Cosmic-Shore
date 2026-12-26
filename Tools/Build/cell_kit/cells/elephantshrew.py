@@ -16,7 +16,7 @@ KEY = "elephantshrew"
 SEED = 1150
 NAME = "It Likes to Keep the Road Clear"
 DESCRIPTION = "It is very small and it runs very fast, and it can only run that fast if there is nothing on the road. So it made a road. It goes round every morning and moves the leaves, one at a time, with its hands and its nose. This morning there was the core. It has stopped. It is feeling all over it with its nose, to see which end to push. Come down the road as it would, flat out, under its chin, and go round the core on the clean side."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Tuft", "membrane": "Foam", "cytoplasm": ("Tracks", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living elephant shrew in dry woodland",
     "today": "a creature goes where there is a way, and does not make one",

@@ -15,7 +15,7 @@ KEY = "tarsier"
 SEED = 499
 NAME = "Up All Night"
 DESCRIPTION = "A tarsier has the core in its long fingers and is looking at it with both enormous eyes. Fly in under its chin, through the fingers, up between the eyes to the ears, and away through the bamboo."
-PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Minnow", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Moon", "membrane": "Canopy", "cytoplasm": ("Tracks", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living tarsier, at about three in the morning",
     "today": "every creature sees as well as every other, by day and by night",

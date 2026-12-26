@@ -97,6 +97,8 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] The musical box's pins pass the comb without touching it. The two balls of wire make a moving third pattern.
 - [ ] Taking control of the nucleus is counted as before: its size is unchanged.
 - [ ] The same for the twelve nuclei of `parts/places.py`: Lamp, Waterwheel, Flotilla and Railway turn, every train goes engine first and every boat bow first; Village, Feast, Icebloom, Ziggurat, Vault, Balloons, Pomegranate and Masks stand still. The core shows through each.
+- [ ] And for the fourteen of `parts/wild.py`: Jellies drift bells first; Clutch, Moon, Coral, Bones, Web, Scallops, Tuft, Acorns, Plumes, Cactus, Jaws, Molecule and Caps stand still. The threads of Web do not shimmer from the edge of the cell.
+- [ ] The fourteen new pairs of shards (Cobweb, Hatchery, Feeding, Quayside, Toadwood, Lawn, Reedbed, Solution, Downpour, Mailroom, Fairground, Teatime, Tracks, Seabed): the rarer kind is known at a glance beside a vessel.
 - [ ] The eleven walls of `parts/moving_walls.py` (Pendulums, Weathercocks, Sunflowers, Watchers, Compasses, Brollies, Carillon, Mobiles, Dominoes, Kites, Cranes): each piece moves smoothly for half a minute, with no jump when its 12 second loop starts again.
 
 ### 🔴 Ten more nuclei, ten more motes and twelve more walls, on 413 cells (`claude/cell-parts-13`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY

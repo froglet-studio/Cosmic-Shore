@@ -16,7 +16,7 @@ KEY = "waterstrider"
 SEED = 1086
 NAME = "The One Underneath Does Everything It Does"
 DESCRIPTION = "It stands on the water because it is too light to go in. The water bends under each foot and does not break. There is another one just like it underneath, standing on the other side, foot to foot, that moves when it moves. The core has got half way through. Skim the water between the legs, then go down through the gap and do it all again upside down."
-PARTS = {"nucleus": "Armillary", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Reedbed", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "living pond skaters, and whatever falls in",
     "today": "the space of a cell is the same all through",

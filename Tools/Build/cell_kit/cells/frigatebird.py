@@ -16,7 +16,7 @@ KEY = "frigatebird"
 SEED = 1063
 NAME = "It Took Me Twenty Minutes"
 DESCRIPTION = "For most of the year this is a plain black bird. This week it has a balloon. It has put its wings out and its head right back, and it is rattling its bill at everybody who flies over. The core is inside the balloon. Go in through the net of it and round, then out along a wing and up to the end of that long hooked bill."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Clutch", "membrane": "Foam", "cytoplasm": ("Quayside", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living frigatebird and the salt bushes that it sits on to be seen",
     "today": "a creature shows all that it has all the time",

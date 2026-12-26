@@ -15,7 +15,7 @@ KEY = "frill"
 SEED = 433
 NAME = "All Bluff"
 DESCRIPTION = "A frilled lizard has opened its mouth round the core and put up its frill, and hopes you will not look behind it. Fly at the mouth, out across the ribs of the frill, and round the back to see how small it really is."
-PARTS = {"nucleus": "DesertRose", "membrane": "Mudflat", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cactus", "membrane": "Mudflat", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living lizard that has been surprised, and is not going to say so",
     "today": "a creature that is attacked fights, runs or is eaten",

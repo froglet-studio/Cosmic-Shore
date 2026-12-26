@@ -186,7 +186,7 @@ SHOTS = {
     "above": {"pos": P(420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-250, -430, 985).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Sunflowers", "cytoplasm": ("Meadow", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Balloons", "membrane": "Sunflowers", "cytoplasm": ("Meadow", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

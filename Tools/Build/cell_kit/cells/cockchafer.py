@@ -16,7 +16,7 @@ KEY = "cockchafer"
 SEED = 1189
 NAME = "It Is Sorry About Your Window"
 DESCRIPTION = "It was under the ground for four years, eating roots and thinking about this. Now it is out, it is May, and it is flying, and nobody has shown it how you steer. It will hit the window, and then it will hit the lamp, and then it will fall in the soup and lie on its back and buzz. It is having a lovely time. Come in between the two fans, past the core, over its head, and out under one of the wing cases while it is still up."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Tuft", "membrane": "Foam", "cytoplasm": ("Lawn", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living may bug on a warm night",
     "today": "a flying creature knows where it is going",

@@ -16,7 +16,7 @@ KEY = "ankylosaur"
 SEED = 1139
 NAME = "Nothing Has Tried It Twice"
 DESCRIPTION = "It is low and wide and slow, and has armour on its eyelids. It eats ferns. When something large leans over it, it does not run, because it cannot, and it does not turn round, because it does not have to. It sits down, and there is a noise like a door, and the something large goes away on three legs. The tail is up. The core has leaned over it. Fly along its back between the spikes, up the tail, and out past the club before it lands."
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living ankylosaur in a fern prairie",
     "today": "a creature in danger flees, or bites",

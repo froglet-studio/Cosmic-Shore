@@ -16,7 +16,7 @@ KEY = "netcaster"
 SEED = 1122
 NAME = "She Throws It"
 DESCRIPTION = "Everybody else puts a web up and waits. She makes one the size of a stamp, takes it off its hooks, and holds it out by the corners, wide open, over a place where somebody is going to walk. She has the biggest eyes of any spider and does it in the pitch dark. The core is somebody. Go round inside the net while it is still open, come out between two of her feet, and do not touch the sides."
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Web", "membrane": "Veins", "cytoplasm": ("Cobweb", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living net-casting spider over a path at night",
     "today": "a creature that spins sits in what it has spun",

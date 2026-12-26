@@ -16,7 +16,7 @@ KEY = "pipatoad"
 SEED = 1069
 NAME = "I Thought I Felt Something"
 DESCRIPTION = "Some toads leave their eggs in a pond and go away. This one had hers pressed into her back, and the skin grew over them, and there they stayed for four months. This morning the first of them put its head out. The core is in the middle of her back, and there is somebody looking out all the way round it. Fly round and say hello."
-PARTS = {"nucleus": "Gyroid", "membrane": "Kelp", "cytoplasm": ("Leaf", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Clutch", "membrane": "Kelp", "cytoplasm": ("Hatchery", "layers"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living Surinam toad and the pond weed that she lies under",
     "today": "a young creature starts somewhere else, by itself",

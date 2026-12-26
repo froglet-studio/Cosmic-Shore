@@ -11,7 +11,7 @@ import numpy as np
 
 import world as W
 from . import mesh as M
-from . import places, working
+from . import places, wild, working
 from .membranes import thicket, tree
 
 
@@ -1098,7 +1098,7 @@ def rest(make):
 # Those with working parts. Each function returns the still body and its parts, [(the part it hangs from or None, the axis
 # through the centre, degrees a second, triangles)]: NucleusMotion turns them in the game. A part stays inside the ball.
 MOVING = {"Peel": peel, "Armillary": armillary, "Gears": gears, "PuzzleBall": puzzleball, "Turbine": turbine,
-          "Iris": iris, "Storm": storm, "Orrery": orrery, **working.WORKING, **places.WORKING_PLACES}
+          "Iris": iris, "Storm": storm, "Orrery": orrery, **working.WORKING, **places.WORKING_PLACES, **wild.WORKING_WILD}
 
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
           "Chromatin": chromatin, "DesertRose": desertrose, "Peel": lambda: rest(peel), "Meander": meander,
@@ -1109,4 +1109,4 @@ NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "W
           "Ladder": ladder, "Bronchi": bronchi, "Stairwell": stairwell, "Nest": nest, "Parasols": parasols,
           "Bismuth": bismuth, "Pumice": pumice, "Agate": agate, "Nautilus": nautilus, "Husk": husk, "Croziers": croziers, "Pollen": pollen,
           "Linked": linked, "Antlers": antlers, "Shields": shields,
-          **{name: functools.partial(rest, make) for name, make in (working.WORKING | places.WORKING_PLACES).items()}, **places.PLACES}
+          **{name: functools.partial(rest, make) for name, make in (working.WORKING | places.WORKING_PLACES | wild.WORKING_WILD).items()}, **places.PLACES, **wild.WILD}

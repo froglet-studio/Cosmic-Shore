@@ -16,7 +16,7 @@ KEY = "honeypot"
 SEED = 857
 NAME = "Do Not Make Her Laugh"
 DESCRIPTION = "A honeypot ant is hanging by her feet from the roof, and all of that is her. When there was plenty, the others filled her up, and when there is none they will come and ask for it back. The dark plates on the core used to meet. Fly round her, up between her feet, and off along the roof past her sisters, who are doing the same thing."
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Feast", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living honeypot ant and a good year",
     "today": "what is eaten is used up by whoever ate it",

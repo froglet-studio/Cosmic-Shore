@@ -141,7 +141,7 @@ SHOTS = {
     "hold": {"pos": (F * 480 - UP * 330 + S * 190).tolist(), "target": (-F * 200 - UP * 420).tolist(), "fov": 104},
     "deck": {"pos": (-F * 840 + UP * 560 + S * 150).tolist(), "target": (F * 400 + UP * 330).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Shaving", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Veins", "cytoplasm": ("Shaving", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.7},
     {"species": "FallFern", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},

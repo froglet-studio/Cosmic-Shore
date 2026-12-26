@@ -16,7 +16,7 @@ KEY = "barreleye"
 SEED = 1083
 NAME = "You Can See What It Is Thinking"
 DESCRIPTION = "The top of its head is glass. Its eyes are inside, two green barrels pointing straight up through its own forehead, so that it can lie in the dark and watch for something to eat going over. What look like two sad eyes at the front are its nostrils. The core is what is on its mind. Go in under the dome, round the barrels, and out along the back."
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jellies", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living barreleye, and the jelly that it steals its supper from",
     "today": "what is inside a creature cannot be seen from outside",
