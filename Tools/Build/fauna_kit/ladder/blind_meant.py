@@ -160,6 +160,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "physeter": ("a sperm whale", ["sperm whale", "cachalot"], ["whale"]),
  "nemichthys": ("a snipe eel", ["snipe eel"], ["eel", "needlefish", "gulper"]),
  "myrmecobius": ("a numbat", ["numbat", "banded anteater"], ["anteater", "thylacine", "mongoose", "squirrel"]),
+ "mammuthus": ("a woolly mammoth", ["mammoth"], ["elephant", "mastodon"]),
+ "glyptodon": ("a glyptodon", ["glyptodon", "doedicurus", "glyptodont"], ["armadillo", "ankylosaur", "turtle", "tortoise"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

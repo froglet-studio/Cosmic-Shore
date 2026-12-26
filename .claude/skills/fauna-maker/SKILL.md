@@ -644,6 +644,11 @@ named in at least one round):
     tip made the same body a thresher shark to both judges. Improving the parts it shares with the wrong animal
     (a finer nose, a neater eye) only swapped one wrong name for another. A narrow neck at the heart also says "bird": for a
     fish, let the first points of Side and Face leave the heart almost sideways so the two outlines join.
+  - **Soft leaves in pairs are flaps.** A leaf sheep, a slug under a fleece of leaves, was a sea scorpion, a Melibe and
+    twice a Kerygmachela to four judges, with ten separate leaves and with sixteen overlapping ones. Flat paired blades down
+    a long body are Cambrian swimming flaps to any reader. Dropped.
+  - **Curved horns ahead of a wide head are jaws.** A mammoth was an antlion or a stag beetle until the trunk came out thick
+    and filled between the tusks and past their tips; even then only one new judge of two named it.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)

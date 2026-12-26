@@ -2243,6 +2243,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 99. **Styracosaurus, Panorpa**: ride each in all four elements. Does the dinosaur's spiked frill hide the way ahead from the ride camera? Do its spears clear the front limbs? Do the scorpionfly's dark bands stay across the wing through a beat, and does the sting come out of the middle of the bulb?
 100. **Tyrannosaurus, Alopias, Argusianus**: ride each in all four elements. Does the Tyrannosaurus's toothed head block the ride camera? Do the thresher shark's tail blades arrive visibly after its body when it turns, and stay clear of the sting between them? Do the argus's two fans stay legible at a distance, with the eyes still seen as eyes?
 101. **Physeter, Nemichthys, Myrmecobius**: ride each in all four elements. Does the sperm whale's square head leave the way ahead visible from the ride camera? Does the wave run the whole length of the snipe eel, with its body prisms staying on it? Does the numbat's brush tail read as a brush, not a skeleton, at a distance?
+102. **Mammuthus, Glyptodon**: ride each in all four elements. Do the mammoth's tusks, which reach well ahead of the heart, block the ride camera? Does it read as a mammoth in motion, or as a beetle? Does the glyptodon's dome stay rigid while its club swings, and does the one hoop round it look like part of the dome?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
