@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came with Gears Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came with Gears
+  Description: It is three millimetres long and it jumps so fast that its brain cannot tell both legs to go at the same moment, so instead there is a gear on each one, and the teeth fit, and when one leg goes the other has to. Nobody knew that anything alive had gears until 2013. It throws them away when it grows up, and nobody knows why it does that either. Come in under the chin, go round the core, down between the two wheels where the teeth meet, and out past the sparks on its tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a524ad66450aa1df8d519ad8de2772a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f80cfbf8060987c5b3e6e14d4390e516, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 57829200
+    RestlessExitVolume: 57826000
+    FrenzyEnterVolume: 57883600
+    FrenzyExitVolume: 57874000

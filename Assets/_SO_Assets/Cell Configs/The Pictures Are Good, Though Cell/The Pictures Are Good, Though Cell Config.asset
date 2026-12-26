@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Pictures Are Good, Though Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Pictures Are Good, Though
+  Description: Nobody can read it. It is not a language that anybody has. It is not a code, or if it is then it is a very good one, because the people who broke all the codes in the war used to have a go at it in their lunch hour. It is written in a small round hand by somebody who was not in a hurry, and there is not one crossing out in two hundred and forty pages. An emperor bought it once for six hundred gold coins, and he did not know either. There are a hundred and twenty plants in it, all drawn with the roots on, and not one of them grows anywhere. Some of the roots have got faces. There is a part with stars in, and a part with a great many small ladies in green baths, and the baths are joined up with pipes, and everybody looks as though this is quite usual. Then there are some jars. There is a man every few months who says that he has done it. It is Turkish, he says, or it is a book about soap. Then somebody asks him to read the next bit. The core is on page thirty-three. It is a root, and it is having a nap. Underneath it says something, very neatly, that somebody thought you ought to know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e0636df3f19dc7947f4c635e738f1d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 233a0d4dbe700215abe940a80ad96a30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13500
+    RestlessExit: 13300
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 99895200
+    RestlessExitVolume: 99892000
+    FrenzyEnterVolume: 99960600
+    FrenzyExitVolume: 99951000

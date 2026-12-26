@@ -72,6 +72,16 @@ uniform float _CurrentStrength;
 uniform float _CurrentScale;
 uniform float _CurrentLines;
 uniform float _CurrentWidth;
+uniform float _RidgeStrength;
+uniform float _RidgeHeight;
+uniform float _RidgeRise;
+uniform float _RidgeScale;
+uniform float _RidgeMirror;
+uniform vec4 _HaloDirection;
+uniform float _HaloStrength;
+uniform float _HaloCount;
+uniform float _HaloSize;
+uniform float _HaloWidth;
 uniform float _DriftSpeed;
     float hash31(vec3 p)
     {
@@ -746,6 +756,72 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // FAR HILLS
+    // Four ranges of hills one behind another along a level horizon, each with light along its crest, and still water under
+    // them that holds them upside down when it is wanted. rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    float crestLine(vec3 p)
+    {
+        float a = 1.0 - abs(2.0 * valueNoise(p) - 1.0);
+        float b = 1.0 - abs(2.0 * valueNoise(p * 2.1 + 31.0) - 1.0);
+        float c = 1.0 - abs(2.0 * valueNoise(p * 4.7 + 57.0) - 1.0);
+        return a * 0.6 + b * 0.28 + c * 0.12;
+    }
+
+    vec4 computeRidges(vec3 dir)
+    {
+        if (_RidgeStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float up = dir.y - _RidgeHeight;
+        // No crest is higher than this, so most of the sky stops here
+        if (up > _RidgeRise * 1.7) return vec4(0.0, 0.0, 0.0, 1.0);
+        float water = up < 0.0 && _RidgeMirror > 0.001 ? 1.0 : 0.0;
+        if (water > 0.5) up = -up + (valueNoise(dir * vec3(9.0, 130.0, 9.0)) - 0.5) * 0.10 * _RidgeRise;
+        vec3 around = vec3(dir.x, 0.0, dir.z) / max(length(vec3(dir.x, 0.0, dir.z)), 1e-4) * _RidgeScale;
+        vec3 light = vec3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        // The nearest range first
+        for (float k = 0.0; k < 4.0; k += 1.0)
+        {
+            float away = k / 3.0;
+            float crest = _RidgeRise * (0.05 + 0.62 * away + (1.0 - 0.35 * away) * crestLine(around * (1.0 + 0.45 * k) + k * 17.0)) - _RidgeRise * 0.25 * (1.0 - away);
+            float below = crest - up;
+            float cover = smoothstep(-0.0012, 0.0012, below);
+            float rim = exp(-max(below, 0.0) / (0.05 * _RidgeRise));
+            vec3 body = _CellOverlayColor.rgb * (0.02 + 0.16 * away * away + rim * (0.16 + 0.34 * away)) * exp(-max(below, 0.0) * 5.0);
+            light += body * cover * show;
+            show *= 1.0 - cover;
+        }
+        if (water > 0.5)
+        {
+            // The water holds them fainter, and more so the nearer it is
+            float hold = _RidgeMirror * exp(-up * 2.5);
+            light *= hold;
+            show = mix(0.45, show, _RidgeMirror);
+        }
+        return vec4(light * _RidgeStrength, mix(1.0, show, sat(_RidgeStrength)));
+    }
+
+    // ================================================================
+    // RINGS OF LIGHT
+    // One ring round a place in the sky, as ice puts round a moon, or many inside one another, as on a pond.
+    // ================================================================
+
+    vec3 computeHalos(vec3 dir)
+    {
+        if (_HaloStrength < 0.001) return vec3(0.0, 0.0, 0.0);
+        float from = acos(max(-1.0, min(1.0, dot(dir, normalize(_HaloDirection.xyz)))));
+        if (from > _HaloSize + _HaloWidth * 30.0) return vec3(0.0, 0.0, 0.0);
+        float gap = _HaloSize / _HaloCount;
+        float ring = max(1.0, min(_HaloCount, floor(from / gap + 0.5)));
+        float away = abs(from - ring * gap);
+        float ink = 1.0 - smoothstep(_HaloWidth, _HaloWidth * 2.4, away) + 0.22 * exp(-away / (_HaloWidth * 6.0));
+        float outward = (ring - 1.0) / max(_HaloCount - 1.0, 1.0);
+        ink *= (0.45 + 0.75 * valueNoise(dir * 5.0 + ring * 7.0)) * (1.25 - 0.75 * outward);
+        return mix(_CoreHaloColor.rgb, _CellOverlayColor.rgb, sat(outward * 1.4 - 0.4)) * ink * _HaloStrength;
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -791,6 +867,11 @@ uniform float _DriftSpeed;
         // 12. Sister cells - they stand before the rest, so they shut some of it out
         vec4 sisters = computeSisters(dir);
         color = color * sisters.w + sisters.rgb;
+
+        // 13. Rings of light, and the far hills before everything - only in a cell's own sky
+        color += computeHalos(dir);
+        vec4 ridges = computeRidges(dir);
+        color = color * ridges.w + ridges.rgb;
 
         return vec4(color, 1.0);
     }

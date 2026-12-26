@@ -158,7 +158,7 @@ SHOTS = {
     "hollow": {"pos": [500, 14, 10], "target": [1000, 20, 0], "fov": 92},
     "bridge": {"pos": [250, 700, 90], "target": [660, 330, -20], "fov": 82},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Shafts"}
+PARTS = {"nucleus": "Marchers", "membrane": "Geckos", "cytoplasm": ("Leaf", "clumps"), "sky": "Shafts"}
 FLORA = [
     {"species": "GhostBells", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.2},
     {"species": "Fiddlehead", "element": "Time", "count": 24, "cap": 34, "sites": W.BED, "scale": 1.5},

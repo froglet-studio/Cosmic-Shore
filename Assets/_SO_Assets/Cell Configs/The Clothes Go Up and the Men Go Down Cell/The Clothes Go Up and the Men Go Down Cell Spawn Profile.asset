@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Clothes Go Up and the Men Go Down Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: bf83a826031660293ce61c4433366047, type: 2}
+  - {fileID: 11400000, guid: ac3bd929e13ecc9244ccba7bfa842b9f, type: 2}
+  - {fileID: 11400000, guid: 16bc824dd58cf82566757c2bb4212125, type: 2}
+  - {fileID: 11400000, guid: ff4c07da85f909346afc8e7499d54c48, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b13131f5dc3aaf9b37dc8cd053583014, type: 2}
+  - {fileID: 11400000, guid: c98cd4ed649fed8a5077d39a5bd8865a, type: 2}
+  - {fileID: 11400000, guid: 35efb051ed469997c34c5120df4973c5, type: 2}
+  - {fileID: 11400000, guid: eccd0f5a386669e89d1258b315527b8f, type: 2}

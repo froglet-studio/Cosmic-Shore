@@ -16,7 +16,7 @@ KEY = "herculesbeetle"
 SEED = 1161
 NAME = "He Is Only Moving It"
 DESCRIPTION = "One horn comes over the top and the other comes up from below, and what they are for is picking somebody up and putting him down off the branch. It is all quite polite. This time there was nobody else on the branch, and there was the core, so he has picked that up. He has not thought about where to put it. Come in between the horns, over his shoulders, and down along his back."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Marchers", "membrane": "Beetles", "cytoplasm": ("Spore", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living Hercules beetle on a rotten bough",
     "today": "horns are for fighting with",

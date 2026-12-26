@@ -15,7 +15,7 @@ KEY = "orangutan"
 SEED = 337
 NAME = "Held"
 DESCRIPTION = "An orangutan sits in its nest with the core in its arms. Fly between its face and the core, down through the long hair that hangs from its arms, and out over its knees."
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Grove", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living orangutan, and the bed it makes again every evening",
     "today": "the core belongs to nobody and nobody looks after it",

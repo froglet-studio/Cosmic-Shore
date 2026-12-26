@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Fits Four if Nobody Breathes In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Fits Four if Nobody Breathes In
+  Description: It will blow over. Dad says that it will blow over, and he has said it since eleven. There are six of them in here and a dog, and the dog has been in the sea. It is a very nice hut. It has got a stripe. Grandma has got the chair, and she has got her hat on, and she is having a lovely time. There is sand in the sandwiches, and there is sand in the butter, and there is some in the tea, but not much. Somebody has got their elbow in somebody. All of the costumes are on the string, and they are dripping down the back of Uncle Peter. You cannot open the door because of the wind, and you cannot shut the window because of the gull. The core is the beach ball. He blew it up indoors. They did tell him. He said that he would only do a bit, and then he went very red, and he would not stop, and now it is the biggest one on the whole of the front, and it is in the hut. It is not going out by the door. Nobody can find the little plug. They have all been told not to touch anything with a pin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5af2b957d97ce3cd2abaabcc26fc1a7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 454a20e1f256501081943dc5c2565fdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 139873200
+    RestlessExitVolume: 139870000
+    FrenzyEnterVolume: 139931600
+    FrenzyExitVolume: 139922000

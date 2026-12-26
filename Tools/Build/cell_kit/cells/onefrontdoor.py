@@ -258,7 +258,7 @@ SHOTS = {
     "over": look(HOMES[2][0] * 830 - W.tangent_pair(HOMES[2][0])[1] * 300, HOMES[2][0] * 540, 100, HOMES[2][0]),
     "far": look(eye(3.5, 980, -430), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Village", "membrane": "Canopy", "cytoplasm": ("Leaf", "layers"), "sky": "Hearth"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

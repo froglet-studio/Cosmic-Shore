@@ -167,7 +167,7 @@ SHOTS = {
     "rock": {"pos": [150, 520, 330], "target": [330, 330, -140], "fov": 84},
     "reef": {"pos": [120, 330, 720], "target": [430, 250, 330], "fov": 80},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Beads", "cytoplasm": ("Reef", "clumps"), "sky": "Well"}
+PARTS = {"nucleus": "Coral", "membrane": "Beads", "cytoplasm": ("Reef", "clumps"), "sky": "Well"}
 FLORA = [
     {"species": "Anemone", "element": "Space", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.0, "pace": 0.5},
     {"species": "Anemone", "element": "Charge", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 3.6},

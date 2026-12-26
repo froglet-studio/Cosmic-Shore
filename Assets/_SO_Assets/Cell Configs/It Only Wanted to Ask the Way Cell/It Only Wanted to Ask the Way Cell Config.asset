@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wanted to Ask the Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wanted to Ask the Way
+  Description: There is a barrel at the top of the mast, and there is a boy in it. When the ship leans over to the left he is out over the sea, and he can look straight down, and when it leans over to the right he is out over the sea on the other side. In between there is a moment when he goes past the ship. He has been told that he is to shout if he sees anything. The waves are as high as a church, and they come from behind, and each one of them has a look at you first. The sails have gone. The cook has gone to bed in the oven. It rains upwards. And the lightning goes, and for one second it is all as clear as a kitchen, and there is an eye. It is as big as the barrel. It is quite close. The core is what the eye belongs to. She is about four hundred years old and she hardly ever comes up, because people make such a fuss. She has gone wrong somewhere. She thinks that it was at Iceland. She has cleared her throat. She does not want to be a trouble to anybody, but if he could just point.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a94dc8a9f141934fadf5f297307c5361, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 399db81a70a8aeda41d6dcef77b4022a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 76754200
+    RestlessExitVolume: 76751000
+    FrenzyEnterVolume: 76813600
+    FrenzyExitVolume: 76804000

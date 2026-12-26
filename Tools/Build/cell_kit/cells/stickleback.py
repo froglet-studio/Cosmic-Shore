@@ -16,7 +16,7 @@ KEY = "stickleback"
 SEED = 1138
 NAME = "He Built It Himself"
 DESCRIPTION = "He carried every piece in his mouth, and stuck it down with a glue he makes for the purpose, and then swam through the middle to make the hole. After that he put on his red front and danced a zigzag at anybody who went past. This one has stopped. She is looking at the workmanship. The core is where the eggs would go. Fly in at the front door and out at the back, and say something nice."
-PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Burr", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Kelp", "cytoplasm": ("Burr", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living stickleback at the bottom of a pond",
     "today": "a creature is found where it was put, and makes nothing",

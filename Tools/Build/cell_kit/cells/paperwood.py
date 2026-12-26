@@ -171,7 +171,7 @@ SHOTS = {
     "above": {"pos": P(120, 850, 660).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(300, -330, 980).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Stitches", "cytoplasm": ("Ash", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Stitches", "cytoplasm": ("Ash", "layers"), "sky": "Rime"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

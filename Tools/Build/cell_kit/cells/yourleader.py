@@ -201,7 +201,7 @@ SHOTS = {
     "desk": eye(X * 760 - Z * 140 + UP * 40, X * 100 - Z * 900 - UP * 100, UP, 112),
     "hatch": eye(-X * 500 - Z * 560 + UP * 60, -UP * 900, UP, 110),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Honeycomb", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Honeycomb", "cytoplasm": ("Splinter", "streams"), "sky": "Parting"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

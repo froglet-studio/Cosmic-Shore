@@ -141,7 +141,7 @@ SHOTS = {
     "out": eye(tilt([1020, 260, 60]), tilt([620, 0, 640]), 98),
     "above": eye([120, 1110, -260], [0, 0, 20], 104),
 }
-PARTS = {"nucleus": "Turbine", "membrane": "Circuit", "cytoplasm": ("Ring", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Turbine", "membrane": "Compasses", "cytoplasm": ("Ring", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Mistletoe", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

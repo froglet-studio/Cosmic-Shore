@@ -129,7 +129,7 @@ SHOTS = {
     "stairs": eye([-260, 600, 300], [420, 560, -160], 92),
     "door": eye([300, 660, 60], [700, 420, -20], 92),
 }
-PARTS = {"nucleus": "Meander", "cytoplasm": ("Grain", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Meander", "cytoplasm": ("Grain", "funnel"), "sky": "Spiral"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.0},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},

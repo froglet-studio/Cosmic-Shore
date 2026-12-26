@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Spilt Any Coffee Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Spilt Any Coffee
+  Description: The telephone company wanted a bigger building, and the old one was in the way. It was eight floors high. They were going to knock it down, but six hundred people were working in it, and if they stopped then nobody in the whole state could ring anybody up. So somebody said, why don't we just move it over a bit. They put it up on rollers. They had eighteen men with jacks, and a man blew a whistle, and every time that he blew it they all did six pumps, and the whole thing went three eighths of an inch. It went fifty feet to the south. Then it went round the corner, to face the other way. It took a month. Nobody had to stop. The gas was still on, and the water was still on, on long bendy pipes, and the lift was going. The front door had a little bridge that slid along. You went in to work by one street and you came home by another one. The ladies on the switchboards said that they had not noticed. One of them had been wondering why the sun was on the other side. The core is a cup of coffee. It is right in the middle, it has been there since the second of October, and it is the only thing in the building that anybody was worried about. Look at it. It is dead flat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ee8105775bdb8883b0de9c676c1de3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e06f1a8ac0890bd47f113c9bf1809ccf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 223938200
+    RestlessExitVolume: 223935000
+    FrenzyEnterVolume: 224002600
+    FrenzyExitVolume: 223993000

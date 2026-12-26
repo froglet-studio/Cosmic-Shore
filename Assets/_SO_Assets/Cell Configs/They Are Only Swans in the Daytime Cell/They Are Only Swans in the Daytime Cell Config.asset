@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Swans in the Daytime Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Swans in the Daytime
+  Description: In the summer they are swans. There are nine of them, and they have got pedals, and a number on the side, and they go round the island for twenty minutes with somebody's aunt in. Then it is October, and a man comes with a rope. He takes them in one at a time, backwards, and he puts a sheet on each one, and he turns off the light. Nobody comes until Easter. Number seven leaks. Number four was in a film. They stand there nose to tail in the dark, all looking the same way, and there is ice on the slipway, and now and then one of the oars slides down the wall by itself and makes everybody jump. The core is a real one. It got in through the hole on Tuesday, when the lake went hard, and it has sat down in the middle, because that is where there was room. It has said good evening to all of them. It has asked about the fishing. None of them has said a word. It thinks that they are very well brought up, but it does wish that somebody would blink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 45eeaf553b146373d5103ffb5900b27f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f0173828736e2eaaffcafd5132e6413, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 14700
+    FrenzyExit: 14100
+    RestlessEnterVolume: 95265200
+    RestlessExitVolume: 95262000
+    FrenzyEnterVolume: 95324600
+    FrenzyExitVolume: 95315000

@@ -16,7 +16,7 @@ KEY = "sanddollar"
 SEED = 1089
 NAME = "Nobody Has Ever Spent It"
 DESCRIPTION = "It is as round as a coin and has a flower on it, and it was alive the whole time. The five petals are where it breathes. The five holes near the edge let the water through, so that a big wave does not turn it over. It wears a coat of very short fur, which is spines. The core is in the middle of the flower. Fly round a petal, then out through a hole and back in by the next one."
-PARTS = {"nucleus": "Bud", "membrane": "Mudflat", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scallops", "membrane": "Mudflat", "cytoplasm": ("Seabed", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "living sand dollars, standing on edge in the current",
     "today": "a plant and a creature are told apart by looking",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Always Another Lettuce Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Always Another Lettuce
+  Description: His family had a bank. They had one in every big town that there was, and he was put in it when he was twenty-one, and he was hopeless at it, because he was so shy that he could not speak, and then he would shout. When he was seven he had come in from a walk and told his mother and father that he was going to make a museum. So he had made one. It had two million butterflies in it. It had three hundred thousand birds, and one hundred and forty-four giant tortoises, and a good many of them were alive, and in the garden. He wanted to know how fast one could go. So he put on his top hat, and got on, and he had a stick with a lettuce tied to the end, and he held it out in front. It worked. It worked all afternoon. It is about as quick as somebody looking for their glasses. People said that you could not train a zebra, so he got four, and drove them to the palace, right in at the gates, and he was very worried the whole time that one of them would bite the princess. He counted everything. He had the fleas dressed up by some ladies in Mexico, you need a magnifying glass, one of them has got a hat. The core is the tortoise. It has worked out about the stick. It does not mind. It has got a hundred and ten years, and it likes him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f231cff4339f8bd20d65579513d045c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b4fe67dc196098d24292adc78dbbb18, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 121096200
+    RestlessExitVolume: 121093000
+    FrenzyEnterVolume: 121160600
+    FrenzyExitVolume: 121151000

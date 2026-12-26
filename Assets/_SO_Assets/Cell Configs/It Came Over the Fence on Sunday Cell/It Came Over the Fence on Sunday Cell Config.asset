@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Over the Fence on Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Over the Fence on Sunday
+  Description: The church comes up to your knee. There are ninety-one people who live here, and each of them was painted by Mr Pym with a brush that had three hairs. They have a pub and a railway and a cricket match that has been going on since 1958. On Sunday, at about teatime, it went dark, and then there was a very large noise, and then there was this. It is round. It is stripy. It is bigger than the church. Nobody was hurt, but the vicar has had to lie down. They held a meeting. Some of them say it is a planet, and it has come to be near them. Some of them say that it is an egg. They have put a ladder up it and planted a flag, and the band played. The man from the pub has painted a sign, and it is a penny to go round. There is a hole in the fence, and an eye at it. She only wants her ball back. She has been told not to climb over, and she is doing her best to think what to do about it. The core is the ball. It has never been so important.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f517ea9da9a4b64be55fdd01ba3f6111, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d9917d9e0d44e749722f84a75982c69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75da8cb763c4022e43c17f91664eb26d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 113031200
+    RestlessExitVolume: 113028000
+    FrenzyEnterVolume: 113096600
+    FrenzyExitVolume: 113087000
