@@ -2001,6 +2001,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 63060517b7d07a32aaa6114c1428149c, type: 2}
     - {fileID: 11400000, guid: 2f084198e802092e1da8b8c918a8a17e, type: 2}
     - {fileID: 11400000, guid: dbb633149b31230e9d508f23edf25964, type: 2}
+  - Name: Puffer
+    ElementConfigs:
+    - {fileID: 11400000, guid: 97e756f6f120c907dc7e7468aebc6d56, type: 2}
+    - {fileID: 11400000, guid: 80baa840bb3528cd910677aab76d0041, type: 2}
+    - {fileID: 11400000, guid: 99f965a9cf31aa3c9c2c220ec890e63c, type: 2}
+    - {fileID: 11400000, guid: 873451965522c59c2fb4ba75ea0eac10, type: 2}
+  - Name: Dunkleosteus
+    ElementConfigs:
+    - {fileID: 11400000, guid: ea710f54845466ed05dc8fabd50eb57b, type: 2}
+    - {fileID: 11400000, guid: 7fa98f3faefd5f4836980145e696e6e5, type: 2}
+    - {fileID: 11400000, guid: a434f72f25d1e2c50a2f42d696aefe6f, type: 2}
+    - {fileID: 11400000, guid: 046a887e9e4be62d4396320260c00ece, type: 2}
+  - Name: Oarfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 54102f18bf747f14824aad28ce575b3d, type: 2}
+    - {fileID: 11400000, guid: c185eec681d5f5299f942f9a5ed1afce, type: 2}
+    - {fileID: 11400000, guid: 22c1802c8d5759dc02fa14ed660445c5, type: 2}
+    - {fileID: 11400000, guid: 049676facdde3b3981a7c5a50106d0c1, type: 2}
+  - Name: Chlamyphorus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1d6018b64efb58549f60080c06125791, type: 2}
+    - {fileID: 11400000, guid: 4ce45905207bfe61a8f366193a8753c3, type: 2}
+    - {fileID: 11400000, guid: 2abd8bbe3facceadda2ba7374e86d21c, type: 2}
+    - {fileID: 11400000, guid: 58cfe2c2fb403f9514b29ae4911af5d4, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3757,6 +3781,14 @@ MonoBehaviour:
     Description: "A leaf-tailed gecko, frayed at every edge. You have been looking at it for some time."
   - Species: Fregata
     Description: "A frigatebird: wire wings, a pair of scissors and a balloon at its throat. It waits for you to fish."
+  - Species: Puffer
+    Description: "A fish blown up into a ball, spines out all over, rowing with two tiny fins"
+  - Species: Dunkleosteus
+    Description: "A helmet of bone plates with two shearing blades for a mouth, and a fish trailing behind it"
+  - Species: Oarfish
+    Description: "A ribbon of a fish longer than a bus, with a swept crest and two long oars"
+  - Species: Chlamyphorus
+    Description: "The pink fairy armadillo: a cape of narrow bands and a pair of enormous digging hands"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
