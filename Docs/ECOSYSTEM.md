@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind** (2026-12-25), three cells:
+
+- **The Client Is Not in a Hurry**: A cathedral of nine tall towers like dripped sand, some finished and some only up to the knees, with cranes growing out of them and scaffolding on nearly everything. Inside, every pillar is a tree that branches and branches again to hold up the roof.
+- **They Are Going to Meet in the Middle**: Two tunnels dug from opposite sides, each a long sleeve of wall in rings with a train of carts in it, and at the front of each a machine with a wheel of teeth. There is one thin wall of chalk left, with an ear against it on both sides.
+- **Two Leaves and One That Has Not Made Up Its Mind**: Thirteen hills of tea, with every hedge clipped into a row that keeps to one height all the way round, so that the whole world looks like a thumb print. There are pickers with baskets and a drying shed on some of the tops.
+
 **You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet** (2026-12-25), three cells:
 
 - **You Cannot See What Is Holding It Up**: A road all the way round the world above a sea of cloud, hung from seven tall masts on fans of cable. Both sides of every fan match, because each one has to pull as hard as the other.

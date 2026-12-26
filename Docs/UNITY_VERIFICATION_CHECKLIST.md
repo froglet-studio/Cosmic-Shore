@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Client Is Not in a Hurry**: Go in among the stone trees and round the core, look straight up, then climb the outside of a tower to the crane.
+2. **They Are Going to Meet in the Middle**: Fly down one tunnel over the carts to the back of the machine, come out beside it, slip past the chalk, and go home through the other one.
+3. **Two Leaves and One That Has Not Made Up Its Mind**: Follow one row round its hill and see which hill it takes you to next, then go up over a shed through the smoke.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet". Never run in Unity. Toy Box, Cell Selector.
