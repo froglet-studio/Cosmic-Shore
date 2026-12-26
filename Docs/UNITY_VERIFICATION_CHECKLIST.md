@@ -2223,6 +2223,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 79. **Aurelia, SandDollar, Phyllosoma**: ride each in all four elements. Do the moon jelly's four rings show from in front, and does its skirt stay joined to the rim as the hem pulls in? Does the sand dollar still read against a busy cell, being open between its petals and its rim? Do the lobster larva's lamps stay on their poles while its ten legs row?
 80. **Tipula, Vinegaroon, Uroplatus, Fregata** (the first bodies with hoops right round them and a line down the back): ride each in all four elements. Do they look solid from in front and from the edge, where earlier creatures vanish? Do the crane fly's legs trail without crossing its wings? Do the frigatebird's scissors open and close cleanly?
 81. **Seventeen bodies given thickness** (the creatures of points 74 to 77 and Arthropleura's vaulted back): turn each one edge-on. Is there a body to see, and do the hoops stay on it as it bends? AngelShark, EagleRay and Bipalium bend the most.
+82. **Sixty-one older bodies given thickness**: sow a few in the Fauna Possession Lab and turn each edge-on (Manatee, Orca, Whaleshark, Ostrich, Siphon, Matamata, Lion). Is there a body to see, and does it stay on as the creature bends and attacks? In a swarm (Mote, Midge), is the frame time what it was? OrchidMantis now strikes with its arms, not its ribs.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
