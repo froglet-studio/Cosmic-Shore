@@ -16,7 +16,7 @@ KEY = "albatross"
 SEED = 1120
 NAME = "It Has Not Been Down Since Tuesday"
 DESCRIPTION = "It does not flap. It leans on the wind until it is low, turns, and leans on it the other way until it is high, and that is five hundred miles. It has been right round the bottom of the world and it is only bringing home a squid. The core is what is under its wings. Fly along the feathers from the shoulder to the tip, jump the gap, and say hello to the chick, which has not moved since March."
-PARTS = {"nucleus": "Clutch", "membrane": "Cilia", "cytoplasm": ("Quayside", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Clutch", "membrane": "Whales", "cytoplasm": ("Quayside", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living albatross a long way out over a cold sea",
     "today": "a creature that flies has to beat its wings to stay up",

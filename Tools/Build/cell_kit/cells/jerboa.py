@@ -16,7 +16,7 @@ KEY = "jerboa"
 SEED = 1100
 NAME = "It Is Mostly Leg"
 DESCRIPTION = "It is a ball of fluff with somebody else's legs on. They are four times too long. It has ears as big as its body and a tail as long as two of it, with a black and white flag on the end to steer by. It never walks. It has just heard something, so it is on its way somewhere else. The core is the ball. Fly down the tail to the flag, then up between the ears."
-PARTS = {"nucleus": "Tuft", "membrane": "Cilia", "cytoplasm": ("Tracks", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Tuft", "membrane": "Wheat", "cytoplasm": ("Tracks", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "living jerboas on the sand at night",
     "today": "a creature goes from one place to the next by the way between",

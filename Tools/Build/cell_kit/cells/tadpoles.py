@@ -16,7 +16,7 @@ KEY = "tadpoles"
 SEED = 1130
 NAME = "It Has Got Legs Now"
 DESCRIPTION = "First it is a full stop in some jelly. Then it is a comma. It has a tail and no legs, then a tail and two legs, then a tail and four, which is embarrassing, and then one day the tail is not there and it is sitting on a leaf wondering why it is wet. The core is the pond. Start at the jelly and go round with it, and see where you would have put the legs."
-PARTS = {"nucleus": "Clutch", "membrane": "Roots", "cytoplasm": ("Reedbed", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Clutch", "membrane": "Germs", "cytoplasm": ("Reedbed", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "living frogspawn in a ditch, and its future",
     "today": "a creature is born the shape it stays",

@@ -16,7 +16,7 @@ KEY = "jumpingspider"
 SEED = 941
 NAME = "It Saw You First"
 DESCRIPTION = "A jumping spider has eight eyes, and the two in front are bigger than anything that size has a right to. It has got hold of the core and then it noticed you. Fly straight up to its face and look back, go in under its chin and round the core between its front legs, and follow the thread it has tied on behind in case it falls."
-PARTS = {"nucleus": "Web", "membrane": "Roots", "cytoplasm": ("Cobweb", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living jumping spider and one thread",
     "today": "a creature turns towards what it wants to eat and nothing else",

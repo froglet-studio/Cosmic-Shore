@@ -16,7 +16,7 @@ KEY = "sidewinder"
 SEED = 1144
 NAME = "That Is Not the Way It Is Going"
 DESCRIPTION = "The sand is too hot to lie on, so it does not. It puts down two small pieces of itself and throws the rest over them, and then picks up the first two. It goes along like that, sideways, quite fast, looking at something else. It leaves a row of marks, all the same, none of them joined, and people have stood over those for some time. The core was in the way. Fly under the loops, along the marks to see where it has been, and look it in the horns."
-PARTS = {"nucleus": "Cactus", "membrane": "Roots", "cytoplasm": ("Grain", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cactus", "membrane": "Geckos", "cytoplasm": ("Grain", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living sidewinder on a dune",
     "today": "a creature goes the way it is pointing",

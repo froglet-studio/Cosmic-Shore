@@ -15,7 +15,7 @@ KEY = "electriceel"
 SEED = 587
 NAME = "It Is Not Even Angry"
 DESCRIPTION = "An electric eel lies in a ring round the core with the current on. Its head is one end of the battery and its tail is the other, and each line runs from one to the other the way the field really does. Follow one all the way over. This is only how it looks for things. It is not even angry."
-PARTS = {"nucleus": "Koi", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Koi", "membrane": "Whales", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living electric eel, having a look round",
     "today": "a creature sees with its eyes, so darkness hides you from it",

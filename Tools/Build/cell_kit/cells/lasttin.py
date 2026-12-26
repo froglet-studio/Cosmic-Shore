@@ -229,7 +229,7 @@ SHOTS = {
     "painter": look(by(0, 0.95, 640, 130), by(0, 0.5, 540, 20), 92, spot(0)[0]),
     "above": look(Y * 1100, X * 0, 96, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Cutlery", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Calla", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},

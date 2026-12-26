@@ -16,7 +16,7 @@ KEY = "bolasspider"
 SEED = 1085
 NAME = "One Thread Is Plenty"
 DESCRIPTION = "Other spiders are up half the night making a web. She makes one thread, puts a ball of glue on the end of it, hangs from a twig and waits. She smells exactly like a lady moth. When a gentleman moth comes to see about that, she swings. The core is the ball. Fly down the thread, once round, and mind the arc of it. Here he comes now."
-PARTS = {"nucleus": "Web", "membrane": "Cilia", "cytoplasm": ("Cobweb", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living bolas spider, and moths that ought to have known",
     "today": "a creature catches what it touches",

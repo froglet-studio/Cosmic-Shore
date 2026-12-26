@@ -16,7 +16,7 @@ KEY = "gibbon"
 SEED = 733
 NAME = "It Lets Go on Purpose"
 DESCRIPTION = "A gibbon is on its way through the treetops with the core in its feet, hanging from a branch by four fingers. Its arms are longer than the rest of it. Fly up the arm from shoulder to hand, over the branch and along the other arm to where the next branch had better be. Then do what it does."
-PARTS = {"nucleus": "Grove", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Grove", "membrane": "Geckos", "cytoplasm": ("Leaf", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living gibbon and a gap in the trees",
     "today": "a creature that moves pushes",

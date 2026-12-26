@@ -182,7 +182,7 @@ SHOTS = {
     "above": {"pos": P(420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-300, -280, 1025).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Pomegranate", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Pomegranate", "membrane": "Slices", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Clover", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "CottonGrass", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

@@ -206,7 +206,7 @@ SHOTS = {
     "arm": eye(_P + (_Q - _P) * 0.10, _Q, 96, W.unit(_P)),
     "under": eye(W.unit(_D + _G * 0.42) * 900, W.unit(_D - _G * 0.35) * 780, 92, _D),
 }
-PARTS = {"nucleus": "Flutter", "membrane": "Foam", "cytoplasm": ("Tadpole", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Flutter", "membrane": "Germs", "cytoplasm": ("Tadpole", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "LeafSpray", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.45},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},

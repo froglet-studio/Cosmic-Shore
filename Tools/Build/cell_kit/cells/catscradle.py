@@ -15,7 +15,7 @@ KEY = "catscradle"
 SEED = 283
 NAME = "Cat's Cradle"
 DESCRIPTION = "Two hands hold one loop of string, with the core caught in the middle of the figure. Ride a string from finger to finger, slip through a diamond before it closes, and go round a thumb."
-PARTS = {"nucleus": "Linked", "membrane": "Roots", "cytoplasm": ("Petal", "layers"), "sky": "Twilight"}
+PARTS = {"nucleus": "Linked", "membrane": "Hands", "cytoplasm": ("Petal", "layers"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "two hands, and nobody can say whose",
     "today": "a line in a cell is a wall, and stays where it was drawn",

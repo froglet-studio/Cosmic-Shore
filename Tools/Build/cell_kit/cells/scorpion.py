@@ -16,7 +16,7 @@ KEY = "scorpion"
 SEED = 821
 NAME = "Mind the Children"
 DESCRIPTION = "A scorpion has put her tail up over the core and opened her claws round it. She has nineteen reasons, and they are all asleep on her back. Fly in between the claws, up under the arch of the tail to the sting, and then very quietly along her back past the children. One of them has fallen off."
-PARTS = {"nucleus": "Web", "membrane": "Roots", "cytoplasm": ("Cobweb", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living scorpion and the first warm night of the year",
     "today": "a creature defends itself, and is on its own from the moment that it is born",

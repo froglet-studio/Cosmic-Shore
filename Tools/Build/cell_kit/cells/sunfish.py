@@ -16,7 +16,7 @@ KEY = "sunfish"
 SEED = 1078
 NAME = "That Is All There Is of It"
 DESCRIPTION = "It looks like the front half of something. There is a face, and a fin up, and a fin down, and then a frill, where whoever was making it was called away. It is two tons of fish and has nearly no tail. It lies on its side at the top of the sea to get warm, and small fish come and clean it. Fly out along the tall fin, down past the face, and look into the mouth it can never quite shut."
-PARTS = {"nucleus": "Jellies", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Jellies", "membrane": "Whales", "cytoplasm": ("Drop", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living sunfish, and the jellies that it is made out of",
     "today": "a creature has a front and a back",

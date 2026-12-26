@@ -16,7 +16,7 @@ KEY = "stickinsect"
 SEED = 1056
 NAME = "Just a Twig, Thank You"
 DESCRIPTION = "There are four twigs here and one of them has a face. It stands right over the core on six thin legs, and when the wind blows it sways a little, because that is what a twig would do. The leaf in front of it has a neat round bite out of it. Fly along its back, down a leg, and out past the leaf."
-PARTS = {"nucleus": "Grove", "membrane": "Roots", "cytoplasm": ("Leaf", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Grove", "membrane": "Beetles", "cytoplasm": ("Leaf", "layers"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living stick insect and the bramble that it eats at night",
     "today": "whatever is alive looks alive",

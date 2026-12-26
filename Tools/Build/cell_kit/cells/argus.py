@@ -16,7 +16,7 @@ KEY = "argus"
 SEED = 1080
 NAME = "Well, What Do You Think"
 DESCRIPTION = "He is a brown pheasant until he opens his wings, and then he is a funnel, as wide as he is long, lined with rows of golden balls that look solid and are painted on. She is standing in front of it. She has seen three of these today. His head is at the back, and he is looking round the edge to find out what she thinks. Fly down the funnel to the core."
-PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Feather", "clumps"), "sky": "Spiral"}
+PARTS = {"nucleus": "Plumes", "membrane": "Watchers", "cytoplasm": ("Feather", "clumps"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living argus and the patch of forest floor that he sweeps every morning",
     "today": "what is shown on a surface is flat",

@@ -101,6 +101,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] And for the ten of `parts/household.py`: in Flutter every butterfly flies head first and in Marchers every ant walks head first; the minute hands of Clocks go clockwise seen from outside; the balls of Atom keep to their hoops; Firs, Grove, Posy, Band, Toolbox and Reels stand still.
 - [ ] The fourteen new pairs of shards (Cobweb, Hatchery, Feeding, Quayside, Toadwood, Lawn, Reedbed, Solution, Downpour, Mailroom, Fairground, Teatime, Tracks, Seabed): the rarer kind is known at a glance beside a vessel.
 - [ ] The eleven walls of `parts/moving_walls.py` (Pendulums, Weathercocks, Sunflowers, Watchers, Compasses, Brollies, Carillon, Mobiles, Dominoes, Kites, Cranes): each piece moves smoothly for half a minute, with no jump when its 12 second loop starts again.
+- [ ] The fourteen walls of `parts/crowds.py`: Slices, Autumn, Whales, Puzzle (loose pieces only), Planets, Germs and Wheat move smoothly with no jump every 12 seconds; Herds, Hands, Starfish, Fishbones, Beetles, Cutlery and Geckos stand still and stand the right way up.
 
 ### 🔴 Ten more nuclei, ten more motes and twelve more walls, on 413 cells (`claude/cell-parts-13`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
 

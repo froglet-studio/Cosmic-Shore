@@ -16,7 +16,7 @@ KEY = "skimmer"
 SEED = 1186
 NAME = "It Is Only Opening a Letter"
 DESCRIPTION = "It goes out in the evening when the water is flat. It puts the bottom half of its bill in, right up to the hilt, and flies along with its mouth open and slits the sea from one end to the other like an envelope. If there is anything in it, the bill shuts. Then it turns round and goes back along the same cut, in case there was a second page. Come down the wing, along the bill to the point, and follow the cut past the core."
-PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Quayside", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Plumes", "membrane": "Fishbones", "cytoplasm": ("Quayside", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living skimmer over a lagoon in the evening",
     "today": "a bird looks for a fish and then goes and gets it",

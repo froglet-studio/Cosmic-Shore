@@ -16,7 +16,7 @@ KEY = "yeticrab"
 SEED = 1111
 NAME = "It Grows Its Own on Its Arms"
 DESCRIPTION = "There is no light down here and nothing to eat, so it grows its own. The fur on its arms is a garden. It holds them over the hot water and waves them slowly from side to side, so that everything on them gets some, and later on it combs them, and that is dinner. The core is the hot water. Fly up between the arms, and go through the fur if you like, as it is only a garden."
-PARTS = {"nucleus": "Coral", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living yeti crab and the vent it cannot go far from",
     "today": "a plant grows on the ground and a creature walks about",

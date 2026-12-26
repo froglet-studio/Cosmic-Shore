@@ -16,7 +16,7 @@ KEY = "stoat"
 SEED = 1057
 NAME = "Nobody Look at the Stoat"
 DESCRIPTION = "The stoat has gone mad. It leaps, it turns over in the air, it chases the end of its tail, and three rabbits have stopped eating to watch. That is the whole idea. It is a little nearer than it was. Follow the white stripe as it winds round the long body over the core, from the dark end of the tail to the nose."
-PARTS = {"nucleus": "Tuft", "membrane": "Cilia", "cytoplasm": ("Lawn", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Tuft", "membrane": "Autumn", "cytoplasm": ("Lawn", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living stoat and the rabbits that have forgotten what stoats are for",
     "today": "a hunter hides, and then it is too late",

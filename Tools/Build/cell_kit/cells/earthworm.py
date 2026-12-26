@@ -16,7 +16,7 @@ KEY = "earthworm"
 SEED = 1170
 NAME = "Somebody Has Hold of the Other End"
 DESCRIPTION = "It came up because it was raining, and it only came up half way, in case. Now there is a robin on one end and the rest of it is still at home. It has four pairs of very small bristles on every ring, and it has dug in all of them that are indoors. The robin has its feet against the ground and its eyes shut. This is generally a draw. Start at the bird, go down the worm and once round the core, and finish up in the hole."
-PARTS = {"nucleus": "Tuft", "membrane": "Roots", "cytoplasm": ("Lawn", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Tuft", "membrane": "Wheat", "cytoplasm": ("Lawn", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living robin and a living earthworm on a wet lawn",
     "today": "one creature catches another, and that is that",

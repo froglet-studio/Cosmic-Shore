@@ -14,7 +14,7 @@ KEY = "waterbear"
 SEED = 1773
 NAME = "Water Bear"
 DESCRIPTION = "A water bear the size of a mountain range is strolling round the core. Fly in at its round mouth, past the two needles, down the whole length of it beside the gut, and out through a fold. Its old skin stands behind it, full of eggs."
-PARTS = {"nucleus": "Moon", "membrane": "Foam", "cytoplasm": ("Pond", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Moon", "membrane": "Germs", "cytoplasm": ("Pond", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the water bear itself, alive and in no hurry",
     "today": "the world lays it whole, in the middle of a step; the moss it walks on grows and is grazed",

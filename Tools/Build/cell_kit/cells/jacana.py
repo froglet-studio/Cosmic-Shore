@@ -16,7 +16,7 @@ KEY = "jacana"
 SEED = 853
 NAME = "That Makes Ten Legs"
 DESCRIPTION = "A jacana walks on lily pads, with toes so long that nothing sinks. Something has frightened him, and he has picked up all of his children and put them under his wings, and stood over the core as well to be safe. Only their legs are showing. Fly under him, between his legs, round the core and out past the little feet."
-PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Reedbed", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Plumes", "membrane": "Lilypads", "cytoplasm": ("Reedbed", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living jacana, who is their father, and a pond",
     "today": "young creatures are left where they are born",

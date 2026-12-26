@@ -16,7 +16,7 @@ KEY = "hammerhead"
 SEED = 617
 NAME = "I Know You Are Under There"
 DESCRIPTION = "A hammerhead is going round the core with its head held low, sweeping it from side to side over the sand. Seven rays are buried down there and all you can see of each is an outline and two eyes. Fly the length of the shark, off the end of the hammer, and down along the lines to the ray it has found."
-PARTS = {"nucleus": "Coral", "membrane": "Foam", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Fishbones", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living hammerhead, and seven living rays that would rather not be mentioned",
     "today": "a hunter goes for what it can see",

@@ -16,7 +16,7 @@ KEY = "baskingshark"
 SEED = 1097
 NAME = "It Only Wants the Small Ones"
 DESCRIPTION = "It is as long as a bus and its mouth is as wide as a garage, and it is coming this way with the door open. It is all right. It wants soup. It swims along with its mouth open and the sea goes in at the front and out at the sides, and whatever was in the sea stays behind. The core is in the doorway. Go in at the front and out by one of the gills."
-PARTS = {"nucleus": "Jaws", "membrane": "Roots", "cytoplasm": ("Feeding", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Jaws", "membrane": "Fishbones", "cytoplasm": ("Feeding", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living basking shark, and a great deal of soup",
     "today": "a creature eats one thing at a time",

@@ -16,7 +16,7 @@ KEY = "hagfish"
 SEED = 1132
 NAME = "It Has Got Itself in a Knot About It"
 DESCRIPTION = "Take hold of it and in half a second there is a bucketful of slime, and you have let go. Then it is all over slime itself, which it does not care for, so it ties a knot in its tail and pushes the knot along to its head, and is clean. Nobody else has thought of that. The core is in the way of the knot. Go round with the body, over and under, three times each, and you come out at the other end."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Fishbones", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living hagfish at the bottom, by a dead whale",
     "today": "a creature that gets something on it has to be washed",

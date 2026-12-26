@@ -171,7 +171,7 @@ SHOTS = {
     "above": {"pos": P(-420, 900, 440).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-370, -430, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Rain", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Windings", "membrane": "Slices", "cytoplasm": ("Rain", "even"), "sky": "Veil"}
 FLORA = [
     {"species": "Muguet", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "TreeFern", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

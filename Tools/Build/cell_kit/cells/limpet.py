@@ -16,7 +16,7 @@ KEY = "limpet"
 SEED = 1119
 NAME = "It Always Comes Back to the Same Place"
 DESCRIPTION = "There is a mark on the rock that is exactly its shape, because it made it. When the water comes up it goes off for its dinner, scraping, and when the water goes down it comes back along its own track and turns round until it fits. The core is the foot it holds on with, and nothing will shift it. Go in under the edge where it has been lifted a little, fly round between the foot and the roof, and look out for the feelers."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Starfish", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living limpet under a wave, just before it clamps down",
     "today": "a creature stays wherever it stops",

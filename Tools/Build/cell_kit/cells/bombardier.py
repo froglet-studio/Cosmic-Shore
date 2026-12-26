@@ -16,7 +16,7 @@ KEY = "bombardier"
 SEED = 1102
 NAME = "It Did Say Not to Touch"
 DESCRIPTION = "It keeps two harmless things in two separate tanks in its tail. When somebody picks it up it lets them both into a third room, and what comes out is boiling, and pops like a cork four hundred times a second. It can aim. The core is the bang. The toad has let go. Fly in along the smoke and go round the end of the beetle, but not too near the end."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Beetles", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living bombardier beetle and a toad that will know another time",
     "today": "a creature that is caught is eaten",

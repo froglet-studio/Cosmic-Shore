@@ -16,7 +16,7 @@ KEY = "triceratops"
 SEED = 1092
 NAME = "It Only Eats Salad"
 DESCRIPTION = "It has three horns, a beak like a parrot's and a collar the size of a door, with a pair of big painted eyes on the collar in case the real ones were not enough. All of this belongs to somebody who eats ferns. The core is on the end of its nose. Fly up between the horns, round the edge of the collar, and down past an eye. Do not take its fern."
-PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Herds", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living triceratops among ferns",
     "today": "a creature that does no harm carries nothing to do it with",

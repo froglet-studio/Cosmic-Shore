@@ -16,7 +16,7 @@ KEY = "flameslug"
 SEED = 773
 NAME = "It Kept the Stings"
 DESCRIPTION = "A sea slug is going over the top of the core toward an anemone. It will eat it, stings and all, and it will not swallow the stings. It moves them up into the tips of the flames on its back, and then they are its own. Fly along its back between the flames, and down past the horns to where the anemone is waiting."
-PARTS = {"nucleus": "Coral", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Starfish", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living sea slug and the anemone it is eating",
     "today": "danger prisms belong to the creature that grew them, and go when it goes",

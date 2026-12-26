@@ -210,6 +210,20 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Dominoes | long winding rows of dominoes | go down one after another, and get up again | games, cards |
 | Kites | kites with bowed tails | lean and nod on one wind | beaches, kite days |
 | Cranes | tower cranes with a load on the hook | slew to and fro | docks, building sites, yards |
+| Herds | a bull, a horse and a deer running, over and over | still | painted caves, large beasts |
+| Hands | hands with a stencil's mist round them | still | caves, hands, string, people |
+| Starfish | starfish with bent arms, solid | still | reefs, tide lines; a black sky only |
+| Slices | oranges and lemons cut across | tip to and fro | fruit, kitchens |
+| Fishbones | backbones with ribs, head and tail | still | fishes, fishers, wrecks |
+| Beetles | beetles in level rows, large to small | still | insects, spiders, collections |
+| Autumn | maple leaves with their veins | rock down, each at its own pace | woods, animals of the woods |
+| Whales | pods of whales with calves | rise and sink at the nose | open sea, ice |
+| Puzzle | jigsaw pieces, most of them joined | loose ones turn over and over | puzzles, small odd rooms |
+| Cutlery | a plate, a fork, a knife and a spoon | still | meals, shops, houses |
+| Planets | ringed worlds, many small and a few large, solid | spin, a moon going round each | stars, light, weather high up |
+| Germs | rods with tails and hairs | shiver, some turn end for end | microscopic life, bodies |
+| Wheat | ears of wheat with awns | lean as gusts go over | fields, birds, grass |
+| Geckos | geckos climbing, toes spread | still | lizards, warm forests, caves |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -376,7 +390,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py` (`parts/places.py` for a place or a made thing, `parts/wild.py` for one out of nature, `parts/working.py` when it moves), `parts/walls.py` (`parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/places.py` for a place or a made thing, `parts/wild.py` for one out of nature, `parts/working.py` when it moves), `parts/walls.py` (`parts/crowds.py` for a crowd of one thing with a name, `parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

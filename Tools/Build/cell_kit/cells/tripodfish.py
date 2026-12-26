@@ -16,7 +16,7 @@ KEY = "tripodfish"
 SEED = 1135
 NAME = "It Does Not Go Out to Eat"
 DESCRIPTION = "It lives at the bottom, where there is nothing to look at, so it hardly has eyes. It stands on the ends of two fins and its tail, as high off the mud as it can get, with its face into the current, and holds out its hands. Whatever comes along bumps into them. It has been standing in the same place since about Easter. The core has drifted in underneath. Go round between the legs, and up past its hands, and try not to bump into them."
-PARTS = {"nucleus": "Scallops", "membrane": "Roots", "cytoplasm": ("Seabed", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Scallops", "membrane": "Starfish", "cytoplasm": ("Seabed", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living tripod fish three miles down",
     "today": "a creature that hunts has to swim about",

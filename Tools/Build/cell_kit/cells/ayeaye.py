@@ -16,7 +16,7 @@ KEY = "ayeaye"
 SEED = 839
 NAME = "Knock, Knock"
 DESCRIPTION = "An aye-aye has one finger that is longer and thinner than all the rest, and it is tapping on the core with it. It is listening for a hollow place, with something in it. Fly along the finger to the tip, up the arm to the ears, which you could land in, and away down the tail, which is bigger than the rest of it put together."
-PARTS = {"nucleus": "Moon", "membrane": "Cilia", "cytoplasm": ("Tracks", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Hands", "cytoplasm": ("Tracks", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living aye-aye and a grub that ought to keep quiet",
     "today": "a creature finds a crystal by seeing it",

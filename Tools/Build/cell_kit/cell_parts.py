@@ -34,9 +34,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -136,6 +136,20 @@ ABOUT = {
     "Dominoes": "rows of dominoes going down and getting up",
     "Kites": "kites leaning on one wind",
     "Cranes": "tower cranes slewing over a town",
+    "Herds": "a painted cave's bulls, horses and deer",
+    "Hands": "hands stencilled on a cave's wall",
+    "Starfish": "starfish on a rock at low water",
+    "Slices": "oranges and lemons cut across, tipping",
+    "Fishbones": "backbones and ribs, head and tail",
+    "Beetles": "a collector's beetles in level rows",
+    "Autumn": "maple leaves rocking down",
+    "Whales": "pods of whales, calves beside",
+    "Puzzle": "a jigsaw half done, its loose pieces turning over",
+    "Cutlery": "a place laid, over and over",
+    "Planets": "ringed worlds, a moon round each",
+    "Germs": "rods with tails, shivering",
+    "Wheat": "ripe wheat in gusts",
+    "Geckos": "geckos going up a wall",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -717,7 +731,8 @@ def wearers():
 
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
-QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes",
+QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes", "Herds", "Hands", "Starfish", "Slices", "Fishbones", "Beetles", "Autumn",
+         "Whales", "Puzzle", "Cutlery", "Planets", "Germs", "Wheat", "Geckos",
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",

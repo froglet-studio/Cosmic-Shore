@@ -16,7 +16,7 @@ KEY = "redpanda"
 SEED = 1145
 NAME = "It Was Called That First"
 DESCRIPTION = "There was a panda, and it was this one. Then somebody found a large bear that ate the same thing, and gave the bear the name, and the bear became very well known. It has never said anything about it. It has a good bough, and a tail with rings that goes over its nose when it is cold. The core is hanging on to the tail. Fly down the rings, one after another, round underneath the core, and come up in front of its face."
-PARTS = {"nucleus": "Grove", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Grove", "membrane": "Autumn", "cytoplasm": ("Snowflake", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living red panda in a mountain wood",
     "today": "a creature has its name to itself",

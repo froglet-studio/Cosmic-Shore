@@ -223,7 +223,7 @@ SHOTS = {
     "low": run(0.40, 100, 0.06, 0, 104),
     "inside": look(Z * 560 + Y * 120, X * 700 - Y * 160, 104, Y),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Roots", "cytoplasm": ("Boat", "streams"), "sky": "Currents"}
+PARTS = {"nucleus": "Masks", "membrane": "Hands", "cytoplasm": ("Boat", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Cattail", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.3},
     {"species": "Ivy", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

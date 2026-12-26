@@ -16,7 +16,7 @@ KEY = "tuatara"
 SEED = 1166
 NAME = "It Has One More Than You Do"
 DESCRIPTION = "There is an eye in the top of its head. It has a lens, and a back to it, and it works, more or less. By the time it is grown up there is skin over it, and it goes on looking up through the skin, and what it can see is whether it is daytime. It breathes about seven times an hour. Its relations were all here before the dinosaurs and none of them have come to anything since. Land on the end of its nose, go up between its eyes, round the core, and down along the spines."
-PARTS = {"nucleus": "Clutch", "membrane": "Foam", "cytoplasm": ("Grain", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Clutch", "membrane": "Geckos", "cytoplasm": ("Grain", "layers"), "sky": "River"}
 ORIGIN = {
     "maker": "a living tuatara at the mouth of its burrow",
     "today": "two eyes are enough",

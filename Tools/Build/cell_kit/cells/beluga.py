@@ -16,7 +16,7 @@ KEY = "beluga"
 SEED = 1198
 NAME = "It Is Doing It for No Reason"
 DESCRIPTION = "It is a white whale with a forehead like a cushion, and it is one of the few that can change its face. It purses its lips and out comes a ring, and the ring goes off through the water getting bigger. Then it watches it. Then it does another. A good many clever people have sat in the cold and written down when it does this, and what it was doing before, and the answer is that it likes them. Follow the rings through, one, two, three, with the core in the second, turn under the ice, and come back along the whale."
-PARTS = {"nucleus": "Icebloom", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Whales", "cytoplasm": ("Drop", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living beluga under the winter ice",
     "today": "a creature does what it needs to",

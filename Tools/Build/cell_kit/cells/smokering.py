@@ -18,7 +18,7 @@ KEY = "smokering"
 SEED = 76
 NAME = "Smoke Ring"
 DESCRIPTION = "A smoke ring as big as the cell, caught as it rolls. Slip in under the lip, follow the curl inward turn by turn, and ride it all the way round the core."
-PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Ash", "braid"), "sky": "Veil"}
+PARTS = {"nucleus": "Ladder", "membrane": "Planets", "cytoplasm": ("Ash", "braid"), "sky": "Veil"}
 ORIGIN = {
     "maker": "a blast that went off on one side of the core and pushed a hoop of loose prisms round it",
     "today": "a blast throws prisms outward and they are gone",

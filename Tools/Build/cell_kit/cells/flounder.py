@@ -16,7 +16,7 @@ KEY = "flounder"
 SEED = 1062
 NAME = "Both Eyes on You"
 DESCRIPTION = "There is nothing here but sand and pebbles. The pebbles are breathing. A flounder is lying flat under the core with every spot on its back turned to match the floor, and the only things that give it away are two eyes, both on the same side, and both of them looking up. Fly low over it from nose to tail and watch the edge ripple."
-PARTS = {"nucleus": "Scallops", "membrane": "Foam", "cytoplasm": ("Seabed", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scallops", "membrane": "Starfish", "cytoplasm": ("Seabed", "layers"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living flounder and the sand that it has taken the pattern from",
     "today": "a creature stands out from where it is",

@@ -16,7 +16,7 @@ KEY = "archaeopteryx"
 SEED = 1075
 NAME = "It Had Not Made Up Its Mind"
 DESCRIPTION = "Somebody split a slab of stone for a roof, and there was a bird in it with teeth. It has claws half way along its wings and a tail like a lizard's, and every feather has left its mark. It had been in there for a hundred and fifty million years with its neck bent back. The core is where its heart was. Fly along the bones and over the feathers."
-PARTS = {"nucleus": "Bones", "membrane": "Roots", "cytoplasm": ("Ash", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Bones", "membrane": "Herds", "cytoplasm": ("Ash", "layers"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "the first living bird, and the still water that it came down in",
     "today": "a creature that has died is cleared away",

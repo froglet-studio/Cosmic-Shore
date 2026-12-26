@@ -16,7 +16,7 @@ KEY = "janthina"
 SEED = 1184
 NAME = "It Must Not Let Go"
 DESCRIPTION = "It is a snail, and it lives in the middle of the ocean, and it cannot swim. Nobody seems to have mentioned this to it in time. So it has blown a lot of bubbles, wrapped each one up so that it cannot get out, and stuck them all together into a raft, and it hangs on underneath, upside down, and goes wherever the wind is going. It has never touched the bottom and it is very much hoping not to. Come up past the shell, along the foot, and in among the bubbles."
-PARTS = {"nucleus": "Clutch", "membrane": "Cilia", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Clutch", "membrane": "Starfish", "cytoplasm": ("Hatchery", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living violet snail far out at sea",
     "today": "a creature swims, or sinks, or walks along the bottom",

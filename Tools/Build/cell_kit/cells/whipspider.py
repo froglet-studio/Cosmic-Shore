@@ -16,7 +16,7 @@ KEY = "whipspider"
 SEED = 1125
 NAME = "It Does Not Bite and It Does Not Sting"
 DESCRIPTION = "It looks like the worst thing anybody has ever found behind a door, and it is not going to do anything to you at all. The two long thin legs in front are not for walking. They are for finding out, and when two of them meet they stroke each other with them for an hour. The core is what it has just been introduced to. Fly up between the arms, mind the thorns, and follow one of the whips to the end."
-PARTS = {"nucleus": "Web", "membrane": "Roots", "cytoplasm": ("Cobweb", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living whip spider on the roof of a warm cave",
     "today": "a creature that looks dreadful is dreadful",

@@ -16,7 +16,7 @@ KEY = "porcupine"
 SEED = 607
 NAME = "It Is a No"
 DESCRIPTION = "A porcupine has turned its back and put up every quill it has, with the core in the middle of them. It is looking over its shoulder at you. Fly round between two rows of quills, out along a black one and in along a white one, and thread the rattles on its tail."
-PARTS = {"nucleus": "Cactus", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Cactus", "membrane": "Autumn", "cytoplasm": ("Spore", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living porcupine, asked for something",
     "today": "a creature that will not be touched carries one long danger prism",

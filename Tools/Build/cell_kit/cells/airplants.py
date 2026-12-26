@@ -124,7 +124,7 @@ SHOTS = {
     "chain": {"pos": (way(3.4 / CHAIN) + S * 130).tolist(), "target": N.tolist(), "fov": 86},
     "seeds": {"pos": (W.unit(C + S * 300) * 540).tolist(), "target": (W.unit(C - S * 200) * 620).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Grove", "membrane": "Cilia", "cytoplasm": ("Pappus", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Grove", "membrane": "Geckos", "cytoplasm": ("Pappus", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 18, "cap": 26, "sites": W.WATER, "scale": 0.9},
     {"species": "Rosette", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 1.4},

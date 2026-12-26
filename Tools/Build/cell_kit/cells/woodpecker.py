@@ -16,7 +16,7 @@ KEY = "woodpecker"
 SEED = 1067
 NAME = "So That Is Where It Keeps It"
 DESCRIPTION = "A woodpecker has a tongue that is far too long for it, and it has to be put somewhere. It goes out at the back of the mouth, down round the skull, up over the top and in again at one nostril, like a scarf. The core is what it is wrapped round. Go in at the side, follow the tongue the whole way, and come out along the bill."
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Autumn", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living woodpecker and the trunk that it has been at since six this morning",
     "today": "what a creature has inside it is nobody's business",
