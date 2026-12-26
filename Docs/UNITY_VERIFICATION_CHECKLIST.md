@@ -2906,6 +2906,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Eaten Something Round, She Will Not Be Going Out Again and Nobody Has Caught Him Yet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Eaten Something Round**: go in where the scales have parted, round the core inside the snake, and out along the thin part to the head. Can you get in and out?
+2. **She Will Not Be Going Out Again**: come in along an arm, round behind the core between the strings of eggs, and up past an eye. Is there room between the strings?
+3. **Nobody Has Caught Him Yet**: go in at the parting under his chin and round the core inside the wool. Does it read as a sheep from the outside?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Doing It for No Reason, Go Under, It Will Not Notice and He Is Only Saying Good Morning (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

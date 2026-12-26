@@ -15942,6 +15942,14 @@ And three that have the core in the middle of what they are doing:
 
 They ask for a creature that makes something round and pretty, looks at it, and makes another, for a creature that is a very small roof on a very large set of pillars, and for one that shouts in the morning so that nobody has to fight.
 
+And three that have the core inside, or in their arms:
+
+- **It Has Eaten Something Round**: a python that has swallowed the core and is lying very still, stretched until you can see in between its scales.
+- **She Will Not Be Going Out Again**: an octopus mother in her den, her arms round the core and her eggs hung in strings behind it.
+- **Nobody Has Caught Him Yet**: a sheep that got out six years ago and has not been shorn since, with the core under the wool.
+
+They ask for a creature that takes on more than it can manage and then has to lie down, for a creature that stays in for as long as it takes, and for one that is mostly what it is wearing.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
