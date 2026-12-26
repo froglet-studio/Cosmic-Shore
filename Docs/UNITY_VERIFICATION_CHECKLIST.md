@@ -4744,6 +4744,285 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Only Started on Tuesday**: Pick up the line in the square, by the band, and follow the dancers down through the streets. You will be tired before they are.
+2. **The Trees Were Here First**: Fly in at the end of the long hall, down the middle under the hoops, then climb up through the elm trees and out over the roof.
+3. **The Goals Are Three Miles Apart**: Go once round the heap, look for the ball, then follow the running down the street to one of the goals and through the hole in it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Where Did You Think They Went, The Birds Won, He Asked for One More Row (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Where Did You Think They Went, The Birds Won, He Asked for One More Row". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Where Did You Think They Went**: Fly in at one end, up the middle of the snail shell, out onto the roof, and race the cars round the big bend.
+2. **The Birds Won**: Keep low, fly between their legs, and see if you can get away from the lorry. Everybody else has.
+3. **He Asked for One More Row**: Fly along the low side, past the open cannon doors, then up over the deck between the masts, where the whole crew is holding on.
+4. Frame rate in each with the plants grown.
+
+## 🔴 There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Still Room on the Top**: Fly down the roof of the train from behind, over all of the hats, and out past the engine, then come back underneath through the arches.
+2. **Would Somebody Give Me a Hand**: Start at the turntable and climb the street between the houses, with a cable car on your left, then go over the top and all the way down the other side.
+3. **He Has Not Taken the Mast Down**: Fly along the bridge between the two rows of stalls, then turn back and go under it, past the mast and everybody who is shouting.
+4. Frame rate in each with the plants grown.
+
+## 🔴 If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If It Holds Them It Will Hold You**: Fly in at one end, over the elephants, and under the pointed arches of both towers, then drop down below the road and between the boats.
+2. **Everybody Is Moving, Including the Church**: Start in front of the church, turn, and fly back down the whole line of houses, in between the wires, then round the hole that made them go.
+3. **The Horse Knows Where They Are**: Fly low over the waves, in front of the horses, then round behind them and into a net, and out again before it closes.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Waiting for It to Let Go**: Go along the pitch and through one of the goals, over the line of penguins. Then go up between the masts to the one in the basket at the top, who has been looking for the sea since January.
+2. **They Are Being Paid by the Mile**: Follow the orange railway until it runs out and you find the people building it. Then turn round, go between the two lines, and see how far the other one has got.
+3. **Somebody Has Got Theirs Upside Down**: Look down at it from the very top first. Then go down and skim over the cards, round the smile, until you find the one that is wrong. After that, go underneath and see how it all stays up.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Was Allowed to Say Anything**: Go up through the middle of the big wooden frame with the needle beside you, to where the ropes are smoking. Then slide down a rope to the horses, and look for the one with his hands round his mouth.
+2. **You Have to Do That Forty Times**: Join the end of the line at the tents and follow it up the steps, all the way to the scales at the top. Then turn round and come down the slide.
+3. **They Have Been Walking Since Breakfast**: Fly in at the big door and down the middle of the church, under the ribs, past the coloured windows. Then come back up the outside of the tower and go through the wheel with them.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Elephant Got Off Before the Station**: Fly along underneath the carriages, between the iron legs, with the river below. Look for the one with a big hole in its side, and then look straight down.
+2. **He Is Shouting at a Radio**: Get in among the legs and go with them. Then come up beside one of the cars to see what all the shouting is about, and go out over the dunes when you have had enough.
+3. **It Is Quite Big Underneath**: Go in at the front, low down between the blocks, and fly the whole length of the ship with the bottom of it just over your head. Come up round the propeller and look for the bit they missed.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Will Not Let Her on the Bus**: Join in behind one of the big fans of feathers and go down the middle of the road. Go between the legs of the ones on stilts, and up over the bunting to see the whole town.
+2. **He Is Winning, but He Has Not Got Anybody on Him**: Go round the course with them and jump every hedge. Then catch up with the one in front, and come back past the big stand and all of the hats.
+3. **This One Still Goes**: Drop into the ring over the tyres and go round it between the bonnets. Come out up the bank, over the heads of the crowd, and look at the ones that they are planning to drive home in.
+4. Frame rate in each with the plants grown.
+
+## 🔴 And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And the Wardrobe Is Coming on the Next One**: Go with the traffic, just above the hats, and in between the ladders. One of them is coming the other way, so look out for that. Then go up through the wires and along the roofs.
+2. **He Has Taken It Up the Wrong Stairs**: Pick a staircase and follow it up between the houses, all the way to the football pitch at the top. Then come down a different one, through the kites, and find the blue house.
+3. **Which Way Is It Going to Go**: Fly into the cut, over their hats and under the roof of it, and look at all the rings. Then go round the back to the two with the saw, and down the roots to the oxen.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Half an Inch Out**: Go in at the foot of one half and climb up the inside of it, all the way to the gap. Go through the gap, over their hats, and slide down the inside of the other half.
+2. **Sit Still, William, You Are on the Post Office**: Stay down in the street, between the houses, and go in and out of the big shoes. Follow the little train round, and mind the cat.
+3. **She Won the Big Hat Again**: Start at the hut at the top and follow the road down, round every bend, just above their hats. Then turn round at the bottom and meet them coming.
+4. Frame rate in each with the plants grown.
+
+## 🔴 He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Got the Wrong Boots On**: Go out of the hut at the top when it says, and follow the line through the gates, one side and then the other. At the bottom there is a heap of straw for anybody who does not stop.
+2. **That Is Our Sofa**: Go in through the gap at the bottom, where they are going to light it, and straight up the inside. Come out by the sofa, and follow the line of people back to the houses.
+3. **That Was My Nose**: Go out under the banner with everybody else and stay low over the hats, between the canoes. Then go up and look for the one who is going home.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Takes It Eleven Miles to Stop**: Come in low past the tugs at the front, under the ropes, and fly along the side of it by the boxes. Then go over the top by the house, between the cranes, and see if it is going to fit.
+2. **You Are Sitting on the Next One**: Go in at the bottom through the gap and straight up the inside, past the bricks coming down. Come out between the two of them, and follow the ladder back to the street.
+3. **There Was Not an Island Here on Monday**: Start at the ship and go over with the sand, under the arch or along the top of it. Then go right up, until you can see what shape it is.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Quicker Than Carrying It**: Start on the stage at the top where they roll the logs in, and stay in the trough all the way down. Then come back up underneath it, between the legs.
+2. **Left a Bit, It Is Your Kitchen**: Come up the road at it and look for the one with the flag. Then go round the side past the washing, and low behind it, where you can see all of the feet.
+3. **It Will Not Go Round Corners**: Fly along beside it from the fire to the nose. Then go through both of the gates, and follow the flags round the back of the world to the lorry that it came on.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Put the Furniture On, Which One Is Ours, Now We Go Backwards (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Put the Furniture On, Which One Is Ours, Now We Go Backwards". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Put the Furniture On**: Come up the river at the two of them and go between. Then fly along close beside the big wheel, up through the sparks and back over the smoke.
+2. **Which One Is Ours**: Come in down one of the streets between the tall houses and follow a tram across the square, under the wires. Look for the one that somebody is running after.
+3. **Now We Go Backwards**: Follow the track up from the tea, stopping at the first corner and going back the other way, five times. From the top you can look straight down on all of it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Have Changed My Mind**: Dive off the bridge beside the elastic and go down to the one with both arms out. Then turn along the river and keep between the two walls, all the way round and back under the bridge.
+2. **Did Anybody Bring a Towel**: Come over the yard past the two on the stand with the bottle, and go along under the ship as it leans. Then go up the back of the wave and down in front of the crowd.
+3. **He Only Came Out to See What the Noise Was**: Come in low to the door and then go straight up between the tower and the wave to the lamp. Go round with the light, and over the top of the wave and down its back.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Top Does Not Know Yet**: Start on the street in front of the first block and go up past the windows as the bottom goes. Then come down over the heap, and look for the people standing a long way back with their phones up.
+2. **It Is Only a Pipe, Gerald**: Fly under the pipe between the legs, turning when it turns, with the caribou on each side. Then come up over the top and follow it the other way.
+3. **They Do Not Answer Back**: Go down the road past the bus stop, under its roof and along the bench. Then go in over the school desks, and look for the one who is waving.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Only Steam, He Has Gone Back for His Hat, He Has Run Out of Flat (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Only Steam, He Has Gone Back for His Hat, He Has Run Out of Flat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Steam**: Go in under the legs of the top tower through the rain and straight up the inside and out through the cloud. Then follow the clouds over to the next one, and end up at the pond.
+2. **He Has Gone Back for His Hat**: Fly along the wire from the end he nearly got to, past the birds and past him, to the hat. Then look down, and go round under the wire through the ropes that hold it still.
+3. **He Has Run Out of Flat**: Come at it head on past the clocks, go along the side of it and through the diamonds in the flame, and then stay between the two walls of dust all the way round.
+4. Frame rate in each with the plants grown.
+
+## 🔴 One Breath Each, Every One of Them Has Got a Hat On, Pull (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "One Breath Each, Every One of Them Has Got a Hat On, Pull". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Breath Each**: Start on the sea bed and look up through the ripples at the boats. Then follow an orange line up from a diver to the float, past the bubbles, and round the octopus on the way back.
+2. **Every One of Them Has Got a Hat On**: Fly along the street between the taxis looking up, then climb the side of a tower to the roofs and go from tank to tank under the washing.
+3. **Pull**: Follow a line of orange plates out of the high house to the place where it bursts and go through the pieces, then come back down the line of shot to the person who did it.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Off the Ice Please**: Follow the wet stripe round behind the machine, then cut across the scratched part past the one who is still out there, and go over the boards to where the boots and the chocolate are.
+2. **Somebody Let Go**: Come up through the middle of the flower from underneath, past the person with the camera to the aeroplanes. Then fall with it, round the petals and down among the parachutes to the airfield.
+3. **He Has Got Some, Look, No He Has Not**: Fly up the river low between the people with pans, then under the legs of a channel and along the top of it, and down the street of shops.
+4. Frame rate in each with the plants grown.
+
+## 🔴 There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Another One Round the Outside**: Go down into the moat between the two stars and round the points under the guns. Then come up a street from one of the points to the church in the middle.
+2. **It Has Been Low Tide Since Nineteen Seventy**: Start at the end of a pier beside the person looking out for the water, and go down across the lines in the sand between the ships, where the camels are lying in the shade.
+3. **Thirteen Times Round and Then the Ground**: Begin at the very top with the flute player, then go down round the pole with the flyers, wider at every turn, and out under them over the dancers and the crowd.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Curls Up and Waits**: Fly along the water in the boats' direction. The first bridge is down and people are hurrying over it, the middle ones are standing up like a scorpion's tail, and the last is a wheel on the quay.
+2. **Point It at the Red Bit**: Go along the front of the lava between the people and the steam, under the arches of water. Then turn uphill over the black crust and round the fire at the top.
+3. **They Grew It to Stop the Salt**: Follow the hedge with the path on one side and the thorns beside you. Drop down at a gate to see the queue, then come up again where the sacks are flying over.
+4. Frame rate in each with the plants grown.
+
+## 🔴 It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Dirty Again at the Top**: Climb the glass past the cradles with the street a long way below, then go over the roof and look at the helipad and the arms that hold the ropes.
+2. **They Drank the Lake Again**: Come in low over the lake behind the aeroplane that is scooping, follow it up over the trees, and go through the falling water to the edge of the fire.
+3. **That Is a Long Way to Carry It**: Start over the salt pans among the people with the levers, then follow the camels nose to tail across the sand until you come to the tower in the town.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Squares, All the Way to the Sky**: Go along the line beside the train, with the straw squares running up on both sides. Then turn across them to the edge, over the people who are still at it, and out among the dunes.
+2. **Could You Send Back the Dish**: Drop in over the rim and fly along between the two sides, under the ropes and over the baskets. Go down to the river, and climb from ledge to ledge back up into the light.
+3. **It All Goes Back in the River**: Circle the tower and take the slide down, behind the people on sledges. Go out through one of the gates between its two towers, and follow the blocks down to the hole in the river.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Please Pass on the Outside**: Start at the foot, by the mist, and climb along the planks with the rock on one side and nothing on the other. Squeeze past the two who are saying after you, and stop at the top for tea.
+2. **It Has Only Ever Been Shut Once**: Come up the river between the houses, under the two arms, and through the gap between the gates before it closes. Then climb the waves on the other side and look back at how much higher they are.
+3. **It Is Mostly Going to Be Bread**: Follow the ore from the mountain over the hills, then drop under the belt and fly between its legs. Come up past the washing that was clean this morning, and dive with the ore into the ship.
+4. Frame rate in each with the plants grown.
+
+## 🔴 Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Stand Under Dennis**: Start at the trailer and climb along the line of people, bale by bale, under the roof beam. Then drop to the yard past the heap that Dennis has made, and go round the field where the rest are still lying.
+2. **It Throws It Over the Wood**: Fly up the trench between the walls, over the coaches and the engine, and out through the wheel's mouth. Then follow the snow along its arc, over the tops of the trees, and come down on the far side.
+3. **Nobody Has Ever Seen Them Do It**: Go low over the grass from one circle to the next, past the oryx and the two people with a tape measure. Then come up over the edge of the big one and join the dance.
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Each Got Their Own Hole**: Fly low over the pits and dip into one, go round the camels, then climb the side of the volcano and look in at the top
+2. **Somebody Said They Had Measured It**: Go under the blade along the road from the thick end, count the people who are helping, then come out at the bedroom window that the thin end went into
+3. **It Is Nine Miles Long and It Must Not Tear**: Go in between the core and the rollers and run with the paper from the soup end, find the place where it has just torn, then finish at the great roll
+4. Frame rate in each with the plants grown.
+
+## 🔴 Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Can Get Out**: Go along the gap in the middle of the jam, past the soup, under the bridge where everybody is taking the same picture, then back low between the houses on legs
+2. **There Is Nothing Holding It Up**: Follow the wall over the hills until you come to the gap, wait for the sheep, then go through it yourself
+3. **It Was Not Us**: Start in the middle with the people humming, fly out along one of the arms with the wheat standing on both sides, then go round the back to find the two men with the plank
+4. Frame rate in each with the plants grown.
+
+## 🔴 He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Never Once Hit the Mat**: Fly down the middle of the street behind the bicycle, dodge the papers, then hop over the roofs to look at the washing
+2. **One, Two, and Up She Goes**: Go in under the edge of the cloth between two ropes, round the four poles and the ring, then out over the elephant, who has a rope all to herself
+3. **They Are All Still in There**: Come down the soapy slide with the blocks, stop at the one who is nearly out of the rock, then go underneath to see everybody who is finished
+4. Frame rate in each with the plants grown.
+
+## 🔴 If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If It Gets Warm We Sink**: Fly under the houses, where the cold blows through, follow the pipes along a street and over a crossing, then find the house that got warm
+2. **It Has Been Lit Since Grandfather**: Go into the ring and right round inside it, past the wet bricks, over the fire and out through the hot ones, then up the chimney
+3. **He Said It Would Be Fine**: Start at the top of the stairs, go down over the cake and past everybody holding their breath, then meet the small dog coming up
+4. Frame rate in each with the plants grown.
+
+## 🔴 They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Were All Having Their Tea**: Start in the boathouse, where the tea is still on the table, go out through the open doors and down the slip after the boat, then round to the far side to see who sent the rocket up
+2. **We Do It Again Every Year**: Fly between the two people who have nearly met in the middle, go under the bridge along the river, then follow the great rope that everybody is carrying
+3. **If You Can See It, It Has Broken**: Go down an aisle between the frames, climb up through the threads to one of the two great reels, then look for the one that has come loose
+4. Frame rate in each with the plants grown.
+
+## 🔴 Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hit It Until It Stops Leaking**: Go in over the top, down between the staves and the fire and round once, then out past the coopers with their hammers
+2. **Do Not Lean on That**: Fly along the street between the shelves, low, without touching anything. Then go up over the roofs to find the goat, and round the kilns, which are not to be opened.
+3. **France Is That One**: Start at the white cliffs, where it seemed like a good idea. Go along the foam until you catch her up, under the soup, past the jellyfish and in front of the big ships, and up the beach to the tower.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down". Never run in Unity. Toy Box, Cell Selector.
