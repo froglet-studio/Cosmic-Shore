@@ -3114,6 +3114,14 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 71. **SpiderCrab, Ichneumon, FlyingFrog, GiraffeWeevil**: ride each in all four elements. Do the crab's ten limbs stay apart as they step? Does the wasp's long drill trail straight behind, with the sting at its very end? Do the frog's four webbed feet stay open? Does the weevil's box follow its neck without a gap?
 72. **BigfinSquid, BlanketOctopus, VampireSquid**: ride each in all four elements. Do the bigfin's ten threads stay apart as it turns? Do both cloaks ripple as one sheet, with no split down the middle? (The vampire squid's cloak was split until this change.)
 73. **SpinyLobster, YetiCrab, Echidna, OrchidMantis**: ride each in all four elements. Do the lobster's whips stay clear of its fan? Does the hair on the crab's arms follow the arm and not come loose? Do the echidna's spines read as spines and not as extra limbs? Do the mantis's four petals keep off its body as they rock?
+74. **Arthropleura, Sharovipteryx, Bothriolepis, EagleRay**: ride each in all four elements. Do the Arthropleura's limbs step in a wave from front to back, and does its long flat body stay in one piece on a turn? Does the Sharovipteryx's sheet stay on its hind limbs as they beat? Do the Bothriolepis's arms bend at the elbow and keep off the box? Do the rings on the eagle ray stay on its wings through a whole stroke?
+75. **Bipalium, Sunbittern, CoconutCrab, WaterBug**: ride each in all four elements. Does the worm's ribbon bend in one smooth wave behind its half-moon? Do the suns stay round and flat on the sunbittern's wings as they beat? Do the crab's claws read as claws from in front, and not the whole animal as a spider? Do the water bug's two arms stay joined at the elbow, and do both pairs of oars pull together?
+76. **Leatherback, Deinopis, Pteridophora, Shoebill**: ride each in all four elements. Do the leatherback's ridges stay on its back as the flippers beat? Does the net-casting spider's net stay in one piece down its middle while its arms move? Do the little flags stay on the bird's streamers in a hard turn? Does the shoebill's bill read as a bill, and not as a second head?
+77. **SwordBill, LaceBug, AngelShark, Owlfly**: ride each in all four elements. The sword bill's heart sits halfway down its bill: does the camera frame it well, and can you still reach the crystal? Do the lace bug's cells stay joined as its panels shiver? Does the angel shark's tail swing without its wings tearing from the body? Do the owlfly's drumsticks hold still while its wings beat?
+78. **BoxJelly, Porpita, Haliclystus** (round bodies: four, nine and eight parts): ride each in all four elements. Do the box jelly's faces stay flat between their corners as it squeezes, and do twelve long ribbons trail without crossing the body on a hard turn? Does the blue button read as a disc from in front and still show from the side, where it is thin? Do the stalked jelly's arms fold in one at a time without its bell tearing?
+79. **Aurelia, SandDollar, Phyllosoma**: ride each in all four elements. Do the moon jelly's four rings show from in front, and does its skirt stay joined to the rim as the hem pulls in? Does the sand dollar still read against a busy cell, being open between its petals and its rim? Do the lobster larva's lamps stay on their poles while its ten legs row?
+80. **Tipula, Vinegaroon, Uroplatus, Fregata** (the first bodies with hoops right round them and a line down the back): ride each in all four elements. Do they look solid from in front and from the edge, where earlier creatures vanish? Do the crane fly's legs trail without crossing its wings? Do the frigatebird's scissors open and close cleanly?
+81. **Seventeen bodies given thickness** (the creatures of points 74 to 77 and Arthropleura's vaulted back): turn each one edge-on. Is there a body to see, and do the hoops stay on it as it bends? AngelShark, EagleRay and Bipalium bend the most.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -3138,6 +3146,132 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Shaggy bodies: SeaPalm, Aeonium, OldManCactus (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
+2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
+3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Lepidodendron, Ceratium, Gloriosa (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Ceratium drifts; the other two stand on the ground.
+
+1. **Lepidodendron**: about 1,300 prisms, 260 units tall, a hollow pole tiled in diamonds that turned plates make. Do the diamonds read as bark, and does the frame rate hold with several in a cell? Can a vessel get at the crystal inside the pole?
+2. **Ceratium**: about 350 prisms, 190 units tall, an armoured drop with one horn up and two that curve round. Is the crystal reachable through the slot in the lower half?
+3. **Gloriosa**: about 720 prisms, 235 units tall, a flower hung upside down from an arched stalk. The stalk is the only thing that joins the flower to the ground: does the plant grow from the flower outward in a way that looks right?
+
+## 🔴 Glasswork: Asterionella, Chaetoceros, Staurastrum (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Asterionella**: about 920 prisms, twenty-five rods 72 units long climbing round a hub like a spiral stair, 175 units across. Can a vessel fly between two turns of the stair? Does the hub hold together as it grows, or do rods seem to float?
+2. **Chaetoceros**: about 780 prisms, seven drums in a slow curve with thirty-two long thin hairs, 330 units tall. Are the hairs seen in time at speed? Do the gaps between the drums show?
+3. **Staurastrum**: about 640 prisms, two three-armed stars joined at a waist, 220 units across. Does the waist read from a distance, and is the crystal inside it reachable?
+
+## 🔴 A drop of water: Spirogyra, Dinobryon, Globigerina (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Spirogyra**: about 630 prisms, two clear threads 165 units long joined by three bridges, a ribbon winding up inside each. Can a vessel fly up inside a thread, and between the two past the crystal? Does the ribbon stand out from the thin walls?
+2. **Dinobryon**: about 570 prisms, eleven open vases standing in one another's lips, 160 units wide. Do the thin stems hold the branches on as it grows, and does a branch wither cleanly when its stem is cut?
+3. **Globigerina**: about 550 prisms, five plated bubbles in a spiral with needles up to 30 units long. Are the needles seen in time, or does a pilot fly into them?
+
+## 🔴 Drifters: Coccolith, Micrasterias, WaterNet (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Coccolith**: about 580 prisms, a globe 70 units wide made of thirteen overlapping wheels, with one missing. Can a vessel get in through the gap, and through the eye of a wheel?
+2. **Micrasterias**: one flat star 86 units wide and about 9 thick. Is it seen well enough edge on, or does a pilot fly into it?
+3. **WaterNet**: about 530 prisms, a bag of six-sided meshes 106 units long with a small net inside. Do the meshes stay six-sided as it grows? Can a vessel fly in at the open top?
+
+## 🔴 Bodies made of holes: Archimedes, Archaeocyath, LacePlant (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Archimedes**: about 690 prisms, a corkscrew 93 units tall with one lace fan winding up it. Can a vessel fly the gap between two turns of the fan, all the way round? Does the crystal show inside the lowest turns?
+2. **Archaeocyath**: about 810 prisms, a cup in a cup and two small ones beside it. Can a vessel drop into the big cup and reach the crystal? Do the holes in the walls still show from 300 units?
+3. **LacePlant**: about 760 thin prisms, eight leaves that are only veins. Do the leaves read as leaves at a distance, or do the thin veins vanish?
+
+## 🔴 Odd bodies: MedusasHead, CrestedCactus, Medinilla, Charnia, Padina (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MedusasHead**: about 930 prisms and 125 units wide, but only 20 tall. Do its arms lie on the ground, or float over it?
+2. **CrestedCactus**: the wall curls round the crystal and is open on one side. Can a vessel find the way in?
+3. **Medinilla**: do the chandeliers hang clear of the ground where the plant is sown on a slope?
+4. **Charnia**: about 1,080 prisms in five tall flat fronds. Do the holdfasts sit on the ground? Are the fronds easy to see edge on, or does a pilot fly into one?
+5. **Padina**: five curled fans of about 385 prisms. Do the light and dark bands show from 300 units?
+
+## 🔴 Tangles and spires: Bramble, QuakingGrass, Silversword (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Bramble**: about 1,100 prisms and 150 units wide. Do the canes meet the ground where the plant is sown, or do their rooted tips hang in the air? Can a vessel fly under an arch?
+2. **QuakingGrass**: about 1,300 prisms, most of them small scales. Do the lockets still read from 300 units? Does a stand of six hold its frame rate?
+3. **Silversword**: does the crystal show inside the ball of blades from the side, or only from below?
+
+## 🔴 Old forms: WireCoral, PowderPuff, Stromatolite (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WireCoral**: each turn of the coil is tied to the one below by thin limbs. Do those spoil it as one long whip, or do they pass unnoticed?
+2. **PowderPuff**: about 1,000 prisms a plant, most of them thin threads. Does a stand of six hold its frame rate? Are the threads still seen from 300 units?
+3. **Stromatolite**: do the floors read as layered stone in the danger and shield looks?
+
+## 🔴 Curious growers: Jaboticaba, PipeCoral, Cordyceps, Crocus (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Jaboticaba**: do the berries read as fruit on the bark, and not as broken bark? Can the crystal be seen between the four trunks?
+2. **PipeCoral**: the crystal sits between the pipes: can it be reached from above?
+3. **Cordyceps**: does the caterpillar still read as one when its middle rings are shot away?
+4. **Crocus**: do the three long threads hang clear of the petals in the Mass and Space forms?
+
+## 🔴 Old wood: HollowOak, Bristlecone, Coppice (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HollowOak**: is the crystal visible through the doorway, and can it be taken from outside? Does the trunk close as a ring while it grows?
+2. **Bristlecone**: does the grain wind round the trunk without gaps?
+3. **Coppice**: does the crystal show between the poles, inside the ring of stumps?
+
+## 🔴 Standing in a crowd: GooseBarnacle, SeaSquirt, Banyan (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GooseBarnacle**: do the feathers come out of the open side of the beak and not through its plates?
+2. **SeaSquirt**: do the urns read as closed and round, with both mouths open?
+3. **Banyan**: can a vessel fly between the pillars and under the roof? Do the pillars reach the ground, except the ones still on their way?
+
+## 🔴 The orchard: StarFruit, Durian, Rambutan, Carrot (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StarFruit**: from below, does each fruit show a five-pointed star?
+2. **Durian**: do the thorns read as thorns and not as loose blocks, and does the big husk clear the bough?
+3. **Rambutan**: do the hairs stay joined to the fruit while it grows?
+4. **Carrot**: do the roots lean out of the ground with their tips in it? At about 740 prisms, does it grow without a hitch?
+
+## 🔴 The hedge: SolomonsSeal, Asparagus, GarlicScape, SpindleBerry (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SolomonsSeal**: do the bells hang clear of each other in pairs, with the leaves above the stem and never through it?
+2. **Asparagus**: do the scales lie against the shaft, and does the tip close to a point in all four elements?
+3. **GarlicScape**: does each loop clear its own stem, and can a small vessel fly through it?
+4. **SpindleBerry**: does the cap read as four lobes, with the seed hanging out below it?
+
+## 🔴 A kitchen garden: BrusselsSprout, Turnip, Cherry, Aubergine (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Turnip**: does the round body read as closed at a distance, and does its tail run into the ground or lie along it?
+2. **BrusselsSprout**: do the buds read as single balls in rings? At about 700 prisms, does it grow without a hitch?
+3. **Cherry**: do the fruit hang in pairs from one point, clear of the bough?
+4. **Aubergine**: does the lowest fruit clear the ground?
 
 ## 🔴 Plants that carry something round and full: LotusPod, PineCone, PussyWillow, BubbleCoral (2026-12-26)
 
