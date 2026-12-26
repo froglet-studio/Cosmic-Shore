@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Squeeze It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Squeeze It
+  Description: Now this one is true. There is a plant in the forest in Hawaii and it is about knee high, and it has a red thing on it like a pine cone, made of cups. And you get hold of it, and you squeeze, and it is shampoo. I am not making it up. It comes out all over your hand. It is thick and it is clear and it smells of ginger, and you put it on your head, in the rain, and it lathers. And it is better than the one in the bathroom. They put it in the one in the bathroom. And you do stand there, soaking wet, in a forest, with your eyes shut, and you wonder what it was thinking of. Who was it for? It was there forty million years before anybody had any hair. It must have been the nicest surprise. Fly in where the cups have gone, round the light, up the middle, and out over the rims. Shut your eyes if it gets in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ebd416206d96d1e17eebd99093a7a93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c11f5c9e899814aed0c5c0648dc53d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 108811200
+    RestlessExitVolume: 108808000
+    FrenzyEnterVolume: 108858600
+    FrenzyExitVolume: 108849000

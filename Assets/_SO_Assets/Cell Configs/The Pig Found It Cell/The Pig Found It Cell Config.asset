@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Pig Found It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Pig Found It
+  Description: It is a lump. It lives under an oak tree, in the dark, and it looks like something you would have a word with the builder about. It costs three thousand pounds. And you cannot see it, and you cannot grow it, and nobody can find it. Except a pig. A pig can find it. A pig comes along on a bit of string, with a man, and stops, and digs, and there it is. And the pig is so happy. You have never seen anybody so happy. And the man says well done, and gives it an acorn. An acorn. And puts the thing in his pocket. And I have seen the look on that pig. So now they mostly take a dog, because a dog does not know what it has got. But this pig got here first, and there is no man, and there is no string. Fly in at the cut, round the light, through the marbling, and out past the left ear. It is not going to share.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8d83b4d858b4835a7a10ad963f31c9a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 139a206c460dbc7130030fa9525a354e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 45948200
+    RestlessExitVolume: 45945000
+    FrenzyEnterVolume: 45994600
+    FrenzyExitVolume: 45985000
