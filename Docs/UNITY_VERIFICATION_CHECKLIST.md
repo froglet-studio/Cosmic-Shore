@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And the Wardrobe Is Coming on the Next One**: Go with the traffic, just above the hats, and in between the ladders. One of them is coming the other way, so look out for that. Then go up through the wires and along the roofs.
+2. **He Has Taken It Up the Wrong Stairs**: Pick a staircase and follow it up between the houses, all the way to the football pitch at the top. Then come down a different one, through the kites, and find the blue house.
+3. **Which Way Is It Going to Go**: Fly into the cut, over their hats and under the roof of it, and look at all the rings. Then go round the back to the two with the saw, and down the roots to the oxen.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again". Never run in Unity. Toy Box, Cell Selector.

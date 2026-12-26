@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go** (2026-12-25), three cells:
+
+- **And the Wardrobe Is Coming on the Next One**: A street with far too many scooters on it, and something enormous tied on the back of every one. There is a wardrobe, a pig, a bath, a tree in a pot and a family of four. Nobody has ever found out which wire belongs to which house.
+- **He Has Taken It Up the Wrong Stairs**: A hill covered in painted houses, one on top of another, with stairs where the streets ought to be. The postman has gone up four hundred steps with a parcel, and the tall blue house it is for is round the other side.
+- **Which Way Is It Going to Go**: A tree so big that nine people are standing in the bite they have cut out of the front of it. Two more are out on boards at the back, one on each end of a very long saw. Everybody else has pitched their tent where it will not fall, apart from one.
+
 **They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again** (2026-12-25), three cells:
 
 - **They Are Half an Inch Out**: A great steel arch over a harbour, built from both sides at once, on the day the two halves are meant to meet. A man on one half is holding his hand out to a man on the other. All the boats have stopped underneath to see.
