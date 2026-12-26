@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Up the Middle and Down the Sides Cell Config
+  m_EditorClassIdentifier:
+  CellName: Up the Middle and Down the Sides
+  Description: Nobody told it to do this. Put a thin layer of oil in a pan and warm it, slowly, from underneath. The hot part wants to come up. The cold part wants to go down. They cannot both go through the same place at once, and for a bit there is a great deal of pushing. Then they work it out. Up the middle and down the sides. And because everybody has worked it out at once, they are all the same size, and all leaning on each other, so they come out with six corners, like bees. The sun does it. Porridge does it. Go up with the hot, over the top, and down with the cold, and you will be back where you started with your hair warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40e926d67fca44b0c12a790c1bb3e4e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f216b2cda469b26358628009c7e2cc65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 79664200
+    RestlessExitVolume: 79661000
+    FrenzyEnterVolume: 79711600
+    FrenzyExitVolume: 79702000
