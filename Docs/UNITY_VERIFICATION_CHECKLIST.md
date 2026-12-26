@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pass the Salt Along, Would You**: Fly down the table between the two rows of people, under the flags and over the candles, following the arrows all the way to the salt.
+2. **After the Drum, Not on the Drum**: Come up behind a boat over the paddles, go between the horns, cross to the next one, and finish through the lanterns on the quay.
+3. **It Needs a Bit More of Something**: Dive in under the oars and skim the rice between the prawns, go out over the edge, and come back underneath through the fire.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes". Never run in Unity. Toy Box, Cell Selector.

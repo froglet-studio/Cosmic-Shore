@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something** (2026-12-25), three cells:
+
+- **Pass the Salt Along, Would You**: Every table in the village has been put end to end down the middle of the street, and the street goes nearly twice round the world. Everybody is at it. There is soup, and a pie, and a fish that is looking up. The salt is at the other end and it was asked for some time ago.
+- **After the Drum, Not on the Drum**: A race for long thin boats with a dragon's head on the front, a drummer behind it and everybody else paddling. Six of them are going very fast. The seventh is round the other side going in a circle, because half of them were looking at a duck.
+- **It Needs a Bit More of Something**: A pan of rice as wide as the square, with prawns round the edge that are all looking at you, and lemons. Seven cooks are stirring it with oars from the tops of ladders. Underneath is the fire, and going away round the world is the queue, and everybody has brought a plate.
+
 **Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes** (2026-12-25), three cells:
 
 - **Closed on Account of the Volcano**: A smoking mountain with a railway up one side and a cafe all the way round the top. The chairs are stacked and the last train is going down with everybody in it. There is one man still at a table, who has not decided between the cake and the other cake, and the waiter is being very good about it.
