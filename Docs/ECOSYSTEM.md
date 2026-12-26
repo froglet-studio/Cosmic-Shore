@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending** (2026-12-25), three cells:
+
+- **The Shop at the Top Has Run Out of Tea**: A steep mountain in the dark with a path of steps winding round it to a little temple and a bell, with an orange lantern every few steps and people climbing all the way up. The sun is just coming up on one side, and on the other side the shadow of the mountain is a perfect purple triangle
+- **The Audience Is Smaller Than the Choir**: A great shell of a roof over rows and rows of singers in orange, cyan and purple skirts, all facing one conductor on a tower. More of them are still arriving along six roads, two by two, with flags
+- **The Branches Are Bending**: A wood of tall fir trees with orange butterflies hanging asleep all over the branches. On the side that the sun has reached they have all taken off, and one enormous butterfly is flying over the top
+
 **They Think That He Is Their Mother, The Small Ones Are in the Middle, Only the Noses Are Out** (2026-12-25), three cells:
 
 - **They Think That He Is Their Mother**: A very small aeroplane with orange wings, flown by somebody dressed as a bird in a sheet, with forty young cranes following in two long lines. Behind them is cold country with fir trees and marsh, and in front of them are warm fields with farms, where people have come out to wave

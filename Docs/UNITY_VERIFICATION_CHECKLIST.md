@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Shop at the Top Has Run Out of Tea, The Audience Is Smaller Than the Choir, The Branches Are Bending". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Shop at the Top Has Run Out of Tea**: Follow the lanterns round and round the mountain past the people climbing, ring the bell at the top, and look down the far side at the shadow
+2. **The Audience Is Smaller Than the Choir**: Come in over the small audience to the conductor, fly along a row in front of the singers under the roof, then follow one of the roads back down
+3. **The Branches Are Bending**: Start low in the sleeping wood between the trunks, come round into the sun, and go up through the cloud of them to the big one
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Think That He Is Their Mother, The Small Ones Are in the Middle, Only the Noses Are Out (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Think That He Is Their Mother, The Small Ones Are in the Middle, Only the Noses Are Out". Never run in Unity. Toy Box, Cell Selector.
