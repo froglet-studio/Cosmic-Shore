@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put Them Away Nicely Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put Them Away Nicely
+  Description: He did it properly. He wants that understood. He wound them round a bit of card, last January, he put a rubber band on it, and he put it in the box, on the top, on its own, and he shut the lid. And nobody has been in there. And they have come out like this. It has got a bauble in it. It has got a fork in it. She said, do you want some help, and he said no, and that was at half past two. He has found an end. He has been very pleased with that end for some time. And it is dark now, and the tree has got its arms out, and she has been to the shop and bought some more. Fly in at the loop, round the light, over and under and under and over, and out along the plug. Do not pull it. Do not pull it! That is what it wants.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e91243319170c4f3561510f67824437, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c752f00cbe7a28c144bce5231d463161, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 16558200
+    RestlessExitVolume: 16555000
+    FrenzyEnterVolume: 16604600
+    FrenzyExitVolume: 16595000

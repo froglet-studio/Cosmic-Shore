@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Wren in It Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Wren in It Somewhere
+  Description: It was only going to be for the winter. It was going to keep his neck warm. And then it was spring, and he was busy, and one morning there was a noise, and it was coming from him. There were two owls in it. He keeps very still for the owls. There is a hen, he does not know whose hen it is. Something has dug a hole. There are pines in it now, proper ones, and last week a man came round and measured them. And he does not mind, he would not say that he minds, only he had a biscuit on Tuesday and he did not get to the end of it, and he heard somebody say thank you. Fly in at his mouth, he has got it open anyway, round the light, down through the beard between the pines, and out by the hen. There is a wren in it somewhere. He has never seen the wren. He has only heard about it from the owls.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c856fbba559527b907c9984a68630279, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f819511b4a4b180839ffc0a0ec1abb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 44757200
+    RestlessExitVolume: 44754000
+    FrenzyEnterVolume: 44803600
+    FrenzyExitVolume: 44794000
