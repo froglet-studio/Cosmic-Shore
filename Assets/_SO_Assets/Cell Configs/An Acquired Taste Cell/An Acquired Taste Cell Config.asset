@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: An Acquired Taste Cell Config
+  m_EditorClassIdentifier:
+  CellName: An Acquired Taste
+  Description: There is nothing here for years, and then a cabbage, and then one night this. It has no leaves. It has no stem. It has put everything it had into being enormous and spotted and smelling very strongly of old boots, and the flies think that it is wonderful. Fly in low over the five great lobes, over the rim, round the core, and down among the spikes in the bottom of the bowl. It will all be gone by Friday, so please be nice about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73aa3c14581617a976aab527ff40f12e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d3519a088f4ef50bea942e3abf5e243c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 72348200
+    RestlessExitVolume: 72345000
+    FrenzyEnterVolume: 72395600
+    FrenzyExitVolume: 72386000
