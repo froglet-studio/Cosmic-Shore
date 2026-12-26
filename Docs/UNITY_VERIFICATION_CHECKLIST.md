@@ -39611,6 +39611,23 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Nine forests, Keep Your Tips Up to You Can Not See Him (2026-12-26, `claude/forest-cells-115`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{chairlift,windfarmwood,poacher,barcodewood,movingnorth,axehandle,dogtree,goatslog,elephanttree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the nine builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Keep Your Tips Up: along under the wire, between the boots, up one side and down the other, once round the light, and mind the pylons.
+- [ ] They Cannot Get It to Go in Time with the Others: in over the trees, wait for the gap, and go through it, once round the light, and out behind.
+- [ ] They Have Been Right Behind Each Other All Night: low, round the roots, past the lamp and the sack and the bird, up the trunk, once round the light, and do not tread on a stick.
+- [ ] Unexpected Item in the Wood: along the red line, through the fat ones, through the thin ones, over the numbers, once round the light, and out where the gap is.
+- [ ] It Has Got a Bit Warm for Them: up along the line, past the suitcases, past the small one who wants to be carried, once round the light, and up to the one at the front with the map.
+- [ ] They Think They Know the Handle: in along the grain of it, down to the iron, under the edge where the light is, once round, and come out between the ones who are left.
+- [ ] There Is Only the One Tree: along the queue, over the backs and under the tails, once round the light, and come down by the tree.
+- [ ] Neither of Them Is Going to Go Back: along the log, under the two of them, once round the light, and up.
+- [ ] You Can Not See Him: past on the left of him, and past on the right of him, once round the light, and whatever you do, do not look.
+
 ## 🔴 Twelve forests, Somebody Has Put Toast in the Tree to It Says Forty Paces but It Does Not Say Whose (2026-12-26, `claude/forest-cells-114`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wassail,sower,logflume,orienteer,hanami,newcar,roofrack,phonemast,canoelegs,pannage,catstuck,treasurewood}.py`.
