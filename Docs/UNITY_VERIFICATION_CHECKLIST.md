@@ -1977,7 +1977,7 @@ Never opened in Unity; all six flown in Amoebius. Menu_Main, Toy Box, Cell Selec
 5. **That Is Where the City Went From**: look at the back wall for the shape of what was taken out.
 6. **He Was Only Putting Up a Shelf**: find the shelf, and the one book.
 
-## 🔴 He Only Wanted to Fix the Toilet, It Has a Rude Name, They Have Hung Up a Teddy, There Is Dancing under the Lake, The Lake Was Here Yesterday, Wait for the Green Light and Nobody Had Knocked for Five Million Years (2026-12-25)
+## 🔴 He Only Wanted to Fix the Toilet, It Has a Rude Name, They Have Hung Up a Teddy, There Is Dancing under the Lake, The Lake Was Here Yesterday and Wait for the Green Light (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
@@ -1987,7 +1987,6 @@ Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Sel
 4. **There Is Dancing under the Lake**: fly round between two of the couples, and then outside with the carp.
 5. **The Lake Was Here Yesterday**: go down the hole to the lake underneath.
 6. **Wait for the Green Light**: find the sandwich on the thunder.
-7. **Nobody Had Knocked for Five Million Years**: does the light from the man's lamp look right?
 
 ## 🔴 You Can Hear It Growing, That Is the Sea, That Noise, They Were Only Out by That Much, She Has Never Been Wrong Yet, Everybody Hold On to Something, It Gives Everything Back, Nobody Has Moved the Gnomes and They Went Past Two Good Ones (2026-12-25)
 
