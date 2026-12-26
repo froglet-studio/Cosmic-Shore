@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Both Humming Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Both Humming
+  Description: One of them is doing the potatoes. The other one is doing the bit behind the stove that nobody does. They have not said a word since eleven. It is one of those old ones, with no words to it, that you do not know that you know. And it goes out from the one of them in rings, and it goes out from the other one, and they cross. And there are places in the room where the two of them add up, and it is so loud there that the cups are singing. There are places in between where the one goes up just as the other goes down, and it is absolutely quiet, and there is a cat asleep in one. The core is the place in the middle. It is exactly as far from the one as it is from the other, and so it gets everything twice. It had not been going to join in. They have not looked up. In a minute they are both going to do the high bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 863c694cfa6ae70359a5f115c51a1733, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6ccd15f4b4f1c2c9177d0e71091bd7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 94910200
+    RestlessExitVolume: 94907000
+    FrenzyEnterVolume: 94962600
+    FrenzyExitVolume: 94953000
