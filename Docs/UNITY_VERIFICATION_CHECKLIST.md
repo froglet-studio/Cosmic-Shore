@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hit It Until It Stops Leaking**: Go in over the top, down between the staves and the fire and round once, then out past the coopers with their hammers
+2. **Do Not Lean on That**: Fly along the street between the shelves, low, without touching anything. Then go up over the roofs to find the goat, and round the kilns, which are not to be opened.
+3. **France Is That One**: Start at the white cliffs, where it seemed like a good idea. Go along the foam until you catch her up, under the soup, past the jellyfish and in front of the big ships, and up the beach to the tower.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down". Never run in Unity. Toy Box, Cell Selector.

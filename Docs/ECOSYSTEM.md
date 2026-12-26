@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One** (2026-12-25), three cells:
+
+- **Hit It Until It Stops Leaking**: one enormous barrel round the core, being pulled into shape with a rope, with the fire lit inside it
+- **Do Not Lean on That**: Ten thousand pots, put out to dry in the sun on every step and every wall and every roof. The whole street is made of pots, all the way round. It has only ever gone wrong twice. Somebody has let the goat out.
+- **France Is That One**: It is thirty-three kilometres, and she has greased herself all over like a cake tin. There is somebody in the boat with some soup on the end of a pole. She will know it by the tower. She cannot see the tower yet.
+
 **You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down** (2026-12-25), three cells:
 
 - **You Would Not Know It Was a Bridge**: There are houses on both sides, all the way along, and shops underneath them with their signs out over the street. It is only when somebody opens a back window to throw something out that you hear the river. That one leans. They have asked it not to.
