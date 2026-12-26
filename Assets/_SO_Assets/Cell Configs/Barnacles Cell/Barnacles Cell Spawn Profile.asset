@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Barnacles Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9f8cf40c908f1146fd3373546609f824, type: 2}
+  - {fileID: 11400000, guid: 829041fd27347e3b9c8d3c92c8474b09, type: 2}
+  - {fileID: 11400000, guid: 4beb0547cfac634cf8dfd05ff666ff4f, type: 2}
+  - {fileID: 11400000, guid: 79d4993ec481bdf536177857c97fc3b9, type: 2}
+  - {fileID: 11400000, guid: da7c4e851ea7551079a22f8dd9d9c375, type: 2}
+  - {fileID: 11400000, guid: 7b663d5bed268d6889be93b4df636ad6, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 62a30981533145a5b66304c04e7c50e0, type: 2}
+  - {fileID: 11400000, guid: 28c9a96388684fa0b3b10b9dbea56c70, type: 2}
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}
+  - {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
+  - {fileID: 11400000, guid: d1c93e09237e9d777ead22f95a418e30, type: 2}
+  - {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}

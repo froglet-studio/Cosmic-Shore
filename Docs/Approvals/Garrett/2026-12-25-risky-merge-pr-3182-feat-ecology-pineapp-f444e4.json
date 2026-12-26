@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-25-risky-merge-pr-3182-feat-ecology-pineapp-f444e4",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-25T19:23:16+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3182 (feat(ecology): pineapple, maize, boojum, snowdrop and torch lily) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/wild-flora-39",
+  "pr": 3182,
+  "commit": "fab5008d1",
+  "paths": [
+    ".claude/skills/flora/SKILL.md",
+    "Assets/_Prefabs/FloraAndFauna/BoojumFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/BoojumFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/MaizeFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/MaizeFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/PineappleFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/PineappleFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/SnowdropFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/SnowdropFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/TorchLilyFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/TorchLilyFlora.prefab.meta",
+    "Assets/_SO_Assets/Lifeforms/Figures/Boojum.bytes",
+    "Assets/_SO_Assets/Lifeforms/Figures/Boojum.bytes.meta",
+    "Assets/_SO_Assets/Lifeforms/Figures/Maize.bytes",
+    "Assets/_SO_Assets/Lifeforms/Figures/Maize.bytes.meta",
+    "Assets/_SO_Assets/Lifeforms/Figures/Pineapple.bytes",
+    "Assets/_SO_Assets/Lifeforms/Figures/Pineapple.bytes.meta",
+    "Assets/_SO_Assets/Lifeforms/Figures/Snowdrop.bytes",
+    "Assets/_SO_Assets/Lifeforms/Figures/Snowdrop.bytes.meta",
+    "Assets/_SO_Assets/Lifeforms/Figures/TorchLily.bytes",
+    "Assets/_SO_Assets/Lifeforms/Figures/TorchLily.bytes.meta",
+    "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset",
+    "Docs/Approvals/Yash/2026-12-24-five-more-plants-any-cell-can-use-pineap-9d9b0f.json",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Tools/Build/cell_kit/waiting/species/Boojum-Flora",
+    "Tools/Build/cell_kit/waiting/species/Maize-Flora",
+    "Tools/Build/cell_kit/waiting/species/Pineapple-Flora",
+    "Tools/Build/cell_kit/waiting/species/Snowdrop-Flora",
+    "Tools/Build/cell_kit/waiting/species/TorchLily-Flora",
+    "Tools/Build/crop_figures.py"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}

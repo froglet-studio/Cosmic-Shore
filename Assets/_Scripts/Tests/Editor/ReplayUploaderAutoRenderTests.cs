@@ -27,6 +27,19 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AMatchIsFilmedLive_OnlyWhereTheVideoCanBeUploaded_AndTheGpuHasRoom()
+        {
+            Assert.IsTrue(ReplayLiveRecorder.RecordsLive(true, configured: true, renderAfterPlay: true, integratedGpu: false));
+            Assert.IsFalse(ReplayLiveRecorder.RecordsLive(true, configured: false, renderAfterPlay: true, integratedGpu: false),
+                "no server and key: the video could never be uploaded");
+            Assert.IsFalse(ReplayLiveRecorder.RecordsLive(true, configured: true, renderAfterPlay: true, integratedGpu: true),
+                "built-in graphics: the replay is rendered after Play instead");
+            Assert.IsTrue(ReplayLiveRecorder.RecordsLive(true, configured: true, renderAfterPlay: false, integratedGpu: true),
+                "nothing would render it afterwards, so the live recording is the only video");
+            Assert.IsFalse(ReplayLiveRecorder.RecordsLive(false, configured: true, renderAfterPlay: true, integratedGpu: false));
+        }
+
+        [Test]
         public void OnlyTheReplaysOfThePlayTestThatEnded_WaitForARender()
         {
             Assert.IsTrue(ReplayUploadQueue.WaitsForRender(true, hasVideo: false, PlayBegan.AddMinutes(3), PlayBegan));

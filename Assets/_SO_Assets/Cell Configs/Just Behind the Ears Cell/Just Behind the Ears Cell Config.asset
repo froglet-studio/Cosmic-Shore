@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just Behind the Ears Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just Behind the Ears
+  Description: Squeeze. The core has been in this bottle since before the war, there is about an inch of it left, and she only wears it to funerals and to things with dancing. The glass is cut so that it looks as though there is more of it than there is. There is a soft round bulb with a net on, and a tassel, because somebody thought that if you were going to squeeze a thing it ought to be dressed. Puff. It has gone everywhere. Go into it with your mouth shut. It is a rose, first, and that goes, and then it is somebody's coat, and right at the end when all the rest has left there is something that is not nice at all, that comes out of a whale, and that is the part that stays on the pillow. Not so much. Just behind the ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7daa1c02a2cc98187db75f7906292f64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec349c183399c0edb77a396ff147ad5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 35117200
+    RestlessExitVolume: 35114000
+    FrenzyEnterVolume: 35165600
+    FrenzyExitVolume: 35156000

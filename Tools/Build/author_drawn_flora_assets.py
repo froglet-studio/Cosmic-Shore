@@ -50,7 +50,7 @@ SPECIES = {
                 "up and ending in a small open star", sp(
         initialTips=30, maxTips=30, maxDepth=9, maxTotalSpawnedObjects=640, segmentLength=4.0,
         stemScale=(0.42, 0.42, 0.92), leafScale=(0.5, 0.5, 0.62), depthTaper=0.97, prismJitter=0.05,
-        tropism=0.35, wander=0.03, spreadDegrees=62, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
+        tropism=0.35, wander=0.0, spreadDegrees=62, shootLayout=3, rootStandoff=9.0, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
         whorlAlternateScale=1.0, terminalWhorlScale=1.0, leafSize=(3.0, 3.0, 1.0), growPeriod=0.8)),
     "Quill": ("one feather: a bare quill, then a vane of paired barbs that swells and closes to a point, the whole "
               "feather bowing back at its tip", sp(
@@ -73,6 +73,48 @@ SPECIES = {
         tropism=0.0, wander=0.0, spreadDegrees=150, shootLayout=1, rootStandoff=5.0, leafArrangement=2, whorlBelly=0.9,
         whorlStartDepth=2, whorlEvery=2, whorlLeaves=4, whorlRadius=7.2, leafPitchDegrees=-30, whorlAlternateScale=0.75,
         leafSize=(2.6, 2.6, 1.0), growPeriod=0.8)),
+    "Lotus": ("a lotus flower: sixteen broad petals spread over a bowl, each one shoot with pairs of flat leaves for its "
+              "blade, the outer ones lying open and the inner ones standing", sp(
+        initialTips=16, maxTips=16, maxDepth=9, maxTotalSpawnedObjects=720, segmentLength=3.4,
+        stemScale=(0.35, 0.25, 0.96), leafScale=(0.16, 1.15, 1.0), depthTaper=1.0, prismJitter=0.02,
+        tropism=0.0, wander=0.0, spreadDegrees=74, shootLayout=3, rootStandoff=6.0, curlDegrees=-14, leafArrangement=1,
+        whorlBelly=0.88, whorlStartDepth=1, whorlEvery=1, whorlLeaves=2, whorlRadius=6.4, leafPitchDegrees=-12,
+        whorlAlternateScale=1.0, leafSize=(3.0, 3.0, 1.0), growPeriod=0.7)),
+    "Conifer": ("a closed pine cone: sixty broad scales set at the golden angle on a body twice as long as it is wide, so "
+                "they line up in spirals both ways, each lapping the one above and all turning up to a point", sp(
+        initialTips=60, maxTips=60, maxDepth=3, maxTotalSpawnedObjects=960, segmentLength=3.6,
+        stemScale=(0.45, 0.25, 0.98), leafScale=(0.22, 1.15, 1.0), depthTaper=1.0, prismJitter=0.02,
+        tropism=1.0, wander=0.0, spreadDegrees=165, shootLayout=3, rootStandoff=7.0, layoutStretch=2.2, curlDegrees=-20,
+        leafArrangement=1, whorlBelly=0.5, whorlStartDepth=1, whorlEvery=1, whorlLeaves=2, whorlRadius=5.2, whorlFlare=0.0,
+        leafPitchDegrees=0, whorlAlternateScale=1.0, leafSize=(3.2, 3.2, 1.0), growPeriod=0.6)),
+    "Radiolarian": ("a glass globe inside a glass globe: forty needles run straight out from the crystal, and each opens "
+                    "a flat star of struts where it passes through either shell", sp(
+        initialTips=40, maxTips=40, maxDepth=8, maxTotalSpawnedObjects=1230, segmentLength=3.6,
+        stemScale=(0.25, 0.25, 0.95), leafScale=(0.3, 0.3, 1.0), depthTaper=0.98, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=0, shootLayout=2, rootStandoff=8.0, whorlStartDepth=1, whorlEvery=4,
+        whorlLeaves=5, whorlRadius=3.0, whorlFlare=2.2, leafPitchDegrees=0, whorlAlternateScale=1.0, terminalWhorlScale=0.0,
+        leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Diatom": ("a round glass shell, flat: eighteen spokes in one plane, tied by rings that widen from the open hub to the "
+               "rim", sp(
+        initialTips=18, maxTips=18, maxDepth=8, maxTotalSpawnedObjects=760, segmentLength=2.7,
+        stemScale=(0.22, 0.4, 0.98), leafScale=(0.45, 0.5, 0.98), depthTaper=1.0, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=170, shootLayout=1, rootStandoff=6.0, leafArrangement=2,
+        whorlStartDepth=1, whorlEvery=1, whorlLeaves=2, whorlRadius=1.2, whorlFlare=2.7, leafPitchDegrees=0,
+        whorlAlternateScale=1.0, leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Navicula": ("a glass boat: one straight keel with ribs square to it either side, longest before the middle and "
+                 "closing to a point at both ends", sp(
+        initialTips=1, maxTips=1, maxDepth=24, maxTotalSpawnedObjects=220, segmentLength=2.7, segmentTaper=1.0,
+        stemScale=(0.5, 0.9, 0.98), leafScale=(0.5, 0.45, 0.97), depthTaper=1.0, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=0, leafArrangement=1, whorlBelly=1.0, whorlStartDepth=1, whorlEvery=1,
+        whorlLeaves=4, whorlRadius=5.2, whorlFlare=0.0, leafPitchDegrees=8, whorlAlternateScale=0.8,
+        leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Frogspawn": ("a clear egg: thirty-four short shoots stand on a hollow ball round the crystal, each opening one flat "
+                  "five-pointed star, so the shell is mostly windows", sp(
+        initialTips=34, maxTips=34, maxDepth=1, maxTotalSpawnedObjects=400, segmentLength=2.6,
+        stemScale=(0.5, 0.5, 0.6), leafScale=(0.9, 0.22, 0.9), depthTaper=1.0, prismJitter=0.03,
+        tropism=0.0, wander=0.0, spreadDegrees=0, shootLayout=2, rootStandoff=10.0, whorlStartDepth=99, whorlEvery=1,
+        whorlLeaves=5, whorlRadius=4.0, whorlFlare=0.0, leafPitchDegrees=8, whorlAlternateScale=1.0,
+        terminalWhorlScale=1.0, leafSize=(2.4, 2.4, 1.0), growPeriod=0.6)),
 }
 
 

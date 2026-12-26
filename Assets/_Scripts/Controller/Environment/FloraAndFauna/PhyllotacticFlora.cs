@@ -100,11 +100,15 @@ namespace CosmicShore.Gameplay
         [SerializeField, Range(0f, 180f)] float spreadDegrees = 20f;
         [Tooltip("How the first shoots stand round the crystal. Cone: tilted off the axis by the spread, each turned " +
                  "the golden angle from the last. Fan: side by side in one plane, from -spread to +spread. Ball: evenly " +
-                 "over a whole sphere, whatever the spread.")]
+                 "over a whole sphere, whatever the spread. Dome: evenly over the cap of that sphere within the spread.")]
         [SerializeField] ShootLayout shootLayout = ShootLayout.Cone;
-        [Tooltip("Fan and Ball only: how far from the crystal each root stands, along its own heading, on a bare stalk. " +
+        [Tooltip("Not for a Cone: how far from the crystal each root stands, along its own heading, on a bare stalk. " +
                  "Far enough apart that neighbouring roots do not refuse each other's ground.")]
         [SerializeField, Min(0f)] float rootStandoff;
+
+        [Tooltip("Ball and Dome only: how much longer than wide the body the roots stand on is, along the growth axis. " +
+                 "1 = round, 2 = a pine cone, under 1 = a cushion.")]
+        [SerializeField, Range(0.25f, 4f)] float layoutStretch = 1f;
         [Tooltip("Constant downward bias added to every heading step (world -Y). Turns a mast " +
                  "into an arching frond or a weeping form; 0 for anything that should stand up.")]
         [SerializeField, Range(0f, 1f)] float gravityDroop;
@@ -157,13 +161,17 @@ namespace CosmicShore.Gameplay
         // above any per-step drift so a genuine duplicate always is (the GyroidAssembler rule).
         const float ClaimRadiusFraction = 0.4f;
 
-        // A shoot with nowhere to go gives up after this many refused sites in a row, in a plant that holds its form and in
-        // every preview (which has no later in which a site could free). High, because the shoots of a crowded crown (the
-        // Anemone) are refused a hundred times over before they find their way out.
-        const int MaxRefusals = 200;
+        // In a plant that holds its form, a shoot with nowhere to go waits where it is, never turning aside. The wait is in
+        // seconds, not ticks, because it has to outlast another grower's claim on the site however fast this plant ticks;
+        // then the figure ends there. Any other plant's shoot keeps trying new ways, except in a preview, which has no later
+        // in which a site could free.
+        const float FigureWaitSeconds = PrismSpatialIndex.ReservationTtlSeconds * 4f;
+        const int PreviewRefusals = 200;
+
+        const int MendLooksPerTick = 24;
 
         /// <summary>How the first shoots stand round the crystal (the "Heading" group's shootLayout).</summary>
-        public enum ShootLayout { Cone = 0, Fan = 1, Ball = 2 }
+        public enum ShootLayout { Cone = 0, Fan = 1, Ball = 2, Dome = 3 }
 
         /// <summary>Where a whorl's leaves stand round the stem (the "whorl" group's leafArrangement).</summary>
         public enum LeafArrangement { Spiral = 0, PairsAcross = 1, PairsInPlane = 2 }
@@ -175,7 +183,7 @@ namespace CosmicShore.Gameplay
             public int depth;
             public float roll;              // golden-angle phase carried down the stem
             public Vector3 face;            // square to the plane this shoot leans and curls in
-            public int refusals;            // sites refused in a row
+            public float refusedSince;      // when its next site was first refused; 0 while it grows
         }
 
         struct SpawnOrder
@@ -187,6 +195,7 @@ namespace CosmicShore.Gameplay
             public Vector3 scale;
             public bool becomesTip;
             public float decidedAt;
+            public GameObject mends;    // set: the prism goes back on this standing limb, and no limb grows
         }
 
         // A Frenzy hold can outlive a site claim; an order whose claim lapsed could overlap
@@ -199,6 +208,7 @@ namespace CosmicShore.Gameplay
             public Tip tip;     // the shoot as it stood here, ready to grow on
             public Tip from;    // the shoot this node grew from: the limb its leaves hang on
             public bool ended;  // the shoot found no site past here, so the figure ends here
+            public HealthPrism prism;
         }
 
         readonly Dictionary<GameObject, StemNode> _stem = new();
@@ -206,6 +216,9 @@ namespace CosmicShore.Gameplay
         readonly HashSet<GameObject> _carriers = new();
         int _formPrisms;        // how many prisms the finished figure held; 0 until it is finished
         int _mendCursor;
+        GameObject[] _roots;    // each shoot's root limb
+        int _roundPrisms = -1;  // finishing the figure: the prisms standing when this round over its nodes began,
+        int _roundLeft;         // and the nodes the round still has to visit
 
         readonly List<Tip> _tips = new();
         readonly Queue<SpawnOrder> _pending = new();
@@ -238,6 +251,7 @@ namespace CosmicShore.Gameplay
             if (tuning.PlantScale > 0f)
             {
                 _plantScale = tuning.PlantScale;
+                _scaleStated = true;
                 segmentLength *= _plantScale;
                 whorlRadius *= _plantScale;
                 rootStandoff *= _plantScale;
@@ -325,8 +339,9 @@ namespace CosmicShore.Gameplay
             {
                 // Site taken (a neighbour plant, or a sibling tip this same tick). Keep the tip
                 // alive with a nudged heading - next tick it tries elsewhere. Nothing is lost.
-                tip.heading = (heading + Random.onUnitSphere * 0.6f).normalized;
-                if (++tip.refusals >= MaxRefusals && holdsForm)
+                if (!holdsForm) tip.heading = (heading + Random.onUnitSphere * 0.6f).normalized;
+                else if (tip.refusedSince <= 0f) tip.refusedSince = Time.time;
+                else if (Time.time - tip.refusedSince > FigureWaitSeconds)
                 {
                     if (_stem.TryGetValue(tip.gameObject, out var end))
                     {
@@ -373,12 +388,15 @@ namespace CosmicShore.Gameplay
                 DecideWhorl(tip, pos, heading, nodeDepth, terminalWhorlScale, terminal: true);
         }
 
-        bool Standing(GameObject limb) => limb && limb.transform.IsChildOf(transform);
+        bool Standing(GameObject limb) => limb && limb.transform.IsChildOf(transform) &&
+                                          limb.TryGetComponent(out Spindle spindleOfLimb) && !spindleOfLimb.IsLeaving;
 
         /// <summary>
         /// The whole life of a finished figure (<see cref="holdsForm"/>): while it holds all it had, nothing. When it has
-        /// been grazed, a bitten stem grows on from the bite, then a few nodes a tick re-open their leaves. A leaf that
-        /// still stands holds its site (<see cref="Claim"/>), so only the missing ones come back.
+        /// been grazed, a bitten stem grows on from the bite, a shoot eaten to
+        /// the ground starts again at the crystal, then a few nodes a tick are made whole: the stem prism if it is
+        /// gone, and the leaves. A leaf that still stands holds its site (<see cref="Claim"/>), so only the missing ones
+        /// come back.
         /// </summary>
         void MendForm()
         {
@@ -402,22 +420,53 @@ namespace CosmicShore.Gameplay
 
             foreach (var limb in _stemScratch)
                 if (!_stem[limb].ended && _stem[limb].tip.depth < maxDepth && !_carriers.Contains(limb)) Keep(_stem[limb].tip);
-            if (_tips.Count > 0) return;
+            if (_tips.Count > 0 || ReseedLostRoot()) return;
 
             if (_formPrisms == 0)
             {
-                _formPrisms = live;     // every shoot is full length: this is the figure
-                return;
+                // Every shoot is full length, but a birth that waited too long in the queue was dropped
+                // (MaxOrderAgeSeconds), so go over every node; the figure is what stands when a whole round adds nothing.
+                if (live != _roundPrisms) (_roundPrisms, _roundLeft) = (live, _stemScratch.Count);
+                else if (_roundLeft <= 0)
+                {
+                    _formPrisms = live;
+                    return;
+                }
             }
 
-            for (int i = 0; i < growthsPerTick && _stemScratch.Count > 0; i++)
+            // A whole node costs only the look, so a tick passes over many of them to reach the few that were bitten.
+            int looks = Mathf.Min(MendLooksPerTick, _stemScratch.Count);
+            for (int mended = 0; looks > 0 && mended < growthsPerTick; looks--)
             {
+                _roundLeft--;
+                int queued = _pending.Count;
                 _mendCursor = (_mendCursor + 1) % _stemScratch.Count;
                 var limb = _stemScratch[_mendCursor];
                 var node = _stem[limb];
+                if (!node.prism || node.prism.destroyed || node.prism.LifeForm != this) DecideStemMend(limb, node.tip);
                 if (node.tip.depth > 0)
                     DecideLeaves(node.from, limb.transform.position, node.tip.heading, node.tip.depth);
+                if (_pending.Count > queued) mended++;
             }
+        }
+
+        /// <summary>Lays a stem prism back on a limb that lost it and stood, held up by what grows from it.</summary>
+        void DecideStemMend(GameObject limb, Tip node)
+        {
+            Vector3 pos = limb.transform.position;
+            if (!Claim(pos, 0f)) return;
+            _pending.Enqueue(new SpawnOrder
+            {
+                parent = node,
+                position = pos,
+                rotation = node.depth == 0 ? CollarFacing(node.heading, _axis) : SpawnPoint.LookRotation(node.heading, _axis),
+                scale = node.depth == 0
+                    ? CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f))
+                    : StemPrismScale(node.depth, segmentLength * Mathf.Pow(segmentTaper, node.depth - 1), 1f),
+                mends = limb,
+                decidedAt = Time.time,
+            });
+            QueueDrain();
         }
 
         /// <summary>
@@ -570,6 +619,9 @@ namespace CosmicShore.Gameplay
         /// <summary><see cref="FloraVariantTuning.PlantScale"/>: 1 = the plant as authored.</summary>
         float _plantScale = 1f;
 
+        /// <summary>A config that states a scale, 1 included, asks for the plant as it was drawn at that size.</summary>
+        bool _scaleStated;
+
         /// <summary>Floored at the prism scale animator's 0.5 minimum so nothing silently clamps.</summary>
         static Vector3 Floor(Vector3 s) =>
             new(Mathf.Max(0.5f, s.x), Mathf.Max(0.5f, s.y), Mathf.Max(0.5f, s.z));
@@ -653,7 +705,7 @@ namespace CosmicShore.Gameplay
                 // A plant grown by PlantScale is a size nobody has seen trimmed, and its longer stems would
                 // gap at the 10 u ceiling - so a scaled plant is ADMITTED. An unscaled one keeps the shipped
                 // trim below (Docs/ECOSYSTEM.md 34.9), so no existing garden changes look.
-                if (!Mathf.Approximately(_plantScale, 1f)) healthPrism.AdmitTargetScale(_pendingPrismScale.Value);
+                if (_scaleStated) healthPrism.AdmitTargetScale(_pendingPrismScale.Value);
                 healthPrism.TargetScale = _pendingPrismScale.Value;
             }
             _pendingPrismScale = null;
@@ -667,6 +719,37 @@ namespace CosmicShore.Gameplay
             // with no way to play-test it here. Filed rather than smuggled in.
         }
 
+        /// <summary>
+        /// Files a prism with this plant at its own size and starts its life. <see cref="HealthPrism.Initialize"/>
+        /// files it a SECOND time, after <c>Prism.ResetState</c> has closed the window the first filing opened, so
+        /// a size stated only once is replaced by the plain leaf cross-section: a scaled plant's stems and blades all
+        /// stood as chips a couple of units long (Docs/ECOSYSTEM.md 72). An unscaled plant keeps that look, which is
+        /// the one every shipped garden and its volume ladder was judged on.
+        /// </summary>
+        void FileAtSize(HealthPrism prism, Vector3 scale)
+        {
+            _pendingPrismScale = scale;
+            AddHealthBlock(prism);
+            if (_scaleStated) _pendingPrismScale = scale;
+            prism.Initialize("flora");
+            _pendingPrismScale = null;
+        }
+
+        /// <summary>Lays one prism on a limb, at the limb's own place.</summary>
+        HealthPrism LayPrism(Transform limb, Vector3 position, Quaternion rotation, Vector3 scale)
+        {
+            var leaf = EnvironmentPrismPool.Get(healthPrism, position, rotation);
+            leaf.transform.SetParent(limb, false);
+            leaf.transform.localPosition = Vector3.zero;
+            leaf.transform.rotation = rotation;
+            leaf.LifeForm = this;
+            leaf.ChangeTeam(domain);
+            FileAtSize(leaf, scale);
+            // Growth is this plant's feeding - see Flora.NotifyGrew.
+            NotifyGrew();
+            return leaf;
+        }
+
         void Execute(SpawnOrder order)
         {
             // The parent spindle may have been eaten between decision and drain; the claimed site
@@ -674,21 +757,21 @@ namespace CosmicShore.Gameplay
             // A pooled limb is not destroyed when it dies (SpindlePool), so also ask whether it is still ours.
             if (!order.parent.gameObject || !order.parent.gameObject.transform.IsChildOf(transform)) return;
 
+            if (order.mends)
+            {
+                if (!Standing(order.mends) || !_stem.TryGetValue(order.mends, out var node)) return;
+                node.prism = LayPrism(order.mends.transform, order.position, order.rotation, order.scale);
+                _stem[order.mends] = node;
+                return;
+            }
+
             var newSpindle = SpindlePool.Get(spindle, order.position, order.rotation, order.parent.gameObject.transform);
             newSpindle.LifeForm = this;
             AddSpindle(newSpindle);
+            // A limb from the pool may be one this plant lost a moment ago; it is no longer the node it was.
+            _stem.Remove(newSpindle.gameObject);
 
-            var leaf = EnvironmentPrismPool.Get(healthPrism, order.position, order.rotation);
-            leaf.transform.SetParent(newSpindle.transform, false);
-            leaf.transform.localPosition = Vector3.zero;
-            leaf.transform.localRotation = Quaternion.identity;
-            leaf.LifeForm = this;
-            leaf.ChangeTeam(domain);
-            _pendingPrismScale = order.scale;
-            AddHealthBlock(leaf);
-            leaf.Initialize("flora");
-            // Growth is this plant's feeding - see Flora.NotifyGrew.
-            NotifyGrew();
+            var leaf = LayPrism(newSpindle.transform, order.position, order.rotation, order.scale);
 
             if (!order.becomesTip) return;
 
@@ -703,7 +786,7 @@ namespace CosmicShore.Gameplay
                 face = order.parent.face,
             };
             Keep(grown);
-            if (holdsForm) _stem[grown.gameObject] = new StemNode { tip = grown, from = order.parent };
+            if (holdsForm) _stem[grown.gameObject] = new StemNode { tip = grown, from = order.parent, prism = leaf };
 
             // Split: past the branch depth a node may fork, so the plant fills volume instead of
             // growing one wire. Bounded by maxTips.
@@ -734,7 +817,7 @@ namespace CosmicShore.Gameplay
         // ── Seeding / reawakening ─────────────────────────────────────────────
 
         /// <summary>A direction square to the growth axis: where the cone starts turning, and the way a fan faces.</summary>
-        static Vector3 AcrossAxis(Vector3 axis) =>
+        internal static Vector3 AcrossAxis(Vector3 axis) =>
             Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.95f ? Vector3.right : Vector3.up).normalized;
 
         /// <summary>
@@ -762,16 +845,19 @@ namespace CosmicShore.Gameplay
             }
             else
             {
-                float up = 1f - 2f * (i + 0.5f) / initialTips;      // equal areas of the sphere, golden angle round it
+                // Equal areas of the sphere, or of its cap, with the golden angle round it.
+                float rim = shootLayout == ShootLayout.Dome ? Mathf.Cos(spreadDegrees * Mathf.Deg2Rad) : -1f;
+                float up = 1f - (1f - rim) * (i + 0.5f) / initialTips;
                 Vector3 round = Quaternion.AngleAxis(i * GoldenAngle * Mathf.Rad2Deg, axis) * basis;
                 heading = (axis * up + round * Mathf.Sqrt(Mathf.Max(0f, 1f - up * up))).normalized;
             }
             // Each collar lies along its own shoot, so the heart's clearance is measured along that shoot.
             root = heading * Mathf.Max(rootStandoff, HeartSeatDistance(collar));
+            if (shootLayout != ShootLayout.Fan) root += axis * (Vector3.Dot(root, axis) * (layoutStretch - 1f));
         }
 
-        /// <summary>Square to the plane shoot <paramref name="i"/> leans in: the way a fan faces, or the line a cone's
-        /// (or a ball's) shoot is tilted about.</summary>
+        /// <summary>Square to the plane shoot <paramref name="i"/> leans in: the way a fan faces, or the line any
+        /// other shoot is tilted about.</summary>
         Vector3 ShootFace(int i, Vector3 axis)
         {
             Vector3 basis = AcrossAxis(axis);
@@ -791,48 +877,66 @@ namespace CosmicShore.Gameplay
 
         void SeedTips()
         {
-            for (int i = 0; i < initialTips; i++)
+            if (holdsForm) _roots = new GameObject[initialTips];
+            for (int i = 0; i < initialTips; i++) SeedShoot(i);
+        }
+
+        /// <summary>Starts shoot <paramref name="i"/> at the crystal: a bare stalk limb, the root on its end, and a tip.</summary>
+        void SeedShoot(int i)
+        {
+            float roll = i * GoldenAngle;
+
+            // The root collar: shorter than a segment but half again as thick - a plant sits
+            // on a base, it does not sprout from a twig.
+            var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
+
+            // THE HEART SEAT (Docs/ECOSYSTEM.md §65): the collar used to be centred ON the crystal,
+            // which every species' collar swallowed. It now stands off it by the heart's
+            // clearance (HeartSeatDistance), on a stalk limb grown from the heart, so the plant
+            // still grows outward from its crystal and every limb keeps its path to it.
+            Vector3 heart = HeartTransform.position;
+            SeatShoot(i, _axis, collar, out Vector3 heading, out Vector3 root0);
+            root0 += heart;
+
+            var stalk = AddSpindle();
+            stalk.transform.position = heart;
+            SafeLookRotation.TrySet(stalk.transform, root0 - heart, stalk);
+            StretchFreshLimb(stalk, (root0 - heart).magnitude);
+
+            var root = AddSpindle();
+            root.transform.position = root0;
+            root.AttachToParent(stalk);
+
+            var leaf = EnvironmentPrismPool.Get(healthPrism, root0, transform.rotation);
+            leaf.transform.SetParent(root.transform, false);
+            leaf.transform.localPosition = Vector3.zero;
+            if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
+            leaf.LifeForm = this;
+            leaf.ChangeTeam(domain);
+            FileAtSize(leaf, collar);
+
+            var shoot = new Tip
             {
-                float roll = i * GoldenAngle;
+                gameObject = root.gameObject, heading = heading, depth = 0, roll = roll, face = ShootFace(i, _axis),
+            };
+            Keep(shoot);
+            if (!holdsForm) return;
+            _stem[shoot.gameObject] = new StemNode { tip = shoot, prism = leaf };
+            _roots[i] = shoot.gameObject;
+        }
 
-                // The root collar: shorter than a segment but half again as thick - a plant sits
-                // on a base, it does not sprout from a twig.
-                var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
-
-                // THE HEART SEAT (Docs/ECOSYSTEM.md §65): the collar used to be centred ON the crystal,
-                // which every species' collar swallowed. It now stands off it by the heart's
-                // clearance (HeartSeatDistance), on a stalk limb grown from the heart, so the plant
-                // still grows outward from its crystal and every limb keeps its path to it.
-                Vector3 heart = HeartTransform.position;
-                SeatShoot(i, _axis, collar, out Vector3 heading, out Vector3 root0);
-                root0 += heart;
-
-                var stalk = AddSpindle();
-                stalk.transform.position = heart;
-                SafeLookRotation.TrySet(stalk.transform, root0 - heart, stalk);
-                StretchFreshLimb(stalk, (root0 - heart).magnitude);
-
-                var root = AddSpindle();
-                root.transform.position = root0;
-                root.AttachToParent(stalk);
-
-                var leaf = EnvironmentPrismPool.Get(healthPrism, root0, transform.rotation);
-                leaf.transform.SetParent(root.transform, false);
-                leaf.transform.localPosition = Vector3.zero;
-                if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
-                leaf.LifeForm = this;
-                leaf.ChangeTeam(domain);
-                _pendingPrismScale = collar;
-                AddHealthBlock(leaf);
-                leaf.Initialize("flora");
-
-                var shoot = new Tip
-                {
-                    gameObject = root.gameObject, heading = heading, depth = 0, roll = roll, face = ShootFace(i, _axis),
-                };
-                Keep(shoot);
-                if (holdsForm) _stem[shoot.gameObject] = new StemNode { tip = shoot };
+        /// <summary>A figure's shoot that was eaten to the ground starts again from the crystal, one a tick.</summary>
+        bool ReseedLostRoot()
+        {
+            for (int i = 0; i < _roots.Length; i++)
+            {
+                if (Standing(_roots[i])) continue;
+                SeatShoot(i, _axis, CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f)), out _, out Vector3 root);
+                if (!Claim(HeartTransform.position + root, 0f)) continue;
+                SeedShoot(i);
+                return true;
             }
+            return false;
         }
 
         /// <summary>
@@ -983,8 +1087,8 @@ namespace CosmicShore.Gameplay
             if (IntrudesOnHeart(Vector3.zero, pos, SpawnPoint.LookRotation(heading, axis), stem) ||
                 !ClaimPreview(claims, pos, len))
             {
-                tip.Heading = (heading + PreviewOnUnitSphere() * 0.6f).normalized;
-                if (++tip.Refusals < MaxRefusals && tips.Count < maxTips) tips.Add(tip);
+                if (!holdsForm) tip.Heading = (heading + PreviewOnUnitSphere() * 0.6f).normalized;
+                if (++tip.Refusals < (holdsForm ? 1 : PreviewRefusals) && tips.Count < maxTips) tips.Add(tip);
                 return;
             }
 

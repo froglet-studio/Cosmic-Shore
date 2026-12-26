@@ -294,10 +294,10 @@ namespace CosmicShore.Gameplay
             if (!IsSimAuthority) return;
 
             bool merged = _givenColony >= 0 && _givenColony < _lib.Colonies.Length;
-            _colony = merged ? _givenColony : RandomColony();
+            _colony = merged ? _givenColony : ColonyToBeBornAs();
             if (_colony < 0)
             {
-                CSDebug.LogError($"{nameof(ShapeshifterColony)} on {name}: the library has no colony of tier {tier}.");
+                CSDebug.LogError($"{nameof(ShapeshifterColony)} on {name}: the library has no colony of tier {tier} named '{bornAs}'.");
                 return;
             }
             var colony = _lib.Colonies[_colony];
@@ -330,6 +330,7 @@ namespace CosmicShore.Gameplay
                 _bornAt = Time.time;
                 if (!kaiju) s_merged.Add(this);
             }
+            else if (TakeSeat(centre)) transform.position = centre;
             else
             {
                 transform.position = centre;
@@ -389,6 +390,7 @@ namespace CosmicShore.Gameplay
 
         float OrbitRadius(ShapeshifterLibrary.Colony colony, int crystals)
         {
+            if (_seat >= 0) return seatRadius;
             if (_inside) return Mathf.Clamp(_orbit.Radius, InsideLeast(colony, crystals), Mathf.Max(InsideLeast(colony, crystals), insideShare * MembraneRadius));
             ShapeshifterColonyPose.Extent(_lib, colony, crystals, out float length, out float halfWidth, out _);
             if (colony.IsSerpent) halfWidth += colony.ShapeAt(crystals).Ax;   // its S weaves toward the cell (the swell only sways out)
@@ -450,7 +452,7 @@ namespace CosmicShore.Gameplay
             // every member is its station's crystal: its element and its domain (the recipe table); without the table,
             // the colony's own (one domain, one element)
             slot.Token = _recipes != null ? _recipes.TokenOfRecord(_colony, record) : -1;
-            member.domain = slot.Token >= 0 ? (Domains)ShapeshifterRecipes.DomainOf(slot.Token) : domain;
+            member.domain = slot.Token >= 0 ? WornDomain(slot.Token) : domain;
             member.Colony = this;
             member.ColonyId = id;
             // a puppet colony's members are puppets too: the host decides what happens to each (S4)
@@ -895,7 +897,7 @@ namespace CosmicShore.Gameplay
                 {
                     var tr = member.transform;
                     ShapeshifterFauna.BornFrom(prefab, config, host, tr.position, tr.rotation,
-                        (Domains)ShapeshifterRecipes.DomainOf(slot.Token), new List<HealthPrism>(_given), host.transform.position);
+                        WornDomain(slot.Token), new List<HealthPrism>(_given), host.transform.position);
                     member.Depart();
                     _left.Add(slot.Id);     // every guest's copy goes the same way: no death, no crystal (the topology's Left)
                     return;
@@ -1355,6 +1357,7 @@ namespace CosmicShore.Gameplay
 
         void TryAbsorb(ShapeshifterLibrary.Colony colony)
         {
+            if (wearsItsTeam) return;        // a free shapeshifter of its recipe wears another team's colour than its seat's
             if (_dead.Count > 0) return;     // its dead hold their stations: it cannot take another shape and keep them
             int c = _slots.Count;
             if (c >= colony.Hi || !_recipes.Has(_colony, c) || !_recipes.Has(_colony, c + 1)) return;

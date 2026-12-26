@@ -39,6 +39,10 @@ namespace CosmicShore.Launcher
             _levels = list;
             _level = Math.Max(0, list.FindIndex(c => c != null && c.Mode == _s.AmoebiusLevel));
             _intensity = Math.Clamp(_s.AmoebiusIntensity, 0, 3);
+            // opened from a link: its level is the one picked, for this window only (the person's own pick stays saved)
+            if (_linkScene is not { } scene) return;
+            _level = Math.Max(0, list.FindIndex(c => c != null && c.Mode == scene.Mode));
+            if (scene.Intensity > 0) _intensity = scene.Intensity - 1;
         }
 
         void SetLevel(int i)

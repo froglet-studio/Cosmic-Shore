@@ -37,6 +37,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import os
 import re
@@ -351,6 +352,35 @@ def member_prefab():
         ("heartElement", "2"), ("leastChangeSeconds", "1.5"), ("spindleAuthoredEroded", "1")], keep_data=False)
 
 
+# A colony a CELL is made for (ShapeshifterColony.Seat.cs; the cell kit's COLONIES, Docs/ECOSYSTEM.md section 72): always the
+# same giant, circling outside its cell, or, with a seat radius, one of up to six inside it that never meet.
+#   library key: (name, tier, crystals it is born with, how many a cell holds, seat radius, wears its seat's team, speed)
+NAMED = {
+    "great_volvox": ("Great Volvox", 2, (30, 30), 6, 800, 1, 30),
+    "luna_moth": ("Luna Moth", 2, (20, 30), 1, 0, 0, 60),
+    "siphonophore": ("Siphonophore Giant", 2, (20, 30), 1, 0, 0, 60),
+    "kraken": ("Kraken Kaiju", 3, (50, 60), 1, 0, 0, 90),
+}
+
+
+def named_prefab(key):
+    """The colony prefab, born as one colony: the Kaiju's own but for the lines a named giant states."""
+    name, tier, born, _count, seat, team, speed = NAMED[key]
+    t = colony_prefab().replace("m_Name: ShapeshifterColony", f"m_Name: {name.replace(' ', '')}Colony")
+    for field, value in (("tier", tier), ("bornWithCrystals", f"{{x: {born[0]}, y: {born[1]}}}"), ("swimSpeed", speed),
+                         ("bornAs", key), ("seatRadius", seat), ("wearsItsTeam", team)):
+        t = sub1(t, rf"^  {field}:.*$", f"  {field}: {value}", name)
+    return t
+
+
+def named_config(key):
+    name, _tier, _born, count, *_ = NAMED[key]
+    t = kaiju_config(f"{name} Fauna").replace(guid("prefab:ShapeshifterColony"), guid(f"prefab:{name.replace(' ', '')}Colony"))
+    for field in ("InitialSpawnCount", "PopulationSize", "MaxLivePopulation"):
+        t = sub1(t, rf"^  {field}: .*$", f"  {field}: {count}", name)
+    return t
+
+
 def colony_prefab():
     cell_data = re.search(r"cellData: (\{[^}]*\})", read(DONOR)).group(1)
     return f"""%YAML 1.1
@@ -435,6 +465,9 @@ MonoBehaviour:
   absorbReach: 300
   ripenSeconds: 90
   orbitResyncSeconds: 10
+  bornAs:
+  seatRadius: 0
+  wearsItsTeam: 0
 """
 
 
@@ -476,7 +509,7 @@ def shapes_asset(forms):
         f"  ragdollTurns: 1\n  ragdollStiffness: {RAGDOLL_STIFFNESS}\n  bendsAFrame: {BENDS_A_FRAME}\n  bendReach: {BEND_REACH}\n"
         f"  murmurationFields: {{fileID: 4900000, guid: {meta_guid(MURMURATION_FIELDS)}, type: 3}}\n"
         f"  mimicMurmuration: 1\n  mimicStepsPerSecond: {MIMIC_STEPS_A_SECOND}\n  mimicSeconds: {MIMIC_SECONDS}\n"
-        f"  ecology: 1\n  ecologyTarget: {ECOLOGY_TARGET}\n  ecologyStepsPerSecond: {ECOLOGY_STEPS_A_SECOND}\n"
+        f"  ecology: 1\n  ecologyTarget: {ECOLOGY_TARGET}\n  ecologyStepsPerSecond: {ECOLOGY_STEPS_A_SECOND}\n  ecologyTuned20261224: 1\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
         f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
@@ -687,6 +720,12 @@ def emit(forms, st):
     n = "Shapeshifter Kaiju Fauna"
     out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n)
     out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:kaiju")
+    for key, (named, *_rest) in NAMED.items():
+        file = named.replace(" ", "") + "Colony"
+        out[f"{PREFABS}{file}.prefab"] = named_prefab(key)
+        out[f"{PREFABS}{file}.prefab.meta"] = PREFAB_META % guid("prefab:" + file)
+        out[f"{LIFEFORMS}{named} Fauna.asset"] = named_config(key)
+        out[f"{LIFEFORMS}{named} Fauna.asset.meta"] = arboretum.META % guid("config:named:" + key)
     n = cell_name()
     out[f"{CELL_DIR}/{n}.asset"] = kaiju_config(n)
     out[f"{CELL_DIR}/{n}.asset.meta"] = arboretum.META % guid("cell:" + n)
@@ -701,7 +740,8 @@ def emit(forms, st):
 
 def serialized_fields(cls):
     """A class's own serialized field names (a [SerializeField] or public field), read from its source."""
-    src = read(f"{SS_DIR}/{cls}.cs")
+    src = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(REPO, SS_DIR, f"{cls}*.cs")))
+                  if os.path.basename(p)[len(cls)] == ".")     # the class and its partials (ShapeshifterColony.Seat.cs)
     src = re.sub(r"\[Tooltip\((?:[^()]|\([^()]*\))*\)\]", "", src, flags=re.S)
     names = set(re.findall(r"\[SerializeField[^\]]*\]\s*(?:\[[^\]]*\]\s*)*[\w<>\[\], .]+?\s+(\w+)\s*(?:=|;)", src))
     return names
@@ -739,7 +779,8 @@ def verify(out, forms, colonies, st):
             problems.append(f"guid {g} ({owners[g][0]}) is already another file's in the repository")
     # 2. the prefabs: no reference to a document that was removed, no key stated twice in a component, and every
     #    field authored on a shapeshifter component is a field of its class
-    for name, cls in (("Shapeshifter", "ShapeshifterFauna"), ("ShapeshifterMember", "ShapeshifterMember"), ("ShapeshifterColony", "ShapeshifterColony")):
+    for name, cls in (("Shapeshifter", "ShapeshifterFauna"), ("ShapeshifterMember", "ShapeshifterMember"), ("ShapeshifterColony", "ShapeshifterColony"),
+                      *((n.replace(" ", "") + "Colony", "ShapeshifterColony") for n, *_ in NAMED.values())):
         t = out[f"{PREFABS}{name}.prefab"]
         ids = set(int(i) for i in re.findall(r"(?m)^--- !u!\d+ &(-?\d+)", t))
         for ref in set(int(i) for i in re.findall(r"\{fileID: (-?\d+)\}", t)):
@@ -761,7 +802,7 @@ def verify(out, forms, colonies, st):
         for k in own:
             if k not in keys:
                 problems.append(f"{name}.prefab: {cls}.{k} is not authored (it would take its C# initializer silently)")
-        if name != "ShapeshifterColony":
+        if cls != "ShapeshifterColony":
             if "m_Mesh: {fileID: 0}" not in t or f"guid: {SPINDLE_MATERIAL}" not in t:
                 problems.append(f"{name}.prefab: the body is not an empty skin on the shared spindle material")
             if re.search(r"guid: %s" % meta_guid(HEALTH_BLOCK), t):

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Feel a Little Scratch Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Feel a Little Scratch
+  Description: Which arm do you write with? Give me the other one. The core is a very small amount of something that is going to be extremely good for you, floating in the middle of a clear barrel with the numbers up the side, and behind it there is a rubber wall, and the wall is on its way. In front the barrel comes down to a shoulder, and the shoulder comes down to a neck, and the neck goes on for a long time and gets very thin. There is one gold drop on the end. That is just to get the air out. Fly in between the marks and out along the needle, that is how the rest of it is going. Look at the poster. There is a dog on the poster. Do you have a dog? You will feel a little scratch. What is it called? All done. Hold that there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfaea3d92a6971706de6a43a242c3052, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0696f034806bf4378838206be787517d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 17615200
+    RestlessExitVolume: 17612000
+    FrenzyEnterVolume: 17663600
+    FrenzyExitVolume: 17654000

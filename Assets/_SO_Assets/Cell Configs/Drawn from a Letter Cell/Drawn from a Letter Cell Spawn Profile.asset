@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Drawn from a Letter Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 980b4cfaffaef19d907e1e4465e0fe1e, type: 2}
+  - {fileID: 11400000, guid: 4450d063dd471c6a7a841ec1b9a310d6, type: 2}
+  - {fileID: 11400000, guid: ad4db074f43d4301966259c6039a7d93, type: 2}
+  - {fileID: 11400000, guid: 1369bb80f5ccce52b407b0c0dba07980, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c3db0f58d11bf6739df3e8af972dc3d1, type: 2}
+  - {fileID: 11400000, guid: f0f9ff54c4e841a0afdb845374aba91f, type: 2}
+  - {fileID: 11400000, guid: 0735060dcc211380d5317f95312ca0f6, type: 2}
+  - {fileID: 11400000, guid: f0fdaacfb54bd49f157c6059bed301d5, type: 2}

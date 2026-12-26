@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-24-new-tools-for-making-cells-one-command-m-41c983",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T15:07:21+00:00",
+  "area": "Cell kit",
+  "summary": "New tools for making cells: one command merges bleeding-edge into a cell branch, new plants are found without shared lists, and a measure of how full a cell looks from the cockpit. No game code or asset changes.",
+  "why": "Several threads now make cells at once and kept colliding on generated lists. Garrett chose on 2026-12-24 to merge cell work beside PR 3065.",
+  "branch": "claude/cell-kit-mature",
+  "pr": 3091,
+  "lane": "ecology",
+  "commit": "878ed3240",
+  "paths": [
+    ".claude/skills/cell-maker",
+    "Tools/Build/cell_kit",
+    "Tools/Build/flora_figure.py"
+  ]
+}

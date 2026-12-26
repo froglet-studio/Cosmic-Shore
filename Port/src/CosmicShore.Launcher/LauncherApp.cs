@@ -88,6 +88,7 @@ namespace CosmicShore.Launcher
             var pageArg = args.Page?.Split(':');
             if (pageArg != null && Enum.TryParse<Page>(pageArg[0], true, out var p)) _page = p;
             if (OpensNewWindow(args, LauncherSettings.FirstRun)) _page = Page.Focus;
+            if (_page == Page.Focus && args.Link != null) _linkScene = LinkScene(args.Link);
             if (_page == Page.Focus) _focusAtStart = true;   // --page focus: opened once the window is up
             // --page focus:theater|duet|reel opens the new window on that layout (docs screenshots)
             if (_page == Page.Focus && pageArg is { Length: > 1 } && Array.FindIndex(LayoutNames, n => n.Equals(pageArg[1], StringComparison.OrdinalIgnoreCase)) is var lay and >= 0)
@@ -110,12 +111,18 @@ namespace CosmicShore.Launcher
         /// <summary>
         /// Amoebius opens on the new window (Theater, Duet, Reel), also when a host asks for PLAY: the Froglet Hub's Play
         /// button does, and opened the old launcher with its rail on the left (Shombith, 2026-12-22). The classic pages
-        /// stay one click away there (All pages) and still open for: another page by name, a link or a scripted run
-        /// (their progress is on PLAY), docs screenshots, and the first start on a PC, where the workspace is chosen.
+        /// stay one click away there (All pages) and still open for: another page by name, a scripted run or a link that is
+        /// refused (what they say is on PLAY), docs screenshots, and the first start on a PC, where the workspace is
+        /// chosen. A link whose game has to be built first (a build over a day old) opens here too, with the build's steps
+        /// and then its level in the view (Shombith, 2026-12-25: Play in the Hub "started the old Amoebius").
         /// </summary>
         public static bool OpensNewWindow(Args args, bool firstRun) =>
             (args.Page == null || args.Page.Equals("play", StringComparison.OrdinalIgnoreCase)) &&
-            args is { Screenshot: null, Auto: null, Link: null } && args.Tour < 0 && !firstRun;
+            args.Screenshot == null && args.Tour < 0 && !firstRun &&
+            (args.Link != null ? args.Auto == "link" && LinkScene(args.Link) != null : args.Auto == null);
+
+        /// <summary>The level (or the whole game) a clicked link asks this window for; null for a refused link and for a host app's warm one.</summary>
+        static TestSceneLink.Scene? LinkScene(string link) => TestSceneLink.Parse(link, out _) is { Warm: null } scene ? scene : null;
 
         /// <summary>A tester who already has the repo should not download it a second time.</summary>
         void DetectExistingClone()
@@ -263,7 +270,7 @@ namespace CosmicShore.Launcher
                         // amoebius://play/MODE?i=&p=&seed=&scene= (TestSceneLink): PLAY with that arcade mode opened.
                         var scene = TestSceneLink.Parse(_args.Link ?? "", out var why);
                         if (scene == null) _jobs.Log.Add(LogKind.Error, "Test scene link refused: " + why);
-                        else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); _jobs.Play(scene.PlayerArgs()); }
+                        else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); if (_linkScene == null) _jobs.Play(scene.PlayerArgs()); }   // the new window starts it in its own view
                         break;
                     case "play-online": _jobs.Play(online: true); break;
                     case "update": _jobs.Update(); break;

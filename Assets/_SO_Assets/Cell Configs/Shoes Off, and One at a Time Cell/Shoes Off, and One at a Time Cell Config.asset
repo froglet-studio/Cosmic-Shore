@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Shoes Off, and One at a Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: Shoes Off, and One at a Time
+  Description: A castle made entirely of air. The towers are fat rings piled up like doughnuts, the walls are rows of sausages, and the whole floor is one great cushion going all the way round. Everybody on it is off the ground just now. Drop down the middle of a tower, which is empty, go out through an arch, and take the slide. The shoes are in pairs by the door, all but one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 671a71461cbb74a7fd433f4e2d25d780, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c630ea3d802172d67b69b9383f65517a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 27409200
+    RestlessExitVolume: 27406000
+    FrenzyEnterVolume: 27456600
+    FrenzyExitVolume: 27447000

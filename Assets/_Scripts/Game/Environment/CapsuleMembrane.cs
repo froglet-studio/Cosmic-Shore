@@ -122,6 +122,7 @@ namespace CosmicShore.Game
         // ---- Playback state (valid when playbackMode is true) ----
         Quaternion[] presetRotations;   // frame-major: [frame * presetCount + capsule]
         Vector3[] presetOffsets;
+        Vector3[] presetScales;         // each piece's own size, or null when all are alike
         int presetCount;
         int presetFrameCount;
         float presetLoopDuration;
@@ -135,7 +136,14 @@ namespace CosmicShore.Game
 
         static readonly int BrightColorId = Shader.PropertyToID("_BrightColor");
         static readonly int DullColorId = Shader.PropertyToID("_DullColor");
+        // The cell kit's drawn walls wear the nuclei's two-tone (CageGraph) in place of the spindle's.
+        static readonly int EdgeColorId = Shader.PropertyToID("_Edge_Color");
+        static readonly int StraightColorId = Shader.PropertyToID("_Straight_Color");
         MaterialPropertyBlock _colourBlock;
+
+        bool IsTwoTone => membraneMaterial && !membraneMaterial.HasProperty(BrightColorId) && membraneMaterial.HasProperty(EdgeColorId);
+        int BrightId => IsTwoTone ? EdgeColorId : BrightColorId;
+        int DullId => IsTwoTone ? StraightColorId : DullColorId;
 
         /// <summary>The membrane's own colours as its material authors them (SpindleGraph's <c>_BrightColor</c> /
         /// <c>_DullColor</c>) - what a mode's tint eases away from and back to. False without a material.</summary>
@@ -143,8 +151,9 @@ namespace CosmicShore.Game
         {
             bright = dull = Color.white;
             if (!membraneMaterial) return false;
-            if (membraneMaterial.HasProperty(BrightColorId)) bright = membraneMaterial.GetColor(BrightColorId);
-            if (membraneMaterial.HasProperty(DullColorId)) dull = membraneMaterial.GetColor(DullColorId);
+            int brightId = BrightId, dullId = DullId;
+            if (membraneMaterial.HasProperty(brightId)) bright = membraneMaterial.GetColor(brightId);
+            if (membraneMaterial.HasProperty(dullId)) dull = membraneMaterial.GetColor(dullId);
             return true;
         }
 
@@ -156,8 +165,8 @@ namespace CosmicShore.Game
         public void SetColourOverride(Color bright, Color dull)
         {
             _colourBlock ??= new MaterialPropertyBlock();
-            _colourBlock.SetColor(BrightColorId, bright);
-            _colourBlock.SetColor(DullColorId, dull);
+            _colourBlock.SetColor(BrightId, bright);
+            _colourBlock.SetColor(DullId, dull);
             renderParams.matProps = _colourBlock;
         }
 
@@ -193,6 +202,7 @@ namespace CosmicShore.Game
             if (playbackMode)
             {
                 presetOffsets = animationPreset.CapsuleOffsets;
+                presetScales = animationPreset.PieceScales;
                 presetRotations = animationPreset.Rotations;
                 presetCount = animationPreset.CapsuleCount;
                 presetFrameCount = animationPreset.FrameCount;
@@ -291,6 +301,16 @@ namespace CosmicShore.Game
                     // <= 1); doubling the amplitude covers it, and the 1.25 margin covers rounding.
                     float sway = membraneMaterial.HasProperty(SwayAmplitudeId) ? Mathf.Abs(membraneMaterial.GetFloat(SwayAmplitudeId)) : 0f;
                     float maxScale = Mathf.Max(Mathf.Abs(capsuleScale.x), Mathf.Max(Mathf.Abs(capsuleScale.y), Mathf.Abs(capsuleScale.z)));
+                    if (presetScales != null)
+                    {
+                        float largest = 0f;
+                        for (int i = 0; i < _drawCount; i++)
+                        {
+                            Vector3 s = presetScales[i];
+                            largest = Mathf.Max(largest, Mathf.Max(Mathf.Abs(s.x), Mathf.Max(Mathf.Abs(s.y), Mathf.Abs(s.z))));
+                        }
+                        maxScale *= largest;
+                    }
                     _cullRadius = meshToRender.bounds.extents.magnitude * maxScale * (1f + 2f * sway) * 1.25f;
                 }
                 if (_cx == null || _cx.Length < _drawCount) UpdateCullCentres();
@@ -385,7 +405,8 @@ namespace CosmicShore.Game
             for (int i = 0; i < _drawCount; i++)
             {
                 Quaternion rot = Quaternion.Lerp(presetRotations[baseA + i], presetRotations[baseB + i], blend);
-                matrices[i] = Matrix4x4.TRS(center + presetOffsets[i] * _runtimeScale, rot, capsuleScale * _runtimeScale);
+                Vector3 size = presetScales == null ? capsuleScale : Vector3.Scale(capsuleScale, presetScales[i]);
+                matrices[i] = Matrix4x4.TRS(center + presetOffsets[i] * _runtimeScale, rot, size * _runtimeScale);
             }
         }
 

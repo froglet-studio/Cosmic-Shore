@@ -35,6 +35,10 @@ namespace CosmicShore.Gameplay
         /// <summary>The kit states every size on purpose, long rails and wide panes included.</summary>
         protected override bool AdmitsAuthoredPrismScale => true;
 
+        /// <summary>A kit world is a figure drawn prism by prism: a quarter of a jellyfish's panes is a scatter of dots,
+        /// not a jellyfish. Whole, it costs what a generated world costs thinned.</summary>
+        protected override bool ThinsOnlyToBudget => true;
+
         protected override int BuildParameterHash() => layout ? layout.GetInstanceID() : 0;
 
         protected override void BuildEnvironment()
