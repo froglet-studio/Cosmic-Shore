@@ -179,11 +179,12 @@ SHOTS = {
     "above": {"pos": P(300, 900, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -640, 800).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Leaf", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Knot", "membrane": "Tendrils", "cytoplasm": ("Petal", "even"), "sky": "Moonrise"}
 FLORA = [
-    {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
-    {"species": "NestFern", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Honesty", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Ivy", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Siskin", "Time"), ("Moth", "Space"), ("Beetle", "Mass"), ("Midge", "Charge"), ("Butterfly", "Space"), ("Flittermouse", "Time"))]
+    ("Nightjar", "Time"), ("Moth", "Space"), ("Kudu", "Mass"),
+    ("Butterfly", "Charge"), ("Firefly", "Space"), ("Bee", "Time"))]
 HIVES = []

@@ -17,10 +17,10 @@ MonoBehaviour:
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
-  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
-  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
-  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
-  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5db451093bcbab3162bd4c03c165211f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
   SpawnProfile: {fileID: 11400000, guid: 1076075cf6d59faa0e82143c2e05c20b, type: 2}
@@ -28,10 +28,10 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 9900
-    RestlessExit: 9700
-    FrenzyEnter: 13700
-    FrenzyExit: 13100
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
     RestlessEnterVolume: 69564200
     RestlessExitVolume: 69561000
     FrenzyEnterVolume: 69611600

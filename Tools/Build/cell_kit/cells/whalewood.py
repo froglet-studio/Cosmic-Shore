@@ -219,11 +219,12 @@ SHOTS = {
     "above": {"pos": P(300, 980, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -420, 860).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Lightning", "cytoplasm": ("Spore", "streams"), "sky": "Well"}
+PARTS = {"nucleus": "Splash", "membrane": "Kelp", "cytoplasm": ("Plankton", "even"), "sky": "Beacon"}
 FLORA = [
-    {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
-    {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Marram", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Haircap", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Siskin", "Time"), ("Moth", "Space"), ("Beetle", "Mass"), ("Midge", "Charge"), ("Butterfly", "Space"), ("Weta", "Time"))]
+    ("Fregata", "Time"), ("Gull", "Space"), ("Flyingfish", "Mass"),
+    ("Skua", "Charge"), ("Crab", "Space"), ("Krill", "Time"))]
 HIVES = []

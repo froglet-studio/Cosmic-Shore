@@ -212,11 +212,12 @@ SHOTS = {
     "above": {"pos": P(300, 980, 460).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -460, 880).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Lightning", "cytoplasm": ("Spore", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Windcups", "membrane": "Swirl", "cytoplasm": ("Oakfall", "even"), "sky": "Smoke"}
 FLORA = [
-    {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "FallFern", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Siskin", "Time"), ("Moth", "Space"), ("Beetle", "Mass"), ("Midge", "Charge"), ("Butterfly", "Space"), ("Weta", "Time"))]
+    ("Cinder", "Time"), ("Swallow", "Space"), ("Alucita", "Mass"),
+    ("Ladybird", "Charge"), ("Earwig", "Space"), ("Moth", "Time"))]
 HIVES = []
