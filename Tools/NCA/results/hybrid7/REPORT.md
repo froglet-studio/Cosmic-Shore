@@ -34,6 +34,13 @@ solutions, a page to cut and shoot them.
 | dust + hygiene m2-3500 | 0.41 | 0.55 | 0.28 | 0.74 | 0.71 | 0.00 | 0.07 |
 | m2 + 750 steps (control m2c-4000) | 0.40 | 0.58 | 0.26 | 0.57 | 0.64 | 0.05 | 0.06 |
 | m2 + 750 steps, thick nettle/dragonfly (m2t-4000) | 0.56 | 0.67 | 0.30 | 0.63 | 0.67 | 0.14 | 0.05 |
+| m2 + 500 steps, long-lived hybrids + size floor (m2a-4000) | 0.38 | 0.61 | 0.21 | 0.59 | 0.62 | 0.14 | 0.12 |
+| m2 + 500 steps, hidden 128 -> 256 (m2w-4000) | 0.34 | 0.57 | 0.28 | 0.71 | 0.64 | 0.07 | 0.04 |
+| same, + 1000 steps (m2w-4500) | 0.43 | 0.61 | 0.18 | 0.60 | n/a | 0.12 | 0.03 |
+| no dust penalty m0-3000 | 0.40 | 0.47 | 0.23 | 0.26 | 0.50 | 0.24 | 0.08 |
+| no dust penalty m0-3500 | 0.36 | 0.51 | 0.18 | 0.22 | 0.55 | 0.10 | 0.21 |
+| dust arm, seed 2 m1s1-3000 | 0.48 | 0.65 | 0.45 | 0.62 | 0.67 | 0.07 | 0.03 |
+| dust arm, seed 2 m1s1-3500 | 0.45 | 0.59 | 0.20 | 0.39 | 0.57 | 0.02 | 0.03 |
 
 Per animal at m2-3500: lizard 0.32, whale 0.47, jelly 0.14, humpback 0.30, dragonfly 0.46, nettle 1.01 (dead),
 puffer 0.15.
@@ -55,11 +62,34 @@ puffer 0.15.
 ## Hypotheses tested (A/B at equal steps, one seed each)
 - **Thicker nettle and dragonfly targets (2.5x opacity)**: rejected. 0.56 vs 0.40 for the same-length control; the
   nettle grew as fragments and the whale overgrew.
-- **Size floor for hybrids in training**: no effect possible. The penalty never fired: hybrids stay above 40% of
-  their parent during training rollouts and shrink only on the scorecard's longer horizon. The run matched the
-  control step for step and was stopped.
-- **Dust penalty (m0, no dust or speck loss, same schedule as m1)**: PENDING.
-- **Seed replicate of the dust arm (m1s1)**: PENDING.
+- **Size floor for hybrids in training**: no effect. With the usual hybrid pool the penalty never fired (the run
+  matched the control step for step and was stopped). With hybrids kept 4x longer (1 in 16 replaced per draw) it
+  still barely fired, and the result was within noise of the control (whole chimeras 0.21 vs 0.26).
+- **Dust penalty**: kept. Without it (m0) stray cells per run were 0.08-0.21 at steps 3000-3500 against
+  0.00-0.03 for both dust-arm seeds, about 10x more. It costs shape error: m0 0.36-0.40 vs 0.44-0.50 (two seeds).
+- **Seed replicate**: m1 and m1s1 at 3500 score 0.50 and 0.45, whole chimeras 0.24 and 0.20. Seed spread on shape
+  is about 0.05; on whole chimeras the same run swings 0.45 -> 0.20 between checkpoints, so single-draw chimera
+  numbers are not to be trusted beyond about +-0.1.
+- **Twice as wide a rule (function-preserving widening 128 -> 256 hidden)**: unclear. 0.34 vs 0.40 for the control
+  after 500 steps, but 0.43 after 1000. Within the scorecard's noise; it also runs 4-8x slower on the page (no
+  fast kernel for 256).
 
 ## Stopping report
-PENDING (filled when m0 and m1s1 finish).
+**Where it stands.** Best seven-animal shape error 0.34-0.50 (one draw each, 10 checkpoints at 3000-4500 steps,
+2 seeds of the main arm), against 0.22 for October's three-animal rule. Six of seven animals hold; the sea nettle
+does not. Stray cells per run 0.00-0.03 with the dust penalty. About a quarter of mixes stay a whole two-animal body.
+
+**Plateau.** More steps did not help: m2 at 3500 vs +500 steps 0.41 -> 0.40, m1 3000 -> 3500 0.44 -> 0.50.
+Neither thicker targets, a size floor nor longer-lived hybrids moved it beyond noise.
+
+| lever | expected gain | time on this box (4 cores) | confidence |
+|---|---|---|---|
+| Scorecard noise: 3 draws per checkpoint, 3 seeds per arm | no gain by itself; makes 0.05 differences visible | ~1 h per checkpoint at 3 draws; ~20 h for 3 seeds x 3500 steps | high that it is needed before any lever below is judged |
+| Sea nettle on a finer grid or a separate small rule for it | nettle 1.0 -> 0.4-0.6, whole rule -0.05 to -0.1 | 6-10 h; the grid would need the page's engine to grow | low: thickening failed, so the limit may be grid resolution |
+| Wider rule (256 hidden), 3 seeds | 0 to 15% lower shape error | ~8 h per seed (13 s/step) | low: one seed, inside noise; page runs it slower |
+| Fewer animals per rule (drop the nettle, or two rules of 3-4) | back toward 0.22-0.3 | 6-8 h | medium: October's 3-animal rule scored 0.22 with the same recipe |
+| Train hybrids' shape toward a "chimera" target (whole-body, two genomes) | more whole chimeras, maybe 25% -> 40-50% | 6-8 h plus a target design | low: changes the premise (hybrids are no longer improvised) |
+| GPU | the same runs 10-20x faster | - | high |
+
+**Pull first:** the scorecard's noise (more draws), then fewer animals per rule. Floor for one seven-animal rule on
+this grid: about 0.3.

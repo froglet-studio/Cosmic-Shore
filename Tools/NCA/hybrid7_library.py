@@ -86,6 +86,9 @@ def rel(r):
     return (sum(x["fid"] / _E0[x["a"]] for x in pu) / len(pu), sum(x["fid"] / _E0[x["a"]] for x in cu) / len(cu))
 
 
+SHORT = {"m1": "Seven, full-size hybrids", "m1s1": "Seven, full-size hybrids", "m2": "Seven, truer shapes",
+         "m2c": "Seven, truer shapes", "m2a": "Seven, long-lived hybrids", "m2w": "Seven, wide (slower)",
+         "m0": "Seven, no dust penalty", "m2t": "Seven, thick nettle"}
 FULL = 0.4     # a hybrid body at least 40% the size of its bigger parent counts as a whole creature
 
 
@@ -98,10 +101,10 @@ def chimera(r):
 
 def quality(r):
     """Higher is better: pure animals close to their targets after 900 steps (and after a cut), dust weighted
-    heavily (a single stray speck per run costs as much as 2% of a whole animal's error)."""
+    heavily (one stray speck per run costs as much as a whole animal's worth of shape error: Garrett wants them gone)."""
     s = r["score"]
     a, c = rel(r)
-    return -(a + 0.5 * c) - 0.02 * (s["dust_pure"] + s["dust_hybrid"]) - 0.5 * s["dead"] + 0.5 * chimera(r)
+    return -(a + 0.5 * c) - 1.0 * (s["dust_pure"] + s["dust_hybrid"]) - 0.5 * s["dead"] + 0.5 * chimera(r)
 
 
 def elites(rows):
@@ -182,15 +185,19 @@ def main():
         for r in sorted(elites(ok).values(), key=quality, reverse=True):  # then the best of each other niche
             if len(pick) < a.n and all(niche(r["score"]) != niche(p_["score"]) for p_ in pick):
                 pick.append(r)
+        wide = lambda r_: r_["run"] == "m2w"
+        pick.sort(key=wide)                                # the page opens on the first rule: keep it on the fast kernel
         spec = json.load(open(a.out))
         keep = [r for r in spec["rules"] if r["id"].startswith("h1-")]
         new = []
-        arm = {"m1": "dust penalty", "m2": "dust + hybrid hygiene", "m0": "no dust penalty", "m1s1": "dust penalty, seed 2"}
+        arm = {"m1": "dust penalty", "m2": "dust + hybrid hygiene", "m0": "no dust penalty", "m1s1": "dust penalty, seed 2",
+               "m2c": "dust + hybrid hygiene, 750 more steps", "m2t": "thickened nettle and dragonfly",
+               "m2a": "long-lived hybrids with a size floor", "m2w": "twice as wide a rule; runs slower"}
         for i, r in enumerate(pick):
             s = r["score"]
             k = niche(s)
             ra, rc = rel(r)
-            new.append({"id": f"{r['run']}-{r['step']}", "title": ("Seven animals" if i == 0 else f"Seven, {k[1] if k[1] != 'none' else 'mixed'}") + f" ({r['step']})",
+            new.append({"id": f"{r['run']}-{r['step']}", "title": SHORT.get(r["run"], r["run"]) + f" ({r['step']})",
                         "model": r["model"], "forms": r["forms"],
                         "note": f"Seven animals, one rule ({arm.get(r['run'], r['run'])}, step {r['step']}). Shape error {ra:.2f} "
                                 f"(0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). "

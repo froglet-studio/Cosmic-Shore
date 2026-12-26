@@ -2388,3 +2388,13 @@ The extra 2000 steps made each form a stronger attractor: most 50/50 seeds now s
 - **Spliced whale+jelly comes back**: the jelly takes over, then at ~450 steps a whale part re-emerges, and they hold at 42/58 to step 1000.
 - **Wounded whale** sprouts jelly tentacles mid-run, then heals back to a whale.
 - Split jelly regrows to 1.5x size (2.2k cells) and holds.
+
+## Hybrid creatures, seven animals (2026-12-26, branch `claude/hybrid-creatures`, `results/hybrid7/REPORT.md`)
+
+One rule now holds lizard, whale, jelly, humpback, dragonfly, sea nettle and porcupinefish, each a corner of a
+3-channel genome cube. Six of seven grow and heal with zero stray cells (specks penalised 10x in training); the sea
+nettle never holds. About a quarter of mixes stay a whole two-animal body; most drift to a third animal (humpback or
+porcupinefish). Lessons: score hybrids by whole-body chimeras, not "mixed genome" share (shrunken blobs stay mixed);
+the dust penalty cuts stray cells ~10x for ~0.08 shape error (2 seeds); thicker faint targets, a hybrid size floor
+and longer-lived training hybrids did nothing; a 2x wider rule is inside the scorecard's noise (~+-0.05-0.1 per
+draw). Stopping report: next lever is scorecard noise (3 draws, 3 seeds), then fewer animals per rule.

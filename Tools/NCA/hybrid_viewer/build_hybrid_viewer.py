@@ -34,7 +34,7 @@ def lib_entries(spec_path):
     for r in spec["rules"]:
         mp = r["model"] if os.path.isabs(r["model"]) else os.path.normpath(os.path.join(HERE, r["model"]))
         sd = torch.load(mp, map_location="cpu")
-        w = {"channel_n": 16, "hidden": 128, "fire_rate": 0.5, "D": 24, "H": 56, "W": 72, "period": 8, "frames": 8,
+        w = {"channel_n": 16, "hidden": int(sd["w1"].shape[0]), "fire_rate": 0.5, "D": 24, "H": 56, "W": 72, "period": 8, "frames": 8,
              "tensors": {k: pack(sd[k].numpy(), "f16") for k in ("w1", "b1", "w2", "b2")}}
         n = r.get("forms", 7)
         forms = [{"name": names[i], "code": [float(v) for v in codes[i]], "colour": spec["colours"][names[i]]} for i in range(n)]

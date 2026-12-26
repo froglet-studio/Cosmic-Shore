@@ -38,54 +38,9 @@
  },
  "rules": [
   {
-   "id": "m2-3500",
-   "title": "Seven animals (3500)",
-   "model": "/mnt/project-files/hybrid3d/h7/m2/model_03500.pt",
-   "forms": 7,
-   "note": "Seven animals, one rule (dust + hybrid hygiene, step 3500). Shape error 0.41 (0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). Across 42 mixes: 28% stay a whole two-animal body; mixed genomes 74% of the time, 71% drift to a third animal's genome, 0% become several bodies. Stray cells per run: 0.1.",
-   "surprises": [
-    {
-     "label": "Whale | puffer splice",
-     "kind": "splice",
-     "a": "whale",
-     "b": "puffer",
-     "say": "Stays mixed 100% of the time, a humpback appears (67%) though neither parent is one. Ends humpback 56% / puffer 35%."
-    },
-    {
-     "label": "Whale + humpback seed",
-     "kind": "blend",
-     "a": "whale",
-     "b": "humpback",
-     "t": 0.5,
-     "say": "Stays mixed 100% of the time, a puffer appears (22%) though neither parent is one. Ends humpback 82% / puffer 18%."
-    },
-    {
-     "label": "Humpback | dragonfly splice",
-     "kind": "splice",
-     "a": "humpback",
-     "b": "dragonfly",
-     "say": "Stays mixed 100% of the time, a puffer appears (31%) though neither parent is one. Ends humpback 69% / puffer 30%."
-    },
-    {
-     "label": "Humpback + nettle seed",
-     "kind": "blend",
-     "a": "humpback",
-     "b": "nettle",
-     "t": 0.5,
-     "say": "Stays mixed 100% of the time, a puffer appears (49%) though neither parent is one. Ends humpback 57% / puffer 43%."
-    },
-    {
-     "label": "Shoot a puffer",
-     "kind": "shoot",
-     "a": "puffer",
-     "say": "Grown, then shot through: watch the tunnel close."
-    }
-   ]
-  },
-  {
    "id": "m1-3000",
-   "title": "Seven, third (3000)",
-   "model": "/mnt/project-files/hybrid3d/h7/m1/model_03000.pt",
+   "title": "Seven, full-size hybrids (3000)",
+   "model": "../results/hybrid7/models/m1-3000.pt",
    "forms": 7,
    "note": "Seven animals, one rule (dust penalty, step 3000). Shape error 0.44 (0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). Across 42 mixes: 27% stay a whole two-animal body; mixed genomes 30% of the time, 62% drift to a third animal's genome, 2% become several bodies. Stray cells per run: 0.0.",
    "surprises": [
@@ -123,6 +78,94 @@
      "kind": "shoot",
      "a": "puffer",
      "say": "Grown, then shot through: watch the tunnel close."
+    }
+   ]
+  },
+  {
+   "id": "m0-3500",
+   "title": "Seven, no dust penalty (3500)",
+   "model": "../results/hybrid7/models/m0-3500.pt",
+   "forms": 7,
+   "note": "Seven animals, one rule (no dust penalty, step 3500). Shape error 0.36 (0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). Across 42 mixes: 18% stay a whole two-animal body; mixed genomes 22% of the time, 55% drift to a third animal's genome, 10% become several bodies. Stray cells per run: 0.2.",
+   "surprises": [
+    {
+     "label": "Lizard | whale splice",
+     "kind": "splice",
+     "a": "lizard",
+     "b": "whale",
+     "say": "Stays mixed 100% of the time, the lead changes hands 3 times, a humpback appears (40%) though neither parent is one, splits into 3 bodies. Ends lizard 66% / puffer 21%."
+    },
+    {
+     "label": "Whale | jelly splice",
+     "kind": "splice",
+     "a": "whale",
+     "b": "jelly",
+     "say": "Stays mixed 88% of the time, the lead changes hands 3 times, a nettle appears (19%) though neither parent is one, splits into 3 bodies. Ends whale 76% / nettle 19%."
+    },
+    {
+     "label": "Humpback + nettle seed",
+     "kind": "blend",
+     "a": "humpback",
+     "b": "nettle",
+     "t": 0.5,
+     "say": "A puffer appears (88%) though neither parent is one, splits into 2 bodies. Ends puffer 87% / humpback 9%."
+    },
+    {
+     "label": "Whale | humpback splice",
+     "kind": "splice",
+     "a": "whale",
+     "b": "humpback",
+     "say": "Stays mixed 56% of the time, a nettle appears (31%) though neither parent is one, splits into 2 bodies. Ends humpback 81% / nettle 13%."
+    },
+    {
+     "label": "Split a whale",
+     "kind": "split",
+     "a": "whale",
+     "say": "Cut in two, the whale regrows as 2 bodies."
+    }
+   ]
+  },
+  {
+   "id": "m2w-4000",
+   "title": "Seven, wide (slower) (4000)",
+   "model": "../results/hybrid7/models/m2w-4000.pt",
+   "forms": 7,
+   "note": "Seven animals, one rule (twice as wide a rule; runs slower, step 4000). Shape error 0.34 (0 = exact, 1 = no better than an empty grid; October's three-animal rule: 0.22). Across 42 mixes: 28% stay a whole two-animal body; mixed genomes 71% of the time, 64% drift to a third animal's genome, 7% become several bodies. Stray cells per run: 0.0.",
+   "surprises": [
+    {
+     "label": "Humpback | dragonfly splice",
+     "kind": "splice",
+     "a": "humpback",
+     "b": "dragonfly",
+     "say": "Stays mixed 100% of the time, the lead changes hands 2 times, a puffer appears (46%) though neither parent is one, splits into 2 bodies. Ends humpback 46% / puffer 43%."
+    },
+    {
+     "label": "Humpback | nettle splice",
+     "kind": "splice",
+     "a": "humpback",
+     "b": "nettle",
+     "say": "Stays mixed 100% of the time, the lead changes hands 2 times, a puffer appears (46%) though neither parent is one, splits into 2 bodies. Ends humpback 48% / puffer 44%."
+    },
+    {
+     "label": "Dragonfly | puffer splice",
+     "kind": "splice",
+     "a": "dragonfly",
+     "b": "puffer",
+     "say": "Stays mixed 100% of the time, the lead changes hands 9 times, a humpback appears (54%) though neither parent is one. Ends humpback 54% / puffer 46%."
+    },
+    {
+     "label": "Nettle + puffer seed",
+     "kind": "blend",
+     "a": "nettle",
+     "b": "puffer",
+     "t": 0.5,
+     "say": "Stays mixed 100% of the time, the lead changes hands 4 times, a humpback appears (51%) though neither parent is one. Ends puffer 52% / humpback 48%."
+    },
+    {
+     "label": "Split a humpback",
+     "kind": "split",
+     "a": "humpback",
+     "say": "Cut in two, the humpback regrows as 2 bodies."
     }
    ]
   },
