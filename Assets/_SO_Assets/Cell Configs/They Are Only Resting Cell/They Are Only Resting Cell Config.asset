@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Resting Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Resting
+  Description: It never rains here, so they do not go rusty, and the ground is so hard that you can park a jumbo on it. So this is where they come. A pilot flies it in, and pats it, and goes home on the bus. They put silver paper over the windows and tape over the engines, so that nothing makes a nest. And then it waits. There are four hundred, all pointing the same way, in the sun, and it is so quiet that you can hear the tape. Some of them will go back. Somebody will ring up, and off comes the silver paper. And some of them have had their nose taken off, and an engine, and all of the seats, and we do not say anything about that in front of the others.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6328fa1f4d25dcd77b9617fc0f8bb3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75496dd808ef7d0df543dd8fd170bfc1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 63380200
+    RestlessExitVolume: 63377000
+    FrenzyEnterVolume: 63426600
+    FrenzyExitVolume: 63417000
