@@ -188,10 +188,10 @@ SHOTS = {
 PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.45},
-    {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.3},
+    {"species": "VenusBasket", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Anemone", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
-    {"species": "Tendril", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
+    {"species": "TubeSponge", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.45},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Spore", "Mass"), ("Wisp", "Space"), ("Glasscud", "Time"), ("Isopod", "Charge"), ("Plume", "Time"))]
+    ("Salp", "Mass"), ("FeatherStar", "Space"), ("WhaleShark", "Time"), ("FanWorm", "Charge"))]
 HIVES = []
