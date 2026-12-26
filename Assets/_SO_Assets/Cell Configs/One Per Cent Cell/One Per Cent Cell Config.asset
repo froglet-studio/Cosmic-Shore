@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Per Cent Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Per Cent
+  Description: Last night they were all over there, squeezed between the shelves, and they did not like it. They have been walking home since seven this morning, and every time one gets there you are allowed to look at your phone for a bit. Now nearly everybody is in. The shelves are empty. There are about forty left to cross, and you are at the bus stop, and you have not got the address. Go in between the empty shelves, find the ones who are dawdling, and come through the sieve with them to the side where all the lights are on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c5263e5da9a9072e923edff377d3922, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 419845dd4749095ee7cfb28a9fcf021d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 85074200
+    RestlessExitVolume: 85071000
+    FrenzyEnterVolume: 85121600
+    FrenzyExitVolume: 85112000

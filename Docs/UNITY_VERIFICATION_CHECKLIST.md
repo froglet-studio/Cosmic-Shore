@@ -4220,6 +4220,96 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, Go On, Touch It, I Will Swap You Two for It, Two Minutes, Both Sides, All Six at Once, Crack It and Shake It, Draw What You See, He Says He Did Not, Up Again Four Times, Has Anyone Got a Pen, Do You Take Milk, It Was Bigger Than Me, It Went In That Time, Rub It on Your Jumper, Last One in the Box, You Were Told Not To, Not a Squeak, Excuse Me, Sorry, Thank You, Is That Stiff Enough, Have You Cleaned the Ball, Shake for One Minute, Ask It Something Else, Jiggle the Handle, It Is the House, Suck Harder, Do Not Come In, Tick, Said the Ice, Say When, I Had It a Second Ago, Nearly a Point, How Do They Get the Stripes In, I Said, It Is Your Turn to Cook, It Has Not Gone In Straight, Hooray, I Suppose, That One Is for Hooves, Not a Star, Strictly, Somebody Walked Over It, Over the Top of Everest, It Was Raining, and She Had Gone, It Will Do Until Tonight, Everybody in the Library Looked Round, Leave It with Me, That Is Plenty, Thank You, Left Four, Right Seventeen, One More and I Am Getting Up, You Should Have Changed Down Before the Hill, It Walks, It Yaps, It Falls Over, There, That Is It, Hold It There, Is This On, One More Go, It Is Still Wet, They Were All at the Same School, Hold That End, and Do Not Let Go, Mind Your Knuckles, Who Used the Last One, It Is Not Drying, It Is Growing, It Always Makes That Noise, Do Not Open That Door, Just a Small One, They Were Eggs When I Bought Them, It Came in a Much Bigger Box, Nobody Remembers Who Suggested It, and new lives for 74 small-world cells
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Stir**: fly in at the door against the stream and weave between the whips. Is there room between them at speed, and can you find a pore wide enough to leave by?
+2. **Two Million a Second**: fly round the ring of young cells from the pale ones to the red discs, then out through the wall of the gold vessel. Do they read as one cell growing up?
+3. **Everybody Face This Way**: go in at the notch and climb the sheets of rods the way they turn, then look back from behind. Can you read the figure 4, and does the twist show?
+4. **Nine Months, Meals Included**: ride the groove between the pipes round the core and come out among the twigs. Is the groove easy to hold?
+5. **It Saw You Coming**: fly down a funnel of the cut eye, follow the wires to the core and leave by the other eye. From the front, does it read as a fly's face?
+6. **Hold Still, It Likes You**: ride a gold line from one end to the other, then come down between the spikes. Is there room to land among them?
+7. **That Was Meant to Be Straight**: go in where the pencil has lost two of its sides, down past the core to the point, and out along the line. Does it read as a pencil at once?
+8. **And Behind Your Ears**: go in between the tails, round the grease and out again. Is there room between the tails at speed?
+9. **Nobody Decided This**: go in past the sleeping cub, turn round and look at the coat on the walls. Do you see spots at one end, stripes in the middle and a net at the other?
+10. **Just a Sharp Scratch**: come down through the skin with the needles and follow the vessel round the core. Does she read as a mosquito from in front?
+11. **Is This Thing On**: look down on it from above, then go through the gap between the two gold bands. Is there room at speed?
+12. **It Was the Cat**: fly at its face, go up between the hairs and round the big back legs. Does it read as a flea?
+13. **Leave It as You Found It**: go from the house to the arms along the parcels. Is it clear that something is being packed and taken away?
+14. **It Started as a Nuisance**: go in over the steps, count the coats down to the core, and come out between the gold towers.
+15. **I Was Never Here**: follow the line where the open flowers of colour turn into dots. Does it look like a wave going across a skin?
+16. **Everybody on the Left, Pull**: look straight up the middle, then fly between two pipes. Is there room past the gold hands at speed?
+17. **There Was Only One on Sunday**: come up from under it between the roots, and out through the open water.
+18. **It Must Be Round Here Somewhere**: fly out along a finger to its tip, then follow the cable home behind the core. Does it read as a hand feeling its way?
+19. **Three Short, One Long**: count the lit flowers, then fly along the edge between the lit ones and the dark ones. Is the difference clear at speed?
+20. **One Per Cent**: fly in between two of the empty shelves, then through the sieve to the crowded side. Is there room between the shelves?
+21. **There Is Not Much in It**: come in at the mouth end and go out between two blades. Is there room, and does it read as a gill?
+22. **Are You Still There**: fly in along the glass threads, past the end of each coat, to the far side. Can you follow the beats of light in the threads?
+23. **Is It Still There**: come up through the ice ferns to the hole and out to the snow. Does it read as a frosted window from the first view?
+24. **It Still Says Mum**: read the word from the front, then fly round the heart from one cell to the next and up to the needle.
+25. **Go On, Touch It**: find the finger on the glass and follow the bright thread to it. Is it clear that the finger has called it?
+26. **I Will Swap You Two for It**: ride one of the twisted sheets right round the core. Do the bubbles get in the way?
+27. **Two Minutes, Both Sides**: fly low through the little town, then up between two bristles. Is there room at speed?
+28. **All Six at Once**: fly down the inside of a loop and slip through the place where the string stands still. Can you tell which string has how many loops?
+29. **Crack It and Shake It**: go in through the end, ride one curl, and come out of the open side. Do the curls read as two liquids meeting?
+30. **Draw What You See**: fly along inside one row of rooms from dot to dot, then out through the bubble. Does it look like onion skin under a school microscope?
+31. **He Says He Did Not**: go in between two ribs and find the key, the three coins and the car. Can you get out by the throat?
+32. **Up Again Four Times**: come in where it has split and count the coats. Can you fly between two of them?
+33. **Has Anyone Got a Pen**: come down one of the ink channels, over the ball and out along the line it has written.
+34. **Do You Take Milk**: go in at the front, round the leaves, out through the mesh and down a rope of colour. Are the holes in the mesh wide enough?
+35. **It Was Bigger Than Me**: go round with the threads and into the cloud on the stick. Does it read as candy floss being spun?
+36. **It Went In That Time**: fly along the thread, let it open round you, and go through the eye. Which hairs go through and which fold back?
+37. **Rub It on Your Jumper**: fly up through the hair from the roots, round the balloon and past the knot. Is there room between the hairs?
+38. **Last One in the Box**: come down the stick, round the head inside the flame, and out along the strip. Does it read as a match being struck?
+39. **You Were Told Not To**: go in where the cover is off, past the loose ends, and lie along one of the threads. Is it clear that the curls have just sprung out?
+40. **Not a Squeak**: go round between one ball and the next, then over the cage. Do the balls look round enough close to?
+41. **Excuse Me, Sorry, Thank You**: go in under the rim and round with the wheels. Is there room between the hammers and the dome?
+42. **Is That Stiff Enough**: go out between two wires of the whisk, through the bubbles, and up a peak.
+43. **Have You Cleaned the Ball**: find the two rollers and the wheel with slots in it. Does it read as an old computer mouse?
+44. **Shake for One Minute**: come round with the paint, find the straw, go up it and out of the nozzle.
+45. **Ask It Something Else**: go in by the window past the bubble and right round the thing with twenty faces.
+46. **Jiggle the Handle**: follow the chain from the handle down to the flap, then come up through the water. Does it read as a cistern?
+47. **It Is the House**: fly down the tube and through both black lines. Does it look as if it is not quite level?
+48. **Suck Harder**: find the pearl that is stuck in the straw, then go down past it and out among the others. Is it clear that it is a straw?
+49. **Do Not Come In**: ride one of the coloured swirls in to the core. Do the bubbles and the crumbs get in the way?
+50. **Tick, Said the Ice**: go in by the crack, past the core, and out under the slice of lemon. Does it read as an ice cube?
+51. **Say When**: start among the peppercorns, go round between the teeth and come out as dust. Is there room between the cone and the ring?
+52. **I Had It a Second Ago**: fly in under the piece that is lifting, where the glue is in ropes, then follow the torn strip over the top.
+53. **Nearly a Point**: go down between the frills of the shaving, all the way round, then up along the blade. Does it read as a pencil being sharpened?
+54. **How Do They Get the Stripes In**: pick one stripe and follow it from the nozzle to the end. Can you keep to it?
+55. **I Said, It Is Your Turn to Cook**: go in through the fan, past the core, through the hot wire and out into the hair.
+56. **It Has Not Gone In Straight**: go down inside the coil to its point, then out through the cork. Are the little rooms in the cork easy to see?
+57. **Hooray, I Suppose**: fly along the stripes from the mouthpiece into the roll. Do the curled streamers get in the way?
+58. **That One Is for Hooves**: fly between the blades from one to the next, all the way round. Is it clear which tool is which?
+59. **Not a Star, Strictly**: go in by the slice that is missing, past the small rooms to the core, then out over the beach. Does it read as a grain of star sand?
+60. **Somebody Walked Over It**: start beside the core, climb up along the big hair and come out over the skin. Can you see that the muscle is pulling?
+61. **Over the Top of Everest**: go in through a bag at one end, along a pipe and out of the other end. Is there room inside a pipe?
+62. **It Was Raining, and She Had Gone**: fly along the row from one end to the other through all the doors. Do the tongues look as if they are shaking?
+63. **It Will Do Until Tonight**: go round inside the coil, then along the cloth to where it is torn. Does it read as a safety pin at once?
+64. **Everybody in the Library Looked Round**: go in where the two halves are open and fly down to where they are still holding.
+65. **Leave It with Me**: come in from a corner between two of the walls, as the blood does. Is there room to turn at the core?
+66. **That Is Plenty, Thank You**: follow the honey down from the dipper and round the coils. Do the bees read as bees?
+67. **Left Four, Right Seventeen**: go through the three notches that line up, then look for the fourth. Can you tell that the arm is waiting to fall?
+68. **One More and I Am Getting Up**: go up past the drop into the tap, find the washer, then come down to the splash. Does it read as a dripping tap?
+69. **You Should Have Changed Down Before the Hill**: follow the chain round until it climbs from one cog to the next, then find the two small wheels.
+70. **It Walks, It Yaps, It Falls Over**: go in between the two magnets, round the turning part and out by the brushes. Is it clear that it is a motor?
+71. **There, That Is It, Hold It There**: follow the bubbles down to the hole, then go right round inside the ring of the tube.
+72. **Is This On**: come in through the net from the front, then go behind to the coil and the magnet.
+73. **One More Go, It Is Still Wet**: go round with the leaves, then out of a slot with the water. Does it look as if it is spinning?
+74. **They Were All at the Same School**: fly along between two fish, turn at the wall, and go up under the lid. Do they read as fish?
+75. **Hold That End, and Do Not Let Go**: follow the tape round from the inside and out along it to the hook.
+76. **Mind Your Knuckles**: go up the middle from the heap to the handle, between the curls. Do the walls read as a grater?
+77. **Who Used the Last One**: go under the whole row from the spring end, out past the blade, and find the one that has been used.
+78. **It Is Not Drying, It Is Growing**: fly in between two grains, where the needles from both sides meet. Is there room to get through?
+79. **It Always Makes That Noise**: weave between the brushes round the core, then look into one of the round rooms.
+80. **Do Not Open That Door**: follow the light from the small picture, round the core, to the big one. Can you see that it is a cat, and that it has turned over?
+81. **Just a Small One**: go in where the scoop has gone and up the cliff through all the layers. Can you tell them apart?
+82. **They Were Eggs When I Bought Them**: weave along the bottom between the hills to the two with their hats on. Do they read as chicks?
+83. **It Came in a Much Bigger Box**: fly along inside one of the waves from end to end. Is there room, and does it read as cardboard?
+84. **Nobody Remembers Who Suggested It**: fly into the wide end of one of the nets, round the whip and out between two rods.
+85. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
+
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
@@ -35361,6 +35451,105 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Three forests, What Are You Looking At to There Was Only One on Monday (2026-12-26, `claude/forest-cells-91`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeyorchid,spiralaloe,waterhyacinth}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] What Are You Looking At: in under the brows, round the nose, and out past the tails.
+- [ ] Some of Them Go the Other Way: in along an arm, round and round, down to the core.
+- [ ] There Was Only One on Monday: over the leaves, between the balloons, round the core, and down through the roots.
+
+## 🔴 Three forests, Is It Real to Better When Nobody Fusses (2026-12-26, `claude/forest-cells-90`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{anthurium,pistachio,hoya}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Is It Real: down the spike, round the core in its dish, and out over the point.
+- [ ] Every Bowl Has One: in at the smile, round the core, and out by the hinge.
+- [ ] Better When Nobody Fusses: in between the stars, round the core, and out again.
+
+## 🔴 Three forests, Behind the Paper Bags to On Everything Since October (2026-12-26, `claude/forest-cells-89`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sproutingpotato,kangaroopaw,cinnamon}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Behind the Paper Bags: in where the peel has come away, round the core, and up along the longest shoot.
+- [ ] How Do You Do: in between the fingers, round the core, and down the wrist.
+- [ ] On Everything Since October: in at the loose edge, round twice to the core, and straight out through the end.
+
+## 🔴 Three forests, Good for Tall Glasses to Do Not Park Here (2026-12-26, `claude/forest-cells-88`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bottlebrush,hornedmelon,sausagetree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Good for Tall Glasses: in where the birds have parted the bristles, round the core, and out at the leafy end.
+- [ ] Nobody Has Ever Bought Two: in over the cut edge, between the sacs, and round the core.
+- [ ] Do Not Park Here: in at the slit, round and up past the core, and out by the rope.
+
+## 🔴 Three forests, You Can Go in the Morning to Stand Well Back (2026-12-25, `claude/forest-cells-87`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{parachuteflower,laceflower,squirtingcucumber}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Can Go in the Morning: in under the roof, down the neck, round the core, and out by the window.
+- [ ] Gone by Breakfast: in through the lace, round the core, and out between two petals.
+- [ ] Stand Well Back: along the jet, in at the hole where the stalk was, and round the core.
+
+## 🔴 Three forests, That Was Not a Stone to A Hundred and Forty-Nine to Go (2026-12-25, `claude/forest-cells-86`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingstone,ghostpipe,saffron}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] That Was Not a Stone: in down the crack, round the core, and up past the daisy.
+- [ ] It Does Not Need the Light On: in up under the bell, round the core, and out between any two petals.
+- [ ] A Hundred and Forty-Nine to Go: in between two of the petals, round the core, and out along a red thread to the end.
+
+## 🔴 Three forests, It Did Warn You to Only When It Rains (2026-12-25, `claude/forest-cells-85`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bittermelon,batflower,skeletonflower}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Did Warn You: in between the three curls, past the red seeds, round the core, and out over the warts.
+- [ ] Not Until Dark: in under the wings, through the whiskers, round the core, and up between the two wings.
+- [ ] Only When It Rains: in through any petal, round the core, and out through another.
+
+## 🔴 Three forests, Ladies First to It Is Not Celery (2026-12-25, `claude/forest-cells-84`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{okra,seaholly,fennel}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Ladies First: through the middle of the slices, in where the side is cut, round the core between the seeds, and out at the top.
+- [ ] Nobody Else Dressed Up: in between two points of the ruff, up over the edge, through the gaps in the thimble, and round the core.
+- [ ] It Is Not Celery: in where the coat has come open, round the core, up one of the pipes, and out through the hair.
+
+## 🔴 Three forests, Too Many Fingers to One House on the Canal (2026-12-25, `claude/forest-cells-83`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{citronhand,flamelily,tulipmania}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Too Many Fingers: in between any two fingers, round the core, across the palm, and out.
+- [ ] No Need to Call Anyone: in under the petals, between the long spokes, round the core, and up through the middle of the flames.
+- [ ] One House on the Canal: in where the petal has dropped, up the red flames, round the core, and out over the rim.
 
 ## 🔴 Three forests, Mostly Room to Look Closer (2026-12-25, `claude/forest-cells-82`, NOT RUN IN EDITOR)
 
