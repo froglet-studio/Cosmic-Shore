@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt** (2026-12-25), three cells:
+
+- **It Curls Up and Waits**: A canal goes round a town, and eight footbridges cross it. Each is eight pieces long and rolls itself up when a boat comes, and each has got a little further than the last, from lying flat to a shut wheel holding its own tail.
+- **Point It at the Red Bit**: A new hill is pouring lava down on a harbour town, and it has already had the baker's. Thirteen hoses run up from the sea, and the whole town is out there cooling the front of it down, one bit at a time.
+- **They Grew It to Stop the Salt**: A tax on salt, and a hedge of thorns grown right across a country so that nobody could carry any past it. It winds round every village because every village asked. Six gates have queues, and everywhere else the sacks go over the top.
+
 **It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It** (2026-12-25), three cells:
 
 - **It Is Dirty Again at the Top**: A very tall building made entirely of windows, with six people hanging down the outside of it on ropes and cradles. It takes them a year to reach the bottom, and by then the top wants doing.

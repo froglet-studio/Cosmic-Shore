@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Curls Up and Waits**: Fly along the water in the boats' direction. The first bridge is down and people are hurrying over it, the middle ones are standing up like a scorpion's tail, and the last is a wheel on the quay.
+2. **Point It at the Red Bit**: Go along the front of the lava between the people and the steam, under the arches of water. Then turn uphill over the black crust and round the fire at the top.
+3. **They Grew It to Stop the Salt**: Follow the hedge with the path on one side and the thorns beside you. Drop down at a gate to see the queue, then come up again where the sacks are flying over.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It". Never run in Unity. Toy Box, Cell Selector.
