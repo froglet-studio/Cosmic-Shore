@@ -1762,23 +1762,21 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 How Did You Get Down There, As Long as Two Buses, Sit Down and Let Go and That Was Not Supposed to Be Us (2026-12-25)
+## 🔴 How Did You Get Down There, As Long as Two Buses and Sit Down and Let Go (2026-12-25)
 
-Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **How Did You Get Down There**: follow the rope from the nine at the top down to the man with the bag.
 2. **As Long as Two Buses**: find the comb, the teeth and the plastic dinosaur on the lump.
 3. **Sit Down and Let Go**: ride down along one of the slides, close behind the miners.
-4. **That Was Not Supposed to Be Us**: fly along inside the green pipe from the top to the village with the washing.
 
-## 🔴 If the Cat Goes Green, Everybody Run, Slowly, It Is All in the Lavatory and You Just Fly Through It (2026-12-25)
+## 🔴 If the Cat Goes Green, It Is All in the Lavatory and You Just Fly Through It (2026-12-25)
 
-Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **If the Cat Goes Green**: is it clear at once that the cat has turned on one side only?
-2. **Everybody Run, Slowly**: find the foot of the ice finger, and check that every starfish runs away from it.
-3. **It Is All in the Lavatory**: fly along the striped shelves, then down the ladder to the drill core.
-4. **You Just Fly Through It**: fly out through one of the holes that the swifts have made, and back.
+2. **It Is All in the Lavatory**: fly along the striped shelves, then down the ladder to the drill core.
+3. **You Just Fly Through It**: fly out through one of the holes that the swifts have made, and back.
 
 ## 🔴 Ninety Yellow Ducks, It Wants Another Eleven Hours, It Looked Like Ground and It Might Be Breakfast (2026-12-25)
 
@@ -1798,14 +1796,13 @@ Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Sele
 3. **It Is Only Indigestion**: follow the snake from the lion to its head, and find the goat with the tin.
 4. **He Only Knows the Middles of Words**: fly straight down the hole: do the lines of print stop at its edge?
 
-## 🔴 It Gets Eleven Minutes a Day, They Have Never Been Introduced, They All Went on the Same Log and It Sank on a Tuesday (2026-12-25)
+## 🔴 It Gets Eleven Minutes a Day, They Have Never Been Introduced and They All Went on the Same Log (2026-12-25)
 
-Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **It Gets Eleven Minutes a Day**: follow the trunk up to the leaves round the core, then the beam up to the hole.
 2. **They Have Never Been Introduced**: is the border between the gold half and the red half clear, on the wall and on the core?
 3. **They All Went on the Same Log**: fly down between the stalks, and find the one that has already let go.
-4. **It Sank on a Tuesday**: look for the rafts on their way down, and at the cones under each drip.
 
 ## 🔴 Nobody Eats the Leaves, Somebody Did Not Shut the Door, One Tin of Peaches, It Is Always a Salmon, That Stripe Was the Shed, He Knows Where He Put It, There Is Something in One of Them and Nobody Has Ever Rung Them (2026-12-25)
 
@@ -1840,14 +1837,13 @@ Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Sele
 3. **Do Not Touch Your Eyes**: fly in among the strings, and look into the niches.
 4. **You Are the Only One Who Fits**: look into the cut jars at the front, then go down past them under the floor.
 
-## 🔴 It Came Out in the Vicar's Tea, Nobody Planted These, It Was Gold When I Found It and Mr Pritchard Is Still on the Top Net (2026-12-25)
+## 🔴 It Came Out in the Vicar's Tea, It Was Gold When I Found It and Mr Pritchard Is Still on the Top Net (2026-12-25)
 
-Never opened in Unity; all four flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
 1. **It Came Out in the Vicar's Tea**: follow the green water from the top of the hill down to the fountain, the bath and the teapot.
-2. **Nobody Planted These**: do the petals read as flowers from the middle, and as curled stone from close by?
-3. **It Was Gold When I Found It**: look at the rosettes from the way in, then from the far side.
-4. **Mr Pritchard Is Still on the Top Net**: fly through the gap between two nets, and down a slide.
+2. **It Was Gold When I Found It**: look at the rosettes from the way in, then from the far side.
+3. **Mr Pritchard Is Still on the Top Net**: fly through the gap between two nets, and down a slide.
 
 ## 🔴 He Runs and the Dinner Goes Round, She Has Only Fallen Off Twice, They Were Only Putting In a Bench, Nobody Told the Horse, Do That Again, Everybody Hold Your Breath and What Is That and Can You Turn It Off (2026-12-25)
 
@@ -1946,18 +1942,16 @@ Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Sel
 7. **A Quarter Turn Every Day**: fly down the middle and look at both racks. Do they read as bottles?
 8. **It Breathed In and Had My Hat**: follow a ribbon of wind and see how many kinds of hat there are.
 
-## 🔴 It Will Be Out by the Weekend, There Is Nothing Nice in Here, He Was Only Sweeping Up, They Do the Tunnel with Their Feet, An Inch Further Apart Every Year, Mind Whose Feet Those Are, That Is Where the City Went From and He Was Only Putting Up a Shelf (2026-12-25)
+## 🔴 He Was Only Sweeping Up, They Do the Tunnel with Their Feet, An Inch Further Apart Every Year, Mind Whose Feet Those Are, That Is Where the City Went From and He Was Only Putting Up a Shelf (2026-12-25)
 
-Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all six flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
-1. **It Will Be Out by the Weekend**: go down to the lowest ledge and look up. Can you find the drilling tower?
-2. **There Is Nothing Nice in Here**: find all four of the cats.
-3. **He Was Only Sweeping Up**: do the round ends read as rolled paper?
-4. **They Do the Tunnel with Their Feet**: look up the air shaft for the horse.
-5. **An Inch Further Apart Every Year**: follow an arm from the face out to the hand.
-6. **Mind Whose Feet Those Are**: fly along the bunks on one side and back along the other.
-7. **That Is Where the City Went From**: look at the back wall for the shape of what was taken out.
-8. **He Was Only Putting Up a Shelf**: find the shelf, and the one book.
+1. **He Was Only Sweeping Up**: do the round ends read as rolled paper?
+2. **They Do the Tunnel with Their Feet**: look up the air shaft for the horse.
+3. **An Inch Further Apart Every Year**: follow an arm from the face out to the hand.
+4. **Mind Whose Feet Those Are**: fly along the bunks on one side and back along the other.
+5. **That Is Where the City Went From**: look at the back wall for the shape of what was taken out.
+6. **He Was Only Putting Up a Shelf**: find the shelf, and the one book.
 
 ## 🔴 He Only Wanted to Fix the Toilet, It Has a Rude Name, They Have Hung Up a Teddy, There Is Dancing under the Lake, The Lake Was Here Yesterday, Wait for the Green Light and Nobody Had Knocked for Five Million Years (2026-12-25)
 
@@ -2019,16 +2013,15 @@ Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Sel
 6. **It Is Only Blue Because It Is Late**: look down between the rods, and up at the bridge.
 7. **You Have to Lie Down in the Boat**: go under the water and find the arch.
 
-## 🔴 One for Every Wet Year, It Is Still January in There, Somebody Has to Go Down and Look, Do Not All Come at Once, It Went Out by the Back Door and Not Without Your Shoes (2026-12-25)
+## 🔴 It Is Still January in There, Somebody Has to Go Down and Look, Do Not All Come at Once, It Went Out by the Back Door and Not Without Your Shoes (2026-12-25)
 
-Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; all five flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
 
-1. **One for Every Wet Year**: fly close along the wall. Do the bands fit against each other everywhere?
-2. **It Is Still January in There**: look up at the hole in the roof, then go down to the ice.
-3. **Somebody Has to Go Down and Look**: fly into a well and out again.
-4. **Do Not All Come at Once**: fly between the halls and the cliff. Is there room?
-5. **It Went Out by the Back Door**: find the hole with the sun in it.
-6. **Not Without Your Shoes**: weave between the knives. Is it too tight?
+1. **It Is Still January in There**: look up at the hole in the roof, then go down to the ice.
+2. **Somebody Has to Go Down and Look**: fly into a well and out again.
+3. **Do Not All Come at Once**: fly between the halls and the cliff. Is there room?
+4. **It Went Out by the Back Door**: find the hole with the sun in it.
+5. **Not Without Your Shoes**: weave between the knives. Is it too tight?
 
 ## 🔴 They Come in the Night for the Salt, It Was Made to Look Like Wood, Nobody Wrote It Down, It Is Called That in the Book, He Has Wired Up the Cave and They Had to Lower the Road (2026-12-25)
 

@@ -288,7 +288,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A long hall needs a line of sight** (It Was Made to Look Like Wood): run the hall along the way in, so that all the ribs are seen one inside another from the door.
 - **Show an animal from the side.** Elephants close to the way in and walking away are only backs. Start the line at about one radian round from the door.
 - **A bare rock wall is dull in one blue.** Give it a seam or two: a colour where a slow wave of the height passes a mark.
-- **Bands that wobble together** (One for Every Wet Year, 2026-12-26): put a few eyes on the wall, give each a wobbly edge, draw the same edge again and again further out, and leave out every plate
+- **Compare a batch with itself, and again before it lands** (2026-12-26): eight of 157 caves were doubles. Three pairs were drawn twice within the batch, and five were places that another thread had landed since. Run `cell.py near` over every file of the branch just before the merge.
+- **Bands that wobble together** (an agate, 2026-12-26): put a few eyes on the wall, give each a wobbly edge, draw the same edge again and again further out, and leave out every plate
   that is nearer to another eye. The bands then meet by themselves, like a map with hills on it.
 - **Stirred paint** (He Drove Straight Through It, 2026-12-26): start from plain level layers, turn every place on the wall round a few centres before asking which layer it is in, and turn it more the nearer
   it is to the centre. Lay each plate along its layer. `stir` and `layer` in `straightthrough.py` are ten lines.
@@ -317,7 +318,7 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Let something of the core reach right across** (What Is That and Can You Turn It Off): eight legs that bend from the core to the wall make the whole cave one animal, and give a flyer gates to go through.
 - **One line that branches fills a wall better than many things** (It Came Out in the Vicar's Tea, 2026-12-26): green water that splits again and again, with a ring at every fork, takes the eye round the whole cave. The first try was half as wide and looked like string.
 - **A thing strung across a cave wants to go all the way round** (Mr Pritchard Is Still on the Top Net): eleven square nets at every angle were a tangle. Three round ones, one under another, made floors to fly between.
-- **Grow a wall by one rule** (Nobody Planted These, It Was Gold When I Found It): one shape in two sizes, kept a set distance apart, covers a wall without a muddle, and the plain wall still shows between.
+- **Grow a wall by one rule** (It Was Gold When I Found It): one shape in two sizes, kept a set distance apart, covers a wall without a muddle, and the plain wall still shows between.
 - **Give the core a wheel to sit in** (Doris Is Not Lost, 2026-12-26): a big flat ring with eight spokes round the core, square to the way in, makes the first look a target and the first flight a choice of gates.
 - **A gallery round the core** (The Curve Was Too Tight, 2026-12-26): an arched tunnel that runs right round the middle, with its arches in two colours, a platform and a track. From the way in you see it cut open on both sides, and the flight round it is the best part.
 - **Boxes that meet in threes** (There Is Something in One of Them, 2026-12-26): spread points over a ball, take the edges between them (`SphericalVoronoi`) and stand one thin blade on every edge. Two thousand blades fill the whole wall with real boxes, coloured in big patches. `cracks` and `blades` in `inoneofthem.py` are thirty lines. One of the best walls so far.
@@ -325,12 +326,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Sheets one behind another** (He Only Knows the Middles of Words, 2026-12-26): sixteen flat pages square to the way in, each with a round hole, make a tunnel that is clear from the first picture. Cut every line of print where the hole crosses it. Cost: about 6,400 of 9,700 prisms.
 - **A broad river falling round the core** (Ninety Yellow Ducks, 2026-12-26): six strands side by side on one slow spiral, three turns, crossing the way in above and below eye height. It shows the size of the cell at once, and gives small things something to ride on.
 - **Change one half of a face** (If the Cat Goes Green, 2026-12-26): the same head in two colours with a wavy line down the middle tells the story without a word, and it balances two teams at the same time.
-- **Pipes made of hoops** (That Was Not Supposed to Be Us, 2026-12-26): rings 62 apart and 27 long can be seen through and flown through. Keep the middle of the way in clear by pushing every pipe up or down as it passes in front.
+- **Pipes made of hoops** (an underground river, 2026-12-26): rings 62 apart and 27 long can be seen through and flown through. Keep the middle of the way in clear by pushing every pipe up or down as it passes in front.
 - **A sewer is hoops on one line** (As Long as Two Buses): 22 hoops along the way in, every third one coloured, make the deepest first view of any cave so far.
 - **Neutral blue wool on a blue wall is nothing** (How Did You Get Down There): the thing that the cave is about always wears a team colour.
 
 - **A curtain of water** (You Just Fly Through It): about 120 columns of broken upright strips at 955 from the middle, with a clear gap at the way in, and round holes with a ring of splash where something has come through. It makes a room inside the room for about 1,000 prisms.
-- **Make small things bigger and fewer** (Everybody Run, Slowly): seventy small starfish on the sea bed looked like litter. Thirty that were half as big again read as starfish.
+- **Make small things bigger and fewer** (a sea bed under ice): seventy small starfish on the sea bed looked like litter. Thirty that were half as big again read as starfish.
 
 - **A skull is the easiest face there is** (It Looked Like Ground): plain gold courses with two round holes, a nose hole and teeth. The holes do the work, so put nothing in them but dark rings.
 - **Anything hung in front of the core goes well above it** (It Might Be Breakfast): a washing line 640 out and 270 up lay right across the face. At 540 up it frames it.
