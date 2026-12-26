@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Not a Wasp, You Will Have to Speak Up and That Used to Be Me (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not a Wasp**: come up over the petals, round the core, between the feet and through a wing. Does the fan of thin lines read as a wing going fast?
+2. **You Will Have to Speak Up**: come in down the slope, round the core, and along the long face to the ears.
+3. **That Used to Be Me**: come in under the open lid, round the core, and up over the top to the new crab. Is it clear that the purple one is empty?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 One of These Is Not Grass, It Did the Corners Last and The Nose Is for the Weather (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
