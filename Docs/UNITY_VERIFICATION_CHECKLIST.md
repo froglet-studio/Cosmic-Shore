@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Somebody Has Hold of the Other End, The Sand Moved and The Feet Are the Right Size (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Hold of the Other End**: start at the robin and follow the worm round the core to its hole. Can you follow it without losing it?
+2. **The Sand Moved**: come up out of the hole, along the rings, and down between the jaws past the core. Is there room inside the jaws?
+3. **The Feet Are the Right Size**: go under one foot, past the core, along the belly and up to the ears. Do the feet look large from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Does Not Keep the Rain Off, People Keep Saying Hummingbird and It Can Wash Its Own Ears (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15542,6 +15542,14 @@ And three that are easily taken for something else:
 
 They ask for a bird that wears things that are not for the weather, for a moth that stands still in the air to drink, and for a creature that looks put together from two others.
 
+And three that come down to who is holding on to the ground:
+
+- **Somebody Has Hold of the Other End**: a robin with its heels dug in, pulling at an earthworm that goes once round the core and is still half in its hole.
+- **The Sand Moved**: a bobbit worm out of the sea bed, with its jaws thrown open on either side of the core.
+- **The Feet Are the Right Size**: a lynx crossing deep snow over the core, on feet as wide as its face.
+
+They ask for a long creature that holds on to its own front door, for a hunter that lives in a hole in the floor, and for a creature on snowshoes it grew itself.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
