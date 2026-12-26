@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Think That He Is Their Mother, The Small Ones Are in the Middle, Only the Noses Are Out** (2026-12-25), three cells:
+
+- **They Think That He Is Their Mother**: A very small aeroplane with orange wings, flown by somebody dressed as a bird in a sheet, with forty young cranes following in two long lines. Behind them is cold country with fir trees and marsh, and in front of them are warm fields with farms, where people have come out to wave
+- **The Small Ones Are in the Middle**: A huge herd of reindeer running round and round in a spiral, with the big purple ones outside and the small orange ones in the middle, where three people with a rope are trying to choose one. There is a fence round it with a gate, and pointed tents and sledges on the other side
+- **Only the Noses Are Out**: Wild ponies swimming across from one island to the other with only their heads out of the water. More are running down the beach behind them, and the first one out has a rosette. There are boats all round, a crowd in the mud, and a bridge that nobody has told the ponies about
+
 **No, the Other Right, Nothing Has Come Over Yet, It Only Works If There Is a Bit of Wind** (2026-12-25), three cells:
 
 - **No, the Other Right**: The morning a whole country changed over from one side of the road to the other. Two lanes of traffic, one orange and one cyan, run right round the world and cross over each other at the top, under two giant signs, with somebody on a box blowing a whistle. There are villages on both sides with people waving in their dressing gowns
