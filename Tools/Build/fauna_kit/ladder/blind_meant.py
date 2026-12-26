@@ -171,6 +171,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "leanchoilia": ("a Leanchoilia", ["leanchoilia"], ["megacheiran", "great appendage", "great-appendage", "yohoia", "marrella", "radiodont"]),
  "perla": ("a stonefly", ["stonefly", "stone fly"], ["mayfly", "caddisfly", "cockroach", "earwig", "alderfly", "beetle"]),
  "megaptera": ("a humpback whale", ["humpback"], ["whale", "dolphin", "shark"]),
+ "dimetrodon": ("a Dimetrodon", ["dimetrodon", "edaphosaurus"], ["spinosaurus", "sail-back", "pelycosaur", "sailfin", "basilisk"]),
+ "stethacanthus": ("a Stethacanthus", ["stethacanthus"], ["shark", "akmonistion"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
