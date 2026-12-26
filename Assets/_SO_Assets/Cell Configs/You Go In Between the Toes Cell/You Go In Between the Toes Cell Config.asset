@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Go In Between the Toes Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Go In Between the Toes
+  Description: A sheer rock with gardens on top, and two giant stone paws at the bottom of the only stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 27f218d550f7d8e1a3e91206dbd54975, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44a6f5e3ea4f183bc4e0cbc1da58289b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 53169200
+    RestlessExitVolume: 53166000
+    FrenzyEnterVolume: 53216600
+    FrenzyExitVolume: 53207000
