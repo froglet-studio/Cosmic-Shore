@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Always Get a Mouthful Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Always Get a Mouthful
+  Description: It is his turn to clean the goldfish. You can't tip it out, so you put one end of a tube in the tank, and the other end in a bucket on the floor, and you suck. You are supposed to stop in time. After that it does it all by itself. The water climbs up the tube and over the edge, which is not a thing that water does, and down it goes into the bucket. There is more of it going down than there is going up, that is all, and it is all holding hands. Nobody told the fish. They have seen the ceiling come down as far as the castle, and one of them has gone to look at the hole. If he lifts the bucket up as high as the tank then it will stop and think about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b22ffb76f164c0632a09c2f72d9b06d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: efdd8476ccca0ff784637814e4fd71f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 27485200
+    RestlessExitVolume: 27482000
+    FrenzyEnterVolume: 27531600
+    FrenzyExitVolume: 27522000

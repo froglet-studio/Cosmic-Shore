@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Asked for Their Prize Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Asked for Their Prize Back
+  Description: You cannot do a floor in fives. There are always gaps. So when a man in Washington melted some aluminium and cooled it very fast, and shone a light through, and got ten spots in a ring, his boss gave him a school book to read. He was asked to leave. It is a crystal, but it never does the same thing twice, all the way down. It took them two years to print it and nearly thirty to give him the prize. There is some in a frying pan. There was one in a stone that had come from outside, before any of us.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 928e211f4e3cb69eded65cdcc8790f9d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30779289c97748ce641ac36e2981174c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 28600200
+    RestlessExitVolume: 28597000
+    FrenzyEnterVolume: 28646600
+    FrenzyExitVolume: 28637000

@@ -12,6 +12,7 @@ KEY = "mostlygaps"
 SEED = 2684
 NAME = "It Is Mostly Gaps and We Are on One of the Strings"
 DESCRIPTION = "Stand far enough back and all the galaxies there are turn out to be hung on threads. The threads run from knot to knot, and where many meet there is a great bright cluster, and between them are rooms with almost nothing in them for three hundred million years of travelling. Nobody hung it up. Everything only fell a little towards everything else and this is as far as it has got. There is one small pale mark on one of the threads, not near a knot, and that is us."
+SUBJECT = "The cosmic web, clusters and threads of galaxies round great empty voids."
 ORIGIN = {
     "maker": "everything falling a little towards everything else",
     "today": "as far as it has got",

@@ -12,6 +12,7 @@ KEY = "exactlytheopposite"
 SEED = 2699
 NAME = "It Is Saying Exactly the Opposite as Fast as It Can"
 DESCRIPTION = "The engine says one long word and never stops for breath. In the cup of the headphone there is a tiny ear that hears it and a tiny voice that says the same thing back upside down, up where it is down and down where it is up, and it has to be done before the word gets to you. When the two meet there is a flat place. That is not silence. It is two noises holding each other still, and you are sitting in the middle of it with a small packet of nuts. The baby in row nine is too sudden for it."
+SUBJECT = "Noise cancelling headphones, a sound wave met by its opposite so that both are gone."
 ORIGIN = {
     "maker": "a tiny ear and a tiny voice, very close together",
     "today": "over the sea, with six hours to go",

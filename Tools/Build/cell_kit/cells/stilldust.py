@@ -12,6 +12,7 @@ KEY = "stilldust"
 SEED = 2683
 NAME = "It Is All Still Dust and Somebody Has Started Sweeping"
 DESCRIPTION = "A star has just been lit, and what was left over is going round it in a wide flat disc of dust and grit. In four places something has started to clump, and each clump has swept its own lane clean all the way round, so the disc is grooved like a record. The clumps have small discs of their own. What the star could not swallow it is throwing out of the top and the bottom in two long knotted jets. In a hundred million years one of these lanes will have somebody in it asking how it all began."
+SUBJECT = "Planets forming in a disc of dust round a young star, a protoplanetary disc with gaps and rings."
 ORIGIN = {
     "maker": "a cloud that got too heavy in the middle",
     "today": "the first million years, and nobody has been told what to be",

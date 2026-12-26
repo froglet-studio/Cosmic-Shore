@@ -4167,6 +4167,51 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 84. **Cetorhinus, Mudskipper, Sagittarius**: seen from ahead, does the Cetorhinus's mouth read as an open hoop joined to its body? Do the Mudskipper's hands stay joined to its elbows while it rows? Do the Sagittarius's legs trail without crossing the tail?
 85. **Pagurus, Caddis, Apteryx**: do the Pagurus's claws read as open pincers, clear of its feelers? Do the Caddis's stones stay on its tube as it bends? Does the Apteryx's hair trail back while its legs stride?
 86. **Weta, Orycteropus, Aphrodita**: do the Weta's feelers clear its hind legs as they sweep? Do the Orycteropus's ears stay clear of its claws? Does the Aphrodita's fringe run in a wave, and hold its frame rate at 34 bristles a body?
+87. **Buceros, Mitsukurina, Macroglossum**: ride each in all four elements. The hornbill's heart sits at the root of its bill and the hawk-moth's far out along its tongue: does steering from there feel right? Does the shark's sting, which lies inside its tail leaf, still hit? Do the hawk-moth's wings blur without flickering?
+88. **Opisthocomus, Thylacinus**: ride each in all four elements. Do the hoatzin's crest plumes stay clear of its wing claws on the down stroke? Do the thylacine's bars read as dark stripes in every domain colour, or do they need more of them?
+89. **Lybia, Pegasus**: ride each in all four elements. The pom-pom crab is the first body with something held in each hand: do the tassels stay out of the shell when it strikes? Do the beetle's great front legs, which reach far ahead of its heart, look right in a tight turn? Do the seamoth's wings tilt as whole fans?
+90. **Mantispa, Bathypterois, Chimaera**: ride each in all four elements. Do the mantidfly's front and hind wings pass each other without crossing? Do the tripod fish's stilts trail well in a hard turn, or whip through its tail? Can the ghost shark's face seams be seen from the ride camera?
+91. **Watusi, Tanystropheus**: ride each in all four elements. Do the cow's horns stay clear of the screen's edges from the ride camera, and of its own front feet as it walks? Does the long-necked reptile's head look joined to its neck in a hard turn?
+92. **Therizinosaurus, Jacana, Odontomachus, Drongo**: ride each in all four elements. Do the drongo's paddles follow a hard turn without folding, and can you see them behind you? Do the jacana's toes reach past its sting without hiding it? Can you see over the ant's open jaws from the ride camera?
+93. **Kudu, Eunice**: ride each in all four elements. Do the kudu's horns read as a corkscrew from the ride camera? Does the long worm bend through a hard turn, or swing like a stick?
+94. **Murex, Theraphosa**: ride each in all four elements. Does the Venus comb read as a shell or as ribs? One of two judges missed it, twice. Do the tarantula's legs cross each other as it walks?
+95. **Chalcosoma, Myrmecocystus, Olindias**: ride each in all four elements. Do the beetle's side horns look joined to its shoulders? Does the honeypot ant's globe hide the way ahead of anything flying behind it? Do the jelly's curls stay wound in a hard turn? Its Time form is close to the vertex limit (5,056 of 5,072).
+96. **Heterocentrotus, Oryx, Parthenope**: ride each in all four elements. Do the urchin's clubs look solid, and do they stay square to the ball when it turns? Do the oryx's horns stay straight in a hard turn, and clear of its legs? Do the elbow crab's arms bend at the elbow without the claws crossing in front of the heart? The urchin's Mass form sits exactly on the vertex limit (5,072).
+97. **Wiwaxia, Hymenocera, Cheirotonus**: ride each in all four elements. Do Wiwaxia's blades read as flat swords, and do they clear one another when they nod? Do the shrimp's two plates look joined to its body by their thin stalks? Do the chafer's arms swing without the hooks meeting?
+98. **Cinder** (reshaped): it was a frigatebird, the same animal as the Fregata, and is now a magpie with the same 13 prisms. Ride it in all four elements. Do the long wing feathers stay on the wing through a beat? Does any cell that casts Cinder now look wrong with a magpie in it?
+99. **Styracosaurus, Panorpa**: ride each in all four elements. Does the dinosaur's spiked frill hide the way ahead from the ride camera? Do its spears clear the front limbs? Do the scorpionfly's dark bands stay across the wing through a beat, and does the sting come out of the middle of the bulb?
+100. **Tyrannosaurus, Alopias, Argusianus**: ride each in all four elements. Does the Tyrannosaurus's toothed head block the ride camera? Do the thresher shark's tail blades arrive visibly after its body when it turns, and stay clear of the sting between them? Do the argus's two fans stay legible at a distance, with the eyes still seen as eyes?
+101. **Physeter, Nemichthys, Myrmecobius**: ride each in all four elements. Does the sperm whale's square head leave the way ahead visible from the ride camera? Does the wave run the whole length of the snipe eel, with its body prisms staying on it? Does the numbat's brush tail read as a brush, not a skeleton, at a distance?
+102. **Mammuthus, Glyptodon**: ride each in all four elements. Do the mammoth's tusks, which reach well ahead of the heart, block the ride camera? Does it read as a mammoth in motion, or as a beetle? Does the glyptodon's dome stay rigid while its club swings, and does the one hoop round it look like part of the dome?
+103. **Dickinsonia, Cambroraster, Heloderma**: ride each in all four elements. Does the ripple run round Dickinsonia's rim without the ribs leaving it? Does the Cambroraster's wide shield leave the way ahead visible from the ride camera, and do the flaps row under it without cutting through? Do the Gila monster's bands stay on its back as the body bends?
+104. **Kerygmachela, Carassius, Pseudobiceros**: ride each in all four elements. Do the Kerygmachela's flaps row in a wave, each its own leaf, without cutting through the next one? Do the goldfish's veils trail late without crossing each other or the sting, and does the hoop round its body look like part of it? Does the flatworm's ruffle travel down the rim without the stripes leaving the body?
+105. **Leanchoilia, Megaptera, Perla**: ride each in all four elements. Do the Leanchoilia's six whips trail one after another without tangling in each other or the plates? Does the humpback's flipper bend as one leaf, knobs and all, when it banks, and does the whale look heavy? Do the stonefly's folded wings stay one closed sheet over the body as it turns?
+106. **Dimetrodon, Stethacanthus**: ride each in all four elements. Both are drawn in two planes, sails or anvils in one and legs or fins in the other: do they look solid from every side? Do the Dimetrodon's sails lean after the body, and do they hide the way ahead? Do the shark's anvils stay stiff while its tail beats, and do the fin whips clear them?
+107. **Upupa, Nyctosaurus**: ride each in all four elements. Crest and wings stand at right angles: does the hoopoe's open fan block the ride camera, and is it still seen as a crest when the bird banks? Do its feathers stay one wing through the stroke? Does the Nyctosaurus's long crest pass clear of its wings, and do its wingtips trail?
+108. **Latimeria, Parasaurolophus**: ride each in all four elements. Do the coelacanth's paddles trot, one with the opposite one, and does its body look round where the two planes cross? Does the Parasaurolophus's crest stay clear of its own neck and back as it dips, and do its hind legs stride or paddle like a frog's?
+109. **Gallus, Zeus**: ride each in all four elements. Do the cockerel's sickle plumes shake from root to tip without passing through each other, and does its comb read as a comb from the side? Do the John Dory's long threads trail behind it in a turn, and does it nearly vanish when seen from the front?
+110. **Basilisk, Cacatua**: ride each in all four elements. Do the basilisk's back legs run turn about without cutting through the tail sail, and do its three sails read as three? Does the cockatoo's crest stand clear of its beating wings, and does it look like feathers rather than legs from the side?
+111. **Helicoprion, Longisquama**: ride each in all four elements. Do the teeth of the Helicoprion's whorl show at the distance you meet it, and does its jaw stay clear of the snout? Do the Longisquama's blades tilt one after another without passing through each other?
+112. **Amargasaurus, Tapejara**: ride each in all four elements. Do the Amargasaurus's neck spines rattle one after another, and does its neck read as a neck through them? Does the Tapejara's sail read as a crest on the head and not as a second pair of wings, and does it stay clear of the wings on the down beat?
+113. **Dynastes, Chauliodus**: ride each in all four elements. Do the Hercules beetle's horns nod without the teeth crossing, and do its six legs go three and three? Do the viperfish's fangs show against its open mouth, and does the light on its long ray stay ahead of its head in a turn?
+114. **Physalia, Clio**: ride each in all four elements. Do the man o' war's coiled threads shorten and let go one after another, are they seen in time by a pilot behind it, and does the float look blown up from every side? Do the sea butterfly's wings clear its shell at the bottom of the stroke?
+115. **Cestum, Lampris**: ride each in all four elements. Does a wave run from the middle of the Venus's girdle to both ends, and do its prisms stay on the ribbon as it bends? It is about 215 units from end to end: does it turn without cutting through itself? Does the opah fly on its side fins with a stiff body?
+116. **Tomopteris**: ride each in all four elements. Does the stroke run along its paddles from the tail to the head, do the paddles above and below pass each other cleanly, and do the long whiskers trail wide of them?
+117. **Yi**: ride each in all four elements. Do both skin wings beat without tearing away from the wrist rod or the legs, and do the four ribbons with their paddle tips stay clear of the sting?
+118. **Babirusa, Spinosaurus**: ride each in all four elements. Do the babirusa's tusks stay clear of its brow through a whole trot? Does Spinosaurus's tail paddle stay whole as it sculls, with the sail standing still above it?
+119. (Taken out: the backswimmer was drawn a second time. Nothing to test.)
+120. **Casuarius**: ride each in all four elements. Does the haystack of quills swing after the stride without crossing the legs, and does the helmet sit still on the head?
+121. **Gerris**: ride each in all four elements. Do the four rings stay round and stay at the ends of the legs as it skates, and does it look right with no water under it?
+122. **Remipes, Chlamydoselachus**: ride each in all four elements. Does the wave run up the remipede's oars from tail to head without the oars tangling? Do the shark's back fins stay whole as it winds?
+123. **Megaloceros, Polypterus**: ride each in all four elements. Do the giant deer's antlers clear the walls and other creatures in a full cell, or does it need more room? Do the bichir's flags ripple one after another?
+124. **Rupicola, Ceratogaulus**: ride each in all four elements. Does the cock-of-the-rock's disc stay flat and whole while the wings beat across it? Do the gopher's spades dig without passing through its head?
+125. **Alucita**: ride each in all four elements. Do the two fans open and close like a hand without the plumes crossing, and are the combs of hairs still visible at the distance a cell is played at?
+126. **Duliticola**: ride each in all four elements. Do the three big plates stay clear of each other as the body wags, and does the small head stay in front of the shield?
+127. **Macrochelys, Alectis**: ride each in all four elements. Do the pennant fish's long streamers ripple without tangling in the fork of its tail? Do the snapping turtle's limbs stay outside its shell?
+128. **Lophius**: ride each in all four elements. Do the goosefish's teeth stay inside its jaw while it swims? Does the rod sway without crossing the jaw?
+129. **Lepas**: ride each in all four elements. Do the goose barnacle's feet curl in and out between its two valves without passing through them?
+130. **Kentrosaurus, Cucumaria**: ride each in all four elements. Do the Kentrosaurus's plates and tail spikes read as two different things at a distance? Do the sea apple's feelers bend in one after another?
+131. **Balistoides**: ride each in all four elements. Do the triggerfish's two swimming fins ripple in turn? Do its spots stay round when it bends?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -4199,6 +4244,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Vorticella, GlobeThistle, Tubularia (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three stand on the ground.
+
+1. **Vorticella**: about 710 prisms, 150 units tall, five glass bells on wound stalks from one foot. Do the springs read as springs from a distance, and can a vessel reach the crystal in the large bell from above?
+2. **GlobeThistle**: about 1,020 prisms, 165 units tall, a ball of needles over spined leaves. Does the ball stay round in all four elements, and does the frame rate hold with several in a cell?
+3. **Tubularia**: about 820 prisms, 170 units tall, a flask-shaped flower with a skirt of long feelers and two younger ones beside it. Do the bunches of grapes read as bunches?
 
 ## 🔴 Stentor, Pollen, Clematis (2026-12-26)
 
@@ -6511,6 +6564,101 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
+
+## 🔴 Cell kit: You Will Never Need a Fifth and 41 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **You Will Never Need a Fifth**: Come in by the hole that is not coloured yet. Can you find two countries the same colour side by side?
+2. **It Was Right, They Just Never Built It**: Stand in the middle of the stacks, then find the handle.
+3. **He Knows Where the Goats Are**: Fly round all three doors. Which one has the car behind it, and would you change?
+4. **One Square at a Time**: Follow the tape to the little machine. What is on the square that it is looking at?
+5. **That Is My Birthday as Well**: Follow the gold string from one end to the other. Who are they?
+6. **He Has Nearly Caught It**: Start with the biggest runner and follow the track in. Does he catch it?
+7. **She Dropped the Lot and Counted**: Fly along the floor. Is it mostly the needles over a gap, or the ones that missed?
+8. **Anything but Itself**: Go in through the wheels and find the one that sends you back.
+9. **There Is Always a Bit That Sticks Up**: Fly over the hair until you find the bit that sticks up.
+10. **Two Is Fine**: Pick a sun and follow its road. Then find the house with three shadows.
+11. **She Went Through It or She Went Past It**: Fly along the wires. Which rings do they go through?
+12. **All He Had Was a Stick**: Find the well with the sun in the bottom, then the stick with a shadow.
+13. **He Did Not Seem to Mind**: Look underneath him. What is he sitting on?
+14. **It Is Only Holding On by One Corner**: Fly under the tooth. What is pushing it?
+15. **You Each Get Your Own One**: Follow the light in at the front of the drop and out again.
+16. **He Has Gone Out Without His Towel**: Find the crown. Then find what he forgot.
+17. **It All Used to Be One Piece**: Find two coasts that would fit.
+18. **It Was a Spoon When I Gave It to You**: Fly from the handle down to the part that is not a spoon any more.
+19. **He Meant to Do That**: Follow the cat down. When are his feet underneath him?
+20. **He Has Not Noticed Yet**: Fly up to him. Is he falling or floating?
+21. **It Is Feeling Its Way Down**: Fly down with the lightning. What is reaching up for it?
+22. **Every Bit of It Has Got All of It**: Fly to a broken piece. What can you see in it?
+23. **The One in Front Knows the Way**: Follow the one in front. Who is that?
+24. **In Case It Comes in Handy**: Go across the bridge with what is being handed over.
+25. **It Was Not the Pigeons**: Fly into the horn. Can you find the pigeons?
+26. **That Was One of a Set**: Fly round the rim of the glass. Where does it bend most?
+27. **It Is Not That They Do Not Like Us**: Sit on a currant. Which way are the others going?
+28. **It Only Says It If Nobody Else Does**: Follow the wire from the box to where it screws in.
+29. **Somebody Is Holding the Door Open**: Go down the pipe and through the narrow place.
+30. **Good Morning, Good Morning, Good Morning**: Go to where all six beams meet.
+31. **Six Is as Many as You Can Get Under a Finger**: Get down among the dots. Can you find a letter?
+32. **It Would Have Got There in Time**: Follow the message along the wire from the key to the clicker.
+33. **It Is Always Just Over There**: Fly towards the water. Is it still there?
+34. **Shouting Does Not Help**: Look at what the red light does, and then the violet.
+35. **He Looked at It for Three Months First**: Go in at the top of the stone. Where do you come out?
+36. **You Always Get a Mouthful**: Go up the tube and down the other side.
+37. **The Best Way to See Inside Two Watches**: Go to the middle, where they met, and follow one curl out.
+38. **It Only Stops for the Blue Ones**: Follow a blue one, then a red one. Which gets lost?
+39. **He Said That He Would Not Need a Hat**: Get in under a parasol. What is it keeping the sun off?
+40. **It Just Keeps On Coming**: Follow the thread down to where it is being made.
+41. **It Has Got a Slow Puncture**: Go to the edge and find a pair that has been split up.
+42. **You Can't Stir It Back**: Follow the milk round. Could you put it back?
+
+## 🔴 Cell kit: Two Hundred Million of Us and One Door and 42 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **Two Hundred Million of Us and One Door**: Fly round to the side where the wall has gone gold. Can you find the one who got in?
+2. **He Has Heard It Before and He Is Not Impressed**: Follow the whip from the glove to the bang. What does the lion think of it?
+3. **It Keeps It Hot and It Keeps It Cold and How Does It Know**: Come in at the cut side and go down to the tea. How many bottles did you pass?
+4. **It Was Not That One's Fault**: Come down past the funnel and land on the slide. Is it one grain's fault?
+5. **It Was in a Hurry and It Never Sat Down**: Look through the big magnifying glass, then the small one. Which of them is in rows?
+6. **It Would Sooner Be in a Mess**: Fly along the band from the straight part into the tangle. Can you still follow one string?
+7. **It Says Two Minutes and Then Leave It to Stand**: Fly in at the door and find the cold bit of the pie.
+8. **There Is Nothing in It and I Feel Much Better**: Fly into the gap between the two halves. Is there anything in it but sugar?
+9. **There Is No Wind in There and It Is Going Round**: Follow the sunlight to a sail. Which side of it is black?
+10. **All We Have Is Where It Went**: Follow two curls back to where they begin. Did they start in the same place?
+11. **It Will Go Until the Tea Is Cold**: Fly through the wheel, then down the rod to the drum. What is making it go?
+12. **It Was Only a Bit of Grass and There Is No Need to Shout**: Find the bit of grass that started it, then the place where he has come open.
+13. **He Only Has to Open It for the Fast Ones**: Fly to the little man at the door. Which side is hot?
+14. **The Coffee Is Sitting in Somebody Else's Chair**: Fly round the seats. Who has a chair, and who has to stand?
+15. **It Is Going Nowhere and It Never Stops**: Follow the gold road from one end to the other. Was it going anywhere?
+16. **It Was in the Air All the Time and Nobody Could See It**: Get down among the drops. What is in the big ones, and which way up?
+17. **It Has No Mouth and It Has Never Seen the Sun**: Go down the chimney's side to the long tubes. Can you find a mouth on any of them?
+18. **One Heart, Please, and Can It Be Ready by Friday**: Follow the nozzle round. Which part of the heart has it not reached yet?
+19. **It Is Only a Smudge in the Shape of an X**: Stand back until the spots make an X.
+20. **It Knows You Have Turned It Over and It Will Turn Over Too**: Fly between the comb's teeth. Is the weight in the middle, or has it moved?
+21. **The Frog Was Dead and It Kicked Him**: Follow a wire from each end of the pile to where they nearly meet. Then find the frog.
+22. **Lie Still, It Is Only a Big Magnet With a Drum in It**: Come in at the feet and go up to the head. Then find the pictures so far.
+23. **Half of Them Will Have Gone and Nobody Can Say Which**: Can you tell which ones have gone, and which will be next?
+24. **North Is Going to Be Down There for a While**: Find the compass. What is its needle doing?
+25. **You Can Hear Them and You Cannot See Them, and Here Is Why**: Stand where you can't see them, then follow the rings back to who is talking.
+26. **One of Them Went Out and Came Back Younger Than the Other**: Find both of them. Which one has the stick?
+27. **It Can Be Everywhere at Once Until You Ask**: Come down floor by floor to the bottom. Does it get colder?
+28. **There Was Summer in It and They Have Only Now Let It Out**: Fly along the leaf in the coal and into the fire.
+29. **It Counted the Cold Days, and That Was Enough of Them**: Count the spools that are wound up. Is it time to flower?
+30. **They Carry Four Each and They Do Not Like to Let Go**: Find the four places that hold the air. Is anybody just letting go?
+31. **Today Was a Very Little Longer Than Yesterday**: Find the dial. Does the last second on it stick out?
+32. **Nobody Has Asked for Their Prize Back**: Look for a pattern that comes round five times. Does it ever repeat?
+33. **Do Not Cut That Bit Off, They Live There**: Land on the rind. Who lives there?
+34. **There Was a Paddle and They Let Go of the Bits in Between**: Fly between two fingers. Can you find a bit that has not gone yet?
+35. **It Is Only Onions**: Follow a tear from under the lid to the corner.
+36. **It Would Rather Be Earth Again**: Go from the middle of the spot out to the ring. Where is the rust?
+37. **Nobody Heard It Except the Hill**: Get under the slab. What was holding it up?
+38. **Two Degrees Either Way and We Should Have to Stop**: Find what it does when it is too hot, and what it does when it is too cold.
+39. **It Is a Message From a Tadpole**: Follow the message down to where it jerks.
+40. **The Small One Pushes Harder**: Fly up to the wall between the two. Which way does it bulge?
+41. **Somebody Comes In at Night and Hoses It Down**: Go along the pipe with the water. What is it carrying away?
+42. **It Is the Only One That Gets Bigger**: Find the place where the pipe gave way.
+43. **By Tomorrow Night There Would Be More of Them Than Us**: Go to the gold ring in the middle. How much longer before there are two?
 
 ## 🔴 Cell kit: It Is All Still Dust and Somebody Has Started Sweeping and 32 more small worlds
 

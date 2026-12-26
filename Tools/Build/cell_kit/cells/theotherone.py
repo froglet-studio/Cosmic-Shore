@@ -13,6 +13,7 @@ KEY = "theotherone"
 SEED = 2715
 NAME = "It Is Exactly Like You and You Must Never Shake Hands"
 DESCRIPTION = "It looks the same and weighs the same. It is only the other way about. The first time that anybody made any they made nine, and they were gone before anybody could look. Now they are kept in a bottle with no sides, held up in the middle of nothing by magnets, because if one of them so much as leans on a wall there is a small flash, and a little less wall, and none of it. There should have been as many of them as there are of us. Somewhere right at the beginning somebody miscounted, by one in a thousand million, and that is everything there is."
+SUBJECT = "Antimatter, an atom and an anti-atom held in a magnetic bottle, annihilating when they touch."
 ORIGIN = {
     "maker": "the same thing that made you, and at the same moment",
     "today": "in a bottle with no sides",
