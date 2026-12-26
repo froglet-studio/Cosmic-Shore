@@ -3812,6 +3812,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7e4c826ee7f868b3f618fc63ed41c6f4, type: 2}
     - {fileID: 11400000, guid: 0e447335070cd6d07ed23d08e456945f, type: 2}
     - {fileID: 11400000, guid: af467cea610ae03a4212afde31a4d6a6, type: 2}
+  - Name: Lepidodendron
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4be258a869ce1118f0d7e830b21ab553, type: 2}
+    - {fileID: 11400000, guid: 3ad830ab01c63d6f581f652d55a018ec, type: 2}
+    - {fileID: 11400000, guid: 36ec61f8604d8fe5afed42116841f45d, type: 2}
+    - {fileID: 11400000, guid: 74f7fe6a4ce481bbebb7121739b2bed4, type: 2}
+  - Name: Ceratium
+    ElementConfigs:
+    - {fileID: 11400000, guid: 27f86501f735f8558a2920889f288df9, type: 2}
+    - {fileID: 11400000, guid: 77207c94624192537fee42698ad0a592, type: 2}
+    - {fileID: 11400000, guid: 217b771a72c5b1fbfa6a522658351795, type: 2}
+    - {fileID: 11400000, guid: 5eb957a93bb953bbb5617e190362d8e5, type: 2}
+  - Name: Gloriosa
+    ElementConfigs:
+    - {fileID: 11400000, guid: fdcae2f8538cf58f7540000547499f2b, type: 2}
+    - {fileID: 11400000, guid: 4c03da05ab5b608b96270b5d2be5f673, type: 2}
+    - {fileID: 11400000, guid: 95e1c763478fa62612350f468eb8ae48, type: 2}
+    - {fileID: 11400000, guid: 0ebd75df1769657a0385047eed9af2d9, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5115,6 +5133,12 @@ MonoBehaviour:
     Description: "A string of small glass drums, and hairs ten times longer than it needs. It says they help it float. Each element is its own plant."
   - Species: Staurastrum
     Description: "Two stars, back to back, sharing one waist. When it wants company it lets go. Each element is its own plant."
+  - Species: Lepidodendron
+    Description: "A tree that is nearly all pole. Every diamond on it is where a leaf used to be. It is now coal. Each element is its own plant."
+  - Species: Ceratium
+    Description: "It has a belt, a suit of plates and three horns, and it is one cell. Each element is its own plant."
+  - Species: Gloriosa
+    Description: "It hangs its flower the wrong way up and sets it alight. The leaves hold on by their ends. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

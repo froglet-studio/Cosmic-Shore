@@ -789,6 +789,10 @@ Each of these was wrong in the first picture and right after the change named.
   one and a half times as wide, and the thread is glass.
 * **Parts that meet in the middle need something drawn there.** Asterionella's rods with bare inner ends were a scatter of planks. A seam winding up the
   hub, and a ring at both ends of every rod, made them one stair.
+* **Turn a square plate an eighth of a turn and the bark is diamonds.** Lepidodendron's pole is one plate shape, each on its corner, every row half a step round.
+  Nothing else was needed to make it the scale tree.
+* **A petal needs an unbroken edge more than it needs a fold.** Gloriosa's petals with every plate folded the other way were chopped spikes. A smooth ripple (a sine
+  along the edge) and one continuous rim of thin bars, and they were fire.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

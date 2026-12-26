@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Lepidodendron, Ceratium, Gloriosa (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Ceratium drifts; the other two stand on the ground.
+
+1. **Lepidodendron**: about 1,300 prisms, 260 units tall, a hollow pole tiled in diamonds that turned plates make. Do the diamonds read as bark, and does the frame rate hold with several in a cell? Can a vessel get at the crystal inside the pole?
+2. **Ceratium**: about 350 prisms, 190 units tall, an armoured drop with one horn up and two that curve round. Is the crystal reachable through the slot in the lower half?
+3. **Gloriosa**: about 720 prisms, 235 units tall, a flower hung upside down from an arched stalk. The stalk is the only thing that joins the flower to the ground: does the plant grow from the flower outward in a way that looks right?
+
 ## 🔴 Glasswork: Asterionella, Chaetoceros, Staurastrum (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
