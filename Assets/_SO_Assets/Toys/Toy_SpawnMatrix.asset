@@ -2691,6 +2691,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: adf544f76011bb80c23c89bd24900c50, type: 2}
     - {fileID: 11400000, guid: 3fd64ddda8e4d0f9830ec4c648b47788, type: 2}
     - {fileID: 11400000, guid: 836dde49d4c374a5b3fffa41d7757826, type: 2}
+  - Name: Betta
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2763297bf484bd423b807b2540952fca, type: 2}
+    - {fileID: 11400000, guid: 41a0f57d4f1b4f91c0e2a2ad2b841d4c, type: 2}
+    - {fileID: 11400000, guid: 21408c55d6d24314dfd4344120c2da0c, type: 2}
+    - {fileID: 11400000, guid: 4ff311813ed38894f2bd7d3d65dc0a26, type: 2}
+  - Name: Thunnus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 838ededac0a1bf71054a0e2429009814, type: 2}
+    - {fileID: 11400000, guid: ec3d6ba5fa91be8230f856bb898af841, type: 2}
+    - {fileID: 11400000, guid: 7b12d99a83351dffb85d300d4fc92e6d, type: 2}
+    - {fileID: 11400000, guid: dc0dda55a9db9cbcbf86d69cba1d09ed, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4677,6 +4689,10 @@ MonoBehaviour:
     Description: "a skeleton shrimp: a thin jointed stick with two great folded claws and hooked feet at the back"
   - Species: Apalone
     Description: "a softshell turtle: a flat round disc with a soft rim, a long neck and a nose like a pipe"
+  - Species: Betta
+    Description: "a Siamese fighting fish: a small body, a flared collar and three enormous veils of fin"
+  - Species: Thunnus
+    Description: "a yellowfin tuna: a deep smooth body, long sickle fins, a row of small flags and a crescent tail"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
