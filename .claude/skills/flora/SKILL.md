@@ -821,6 +821,9 @@ Each of these was wrong in the first picture and right after the change named.
   wide, of very different heights, nearly straight up from a wider foot, and both said snake plant. Solid narrow leaves also beat banded open ones.
 * **A cut fruit reads by its gaps.** The lemon's wedges showed once each was one plate wide with a clear line of skin between; three thin drops a wedge
   was a wheel. End a fruit's nipple in a point: a tube with a flat end is a pomegranate's crown.
+* **A shell that is not round needs even staves.** Step along the LENGTH of the outline, not its angle, or the neck of a fig stretches past the 12-unit reach.
+* **A great flower with no gaps is a dish.** The hollyhock's first saucer was a satellite dish; five petals parted by a clear line, each with a round end, made it a
+  flower. Leave a flower's width of bare stem between flowers up a spire.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

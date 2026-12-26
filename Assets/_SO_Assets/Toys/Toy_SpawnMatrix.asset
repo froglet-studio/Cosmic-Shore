@@ -3926,6 +3926,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 486c2452b0b942c39b20952099a7d81b, type: 2}
     - {fileID: 11400000, guid: f848a3be13baab4b9bcc6c254c8c8e07, type: 2}
     - {fileID: 11400000, guid: f433f839d6827a0ca5ea9996c7c5a72f, type: 2}
+  - Name: Fig
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3d85b4cf3faff42358f2a8f534f8bcf4, type: 2}
+    - {fileID: 11400000, guid: 1c59aa62992aa82671b358e109f3e0f9, type: 2}
+    - {fileID: 11400000, guid: ff61c90b613801e5da654a8f71344aa4, type: 2}
+    - {fileID: 11400000, guid: 5a3e2b30424e5edf5dfa829d2bc2b603, type: 2}
+  - Name: Hollyhock
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0f498c92602b34d2d698157ae1a17831, type: 2}
+    - {fileID: 11400000, guid: 90c7a88369345dbd145bf23d04fed709, type: 2}
+    - {fileID: 11400000, guid: b5eebe620416fd729d7c8c5f71a41e9d, type: 2}
+    - {fileID: 11400000, guid: ec1fd445cd9215193868fe2960c4b420, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5267,6 +5279,10 @@ MonoBehaviour:
     Description: "It has no wild parent. Somebody crossed two trees, once, and every lemon since is a cutting of a cutting. Each element is its own plant."
   - Species: SnakePlant
     Description: "It breathes at night, when it is cooler, and can be forgotten for a month. People find this restful. Each element is its own plant."
+  - Species: Fig
+    Description: "The flowers are on the inside. A wasp the size of a comma climbs in to see to them, loses her wings in the doorway, and stays. Each element is its own plant."
+  - Species: Hollyhock
+    Description: "Nobody plants it. It comes up in the crack between the wall and the pavement, two metres tall, and looks over the wall. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
