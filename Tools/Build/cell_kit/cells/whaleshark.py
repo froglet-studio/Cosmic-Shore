@@ -15,7 +15,7 @@ KEY = "whaleshark"
 SEED = 521
 NAME = "Mostly Plankton"
 DESCRIPTION = "The biggest fish there is has gone nearly all the way round the core, spotted from nose to tail, with its followers under its chin. Fly the length of its back between the ridges, through the gap between nose and tail, and in at the front of the shoal."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Kelp", "cytoplasm": ("Spore", "clumps"), "sky": "Pleats"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Netting", "cytoplasm": ("Swarm", "clumps"), "sky": "Pleats"}
 ORIGIN = {
     "maker": "a living whale shark, with nothing to do today",
     "today": "the bigger a creature is the bigger the thing it hunts",

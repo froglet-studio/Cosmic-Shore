@@ -251,7 +251,7 @@ SHOTS = {
     "dives": look(at(420, 880, 330), at(330, 640, 0), 88, Y),
     "water": look(W.unit(at(0.75, 0.10, 0.62)) * 650, W.unit(at(0.45, 0.62, 0.45)) * 470, 94, W.unit(at(0.7, 0.4, 0.6))),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Foam", "cytoplasm": ("Tadpole", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Foam", "cytoplasm": ("Tadpole", "streams"), "sky": "Barometer"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.35},
     {"species": "Cattail", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},

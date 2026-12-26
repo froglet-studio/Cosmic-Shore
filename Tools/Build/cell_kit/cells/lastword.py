@@ -208,7 +208,7 @@ SHOTS = {
     "round": eye(X * 560 - Z * 560 - UP * 60, X * 200 - Z * 1000 + UP * 0, UP, 108),
     "back": eye(-Z * 830 - X * 200 + UP * 60, UP * 20, UP, 108),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Strata", "cytoplasm": ("Feather", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Script", "cytoplasm": ("Feather", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

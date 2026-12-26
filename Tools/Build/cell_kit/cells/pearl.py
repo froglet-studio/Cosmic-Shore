@@ -15,7 +15,7 @@ KEY = "pearl"
 SEED = 29
 NAME = "Pearl"
 DESCRIPTION = "A giant clam lies open round the core, its finest pearl. Dive in over the rippled lip, circle the pearl, brush through the gills, and be gone before it closes."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Jelly", "even"),
+PARTS = {"nucleus": "Nautilus", "membrane": "Foam", "cytoplasm": ("Jelly", "even"),
          "sky": "Lattice"}
 ORIGIN = {
     "maker": "a living giant clam that has laid shell round the core, layer on layer, the way it would round a grain of sand",

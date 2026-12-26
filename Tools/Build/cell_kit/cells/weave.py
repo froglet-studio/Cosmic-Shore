@@ -156,7 +156,7 @@ SHOTS = {
     "window": eye(at(1, math.tau * 0.045)[0], at(1, math.tau * 0.16)[0] * 0.93, 94),
     "inside": eye(POLES[2] * 700, W.unit(POLES[2] * 0.2 + POLES[4]) * 760, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Barb", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moire", "cytoplasm": ("Barb", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.2},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.8},

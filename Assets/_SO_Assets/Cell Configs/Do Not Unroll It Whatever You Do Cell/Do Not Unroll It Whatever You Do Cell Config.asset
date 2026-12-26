@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Unroll It Whatever You Do Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Unroll It Whatever You Do
+  Description: It was a library, and a mountain fell on it. What came out of the ground looked like lumps of charcoal, and people used some of them on the fire. They are books, rolled up, yards and yards long, and if you unroll one it is dust. So nobody unrolls it. They turn it round slowly in a very thin bright light, and look at it from every side at once, and then unroll it in a machine that is only thinking. It is black ink on black paper. The first word that anybody read off the inside of one was purple.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4555fa328bd72264b0eab412c65d5593, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89d1bb23b6264d2ba5ffb32ad5d95246, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 42730200
+    RestlessExitVolume: 42727000
+    FrenzyEnterVolume: 42777600
+    FrenzyExitVolume: 42768000

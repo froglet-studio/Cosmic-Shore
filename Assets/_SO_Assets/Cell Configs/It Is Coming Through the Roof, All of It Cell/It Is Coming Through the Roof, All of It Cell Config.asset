@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming Through the Roof, All of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming Through the Roof, All of It
+  Description: It set out before there was a here to come to. It is one speck, and it is going as fast as a thing can, and it has got as much push in it as a tennis ball, a good hard serve, all in the one speck. Nothing has been in its way until today. Then it hits the top of the sky. That breaks, and the bits hit something, and they break, and it goes on like that all the way down. A cow has just been gone through by four hundred of them. She has not looked up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c43b0f9f8b9bc13bb3b7c56a8885650, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37463e77c00c45da9b95b31d8f10caf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 18547200
+    RestlessExitVolume: 18544000
+    FrenzyEnterVolume: 18595600
+    FrenzyExitVolume: 18586000

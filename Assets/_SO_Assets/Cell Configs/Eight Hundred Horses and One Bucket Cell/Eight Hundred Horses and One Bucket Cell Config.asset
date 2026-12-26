@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eight Hundred Horses and One Bucket Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eight Hundred Horses and One Bucket
+  Description: The king wanted room for a thousand horses, and he wanted them under the castle, where nobody could get at them. So they cut it out of the rock. It took nineteen years. There is a ramp all the way down, wide enough for three knights and somebody arguing with them. There are eight hundred horses in it, so far. And there is Tom. Tom is eleven. He has got a bucket. He starts at the top with the first horse at five in the morning, and he gets to the last one on Thursday week, and by then the first one is looking at him again. Every one of them puts its head out when he goes by. He knows all of their names. He has asked about a second bucket. The king said that he would think about it, and that was in the spring. The core is Duchess. She is thirty one, and she was here before the ramp. She does not say anything about the water. She has moved over a bit, so that there is room to sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04ffd322afbb4056762c4e31a6e7712b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: feb2a7f887b4bb0384f2cca458ec1a0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 280384200
+    RestlessExitVolume: 280381000
+    FrenzyEnterVolume: 280521600
+    FrenzyExitVolume: 280512000

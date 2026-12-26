@@ -123,7 +123,7 @@ SHOTS = {
     "end": {"pos": (AXIS * 1080 + UA * 260).tolist(), "target": (AXIS * 500 + UA * 420).tolist(), "fov": 82},
     "between": {"pos": (UA * 700 + VA * 60 - AXIS * 220).tolist(), "target": (UA * 560 + VA * 420 + AXIS * 200).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Woodgrain", "cytoplasm": ("Shaving", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Diatom", "element": "Time", "count": 14, "cap": 20, "sites": W.CLIMB, "scale": 0.8},
     {"species": "ShelfStair", "element": "Time", "count": 12, "cap": 16, "sites": W.CLIMB, "scale": 0.8},

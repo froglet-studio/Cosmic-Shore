@@ -259,7 +259,7 @@ SHOTS = {
     "shells": eye(look(FRONT + SPAN * 0.32, 1130, 330), spine(0.42), 100),
     "back": eye(look(FRONT + SPAN + 0.45, 760, -330), spine(0.93), 96),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Grain", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Shoal", "cytoplasm": ("Grain", "streams"), "sky": "River"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.4},

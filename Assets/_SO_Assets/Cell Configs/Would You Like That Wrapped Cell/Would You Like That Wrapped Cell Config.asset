@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would You Like That Wrapped Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would You Like That Wrapped
+  Description: It is a very long way round for a tree. You stand still, and you are chosen. And it is lovely to be chosen, nobody had ever said, oh, that one, and clapped. And then there is a belt. And they are all on it, one behind the other, with their arms out. And in front there is a sort of a noise. It is a sort of a big trumpet, and the one in front goes into it, and it goes whoomph, and it comes out the other side with its arms down by its sides like somebody in a lift. And you can hear it saying, I am fine, I am fine. And there is one that did not want to, it has got its branches out and it is holding on to the edges. And there was a robin. And there is a man with a glove. Fly in behind the last one, round the light, along over all the pointed tops, and out through the trumpet. Breathe in. Everybody breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 517fbe59c0f92f57ebb7609d8235d71e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aae82eeb5c9a5a1de067c7958028619f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 45456200
+    RestlessExitVolume: 45453000
+    FrenzyEnterVolume: 45502600
+    FrenzyExitVolume: 45493000

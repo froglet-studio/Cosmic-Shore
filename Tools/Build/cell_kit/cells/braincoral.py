@@ -14,7 +14,7 @@ KEY = "braincoral"
 SEED = 71
 NAME = "Brain Coral"
 DESCRIPTION = "One coral has grown right round the core, all folds and winding canyons. Race the canyon floor between its walls, duck through a low door into the next, or dive down a polyp's mouth to the core."
-PARTS = {"nucleus": "Druse", "membrane": "Labyrinths", "cytoplasm": ("Spore", "layers"),
+PARTS = {"nucleus": "Pumice", "membrane": "Labyrinths", "cytoplasm": ("Plankton", "layers"),
          "sky": "Frost"}
 ORIGIN = {
     "maker": "a brain coral whose first wall grew on the core and folded wherever it met itself",

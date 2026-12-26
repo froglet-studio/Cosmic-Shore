@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Pulled the Moon Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Pulled the Moon Out
+  Description: There were two of them, on the same road round the sun, and one of them was late. It was not a straight hit. If it had been a straight hit there would be nobody to tell. It caught the edge. They both went soft, like two eggs, and the iron out of one went down into the other and stayed there, and a great long arm of what was left went out and round, all glowing, and it could not get away and it could not come down. By the end of the week it had started to be round. It has been keeping its face to us since, as well it might.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 834c71ecf3929607c4f07e731510acf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c826e79e5a8111aad614135ea8185d8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 26497200
+    RestlessExitVolume: 26494000
+    FrenzyEnterVolume: 26544600
+    FrenzyExitVolume: 26535000

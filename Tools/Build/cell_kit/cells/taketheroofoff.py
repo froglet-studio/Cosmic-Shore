@@ -242,7 +242,7 @@ SHOTS = {
     "horse": look(by(6, 860, 0.0, 150), by(4, 640), 100, HOMES[6]),
     "many": look(by(25, 960, 3.0, 420), by(25, 560), 106, HOMES[25]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

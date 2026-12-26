@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All That Is Between You and It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All That Is Between You and It
+  Description: There is a wind out there and it never stops. It comes off the sun at a million miles an hour, and it would have the air off us, and the sea, in the end, as it did next door. You cannot see what stops it. It comes from a lot of iron slopping about, a long way under your shoes, and it stands out in front like a hand. The wind squashes up against it, and goes round, and pulls it out behind in a tail longer than from here to the moon. A little of it gets down the two holes at the ends. That is what the lights are. People come on coaches to see them, and stand with their backs to a war.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93a098005d7e9c8662e5e216dcb496b5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87a34ef0e019b36c008555ca3fa05562, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 18584200
+    RestlessExitVolume: 18581000
+    FrenzyEnterVolume: 18632600
+    FrenzyExitVolume: 18623000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mrs Wu Has Got Her Radio On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mrs Wu Has Got Her Radio On
+  Description: If you stand at the bottom and look up there is a piece of sky the size of a stamp. All the rest is people. There are ten thousand of them, and everybody's window looks at everybody else's window, so nobody has ever bought a clock. That one is having fish. That one is learning the trumpet, and she has been learning it for eleven years. Every balcony has got a bit more balcony stuck on to it, and a cage with a bird in, and a tree in a bucket, and forty shirts on poles. It drips. There is a boy who can get from the sixth floor to the ground without touching the stairs. When it is somebody's wedding they lower the cake on a rope. At four in the morning there is one light on, and it is the man who makes the dumplings, and by five you can smell what day it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2177b64a5c2e640b62c99c1900587308, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eeb34edf5688c819fd3cccd62b74d3f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 82625200
+    RestlessExitVolume: 82622000
+    FrenzyEnterVolume: 82671600
+    FrenzyExitVolume: 82662000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything in the Room Leaned a Little Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything in the Room Leaned a Little
+  Description: There is one of them, and you can see it five times. It is a long way behind. There is something very heavy in the way, and you would think that would be that. But the light went round. It went round by the left, and it went round by the right, and over the top, and all of them were sure that they had gone straight. So there it is, four times, in a cross, and if everybody stands exactly in line it is a ring. They all set out before there was anybody to see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0590ef48f89aa0c9ee61b586c02c1a6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de08bcca785f7097116e2078a08808d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 5788200
+    RestlessExitVolume: 5785000
+    FrenzyEnterVolume: 5845600
+    FrenzyExitVolume: 5836000

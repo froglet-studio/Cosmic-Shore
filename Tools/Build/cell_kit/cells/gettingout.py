@@ -203,7 +203,7 @@ SHOTS = {
     "bathers": eye(-X * 100 + Z * 980 - UP * 100, at(-0.26, 0.6) * 860, UP, 88),
     "back": eye(-Z * 860 + X * 60 + UP * 160, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Steam", "cytoplasm": ("Snowflake", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Meander", "membrane": "Steam", "cytoplasm": ("Pinewood", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
