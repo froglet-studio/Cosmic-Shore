@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was** (2026-12-25), three cells:
+
+- **I Have Changed My Mind**: A gorge that goes all the way round, with one thin bridge over it and somebody on the end of a very long piece of elastic. Six more are waiting on the bridge, and they have gone quiet. There are goats on the ledges and three rafts on the river.
+- **Did Anybody Bring a Towel**: A ship that has just been let go sideways, because the river was not long enough to do it the other way. All the water that was where the ship is now is standing up on the other side, over the people who came to watch.
+- **He Only Came Out to See What the Noise Was**: A lighthouse with a wave behind it that is as high as it is, and it has come round both sides. The door is on the side where the wave is not. It is open, and he is standing there with a cup of tea.
+
 **The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back** (2026-12-25), three cells:
 
 - **The Top Does Not Know Yet**: Three blocks of flats that nobody was fond of, and somebody has just pressed the button. One has only heard about it, one is broken in the middle and leaning on itself, and one is a heap with its top floor lying on it in one piece.

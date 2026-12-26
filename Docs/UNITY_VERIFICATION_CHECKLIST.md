@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Have Changed My Mind**: Dive off the bridge beside the elastic and go down to the one with both arms out. Then turn along the river and keep between the two walls, all the way round and back under the bridge.
+2. **Did Anybody Bring a Towel**: Come over the yard past the two on the stand with the bottle, and go along under the ship as it leans. Then go up the back of the wave and down in front of the crowd.
+3. **He Only Came Out to See What the Noise Was**: Come in low to the door and then go straight up between the tower and the wave to the lamp. Go round with the light, and over the top of the wave and down its back.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back". Never run in Unity. Toy Box, Cell Selector.
