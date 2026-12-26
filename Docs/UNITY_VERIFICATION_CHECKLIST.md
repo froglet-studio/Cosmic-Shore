@@ -2332,6 +2332,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 188. **Poodle, Greyhound**: ride each in all four elements. Poodle in the Fauna Possession Lab: the wool balls stay on the legs and the tail while it prances. Greyhound: the flung forelegs do not cross the sting.
 189. **Geococcyx, Antilope**: ride each in all four elements. Geococcyx in the Fauna Possession Lab: the legs run without crossing the sting and the tail steers. Antilope: the horns stay clear of the other animal while it stamps.
 190. **Llama, Paradisaea**: ride each in all four elements. Llama in the Fauna Possession Lab: the ears stay up and clear of the other animal. Paradisaea: the plumes shiver without tearing, and the wires stay clear of the sting.
+191. **Elasmotherium, Carnotaurus**: ride each in all four elements. Elasmotherium in the Fauna Possession Lab: the horns stay clear of each other as it sways. Carnotaurus: it runs without its feet crossing the sting, and the tail steers.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
