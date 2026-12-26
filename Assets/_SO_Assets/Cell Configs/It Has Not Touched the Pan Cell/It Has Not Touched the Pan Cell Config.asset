@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Touched the Pan Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Touched the Pan
+  Description: This is how you tell if the pan is ready. Flick some water at it. If it hisses and it is gone, wait. If it does this, start the pancakes. The pan is so hot that the bottom of the drop turns to steam before it can land, and the drop sits on the steam, and the steam keeps the heat off, so in the hottest pan the water lasts the longest. It has not touched it yet. Go underneath and see, there is just room. And because there is nothing at all to hold on to, it cannot keep still. It is a star with five points, and then it is round, and then it is a star with five points again, but the other five. The small ones are off to look for the edge. Somebody is standing behind you with a jug of batter and would like you to move.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4faa3aeedda3c24800c6b682819320f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1833ccc30a63f879ad3625eafb11ada1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 58160200
+    RestlessExitVolume: 58157000
+    FrenzyEnterVolume: 58208600
+    FrenzyExitVolume: 58199000
