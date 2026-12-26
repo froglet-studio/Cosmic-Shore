@@ -3942,6 +3942,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6f65166e74a7a3f5ef61da9a24919bc9, type: 2}
     - {fileID: 11400000, guid: 554b46b8ca136ba70fa5dbe055b6a51a, type: 2}
     - {fileID: 11400000, guid: 29f4142ceb355b9e5e038396bbcba2fe, type: 2}
+  - Name: Troglodytes
+    ElementConfigs:
+    - {fileID: 11400000, guid: eccc7ba15433e97f3ac8dd512f88075f, type: 2}
+    - {fileID: 11400000, guid: 7d32aa664048c1e56100686456cdeafd, type: 2}
+    - {fileID: 11400000, guid: 8b980001e644c1650a7c66528e34d68a, type: 2}
+    - {fileID: 11400000, guid: b24aa1d6eec5124c13d0f0cd9c092c71, type: 2}
+  - Name: Melopsittacus
+    ElementConfigs:
+    - {fileID: 11400000, guid: fcbd38c91834f85e623e867763078e88, type: 2}
+    - {fileID: 11400000, guid: 74a839393a94e7cac33e952c912218cd, type: 2}
+    - {fileID: 11400000, guid: 06f20a12e5d8ce569ab6f7fe6e0574a3, type: 2}
+    - {fileID: 11400000, guid: bc94286fb6c30afa8d3a78964a87f6bd, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -6344,6 +6356,10 @@ MonoBehaviour:
     Description: "two goldfinches side on, tail to tail: a solid mask round the foot of a sharp cone of a beak, a solid half collar and a wing with one broad solid bar"
   - Species: Cyanocitta
     Description: "two blue jays side on, long tails joined: a swept-back crest, a solid necklace from the back of the head round the throat, and a wing and long tail barred across"
+  - Species: Troglodytes
+    Description: "two wrens side on, back to back: very round, a tail cocked straight up, a thin needle of a beak and a wing barred across"
+  - Species: Melopsittacus
+    Description: "two budgerigars side on, long pointed tails joined: a tiny hooked beak tucked into a round face, bars down the back of the head, a solid cheek and a wing of scallops"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
