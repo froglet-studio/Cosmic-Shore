@@ -16,8 +16,8 @@ KEY = "huntsman"
 SEED = 74
 NAME = "Huntsman"
 DESCRIPTION = "She stands over the core with her young on her back and waits. Weave the eight legs, look up at eight eyes, and slip into a leg at the knee if you dare."
-PARTS = {"nucleus": "Nest", "membrane": "Roots", "cytoplasm": ("Dust", "clumps"),
-         "sky": "Starfield"}
+PARTS = {"nucleus": "Nest", "membrane": "Beetles", "cytoplasm": ("Dust", "clumps"),
+         "sky": "Harbour"}
 ORIGIN = {
     "maker": "a living spider that hunts on foot, standing guard over her eggs",
     "today": "spiders spin and sit in their webs (Weaver, the Orb Webs cell); none hunts from ambush on foot",

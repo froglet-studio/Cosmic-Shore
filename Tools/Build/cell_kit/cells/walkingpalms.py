@@ -126,7 +126,7 @@ SHOTS = {
     "tent": {"pos": (D0 * 460 - G0 * 30).tolist(), "target": (D0 * 560 + G0 * 90 + S0 * 30).tolist(), "fov": 98},
     "side": {"pos": (D0 * 760 + S0 * 480).tolist(), "target": (D0 * 730).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Leaf", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Firs", "membrane": "Foam", "cytoplasm": ("Leaf", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "BirdOfParadise", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},

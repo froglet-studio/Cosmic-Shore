@@ -352,7 +352,7 @@ SHOTS = {
     "bottle": look(-X * 840 + Z * 160 + Y * 260, -X * 540 + Z * 160, 104, Z),
     "far": look(-Z * 760 + X * 700 - Y * 420, X * 200, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Ash", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Girders", "cytoplasm": ("Ash", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

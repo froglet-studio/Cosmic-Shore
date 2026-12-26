@@ -16,7 +16,7 @@ KEY = "froghopper"
 SEED = 1093
 NAME = "Somebody Has Left the Bath Running"
 DESCRIPTION = "Every summer morning there is froth on the grass, and nobody saw who did it. It was somebody the size of a grain of rice, sitting head down in the middle and blowing bubbles so as not to dry out. Birds do not like it and the sun cannot get in. The core is the big bubble. Go in between the small ones and look for two eyes."
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Tuft", "membrane": "Veins", "cytoplasm": ("Lawn", "clumps"), "sky": "Tissue"}
 ORIGIN = {
     "maker": "a living froghopper, its froth and the grass it lives on",
     "today": "a creature lives in what the cell gives it",

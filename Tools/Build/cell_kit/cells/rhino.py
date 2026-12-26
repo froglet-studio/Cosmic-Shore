@@ -15,7 +15,7 @@ KEY = "rhino"
 SEED = 547
 NAME = "Drawn from a Letter"
 DESCRIPTION = "This is a rhinoceros, according to a letter. Its armour is riveted on in plates, and it has a spare horn. It has put its head down and gone right round the core. Fly along its side from plate to plate, over the shoulders, and off the end of the great horn."
-PARTS = {"nucleus": "Armillary", "membrane": "Pawprints", "cytoplasm": ("Splinter", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Firs", "membrane": "Pawprints", "cytoplasm": ("Splinter", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a rumour of a living rhinoceros",
     "today": "every creature is exactly what it is, whoever describes it",

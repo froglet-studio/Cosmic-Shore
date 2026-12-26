@@ -215,7 +215,7 @@ SHOTS = {
     "sock": by(SOCKS[3], -190, 150, 840, 700, 92),
     "town": by(STEEPLES[4], 330, 330, 860, 740, 92),
 }
-PARTS = {"nucleus": "Windcups", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Windcups", "membrane": "Weathercocks", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},

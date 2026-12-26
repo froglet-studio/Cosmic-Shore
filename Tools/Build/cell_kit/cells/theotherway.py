@@ -316,7 +316,7 @@ SHOTS = {
     "behind": eye(place(-740, -420, -260), place(420, -480, 60), AXIS, 100),
     "striker": eye(place(520, 60, -330), place(960, 210, -330), AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Sunburst"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

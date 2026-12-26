@@ -16,7 +16,7 @@ KEY = "oneside"
 SEED = 81
 NAME = "One Side"
 DESCRIPTION = "A road round the core with only one side. Follow the ants for a lap and you will find yourself on the back of where you began. Go round again and you are home."
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Swings", "membrane": "Foam", "cytoplasm": ("Helix", "even"), "sky": "Lattice"}
 ORIGIN = {
     "maker": "a colony of ants that built a road out of prisms and, by luck or not, joined it with a twist",
     "today": "ants link into bridges (the Ant Bridge cell); none lays a road others can use",

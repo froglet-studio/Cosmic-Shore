@@ -158,7 +158,7 @@ SHOTS = {
     "low": beside(coil, 600, 0.45, 60, 110, 0.485, 0, 40, 88),
     "under": beside(coil, 600, 0.55, 30, 170, 0.60, 0, 260, 90),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Grain", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Playroom", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.9},
     {"species": "Foxglove", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},

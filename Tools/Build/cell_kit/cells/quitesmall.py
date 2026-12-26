@@ -331,7 +331,7 @@ SHOTS = {
     "legs": eye(at(0.62, 5.9) * 960, at(1.1, 0.9) * 610, AXIS, 90),
     "sledge": eye(at(-0.25, 0.75) * 930, at(-0.5, 1.3) * 590, AXIS, 94),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Rime"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

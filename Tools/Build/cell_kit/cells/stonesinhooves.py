@@ -159,7 +159,7 @@ SHOTS = {
     "side": eye(-S * 1080 + AX * 300 + T * 200, T * 120, 110),
     "under": eye(-AX * 1080 + T * 300, UP * 60, 112),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hibiscus", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

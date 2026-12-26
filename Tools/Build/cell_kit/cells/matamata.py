@@ -16,7 +16,7 @@ KEY = "matamata"
 SEED = 1147
 NAME = "Some of the Leaves Are Smiling"
 DESCRIPTION = "There is a heap of old leaves at the bottom of the river, and it has been there so long that things grow on it. Fish go by it all day. It has a very wide smile. It does not chase anything and it cannot chew. It only waits until something is close, and then it opens, all at once, and the river goes in with whatever is in the river. Today that was the core. Go in over the lip, past the core, and out between the folds of its neck, quickly, before it shuts."
-PARTS = {"nucleus": "Rootball", "membrane": "Mudflat", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Jaws", "membrane": "Mudflat", "cytoplasm": ("Feeding", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living matamata in a black river",
     "today": "a creature that hunts has to go and get it",

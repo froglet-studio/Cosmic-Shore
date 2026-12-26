@@ -16,7 +16,7 @@ KEY = "blackheron"
 SEED = 241
 NAME = "The Shade"
 DESCRIPTION = "A heron holds its wings over the core like an umbrella, and small fish gather in the dark beneath. Fly up inside along the quills, slip out between the feathers of the rim, and come back round its two thin legs."
-PARTS = {"nucleus": "Nest", "membrane": "Bulrushes", "cytoplasm": ("Tadpole", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Nest", "membrane": "Brollies", "cytoplasm": ("Tadpole", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living heron standing in living shallows at noon",
     "today": "every part of a cell is as bright as every other",

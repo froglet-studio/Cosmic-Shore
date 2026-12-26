@@ -173,7 +173,7 @@ SHOTS = {
     "road": {"pos": road(0.12).tolist(), "target": road(0.30).tolist(), "fov": 104},
     "rooms": {"pos": (out(1.15) * 640 + U * 160).tolist(), "target": (out(2.2) * 500 + U * -60).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Trellis", "cytoplasm": ("Petal", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Acorns", "membrane": "Trellis", "cytoplasm": ("Petal", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},

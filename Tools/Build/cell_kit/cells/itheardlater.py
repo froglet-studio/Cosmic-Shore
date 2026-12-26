@@ -120,7 +120,7 @@ SHOTS = {
     "street": eye([-420, -520, -860], [120, -330, 0], 106),
     "inside": eye([-1080, 200, -260], [120, -60, 60], 106),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Constellation", "cytoplasm": ("Dart", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Band", "membrane": "Constellation", "cytoplasm": ("Dart", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

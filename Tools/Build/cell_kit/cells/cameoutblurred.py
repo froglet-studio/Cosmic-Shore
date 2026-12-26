@@ -228,7 +228,7 @@ SHOTS = {
     "frames": eye(X * 560 - Z * 420 + UP * 60, X * 760 + Z * 660 + UP * 200, UP, 108),
     "feet": eye(Z * 900 - UP * 520 - X * 120, -UP * 620, UP, 96),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Fangs", "cytoplasm": ("Snowflake", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Shattered", "membrane": "Fangs", "cytoplasm": ("Snowmen", "even"), "sky": "Lattice"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

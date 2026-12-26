@@ -99,7 +99,7 @@ SHOTS = {
     "into": {"pos": (D0 * 620 + O0 * 250 + S0 * 60).tolist(), "target": (D0 * 960 + O0 * 130).tolist(), "fov": 92},
     "meadow": {"pos": (F[PLAIN] * 700 + W.tangent_pair(F[PLAIN])[0] * 520).tolist(), "target": (F[PLAIN] * 760).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Butterflies", "cytoplasm": ("Petal", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Posy", "membrane": "Butterflies", "cytoplasm": ("Petal", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.0},
     {"species": "Iris", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.8},

@@ -16,7 +16,7 @@ KEY = "spoonbill"
 SEED = 1137
 NAME = "Born With One in Its Mouth"
 DESCRIPTION = "It walks up and down the shallows with its bill a little open, wagging its head, and it does not look. It does not need to. The spoon is full of nerves, and when something touches the inside it shuts. This time it has shut on the core. It has stopped with one foot in the air to think about that. Fly along the bill between the two halves of the spoon, down the neck, and out between its legs over the water."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Drop", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Plumes", "membrane": "Fishbones", "cytoplasm": ("Reedbed", "layers"), "sky": "Harbour"}
 ORIGIN = {
     "maker": "a living spoonbill in a salt marsh",
     "today": "a creature sees its food and goes to it",

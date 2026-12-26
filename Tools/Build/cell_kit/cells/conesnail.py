@@ -16,7 +16,7 @@ KEY = "conesnail"
 SEED = 1068
 NAME = "Pretty, but Put It Down"
 DESCRIPTION = "The best shell on the whole beach is patterned all over with little tents, and there is somebody in. It has a nose for smelling out fish, two small eyes, and one tooth, which it keeps in a tube and fires. The core is inside the shell. Go in by the long slit, round and out again, and then along the nose. Not too close to the end."
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living cone snail and the small fish that has not seen it",
     "today": "what is slow is safe to be near",

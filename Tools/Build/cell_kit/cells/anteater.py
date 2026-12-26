@@ -15,7 +15,7 @@ KEY = "anteater"
 SEED = 431
 NAME = "Leave Some"
 DESCRIPTION = "A giant anteater curls once round the core with its tongue wound three times about it, and the ants are running along the tongue the wrong way. Fly the tongue in a spiral, down the long nose, along the striped shoulder and out under the curtain of its tail."
-PARTS = {"nucleus": "Rootball", "membrane": "Mudflat", "cytoplasm": ("Grain", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Tuft", "membrane": "Mudflat", "cytoplasm": ("Tracks", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living anteater, on the fortieth nest of the morning",
     "today": "a creature that finds food eats until there is none",

@@ -187,7 +187,7 @@ SHOTS = {
     "slab": eye(X * 160 + Z * 960 + UP * 40, at(-0.06, 2.36) * 850, UP, 84),
     "back": eye(-Z * 860 + X * 60 + UP * 160, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Grain", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Tomb", "even"), "sky": "Window"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -416,7 +416,7 @@ SHOTS = {
     "dust": look(frame(HEAD + 1.35)[0] * 620 + Y * 150, frame(HEAD + 2.0)[0] * 540, 106, frame(HEAD + 1.6)[0]),
     "far": look(eye(HEAD + 2.6, 960, -400), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Railway", "membrane": "Strata", "cytoplasm": ("Drought", "streams"), "sky": "Sunburst"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

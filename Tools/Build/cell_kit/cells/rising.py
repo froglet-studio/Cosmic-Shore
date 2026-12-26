@@ -159,7 +159,7 @@ SHOTS = {
     "through": eye(_at + _g * 20, _at + _g * 300 - W.unit(_at) * 160, 104),
     "by_core": eye(_low[2] - _low[3] * 120, _low[2] + _low[3] * 60, 104),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Bunting", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Suds", "membrane": "Bunting", "cytoplasm": ("Bakery", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Morel", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

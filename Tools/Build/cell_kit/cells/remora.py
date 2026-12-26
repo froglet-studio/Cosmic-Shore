@@ -16,7 +16,7 @@ KEY = "remora"
 SEED = 1074
 NAME = "It Seems to Be Going Our Way"
 DESCRIPTION = "A remora has a sucker on the top of its head, made out of what used to be a fin. It finds something large, sticks its head to it, and that is transport settled for the week. There are eleven of them on the core. It is not going anywhere. Nobody has liked to mention it. Fly down the stream between them, from the heads to the tails."
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Veins", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "living remoras, and the great fish that they have mistaken this for",
     "today": "everything in a cell moves itself",

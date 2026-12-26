@@ -146,7 +146,7 @@ SHOTS = {
     "leaves": {"pos": (D1 * 1090 + S1 * 60 + O0 * 210).tolist(), "target": (D1 * 900).tolist(), "fov": 86},
     "floor": {"pos": (W.unit(D0 + np.cross(D0, O0) * 0.36) * 640).tolist(), "target": (W.unit(D0 - O0 * 0.2) * 600).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Pappus", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Posy", "membrane": "Autumn", "cytoplasm": ("Pappus", "even"), "sky": "Shafts"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "Thistledown", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 0.7},

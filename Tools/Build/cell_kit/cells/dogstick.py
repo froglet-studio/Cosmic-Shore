@@ -184,7 +184,7 @@ SHOTS = {
     "above": {"pos": P(0, 930, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-240, -120, 1070).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Kelp", "cytoplasm": ("Bone", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Firs", "membrane": "Kelp", "cytoplasm": ("Bone", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "NestFern", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

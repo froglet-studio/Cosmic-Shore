@@ -118,7 +118,7 @@ SHOTS = {
     "needle": eye([-540, 420, -700], [60, 640, 20], 100),
     "above": eye([760, 560, -300], [0, -300, 0], 106),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Stitches", "cytoplasm": ("Dust", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Molecule", "membrane": "Stitches", "cytoplasm": ("Solution", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Coccolith", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Banksia", "element": "Space", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

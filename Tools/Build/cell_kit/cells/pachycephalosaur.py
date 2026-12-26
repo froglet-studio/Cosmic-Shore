@@ -16,7 +16,7 @@ KEY = "pachycephalosaur"
 SEED = 1153
 NAME = "It Does Its Thinking With the Outside"
 DESCRIPTION = "The top of its head is solid bone, and round, and polished, and it is by a long way the biggest thing about it. Behind that there is a small room with a brain in it. When there is something to be decided, it goes back a few steps, puts its head down, and runs at it. This has always worked. It has decided something about you. The core is the thick part. Get out of the way to one side, go round behind the frill of knobs, along its back, and down through the dust."
-PARTS = {"nucleus": "Basalt", "membrane": "Wicker", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bones", "membrane": "Wicker", "cytoplasm": ("Grain", "streams"), "sky": "Stormfront"}
 ORIGIN = {
     "maker": "a living pachycephalosaur in fern country",
     "today": "a head is a box to keep the thinking in",

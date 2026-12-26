@@ -16,7 +16,7 @@ KEY = "hoatzin"
 SEED = 1165
 NAME = "There Is a Smell of Cow"
 DESCRIPTION = "It is a large bird with a face like a surprise, and it lives on leaves, and it keeps them in the front of itself until they have gone off. That takes most of the day. It is not much good at flying because of all the leaves. Its children have claws on their wings. If anything comes they drop straight into the river, and swim, and when it has gone they climb all the way back up, hand over hand. Come in under the wing, past the core, and up through the crest."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Plumes", "membrane": "Geckos", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living hoatzin beside a slow river",
     "today": "a bird has two wings and no hands",

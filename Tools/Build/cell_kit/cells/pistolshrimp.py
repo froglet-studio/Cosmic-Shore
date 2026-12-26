@@ -16,7 +16,7 @@ KEY = "pistolshrimp"
 SEED = 887
 NAME = "It Was the Bubble That Did It"
 DESCRIPTION = "A pistol shrimp has one claw as big as the rest of it. It shuts so fast that a bubble jumps out of the water in front, and the bubble is what goes off with a bang. The core is the bubble. Fly out from between the two fingers, through the rings one after another, and come back along the bottom past the goby, who shares the hole and does the looking."
-PARTS = {"nucleus": "Shattered", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Coral", "membrane": "Shoal", "cytoplasm": ("Eelgrass", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living pistol shrimp, the goby it lives with, and one bang",
     "today": "a creature harms only what it touches",

@@ -223,7 +223,7 @@ SHOTS = {
     "door": eye([420, 60, -960], [-640, -160, -120], 104),
     "chimney": eye([620, 760, -330], [-40, -60, 520], 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Atom", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Lavender", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Hops", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

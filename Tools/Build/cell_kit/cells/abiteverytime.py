@@ -140,7 +140,7 @@ SHOTS = {
     "old one": eye([-760, 160, 700], [0, 0, 80], 106),
     "under": eye([480, -900, -420], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Molecule", "membrane": "Stitches", "cytoplasm": ("Solution", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "TwinHelix", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Teasel", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

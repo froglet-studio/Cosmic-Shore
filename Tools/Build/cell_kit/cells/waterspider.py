@@ -16,7 +16,7 @@ KEY = "waterspider"
 SEED = 787
 NAME = "It Brought the Air Down Itself"
 DESCRIPTION = "A spider that lives under water, and breathes air. It has spun a bell between the weeds and filled it, one trip at a time, and the core is what it has carried down so far. Fly up inside the bell from below, along the threads that hold it, and round the spider, which is bringing some more."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Web", "membrane": "Foam", "cytoplasm": ("Cobweb", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living water spider and a pond with good weed in it",
     "today": "a crystal stays where it was born until somebody takes it",

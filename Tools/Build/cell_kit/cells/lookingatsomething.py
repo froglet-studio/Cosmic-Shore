@@ -202,7 +202,7 @@ SHOTS = {
     "walked": look(on(4.72, 0) * 720 + np.cross(on(4.72, 0), Y) * 480, on(4.72, 0) * 600, 96, on(4.72, 0)),
     "behind": look(eye(0.35, 900, back=-430), eye(0.3, 620), 96, on(0.3, 0.1)),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Score", "cytoplasm": ("Grain", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Iris", "membrane": "Score", "cytoplasm": ("Drought", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "SeaHolly", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "triops"
 SEED = 1131
 NAME = "It Has Waited Years for This Puddle"
 DESCRIPTION = "Its egg lay in the dust for twenty years and was trodden on by camels. Then it rained. It has about two weeks, to hatch and eat and grow up and lay some eggs, before the sun drinks the lot, and it is not wasting any of them. It has three eyes and more legs than anybody has the patience for. The core is under the shield with the legs. Go in at the back where the tail comes out, along the legs, and out under the eyes."
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Cactus", "membrane": "Germs", "cytoplasm": ("Drop", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living tadpole shrimp the week after the rain",
     "today": "a creature dies when its water does",

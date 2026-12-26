@@ -168,7 +168,7 @@ SHOTS = {
     "needle": eye(at(-260, 560, 640), at(330, 460, 160), 100),
     "back": eye(at(120, 200, -960), at(0, -60, 0), 108),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Strata", "cytoplasm": ("Grain", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Masks", "membrane": "Strata", "cytoplasm": ("Grain", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.4},
     {"species": "Thistle", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

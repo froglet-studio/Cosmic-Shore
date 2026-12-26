@@ -182,7 +182,7 @@ SHOTS = {
     "door": eye([420, -950, -380], [-30, -760, 20], 96),
     "above": eye([-330, 980, -430], [40, 120, 60], 100),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Webs", "cytoplasm": ("Spore", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Clocks", "membrane": "Webs", "cytoplasm": ("Spore", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

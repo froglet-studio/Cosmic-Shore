@@ -16,7 +16,7 @@ KEY = "condor"
 SEED = 1013
 NAME = "He Has Not Flapped All Day"
 DESCRIPTION = "A condor can stay up all day without moving anything but the feathers at the ends of its wings. The core is warm, the warm air goes up, and the condor is standing on it. Fly along the whole length of a wing from one set of fingers to the other, slip between the fingers, and come down round the core to the mountains."
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Feather", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Plumes", "membrane": "Shoal", "cytoplasm": ("Feather", "layers"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living condor and the air over a warm hill",
     "today": "everything that flies pays for staying up",

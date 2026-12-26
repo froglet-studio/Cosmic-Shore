@@ -217,7 +217,7 @@ SHOTS = {
     "seam": {"pos": P(-880, 60, 660).tolist(), "target": P(0, 0, 0).tolist(), "fov": 108},
     "blanket": {"pos": P(-800, 700, 420).tolist(), "target": P(0, 130, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Button", "layers"), "sky": "Twilight"}
+PARTS = {"nucleus": "Cone", "membrane": "Autumn", "cytoplasm": ("Button", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

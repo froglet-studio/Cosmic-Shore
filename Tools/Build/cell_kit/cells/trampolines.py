@@ -197,7 +197,7 @@ SHOTS = {
     "low": side(9, 300, 70, 250, 190, 96),
     "shoes": look(SPOTS[6] * (G0 + 110) + axes(6)[1] * 360, SPOTS[6] * (G0 + 40) + axes(6)[1] * 120, 82, SPOTS[6]),
 }
-PARTS = {"nucleus": "Parasols", "membrane": "Rigging", "cytoplasm": ("Leaf", "clumps"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Parasols", "membrane": "Watchers", "cytoplasm": ("Playroom", "clumps"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

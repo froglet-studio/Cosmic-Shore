@@ -16,7 +16,7 @@ KEY = "seapig"
 SEED = 1090
 NAME = "It Walked All the Way Here on Its Own"
 DESCRIPTION = "It is a pink balloon full of water that lives in the dark at the very bottom, and it has feet. It has more feet than it needs. Two pairs of them have ended up on its back, and it holds them in the air. It walks about after whatever has fallen, and when it finds something nice you can see it going down. The core is something nice. Fly in at the side, once round, and out between the feet."
-PARTS = {"nucleus": "Knot", "membrane": "Kelp", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Kelp", "cytoplasm": ("Ash", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "living sea pigs, on foot, all facing the same way",
     "today": "what falls to the bottom of a cell stays there",

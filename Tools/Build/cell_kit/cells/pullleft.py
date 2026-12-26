@@ -145,7 +145,7 @@ SHOTS = {
     "side": eye(-S * 1120 + A * 160 + T * 120, S * 100, 108, up=A),
     "back": eye(-A * 1130 + T * 160 - S * 260, S * 40, 108),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Fangs", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Molecule", "membrane": "Fangs", "cytoplasm": ("Solution", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Horsetail", "element": "Space", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Bamboo", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

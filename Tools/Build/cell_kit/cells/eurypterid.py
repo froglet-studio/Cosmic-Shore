@@ -16,7 +16,7 @@ KEY = "eurypterid"
 SEED = 1190
 NAME = "It Was Bigger Than the Door"
 DESCRIPTION = "This is what there was before there were sharks to worry about. It was longer than a man, it was made of plates, and it rowed. It had two eyes on the top of its head that looked up and two on the front that looked at you. Nobody has seen the whole of one, because the big ones only ever left a claw, and the claw was as long as your arm, and people looked at it for a while and then did the sum. Come in between the claws, past the core, and along its back to the spike."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Coral", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living sea scorpion in a warm shallow river",
     "today": "the biggest thing in the water is a fish",

@@ -153,7 +153,7 @@ SHOTS = {
     "between": eye(at(math.pi / 9 * 4, 890, 30), at(math.pi / 9 * 4, 0, 0), 104, AX),
     "side": eye(at(-1.35, 760, 800), UP * 0, 114),
 }
-PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Spore", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Ladder", "membrane": "Hands", "cytoplasm": ("Spore", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -251,7 +251,7 @@ SHOTS = {
     "portrait": front(PORTRAITS[0], 5.5, 760, 300, 1060, 0),
     "window": front(WINDOWS[0], 4.97, 600, 500, 940, 0),
 }
-PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Ash", "even"), "sky": "Nave"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

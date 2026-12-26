@@ -16,7 +16,7 @@ KEY = "ichneumon"
 SEED = 1142
 NAME = "She Can Hear It Through the Wood"
 DESCRIPTION = "There is a grub in this log, an inch and a half down, and it has not made a noise since breakfast. She has walked up and down on top, tapping, and listened with her feet. She has a drill longer than she is. It is as fine as a hair and she has never been shown how to use it. Now it is going in. The front of the log has been taken away so that you can see. Fly along inside next to the core, and out of the end, and up round the loop of the drill."
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Windings", "membrane": "Beetles", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living ichneumon wasp in an old wood",
     "today": "a creature that hides is safe",

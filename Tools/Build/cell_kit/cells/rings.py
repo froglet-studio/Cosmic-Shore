@@ -181,7 +181,7 @@ SHOTS = {
     "gap": ride(12, 5.0, -70, 8, 5.8, 0, 88),
     "bowl": {"pos": (POLE * 760 + W.tangent_pair(POLE)[0] * 260).tolist(), "target": (-POLE * 200).tolist(), "fov": 90, "up": W.tangent_pair(POLE)[1].tolist()},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Pinwheels", "cytoplasm": ("Dust", "rings"), "sky": "Horizon"}
+PARTS = {"nucleus": "Clocks", "membrane": "Pinwheels", "cytoplasm": ("Dust", "rings"), "sky": "Horizon"}
 FLORA = [
     {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.7},
     {"species": "GlacierMouse", "element": "Mass", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.0},

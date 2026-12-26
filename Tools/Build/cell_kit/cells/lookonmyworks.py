@@ -304,7 +304,7 @@ SHOTS = {
     "avenue": look(W.unit(ROAD - Y * 0.95) * 790, W.unit(ROAD + Y * 0.55) * 590, 88, ROAD),
     "stall": look(W.unit(LEGS + X * 1.0 + Z * 0.55) * 660, W.unit(LEGS + X * 0.52 + Z * 0.12) * 580, 88, W.unit(LEGS + X * 0.7)),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ivy", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Ivy", "cytoplasm": ("Tomb", "streams"), "sky": "Sunburst"}
 FLORA = [
     {"species": "AirPlant", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

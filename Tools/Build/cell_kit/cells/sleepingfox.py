@@ -17,7 +17,7 @@ KEY = "sleepingfox"
 SEED = 131
 NAME = "Fast Asleep"
 DESCRIPTION = "A great fox sleeps curled round the core, nose under its tail. Fly the long curve of its back, slip between brush and chin, and drop into the warm middle."
-PARTS = {"nucleus": "Druse", "membrane": "Tussock", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Moon", "membrane": "Tussock", "cytoplasm": ("Tracks", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living fox that found the core still warm on a cold night and lay down round it",
     "today": "creatures never rest: they swim or graze until they die",

@@ -16,7 +16,7 @@ KEY = "sheep"
 SEED = 1203
 NAME = "Nobody Has Caught Him Yet"
 DESCRIPTION = "There was a gap in the wall, and that was six years ago. Wool does not know when to stop. It has got to be bigger than the sheep, and then a good deal bigger, and now there is a cloud with a face on the front and four small feet underneath it, and he is very hot, and he would not go back for anything. There is supposed to be enough on him for twenty suits. Go in at the parting under his chin, round the core in the warm, up through the curls, and out over his nose."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "membrane": "Herds", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living sheep on a high hill",
     "today": "a creature is as big as it is",

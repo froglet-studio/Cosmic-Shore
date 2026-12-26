@@ -142,7 +142,7 @@ SHOTS = {
     "gap": {"pos": (W.unit(B + T.round_about(B, 2) * .6) * 790).tolist(), "target": (W.unit(B - T.round_about(B, 2) * .4) * 790).tolist(), "fov": 88},
     "hole": {"pos": (W.unit(A + UA * .42) * 1060).tolist(), "target": (A * 860).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Rain", "layers"), "sky": "Shafts"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Autumn", "cytoplasm": ("Rain", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 22, "cap": 32, "sites": W.WATER, "scale": 0.8},
     {"species": "MossCampion", "element": "Time", "count": 18, "cap": 26, "sites": W.LEDGE, "scale": 1.4},

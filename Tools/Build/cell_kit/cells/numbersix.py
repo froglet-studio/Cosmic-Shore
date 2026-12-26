@@ -326,7 +326,7 @@ SHOTS = {
     "room": look(TABLES[4] * 640 + turned(TABLES[4], Z) * 260, TABLES[4] * 540, 106, TABLES[4]),
     "far": look(-X * 780 + Y * 560 - Z * 480, Z * 100, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Burr", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Feast", "membrane": "Beads", "cytoplasm": ("Burr", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
