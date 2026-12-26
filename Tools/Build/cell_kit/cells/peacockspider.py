@@ -234,7 +234,7 @@ FLORA = [
     {"species": "Clover", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
     {"species": "AirPlant", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "VeilLantern", "element": "Mass", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
+    {"species": "VeilLantern", "element": "Mass", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("PeacockSpider", "Time"), ("PeacockSpider", "Charge"), ("PeacockSpider", "Space"), ("LeafInsect", "Time"), ("Butterfly", "Mass"))]

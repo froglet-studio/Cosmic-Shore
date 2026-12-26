@@ -205,7 +205,7 @@ SHOTS = {
     "ferns": {"pos": at(-420, -560, 860).tolist(), "target": at(240, -120, 0).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "TreeFern", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MossBeard", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "StarMoss", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
