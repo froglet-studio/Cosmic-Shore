@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Care for It at All Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Care for It at All
+  Description: He was in the cellar, and it was nearly Christmas, and he had not been up for his dinner. He had a glass thing that glowed, and he had put a black box over it, so there was not any light at all. And there was a bit of card on the other side of the room, and it was shining. So something was coming out through the box. He put a book in the way. It went through the book. He put a plank in the way, and it went through that. And then he put his own hand in the way. And he did not tell anybody. He did not even tell his wife, he only told her that he was busy. He thought that he had gone mad. And at last he fetched her down, and he said, put your hand there, and keep still. And it was a quarter of an hour. And then he showed her. And there were all her bones, right to the ends. And there was her ring, and it was not touching anything, it was only going round. And she said, I have seen my death. And she went back upstairs, and she did not ever come down there again. He did not know what they were. So he called them X. He was going to think of a proper name for them afterwards.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55089ac18fdb7495adfc4ef9bcc08d72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24266d3710d5f18dc503893aee804767, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 18577200
+    RestlessExitVolume: 18574000
+    FrenzyEnterVolume: 18624600
+    FrenzyExitVolume: 18615000
