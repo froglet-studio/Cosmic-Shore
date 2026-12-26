@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Beams Are for Standing On Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Beams Are for Standing On
+  Description: It is made of mud. It is the biggest thing in the world that is, and it has been here for seven hundred years, and every time it rains some of it goes down the street. So one day a year everybody gets up in the dark, and there is a drum, and they run. The boys have been treading the mud for a month. The girls bring the water. The men go up the walls on the beams, which have been left sticking out for them since the beginning, and slap it back on by the handful. It is all over by lunch, and nobody is clean. An old man sits down below in a clean robe and says that it was done better when he was up there. He is right. It always was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 990092ecc197f84265a42e1a2d50edfb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 76248086e5fdc278f0d44eb50bb72758, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 58585200
+    RestlessExitVolume: 58582000
+    FrenzyEnterVolume: 58632600
+    FrenzyExitVolume: 58623000
