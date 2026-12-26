@@ -16,7 +16,7 @@ KEY = "goblinshark"
 SEED = 1107
 NAME = "It Can Throw Its Face"
 DESCRIPTION = "It is slow, and flabby, and it lives where there is no light, and it has never caught anything by chasing it. What it does is get nearly close enough. Then its jaws go without it, right out of the front of its head, and come back with somebody in them. The core is somebody. Fly in through the teeth on one side and out on the other, before it remembers to put its face back."
-PARTS = {"nucleus": "Jaws", "membrane": "Fishbones", "cytoplasm": ("Feeding", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Fishbones", "cytoplasm": ("Feeding", "layers"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living goblin shark a long way down",
     "today": "a creature's mouth is where its face is",

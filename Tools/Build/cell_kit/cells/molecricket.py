@@ -16,7 +16,7 @@ KEY = "molecricket"
 SEED = 1109
 NAME = "You Can Hear It from the Road"
 DESCRIPTION = "It is as long as your thumb, and it can be heard half a mile off, because of what it has dug. There are two trumpets, side by side, both the right shape, and they meet in a round room underground where the singing is done. It tries a note, and goes and shaves a little off the wall, and tries it again. The core is the note. Fly in at one trumpet and out of the other, and then go down and have a look at those hands."
-PARTS = {"nucleus": "Band", "membrane": "Beetles", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Band", "membrane": "Beetles", "cytoplasm": ("Ring", "streams"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living mole cricket in a wet field on a warm night",
     "today": "a creature is as loud as it is big",

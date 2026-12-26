@@ -263,7 +263,7 @@ SHOTS = {
     "escape": front(BARS[ESCAPE], 1.6, 700, 460, 930, 0),
     "torch": front(TORCHES[1], 4.8, 740, 420, 990, 0),
 }
-PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Ash", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Ash", "clumps"), "sky": "Nave"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

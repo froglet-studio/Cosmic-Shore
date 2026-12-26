@@ -224,7 +224,7 @@ SHOTS = {
     "masks": front(MASKS[6], 4.0, 720, 380, 900, 0),
     "case": front(CASES[0], 3.0, 780, 360, 820, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Harbour"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

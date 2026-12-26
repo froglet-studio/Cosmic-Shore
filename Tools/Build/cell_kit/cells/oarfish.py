@@ -16,7 +16,7 @@ KEY = "oarfish"
 SEED = 1049
 NAME = "That Is Where the Stories Come From"
 DESCRIPTION = "There is a fish as long as a bus and as thin as a ribbon, with a red mane down the whole of its back and a crown on its head. It lives where nobody goes, and stands upright in the water with only the mane moving. Follow the mane from the tail, twice round the core, up to the crown, and look it in the eye."
-PARTS = {"nucleus": "Koi", "membrane": "Shoal", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Koi", "membrane": "Shoal", "cytoplasm": ("Leaf", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living oarfish in deep water",
     "today": "everything in a cell swims head first",

@@ -16,7 +16,7 @@ KEY = "gerenuk"
 SEED = 1197
 NAME = "It Has Never Once Had a Drink"
 DESCRIPTION = "It is an antelope that wanted to be a giraffe and went about it by standing up. It has its back feet on the ground and its front feet on a bough, and its neck goes on for some time after you expect it to stop. It has little lips, for picking between thorns. It gets what water there is out of the leaves, and that has always been enough. Come up its back, along the neck over the core, off the end of its nose, and down through the thorns."
-PARTS = {"nucleus": "Tuft", "membrane": "Herds", "cytoplasm": ("Tracks", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Tuft", "membrane": "Herds", "cytoplasm": ("Tracks", "layers"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living gerenuk at a thorn tree",
     "today": "four legs go on the ground",

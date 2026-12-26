@@ -16,7 +16,7 @@ KEY = "potoo"
 SEED = 1123
 NAME = "It Is Not a Branch After Nine"
 DESCRIPTION = "In the daytime it sits up straight on a stump with its eyes shut and its beak in the air, and is the rest of the stump. You could put your hat on it. It has two notches in each eyelid so that it can go on looking at you. Then it gets dark, and the eyes come open, and the mouth comes open, and it is nearly all mouth. The core is a moth, as far as it knows. Go in over the lip, round the back, and out past an eye."
-PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Ash", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Plumes", "membrane": "Foam", "cytoplasm": ("Ash", "clumps"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living potoo on a dead tree by moonlight",
     "today": "a creature that hides goes somewhere else",

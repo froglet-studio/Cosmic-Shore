@@ -301,7 +301,7 @@ SHOTS = {
     "silver": eye(at(0.0, OCTO + 3.3) * 740 + AXIS * -260, at(0.0, OCTO + 3.9) * 800 + AXIS * -420, AXIS, 92),
     "above": eye(at(1.05, OCTO + 2.6) * 800, at(0.1, OCTO) * 300, AXIS, 104),
 }
-PARTS = {"nucleus": "PuzzleBall", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "PuzzleBall", "cytoplasm": ("Spore", "even"), "sky": "Aquarium"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

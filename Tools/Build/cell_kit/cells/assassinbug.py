@@ -16,7 +16,7 @@ KEY = "assassinbug"
 SEED = 859
 NAME = "It Is Wearing Them"
 DESCRIPTION = "An assassin bug eats ants, and then puts them on. It has the core on its back with eight of them stuck over it, and is walking home as if nothing had happened. Fly up over the heap and in between the ants, down past the head with the beak folded under it, and out through the legs. Do not count them from the front."
-PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living assassin bug, and what is left of eight ants",
     "today": "a creature that has been eaten leaves its prisms where it fell",

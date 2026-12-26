@@ -16,7 +16,7 @@ KEY = "snowleopard"
 SEED = 1105
 NAME = "It Has Been There the Whole Time"
 DESCRIPTION = "You have walked past it twice. It is lying along the top of the ledge with its chin out over the edge, and it has let its tail hang down round the core where the warm is. It has been watching you since the bottom of the valley. It is not going to do anything. Fly in under its chin, follow the tail round, and go up between its paws."
-PARTS = {"nucleus": "Icebloom", "membrane": "Foam", "cytoplasm": ("Tracks", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Foam", "cytoplasm": ("Tracks", "even"), "sky": "Rime"}
 ORIGIN = {
     "maker": "a living snow leopard on its own mountain",
     "today": "a creature is either there or not there",

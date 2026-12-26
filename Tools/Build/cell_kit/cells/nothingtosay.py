@@ -358,7 +358,7 @@ SHOTS = {
     "dock": eye(at(0.0, FACE + math.pi - 0.9) * 800 + AXIS * 480, at(0.0, DOCK) * 500 + AXIS * -160, AXIS, 104),
     "bench": eye(at(0.0, FACE - 0.62) * 800 + AXIS * -40, at(0.0, FACE + 0.35) * 500 + AXIS * -150, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Nave"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

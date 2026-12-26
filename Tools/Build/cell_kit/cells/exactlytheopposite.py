@@ -167,7 +167,7 @@ SHOTS = {
     "engine": eye([180, -330, -1060], [-160, -480, -300], 104),
     "above": eye([240, 1080, -240], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "LeafSpray", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Honesty", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

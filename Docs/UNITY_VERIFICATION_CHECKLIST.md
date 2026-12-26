@@ -102,6 +102,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] The fourteen new pairs of shards (Cobweb, Hatchery, Feeding, Quayside, Toadwood, Lawn, Reedbed, Solution, Downpour, Mailroom, Fairground, Teatime, Tracks, Seabed): the rarer kind is known at a glance beside a vessel.
 - [ ] The eleven walls of `parts/moving_walls.py` (Pendulums, Weathercocks, Sunflowers, Watchers, Compasses, Brollies, Carillon, Mobiles, Dominoes, Kites, Cranes): each piece moves smoothly for half a minute, with no jump when its 12 second loop starts again.
 - [ ] The fourteen walls of `parts/crowds.py`: Slices, Autumn, Whales, Puzzle (loose pieces only), Planets, Germs and Wheat move smoothly with no jump every 12 seconds; Herds, Hands, Starfish, Fishbones, Beetles, Cutlery and Geckos stand still and stand the right way up.
+- [ ] The eight skies Sunburst, Harbour, Nave, Stormfront, Rime, Parting, Aquarium and Overhang: the bright side of Sunburst and Nave never hides a prism in front of it.
 
 ### 🔴 Ten more nuclei, ten more motes and twelve more walls, on 413 cells (`claude/cell-parts-13`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
 

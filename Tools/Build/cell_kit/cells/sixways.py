@@ -94,7 +94,7 @@ SHOTS = {
     "loop": eye(A * 560 + (UP * math.sin(0.35 + math.tau / 3) + Z * math.cos(0.35 + math.tau / 3)) * 690, (UP * math.sin(0.35 + math.tau / 3) + Z * math.cos(0.35 + math.tau / 3)) * 660 - A * 600, 100),
     "back": eye(A * 1150 + UP * 60, UP * 0, 112),
 }
-PARTS = {"nucleus": "Band", "membrane": "Woodgrain", "cytoplasm": ("Shaving", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Band", "membrane": "Woodgrain", "cytoplasm": ("Shaving", "streams"), "sky": "Parting"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "BleedingHeart", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -256,7 +256,7 @@ SHOTS = {
     "dog": eye(-X * 200 + Z * 940 + UP * 20, at(-0.06, 0.78) * 860, UP, 94),
     "craters": eye(X * 640 + Z * 40 + UP * 60, X * 260 - Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Mudflat", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Mudflat", "cytoplasm": ("Dust", "clumps"), "sky": "Overhang"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

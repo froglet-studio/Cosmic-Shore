@@ -152,7 +152,7 @@ SHOTS = {
     "above": eye([-300, 1040, -300], [40, -100, 0], 110),
     "dark side": eye([420, -120, -960], [-420, -260, 60], 106),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Pendulums", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Masks", "membrane": "Pendulums", "cytoplasm": ("Dust", "clumps"), "sky": "Stormfront"}
 FLORA = [
     {"species": "PassionFlower", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

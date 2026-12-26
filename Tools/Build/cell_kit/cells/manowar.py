@@ -16,7 +16,7 @@ KEY = "manowar"
 SEED = 1188
 NAME = "Some of Them Go Left"
 DESCRIPTION = "It is not one animal, it is a committee. One is the float, and some do the stinging, and some do the eating, and they have never had a meeting. It cannot swim. It puts up its sail and goes where the wind takes it, a little to one side, and some are made to go a little to the left, and some to the right, so that whatever happens they will not all end up on the same beach. Come up through the strings, in at the side of the float, past the core, and out along the sail."
-PARTS = {"nucleus": "Jellies", "membrane": "Starfish", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Jellies", "membrane": "Starfish", "cytoplasm": ("Drop", "streams"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living Portuguese man o' war on the open sea",
     "today": "a creature is one creature",

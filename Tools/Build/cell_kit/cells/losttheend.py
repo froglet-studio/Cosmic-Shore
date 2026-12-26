@@ -172,7 +172,7 @@ SHOTS = {
     "strip": eye(at(2.9, 1110, 420), at(3.1, 620, 40), 108),
     "back": eye(-AX * 1040 + S * 380 + UP * 120, UP * 0, 110),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Script", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Script", "cytoplasm": ("Snowflake", "streams"), "sky": "Nave"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

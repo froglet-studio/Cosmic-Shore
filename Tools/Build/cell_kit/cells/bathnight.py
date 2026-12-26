@@ -227,7 +227,7 @@ SHOTS = {
     "comb": front(COMBS[1], 4.98, 690, 400, 610, 0),
     "shower": front(SHOWERS[2], 3.0, 700, 330, 870, 0),
 }
-PARTS = {"nucleus": "Splash", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "cytoplasm": ("Dust", "clumps"), "sky": "Harbour"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},
     {"species": "StarMoss", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

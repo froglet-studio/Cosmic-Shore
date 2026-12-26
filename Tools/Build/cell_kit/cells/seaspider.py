@@ -16,7 +16,7 @@ KEY = "seaspider"
 SEED = 929
 NAME = "Nearly All Legs"
 DESCRIPTION = "A sea spider is nearly all legs. There is no room for a stomach in the middle, so it keeps that in the legs too, and you can see it going down every one of them. The core is all the body it has. Pick a leg and fly along the inside of it from the hip to the claw, or go in and out of all eight and count them."
-PARTS = {"nucleus": "Web", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Web", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living sea spider from very cold water",
     "today": "a creature has its crystal and its prisms in one body",

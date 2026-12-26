@@ -16,7 +16,7 @@ KEY = "glassoctopus"
 SEED = 1103
 NAME = "Nothing to Hide"
 DESCRIPTION = "It is made of almost nothing. You can see its eyes, and the way its eyes are wired to the rest of it, and what it has had to eat. Everything else is clear, which is the only way to hide when there is nowhere to hide behind. The core is supper. Fly in under the skirt, go once round what it ate, and come up out of the top."
-PARTS = {"nucleus": "Jellies", "membrane": "Cilia", "cytoplasm": ("Spore", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jellies", "membrane": "Cilia", "cytoplasm": ("Spore", "layers"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living glass octopus in the middle of the sea, a long way from anything",
     "today": "a creature hides behind something",

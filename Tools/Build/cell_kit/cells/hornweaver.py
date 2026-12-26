@@ -16,7 +16,7 @@ KEY = "hornweaver"
 SEED = 1066
 NAME = "Nobody Has Asked About the Horns"
 DESCRIPTION = "In the middle of this web there is a small, bright spider with two enormous horns on its back. They go up and round and nearly meet, and the core is what is between them. It does not seem to be able to do anything with them. It gets on with its web. Fly up one horn and down the other, then out along a thread to the edge."
-PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Web", "membrane": "Beetles", "cytoplasm": ("Cobweb", "even"), "sky": "Overhang"}
 ORIGIN = {
     "maker": "a living long-horned spider and its web",
     "today": "everything that a creature has is there for a reason that can be found out",

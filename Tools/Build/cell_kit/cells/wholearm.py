@@ -219,7 +219,7 @@ SHOTS = {
     "guests": look(by(5.2, 860, 90), by(5.55, 520, 60), 92, turn(5.2)[0]),
     "above": look(Y * 1120 + X * 170, Y * 700, 100, -X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Drop", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Calla", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

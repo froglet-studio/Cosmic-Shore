@@ -16,7 +16,7 @@ KEY = "markhor"
 SEED = 1193
 NAME = "Somebody Has Been Twisting It"
 DESCRIPTION = "It is a goat, but it is a goat with a beard down to its knees and two corkscrews on its head, standing on a ledge the width of a book with nothing underneath, chewing. It got up there by itself. It does not see what you are looking at. If you want to know how old it is you count the turns, and if you want to know anything else you will have to come up. Go up round one horn to the point, across, down round the other, and through past the core."
-PARTS = {"nucleus": "Antlers", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Antlers", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Stormfront"}
 ORIGIN = {
     "maker": "a living markhor on a cliff",
     "today": "horns are for pushing",

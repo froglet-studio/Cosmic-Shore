@@ -16,7 +16,7 @@ KEY = "thornydevil"
 SEED = 797
 NAME = "That Is Not Its Head"
 DESCRIPTION = "A thorny devil has seen you. It has put its head down between its feet, and held up the other one, which is a lump on the back of its neck with nothing in it. Fly down its back between the thorns, round the false head, and under it to find the real one, looking at you. It has climbed the core to get wet."
-PARTS = {"nucleus": "Cactus", "membrane": "Geckos", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Cactus", "membrane": "Geckos", "cytoplasm": ("Grain", "even"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living thorny devil and one cold night, with dew",
     "today": "a creature's crystal sits where a pilot expects it to be",

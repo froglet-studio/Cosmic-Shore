@@ -207,7 +207,7 @@ SHOTS = {
     "line": look(at(STEP * 5.1, 0, 460)[0], at(STEP * 5.9, 0, 80)[0], 96, at(STEP * 5.5)[1]),
     "spare": look(at(1.7, 330, 330)[0], at(1.3, 0, 760)[0], 92, Y),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Honeycomb", "cytoplasm": ("Pappus", "streams"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

@@ -333,6 +333,14 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Veil | one slow veil across lit water | orchids, fungi, climbers |
 | Window | a light on one side, and its beams right across | rooms, workshops, orchards |
 | Barometer | a weather map with one cell riding over it | towns, wheels, weather, games |
+| Sunburst | a light with rays all round it | deserts, heat, middays |
+| Harbour | lamps along a shore at night | water at night, houses, travel |
+| Nave | a few wide beams from high up | halls, vaults, stations |
+| Stormfront | heavy cloud low down, a light under it | storms, falls, fights |
+| Rime | frost on a pane with northern lights behind | snow, ice |
+| Parting | a warm light on one side, a galaxy on the other | pairs, opposites |
+| Aquarium | far cells going up through long beams | deep water and what lives in it |
+| Overhang | one veined cell filling a third of the sky | night animals, small things looked down on |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:

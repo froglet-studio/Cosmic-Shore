@@ -114,7 +114,7 @@ SHOTS = {
     "below": eye([-300, -1040, 300], [0, 0, 0], 110),
     "side": eye([1040, 60, -420], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Constellation", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Constellation", "cytoplasm": ("Dust", "clumps"), "sky": "Parting"}
 FLORA = [
     {"species": "LatticeCage", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Honesty", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

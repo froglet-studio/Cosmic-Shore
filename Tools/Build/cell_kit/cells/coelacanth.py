@@ -16,7 +16,7 @@ KEY = "coelacanth"
 SEED = 997
 NAME = "We Thought You Were Dead"
 DESCRIPTION = "This fish was known from stones, and everybody agreed it had been gone for a very long time. Then somebody caught one. It moves its fins in pairs, crosswise, the way you move your arms and legs when you walk. Fly along its back from the nose, under a fin like an arm, round the core, and out over the tail."
-PARTS = {"nucleus": "Coral", "membrane": "Fishbones", "cytoplasm": ("Ash", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Coral", "membrane": "Fishbones", "cytoplasm": ("Ash", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living coelacanth, one of the oldest shapes there is",
     "today": "a kind of creature that dies out of a cell is gone from it",

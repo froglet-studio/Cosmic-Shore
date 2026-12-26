@@ -337,7 +337,7 @@ SHOTS = {
     "sheet": look(ring(1.0)[0] * 760 - Z * 420, ring(1.1)[0] * 440 - Z * 270, 104, Z),
     "far": look(-X * 860 + Y * 480 - Z * 200, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Vault", "membrane": "Plumage", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Vault", "membrane": "Plumage", "cytoplasm": ("Petal", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -16,7 +16,7 @@ KEY = "icebear"
 SEED = 991
 NAME = "It Has to Come Up Sometime"
 DESCRIPTION = "A white bear has found the gap in the ice where something comes up to breathe, and has lain down beside it with her nose over the edge. She will not move again until it does. The core is under the ice, and knows. Fly in beneath the ice, round the core, and up through the gap past her nose."
-PARTS = {"nucleus": "Icebloom", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Rime"}
 ORIGIN = {
     "maker": "a living bear and a sheet of sea ice",
     "today": "a hunter goes to where its food is",

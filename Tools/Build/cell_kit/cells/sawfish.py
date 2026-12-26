@@ -16,7 +16,7 @@ KEY = "sawfish"
 SEED = 1060
 NAME = "It Does Not Do Hedges"
 DESCRIPTION = "Somebody has put a saw on the front of a fish. It swings it from side to side through a shoal, and then goes back to see what it has. The saw can also feel a heart beating under the sand. Fly along the saw between the teeth, over the flat head, and down the long tail, and mind the end if it turns round."
-PARTS = {"nucleus": "Jaws", "membrane": "Fishbones", "cytoplasm": ("Feeding", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jaws", "membrane": "Fishbones", "cytoplasm": ("Feeding", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living sawfish and the mullet that it goes through",
     "today": "what a creature finds things with and what it hunts with are two different parts of it",

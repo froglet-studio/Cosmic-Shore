@@ -118,7 +118,7 @@ SHOTS = {
     "moon": eye([-960, -200, -520], [-60, 0, 0], 108),
     "below": eye([330, -860, -620], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Moon", "membrane": "Constellation", "cytoplasm": ("Tracks", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Moon", "membrane": "Constellation", "cytoplasm": ("Tracks", "layers"), "sky": "Rime"}
 FLORA = [
     {"species": "PricklyPear", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

@@ -158,7 +158,7 @@ SHOTS = {
     "bottle": eye([90, 860, -560], [0, 660, 40], 90),
     "tunnel": eye([-560, -330, -640], [560, -560, 330], 106),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Webs", "cytoplasm": ("Star", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Molecule", "membrane": "Webs", "cytoplasm": ("Star", "layers"), "sky": "Parting"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -15,7 +15,7 @@ KEY = "ladybird"
 SEED = 647
 NAME = "Fly Away Home"
 DESCRIPTION = "A ladybird has thrown its wing cases open and is about to go. It has seven spots, and the core is where its body should be. Fly up between the cases, round behind the wings while they are still unfolding, and over its head between the feelers. The greenfly on the stem are very pleased."
-PARTS = {"nucleus": "Tuft", "membrane": "Veins", "cytoplasm": ("Lawn", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Tuft", "membrane": "Veins", "cytoplasm": ("Lawn", "even"), "sky": "Stormfront"}
 ORIGIN = {
     "maker": "a living ladybird and somebody who told it a rhyme",
     "today": "a creature's armour is always shut",
