@@ -247,7 +247,7 @@ SHOTS = {
     "over": by(0.42, 260, 160, 520, 60, 92),
     "through": by(6.6 / 20.2, 210, -10, 120, 120, 98),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Leaf", "clumps"), "sky": "Frost"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

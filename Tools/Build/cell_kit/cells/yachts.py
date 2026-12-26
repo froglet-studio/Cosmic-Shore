@@ -240,7 +240,7 @@ SHOTS = {
     "over": near(7, 0.40, -190, 280, 60),
     "buoy": look(at(0.30, 190, 170)[0], at(0.66, -20, 130)[0], 92, at(0.45)[1]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Contours", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

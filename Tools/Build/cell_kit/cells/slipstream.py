@@ -271,7 +271,7 @@ SHOTS = {
     "post": look(place(AT[3] * MID + 260, 60, 330), place(AT[3] * MID + 170, 0, 0), 88),
     "fan": look(FANS[0] * MID + UP * 60 + np.cross(FANS[0], UP) * 470, FANS[0] * MID, 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Filings", "cytoplasm": ("Feather", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

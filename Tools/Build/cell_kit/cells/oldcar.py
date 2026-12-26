@@ -192,7 +192,7 @@ SHOTS = {
     "door": {"pos": P(1080, -60, -170).tolist(), "target": P(200, -60, 80).tolist(), "fov": 96},
     "tail": {"pos": P(-640, 440, -830).tolist(), "target": P(0, -60, -200).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Drizzle", "cytoplasm": ("Leaf", "layers"), "sky": "Coal"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 9, "sites": W.LEDGE, "scale": 0.5},

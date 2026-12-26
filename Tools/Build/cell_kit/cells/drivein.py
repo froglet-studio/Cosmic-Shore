@@ -383,7 +383,7 @@ SHOTS = {
     "rows": seat(1, 1.70, 250, 210, 0.75, -40, 10),
     "kiosk": look(A * 730 + H[:, 0] * 340 + H[:, 2] * 180, A * 650, 84, A),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

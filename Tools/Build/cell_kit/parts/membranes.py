@@ -653,11 +653,220 @@ def webs():
     return GEM, c, R, size, turn
 
 
+def drawn(lines, width, step=46.0, depth=1.0):
+    """Bars laid down curves on the wall: lines of unit points, one width a line or a function of 0..1 along it."""
+    ends, wide = [], []
+    for k, line in enumerate(lines):
+        p = W.resample(np.asarray(line) * RADIUS, step)
+        if len(p) < 2:
+            continue
+        w = width[k] if isinstance(width, (list, np.ndarray)) else width
+        s = (np.arange(len(p) - 1) + 0.5) / (len(p) - 1)
+        ends += list(zip(p, p[1:]))
+        wide += [w(x) if callable(w) else w for x in s]
+    wide = np.array(wide, float)
+    at, R, size = bars(np.array(ends), wide, wide * depth)
+    size[:, 1] *= 1.10                                         # the cut ends overlap, so a curve has no gaps
+    return GEM, at, R, size, STILL(len(at))
+
+
+def circle(d, r, n=48):
+    """A closed ring of unit points, r radians about d."""
+    x, y = W.tangent_pair(d)
+    a = np.linspace(0, 2 * math.pi, n + 1)[:, None]
+    return d * math.cos(r) + (x * np.cos(a) + y * np.sin(a)) * math.sin(r)
+
+
+def contours():
+    """A map's contour lines: closed loops round hills nobody has climbed, every fourth one heavier."""
+    v, t = M.icosphere(5)
+    u = thicket(v, 61) + 0.5 * thicket(v[:, [1, 2, 0]], 62)
+    lines, wide = [], []
+    for k, level in enumerate(np.linspace(-1.9, 1.9, 17)):
+        for line in M.contour(v, t, u, level):
+            if len(line) > 14:
+                lines.append(line)
+                wide.append(9.0 if k % 4 == 0 else 4.6)
+    return drawn(lines, wide, 40)
+
+
+def crazing():
+    """Ice on a pond: long cracks, each stopping dead where it meets an older one."""
+    rng = np.random.default_rng(67)
+    step = 0.016
+    seen, owner = np.zeros((0, 3)), np.zeros(0, int)
+    lines, wide = [], []
+    for k in range(150):
+        p = W.unit(rng.normal(size=3))
+        if len(seen) and np.linalg.norm(seen - p, axis=1).min() < 0.075:
+            continue
+        x, y = W.tangent_pair(p)
+        a = rng.uniform(0, 6.28)
+        way = x * math.cos(a) + y * math.sin(a)
+        halves = []
+        for s in (1, -1):
+            q, w, line = p, s * way, [p]
+            for _ in range(int(150 if k < 9 else 70)):
+                n = np.cross(q, w)
+                w = W.unit(w + n * rng.normal() * 0.035)
+                q = W.unit(q + w * step)
+                w = W.unit(w - q * (w @ q))
+                line.append(q)
+                if len(seen) and np.linalg.norm(seen - q, axis=1).min() < step * 0.75:
+                    break
+            halves.append(line)
+        line = np.array(halves[1][::-1] + halves[0][1:])
+        if len(line) < 9:
+            continue
+        seen = np.vstack([seen, line])
+        lines.append(line)
+        wide.append(13.0 if k < 9 else 8.0 if k < 40 else 5.0)
+    return drawn(lines, wide, 44, 1.6)
+
+
+def orbits():
+    """A clockmaker's sky: a dozen great hoops at every tilt, each with the one bead that runs on it."""
+    d = M.relaxed(24, 5, rounds=20, jitter=0.5)
+    d = d[d[:, 1] > 0][:12]
+    lines = [circle(x, math.pi / 2, 120) for x in d]
+    _p, at, R, size, _t = drawn(lines, [5.0, 5.0, 8.0] * 4, 64)
+    rng = np.random.default_rng(5)
+    bead = np.array([line[int(rng.integers(120))] for line in lines])
+    n = len(bead)
+    s = rng.uniform(24, 46, n)
+    # a bead is two gems crossed on the hoop
+    F = seated(bead)
+    size = np.vstack([size] + [np.column_stack([s, s / 62, s])] * 2)
+    return GEM, np.vstack([at, bead * RADIUS, bead * RADIUS]), np.concatenate([R, F, F[:, :, [1, 2, 0]]]), size, STILL(len(size))
+
+
+def swirl():
+    """Sixteen lines wound from one pole of the cell to the other, all at one slant, like the grain of a shell."""
+    axis = W.frame(W.unit(np.array([0.42, 0.78, 0.46])))
+    lines = []
+    for k in range(16):
+        lat = np.linspace(-1.36, 1.36, 260)
+        lon = 1.15 * np.log(np.tan(math.pi / 4 + lat / 2)) + k * 2 * math.pi / 16
+        lines.append(np.column_stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]) @ axis.T)
+    wide = [(lambda s, a=a: a * (0.25 + 0.75 * math.sin(math.pi * s))) for a in (11.0, 5.0, 7.0, 5.0) * 4]
+    return drawn(lines, wide, 46)
+
+
+def filings():
+    """Iron filings over two magnets: every needle lies along the pull, thick at the poles and lost between them."""
+    rng = np.random.default_rng(73)
+    d = M.relaxed(2300, 73, rounds=4, jitter=0.9)
+    poles = [(W.unit(np.array(p, float)), s) for p, s in (((0.6, 0.5, 0.62), 1), ((-0.35, 0.72, 0.6), -1), ((0.1, -0.8, -0.6), 1), ((0.75, -0.25, -0.6), -1))]
+    f = sum(s * (d - p) / (np.linalg.norm(d - p, axis=1, keepdims=True) ** 3 + 0.01) for p, s in poles)
+    f -= d * (f * d).sum(1, keepdims=True)
+    pull = np.linalg.norm(f, axis=1)
+    strong = np.clip(np.log1p(pull) / 2.2, 0, 1)
+    keep = rng.random(len(d)) < 0.22 + 1.1 * strong
+    n = int(keep.sum())
+    size = np.column_stack([5 + 5 * strong[keep], 0.34 + 0.42 * strong[keep] + 0.1 * rng.random(n), 6 + 6 * strong[keep]])
+    return GEM, d[keep] * RADIUS, seated(d[keep], f[keep] + 1e-6), size, STILL(n)
+
+
+def tendrils():
+    """Climbing tendrils: a long reach, then a coil that winds tighter and tighter on nothing."""
+    rng = np.random.default_rng(79)
+    lines, wide = [], []
+    for k, p in enumerate(M.relaxed(52, 79, rounds=14, jitter=0.8)):
+        for part in range(2):
+            if part == 0:
+                x, y = W.tangent_pair(p)
+                a = rng.uniform(0, 6.28)
+                w, q, hand, n = x * math.cos(a) + y * math.sin(a), p, rng.choice([-1, 1]), 92
+            else:                                              # a side shoot leaves the stem on its outer side
+                i = int(rng.integers(20, 38))
+                q, w = line[i], W.unit(line[i + 1] - line[i])
+                w = W.unit(w - 0.75 * hand * np.cross(q, w))
+                hand, n = -hand, 60
+            line = [q]
+            for i in range(n):
+                s = i / n
+                w = W.unit(w + np.cross(q, w) * hand * (0.012 + 0.30 * s ** 2.6))
+                q = W.unit(q + w * 0.0125)
+                w = W.unit(w - q * (w @ q))
+                line.append(q)
+            lines.append(line)
+            wide.append(lambda s, a=(11.0, 7.0)[part]: a * (1 - 0.62 * s))
+    return drawn(lines, wide, 24)
+
+
+def tussock():
+    """Tufts of thin grass a long way apart, bending together when the wind goes over."""
+    rng = np.random.default_rng(89)
+    d = M.relaxed(760, 89, rounds=5, jitter=1.0)
+    d = d[thicket(d, 89) + 0.35 * rng.normal(size=len(d)) > 0.10]
+    n = len(d)
+    out = []
+    for a, long_, lean in ((0.2, 128, 30), (1.3, 96, 52), (2.3, 142, 22), (3.4, 88, 58), (4.3, 118, 40), (5.4, 104, 46)):
+        x = np.array([math.cos(a), math.sin(a), 0])
+        out.append(M.tube([x * 4 + [0, 0, 22], x * (4 + lean * 0.2) - [0, 0, long_ * 0.5], x * (4 + lean) - [0, 0, long_]], 9, 4, up=x, sides=3,
+                          taper=lambda s: 1.0 - 0.86 * s))
+    wind = W.unit(np.array([0.7, 0.2, 0.68]))
+    own = rng.uniform(0, 0.7, n)
+
+    def turn(phase):
+        a = 2 * math.pi * phase - (d @ wind) * 7 + own
+        return np.column_stack([0.24 * np.sin(a) + 0.08 * np.sin(2 * a), 0.14 * np.cos(a), np.zeros(n)])
+    return M.join(*out), d * RADIUS, spun(seated(d), rng.uniform(0, 6.28, n)), np.repeat(rng.uniform(0.55, 1.0, (n, 1)), 3, 1), turn
+
+
+def spillikins():
+    """A dropped box of sticks: heaps of long thin ones, lying as they fell."""
+    rng = np.random.default_rng(97)
+    at, along, size = [], [], []
+    for heart in M.relaxed(27, 97, rounds=12, jitter=0.8):
+        for _ in range(int(rng.integers(9, 26))):
+            d = W.unit(heart + rng.normal(size=3) * 0.085)
+            at.append(d * (RADIUS + rng.uniform(-40, 14)))
+            along.append(rng.normal(size=3))
+            size.append([rng.uniform(5, 8), rng.uniform(1.5, 2.9), rng.uniform(5, 8)])
+    at = np.array(at)
+    return GEM, at, seated(W.unit(at) + 0.10 * rng.normal(size=at.shape), np.array(along)), np.array(size), STILL(len(at))
+
+
+def drizzle():
+    """Fine rain on the outside of a window: straight streaks, all one way, long ones few."""
+    rng = np.random.default_rng(101)
+    fall = W.unit(np.array([0.16, -1.0, 0.10]))
+    d = M.relaxed(1500, 101, rounds=3, jitter=1.0)
+    away = d - fall * (d @ fall)[:, None]
+    d = d[(np.linalg.norm(away, axis=1) > 0.22) & (thicket(d, 101) + 0.5 * rng.normal(size=len(d)) > -0.1)]
+    n = len(d)
+    long_ = 0.35 + 1.9 * rng.random(n) ** 3
+    w = 4.2 + 2.6 * rng.random(n)
+    return GEM, d * RADIUS, seated(d, np.broadcast_to(fall, d.shape) + 0.012 * rng.normal(size=d.shape)), np.column_stack([w, long_, w]), STILL(n)
+
+
+def lace():
+    """Crochet: roundels of loops, each a different count, with nothing between them."""
+    rng = np.random.default_rng(103)
+    lines, wide = [], []
+    for d in M.relaxed(30, 103, rounds=20, jitter=0.5):
+        big, n = rng.uniform(0.16, 0.255), int(rng.integers(7, 12))
+        x, y = W.tangent_pair(d)
+        lines += [circle(d, big * 0.16, 14), circle(d, big * 0.98, 60)]
+        wide += [7.0, 6.0]
+        for ring, reach, count in ((0.42, 0.24, n), (0.80, 0.17, 2 * n)):
+            for i in range(count):
+                a = (i + 0.5 * (ring > 0.5)) * 2 * math.pi / count
+                c = W.unit(d + (x * math.cos(a) + y * math.sin(a)) * math.tan(big * ring))
+                lines.append(circle(c, big * min(reach, 0.95 * ring * math.sin(math.pi / count)), 10))
+                wide.append(4.6)
+    return drawn(lines, wide, 24)
+
+
 MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripples": ripples, "Canopy": canopy, "Fangs": fangs,
              "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots, "Columns": columns, "Strata": strata,
              "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage,
              "Girders": girders, "Constellation": constellation, "Bunting": bunting, "Beads": beads, "Masonry": masonry,
-             "Circuit": circuit, "Stitches": stitches, "Webs": webs}
+             "Circuit": circuit, "Stitches": stitches, "Webs": webs,
+             # the quiet ones: thin, dark and mostly open, for a world that is busy already
+             "Contours": contours, "Crazing": crazing, "Orbits": orbits, "Swirl": swirl, "Filings": filings, "Tendrils": tendrils,
+             "Tussock": tussock, "Spillikins": spillikins, "Drizzle": drizzle, "Lace": lace}
 
 
 def breath(n, d, phase, amount=0.10):

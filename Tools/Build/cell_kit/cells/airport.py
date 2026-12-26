@@ -300,7 +300,7 @@ SHOTS = {
     "stack": look(-A * 640 + H[:, 0] * 600, -A * 790, 90, -A),
     "away": down(1, 0.10, -110, 70, 0.80, 130),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Dust", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

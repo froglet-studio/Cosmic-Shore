@@ -238,7 +238,7 @@ SHOTS = {
     "net": eye(sum(wing_at(1, 0.80, -0.12, k) for k in (0, 1)) / 2, sum(wing_at(1, 0.52, 0.10, k) for k in (0, 1)) / 2, 108, wing_at(1, 0.80, -0.12, 0)),
     "face": eye(Z * 1080 - UP * 160 + X * 330, UP * 40, 104),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Lace", "cytoplasm": ("Drop", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MermaidCup", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

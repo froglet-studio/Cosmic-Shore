@@ -270,7 +270,7 @@ SHOTS = {
     "beach": look(spot(0.7, 0.72) * (G0 + 330), UP * (G0 + 240), 86),
     "huts": look(spot(2.2, 1.12) * (G0 + 100), spot(2.55, 0.80) * (G0 + 50), 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 3, "cap": 6, "sites": W.BED, "scale": 0.5},

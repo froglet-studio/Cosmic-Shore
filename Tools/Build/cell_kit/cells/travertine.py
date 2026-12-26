@@ -205,7 +205,7 @@ SHOTS = {
     "under": ride(2, 0.62, -110, 150, 0.35, 0, 0, 84),
     "skim": ride(3, 0.44, 46, 20, 0.72, -10, 0, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Drop", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 9, "cap": 13, "sites": W.WATER, "scale": 0.6},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},

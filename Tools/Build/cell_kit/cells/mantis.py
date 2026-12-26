@@ -16,7 +16,7 @@ KEY = "mantis"
 SEED = 163
 NAME = "Not a Flower"
 DESCRIPTION = "The best flower in the cell is a mantis, and it is holding the core. Cross the great petals, thread the toothed arms, and look twice at every bloom you pass."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Tendrils", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living mantis that has looked like a flower for so long that the flowers grow round it",
     "today": "a plant and a creature can always be told apart",

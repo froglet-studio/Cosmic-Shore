@@ -266,7 +266,7 @@ SHOTS = {
     "train": front(6, 270, 60, 20),
     "letters": look(W.unit(H @ np.array([0.5, 0.3, 1.0])) * 690, W.unit(H @ np.array([-0.4, 0.2, 1.0])) * 540, 84),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Stitches", "cytoplasm": ("Leaf", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

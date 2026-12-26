@@ -147,7 +147,7 @@ SHOTS = {
     "deck": {"pos": (W.unit(TREES[A0] * 0.75 + TREES[B0] * 0.25) * 640).tolist(), "target": (W.unit(TREES[A0] * 0.1 + TREES[B0]) * 600).tolist(), "fov": 94},
     "over": {"pos": (M0 * 1120 - G0 * 100).tolist(), "target": (M0 * 560).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Drizzle", "cytoplasm": ("Drop", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "TreeFern", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},
     {"species": "Monstera", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.7},

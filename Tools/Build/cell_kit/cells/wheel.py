@@ -18,7 +18,7 @@ KEY = "wheel"
 SEED = 113
 NAME = "The Wheel"
 DESCRIPTION = "Two giant dragonflies have joined into a heart round the core. Fly the loop of their long bodies, then cut through the missing panes of eight glass wings."
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Webs", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "two living dragonflies that met over the brightest water they ever saw",
     "today": "creatures multiply on their own when they have eaten enough",

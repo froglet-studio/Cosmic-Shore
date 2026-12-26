@@ -271,7 +271,7 @@ SHOTS = {
     "geese": trail(250, 330, -140, 80, 40, 88),
     "above": trail(300, 300, 60, 60, 0, 88),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Tussock", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

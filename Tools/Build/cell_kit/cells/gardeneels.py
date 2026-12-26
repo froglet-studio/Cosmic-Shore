@@ -17,7 +17,7 @@ KEY = "gardeneels"
 SEED = 91
 NAME = "Garden Eels"
 DESCRIPTION = "Hundreds of eels sway out of the sand with their faces to the current. Slalom them flat out, then follow the shadow of the great ray, where every one of them has ducked."
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Tussock", "cytoplasm": ("Drop", "streams"), "sky": "Trench"}
 ORIGIN = {
     "maker": "a living colony that feeds on what the current brings past the core",
     "today": "a plant stands still when a vessel passes",

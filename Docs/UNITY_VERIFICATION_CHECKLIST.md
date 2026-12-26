@@ -82,6 +82,14 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
 - [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
 
+### 🔴 Quiet backdrops: ten walls and ten skies, on 225 cells (`claude/cell-parts-6`, 2026-12-26, Garrett) — SIXTEEN CELLS SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: An Island in a Lake on an Island (contour lines, a coal-red glow), The Snowdrop (cracked ice, wisps), The Gramophone (lines wound pole to pole, one cloud), Just One Bite (coiling tendrils). In each the subject stands out as well as it did before Veins and Abyss.
+- [ ] The grass on a Tussock wall (Two Long Necks) bends as the wind goes over, with no jump where the loop closes.
+- [ ] Change the colour set in one of them: wall and sky repaint.
+- [ ] Frame rate on a phone in a Lace cell (Chalk Wheels, 240,000 triangles in the wall) against a Webs cell (Orb Webs).
+- [ ] EditMode: `CellPartsTests` green.
+
 ### 🔴 The third set of cell parts (`claude/cell-parts-3`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (toothed wheels, circuit wall), Labyrinth (brickwork), Orb Webs (webs, soap froth), Curtains (folded paper, bead curtains, bees), Linked Rings (constellations, a galaxy edge on), Contrails (a flock, girders, paper planes), Whale Fall (ribs, whelks), Fireworks (sparks, a level horizon).

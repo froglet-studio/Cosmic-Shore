@@ -191,7 +191,7 @@ SHOTS = {
     "close": near(3, 230, 40, 4.0, 92),
     "coil": look(B * 860 + H[:, 0] * 420, B * 600 + H[:, 0] * 300 + H[:, 2] * 700, 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Swirl", "cytoplasm": ("Drop", "clumps"), "sky": "Frost"}
 FLORA = [
     {"species": "Tendril", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

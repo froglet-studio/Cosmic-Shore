@@ -241,7 +241,7 @@ SHOTS = {
     "world": by(3, 60, 480, 860, 830, 40),
     "star": by(4, 90, 400, 800, 800),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Tendril", "element": "Space", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Allium", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -19,6 +19,7 @@ has a collider. Only the look is made here, in the cage's two-tone, out of colou
 from __future__ import annotations
 
 import base64
+import collections
 import hashlib
 import os
 import re
@@ -111,12 +112,26 @@ ABOUT = {
     "Circuit": "tracks on a board, each ending in a pad",
     "Stitches": "a quilter's running stitch",
     "Webs": "orb webs hung in the gaps, trembling",
+    "Contours": "a map's contour lines, every fourth one heavier",
+    "Crazing": "cracked ice, each crack stopping at an older one",
+    "Orbits": "a dozen great hoops, one bead on each",
+    "Swirl": "sixteen lines wound from pole to pole at one slant",
+    "Filings": "iron filings lying along a magnet's pull",
+    "Tendrils": "climbing tendrils that coil on nothing",
+    "Tussock": "tufts of thin grass, far apart, bending together",
+    "Spillikins": "heaps of long thin sticks, as they fell",
+    "Drizzle": "fine straight rain, all one way",
+    "Lace": "crocheted roundels, no two alike",
     "Confetti": "a pinch of cut paper", "Dart": "a paper plane", "Star": "a five-pointed star", "Note": "a quaver",
     "Button": "a coat button", "Whelk": "a turret shell", "Bee": "a bee", "Spark": "a four-armed glint",
     "Horizon": "one level line of light all round", "Dawn": "light from one end of the sky, gone before the other",
     "Smoke": "small wisps with dark between", "Beacon": "one far light in a ring of haze",
     "Edge": "a galaxy edge on, one bright line", "Lanterns": "few stars, near ones", "Shallows": "light on a pool's floor",
     "Leadlight": "a fine hard net over slow colour", "Hush": "one slow swell, for busy worlds",
+    "Coal": "a fire gone to coals, low on one side", "Well": "a little light straight overhead", "Trench": "light only from far below",
+    "Neighbour": "one small galaxy, a long way off", "Pinpricks": "the smallest stars, dim and even", "Afterglow": "a torn band of light nearly gone",
+    "Gauze": "a cloud here and there, black between", "Frost": "a net so faint it is felt more than seen", "Pencil": "very wide cells, drawn in pencil",
+    "Vigil": "two small lights at two ends of the dark",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -532,7 +547,6 @@ def look(names, folder):
 
 def wearers():
     """How many cells name each part, read from their PARTS lines."""
-    import collections
     import glob
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
@@ -543,13 +557,42 @@ def wearers():
     return worn
 
 
+# parts that never crowd the world in front of them: thin, dark and mostly open
+QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace", "Constellation", "Webs",
+         "Stitches", "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
+
+
+def backdrops():
+    """What each cell stands in front of: {key: (membrane, sky)}, the shared part being None."""
+    import glob
+    out = {}
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        slot = dict(re.findall(r'"(membrane|sky)":\s*"(\w+)"', line[0])) if line else {}
+        out[os.path.basename(path)[:-3]] = (slot.get("membrane"), slot.get("sky"))
+    return out
+
+
+def crowded(keys):
+    """A line for each of these cells whose backdrop too many others share, with rarer quiet parts to try. Advice, not a fault."""
+    every = backdrops()
+    pairs, walls, lights = (collections.Counter(x) for x in (every.values(), *zip(*every.values())))
+    rare = lambda table, worn: ", ".join(sorted((n for n in table if n in QUIET), key=lambda n: worn[n])[:4])
+    return [f"  {k}: {pairs[every[k]]} cells stand before {every[k][0] or 'the shared wall'} and {every[k][1] or 'the shared sky'}. "
+            f"Rarer and as quiet: {rare(MB.MEMBRANES, walls)}; {rare(SK.SKIES, lights)}"
+            for k in keys if k in every and pairs[every[k]] > CROWD]
+
+
 def main(argv):
     if argv[:1] == ["list"]:
         worn = wearers()
         for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
-            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {ABOUT[n]}" for n in table))
+            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {'quiet  ' if n in QUIET else '       '}{ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
-        print("  the number is how many cells wear it: of two that suit, take the rarer")
+        print("  the number is how many cells wear it: of two that suit, take the rarer. Quiet: dark and open, for a busy world")
+        print("  backdrops worn most: " + ", ".join(f"{w or 'shared'}+{k or 'shared'} {n}" for (w, k), n in collections.Counter(backdrops().values()).most_common(6)))
         return 0
     if argv[:1] == ["look"]:
         names = [n for n in argv[1].split(",") if n] if len(argv) > 1 else []

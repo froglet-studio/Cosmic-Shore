@@ -273,7 +273,7 @@ SHOTS = {
     "loop": wing(4, 1, 260, -170, 150, 88),
     "meeting": wing(6, 1, 230, 130, 60, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Dust", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

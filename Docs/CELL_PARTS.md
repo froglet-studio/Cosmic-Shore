@@ -15,7 +15,12 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 ## What there is
 
 `python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code, with how many cells wear each.
-Of two parts that suit, take the rarer: on 2026-12-25, 129 of 325 cells had the Veins wall and 90 the Abyss sky.
+Of two parts that suit, take the rarer.
+
+**Quiet backdrops.** A busy world needs a wall that is thin, dark and mostly open, and a dark sky. For a long time Veins and
+Abyss were the only pair of that kind, so on 2026-12-26 they stood behind 291 of 1,580 cells. There are now fourteen such walls and
+thirteen such skies, marked `quiet` in the list, and 225 of those cells were given another pair each by their own subject. When a cell is
+too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` names a cell whose backdrop more than twelve share.
 
 | Nucleus | What it is | Good for |
 |---|---|---|
@@ -75,6 +80,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Circuit | tracks on a board, each ending in a pad | still | machines, circuits, games |
 | Stitches | a quilter's running stitch | still | cloth, toys; the quietest wall |
 | Webs | orb webs hung in the gaps | trembles | spiders, attics, woods |
+| Contours | a map's contour lines, every fourth heavier | still | hills, islands, weather, anything surveyed |
+| Crazing | cracked ice, each crack stopping at an older one | still | ice, dry ground, old glaze, bone |
+| Orbits | a dozen great hoops, one bead on each | still | clocks, juggling, planets, games |
+| Swirl | sixteen lines from pole to pole at one slant | still | shells, whirlpools, records, spinning things |
+| Filings | iron filings lying along a magnet's pull | still | sparks, stings, nerves, sound |
+| Tendrils | climbing tendrils that coil on nothing | still | climbers, flowers, fruit, jungles |
+| Tussock | tufts of thin grass, far apart | bend as the wind goes over | meadows, heaths, animals on the ground |
+| Spillikins | heaps of long thin sticks | still | felled woods, nests, games, needles |
+| Drizzle | fine straight rain, all one way | still | towns, waterfalls, deep water, bells |
+| Lace | crocheted roundels, no two alike | still | flowers, chalk plankton, old things, tea |
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark, and `Dust` for the shared one.
@@ -105,6 +120,16 @@ in each, and the emptiest place still gets some.
 | Shallows | the net gone soft, like light on a pool's floor | reefs, whale falls, baths |
 | Leadlight | a fine hard net over slow colour | glass, circuits, chapels |
 | Hush | one slow swell of colour, no feature in it | busy worlds that need a quiet back |
+| Coal | a fire gone to coals, low on one side | burnt woods, kitchens, furnaces |
+| Well | a little light straight overhead | gorges, gardens, anything looked up from |
+| Trench | light only from far below | deep sea, ice, cells at work |
+| Neighbour | one small galaxy, a long way off | lonely worlds, long journeys |
+| Pinpricks | the smallest stars, dim and even | thin lines, maps, clocks |
+| Afterglow | a torn band of light nearly gone | evenings, ruins, old things |
+| Gauze | a cloud here and there, black between | fruit, soft things, still water |
+| Frost | a net so faint it is felt more than seen | ice, microbes, knitting |
+| Pencil | very wide cells, drawn in pencil | drawings, machines, paper |
+| Vigil | two small lights at two ends of the dark | pairs, night streets, waiting |
 
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
 game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets

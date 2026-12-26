@@ -321,7 +321,7 @@ SHOTS = {
     "fan": inside(COMB - 0.012, -30, 20, -0.04, 0, 0, 92),
     "wake": inside(1 / 3 + TEST + 0.085, 40, 70, -0.08),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Swirl", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Willow", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

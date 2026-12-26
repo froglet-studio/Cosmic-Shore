@@ -184,7 +184,7 @@ SHOTS = {
     "rims": eye(W.unit(SEE + S * 0.9 - UP * 0.2) * 700, W.unit(SEE - S * 0.2 - UP * 0.3) * 520, 96),
     "back": eye(W.unit(-SEE + S * 0.4) * 1140, (0, 0, 0), 100),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Lace", "cytoplasm": ("Drop", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

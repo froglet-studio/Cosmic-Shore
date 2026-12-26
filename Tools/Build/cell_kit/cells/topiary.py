@@ -321,7 +321,7 @@ SHOTS = {
     "ring": by(2, 90, 440, 210),
     "shears": by(0, 330, 420, 540, 380, 86),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tussock", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

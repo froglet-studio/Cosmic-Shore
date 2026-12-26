@@ -232,7 +232,7 @@ SHOTS = {
     "bear": eye(at(-1090, 60, 260), at(-300, -100, 0), 108),
     "spokes": eye(at(-330, 480, -560), at(120, -80, 0), 112),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Swirl", "cytoplasm": ("Leaf", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

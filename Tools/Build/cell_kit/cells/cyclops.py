@@ -236,7 +236,7 @@ SHOTS = {
     "under": eye(-UP * 800 + A * 620 + S * 420, -UP * 300 - A * 60, 100),
     "eggs": eye(-A * 620 + UP * 560 + S * 640, -A * 740 + S * 120, 94),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Drizzle", "cytoplasm": ("Drop", "layers"), "sky": "Well"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

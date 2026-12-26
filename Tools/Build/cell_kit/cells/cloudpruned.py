@@ -122,7 +122,7 @@ SHOTS = {
     "under": {"pos": (D0 * 610 + O0 * 250).tolist(), "target": (D0 * 860 - O0 * 40).tolist(), "fov": 92},
     "over": {"pos": (D0 * 1130 + O0 * 260).tolist(), "target": (D0 * 640 - O0 * 60).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Contours", "cytoplasm": ("Petal", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 22, "cap": 30, "sites": W.BED, "scale": 1.0},
     {"species": "Gentian", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
