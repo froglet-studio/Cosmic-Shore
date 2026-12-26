@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It** (2026-12-25), three cells:
+
+- **It Was Going to Be a Hat**: Crochet with one stitch too many in every three. It starts as a striped hat on the core and opens out into a great ruffled sheet, with more edge than there is room for.
+- **It Thinks It Is Going Down**: A long water screw lying in half a pipe, with the core on its shaft. Every turn of it holds a pool, and every pool is truly level although the screw is not.
+- **They Live on Either Side of It**: One wall with no edges and no corners that cuts all the room there is into two mazes of the same shape, orange on one side and blue on the other, with no way from the one to the other.
+
 **Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune** (2026-12-25), three cells:
 
 - **Neither of Them Would Slow Down**: The join between two winds, one sheet of cloud right round the core with a warm side and a cold side. It is nearly flat at one end and at the other it has rolled itself up into great spirals.

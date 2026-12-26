@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Going to Be a Hat**: Come in along one of the folds from the hem right in to the hat, then go underneath and out along another.
+2. **It Thinks It Is Going Down**: Go along inside the thread, round and round over the pools, from the bottom end to the top. The cabbages are on the high side of the core.
+3. **They Live on Either Side of It**: Look what colour the wall is, go in through any hole, and see how far you can get without ever meeting the other colour.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune". Never run in Unity. Toy Box, Cell Selector.
