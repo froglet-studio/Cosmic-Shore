@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of These Is a Sheep Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of These Is a Sheep
+  Description: It is on a mountain in New Zealand, a very long way up, and it is a bush. But it is a bush that is white, and round, and woolly, and about four feet long, and it sits on the hillside in the mist with a few others. And shepherds have climbed up there. For hours. In the rain. They have stood in front of it, and they have said, come on, then. And they have sent the dog. And the dog goes up there and has a look. And comes back, and does not know how to put it. You see, it is all leaves. It is about ten thousand little leaves, very tight, with fur on, because it is cold. It has got no idea it is doing an impression. And there is a real one next to it. I have been looking for a quarter of an hour, and I am nearly sure it is the one that moved. Fly in through the wool, round the light, and out by the back. If one of them coughs, that is the sheep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09990cead648929c5ee4864f560ff681, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1fe249849eed18dea81e607d710308a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 71775200
+    RestlessExitVolume: 71772000
+    FrenzyEnterVolume: 71822600
+    FrenzyExitVolume: 71813000
