@@ -34654,3 +34654,12 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
 10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
 11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?
+
+## 🔴 Murmurations travel the whole body (2026-12-26, `claude/murmuration-conveyor`, NOT RUN IN EDITOR)
+
+Toy Box > Cell Selector > Shifting Sea. Wait for a crowd to swim as a Big or Giant outline (about 16 s before it becomes the fauna).
+1. **Great Hammerhead, Sailfish or Lionfish murmuration**: do members stream head to tail and back along the whole body, instead of looping in one place?
+2. **Sailfish**: do members turn back before the bill rather than piling into it?
+3. **Speed**: members now run closer to their speed cap (about 0.8 of it). Does it still read as a liquid surface, not a rush?
+4. **Shape**: does the outline still read as the creature (lab shape loss within 5% of before)?
+Lab comparison page: https://claude.ai/artifact/JmBTNCg1CZEqy8A9CF4bNo. Harness B30/B30m match the lab exactly; the 11 colonies not listed in the PR are unchanged.
