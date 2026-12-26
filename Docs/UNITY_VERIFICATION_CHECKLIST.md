@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nothing to Hide, Nobody Knows What the Plates Are For and It Has Been There the Whole Time (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nothing to Hide**: fly in under the skirt, round the core and out of the top. Does the glass read as something you can see through?
+2. **Nobody Knows What the Plates Are For**: slalom through the plates from the neck to the tail. Is there room between them?
+3. **It Has Been There the Whole Time**: follow the tail from the tip round to the face. Is it a surprise when you get there?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Mostly Leg, It Has Two Hundred Eyes and No Head and It Did Say Not to Touch (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

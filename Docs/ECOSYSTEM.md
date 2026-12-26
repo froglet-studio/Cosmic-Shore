@@ -15366,6 +15366,14 @@ And three that leave in a hurry:
 
 They ask for a creature that is never where it was going to be, for one that sees all along its edge and has nobody in charge, and for one with a bang in it that pushes away whatever has hold of it.
 
+And three that are easy to miss, or very hard to:
+
+- **Nothing to Hide**: a glass octopus with its eyes, its nerves and its supper showing, and the supper is the core.
+- **Nobody Knows What the Plates Are For**: a stegosaur side on, with the core for the round middle of it and a row of tall plates to slalom through.
+- **It Has Been There the Whole Time**: a snow leopard lying along a ledge over the core, with its tail hung all the way round.
+
+They ask for a creature that can be seen through, for one that opens a row of plates when it is looked at, and for one that nobody sees until it moves.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
