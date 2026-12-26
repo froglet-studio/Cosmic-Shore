@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Rude to Stare, Room for One More Under Here and It Does Not Do Hedges (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Rude to Stare**: start in front of it. Do you see a face at once, with the core as its nose? Then fly along a cheek between the ridges.
+2. **Room for One More Under Here**: go in between the curtains of hair and round the core. Is there room, and does it feel like being indoors?
+3. **It Does Not Do Hedges**: fly along the saw between the teeth. Can you see the mouth and the gills from below?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nobody Had Ever Bothered It, Just a Twig, Thank You and Nobody Look at the Stoat (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

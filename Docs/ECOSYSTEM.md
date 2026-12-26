@@ -15246,6 +15246,14 @@ And three about not being worried, whether or not one should be:
 
 They ask for a creature with no fear in it, which walks up to a pilot to see what it is, for one that is taken for a plant until nobody is near, and for a hunter that is watched on purpose while it comes a little closer.
 
+And three about a face, a coat and a nose, each taken a good deal further than usual:
+
+- **It Is Rude to Stare**: a mandrill's face filling one side of the cell, with ridged cheeks, an orange beard, and the core for its nose.
+- **Room for One More Under Here**: a yak standing over the core, its hair hanging to the ground all round and parted at the front like curtains.
+- **It Does Not Do Hedges**: a sawfish going over the core, showing its smile, with a saw as long as a door and a shoal below it.
+
+They ask for a face whose colours come up brighter as a pilot comes nearer, for shelter that walks, with a space beneath it where the wind does not reach, and for one long blade that both feels for a heartbeat and does what happens next.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
