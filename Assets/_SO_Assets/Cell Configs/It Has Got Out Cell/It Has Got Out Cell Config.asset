@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Out
+  Description: It is an onion. It sits on a shelf, on top of the soil, not in it, and it is as big as a grapefruit, and it is green, and it does nothing whatever for six months. You dust it. And then one day there is a little green point at the top. And the next day it is a foot long. And the day after that it has got hold of the curtain. It has no leaves. It has just got curls, it is all curls, thin and green and going round and round, up the string, along the pole, round the clock. It does about a yard a week. It has got no plan at all. I have watched it, it goes past the window, and back past the window. And in the autumn it all goes brown and falls down behind the radiator, and there is the onion, on the shelf, looking as though it has been there the whole time. Fly in at the split, round the light, up out of the neck, and see if you can follow it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11b8c42211e496451aa85d2bb82c551f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec0bf3e8dcdb8087aa47889db0bb38af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3600c0e00cb4bf40de1a8e8d8277e5c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 68085200
+    RestlessExitVolume: 68082000
+    FrenzyEnterVolume: 68131600
+    FrenzyExitVolume: 68122000
