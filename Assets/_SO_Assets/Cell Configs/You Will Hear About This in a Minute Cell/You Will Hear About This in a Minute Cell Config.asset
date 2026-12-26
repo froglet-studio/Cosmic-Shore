@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Hear About This in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Hear About This in a Minute
+  Description: It is very quiet in front. Nobody there knows yet. Everything it has said on the way is behind it, in circles, each one still spreading out as if there were plenty of time, and where the circles touch each other they have all arrived at once. That edge goes along the ground at the same speed as the shopping. It will be here in a minute. Then you will hear all of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6effa73594771d38afaa36d1bb21eb6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 238d99e8c948f47f8fb30e5740677b19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 38309200
+    RestlessExitVolume: 38306000
+    FrenzyEnterVolume: 38356600
+    FrenzyExitVolume: 38347000
