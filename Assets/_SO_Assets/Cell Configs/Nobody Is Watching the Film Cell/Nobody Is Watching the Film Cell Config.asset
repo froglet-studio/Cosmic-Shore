@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Watching the Film Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Watching the Film
+  Description: Three screens as big as cliffs stand round this world with their backs to each other, and in front of every one the cars have parked in curved rows with their noses up. The flying saucer is on at one, a monster has got hold of a train at the next, and at the last the cowboy is riding off again. Come in along the beam from the projector, drop down between the rows, and stop at the kiosk for a bucket of popcorn bigger than your ship.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46c67e78e2d91f5f24b47786b7dff314, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b84ad75f7f239ed3d8a4ad6a2cc91868, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 20358200
+    RestlessExitVolume: 20355000
+    FrenzyEnterVolume: 20406600
+    FrenzyExitVolume: 20397000

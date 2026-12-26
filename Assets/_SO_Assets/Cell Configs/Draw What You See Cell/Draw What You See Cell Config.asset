@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Draw What You See Cell Config
+  m_EditorClassIdentifier:
+  CellName: Draw What You See
+  Description: Not what you think you should see. What you see. It is raining and it is double science, and thirty people are looking at a bit of onion. It is mostly bricks. There is a dot in each of them, and the dot is where the onion keeps how to be an onion. There is also something enormous and round with a thick black edge, and half the class has drawn that instead, very carefully, and labelled it. It is a bubble. Fly along inside a row of rooms from dot to dot, and out through the bubble, since it has gone to so much trouble.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc7ff58093d63b95b82584126cd53f9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ea93ab31b209ff0e3982ca739d07e1f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 52387200
+    RestlessExitVolume: 52384000
+    FrenzyEnterVolume: 52434600
+    FrenzyExitVolume: 52425000

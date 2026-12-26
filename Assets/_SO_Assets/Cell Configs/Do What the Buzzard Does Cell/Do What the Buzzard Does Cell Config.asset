@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do What the Buzzard Does Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do What the Buzzard Does
+  Description: Patchwork farms, seen by people who have jumped off a hill. The sun has warmed four fields, and over each one a slow wheel of hang gliders is going up under its own small cloud, with a buzzard at the top showing them how. Join a wheel at the bottom and climb round it from wing to wing. Somebody has come down on the target, and somebody else has come down in a tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a5e2a7f62c2b0de5546729d718c7b3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b211518d7a3eb4b6a9f74e4a063940c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 15083200
+    RestlessExitVolume: 15080000
+    FrenzyEnterVolume: 15131600
+    FrenzyExitVolume: 15122000

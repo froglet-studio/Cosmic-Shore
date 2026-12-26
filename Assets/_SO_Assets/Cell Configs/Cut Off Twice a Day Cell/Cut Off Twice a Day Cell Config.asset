@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Cut Off Twice a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: Cut Off Twice a Day
+  Description: Nine rocky islands stand on wet sand with the tide out, and a cobbled road winds from each to the next between tall marker poles. There is a castle on top of one, a chapel or a light or a single tree on others, and the sea is on its way back in along the channels. Follow the road from island to island, climb the terraces to whatever is on top, and look for the hut on stilts for anybody who left it too late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20048777a41bbbaebd237ba89e687e02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e67a3582a0ed6d5e0a71c886dc2a650c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 19381200
+    RestlessExitVolume: 19378000
+    FrenzyEnterVolume: 19432600
+    FrenzyExitVolume: 19423000

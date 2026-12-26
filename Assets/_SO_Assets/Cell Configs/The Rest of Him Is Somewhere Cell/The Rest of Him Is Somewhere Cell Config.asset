@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rest of Him Is Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rest of Him Is Somewhere
+  Description: Sand, all the way round, and standing in it two enormous legs with nobody on top of them. The head is over there, half under a dune, still looking displeased. A hand is farther on, holding what is left of a stick. There was a city here, and there is an avenue of columns with nothing at the end of it. The sand has been moving in for a very long time. Somebody has set up a table and is selling postcards.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d661e4dc34aed5ffcde553acaa2a653b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f8a35f82196a6052cd3128299137dd0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 21860200
+    RestlessExitVolume: 21857000
+    FrenzyEnterVolume: 21907600
+    FrenzyExitVolume: 21898000
