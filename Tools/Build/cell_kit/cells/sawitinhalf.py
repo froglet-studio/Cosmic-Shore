@@ -236,7 +236,7 @@ SHOTS = {
     "street": look(ground(4)[0] + ground(4)[1] * 78 - ground(4)[2] * 250, ground(4)[0] + ground(4)[1] * 60, 104, ground(4)[1]),
     "boats": look(ground(1)[0] + ground(1)[1] * 110 + ground(1)[3] * 380, ground(1)[0], 100, ground(1)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Clockwork", "cytoplasm": ("Splinter", "layers"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Splinter", "layers"), "sky": "Shallows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

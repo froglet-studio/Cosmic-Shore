@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Got Its Feet Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Got Its Feet Wet
+  Description: A pond skater is standing on the water with the core under it. It is listening with its feet, and it knows you are here. Fly under the arches of its legs, down one of them to the dent it makes, and low across the water between the willow leaves. Then go under, where every foot throws a dark spot with a bright ring round it on the floor of the pond.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c58a1e41e1816c41605ca69952173c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c442192b9f13c3e630c0029220d29429, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 78846200
+    RestlessExitVolume: 78843000
+    FrenzyEnterVolume: 78896600
+    FrenzyExitVolume: 78887000

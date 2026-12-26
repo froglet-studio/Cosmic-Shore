@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Plates Being Pushed Together by Nothing Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Plates Being Pushed Together by Nothing
+  Description: Take everything out of a box, the air and the light and the warmth, and what is left still shivers. There are waves in it of every length there is. Now hang up two plates, very close and very flat. Outside them any wave will fit. Between them only the ones that go in exactly, so there are fewer in there than out here, and the many lean on the few and the plates are pushed together. Nobody is pushing. Hendrik Casimir worked it out in 1948 and it was fifty years before anyone could hang two plates well enough to feel it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 795e830fbb78e38909d4b4d26a86d276, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11210b17389e5b51cdf23313217de111, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 26079200
+    RestlessExitVolume: 26076000
+    FrenzyEnterVolume: 26126600
+    FrenzyExitVolume: 26117000

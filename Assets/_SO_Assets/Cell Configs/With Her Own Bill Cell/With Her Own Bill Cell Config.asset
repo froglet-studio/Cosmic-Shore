@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: With Her Own Bill Cell Config
+  m_EditorClassIdentifier:
+  CellName: With Her Own Bill
+  Description: A tailorbird sews. She takes two leaves that are still growing, makes a row of holes down each edge with her bill, and pulls them together with spider silk. The core is where the eggs go. Fly down in between the leaves and round it, out through a gap in the stitches, and up along the thread to the bird, who has not finished.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 036cb934cb674ccdf1c5a62b4fe89f21, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d3ea21f4f943191b4daab809dd371f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 14720200
+    RestlessExitVolume: 14717000
+    FrenzyEnterVolume: 14769600
+    FrenzyExitVolume: 14760000
