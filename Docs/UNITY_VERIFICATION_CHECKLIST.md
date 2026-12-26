@@ -4910,6 +4910,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 WhaleBones, NestBough, DewWeb, WildComb, SeaArch, MermaidsPurse (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhaleBones**: fly the length of it under the back. Do the ribs leave room, and can you slip out between two of them?
+2. **DewWeb**: the threads are 2.2 to 2.6 units. Do they shimmer or vanish at a distance? The crystal hangs in the open hub.
+3. **WildComb**: fly between two combs. Is the gap wide enough for a vessel, and do the cells read as six-sided up close?
+4. **SeaArch**: fly through. Does the hanging kelp hide the crystal?
+5. **NestBough**: the crystal sits above three eggs. Can they be told apart from it?
+6. **MermaidsPurse**: is the split in the case wide enough to reach the crystal?
+
 ## 🔴 Geode, MossShell, StagSkull (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -5588,6 +5588,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 28a965f72af61548cb74ef2aad7ae88f, type: 2}
     - {fileID: 11400000, guid: 628284edb2abefc694d026f1afe4c8ea, type: 2}
     - {fileID: 11400000, guid: 1d69081b850e0b54d8f3f19ace7fe90a, type: 2}
+  - Name: WhaleBones
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3784fd729e2296998d12d5d2d61d5693, type: 2}
+    - {fileID: 11400000, guid: 79bfe21e5901b79b59a214a4b08d70ef, type: 2}
+    - {fileID: 11400000, guid: 00319c81ffa458fe46cd19d03b5d9619, type: 2}
+    - {fileID: 11400000, guid: 6f6a705be22459cf6a6dcff49b2e0e66, type: 2}
+  - Name: NestBough
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4e60d61eca00bc570e250501ee133e61, type: 2}
+    - {fileID: 11400000, guid: 5343bdc8c2a59ca4860b6b796a1fe065, type: 2}
+    - {fileID: 11400000, guid: 4cd9f65565c8581292b088f50ee5cec0, type: 2}
+    - {fileID: 11400000, guid: 4a9e3b75b6ee016f5a5feedf9c7be1d2, type: 2}
+  - Name: DewWeb
+    ElementConfigs:
+    - {fileID: 11400000, guid: bf2111d729d7c9cd80bb97066645a980, type: 2}
+    - {fileID: 11400000, guid: 25a3466e44392599d181511ca95c1827, type: 2}
+    - {fileID: 11400000, guid: 757ec938fe7e53477773b1901e60d14b, type: 2}
+    - {fileID: 11400000, guid: ba212548d3fdfebb361f8858ddbf02c3, type: 2}
+  - Name: WildComb
+    ElementConfigs:
+    - {fileID: 11400000, guid: 08ba5be4ddca77df448399d213fc1fb6, type: 2}
+    - {fileID: 11400000, guid: 00e70e121c2433fbec31d1721cad3850, type: 2}
+    - {fileID: 11400000, guid: 52f4ed9182d4a58f413be06578a0cb0e, type: 2}
+    - {fileID: 11400000, guid: faaf7bc1c27bccb7353f697aab73a8a5, type: 2}
+  - Name: SeaArch
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7421c44addfc4b76048456e518dc4756, type: 2}
+    - {fileID: 11400000, guid: c01ca2bf07f954977e0c0e18a340345a, type: 2}
+    - {fileID: 11400000, guid: 9a24365e0c9deb247973af19cf9c58b7, type: 2}
+    - {fileID: 11400000, guid: 0f435a7d2f58e05c63954ff24a6f9912, type: 2}
+  - Name: MermaidsPurse
+    ElementConfigs:
+    - {fileID: 11400000, guid: fefb513eb185e72b527794ee16718f2a, type: 2}
+    - {fileID: 11400000, guid: 238031c1c74c52395b2da01bd8c186ad, type: 2}
+    - {fileID: 11400000, guid: 05637601c71d6f2f3dc516fc7589c341, type: 2}
+    - {fileID: 11400000, guid: 18ab7290c4005dbc79f37e235433454e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7483,6 +7519,18 @@ MonoBehaviour:
     Description: "The snail moved out. The garden did not. Each element is its own plant."
   - Species: StagSkull
     Description: "It is spring in there. Each element is its own plant."
+  - Species: WhaleBones
+    Description: "It fed the sea for sixty years, and then for sixty more. Each element is its own plant."
+  - Species: NestBough
+    Description: "Three of them, and nobody home. Go quietly. Each element is its own plant."
+  - Species: DewWeb
+    Description: "Whoever made it is out. The door is in the middle. Each element is its own plant."
+  - Species: WildComb
+    Description: "Nobody measured. It came out even. Each element is its own plant."
+  - Species: SeaArch
+    Description: "The sea has been knocking for a long time, and someone let it in. Each element is its own plant."
+  - Species: MermaidsPurse
+    Description: "Four strings, one door, already spent. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
