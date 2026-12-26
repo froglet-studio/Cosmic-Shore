@@ -2225,6 +2225,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 81. **Seventeen bodies given thickness** (the creatures of points 74 to 77 and Arthropleura's vaulted back): turn each one edge-on. Is there a body to see, and do the hoops stay on it as it bends? AngelShark, EagleRay and Bipalium bend the most.
 82. **Sixty-one older bodies given thickness**: sow a few in the Fauna Possession Lab and turn each edge-on (Manatee, Orca, Whaleshark, Ostrich, Siphon, Matamata, Lion). Is there a body to see, and does it stay on as the creature bends and attacks? In a swarm (Mote, Midge), is the frame time what it was? OrchidMantis now strikes with its arms, not its ribs.
 83. **Puffer, Dunkleosteus, Oarfish, Chlamyphorus**: does the Puffer read as a ball from every side, spines included? Do the Dunkleosteus's blades stay clear of each other in an attack? Does the 170-unit Oarfish turn without folding, and do the Chlamyphorus's hands stay joined to it while it digs?
+84. **Cetorhinus, Mudskipper, Sagittarius**: seen from ahead, does the Cetorhinus's mouth read as an open hoop joined to its body? Do the Mudskipper's hands stay joined to its elbows while it rows? Do the Sagittarius's legs trail without crossing the tail?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
