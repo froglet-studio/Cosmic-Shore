@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up** (2026-12-25), three cells:
+
+- **Nobody Has Told the Rock That It Is Not Water**: A valley of striped rock that goes up and down like the sea and curls over at the top like a wave.
+- **Every One of Them Has Got Its Hat On**: Tall stone chimneys, each with a black stone hat on, with people's houses dug into them. Six of them are hollow, with a door, a stair and holes for the pigeons.
+- **There Is Nothing Holding Them Up**: Boats on water so clear that they seem to hang in the air, with their shadows on the sand a long way down, anchor chains, and fish at every height.
+
 **It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident** (2026-12-25), three cells:
 
 - **It Took a Thousand Years to Get to the Beach**: A black beach with clear lumps of ice lying on it, one like a swan, one like a chair and one with a hole. Behind it are a road bridge, a lagoon and the glacier that they fell off.

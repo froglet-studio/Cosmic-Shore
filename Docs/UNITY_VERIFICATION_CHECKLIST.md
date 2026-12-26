@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Has Told the Rock That It Is Not Water, Every One of Them Has Got Its Hat On, There Is Nothing Holding Them Up". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Told the Rock That It Is Not Water**: Go down with the stripes, along the bottom, and up the far wall into the curl.
+2. **Every One of Them Has Got Its Hat On**: Slalom between the stalks, go in at a front door, up the stairs, and out where the pigeons live.
+3. **There Is Nothing Holding Them Up**: Swim down past the chain into the shadow of a boat, and look up at the bottom of it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Took a Thousand Years to Get to the Beach, He Hit the Tree, Three Hundred and Fifty Ships Have Found It by Accident". Never run in Unity. Toy Box, Cell Selector.
