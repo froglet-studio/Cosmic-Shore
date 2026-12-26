@@ -2255,6 +2255,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 111. **Helicoprion, Longisquama**: ride each in all four elements. Do the teeth of the Helicoprion's whorl show at the distance you meet it, and does its jaw stay clear of the snout? Do the Longisquama's blades tilt one after another without passing through each other?
 112. **Amargasaurus, Tapejara**: ride each in all four elements. Do the Amargasaurus's neck spines rattle one after another, and does its neck read as a neck through them? Does the Tapejara's sail read as a crest on the head and not as a second pair of wings, and does it stay clear of the wings on the down beat?
 113. **Dynastes, Chauliodus**: ride each in all four elements. Do the Hercules beetle's horns nod without the teeth crossing, and do its six legs go three and three? Do the viperfish's fangs show against its open mouth, and does the light on its long ray stay ahead of its head in a turn?
+114. **Physalia, Clio**: ride each in all four elements. Do the man o' war's coiled threads shorten and let go one after another, are they seen in time by a pilot behind it, and does the float look blown up from every side? Do the sea butterfly's wings clear its shell at the bottom of the stroke?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

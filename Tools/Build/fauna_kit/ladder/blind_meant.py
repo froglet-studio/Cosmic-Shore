@@ -187,6 +187,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "tapejara": ("a Tapejara", ["tapejara", "tupandactylus", "tapejarid", "thalassodromeus", "tupuxuara"], ["pterosaur", "pteranodon", "pterodactyl", "nyctosaurus", "quetzalcoatlus"]),
  "dynastes": ("a Hercules beetle", ["hercules beetle", "rhinoceros beetle", "rhino beetle", "dynastes", "elephant beetle", "atlas beetle"], ["stag beetle", "beetle", "scarab"]),
  "chauliodus": ("a viperfish", ["viperfish", "chauliodus"], ["anglerfish", "dragonfish", "fangtooth", "deep-sea fish"]),
+ "physalia": ("a Portuguese man o' war", ["man o' war", "man o'war", "man-of-war", "man of war", "physalia", "bluebottle"], ["jellyfish", "siphonophore", "by-the-wind sailor", "velella"]),
+ "clio": ("a sea butterfly", ["sea butterfly", "pteropod", "clio", "cavolinia", "creseis"], ["sea angel", "squid", "snail", "moth", "manta"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

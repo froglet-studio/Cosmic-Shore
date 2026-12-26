@@ -2463,6 +2463,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 138b8ceab66ab7bf28577214dd1cd6f6, type: 2}
     - {fileID: 11400000, guid: 8f49d27c83a315716f2eb28e7bbd9681, type: 2}
     - {fileID: 11400000, guid: 8ec79846158447607c9f7d9e9c301d2b, type: 2}
+  - Name: Physalia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4e8d1f2d2368a71d9a8b117e49ad5935, type: 2}
+    - {fileID: 11400000, guid: 77b9cb66f03404708e0a87d75449f302, type: 2}
+    - {fileID: 11400000, guid: 888fdb333ed7ee586480eac80dc851ef, type: 2}
+    - {fileID: 11400000, guid: da3cce74d8ca2afe097b0eea19671baa, type: 2}
+  - Name: Clio
+    ElementConfigs:
+    - {fileID: 11400000, guid: a9dd12a3dc2ec96f9ce9baffa09742f1, type: 2}
+    - {fileID: 11400000, guid: 2323327105cfac576867286d23166201, type: 2}
+    - {fileID: 11400000, guid: 88efa1235dd66b136fc37c10f41e1be4, type: 2}
+    - {fileID: 11400000, guid: 5cb059eaa3aecd60973dfc0fe8b0e828, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4373,6 +4385,10 @@ MonoBehaviour:
     Description: "A Hercules beetle: two great horns, one above and one below, that he closes by nodding. All of this is about a rotten log."
   - Species: Chauliodus
     Description: "A viperfish: a mouth it cannot shut, a light on a long bent ray, and two rows of small lamps. It hangs in the dark, being interesting."
+  - Species: Physalia
+    Description: "A Portuguese man o' war: a balloon with a frill along the top, and thirty metres of regret underneath. It goes where the wind goes."
+  - Species: Clio
+    Description: "A sea butterfly: a snail that unrolled its shell into a clear cone and flies on what used to be its foot."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
