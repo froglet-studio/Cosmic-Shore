@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves** (2026-12-25), three cells:
+
+- **Every Family Has Four**: A bowl of small salt ponds in twelve steps with the core at the bottom of it. Each pond is one colour, and five ditches bring the water down from the rim.
+- **One of Them Is Holding All the Rest**: A river round the core with a wall of logs stopped in it. The logs are piled one on another as high as they would go, and one orange log at the bottom of the front is holding them.
+- **It Is Not the Water That Moves**: One skin of sea in two great heaps, one of them under a small moon and one on the far side, with the core and its harbour inside. Boats ride on the heaps and lie on their sides in the harbour.
+
 **It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It** (2026-12-25), three cells:
 
 - **It Has to Come Out Even**: Six wavy rings round the core, one outside another. The smallest has two waves in it and the biggest has seven, and each one meets its own tail exactly. Two people on the core are trying for two and a half with a rope.

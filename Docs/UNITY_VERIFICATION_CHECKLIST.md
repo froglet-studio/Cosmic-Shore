@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Family Has Four**: Come in over the rim and go round and down the steps to where the people are raking up the salt. The bottom of the bowl is open.
+2. **One of Them Is Holding All the Rest**: Go along the river over the tops of the logs to the front, turn round, and look for the orange log and the man with the pole.
+3. **It Is Not the Water That Moves**: Go in through one of the three long gaps in the sea, look at the harbour, and come out at the top of the heap that is under the moon.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It". Never run in Unity. Toy Box, Cell Selector.
