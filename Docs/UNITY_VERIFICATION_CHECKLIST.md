@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Does Not Keep the Rain Off, People Keep Saying Hummingbird and It Can Wash Its Own Ears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Does Not Keep the Rain Off**: fly under the umbrella, down the tie, round the core and up the back. Can you see it is a bird from the way in?
+2. **People Keep Saying Hummingbird**: follow the tongue from the moth's face to the core, go out between two petals and come back through the wings. Do the wings read as beating?
+3. **It Can Wash Its Own Ears**: go in between the striped legs, round the core and up over the shoulder to the ear. Is there room between the legs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Not Hit Anything Yet, There Is a Smell of Cow and It Has One More Than You Do (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

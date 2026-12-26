@@ -15534,6 +15534,14 @@ And three that ought not to be able to do what they do:
 
 They ask for a snake that flies without anything to do it with, for a bird whose children have hands, and for a creature with an eye that only knows whether it is day.
 
+And three that are easily taken for something else:
+
+- **It Does Not Keep the Rain Off**: an umbrellabird with its umbrella up and its long feathered tie hanging down, and the core between the tie and its chest.
+- **People Keep Saying Hummingbird**: a hawk moth hanging in the air at a flower, its wing drawn three times over, with its tongue on the core.
+- **It Can Wash Its Own Ears**: an okapi standing over the core on striped legs, its head turned right round and its tongue on the way to its ear.
+
+They ask for a bird that wears things that are not for the weather, for a moth that stands still in the air to drink, and for a creature that looks put together from two others.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
