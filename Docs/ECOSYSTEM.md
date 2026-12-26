@@ -14204,11 +14204,9 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **The Wind Did All of This by Itself**: A plain that the wind has carved away until only long rocks are left, blunt in front and narrow behind, like a fleet of ships turned over. Bands of hard and soft stone run through all of them at the same heights.
 - **Somebody Has Coloured Them In**: Hills made of layers, every layer a different colour, cut into ridges and gullies by rain, so that the stripes run round every slope. Giant crayons are lying about on the tops.
 
-**You Should See the Feet, Lift It Straight Up, and Do Not Wobble, It Also Tells the Time** (2026-12-25), three cells:
+**You Should See the Feet** (2026-12-25), one cell:
 
 - **You Should See the Feet**: A still pond right round the core and one duck crossing it, with the waves that everything makes as it swims: feathers leaning out on both sides, and ridges straight across in between.
-- **Lift It Straight Up, and Do Not Wobble**: A great sheet of marbled paper coming up off its bath and right round the room, wet side in, with the colours combed into long points. Two people have a corner each.
-- **It Also Tells the Time**: A star-finder made of brass: the ground is a ball in the middle, and the sky is a net of rings and curls round it with a flame for every star. The big leaning ring is the road that the sun goes along.
 
 **There Is a Whole Pigeon in There Somewhere, One of Them Is Going the Wrong Way, Two Eggs, and Try Not to Shout** (2026-12-25), three cells:
 
@@ -14216,10 +14214,9 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **One of Them Is Going the Wrong Way**: A tank just about to boil, with a line of bubbles behind everything that went through it. A magnet bends the small ones into spirals that close on themselves.
 - **Two Eggs, and Try Not to Shout**: A horseshoe of waterfall round the core with one rope across it. In the middle of the rope a man in a tall hat sits at a stove, making an omelette.
 
-**All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It** (2026-12-25), three cells:
+**All In Together, Never Mind the Weather, He Did Not Know the Cat Was on It** (2026-12-25), two cells:
 
 - **All In Together, Never Mind the Weather**: The core is skipping, with its plaits in the air, between two long ropes that turn opposite ways. Each rope is drawn everywhere it has just been, so the two together make a cage.
-- **Whatever You Do, Do Not Take It Out**: A round country lower than the sea, with fields of tulips, a church and a high bank all round it. Ships sail past above the roofs, and one boy has his finger in a hole in the bank.
 - **He Did Not Know the Cat Was on It**: The trick with the tablecloth, half way through. Everything on the core is still standing, and the cloth has gone right round the room in one long checked wave.
 
 **It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It** (2026-12-25), three cells:
@@ -14296,10 +14293,9 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **Forward, Forward, Too Late**: A white-water river winds down four times round the core with its banks turned in, so you can see the whole way from the middle. There are three rafts. One is doing well, one has gone in backwards, and one is empty with its crew swimming after it.
 - **Somebody Only Had to Brush It Off**: Seven great roses made of stone blades have been dug out of the sand, each in its own pit. Every petal has pale rings, one for each time it rained. An old lady with a brush has nearly finished a petal.
 
-**Somebody Has Stopped in the Middle, The Wind Made Some Boats, They Will Be Gone by the Morning** (2026-12-25), three cells:
+**Somebody Has Stopped in the Middle, They Will Be Gone by the Morning** (2026-12-25), two cells:
 
 - **Somebody Has Stopped in the Middle**: Six towers stand round the core with long wires between them, and people come down the wires very fast, one of them the wrong way up. On the longest wire somebody has stopped right in the middle, and the next one has already been let go.
-- **The Wind Made Some Boats**: An old lake bed has been cut by one wind into eight long striped hulls, all with their heads into it. Sand streams back along their sides. Somebody has put a mast and a small orange sail on one.
 - **They Will Be Gone by the Morning**: On new sea ice the frost has grown into great curling feathery flowers. A crack runs right round the ice with dark water in it and steam coming off, and a skater has stopped just before it.
 
 **Quick, Wish for Something, Glop, That Was Not a Whole Minute** (2026-12-25), three cells:
