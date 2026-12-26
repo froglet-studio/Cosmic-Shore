@@ -637,6 +637,11 @@ Lessons from the pictures so far:
 - **Do not mirror a list of places by flipping one flag.** Turning every hat over without moving it broke the floor and left holes. Mirror the places too, or look for another answer.
 - **Say the idea with people.** A crowd leaning at a gap, a row of chairs with one empty, two bodies holding out a hand: a switch, a solar cell and antimatter read at once, where a true diagram of each did not.
 - **Put `EYES`, the places the pictures are taken from, in the cell and keep 200 to 380 clear round each.** One satellite in front of the camera spoils the first look at a cell.
+- **A crowd in all directions reads as gravel; put it in a frame.** What glass is like inside was first 22,000 prisms of loose balls all round the core, and nothing could be made out. The same crowd one layer deep inside a magnifying glass, with a neat piece of rock in a second glass beside it, says it at once with a tenth of the prisms (`neverquitesolid`).
+- **A picture that must be read goes below the core, tipped at the pilot.** A picture lying flat in a tray could not be made out. With its normal at about 0.6 up and 0.8 forward and its top edge just under the core, it looks at you.
+- **A line that wanders needs few turns and a wide road.** Seventy thin steps of a random walk were a haze. Fewer than forty steps, 66 wide, with a ball at each corner, can be followed with a finger (`drunkardswalk`).
+- **Give the crowd something that people have.** Coffee with a newspaper, a lion with his eyes shut: small plain things on a round body make a true diagram into somebody.
+- **Hang a big thing from something.** The pan, its three chains and the funnel make one outline round the core (`onemoregrain`); the heap on its own was a cone in the dark.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.

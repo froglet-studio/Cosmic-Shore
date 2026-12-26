@@ -6346,6 +6346,54 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: Two Hundred Million of Us and One Door and 42 more small worlds
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **Two Hundred Million of Us and One Door**: Fly round to the side where the wall has gone gold. Can you find the one who got in?
+2. **He Has Heard It Before and He Is Not Impressed**: Follow the whip from the glove to the bang. What does the lion think of it?
+3. **It Keeps It Hot and It Keeps It Cold and How Does It Know**: Come in at the cut side and go down to the tea. How many bottles did you pass?
+4. **It Was Not That One's Fault**: Come down past the funnel and land on the slide. Is it one grain's fault?
+5. **It Was in a Hurry and It Never Sat Down**: Look through the big magnifying glass, then the small one. Which of them is in rows?
+6. **It Would Sooner Be in a Mess**: Fly along the band from the straight part into the tangle. Can you still follow one string?
+7. **It Says Two Minutes and Then Leave It to Stand**: Fly in at the door and find the cold bit of the pie.
+8. **There Is Nothing in It and I Feel Much Better**: Fly into the gap between the two halves. Is there anything in it but sugar?
+9. **There Is No Wind in There and It Is Going Round**: Follow the sunlight to a sail. Which side of it is black?
+10. **All We Have Is Where It Went**: Follow two curls back to where they begin. Did they start in the same place?
+11. **It Will Go Until the Tea Is Cold**: Fly through the wheel, then down the rod to the drum. What is making it go?
+12. **It Was Only a Bit of Grass and There Is No Need to Shout**: Find the bit of grass that started it, then the place where he has come open.
+13. **He Only Has to Open It for the Fast Ones**: Fly to the little man at the door. Which side is hot?
+14. **The Coffee Is Sitting in Somebody Else's Chair**: Fly round the seats. Who has a chair, and who has to stand?
+15. **It Is Going Nowhere and It Never Stops**: Follow the gold road from one end to the other. Was it going anywhere?
+16. **It Was in the Air All the Time and Nobody Could See It**: Get down among the drops. What is in the big ones, and which way up?
+17. **It Has No Mouth and It Has Never Seen the Sun**: Go down the chimney's side to the long tubes. Can you find a mouth on any of them?
+18. **One Heart, Please, and Can It Be Ready by Friday**: Follow the nozzle round. Which part of the heart has it not reached yet?
+19. **It Is Only a Smudge in the Shape of an X**: Stand back until the spots make an X.
+20. **It Knows You Have Turned It Over and It Will Turn Over Too**: Fly between the comb's teeth. Is the weight in the middle, or has it moved?
+21. **The Frog Was Dead and It Kicked Him**: Follow a wire from each end of the pile to where they nearly meet. Then find the frog.
+22. **Lie Still, It Is Only a Big Magnet With a Drum in It**: Come in at the feet and go up to the head. Then find the pictures so far.
+23. **Half of Them Will Have Gone and Nobody Can Say Which**: Can you tell which ones have gone, and which will be next?
+24. **North Is Going to Be Down There for a While**: Find the compass. What is its needle doing?
+25. **You Can Hear Them and You Cannot See Them, and Here Is Why**: Stand where you can't see them, then follow the rings back to who is talking.
+26. **One of Them Went Out and Came Back Younger Than the Other**: Find both of them. Which one has the stick?
+27. **It Can Be Everywhere at Once Until You Ask**: Come down floor by floor to the bottom. Does it get colder?
+28. **There Was Summer in It and They Have Only Now Let It Out**: Fly along the leaf in the coal and into the fire.
+29. **It Counted the Cold Days, and That Was Enough of Them**: Count the spools that are wound up. Is it time to flower?
+30. **They Carry Four Each and They Do Not Like to Let Go**: Find the four places that hold the air. Is anybody just letting go?
+31. **Today Was a Very Little Longer Than Yesterday**: Find the dial. Does the last second on it stick out?
+32. **Nobody Has Asked for Their Prize Back**: Look for a pattern that comes round five times. Does it ever repeat?
+33. **Do Not Cut That Bit Off, They Live There**: Land on the rind. Who lives there?
+34. **There Was a Paddle and They Let Go of the Bits in Between**: Fly between two fingers. Can you find a bit that has not gone yet?
+35. **It Is Only Onions**: Follow a tear from under the lid to the corner.
+36. **It Would Rather Be Earth Again**: Go from the middle of the spot out to the ring. Where is the rust?
+37. **Nobody Heard It Except the Hill**: Get under the slab. What was holding it up?
+38. **Two Degrees Either Way and We Should Have to Stop**: Find what it does when it is too hot, and what it does when it is too cold.
+39. **It Is a Message From a Tadpole**: Follow the message down to where it jerks.
+40. **The Small One Pushes Harder**: Fly up to the wall between the two. Which way does it bulge?
+41. **Somebody Comes In at Night and Hoses It Down**: Go along the pipe with the water. What is it carrying away?
+42. **It Is the Only One That Gets Bigger**: Find the place where the pipe gave way.
+43. **By Tomorrow Night There Would Be More of Them Than Us**: Go to the gold ring in the middle. How much longer before there are two?
+
 ## 🔴 Cell kit: It Is All Still Dust and Somebody Has Started Sweeping and 32 more small worlds
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
