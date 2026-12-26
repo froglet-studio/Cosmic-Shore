@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Minutes Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Minutes Left
+  Description: They have been going round each other for a hundred million years, and there are about four minutes left. Each of them is as heavy as the sun and could be walked across in an afternoon, if there was anybody who could stand up on it. Every time round they are a little nearer and a little faster. They are stirring space itself, and you can see it go out from them, round and round, up and down, all the way to somebody's very long tape measure. That place in the middle is where they are going to be. It is where all the rings came from. Have you got one on? This is how it was made.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e9581900ed63b833657d5311095500e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74dbad47cdc5eca8f7bc08d441897cd0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 22525200
+    RestlessExitVolume: 22522000
+    FrenzyEnterVolume: 22572600
+    FrenzyExitVolume: 22563000

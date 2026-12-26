@@ -29,7 +29,7 @@ an hour old. The later one is dropped, unless the two can be made plainly differ
 **Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. A search by
 word misses a double whose text never names its subject. `near` compares what each cell says of itself, rare words counting for more: at 0.28 or over it is very likely the same
 subject, from 0.20 read that cell and look at its picture, and under that the subject is nearly always free. It found ten doubles that word searches had passed in one thread, and a brass orrery here that was drawn, flown and thrown away
-(Give or Take a Moon already is one). Its score is about words, not looks: a planet covered in small
+(Give or Take a Moon already is one). Run it once more on the finished file, before `write`: a strange attractor passed on its opening line and was found on its full text, where the words weather and butterfly were (They Set Off Together, 0.33). It also says `TAKEN` when the key or the name is gone already, and names any cell called after a rare word of yours, however low the score. Its score is about words, not looks: a planet covered in small
 paper windmills (0.22) and one great windmill with the core for its pin are two places, and both stay.
 
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
@@ -480,7 +480,7 @@ Lessons from the pictures so far:
 - **A tree reads as a tree when each fork sends one bough in and one out.** Forks spread evenly at one distance from the core made a birdcage and crushed half the twigs;
   letting one child keep to the core and the other stray into the room gave depth, and nothing was lost (A Fair Trade).
 - **One great shape with an outline of its own, on a dark sky behind a thin wall, needs very few prisms.** Someone Stirred the Sea has under 5,000 and reads from every side.
-  A busy wall (Ripples) nearly lost it; Veins with the Abyss sky gave it back.
+  A busy wall (Ripples) nearly lost it; an open wall with a dark sky gave it back.
 - **Fur reads when it bends in waves.** Every oar leans by one sine of where it stands, so the coat shows bands from far off (Ten Thousand Oars). Oars all at one angle look like spines.
 - **A rope shows its strands only while it is loose.** Ten threads wound tight are a log. Begin wide and let them close along the way (Pulled, Not Pushed), and never run it across the view of the core.
 - **A curved skin is laid in rows, never on scattered points.** Plates on scattered points leave ragged holes and read as a
@@ -593,6 +593,23 @@ Lessons from the pictures so far:
 - **A spinning thing is drawn by what it throws.** The arms look the same still or turning. Draw each drop or spark where a straight throw has taken it by now, from where the arm was when it left (`goodshoes`, `givitapoke`), and the curl comes out right by itself.
 - **Try the three teams the other way round before you redraw.** The placenta (`lunchisserved`) was a purple smudge; the same prisms with the tree in gold are a coral.
 - **Leave the way through open.** The drum kit (`nextdoorbangs`) has both skins off its big drum, so the first thing in view is a round gate with the core in it. A made thing with a hole in the middle needs nothing else to say where to fly.
+- **Two numbers from the golden ratio are one number.** An angle of `i * W.GOLDEN` with a height or distance of `(i * 0.618) % 1` puts everything on one spiral arm; `W.fibonacci` takes its angle the same way. Use `(i * 0.7549) % 1` for the second one. The forests found it as small parts that clip each other. In seven older cells, mended as a trial, the pictures did not change, so it is a rule for new cells and no reason to rewrite old ones.
+- **A face needs skin round it, eyes in it, and hair.** The diving mask (`upmynose`) was an oval ring with nobody in it until it had two eyes behind the glass, purple skin all round the window and hair of another team. The core alone is never a face.
+- **Bring crossing parts in close to the core.** Whatever stands nearer than the core swings outward in the picture. The pretzel's two ends (`armsfolded`) hid its sides and read as a triangle; drawn in to 200 from the middle line they were a pretzel at once.
+- **Tell the story's other half with one more object.** The sextant (`noonexactly`) had half its budget left, so it got the ship's clock from its own text. A spare 5,000 goes to the thing the words mention and the picture does not.
+- **Write the whole story first, then search, then draw.** One line about the face of the sun found nothing; its finished text found Solar Flare (0.23), the same arches on the same star, after it was drawn. The full text of a cloud chamber found two cells about it before a prism was laid.
+- **A lattice round the core does not read.** The inside of ice was drawn three times, with 250 small balls, 70 big ones and bold bars: the core breaks the pattern in the middle and what is near swells over what is far. Take one ring, one sheet or one knot out of the pattern instead.
+- **A thing that floats needs daylight under it in the first picture.** The pucks on their track (`goesroundallnight`) looked parked until the opening camera went low, the gap went from 118 to 196 and the fog over it was cut by half.
+- **Open something and look in.** The gene cutter (`onewordwrong`) from above was a purple lump; from in front, between its two shells, it was the best picture of its batch. Put the opening camera where the mouth is.
+- **Cut a slice through a big thing.** One plate of the world going under another (`quietsofar`) is clear at once as a slice with the core in the bend; the same story as a whole ocean floor needs six pictures. Give the slice one small thing to love, big enough to see: the house went from 50 to 95 wide before anybody could find it.
+- **Let the core be the one it is happening to.** The gate in a nerve (`coatoff`) did not read with the core below and a small ball in the hands. With the core in the hands it did.
+- **Draw all four pictures, then give the first place to the strongest.** The view that was planned as the opening was the weaker one in four cells out of eight.
+- **A box, a shell or a wall that shares one material takes one team to a side.** The folded box (`foldedabox`) was one teal mass with all the weight in one team; teal walls, gold ends and a purple lid show the folding and balance by themselves.
+- **Look at a batch side by side before you ship it.** Forty-two of forty-three small worlds had the same wall and the same sky, one at a time each looked fine, and together they were one cell with forty-three toys in it. Put the opening pictures in one grid (four across) and ask what the wall and the sky say about THIS subject: girders for a football of atoms, tracks on a board for a machine, bunting for a roller coaster, a far galaxy for a telescope, a warm sky for a hot pan.
+- **Quiet is a kind, not one answer.** A thin wall with gaps (Constellation, Beads, Webs, Stitches, Girders, Circuit) and a dark sky (Smoke, Beacon, Edge, Lanterns, Horizon) do what Veins and Abyss do. Hush has large bright swells: good behind a dark bold form, too strong behind a pale one.
+- **A living plant can be the story.** The gutter (`fourthfloor`) is a rim, a water top and three dead leaves; the drifting plants that need no ground do the rest, and every visit has them somewhere else. Leave them room: 46 water sites, the made things kept to the edges.
+- **Show a thing that cannot be seen by what it does to a crowd.** Sound, wind, a magnet and a wave are all drawn as many small pieces in rows, with the one place where the rows are not even as the subject: `itheardlater`, `standaside`, `badlittlemagnets`, `leftmirrorleft`. Work out the real sum (how water goes round a ball, how two waves add): the even parts then look right without being placed by hand.
+- **A roll or a spiral drawn as a full-height wall is a drum.** Cut it into ribbons with gaps as tall as the ribbons, and put a camera above it.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
@@ -620,7 +637,7 @@ Lessons from the pictures so far:
   Fewer, larger scrolls won: nine were too tight to enter, six are not.
 - **Pale plates sprinkled over a team read as damage.** Put them in one line, or at one edge, or leave them out.
 - **Where a creature holds or bites part of itself, give the two parts that meet different teams** (lineup thread, Hold That Thought): in one colour the join cannot be seen.
-- **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with sky Abyss and a wall of Veins or Foam.
+- **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with a quiet wall and sky (not always the same two: see `cell_parts.py list`).
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.

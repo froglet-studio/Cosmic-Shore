@@ -14186,6 +14186,191 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On** (2026-12-25), three cells:
+
+- **Nobody Has Told Them It Is Over**: Iron forts standing in the sea on long legs, seven to a set, with thin bridges between them. There are cormorants on some of the roofs, and tomatoes on two.
+- **It Has Never Been in a Hurry Either**: A digging machine as big as a town, with a wheel of eighteen buckets that is taking a slice off a hill, and a belt along its back that puts the hill down again on the other side.
+- **It Goes Down When You Put the Kettle On**: A town of small houses with six great iron cages standing in it. Each cage has a round tank inside that goes up as it fills with gas, and one of them is empty because they took the tank away.
+
+**They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away** (2026-12-25), three cells:
+
+- **They Walked, If You Must Know**: A green island with rows of giant stone figures standing with their backs to the sea. Some are still in the rock where they were cut, some have fallen over, and two are being walked along the road on ropes.
+- **It Has to Break on the First Go**: A very big ship on its slipway, a moment after it was let go, with the props falling away, the chains getting up off the ground on both sides, and the bottle still on its string.
+- **They Are Taking the Lake Away**: A frozen lake being cut into squares. A road of black water runs all the way round it with blocks of ice floating along it one behind another, to three tall sheds with ramps up to the door.
+
+**Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door** (2026-12-25), three cells:
+
+- **Nobody Has Come Back for Them**: Great round stones lying about on a beach, cracked all over with yellow in the cracks. Some are still half in the cliff, and one has come open with somebody sitting in it.
+- **Yes, Yes, Yes**: Twenty-three oil pumps with heads like horses, nodding all over a round field, every one at a different place in its nod.
+- **There Is Only One Front Door**: Nine round houses made of earth, every one a plain wall outside and four floors of balconies inside, with a smaller ring in the middle and a hall in the middle of that.
+
+**Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks** (2026-12-25), three cells:
+
+- **Take the Second Exit**: A ball of roads in the air round a town. It has twelve roundabouts, every one has five roads, and every road goes to another roundabout.
+- **They Are Only Resting**: A desert yard full of old aeroplanes, all parked the same way, with silver paper over their windows. One has lost its nose and one has lost a wing, and two more are just coming in.
+- **They Change the Rope When It Breaks**: Thirteen pillars of rock with a small monastery on the top of each one, and somebody half way up beside every pillar in a net.
+
+**Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose** (2026-12-25), three cells:
+
+- **Mind the Blue**: A dyers' yard with more than a hundred round vats of colour set side by side, men treading in them, and long wet cloths hung over tall frames so that they come down on both sides.
+- **It Is Not a Lake, It Is Lunch**: A bog full of cranberries on the one day of the year that it is flooded, with the berries floating in great round rafts, a yellow rope round each, and pipes lifting them over the bank into lorries.
+- **We Put Them Like That on Purpose**: A sea wall right round the world, made of concrete things with four legs that are heaped up three deep. Waves come in on one side and lose their way in the gaps, and there is a quiet harbour on the other.
+
+**It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round** (2026-12-25), three cells:
+
+- **It Opens in the Middle on Thursdays**: Two roads of planks laid over boats, going right round a sea and crossing twice, so that they rise and fall in waves. One of them has been opened, with its loose boats floated to one side, and a ship under full sail is in the gap.
+- **Four Thousand Front Doors**: Seven round towers built for pigeons, each with a curl of birds coming home to it. Three of them have a side fallen out, so that you can see the rows of square doors and the ladder that turns on a pole.
+- **It Takes All Day to Go Round**: Fifteen round fields in a desert, each drawn by a long arm on wheels with water falling from it. The wheat is one colour behind the water and pale in front of it, and there are lizards at the edges.
+
+**It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves** (2026-12-25), three cells:
+
+- **It Has Not Rained Since 1971**: Fifteen nets stood up along the ridges of a dry mountain while a cloud goes through them in long rolls. The cloud has a gap in it behind every net, and pipes run down to round tanks and tomatoes. There is a very large beetle standing on its head.
+- **It Would Like to Lie Down**: Four radio masts as thin as ladders, each held up by fifteen wires and sending rings of noise out from the top. Below them are fields with hedges, cows, and a hut at the foot of each mast. Somebody is going up one of them in a lift.
+- **Neither of Them Moves**: Three huge fields ploughed in long lines, with a steam engine on each side of every field and a see-saw plough on a wire between them. The part that has been ploughed is a different colour, and the gulls are behind the plough.
+
+**Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On** (2026-12-25), three cells:
+
+- **Do Not Drop Anything**: A bowl of mesh in a hollow of the hills, and hung over the middle of it, on cables from three towers, a three-cornered bridge with a round room under it.
+- **It Goes In Empty**: Eight nets as big as houses along one shore, each hung from four bent poles on the end of a beam, with stones on ropes to balance it. Each one is a bit further down than the last.
+- **The Beams Are for Standing On**: A great mosque of mud, all buttresses, with three towers and rows of beams sticking out of it. People with baskets are running to it from the mud pits, and it is orange as far up as they have got with the mending.
+
+**It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden** (2026-12-25), three cells:
+
+- **It Heard Them Coming, Once**: Three round concrete dishes and one long curved wall on a beach, all looking out to sea. An aeroplane is coming to each dish, with the noise spreading out in front of it in arcs.
+- **They Built It on Wool**: A railway that goes round a world of bog on a raft of branches and fleeces. The raft is pressed down under the train and rises in a wave before and behind it, and the sheep have stopped to look.
+- **The Lake Came Up the Garden**: A house on a lawn, with the ice of the whole lake pushed up over the fence towards it in stacks of plates. A gnome stands in a gap where the ice went round it, and there are fishing huts out on what is left.
+
+**It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off** (2026-12-25), three cells:
+
+- **It Is Coming, but There Is Time for Tea**: A glacier coming down a valley all the way round the world, in curved bands, with a string where a row of flags used to be and the flags bent like a bow below it. There is a hut on it, with two people at a table.
+- **It Lets Them In**: Heart-shaped walls of stone built on a tidal flat, that let fish in when the sea is high and keep them when it goes. Curls of tide hang over them.
+- **Quick, Take the Roof Off**: A hill town of round white houses with cone roofs of loose stone, and one of them has its roof in a heap on the ground.
+
+**They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It** (2026-12-25), three cells:
+
+- **They Said It Would Be Out by Friday**: A great round hole in a desert, going down in ledges, with fires burning on every ledge because somebody lit the gas fifty-four years ago. The drill that began it is lying on its side in there, and people have come with tents to sit round the edge.
+- **Nobody Is Driving Any of These**: A railway yard on the inside of a great hoop, where one line goes over a little hill and splits and splits again into sixteen. An engine pushes the wagons up from behind, and after the top they roll down into the right train by themselves.
+- **They Can Only See the Front of It**: Behind the scenes of a theatre that goes all the way round, with painted trees held up by sticks and bags of sand, ropes going up to a floor made of slots, a sheet of tin for the thunder, a dragon with people in it, and a curtain with somebody peeping through.
+
+**The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round** (2026-12-25), three cells:
+
+- **The Wind Reads Them Out**: Nine mountains with a tall pole on the top of each, and ropes of little flags from every pole to the next one and down to the ground all round. The colours always come in the same order, and the wind blows them all the same way.
+- **You Go Up It on a Donkey**: Six round towers with the road on the outside, winding up and getting narrower to a little room with eight windows. There are donkeys on the way up, and a city of flat roofs all round the bottom.
+- **It Gets Smaller Every Time Round**: A field of wheat on the inside of a great hoop, cut from the outside in, so that the lines all go round what is left. In what is left are four hares, two mice, a pheasant and a fox, and the machine is coming round again.
+
+**They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon** (2026-12-25), three cells:
+
+- **They Found the Road With a Stick**: A road cut down through very deep snow, all the way round the world. The walls are in layers with one layer to a storm, there are three buses along the bottom, a machine throwing the last of it over the side, and flags on top where somebody felt for the road.
+- **It Has Only One Chance to Unfold**: A space telescope half way through opening, with a mirror of eighteen six-sided pieces and one wing still coming round, a small mirror out in front on three long legs, and a sunshade of five sheets each pulled out flat.
+- **It Goes In as a Brick and Comes Out as a Ribbon**: A steel works wound round the core. A bucket tips, a thick red hot brick goes in, and thirteen pairs of rollers make it wider and thinner until a man at the end is rolling it up.
+
+**The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind** (2026-12-25), three cells:
+
+- **The Client Is Not in a Hurry**: A cathedral of nine tall towers like dripped sand, some finished and some only up to the knees, with cranes growing out of them and scaffolding on nearly everything. Inside, every pillar is a tree that branches and branches again to hold up the roof.
+- **They Are Going to Meet in the Middle**: Two tunnels dug from opposite sides, each a long sleeve of wall in rings with a train of carts in it, and at the front of each a machine with a wheel of teeth. There is one thin wall of chalk left, with an ear against it on both sides.
+- **Two Leaves and One That Has Not Made Up Its Mind**: Thirteen hills of tea, with every hedge clipped into a row that keeps to one height all the way round, so that the whole world looks like a thumb print. There are pickers with baskets and a drying shed on some of the tops.
+
+**You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet** (2026-12-25), three cells:
+
+- **You Cannot See What Is Holding It Up**: A road all the way round the world above a sea of cloud, hung from seven tall masts on fans of cable. Both sides of every fan match, because each one has to pull as hard as the other.
+- **Each One Has Its Own Temperature**: A hot spring as wide as a field, in rings of colour, each ring being whatever likes to live in water exactly that hot. The orange runs over the edge in fingers. There is a boardwalk, a herd standing in the warm, and a hat.
+- **Nobody Has Managed It Yet**: A town on a river with two islands and seven bridges. An orange ribbon shows the longest walk that there is over the bridges without using one twice, and it stops with the orange bridge still to go, because every bit of land here has an odd number of bridges.
+
+**There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door** (2026-12-25), three cells:
+
+- **There Is Not Much Behind It**: Five palace fronts, two floors of columns with the roof broken in the middle on purpose, cut into one striped cliff that goes all the way round. Each has a door as high as a cathedral's and one small empty room behind it.
+- **It Goes Over Its Own Tail**: A railway that climbs a mountain in loops, each one coming back over the top of itself. The train is so long that the engine is on the bridge while the last carriage is still underneath, and the driver and the guard are waving.
+- **Do Not Slam the Door**: A village at the bottom of a round valley after nine days of snow. The whole side of the valley is one sheet of it in courses, with fences holding it, a crack that was not there yesterday, and a great curl hanging over the top with nothing under it.
+
+**It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey** (2026-12-25), three cells:
+
+- **It Is Stuck**: A canal through sand that goes right round the world, with a very long ship wedged across it from bank to bank, one small digger at its nose, and a queue of ships behind.
+- **The Back Row Gets What Is Left**: Fifteen windmills standing in the sea in rows. A corkscrew of wind comes off the ends of the arms of each one and gets wider and looser until it reaches the next.
+- **Everybody's Washing Is Grey**: A town of brick ovens shaped like bottles. Some are lit and smoking, and some are cold and open, with clay boxes piled up inside them, among small houses and lines of washing.
+
+**Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter** (2026-12-25), three cells:
+
+- **Nobody Told Them Where to Go**: Three tall boards of pins round the core, with slots underneath. Every ball that falls goes left or right by chance ten times, and all of them together always make the same hill.
+- **The Wave Is Not Going Anywhere**: A river that runs right round the core, with three waves in it that stand still while the water goes through them, a rider on each and a queue on the bank.
+- **Nobody Has Made Any Batter**: A sea that is starting to freeze. Hundreds of round plates of ice with turned-up edges ride up and down on the swell, with three long gaps between them.
+
+**There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping** (2026-12-25), three cells:
+
+- **There Is Only the One Rope**: Three steep hills with a railway up each. Two cars hang on the two ends of one rope that goes round a wheel at the top, so they always pass each other in the middle.
+- **Mind the Anchor**: A beach where great ships are being taken apart. One is whole, one is cut into slices, one is half gone, and one has only its ribs left, with a football inside.
+- **Do Not Look Now, but the Ladder Is Slipping**: A ladder slipping down a wall, drawn at every moment of it, twelve times over. The straight ladders make a curved star with six points round the core, and the man half way up goes round a perfect circle.
+
+**They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain** (2026-12-25), three cells:
+
+- **They Go Along Together for Six Miles**: A dark warm river and a pale cold one that have met and run along in one bed, side by side, with curls all down the line between them.
+- **You Can Walk Right Over It**: A flat striped field with twelve square yards dug down into it, a tree in each, and rooms with round-topped doors in all four walls.
+- **It Looks Like Rain**: One of each kind of cloud at its own height, from the flat grey one on the hills up to the hooks of ice, and a storm cloud that goes up through all of them and spreads out sideways at the top.
+
+**Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement** (2026-12-25), three cells:
+
+- **Six Sides, and Nobody Drew Them**: The top of Saturn. Bands of cloud go round a hole in the middle, and the fast wind among them has six straight sides, with an Earth hung beside one corner to show the size.
+- **Is Anybody Going to Be Sick**: Four mountainsides with one road over all of them and forty-eight bends in it. There is a bus stuck on a bend, some people on bicycles, and soup at the top.
+- **It Is Cooler in the Basement**: A mud town in the desert with a tall wind tower on every big house. The wind goes in hot at the top and comes out cold at the bottom, over the water that is the core.
+
+**It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof** (2026-12-25), three cells:
+
+- **It Is Trying to Undo Itself**: A rope being made all the way round the core. Three strands of yarn, each twisted one way, are let go together and wind round each other the other way, under the beams of a long shed.
+- **If You Fall Out, You Saw It in Half**: Six floating islands made of cut reeds laid crosswise, with reed houses, lookouts and boats that have faces. One island has just been sawn in two.
+- **It Is Touching the Roof**: A palm house of iron ribs and hoops built round the whole core, with palms, bananas, two winding stairs, a high walk and one palm that has reached the glass.
+
+**Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In** (2026-12-25), three cells:
+
+- **Three Thousand Five Hundred Steps**: A stepwell. Four walls of small flights go down in diamonds, eleven landings deep, and the core is the water at the bottom.
+- **Somebody Gave Every One of Them**: Three ways over a hill, each one inside a tunnel of orange gates that stand close behind one another, with stone foxes watching.
+- **It Weighs the Same with a Boat In**: Four great wheels that lift canal boats. Each has two baths that always stay level, and there is a low canal on the ground and a high one on legs.
+
+**They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand** (2026-12-25), three cells:
+
+- **They Are Digging It Up Again**: Everything that is under a street, with the street taken away: a train, a brick drain, a water pipe, a gas pipe and a tray of telephone wires, each going round the core its own way.
+- **It Has Never Once Got Out**: A long bent tube of glass hoops round the core with three beams of light in it, each one bouncing off the inside all the way round.
+- **Turn It Over and It Will Stand**: A church of arches over the core, and hanging under the floor the same arches made of chain with small bags on them.
+
+**Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves** (2026-12-25), three cells:
+
+- **Every Family Has Four**: A bowl of small salt ponds in twelve steps with the core at the bottom of it. Each pond is one colour, and five ditches bring the water down from the rim.
+- **One of Them Is Holding All the Rest**: A river round the core with a wall of logs stopped in it. The logs are piled one on another as high as they would go, and one orange log at the bottom of the front is holding them.
+- **It Is Not the Water That Moves**: One skin of sea in two great heaps, one of them under a small moon and one on the far side, with the core and its harbour inside. Boats ride on the heaps and lie on their sides in the harbour.
+
+**It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It** (2026-12-25), three cells:
+
+- **It Has to Come Out Even**: Six wavy rings round the core, one outside another. The smallest has two waves in it and the biggest has seven, and each one meets its own tail exactly. Two people on the core are trying for two and a half with a rope.
+- **The Neighbours Are on the Ceiling**: A country on the inside of a great drum, with the core for its sun. Three valleys with rivers, houses and woods go up the wall, and between them are three long windows.
+- **There Is Nobody Inside It**: Four beasts made of pipe, walking round the core on many legs with the wind in their sails. Every leg is the same eleven sticks.
+
+**She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody** (2026-12-25), three cells:
+
+- **She Comes Back on the Same Day**: The way Venus goes as we see her, for eight years, drawn as one road round the core that never lifts. It comes in close five times and makes a small loop each time, and ends where it began.
+- **Now It Has Gone Past**: An ambulance on a road right round the core, and the sound of its siren as great rings, each one round the place where it was made. They are squeezed together in front and spread out behind.
+- **For a Week They Thought It Was Somebody**: A dead star with a beam out of each side. It turns, so the light that has already left lies in two great spirals, and round the middle runs the strip of chart paper that it was found on.
+
+**Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going** (2026-12-25), three cells:
+
+- **Three Suns and Eleven Dogs**: A sledge and eleven dogs on hard snow under a sky with two rings round a low sun, a line of light right round the world, a smile above it, and a false sun on each side.
+- **About as Fast as Your Fingernails Grow**: The floor of an ocean in one great shell round the core. It is made along a glowing crack, carries the same stripes away on both sides, and dives under a country with volcanoes at each end.
+- **That Is Not Rain, Look Which Way It Is Going**: Six tall hollow pipes of water standing between the sea and the cloud, sea, pipe and cloud all one sheet, with fishing boats getting out of the way and one that was not quick enough.
+
+**It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It** (2026-12-25), three cells:
+
+- **It Was Going to Be a Hat**: Crochet with one stitch too many in every three. It starts as a striped hat on the core and opens out into a great ruffled sheet, with more edge than there is room for.
+- **It Thinks It Is Going Down**: A long water screw lying in half a pipe, with the core on its shaft. Every turn of it holds a pool, and every pool is truly level although the screw is not.
+- **They Live on Either Side of It**: One wall with no edges and no corners that cuts all the room there is into two mazes of the same shape, orange on one side and blue on the other, with no way from the one to the other.
+
+**Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune** (2026-12-25), three cells:
+
+- **Neither of Them Would Slow Down**: The join between two winds, one sheet of cloud right round the core with a warm side and a cold side. It is nearly flat at one end and at the other it has rolled itself up into great spirals.
+- **The Top Two Leaves and Nothing Else**: Round hills of tea, with every hedge following one height all the way round, pickers with baskets on their backs, and a house on the top.
+- **Nobody Is Playing a Tune**: Six ribbons woven into a wide band round the core. Each is the path of one bell through sixty changes of real change ringing, with the six ringers on the core and the bells above them.
+
+**Twice a Year It Changes Its Mind, It Took Less Time Than Reading This** (2026-12-25), two cells:
+
+- **Twice a Year It Changes Its Mind**: A river that runs right round the core between its banks, and coming up it the wrong way one long step of water from bank to bank, with smaller ones behind it, surfers on the front and cows on the bank.
+- **It Took Less Time Than Reading This**: A crater four seconds after the stone hit. The rings of the ground are still going down and up, the middle has come up again, the beds at the edge are peeled back like the lid of a tin, and everything that was in the hole is on its way out in a cone.
+
 **Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In** (2026-12-25), three cells:
 
 - **Nobody Has Ever Seen One Do It**: A dry lake bed cracked into tiles all round the core, and on it stones as big as pianos, each with a long track behind it that nobody saw it make.
