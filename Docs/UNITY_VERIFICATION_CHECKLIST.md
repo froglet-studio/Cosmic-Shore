@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Three Thousand Five Hundred Steps**: Drop down the middle past the landings, go once round the water, and climb out by the pavilion.
+2. **Somebody Gave Every One of Them**: Go in at any gap by the lamps and follow the stripes up and over to the next gap.
+3. **It Weighs the Same with a Boat In**: Ride up beside a bath, then go out along the high canal to the next wheel.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand". Never run in Unity. Toy Box, Cell Selector.

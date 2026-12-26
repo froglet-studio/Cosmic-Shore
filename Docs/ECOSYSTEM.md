@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In** (2026-12-25), three cells:
+
+- **Three Thousand Five Hundred Steps**: A stepwell. Four walls of small flights go down in diamonds, eleven landings deep, and the core is the water at the bottom.
+- **Somebody Gave Every One of Them**: Three ways over a hill, each one inside a tunnel of orange gates that stand close behind one another, with stone foxes watching.
+- **It Weighs the Same with a Boat In**: Four great wheels that lift canal boats. Each has two baths that always stay level, and there is a low canal on the ground and a high one on legs.
+
 **They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand** (2026-12-25), three cells:
 
 - **They Are Digging It Up Again**: Everything that is under a street, with the street taken away: a train, a brick drain, a water pipe, a gas pipe and a tray of telephone wires, each going round the core its own way.
