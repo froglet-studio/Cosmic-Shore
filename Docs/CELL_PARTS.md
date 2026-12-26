@@ -194,6 +194,8 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
+- **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,
+  Currents 1.09, Aurora 1.23. No graphics card has been timed.
 - **They are lost on a cell that is a room.** Where the prisms themselves close the cell (most caves) no sky shows; leave it alone.
 - **A sister cell is a ball**: rim, veins on the near side and the far, a nucleus lit from the core's side. Never a disc.
 

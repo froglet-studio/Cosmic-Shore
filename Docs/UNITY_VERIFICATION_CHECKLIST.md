@@ -94,7 +94,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] Aurora and Shafts drift slowly and smoothly. Currents keep one line width across the whole view, with no shimmer.
 - [ ] A voyage from an Elder world to a Shafts world: one sky goes down in the open water and the other comes up, with no jump.
 - [ ] Change the colour set in an Aurora cell: the curtains repaint.
-- [ ] Frame rate in a Currents cell (the dearest of them) against a Nursery cell, on a desktop and on a phone that draws the live sky.
+- [ ] Frame rate in an Aurora cell (the dearest of them) against a Nursery cell, on a desktop and on a phone that draws the live sky.
 - [ ] EditMode: `CellPartsTests` green (`EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff` is new).
 
 ### 🔴 Ten walls that move or tell a story, on 213 cells (`claude/cell-parts-10`, 2026-12-26, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
