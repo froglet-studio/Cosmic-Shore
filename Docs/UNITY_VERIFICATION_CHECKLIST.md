@@ -2422,6 +2422,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 278. **Lambeosaurus, Einiosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Lambeosaurus, sure 2 and 2; Einiosaurus, sure 3 and 2, both at the first drawing). Weak spots: Lambeosaurus's bill looks a little like a crocodile's, and the frill of Einiosaurus is only its edge.
 279. **Uintatherium**: ride each in all four elements. Two of two fresh judges named it at the first guess (Uintatherium, sure 3 and 3, at the first drawing). Weak spot: the thin line of the mouth sits close to the sabre tooth.
 280. **Kelenken**: ride each in all four elements. Two of two fresh judges named it at the first guess, at the second drawing (terror bird, sure 2 and 2, one of them naming Kelenken). Weak spot: the neck is as thick as the body, so the bird is one even tube.
+281. **Pterodaustro**: ride each in all four elements. Two of two fresh judges named it exactly at the first drawing (sure 2 and 2). Weak spot: the small folded wing could be feathers or skin.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

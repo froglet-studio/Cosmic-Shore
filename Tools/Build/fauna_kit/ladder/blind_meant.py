@@ -457,6 +457,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "einiosaurus": ("an Einiosaurus", ["einiosaurus"], ["styracosaurus", "centrosaurus", "triceratops", "ceratopsian"]),
  "uintatherium": ("a Uintatherium", ["uintatherium", "uintathere", "dinoceras", "eobasileus"], ["rhinoceros", "brontothere", "arsinoitherium"]),
  "kelenken": ("a terror bird", ["kelenken", "terror bird", "phorusrhac", "titanis", "phorusrhacos"], ["gastornis", "shoebill", "secretary bird", "eagle"]),
+ "pterodaustro": ("a Pterodaustro", ["pterodaustro"], ["flamingo", "pterosaur", "avocet", "ctenochasma"]),
+ "lystrosaurus": ("a Lystrosaurus", ["lystrosaurus", "dicynodont"], ["placerias", "hippopotamus", "walrus"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
