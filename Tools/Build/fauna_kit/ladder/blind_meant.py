@@ -434,6 +434,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "prionotus": ("a sea robin", ["sea robin", "gurnard", "prionotus", "searobin"], ["flying fish", "lionfish", "batfish", "skate"]),
  "columba": ("a pigeon", ["pigeon", "rock dove", "columba"], ["dove", "partridge", "quail"]),
  "carduelis": ("a goldfinch", ["goldfinch", "carduelis"], ["finch", "sparrow", "bullfinch", "siskin"]),
+ "cyanocitta": ("a blue jay", ["blue jay", "cyanocitta", "steller's jay"], ["jay", "cardinal", "magpie", "titmouse"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
