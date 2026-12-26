@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Used to Have a Brain, That Is Not the Way It Is Going and It Was Called That First (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Used to Have a Brain**: go in at the big spout, past the core through the slits, and out at the other. Is there room all the way?
+2. **That Is Not the Way It Is Going**: fly under the loop and along the marks. Do the marks read as a trail?
+3. **It Was Called That First**: follow the rings of the tail down and round, and come up at the face. Does it read as a red panda?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Not Got a Fridge, It Is Mostly Feet and She Can Hear It Through the Wood (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

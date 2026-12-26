@@ -15470,6 +15470,14 @@ And three that found a way round something:
 
 They ask for a creature that hangs its food on the thorns of the cell, for one that opens its feet and comes down as slowly as it likes, and for one that can reach what is hidden inside something solid.
 
+And three that are not what they look like:
+
+- **It Used to Have a Brain**: a sea squirt on its rock, a jar with two spouts and the core in the basket inside, and one of its young swimming past.
+- **That Is Not the Way It Is Going**: a horned sidewinder thrown over the core in one great loop, with the marks of where it has been on the sand.
+- **It Was Called That First**: a red panda along a bough, with its ringed tail hung down and round under the core.
+
+They ask for a creature that is quick when it is young and then turns into a jar, for one that touches the ground in two places only and goes off to one side, and for one that hangs itself over a bough and stays there.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
