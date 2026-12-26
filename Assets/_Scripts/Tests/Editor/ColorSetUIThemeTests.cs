@@ -144,6 +144,52 @@ namespace CosmicShore.Tests
             Assert.AreEqual(theme.surfaceDark, UITheme.Resolve(theme, UIColorToken.SurfaceDark));
         }
 
+        // What Tick does when a canvas gains a row: the row is painted at once, and what the canvas already held is checked
+        // by the slices that follow, until every changed colour is caught.
+        [Test]
+        public void SweepChanged_PaintsTheNewRowNow_AndTheRestInSlices()
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<UIThemeSO>(ThemePath);
+            var catalog = AssetDatabase.LoadAssetAtPath<ColorSetCatalogSO>(CatalogPath);
+            var palette = ColorSetUITheme.Build(theme, catalog.Get(catalog.IndexOfId("dartfrog")).colorSet);
+            var root = new GameObject("SweepRoot", typeof(RectTransform));
+            UnityEngine.UI.Image Row()
+            {
+                var image = new GameObject("Row", typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+                image.transform.SetParent(root.transform, false);
+                image.color = theme.textLight;
+                return image;
+            }
+            try
+            {
+                const int rows = 300;   // several slices' worth
+                var held = new UnityEngine.UI.Image[rows];
+                for (int i = 0; i < rows; i++) held[i] = Row();
+                UIThemeLive.Wear(palette, theme);
+                UIThemeLive.SweepChanged(root);
+                Assert.AreEqual(rows, UIThemeLive.LastSweepPainted, "a first sweep paints everything at once");
+                Assert.IsFalse(UIThemeLive.ContinueSweeps(0), "and leaves nothing to check");
+
+                held[0].color = held[rows - 1].color = theme.surfaceLight;   // code wrote an authored colour
+                var added = Row();
+                UIThemeLive.SweepChanged(root);
+                Assert.AreEqual(1, UIThemeLive.LastSweepPainted, "only the new row is painted in the sweep's own frame");
+                Assert.AreEqual(palette[UIColorToken.TextLight], added.color);
+
+                int frames = 1;
+                while (UIThemeLive.ContinueSweeps(0) && frames < rows) frames++;
+                Assert.Greater(frames, 1, "the rest is spread over frames");
+                Assert.Less(frames, rows, "and it ends");
+                Assert.AreEqual(palette[UIColorToken.SurfaceLight], held[0].color);
+                Assert.AreEqual(palette[UIColorToken.SurfaceLight], held[rows - 1].color);
+            }
+            finally
+            {
+                UIThemeLive.Clear();
+                Object.DestroyImmediate(root);
+            }
+        }
+
         // A canvas sweep paints what needs it; a second sweep of the unchanged canvas skips what the first settled (it
         // fails on a sweep that paints everything every time) and changes nothing; and a settled graphic whose colour code changed since is swept again (the record never hides
         // a change). The sweep is what UIThemeLive.Tick runs for a root canvas whose hierarchy changed.
