@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Where Did You Think They Went, The Birds Won, He Asked for One More Row (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Where Did You Think They Went, The Birds Won, He Asked for One More Row". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Where Did You Think They Went**: Fly in at one end, up the middle of the snail shell, out onto the roof, and race the cars round the big bend.
+2. **The Birds Won**: Keep low, fly between their legs, and see if you can get away from the lorry. Everybody else has.
+3. **He Asked for One More Row**: Fly along the low side, past the open cannon doors, then up over the deck between the masts, where the whole crew is holding on.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down". Never run in Unity. Toy Box, Cell Selector.

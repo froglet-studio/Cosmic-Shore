@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Where Did You Think They Went, The Birds Won, He Asked for One More Row** (2026-12-25), three cells:
+
+- **Where Did You Think They Went**: A very long car factory with a banked race track on its roof, new cars going round it, and a ramp like a snail shell at each end that they came up by.
+- **The Birds Won**: Enormous running birds going in every direction over a wheat field, and three soldiers in a small lorry who were sent to do something about it.
+- **He Asked for One More Row**: A warship covered in carvings on its very first day, leaning right over in the harbour with water coming in at the lowest cannon doors, and the king watching.
+
 **There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down** (2026-12-25), three cells:
 
 - **There Is Still Room on the Top**: A train on a long low viaduct, full inside and full on the roof, going right round the world, with a family running after it carrying a mattress.
