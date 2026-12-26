@@ -99,8 +99,9 @@ def probe(model, forms=7, steps=600, grow=300, every=20, threads=2, targets=None
     NF = len(names)
     tg = embed_targets(frn)
     cells = (torch.from_numpy(frn[:, 0, ..., 3]) > 0.1).flatten(1).sum(1).float()
-    ca = CA3D(16, 128, 0.5)
-    ca.load_state_dict(torch.load(model, map_location="cpu"))
+    sd = torch.load(model, map_location="cpu")
+    ca = CA3D(16, sd["w1"].shape[0], 0.5)
+    ca.load_state_dict(sd)
     # grow each pure animal
     x = seeds(codes_np)
     for _ in range(grow):

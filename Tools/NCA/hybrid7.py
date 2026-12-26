@@ -96,6 +96,7 @@ class Config7:
     hyg_size_w: float = 0.0
     hyg_floor_w: float = 0.0       # hybrids shrinking below hyg_floor x the bigger parent cost this (a blob is no chimera)
     hyg_floor: float = 0.4
+    hidden: int = 128              # > checkpoint's hidden: widened function-preservingly (new units output zero)
     hyg_replace: float = 0.25      # share of hybrid pool samples replaced per draw (lower = hybrids age longer)
     forked_from: dict = field(default_factory=dict)   # {"run", "step"}: checkpoints up to step are the parent's copies
     hyg_pool: int = 48
@@ -126,6 +127,27 @@ class Config7:
     pool_cache: str = ""
 
 
+def load_widened(ca, sd):
+    """Load a checkpoint into ca; if ca has more hidden units, the extra ones get small random inputs and ZERO
+    outputs, so the rule computes exactly what the checkpoint did (the hold). Returns True if it widened."""
+    h0 = sd["w1"].shape[0]
+    if h0 == ca.hidden:
+        ca.load_state_dict(sd); return False
+    assert h0 < ca.hidden
+    with torch.no_grad():
+        for k, v in ca.state_dict().items():
+            if k == "w1":
+                v[:h0] = sd[k]; v[h0:] = sd[k].std() * torch.randn_like(v[h0:])
+            elif k == "b1":
+                v[:h0] = sd[k]; v[h0:] = 0
+            elif k == "w2":
+                v[:, :h0] = sd[k]; v[:, h0:] = 0
+            else:
+                v.copy_(sd[k])
+    print(f"[h7] widened hidden {h0} -> {ca.hidden}", flush=True)
+    return True
+
+
 def train(cfg: Config7, out_dir: str, resume: bool = False):
     os.makedirs(out_dir, exist_ok=True)
     start = 0
@@ -148,11 +170,9 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
     outside = 1.0 - near                                                # where the animal never is
     e0 = (fr ** 2).flatten(2).mean(-1).min(1).values                     # [F] empty-grid error per animal
     fw = e0.mean() / e0                                                  # dragonfly x12, nettle x6, jelly x0.45
-    ca = CA3D(16, 128, cfg.fire_rate)
-    if resume:
-        ca.load_state_dict(torch.load(os.path.join(out_dir, "model.pt")))
-    elif cfg.init:
-        ca.load_state_dict(torch.load(cfg.init))
+    ca = CA3D(16, cfg.hidden, cfg.fire_rate)
+    src = os.path.join(out_dir, "model.pt") if resume else cfg.init
+    widened = bool(src) and load_widened(ca, torch.load(src))
     opt = torch.optim.Adam(ca.parameters(), lr=cfg.lr, eps=1e-7)
     sched = torch.optim.lr_scheduler.MultiStepLR(opt, [cfg.lr_drop_step], 0.1)
     seeds = make_seed(codes_np)
@@ -167,7 +187,7 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
     if resume:
         st = json.load(open(os.path.join(out_dir, "state.json")))
         rollbacks = st.get("rollbacks", 0)
-        if os.path.isfile(os.path.join(out_dir, "opt.pt")):
+        if os.path.isfile(os.path.join(out_dir, "opt.pt")) and not widened:
             opt.load_state_dict(torch.load(os.path.join(out_dir, "opt.pt")))
             for g in opt.param_groups:     # the saved lr already carries the drop; replaying the schedule would drop it twice
                 g["lr"] = g["initial_lr"] = cfg.lr
