@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Had Been Told It Was the Small One, It Left You a Stick, It Can Do His Voice, It Is His Day Off, It Got Dressed for Something, He Does the Looking, He Is Only Tickling It, It Used to Be a God, It Was Very Shy Before, They Do This Bit Backwards (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Had Been Told It Was the Small One**: does it read as a pony in the middle of a jump, and do you find the rider?
+2. **It Left You a Stick**: does it read as a rat holding on to something, and do you find the watch and the teeth?
+3. **It Can Do His Voice**: can you tell the bat from the moth, and do you see the sound going both ways?
+4. **It Is His Day Off**: do you see that he's upside down, and which end is the head?
+5. **It Got Dressed for Something**: does it read as a face with lipstick on, and do you find the light on its forehead?
+6. **He Does the Looking**: can you tell the fish from the shrimp, and do you find the feeler that joins them?
+7. **He Is Only Tickling It**: do they read as two hands, and does the fish look pleased?
+8. **It Used to Be a God**: do you see the long beak going down into the bin, and what has it got?
+9. **It Was Very Shy Before**: can you see where they stop being green and shy?
+10. **They Do This Bit Backwards**: do they read as birds, and can you follow each tail round?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Somebody Forgot to Let It in for the Night, It Only Looks Like a Heart to Us, It Hasn't Sat Down Since August, They Wrote Off for Another One, It Isn't Brave, It's Just Quicker, They Did Catch It Once, The Dogs Didn't Say Anything, They Always Waited for Him, It Went for the Submarine, He Is Going to Have to Be Very Careful (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
