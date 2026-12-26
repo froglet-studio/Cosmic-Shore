@@ -339,6 +339,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "selene": ("lookdown", "moonfish", "selene"),
  "oncorhynchus": ("salmon", "sockeye", "oncorhynchus"),
  "chitala": ("knifefish", "featherback", "chitala"),
+ "xiphophorus": ("swordtail", "xiphophorus"),
+ "macrosiphum": ("aphid", "greenfly"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
