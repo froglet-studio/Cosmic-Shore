@@ -2809,6 +2809,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Curious growers: Jaboticaba, PipeCoral, Cordyceps, Crocus (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Jaboticaba**: do the berries read as fruit on the bark, and not as broken bark? Can the crystal be seen between the four trunks?
+2. **PipeCoral**: the crystal sits between the pipes: can it be reached from above?
+3. **Cordyceps**: does the caterpillar still read as one when its middle rings are shot away?
+4. **Crocus**: do the three long threads hang clear of the petals in the Mass and Space forms?
+
 ## 🔴 Old wood: HollowOak, Bristlecone, Coppice (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
