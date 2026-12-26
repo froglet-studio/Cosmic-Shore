@@ -2257,6 +2257,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 113. **Dynastes, Chauliodus**: ride each in all four elements. Do the Hercules beetle's horns nod without the teeth crossing, and do its six legs go three and three? Do the viperfish's fangs show against its open mouth, and does the light on its long ray stay ahead of its head in a turn?
 114. **Physalia, Clio**: ride each in all four elements. Do the man o' war's coiled threads shorten and let go one after another, are they seen in time by a pilot behind it, and does the float look blown up from every side? Do the sea butterfly's wings clear its shell at the bottom of the stroke?
 115. **Cestum, Lampris**: ride each in all four elements. Does a wave run from the middle of the Venus's girdle to both ends, and do its prisms stay on the ribbon as it bends? It is about 215 units from end to end: does it turn without cutting through itself? Does the opah fly on its side fins with a stiff body?
+116. **Tomopteris**: ride each in all four elements. Does the stroke run along its paddles from the tail to the head, do the paddles above and below pass each other cleanly, and do the long whiskers trail wide of them?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

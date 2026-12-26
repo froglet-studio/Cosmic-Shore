@@ -191,6 +191,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "clio": ("a sea butterfly", ["sea butterfly", "pteropod", "clio", "cavolinia", "creseis"], ["sea angel", "squid", "snail", "moth", "manta"]),
  "cestum": ("a Venus's girdle", ["venus's girdle", "venus girdle", "cestum", "cestid", "velamen", "ctenophore"], ["comb jelly", "ribbon", "flatworm", "eel", "leptocephalus"]),
  "lampris": ("an opah", ["opah", "lampris", "moonfish"], ["sunfish", "fish", "pomfret", "angelfish", "triggerfish"]),
+ "tomopteris": ("a Tomopteris", ["tomopteris", "gossamer worm", "gossamer"], ["polychaete", "bristle worm", "ragworm", "centipede", "remipede", "worm"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
