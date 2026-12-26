@@ -5732,6 +5732,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: fd520489dde5e5e7811ea1d8fd4c9124, type: 2}
     - {fileID: 11400000, guid: 6f967ac1aef1fc259662234ff13bf43b, type: 2}
     - {fileID: 11400000, guid: 3f5b9503674580d5037ee3b20ca8ca31, type: 2}
+  - Name: FlyAgaric
+    ElementConfigs:
+    - {fileID: 11400000, guid: adfc7ad08a56c1ab9aea1e187a6ae627, type: 2}
+    - {fileID: 11400000, guid: e893b53d0c0e31468078fe2bcefc250a, type: 2}
+    - {fileID: 11400000, guid: 4e97823898d792b173ced4cf5d45bef1, type: 2}
+    - {fileID: 11400000, guid: cb0c83567ec790cd411a958db22440ee, type: 2}
+  - Name: Geyser
+    ElementConfigs:
+    - {fileID: 11400000, guid: f256b6c5a52798fadac27803349f2048, type: 2}
+    - {fileID: 11400000, guid: 5d63e9c0f851e053350c3893a49cef2b, type: 2}
+    - {fileID: 11400000, guid: 0802c0471acea0898ded78280a4145a2, type: 2}
+    - {fileID: 11400000, guid: c607d310e2198cc0f37e7b47e259627d, type: 2}
+  - Name: StoneStack
+    ElementConfigs:
+    - {fileID: 11400000, guid: b11b6eaa86d13654bdbc41ed72361c6e, type: 2}
+    - {fileID: 11400000, guid: 38d33b86a1235bda6eb8bb2a626cfb34, type: 2}
+    - {fileID: 11400000, guid: a5b9f6d6de85fe9f8e1e9a922870c29b, type: 2}
+    - {fileID: 11400000, guid: 684e046bc07170d093ebc00270defdfe, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7675,6 +7693,12 @@ MonoBehaviour:
     Description: "The rings are mostly gaps. So is everything. Each element is its own plant."
   - Species: IceComet
     Description: "See you in seventy-six years. Each element is its own plant."
+  - Species: FlyAgaric
+    Description: "Somebody lives in it. Everybody says so. Each element is its own plant."
+  - Species: Geyser
+    Description: "Every sixty-three minutes, give or take the sixty-three minutes. Each element is its own plant."
+  - Species: StoneStack
+    Description: "Do not be the one who adds an eighth. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
