@@ -2655,6 +2655,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1fd3f6106447b1bb78231e7629f6bde7, type: 2}
     - {fileID: 11400000, guid: e682b20413fc9c645bd6237269e70672, type: 2}
     - {fileID: 11400000, guid: 72ffa0bc9cb6e58e296109ae418baee8, type: 2}
+  - Name: Gerrothorax
+    ElementConfigs:
+    - {fileID: 11400000, guid: b114ac3e03a34a01dfcbccd201a4fad0, type: 2}
+    - {fileID: 11400000, guid: 0566a5639bddf381383e534c82614547, type: 2}
+    - {fileID: 11400000, guid: 4e6b0bca0a541cb1a1760f8d2725991d, type: 2}
+    - {fileID: 11400000, guid: 959376d6b80102c5f47d13d8612261d9, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4629,6 +4635,8 @@ MonoBehaviour:
     Description: "A Henodus: a table that eats. It is not a turtle, and the corners are sharp."
   - Species: Edestus
     Description: "An Edestus: a shark with a pair of pinking shears where the mouth goes. The oldest teeth arrive first."
+  - Species: Gerrothorax
+    Description: "A Gerrothorax: a lid that opens upward, with three feathered gills a side that it never grew out of."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
