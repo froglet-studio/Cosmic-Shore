@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Only Has a Week, Do Not Step on the Train and Nobody Has Asked About the Horns (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Has a Week**: fly out along a wing and down the twist of a tail. Does the core look like the moon with a moth on it?
+2. **Do Not Step on the Train**: go down the length of the cloak between the folds. Can you find him?
+3. **Nobody Has Asked About the Horns**: fly up one horn, down the other, and out along a thread of the web. Do you see the spider before the horns, or after?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 One of Them Got Out of Hand, Both Eyes on You and It Took Me Twenty Minutes (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -15262,6 +15262,14 @@ And three about one part of an animal that has gone much further than the rest:
 
 They ask for a creature that is lopsided on purpose, for one that takes its colours up from the ground and is found only when it moves, and for something enormous that is kept folded away until the right week.
 
+And three about dressing up, for a week, for a fright and for no reason at all:
+
+- **It Only Has a Week**: a moon moth spread out behind the core, with an eye that is not an eye on each wing and two long twisted tails.
+- **Do Not Step on the Train**: a blanket octopus trailing her spotted cloak round under the core, and him, actual size.
+- **Nobody Has Asked About the Horns**: a long-horned orb weaver in its web, with the core between two horns three times as long as the spider.
+
+They ask for a part that is made to be lost, for a creature that is suddenly ten times the size and can leave a piece of itself behind, and for something magnificent that does nothing at all.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
