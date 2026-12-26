@@ -5696,6 +5696,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 66c20415dc2704d006e9017abda7d82f, type: 2}
     - {fileID: 11400000, guid: f4ba78907f0319104bd6da601bdc2efb, type: 2}
     - {fileID: 11400000, guid: c1366eaa769cf55547f5bb05faf8f785, type: 2}
+  - Name: Thundercloud
+    ElementConfigs:
+    - {fileID: 11400000, guid: 90f65072f5e037ef16cbfe81763580db, type: 2}
+    - {fileID: 11400000, guid: bd4be60dbe9c51d185a5016224bbf099, type: 2}
+    - {fileID: 11400000, guid: 8063f42935c87c9d9ffee27a26689a50, type: 2}
+    - {fileID: 11400000, guid: 3a0ba2fd840f69c9bbad8893aabd4c1f, type: 2}
+  - Name: MapleLeaf
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1a9236f3f784dc1922abff39f20fd790, type: 2}
+    - {fileID: 11400000, guid: abe84ca8520ef2fdc23267ca81c11679, type: 2}
+    - {fileID: 11400000, guid: 8e037fa8d55d19015e09eebe32311123, type: 2}
+    - {fileID: 11400000, guid: 71560587a1a2a966e8c613e46429a0dc, type: 2}
+  - Name: IcicleBough
+    ElementConfigs:
+    - {fileID: 11400000, guid: 243c9cdeae7831823614890680c0d651, type: 2}
+    - {fileID: 11400000, guid: 04865eac3512f3dc118dcbd848ab9227, type: 2}
+    - {fileID: 11400000, guid: ad48b16477d92628dbc7b43e3d5c6357, type: 2}
+    - {fileID: 11400000, guid: 1cab6b3b79f60d6e231d030ef793e4de, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7627,6 +7645,12 @@ MonoBehaviour:
     Description: "Quite calm in the middle. It says so to everybody. Each element is its own plant."
   - Species: Iceberg
     Description: "You were told about the rest of it. Each element is its own plant."
+  - Species: Thundercloud
+    Description: "Count from the light to the noise. You did not get far. Each element is its own plant."
+  - Species: MapleLeaf
+    Description: "It let go when it was ready. Each element is its own plant."
+  - Species: IcicleBough
+    Description: "It is only dripping very, very slowly. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
