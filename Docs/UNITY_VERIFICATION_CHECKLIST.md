@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Would Not Go Up the Stairs**: Fly along the canal under the bridges, come up underneath the piano, and look in at the window where it is going.
+2. **They Would Not Sell It**: Go down into the hole between the diggers, follow the motorway round the hill, then up the ladder to the washing line.
+3. **Today Is Fish**: Fly between the tins laid out on the pavement, go up past the man to look down into the tray, and then go round with the bicycles.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked". Never run in Unity. Toy Box, Cell Selector.

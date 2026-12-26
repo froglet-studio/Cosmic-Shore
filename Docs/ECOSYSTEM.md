@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Would Not Go Up the Stairs, They Would Not Sell It, Today Is Fish** (2026-12-25), three cells:
+
+- **It Would Not Go Up the Stairs**: A grand piano hanging on a rope outside a tall thin house with a very small front door, on a street of houses along a canal that goes all the way round the world.
+- **They Would Not Sell It**: A small house with its garden on a hill of its own, in the middle of an enormous hole, with a motorway going round it on both sides.
+- **Today Is Fish**: A man in a white hat with twenty-one lunches on his head, on his way through a city where two hundred thousand of them cross every day, by bicycle and by train.
+
 **They Built It So That the Others Would Come, Nobody Has Thought About Stopping, They Are Not Birds, I Asked** (2026-12-25), three cells:
 
 - **They Built It So That the Others Would Come**: An aeroplane made of straw on a runway in the jungle, with a tower made of sticks and a man in it with half a coconut on each ear. Everybody is looking up.
