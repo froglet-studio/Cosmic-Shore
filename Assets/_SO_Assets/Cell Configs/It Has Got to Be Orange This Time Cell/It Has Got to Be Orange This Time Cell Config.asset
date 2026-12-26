@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got to Be Orange This Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got to Be Orange This Time
+  Description: It has been blue nine times running, so everybody has put everything on orange, because it has got to be orange this time. The wheel goes all the way round the core with thirty-seven pockets in it, and the ball is on its last lap round the rim, getting slower, just before it starts to rattle. The wheel does not know what it did last time. It is a wheel. Skim round the bowl behind the ball, drop through the pockets, and look for the one at the bottom that belongs to nobody but the house.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6fcdbeecc88e873b3849d21e7005cd64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57b60c2a7b2e8a6c8c9c68c4043a8ede, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 43793200
+    RestlessExitVolume: 43790000
+    FrenzyEnterVolume: 43840600
+    FrenzyExitVolume: 43831000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Under the Bonnet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Under the Bonnet
+  Description: The inside of an engine, stopped between one bang and the next. Fly up through a piston and out past its rings, slip between the spokes of the gears, and dive through the coils of the valve springs. The gap in a spark plug is just wide enough, and it is not live at the moment.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eac9bd2c381f5e54dd3c2a988c3d1f73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5279e934b4aab86ba3a9dfa2aeb1504b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 209862200
+    RestlessExitVolume: 209859000
+    FrenzyEnterVolume: 209953600
+    FrenzyExitVolume: 209944000

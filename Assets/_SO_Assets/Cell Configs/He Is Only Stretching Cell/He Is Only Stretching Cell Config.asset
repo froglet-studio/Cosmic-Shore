@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Stretching Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Stretching
+  Description: They come up beside a beech stump in the autumn, four or five together, black, with knuckles. They have pale ends, like nails. Now, it is a mushroom. It says so in the book, there is a picture, it is a mushroom called dead man's fingers and it lives on old wood and it would not hurt anybody. It is just that there were four of them yesterday and there are five of them today, and one is a thumb. And he has got hold of something. He has it very lightly, the way you would pick up an egg, and he is turning it round. He has been down there for a long time. He only wanted to see what it was that was so bright. Fly in between the fingers, across the palm, once round, and out past the thumb. He will not close it. He is nearly sure.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09bbfcd116cfeb61add2d46a7e33094f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6548f66d92204e40492525bb2d2ed8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 35831200
+    RestlessExitVolume: 35828000
+    FrenzyEnterVolume: 35878600
+    FrenzyExitVolume: 35869000

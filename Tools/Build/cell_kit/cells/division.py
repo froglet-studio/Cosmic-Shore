@@ -118,24 +118,29 @@ def skin_height(lat):
 
 
 def skin(w):
-    """Patches of the wall that is dividing, each a rosette of tiles in the colour of the half it is going to, with clear water between."""
-    rng = np.random.default_rng(SEED)
-    centres = D.scatter(rng, 30, 0.50, ok=lambda d: abs(math.asin(max(-1, min(1, d @ AX)))) > 0.25 and abs(d @ AX) < 0.90)
-    for i, d in enumerate(centres):
-        lat = math.asin(d @ AX)
-        w.part = "skin of the head" if lat > 0 else "skin of the tail"
-        x, y = W.tangent_pair(d)
-        for r in range(4):
-            n = 6 * r or 1
-            for q in range(n):
-                b = q * math.tau / n + 0.26 * r + i
-                if r == 3 and (q * 5 + i) % 7 < 3:
+    """The wall that is dividing: a whole skin of tiles drawn in at the waist, with three long windows down each half to see in and get in by."""
+    size = 98.0
+    lats = [0.17]
+    while lats[-1] < 1.40:
+        a = lats[-1]
+        rise = (skin_height(a + 0.01) - skin_height(a - 0.01)) / 0.02
+        lats.append(a + size / math.hypot(skin_height(a), rise))
+    for side in (1, -1):
+        w.part = "skin of the head" if side > 0 else "skin of the tail"
+        for m, lat in enumerate(lats):
+            h = skin_height(lat)
+            rise = (skin_height(lat + 0.01) - skin_height(lat - 0.01)) / 0.02
+            n = max(int(math.tau * h * math.cos(lat) / size), 4)
+            for i in range(n):
+                a = math.tau * (i + 0.5 * (m % 2)) / n
+                if lat > 0.24 and math.sin(3 * a + 1.1 * math.sin(4.2 * lat * side)) > 0.05:
                     continue
-                e = W.unit(d + (x * math.cos(b) + y * math.sin(b)) * 0.041 * r)
-                h = skin_height(math.asin(max(-1.0, min(1.0, float(e @ AX)))))
-                w.plate(e * h, e, x * math.cos(b) + y * math.sin(b), (41, 5, 41), W.BLUE if r == 1 else ROPE if r == 0 else HEAD if lat > 0 else TAIL)
-        if i % 4 == 0:
-            w.sow(d * (skin_height(lat) - 14), -d, W.WATER)
+                out = around(a) * math.cos(lat) + AX * side * math.sin(lat)
+                up = AX * side * math.cos(lat) - around(a) * math.sin(lat)
+                along = W.unit(up * h + out * rise)
+                w.plate(out * h, W.unit(out * h - up * rise), along, (size * 0.92, 6, size * 0.92), ROPE if (i + 2 * m) % 5 < 2 else HEAD if side > 0 and (i + m) % 5 == 3 else TAIL if side < 0 and (i + m) % 5 == 3 else W.BLUE)
+                if m in (2, 5) and i % 9 == 4:
+                    w.sow(out * (h - 14), -out, W.WATER)
 
 
 def belt(w):
@@ -198,7 +203,7 @@ def build(w):
 
 _n = lambda v: [int(round(x)) for x in v]
 SHOTS = {
-    "whole": {"pos": _n(around(0.32) * 1120 + AX * 40), "target": [0, 0, 0], "fov": 100},
+    "whole": {"pos": _n(around(0.52) * 1166 - AX * 30), "target": [0, 0, 0], "fov": 92},
     "spindle": {"pos": _n(AX * 760 + around(0.2) * 120), "target": _n(fibre(0.55, 0.9)), "fov": 92},
     "arms": {"pos": _n(around(1.15) * 1010 + AX * 40), "target": _n(fibre(0.36, 0.55)), "fov": 84},
     "belt": {"pos": _n(around(3.0) * 830 + AX * 60), "target": _n(around(4.0) * 900 - AX * 120), "fov": 88},

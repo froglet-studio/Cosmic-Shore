@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import setting
 import world as W
 
 KEY = "fleet"
@@ -41,7 +42,7 @@ def axes(lon, lat):
 
 def sail(w, foot, up, go, x, wide, tall, belly, team, band):
     """A square sail: narrower at the head, bellied down the wind, with a band of colour across it."""
-    nu, nv = max(3, round(wide / 34)), max(2, round(tall / 40))
+    nu, nv = max(5, round(wide / 23)) | 1, max(3, round(tall / 26))
 
     def pos(u, v):
         ww = wide * (1 - 0.16 * v)
@@ -58,7 +59,7 @@ def ship(w, n):
     lon, lat, S = SHIPS[n]
     up, go, x = axes(lon, lat)
     base = at(lon, lat) * SEA
-    team, trim = W.TEAMS[n % 3], W.TEAMS[(n + 1) % 3]
+    team, trim = W.TEAMS[n % 3], W.BLUE                         # one colour to a ship, with white rails, spars and bands
     half, beam, deep = 185 * S, 40 * S, 58 * S
 
     def rib(f, k):
@@ -100,18 +101,18 @@ def ship(w, n):
         foot = rib(f, 0.8)[0]
         H, wide = H * S, wide * S
         w.part = "mast"
-        w.rod([foot, foot + up * H], 11 * S, 11 * S, 58, trim)
+        w.rod([foot, foot + up * H], 11 * S, 11 * S, 58, team)
         z = 34 * S
         for q, (t, k) in enumerate(((0.37, 1.0), (0.30, 0.78), (0.19, 0.55))):
             tall = H * t * 0.86
             w.part = "yard"
             w.rod([foot + up * (z + tall + 6) - x * wide * k * 0.56 + go * 9, foot + up * (z + tall + 6) + x * wide * k * 0.56 + go * 9], 7, 7, 52, W.BLUE)
             w.part = "sail"
-            sail(w, foot + up * z + go * 13, up, go, x, wide * k, tall, 40 * S * k, team if (q + j) % 2 else W.TEAMS[(n + 2) % 3], q == 0)
+            sail(w, foot + up * z + go * 13, up, go, x, wide * k, tall, 40 * S * k, team, True)
             z += tall + 13 * S
         w.part = "flag"
         for q in range(4):
-            w.plate(foot + up * (H - 8) + go * (17 + 19 * q) + x * 5 * math.sin(1.6 * q + j), W.unit(x + go * 0.3 * math.cos(1.6 * q)), go, (15 - 2 * q, 4, 18), trim)
+            w.plate(foot + up * (H - 8) + go * (17 + 19 * q) + x * 5 * math.sin(1.6 * q + j), W.unit(x + go * 0.3 * math.cos(1.6 * q)), go, (15 - 2 * q, 4, 18), team)
         if j == 1:
             w.sow(foot + up * (H + 6), up, W.BASKET)
             w.part = "nest"
@@ -137,7 +138,7 @@ def ship(w, n):
             nn = W.unit(np.cross(b - a, c - a))
             for h in range(max(1, round(wide / 46))):
                 t = (h + 0.5) / max(1, round(wide / 46))
-                w.plate(l + (q - l) * (0.1 + 0.8 * t) + nn * (1 if s else -1) * (9 + 13 * math.sin(math.pi * v)), nn, q - l, (np.linalg.norm(b - a) / rows * 0.88, 5, wide / max(1, round(wide / 46)) * 0.94), W.TEAMS[(n + 2) % 3] if s else team)
+                w.plate(l + (q - l) * (0.1 + 0.8 * t) + nn * (1 if s else -1) * (9 + 13 * math.sin(math.pi * v)), nn, q - l, (np.linalg.norm(b - a) / rows * 0.88, 5, wide / max(1, round(wide / 46)) * 0.94), team)
     w.part = "wake"
     for s in (-1, 1):
         pts = []
@@ -167,7 +168,7 @@ def swell(w):
             if not clear or k == 60:
                 if len(run) > 4:
                     w.part = "swell"
-                    w.rod(np.array(run), 25, 6, 48, W.TEAMS[(0, 1)[j % 2]] if j % 4 else W.TEAMS[2], normal=lambda c, l=lift, o=lon: W.unit(c) + 0.25 * math.cos(o * 11) * np.cross(F[:, 1], W.unit(c)))
+                    w.rod(np.array(run), 25, 6, 48, W.BLUE, normal=lambda c, l=lift, o=lon: W.unit(c) + 0.25 * math.cos(o * 11) * np.cross(F[:, 1], W.unit(c)))
                     if j % 3 == 0:
                         p = run[len(run) // 2]
                         w.sow(W.unit(p) * (np.linalg.norm(p) + 6), W.unit(p), W.WATER)
@@ -181,9 +182,18 @@ def swell(w):
             w.plate(p, nn, W.tangent_pair(nn)[0], (12, 6, 15), W.BLUE)
 
 
+def weather(w):
+    """What the wind is carrying: small round clouds, all their flat feet turned to the sea."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "cloud"
+    for k, p in enumerate(e.places(52, 105, 245, low=640)):
+        setting.cloud(w, p, W.unit(p), min(150, 0.92 * float(e.clear(p)[0])), W.TEAMS[2] if k % 5 == 0 else W.BLUE, W.TEAMS[0] if k % 2 else W.TEAMS[2], k)
+
+
 def build(w):
     for n in range(len(SHIPS)):
         ship(w, n)
+    weather(w)
     swell(w)
     land.first(w, "jib")
 
@@ -202,7 +212,7 @@ SHOTS = {
     "deck": by(5, -150, 74, 190, 160, 200, 96),
     "masthead": by(3, -190, -120, 520, 220, 40, 92),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.45},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

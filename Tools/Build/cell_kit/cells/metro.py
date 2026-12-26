@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import detail
 import world as W
 
 KEY = "metro"
@@ -250,6 +251,8 @@ def build(w):
         w.sow(clear[j] * 448, clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
     for d in [x for x in W.fibonacci(260) if abs(x @ LINES[2][0]) > 0.24 and all(angle(x, m) > a + 0.1 for m, a in MOUTHS)][:44]:
         w.sow(d * (WALL - 8), -d, W.WATER)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, train=W.TEAMS[2], floor=W.TEAMS[1], station=W.TEAMS[1], stair=W.TEAMS[1], rail=W.TEAMS[0], tunnel=W.TEAMS[0])
 
 
 def eye(at, to, up=None, fov=84):
@@ -276,5 +279,5 @@ FLORA = [
     {"species": "RootCurtain", "element": "Charge", "count": 6, "cap": 8, "sites": W.WATER, "scale": 1.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Centipede", "Time"), ("Centipede", "Charge"), ("Flittermouse", "Mass"), ("Firefly", "Space"), ("Beetle", "Charge"), ("Isopod", "Mass"))]
+    ("Centipede", "Time"), ("Centipede", "Charge"), ("Flittermouse", "Mass"), ("Firefly", "Space"), ("Silkmoth", "Charge"), ("Isopod", "Mass"))]
 HIVES = []

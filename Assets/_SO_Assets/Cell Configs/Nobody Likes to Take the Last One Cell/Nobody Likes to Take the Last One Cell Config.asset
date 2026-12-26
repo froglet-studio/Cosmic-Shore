@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Likes to Take the Last One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Likes to Take the Last One
+  Description: The inside of a biscuit tin, with the lid off, on a Sunday. There were forty in here at three o'clock. The core is the last one. Two hands came in for it at the same moment, one from each side, and they both stopped, and that was twenty minutes ago. No, no, somebody is saying, you have it. I could not possibly. The core is a custard cream, and it had made its peace with this sort of thing by about half past three. It does not mind which. There is a jammy one round the back with a bite out, who was put back, and who does not wish to discuss it. It is only the waiting. The tea is going cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8cc20e3fd4d48290fe3ccc59fd7eb64c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81d6fd0cdb659d071b5ebb5a72e5e973, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 124468200
+    RestlessExitVolume: 124465000
+    FrenzyEnterVolume: 124533600
+    FrenzyExitVolume: 124524000

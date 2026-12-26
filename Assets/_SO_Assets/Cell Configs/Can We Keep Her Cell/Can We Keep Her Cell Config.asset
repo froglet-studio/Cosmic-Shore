@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can We Keep Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can We Keep Her
+  Description: A cave in a wood, with three bears in it. They went out for ten minutes. They have come back and there is somebody in the little bed. The core is the father. He has said the thing about the porridge, and he has said the thing about the chair, and he is sorry now that he used the big voice for both. She did not wake up. Nobody has asked yet how the middle bowl was too cold, when it was all out of one pot, but the mother has been looking at it. It was not locked, he says. We never lock it. We are bears. The little one has not said anything about his porridge. He has not said anything about his chair. He has fetched her his other blanket. He has got one question.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b94f35de03f0807ca715dc3a36dda1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 516f6d44552b8d4529ba363b516240e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 318779200
+    RestlessExitVolume: 318776000
+    FrenzyEnterVolume: 318838600
+    FrenzyExitVolume: 318829000

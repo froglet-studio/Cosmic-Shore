@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -112,6 +113,8 @@ def build(w):
                 w.plate(c + h * (j - 2.5) * 19 + x * 23 + h * 8, e + x * 0.18, x + h * 0.5, (11, 3, 40 - 3 * abs(j - 2)), dom)
         b = T.ground(d, s, 170 + 90 * (i % 4) / 3, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaflet=W.TEAMS[0], trunk=W.TEAMS[1], rib=W.TEAMS[2], nut=W.TEAMS[2], drift=W.TEAMS[2])
 
 
 D0, G0 = GATES[0], WAYS[0]

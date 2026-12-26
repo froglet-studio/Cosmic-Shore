@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -59,8 +60,8 @@ def leaftree(w, foot, d, H, dom, spots, k):
         w.rod([e(t) for t in np.linspace(0.03, 1, 7)], wide, wide * 0.8, 30, dom, normal=up, taper=lambda t: 1.1 - 0.4 * t)
         s = np.cross(up, g)
         w.part = "leaflet"
-        for j in range(5 if deep else 7):
-            t = 0.30 + 0.70 * j / (4 if deep else 6)
+        for j in range(4 if deep else 5):
+            t = 0.30 + 0.70 * j / (3 if deep else 4)
             for q in (-1, 1):
                 a = 1.15 - 0.55 * t
                 h = W.unit(g * math.cos(a) + s * q * math.sin(a) - up * (0.10 + 0.22 * t))
@@ -121,6 +122,8 @@ def build(w):
         if kind == "leaf":
             o = T.round_about(d, i * 1.7)
             w.sow(foot + d * 200 + o * 34, o, W.LEDGE)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, vase=W.TEAMS[1], leaflet=W.TEAMS[0], stalk=W.TEAMS[0], arm=W.TEAMS[0], tower=W.TEAMS[2], berry=W.TEAMS[2], floret=W.TEAMS[2], corm=W.TEAMS[2])
 
 
 D0 = T.spread(17, 769, jitter=0.3)[2]

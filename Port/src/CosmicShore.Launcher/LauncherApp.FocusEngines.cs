@@ -48,6 +48,8 @@ namespace CosmicShore.Launcher
         readonly FocusEngine _engA = new("A"), _engB = new("B");
         FocusEngine? _playing;                    // the view that has the person's keys and mouse
         bool _engineWanted, _engineReload;
+        TestSceneLink.Scene? _linkScene;          // the link this window was opened from: its level is picked, and A's first start is its own
+        bool _linkStarted;
 
         static int FreePort()
         {
@@ -71,7 +73,8 @@ namespace CosmicShore.Launcher
             {
                 "--hidden", "--size", $"{size.w}x{size.h}", "--control-port", e.Port.ToString(CultureInfo.InvariantCulture), "--link", LinkBase(e),
             };
-            args.AddRange(LevelArgs());
+            // where a link wanted its window means nothing here: the level is in this window's view
+            args.AddRange(e == _engA && _linkScene is { } scene && !_linkStarted ? (scene with { At = null }).PlayerArgs() : LevelArgs());
             e.Asked = size;
             return args.ToArray();
         }
@@ -102,7 +105,10 @@ namespace CosmicShore.Launcher
                 _engA.Link = new EngineLinkClient(LinkBase(_engA));
                 _engA.StartedAt = DateTime.UtcNow;
                 _chat.GamePort = _engA.Port;
-                _jobs.Play(EngineArgs(_engA), silent: true);
+                // a link's game has its sound, as it has when it opens with no window of Amoebius; the window's own is silent
+                bool link = _linkScene != null && !_linkStarted;
+                _jobs.Play(EngineArgs(_engA), silent: !link);
+                _linkStarted = true;
             }
             bool reel = _layout == FocusLayout.Reel;
             if (reel && _engB.Proc == null && _jobs.GameRunning && !_jobs.Busy && File.Exists(_jobs.PlayerExe)) StartEngineB();

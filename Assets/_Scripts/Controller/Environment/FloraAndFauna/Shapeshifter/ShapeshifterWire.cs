@@ -69,6 +69,43 @@ namespace CosmicShore.Gameplay
         public override int GetHashCode() => HashCode.Combine(Epoch, Form, Target, Prisms, StartTime, Seconds);
     }
 
+    /// <summary>
+    /// The crystals a free shapeshifter has MINTED by eating and still carries (<see cref="FaunaExtraChannel.ShapeshifterMinted"/>,
+    /// channel 19; protocol 59). Each peer frees its own copy of a crystal (Docs/ECOSYSTEM_NETWORK_SYNC.md: "each peer
+    /// drops its own crystal"), so a guest must know what a body carries when it dies: the host publishes this each
+    /// time the set changes, and a puppet's death frees what it last read as lime, as the host's frees its own.
+    /// <para>Pure C#, bytes: the version, the count, then one token (<see cref="ShapeshifterRecipes.Token"/>, 0-15) each.</para>
+    /// </summary>
+    public static class ShapeshifterMintedWire
+    {
+        public const byte Version = 1;
+        /// <summary>The most tokens a payload carries (a shapeshifter carries at most four).</summary>
+        public const int MostTokens = 8;
+        public const int MaxSize = 2 + MostTokens;
+
+        /// <summary>Writes <paramref name="tokens"/> (the first <see cref="MostTokens"/>) to <paramref name="to"/>; the bytes written.</summary>
+        public static int Write(System.Collections.Generic.IReadOnlyList<int> tokens, Span<byte> to)
+        {
+            int n = Math.Min(tokens.Count, MostTokens);
+            if (to.Length < 2 + n) throw new ArgumentException($"needs {2 + n} bytes", nameof(to));
+            to[0] = Version;
+            to[1] = (byte)n;
+            for (int i = 0; i < n; i++) to[2 + i] = (byte)Math.Clamp(tokens[i], 0, 255);
+            return 2 + n;
+        }
+
+        /// <summary>False for a payload this build cannot read (short, another version, or a count past its bytes):
+        /// the puppet keeps what it had. <paramref name="into"/> is cleared and filled on success.</summary>
+        public static bool TryRead(ReadOnlySpan<byte> from, System.Collections.Generic.List<int> into, int tokens)
+        {
+            if (from.Length < 2 || from[0] != Version || from[1] > MostTokens || from.Length < 2 + from[1]) return false;
+            into.Clear();
+            for (int i = 0; i < from[1]; i++)
+                if (from[2 + i] < tokens) into.Add(from[2 + i]);
+            return true;
+        }
+    }
+
     /// <summary>Which colony a <see cref="FaunaExtraChannel.ColonyTopology"/> payload describes (its first byte).</summary>
     public enum ColonyTopologyKind : byte
     {

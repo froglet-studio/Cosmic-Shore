@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import detail
 import world as W
 
 KEY = "fossils"
@@ -304,6 +305,8 @@ def build(w):
     for d in [x for x in W.fibonacci(420) if all(angle(x, o[2]) > o[5] + 0.03 for o in BEDS) and all(angle(x, m) > a + 0.1 for m, a in MOUTHS) and all(angle(x, c) > 0.4 for c, _ in CAGES)][:40]:
         w.sow(d * (WALL - 12), -d, W.WATER)
     Q.open_lane(w, STARTS, 100)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, fossil=W.TEAMS[2], print=W.TEAMS[2], pillar=W.TEAMS[1], mud=W.TEAMS[1], cage=W.TEAMS[0])
 
 
 def pillars():

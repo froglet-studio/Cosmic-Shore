@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just About to Leave Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just About to Leave
+  Description: It is a duck. It has got a beak and a neck and a round body and two wings swept back, and it is going at tremendous speed, and it is on the end of a stalk. It is eighteen inches off the ground in some gravel behind a bush in Tasmania. It has been about to go since September. It has had its neck out the whole time. It leans, and it strains, and every so often a small wasp lands on its head, because it thinks it is somebody else, and the head swings right over and shuts the wasp in the duck. And then after a bit it opens, and out he comes, and there it is again, off to Africa. Fly in at the back between the wings, round the core, up the neck, and off the end of the beak.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5112646e1b273f28f3b0c9c91151fa8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7849967f96857f1b78fb10af54a152b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 73314200
+    RestlessExitVolume: 73311000
+    FrenzyEnterVolume: 73361600
+    FrenzyExitVolume: 73352000

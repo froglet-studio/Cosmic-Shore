@@ -12,8 +12,8 @@ SKIES = {
     # nearly nothing out there: the world is alone
     "Abyss": {**NO_NET, "_NebulaStrength": 0.10, "_GalacticBrightness": 0.10, "_CoreBrightness": 0.2, "_AndromedaBrightness": 0.0,
               "_AtmosphereStrength": 0.0, "_StarBaseProb": 0.012, "_StarBrightness": 0.5, "_AmbientStrength": 0.05},
-    # clouds as big as the sky, close enough to fly into
-    "Nursery": {"_CellOverlayStrength": 0.0, "_NebulaStrength": 1.35, "_NebulaScale": 1.15, "_GalacticBrightness": 0.12,
+    # clouds as big as the sky, kept under half strength: any brighter and they are the prisms' own cyan and purple, and hide them
+    "Nursery": {"_CellOverlayStrength": 0.0, "_NebulaStrength": 0.45, "_NebulaScale": 1.15, "_GalacticBrightness": 0.12,
                 "_CoreBrightness": 0.5, "_StarBaseProb": 0.01},
     # many small stars and nothing else
     "Starfield": {**NO_NET, "_NebulaStrength": 0.12, "_StarBaseProb": 0.07, "_StarDensity": 46.0, "_StarBrightness": 1.1,

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Starts at the End of the Nose Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Starts at the End of the Nose
+  Description: He said that he could do it in one line. They said, one line, what, all of it? He said yes. They said, with the eyes? He put down the point of the thing at the very end of the nose, and he began to go round. He did not go in and out. He did not go back. He only went round and round, like water going down a sink, and where there was some light on her he leaned on it, and where there was not he let it off. That is all that is up there. There are no eyes. It is only that the line gets thin, twice, and then remembers. If you put your own nose up against it then there is nobody. You have to come back out to the door, and then there she is, and she has seen you as well. The core is where he started. He said afterwards that the hard part was to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11b8c42211e496451aa85d2bb82c551f, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 866350cd62439c7e4e3bd40b69874dd9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18edf05c8264f6e5bb9fca7d1cedcbe4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 57899200
+    RestlessExitVolume: 57896000
+    FrenzyEnterVolume: 57957600
+    FrenzyExitVolume: 57948000

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -93,6 +94,8 @@ def build(w):
         for j in range(3):
             b = T.ground(d, T.round_about(d, j * math.tau / 3 + i), 142, 2)
             w.sow(b, b, W.BED)
+    blade, shield_, wood = W.TEAMS
+    detail.paint(w, blade=blade, shield=shield_, trunk=wood, bough=wood)
 
 
 D0 = T.spread(N, 751, jitter=0.3)[3]

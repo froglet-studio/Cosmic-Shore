@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Of Course You Are, Dear Cell Config
+  m_EditorClassIdentifier:
+  CellName: Of Course You Are, Dear
+  Description: He has come about the room. He says that he is a rabbit. He is rather a big rabbit, and he is orange, and he has made the ears himself, out of a cereal box, and one of them has come unstuck. The core is the fox. He has practised the nose. He has said twice that he likes lettuce. Forty rabbits have stopped eating and are looking at him over the edges of their bowls. They knew the minute he got stuck in the door. It is only that it is a very cold night, and he did wipe his feet, and he has not got a coat. So grandmother has moved everybody up, and somebody has found him a chair, and he has been asked if he would like the leaf with the holes in or the leaf without. Nobody is going to say anything. The smallest one is. It has just taken a breath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0d1b97604530777061f63b6cc336067, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27a42af623641b6f9c8157466105bf69, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15300
+    RestlessExit: 15100
+    FrenzyEnter: 29600
+    FrenzyExit: 29000
+    RestlessEnterVolume: 210140200
+    RestlessExitVolume: 210137000
+    FrenzyEnterVolume: 210199600
+    FrenzyExitVolume: 210190000

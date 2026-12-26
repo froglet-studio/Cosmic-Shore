@@ -10,6 +10,7 @@ import numpy as np
 
 import bodies as B
 import detail as D
+import land
 import room
 import world as W
 
@@ -217,6 +218,7 @@ def build(w):
     B.plots(w, W.BASKET, 9, air=(620, 860))
     B.plots(w, W.WATER, 9, air=(620, 1060))
     room.open_starts(w)
+    land.first(w, "eye", "nostril", "lip")
 
 
 SHOTS = {

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Did You Shut the Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: Did You Shut the Window
+  Description: A wall of dust stands four streets high and right across the world, and it is rolling over a village. Its front is all billows, heaped up on one another with deep folds between them. Ahead of it the palms lean, doors bang and everybody is running the same way. Go along the front, up over the top, and down into the dim part where the wind is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2688e725d72707fa5cf7baa5c19bb7a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9f749af02e0cfbaea68538db1c084a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 24580200
+    RestlessExitVolume: 24577000
+    FrenzyEnterVolume: 24630600
+    FrenzyExitVolume: 24621000

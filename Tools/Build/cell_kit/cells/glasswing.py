@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import detail as D
+import setting
 import world as W
 
 KEY = "glasswing"
@@ -186,6 +187,20 @@ def litter(w, rng):
         n += 1
 
 
+def around(w):
+    """The edge of the pond: bulrushes standing about them, and the rings where something has just touched the water."""
+    e = setting.Empty(w, np.array(SHOTS["whole"]["pos"]), 460)
+    up = FLIES[0].up
+    lean = lambda p: W.unit(up - W.unit(p) * (up @ W.unit(p)) * 0.6) + 0.16 * np.cross(up, W.unit(p))
+    for k, L in enumerate(e.lines(15, lean, 700, 95, 250, 380)):
+        setting.reed(w, L, W.TEAMS[1], W.TEAMS[2], seed=k)
+    e.see()
+    w.part = "ripple"
+    for k, p in enumerate(e.places(6, 130, 330)):
+        for r in (42, 78, 116):
+            w.ring(p, W.unit(up + 0.2 * W.unit(p)), r, 34, 7, max(8, int(r / 6)), W.BLUE, face="axis")
+
+
 def build(w):
     rng = np.random.default_rng(SEED)
     for i, fly in enumerate(FLIES):
@@ -199,6 +214,7 @@ def build(w):
     litter(w, rng)
     a, b, c = W.TEAMS
     D.paint(w, tail=c, wing=a, adrift=a, litter=a, eye=b, body=b, leg=b)      # clear wings, a gold tail, a purple body
+    around(w)
 
 
 _n = lambda v: [float(round(x)) for x in v]

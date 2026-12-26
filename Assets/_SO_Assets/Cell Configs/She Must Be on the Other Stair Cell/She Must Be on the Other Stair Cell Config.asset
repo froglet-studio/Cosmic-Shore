@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Must Be on the Other Stair Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Must Be on the Other Stair
+  Description: There is a castle with two staircases in one tower. They wind round and round in the same space, one inside the turns of the other, and they never touch, so that somebody going up and somebody coming down can wave across the middle all the way and never once meet. It was a very clever idea. Two people arranged to meet on the stairs at noon. Fly up between one flight and the next, all the way round the core, and out between the columns and back in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df8ce997679c03dfe7b6b947701049bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02b56507bb183ed0f576ae57f6eaa01c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 73107200
+    RestlessExitVolume: 73104000
+    FrenzyEnterVolume: 73154600
+    FrenzyExitVolume: 73145000

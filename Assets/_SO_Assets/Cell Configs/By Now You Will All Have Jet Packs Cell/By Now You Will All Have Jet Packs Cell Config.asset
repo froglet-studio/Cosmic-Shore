@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: By Now You Will All Have Jet Packs Cell Config
+  m_EditorClassIdentifier:
+  CellName: By Now You Will All Have Jet Packs
+  Description: The inside of a biscuit tin, under a playing field. A class of eight year olds buried it, with a trowel, and a short speech. It is to be opened in a hundred years. There is a letter, which says that by now you will all have jet packs. There is a robot made of egg boxes, to show what the robots will look like. There is a watch that goes beep. It has gone beep every hour for forty years, and nobody has liked to say anything. The core is a cheese sandwich. Somebody put it in so that the people of the future would know about sandwiches. It has had a lot of time to itself. It has grown a coat, and a bit of a beard, and some opinions. It says that it is going to be asked to say a few words.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bbeef3935d84bdf67a04729a694cc85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdedbf4391d5e5a0600a0c4dd4c13bbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 220319200
+    RestlessExitVolume: 220316000
+    FrenzyEnterVolume: 220384600
+    FrenzyExitVolume: 220375000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is the Broom Cupboard Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is the Broom Cupboard
+  Description: Whoever dug this could not make up their mind. There are doors on the walls, and in the floor, and there are doors on the ceiling with the handles on the wrong way up. There are big ones, with studs in. There are very small ones, for something that wears a hat. Some have been here so long that the stone has grown round the hinges. One has a bell. They are all just a little bit open, and there is light coming out, and it is not the same kind of light. Behind one of them there is a summer, and it goes all the way to the sea. Behind one of them somebody is laughing. Behind one of them there are some brooms. The core is a door knob. It has no door. It says that you only get the one go, but it says it to everybody, and people do keep coming back for their coats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8dd25c4c36a440390dfcff7962b48218, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a52a9b003f1281e995cdb579e0021442, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 26600
+    FrenzyExit: 26000
+    RestlessEnterVolume: 396462200
+    RestlessExitVolume: 396459000
+    FrenzyEnterVolume: 396599600
+    FrenzyExitVolume: 396590000
