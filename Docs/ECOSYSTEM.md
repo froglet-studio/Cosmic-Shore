@@ -15406,6 +15406,14 @@ And three that make something out of themselves, or out of mud:
 
 They ask for a creature that goes through its answers one at a time and has a last one nobody would guess, for one that makes a room round itself out of one line, and for one that throws a pot, stops it up and goes on to the next.
 
+And three that go round and come back, two of them in a hurry:
+
+- **It Always Comes Back to the Same Place**: a limpet seen from underneath, with the core as the foot it holds on with and the ribbed shell as a roof.
+- **It Has Not Been Down Since Tuesday**: an albatross with its wings right round the core, bringing a squid to the chick on its nest.
+- **It Can Fly, It Cannot Be Bothered**: a roadrunner with a lizard in its bill, and eleven legs going round the core like spokes.
+
+They ask for a creature that comes home to one place and wears the ground there to its own shape, for one that takes its height from the wind and pays nothing for it, and for one so fast that its legs are in all their places at once.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

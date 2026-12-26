@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Always Comes Back to the Same Place, It Has Not Been Down Since Tuesday and It Can Fly, It Cannot Be Bothered (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Always Comes Back to the Same Place**: does it read as a limpet from below, and is there room to fly between the foot and the roof?
+2. **It Has Not Been Down Since Tuesday**: follow one wing from shoulder to tip and jump to the other. Do the bird and the chick read?
+3. **It Can Fly, It Cannot Be Bothered**: do the legs read as one pair running, or as a tangle?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Please Do Not Upset It, It Is All One Piece and She Never Had a Lesson (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
