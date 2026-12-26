@@ -2947,6 +2947,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nobody Here but Us Branches, It Would Rather Walk and That Noise Is His Chest (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Here but Us Branches**: come in along the bough, go under the core and up past the bird on the left. Do they read as birds at a second look?
+2. **It Would Rather Walk**: come in between its two hands, round the core and up past its chin. Can you get between the fingers and the core, or is it too tight?
+3. **That Noise Is His Chest**: go in between the bags, round the core, up under his chin and out between two feathers of the tail.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Can Come Out Again Later, Please Do Not Pop It and There Is a Nose at the Door (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
