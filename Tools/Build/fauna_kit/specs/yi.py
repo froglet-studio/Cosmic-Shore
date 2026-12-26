@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N, LONG = 2, 58.0
+N, LONG = 2, 122.0
 FORE = {"dir": [0, 0, 1], "amp": 3.6, "waves": 0.2, "pow": 1.4}
 HIND = {"dir": [0, 0, 1], "amp": 2.2, "waves": 0.2, "pow": 1.4, "phase": 2.6}
 SWING = {"dir": [0, 1, 0], "amp": 3.0, "waves": 0.5, "pow": 1.8}
@@ -46,12 +46,12 @@ for k, a in enumerate(K.angles(N)):
     face = rib(f"Face{k}", None, [P(1.8, 10.4), P(7.0, 9.0), P(8.0, 15.0), P(5.0, 21.0), P(2.4, 25.0), P(0.3, 27.0)], (2.1, 1.5), 2.2)
     limbs.append(face)
     limbs.append(rib(f"Lamp{k}", f"Face{k}", [K.along(face, 0.44)[0]] + [P(*q) for q in loop(5.0, 15.6, 1.7, 1.8, 8)], (1.5, 1.5), 1.2))
-    for j, (t, r, z) in enumerate(((0.62, 15.0, 22.0), (0.48, 18.0, 16.0), (0.34, 18.0, 9.0), (0.20, 16.0, 2.0), (0.08, 13.0, -4.0))):          # the brush of a crest
+    for j, (t, r, z) in enumerate(((0.62, 12.6, 14.0), (0.48, 14.6, 8.0), (0.34, 14.8, 2.0), (0.20, 13.4, -4.0), (0.08, 11.6, -9.0))):          # the brush of a crest
         q = K.along(face, t)[0]
         limbs.append(rib(f"Tuft{k}_{j}", f"Face{k}", [q, P(r, z)], (1.6, 0.3), 3.4))
     side = rib(f"Side{k}", None, [P(1.8, 10.4), P(6.0, 0.0), P(8.0, -14.0), P(6.4, -30.0), P(2.8, -46.0), P(1.8, -54.0)], (2.1, 1.5), 3.0)
     limbs.append(side)
-    for j, (t, r, L) in enumerate(((0.96, 7.0, 104.0), (0.86, 21.0, 88.0))):          # four ribbons, each with a paddle at the end
+    for j, (t, r, L) in enumerate(((0.96, 7.0, 78.0), (0.86, 21.0, 68.0))):          # four ribbons, each with a paddle at the end
         q = K.along(side, t)[0]
         r0, z0 = K.rz(q)[0], q[2] + S
         mid = rib(f"Train{k}_{j}", f"Side{k}", [q, P(r0 + (r - r0) * 0.5, z0 - 0.3 * L), P(r, z0 - 0.7 * L), P(r + 2.0, z0 - L)], (1.6, 0.8), 4.0, sway=dict(STREAM, phase=0.8 * j))
