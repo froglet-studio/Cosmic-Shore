@@ -2358,6 +2358,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 214. **Gasterosteus**: ride each in all four elements. Two of two fresh judges named it at the first guess in the first judging, sure 3 and 3, both to the species.
 215. **Poecilia, Ephemera**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (guppy sure 3 and 3; mayfly nymph sure 3 and 2). Both said the nymph's gills could be taken for swimming legs, because they stand on the back.
 216. **Rhaphidophora, Perca**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (cave cricket sure 3 and 3, perch sure 2 and 2). Both found the perch's rear fins empty loops; a ray was added to each afterwards and not judged again.
+217. **Tettigonia**: ride each in all four elements. Two of two fresh judges named it at the first guess in the first judging, sure 3 and 3.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
