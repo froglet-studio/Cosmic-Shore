@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Put the Furniture On, Which One Is Ours, Now We Go Backwards** (2026-12-25), three cells:
+
+- **Put the Furniture On**: Two paddle steamers racing down a wide brown river, one just in front of the other, with sparks coming out of all four chimneys. They have burned the coal and the deck chairs, and that is most of a piano. Everybody in the county has come down to the bank.
+- **Which One Is Ours**: A square where eleven tram lines all go through the middle, in every direction, with the wires over the top. In the only place where nothing goes there is a man on a box with a long iron stick. He has never got one wrong.
+- **Now We Go Backwards**: A mountain that was too steep to go round, so the railway goes up the front of it in zigzags. At each corner the train stops, somebody waves a flag, and it goes up the next bit backwards.
+
 **I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was** (2026-12-25), three cells:
 
 - **I Have Changed My Mind**: A gorge that goes all the way round, with one thin bridge over it and somebody on the end of a very long piece of elastic. Six more are waiting on the bridge, and they have gone quiet. There are goats on the ledges and three rafts on the river.

@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Put the Furniture On, Which One Is Ours, Now We Go Backwards (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Put the Furniture On, Which One Is Ours, Now We Go Backwards". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Put the Furniture On**: Come up the river at the two of them and go between. Then fly along close beside the big wheel, up through the sparks and back over the smoke.
+2. **Which One Is Ours**: Come in down one of the streets between the tall houses and follow a tram across the square, under the wires. Look for the one that somebody is running after.
+3. **Now We Go Backwards**: Follow the track up from the tea, stopping at the first corner and going back the other way, five times. From the top you can look straight down on all of it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was". Never run in Unity. Toy Box, Cell Selector.
