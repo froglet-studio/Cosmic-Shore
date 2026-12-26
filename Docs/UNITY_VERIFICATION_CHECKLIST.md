@@ -2403,6 +2403,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 259. **Markhor**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 3 and 3).
 260. **Nasua**: ride each in all four elements. Two of two fresh judges named it at the first guess (coati, sure 2 and 2). Weak spot: the ear can look like a small horn.
 261. **Cardinalis**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern cardinal, sure 2 and 2). Weak spot: the beak is a few lines beside the solid mask.
+262. **Attacus, Sphyraena**: ride each in all four elements. Two of two fresh judges named each at the first guess (Atlas moth, sure 3 and 3; great barracuda, sure 3 and 2). After the judging the moth's body was carried on to the head, as both judges asked; that version was filmed, not judged again. Weak spot: the barracuda's short bars can read as more fins.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
