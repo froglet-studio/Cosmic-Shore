@@ -42,7 +42,10 @@ own arena, "Surprise me" (the server draws one as the match starts) and every wo
 - The server settles the world once (`GameDataSO.DrawWorld`) and sends it with the game config (protocol 58). A guest's
   cell waits for it before building. "Play again" keeps the pick, and draws again under "Surprise me".
 - A guest's launch panel does not show the pick yet: the guest finds out as the world loads.
-- A replay records the config's name and stands the same world.
+- A guest forgets the last match's world when a new match's controller spawns (`ForgetHostConfig`), so a rematch
+  waits for the host's pick like a first match.
+- A replay records the config's name and stands the same world: in the menu's picture (`ReplayArenaStage`) and in WATCH, which
+  pins it for the launch (`WorldOverride`).
 
 ### Which modes
 

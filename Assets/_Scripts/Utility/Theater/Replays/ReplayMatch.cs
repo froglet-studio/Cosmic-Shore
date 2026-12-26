@@ -64,6 +64,7 @@ namespace CosmicShore.Utility
             StartAt = Mathf.Clamp(seconds, 0f, Recording.Duration);
             CourseSeedOverride.Forced = Summary != null ? Summary.CourseSeed : 0;
             CourseVariantOverride.Forced = Summary != null ? Summary.CoursePoolEntry - 1 : -1;
+            WorldOverride.Forced = Recording.CellConfigName ?? string.Empty;
             gameData.InvokeGameLaunch();
         }
 
@@ -76,6 +77,7 @@ namespace CosmicShore.Utility
             StartAt = 0f;
             CourseSeedOverride.Forced = 0;
             CourseVariantOverride.Forced = -1;
+            WorldOverride.Forced = null;
         }
 
         /// <summary>The seat the local player takes: the recording's first human pilot, else its first track.</summary>
@@ -126,6 +128,7 @@ namespace CosmicShore.Utility
 
             CourseSeedOverride.Forced = Summary != null ? Summary.CourseSeed : 0;
             CourseVariantOverride.Forced = Summary != null ? Summary.CoursePoolEntry - 1 : -1;
+            WorldOverride.Forced = Recording.CellConfigName ?? string.Empty;
             MenuReturnCard.Clear();
         }
     }

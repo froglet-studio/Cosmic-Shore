@@ -488,3 +488,18 @@ items:
   src:
   - 'bugledger/yskha capture_Menu_Main_S2-4min_20261224_151323; bugledger/bidipta capture_Menu_Main_S2_20261224_151156 and
     _163358; Docs/perf/baselines.json; PRs #2892, #3083; Yash, 2026-12-26'
+- id: qa.rematch-and-watch-world
+  name: 'Rematch and WATCH: the guest and the replay stand in the right world'
+  area: qa
+  is: Two matches in different worlds with the same party, then WATCH a match with another world picked.
+  in: x
+  prop:
+    s: add
+    note: 'Not run in Unity or on two machines; the tests (WorldLibraryTests) pass on Amoebius. Both machines on the same build.
+      1) Two machines: Dog Fight in Orb Webs, back to the menu, then Dog Fight in Nautilus with the same party. The guest
+      stands in Nautilus, not Orb Webs. 2) Pick Surprise me and press Play again until the world changes: the guest changes
+      with the host. 3) One machine: play Broadside in Medusae, set the picker to another world, then WATCH that match: it
+      is in Medusae, also after a skip back. 4) WATCH a match played in the home arena, again with another world picked: it
+      stays in the home arena. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Kit worlds in voyages, arena and arcade", 7 and 8.'
+  src:
+  - 'Docs/WORLDS_IN_MODES.md; PR #3079; Yash, 2026-12-26'

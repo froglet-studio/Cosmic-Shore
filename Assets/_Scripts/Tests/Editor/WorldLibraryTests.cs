@@ -13,6 +13,9 @@ namespace CosmicShore.Tests
     {
         static WorldLibrarySO Library => WorldLibrarySO.Load();
 
+        [TearDown]
+        public void ClearPin() => WorldOverride.Forced = null;
+
         [Test]
         public void TheShippedLibrary_HoldsBuildableWorlds_AndEveryModeOnce()
         {
@@ -88,6 +91,46 @@ namespace CosmicShore.Tests
             data.WorldPickFor = GameModes.DogFight;
             data.IsMaelstromMode = true;
             Assert.IsEmpty(data.DrawWorld(), "a Maelstrom round plays its own arena");
+            Object.DestroyImmediate(data);
+        }
+
+        [Test]
+        public void AWatchedReplay_IsPlayedInTheWorldItWasRecordedIn()
+        {
+            var data = ScriptableObject.CreateInstance<GameDataSO>();
+            string recorded = Library.Worlds[0].Config.name;
+            data.GameMode = GameModes.Broadside;
+            data.WorldPick = Library.Worlds[1].Config.name;   // left over from the last match
+            data.WorldPickFor = GameModes.Broadside;
+
+            WorldOverride.Forced = recorded;
+            Assert.AreEqual(recorded, data.DrawWorld());
+
+            data.World = null;
+            WorldOverride.Forced = recorded + " for Some Arena";   // a mode that keeps its own life records this name
+            Assert.AreEqual(recorded, data.DrawWorld());
+
+            data.World = null;
+            WorldOverride.Forced = "Some Arena";
+            Assert.IsEmpty(data.DrawWorld(), "a match in the mode's own arena replays there, whatever was picked last");
+
+            data.World = null;
+            WorldOverride.Forced = null;
+            Assert.AreEqual(data.WorldPick, data.DrawWorld(), "and the next match is played as picked");
+            Object.DestroyImmediate(data);
+        }
+
+        [Test]
+        public void AGuestForgetsTheLastMatchsConfig()
+        {
+            var data = ScriptableObject.CreateInstance<GameDataSO>();
+            data.World = Library.Worlds[0].Config.name;
+            data.CourseVariant = 3;
+            data.GameConfigSynced = true;
+            MultiplayerMiniGameControllerBase.ForgetHostConfig(data);
+            Assert.IsNull(data.World, "null, not empty: empty would mean the mode's own arena is known");
+            Assert.AreEqual(-1, data.CourseVariant);
+            Assert.IsFalse(data.GameConfigSynced);
             Object.DestroyImmediate(data);
         }
 

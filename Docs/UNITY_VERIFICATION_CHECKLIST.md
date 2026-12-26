@@ -3783,7 +3783,10 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 4. **Brood Rush in Nautilus.** The shell stands, no plants grow, the 30 s brood clock runs and a held nucleus scores.
 5. **Two machines, Dog Fight in Orb Webs.** Guest and host stand in the same world and see each other in the same places.
 6. **A voyage to Keeper's Rest or The Lattice Pens.** The destination is Medusae or Combwild, drawn whole and not as scattered prisms. Watch the frame rate as the cell streams in, on a phone too.
-7. **A replay** of the match in step 2 stands Medusae.
+7. **A replay** of the match in step 2 stands Medusae, in the menu's picture and in WATCH. Before WATCH, set the picker to another world: it must still be Medusae. A
+   replay recorded in the home arena stays there, and a skip back keeps the world.
+8. **Two machines, rematch.** Dog Fight in Orb Webs, back to the menu, then Dog Fight in Nautilus with the same party. The guest
+   stands in Nautilus, not Orb Webs. Do it again through Play again, and once with the guest's connection slowed.
 
 ## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
 
