@@ -59,7 +59,10 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b9c4d7e2a1f34b8cd5e6f0a39b8d1c77, type: 2}
   - Name: Piranha
     ElementConfigs:
-    - {fileID: 11400000, guid: b8f6ead6f21447acb7ac74b9e8ccf1a3, type: 2}
+    - {fileID: 11400000, guid: acb7f44182a2f8deb8bc45070b369aac, type: 2}
+    - {fileID: 11400000, guid: 8a9d01ef173cf18330a76896d9f74be3, type: 2}
+    - {fileID: 11400000, guid: cf269f5d413b6ca38bdc152eec8b4669, type: 2}
+    - {fileID: 11400000, guid: 2f549c137e4146def1f18adc7f2b87de, type: 2}
   - Name: Swarm
     ElementConfigs:
     - {fileID: 11400000, guid: e20c8e8ef02af26b9ce959fec6d4f293, type: 2}
@@ -4390,7 +4393,7 @@ MonoBehaviour:
   - Species: Worm Colony
     Description: "A segmented giant worm that hunts mass and lunges at ships with fanged jaws. Cut it in two and you get two worms; every segment drops a crystal. Sheds segments when starved."
   - Species: Piranha
-    Description: "A fast pack of eight tiny, always-hungry fish that eat any team's trail and pull toward the middle of the cell. Charge crystals. Starves in 40s without trail."
+    Description: "three piranhas in a ring, open toothed mouths at the heart, deep bodies, heavy lower jaws, a fin above and a forked tail"
   - Species: Swarm
     Description: "The SORT swarm: about 240 tadpoles that sort themselves into one animal per element (Charge pufferfish, Mass whale, Space jellyfish, Time dragonfly). Kill its main element and it molts into another. Eats flora only."
   - Species: Swarm Field
