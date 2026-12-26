@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Could Only Fold It Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Could Only Fold It Again
+  Description: It is a piece of paper. Fold it in half. Now it is twice as thick, and that is not very much. Fold it in half again. After seven it is as thick as an exercise book, and you will have to sit on it. That is where most people stop. But if you could go on, if you only could, then ten would be as thick as your hand, and at fourteen it is taller than you are, and it is getting very narrow. At twenty-three you could stand on the top and you would want a coat. At thirty it is out in space. And at forty-two folds it is on the moon. It is one piece of paper. A girl at school was told that nobody could do more than eight, and she got a roll of lavatory paper three quarters of a mile long, and she took it to a shopping centre, and she did it twelve times. She had crumbs on her knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49908a94698f24a62b5d95716b9e520e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50d9b1069d4305b091868c4a48183a0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e72c6593be9ec0f843420d93fffe1333, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 20229200
+    RestlessExitVolume: 20226000
+    FrenzyEnterVolume: 20275600
+    FrenzyExitVolume: 20266000

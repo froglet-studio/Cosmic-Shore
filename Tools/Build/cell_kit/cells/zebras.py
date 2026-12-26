@@ -15,7 +15,7 @@ KEY = "zebras"
 SEED = 541
 NAME = "Where One Stops"
 DESCRIPTION = "Two zebras are resting with their necks crossed over the core, so that each can watch the other's back. Fly along the stripes from tail to nose, over the crossing, and back down the stripes of the other one."
-PARTS = {"nucleus": "SeedHead", "membrane": "Mudflat", "cytoplasm": ("Grain", "layers"), "sky": "Twilight"}
+PARTS = {"nucleus": "Tuft", "membrane": "Mudflat", "cytoplasm": ("Tracks", "layers"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "two living zebras, in the middle of the day",
     "today": "a hunter that sees two creatures side by side always knows which one it is after",

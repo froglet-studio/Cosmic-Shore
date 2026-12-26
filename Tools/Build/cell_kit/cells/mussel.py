@@ -16,7 +16,7 @@ KEY = "mussel"
 SEED = 1179
 NAME = "It Has Tied Itself Down"
 DESCRIPTION = "It lives where the sea breaks, which nobody else wants to do, and it has not got anything to hold on with. So it has made some rope. It makes it in its foot, a thread at a time, and puts out the foot and glues the end to the rock, and then it does another one over there. When the waves come round to the other side it cuts a few and ties some more. Fly down between the ropes, find the foot putting out a new one, and come up into the shells past the core."
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Scallops", "membrane": "Starfish", "cytoplasm": ("Seabed", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living mussel on a rock where the sea breaks",
     "today": "a creature holds on with what it has",

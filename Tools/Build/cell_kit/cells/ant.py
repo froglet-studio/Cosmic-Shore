@@ -16,7 +16,7 @@ KEY = "ant"
 SEED = 353
 NAME = "Fifty Times Its Weight"
 DESCRIPTION = "One ant has picked up the core and is walking home with it. Fly between its jaws, through the arches of its six legs, and back along the line of leaf carriers that follow it round the wall."
-PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Marchers", "membrane": "Canopy", "cytoplasm": ("Foragers", "streams"), "sky": "Sunburst"}
 ORIGIN = {
     "maker": "a living ant, one of the many, who happened to find it",
     "today": "the core stays in the middle",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Always Rains Fish in June Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Always Rains Fish in June
+  Description: It happens every year. There is a day in May, or in June, when the sky goes black, much too black, and everybody goes indoors and shuts the windows, and there is thunder, and it rains harder than you would think there was room for. Nobody goes out. You do not go out in it, that is the rule. And then it stops, and they open the doors, and the streets are full of fish. Small silver ones, still jumping. There is not a river there. The sea is a hundred miles away. They get the buckets. Everybody goes, and the children go under the cars for them, and nobody sells any, because you can not sell a thing that fell out of the sky, you have to give it to whoever has not got enough. Some people say that a priest asked for it, a long time ago, when everybody was hungry. Some men came from a magazine, and they looked at the fish, and all of the fish were blind. So it may be that they come up, and not down. It may be that there is a river underneath, in the dark, and the rain fills it, and out they come. Nobody has seen it from outside, because of the rule. They have a party for it now, with a band. The core is the cloud. It has been told about the river. It would rather not say, but look at its mouth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 092b1f80f9f9f5971d1897bb933bc4ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fde03791c7d2f744ab3dfedbe96cfc2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 46746200
+    RestlessExitVolume: 46743000
+    FrenzyEnterVolume: 46811600
+    FrenzyExitVolume: 46802000

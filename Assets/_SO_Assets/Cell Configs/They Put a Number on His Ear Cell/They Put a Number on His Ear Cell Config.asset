@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put a Number on His Ear Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put a Number on His Ear
+  Description: He had it cut out of a mountain, three thousand years ago, and he had himself put on the front of it four times, sixty-five feet high, sitting down, so that anybody coming up the river would have a think about it. Then they wanted to build a dam. The river was going to come up, and it was going to go over his head. People said that somebody ought to do something. Somebody said, put a glass wall round it, and people can go down in a lift and look at him with the fish. In the end they just cut it up. They had to do it with hand saws at the front, because a big saw makes a wide cut, and you would see it on his nose. They cut him into a thousand and thirty-six pieces, and they put a number on every one, on the back, where it does not show. They carried him up the hill and put him together again, exactly the same way round. It took four years. The old king had made it so that the sun comes in at the door two times a year, and goes all the way down to the end, and shines on him. They worked it out very carefully. It still does. It is one day late. The core is his face. It is on the way up. He has had his eyes open the whole time and he has not said anything, and there is a man underneath with a paintbrush who is hoping that he got the ears the right way round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1c710158475291678c9800011120ebe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c44232c682527561fad26cb1c59858c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 26700
+    FrenzyExit: 26100
+    RestlessEnterVolume: 169977200
+    RestlessExitVolume: 169974000
+    FrenzyEnterVolume: 170030600
+    FrenzyExitVolume: 170021000

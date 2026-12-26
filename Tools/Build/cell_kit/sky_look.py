@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection"}
 
 
 def numbers(name=None):
@@ -199,11 +199,58 @@ def _sisters(m, d):
     return light, show
 
 
+def _halos(m, d):
+    if m["_HaloStrength"] < 0.001:
+        return 0.0
+    w, size, count = m["_HaloWidth"], m["_HaloSize"], m["_HaloCount"]
+    away = np.arccos(np.clip(d @ unit(m["_HaloDirection"]), -1, 1))
+    ring = np.clip(np.floor(away / (size / count) + 0.5), 1, count)
+    off = np.abs(away - ring * size / count)
+    ink = (1 - step(w, w * 2.4, off) + 0.22 * np.exp(-off / (w * 6))) * (away <= size + w * 30)
+    out = (ring - 1) / max(count - 1, 1)
+    ink = ink * (0.45 + 0.75 * noise(d * 5 + (ring * 7)[:, None])) * (1.25 - 0.75 * out)
+    hue = np.clip(out * 1.4 - 0.4, 0, 1)[:, None]
+    return (m["_CoreHaloColor"] * (1 - hue) + m["_CellOverlayColor"] * hue) * ink[:, None] * m["_HaloStrength"]
+
+
+def _ridges(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_RidgeStrength"] < 0.001:
+        return light, show
+    rise, mirror = m["_RidgeRise"], m["_RidgeMirror"]
+    on = np.flatnonzero(d[:, 1] - m["_RidgeHeight"] <= rise * 1.7)
+    e = d[on]
+    up = e[:, 1] - m["_RidgeHeight"]
+    water = (up < 0) & (mirror > 0.001)
+    up = np.where(water, -up + (noise(e * (9.0, 130.0, 9.0)) - 0.5) * 0.10 * rise, up)
+    around = e * (1.0, 0.0, 1.0)
+    around = around / np.maximum(np.linalg.norm(around, axis=1, keepdims=True), 1e-4) * m["_RidgeScale"]
+    tent = lambda p: 1 - np.abs(2 * noise(p) - 1)
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    for k in range(4):
+        far = k / 3
+        p = around * (1 + 0.45 * k) + k * 17.0
+        line = tent(p) * 0.6 + tent(p * 2.1 + 31.0) * 0.28 + tent(p * 4.7 + 57.0) * 0.12
+        below = rise * (0.05 + 0.62 * far + (1 - 0.35 * far) * line) - rise * 0.25 * (1 - far) - up
+        cover, deep = step(-0.0012, 0.0012, below), np.maximum(below, 0)
+        body = (0.02 + 0.16 * far * far + np.exp(-deep / (0.05 * rise)) * (0.16 + 0.34 * far)) * np.exp(-deep * 5)
+        glow += (body * cover * seen)[:, None] * m["_CellOverlayColor"]
+        seen = seen * (1 - cover)
+    glow *= np.where(water, mirror * np.exp(-up * 2.5), 1.0)[:, None]
+    seen = np.where(water, 0.45 + (seen - 0.45) * mirror, seen)
+    light[on] = glow * m["_RidgeStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_RidgeStrength"], 1.0)
+    return light, show
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
-    return ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light
+    sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
+    light, show = _ridges(m, d)
+    return sky * show[:, None] + light
 
 
 def whole(m, d):

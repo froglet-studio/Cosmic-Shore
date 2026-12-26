@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Wrong and It Came Out Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Wrong and It Came Out Right
+  Description: There is an ox at the fair, and it is standing on a platform and thinking of nothing. You pay sixpence, and you write down on a card what you think it weighs. The butcher has a go. The vicar has a go. There is a lady who has never seen an ox from this side. One of them says it is as heavy as a piano, and one says a good deal more, and there is a small boy who puts nine. Nobody gets it. And an old man who thought very little of people went and asked if he could have all of the cards when they had done with them. He took them home and put them in a row, from the silliest little one to the silliest big one, and he looked at the one in the middle. It was out by nine pounds. When he added them up and shared them out it was out by one. He had been hoping to show that they were fools. He wrote it down all the same, and he sent it in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc8327f920a2aa0f42e1c415f1762870, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4edf76e5560cc65883094af243a1e562, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 16968200
+    RestlessExitVolume: 16965000
+    FrenzyEnterVolume: 17014600
+    FrenzyExitVolume: 17005000

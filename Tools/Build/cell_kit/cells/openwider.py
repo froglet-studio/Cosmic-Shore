@@ -297,7 +297,7 @@ SHOTS = {
     "digger": front(DIGGERS[1], 3.0, 560, 300, 530, 0),
     "dangler": look(BACK * 330 + SIDE * 420 + AXIS * 330, BACK * 900 + AXIS * 330),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "even"), "sky": "Nave"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

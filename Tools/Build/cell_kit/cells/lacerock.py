@@ -118,7 +118,7 @@ SHOTS = {
     "out": eye(warp(_wide, -0.1), warp(_wide, 0.8), 98),
     "lace": eye(warp(_small, 1.0) * 1.08, warp(_small, 0.3) + W.tangent_pair(_small)[0] * 60, 96),
 }
-PARTS = {"nucleus": "DesertRose", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "cytoplasm": ("Drought", "streams"), "sky": "Sunburst"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},
     {"species": "GhostBells", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 0.6},

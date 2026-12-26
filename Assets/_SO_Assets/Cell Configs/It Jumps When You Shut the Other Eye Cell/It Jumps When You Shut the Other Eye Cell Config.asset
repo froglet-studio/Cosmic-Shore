@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Jumps When You Shut the Other Eye Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Jumps When You Shut the Other Eye
+  Description: Put your thumb up, a long way out in front of you. Shut one eye. There is the thumb, and it is right in front of the church. Now shut the other one instead. It has jumped. It is in front of the post office. It has done nothing of the kind, it is your thumb, and you have been holding it. But you have got two eyes, and they are in two places. If you put it nearer then it jumps more. If somebody holds it for you across the street then it hardly jumps at all. So if you know how far apart your eyes are, you can say how far off the thumb is. And that is how they do the stars. They look at one in January. Then they wait until July, and by then we are all round on the other side of the sun. That is as far apart as we can get our eyes. And the near ones have jumped. It was by about as much as the width of a coin that somebody is holding up three miles away. He waited a year and a half to say so, in case.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 834e0660db820ceae340e377dca08b57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a10e314caa3616dc23fd9c3108023031, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 12260200
+    RestlessExitVolume: 12257000
+    FrenzyEnterVolume: 12307600
+    FrenzyExitVolume: 12298000

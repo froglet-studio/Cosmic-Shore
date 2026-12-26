@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Should See the Rest of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Should See the Rest of It
+  Description: People do walk past it. It is a bush. It is grey, and it has got eleven leaves, and a beetle. They say is that all there is. There is a well man, though, and he was digging a well once, and he had gone down past the sand, and the red stone, and the shells, and the other sand, and he was so far down that the sky was a sixpence. And there was a root there, going the other way. It said nothing. It was in a hurry. They had been at it a hundred years, those two, the one on the top and the one on the bottom, and the one on the bottom sends the water up, and the one on the top sends down what it is like out. Hot, mostly. It is the same bush. It is as tall as a cathedral and nearly all of that is manners. Fly down from the beetle, in between the big ones, once round the light where they part to let it by, and then follow the thin one, right down, to where it is dark, and there is a very small drip.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2275bae8254948c8747c0f75f55344e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f68f46bd204d2e9d052d63f740ed0d73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 63641200
+    RestlessExitVolume: 63638000
+    FrenzyEnterVolume: 63688600
+    FrenzyExitVolume: 63679000

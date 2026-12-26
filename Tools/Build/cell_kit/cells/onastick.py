@@ -134,7 +134,7 @@ SHOTS = {
     "above": eye(AX * 1130 + S * 60, [0, 0, 0], 112, -T),
     "inthethreads": eye(at(2.2, 1010, 40), at(1.2, 300, 0), 104),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Feast", "membrane": "Cutlery", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Dahlia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PaperLantern", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

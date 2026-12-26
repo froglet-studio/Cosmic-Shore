@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like to Be Home for Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like to Be Home for Tea
+  Description: He sells brushes. There are fifteen towns, and he has to go to every one of them once, and come home, and he would like to know the shortest way. That is all he wants to know. You would think that you could tell him. You can't just go to the nearest one every time, because you end up a long way from home with one left over. You could try them all. There are forty-three thousand million ways of doing it, if you do not mind which way round. If he had twenty-five towns then all the computers in the world would still be at it when the sun went out. You can find a good one. You can say that this one here is very good. Nobody can tell you how to be sure of the best without a great deal of trouble, and there is a million dollars for whoever finds out. He has sold one brush.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5503ecce4b9149a8c5041019f4b5b7f0, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50b7b364276264ddb768c4c749e4d52a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4dbe23776268fd8370bd5ca81b58ce6d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 8663200
+    RestlessExitVolume: 8660000
+    FrenzyEnterVolume: 8710600
+    FrenzyExitVolume: 8701000

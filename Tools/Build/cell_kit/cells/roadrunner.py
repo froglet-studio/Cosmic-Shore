@@ -16,7 +16,7 @@ KEY = "roadrunner"
 SEED = 1121
 NAME = "It Can Fly, It Cannot Be Bothered"
 DESCRIPTION = "It has perfectly good wings. It uses them to turn corners. If you count its legs while it is running there are eleven, and if you count them when it stops there are two, and it has a lizard. The core is what the legs are going round. Get in among the feet, keep up with them if you can, and leave by the road before somebody blows a horn."
-PARTS = {"nucleus": "Armillary", "membrane": "Roots", "cytoplasm": ("Ash", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Tuft", "membrane": "Roots", "cytoplasm": ("Tracks", "streams"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living roadrunner in a hurry on a straight desert road",
     "today": "a creature that runs has as many legs as it has",

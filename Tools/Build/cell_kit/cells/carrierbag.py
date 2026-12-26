@@ -165,7 +165,7 @@ SHOTS = {
     "turns": eye(at(560, 860, -420), at(620, -60, -60), 100),
     "back": eye(at(120, 330, -1060), at(0, 0, 0), 108),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Canopy", "cytoplasm": ("Laundry", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

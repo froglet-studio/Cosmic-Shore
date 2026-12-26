@@ -94,7 +94,7 @@ SHOTS = {
     "tiers": {"pos": (D1 * 800 + Y1 * 470).tolist(), "target": (D1 * 740).tolist(), "fov": 80},
     "under": {"pos": (D0 * 640 + Y0 * 150).tolist(), "target": (D0 * 1010 - X0 * 60).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Fronds", "cytoplasm": ("Splinter", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Firs", "membrane": "Fronds", "cytoplasm": ("Splinter", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Horsetail", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Cycad", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.8},

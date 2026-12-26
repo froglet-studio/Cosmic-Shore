@@ -16,7 +16,7 @@ KEY = "quetzal"
 SEED = 823
 NAME = "Mostly Tail"
 DESCRIPTION = "A quetzal has left the branch, and its tail has not finished leaving. The two long plumes go right round the core and back to where they began. Fly beside them the whole way, in and out between the pair, and up to the bird, which had a good look at you first. It drops off a branch backwards, so as not to tread on it."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Plumes", "membrane": "Roots", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living quetzal and a wild avocado tree in the cloud",
     "today": "a trail is left behind by a vessel, and nothing that is alive has one of its own",
