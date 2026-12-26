@@ -68,6 +68,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 _sceneSince = now;
             }
             if (string.IsNullOrEmpty(scene) || SkippedScenes.Contains(scene) || !DevDiagnostics.Enabled) return;
+            if (PhoneBenchRunner.Active) return;   // the unattended bench takes its own captures
             if (DiagnosticsHUD.CaptureRunning || DiagnosticsHUD.DiagRunning) return;
 
             var (recordLabel, recordAfter) = Target(scene);

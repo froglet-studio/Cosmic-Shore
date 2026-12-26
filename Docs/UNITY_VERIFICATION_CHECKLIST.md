@@ -868,6 +868,20 @@ back at a scene exit (B53) is dropped without an error. `ProtocolVersion` 43 -> 
 4. An AI-flown guest hull (hand the hull to the AI on the guest) fires its abilities on every peer as before.
 
 ---
+### 🔴 Unattended phone bench + spindle LOD switch (`claude/spindle-lod-phone-ab`, 2026-12-10, Garrett) — REFCOMPILE CLEAN FOR THE CHANGED FILES, THE FIRST COMMIT BUILT INTO AN ANDROID DEV APK, THE RUNNER NOT YET RUN
+
+`PhoneBenchRunner` (dev builds) runs one step of a pushed job unattended and quits; `PhoneBenchSimLauncher` runs the
+same step in the editor; `BenchFlags` (`benchflag`) and `spindlelod` switch shipped fixes in place for `ab`;
+`Tools/Perf/phone_bench/phone_bench.py` drives it all from Gbox (Docs/perf/PHONE_BENCH.md).
+**Proven without the editor:** `unity_refcompile` 0 errors in the changed files (33 pre-existing elsewhere);
+`check_conditional_compilation.py` OK; `check_console_logging.py` 0 problems; the report builder on the M36's real capture.
+The first commit (spindlelod only) compiled in Unity's Android development build on Gbox (05e71bc8a).
+
+**Needs Gbox (no person):**
+1. `phone_bench.py sim --item fold8-baseline-spindle-lod`: four steps, each `ok` in `Logs/PhoneBench/.../sim_*`.
+2. A fresh install on a phone with the first-run gates: the runner reaches Menu_Main by itself.
+3. `benchflag spindle-lod off`: every limb on its near braid; `on`: mixed tiers again, no flicker.
+
 ### 🔴 Sirocco "12 fps" was the laptop on battery: re-capture on mains (`claude/distracted-lumiere-feccf5`, 2026-12-07, Yash) — NO GAME CODE CHANGED, PYTHON SELF-TESTS RUN, NO MAINS CAPTURE OF SIROCCO YET
 
 Andrew's three Sirocco captures of 2026-12-02 were all taken on battery. Every capture that laptop sent on battery
