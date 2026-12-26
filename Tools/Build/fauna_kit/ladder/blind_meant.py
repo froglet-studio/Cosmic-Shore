@@ -370,6 +370,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "ephippiorhynchus": ("saddle-billed stork", "saddlebill"),
  "hyaena": ("a striped hyena", ["hyena", "hyaena", "aardwolf"], ["wild dog", "wolf", "jackal"]),
  "micrurus": ("a coral snake", ["coral snake", "king snake", "kingsnake", "milk snake", "krait", "banded snake", "ringed snake"], ["snake", "eel"]),
+ "leptinotarsa": ("a Colorado beetle", ["colorado beetle", "potato beetle", "striped beetle", "leaf beetle", "cucumber beetle"], ["beetle", "ladybird", "bug"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
