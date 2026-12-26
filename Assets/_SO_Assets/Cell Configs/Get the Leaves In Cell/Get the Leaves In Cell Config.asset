@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Get the Leaves In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Get the Leaves In
+  Description: It has been a wet year, and they had got mud on them, and the oak had something down its front. So everything came off. It is the first dry Monday there has been. She has done the maples by themselves, because of the red. She has done the holly in gloves. It goes flap. It goes flap, and flap, and you can smell it, it smells like the inside of a wood on a good day. And the trees are standing about at each end with their arms up and no clothes on, and they are looking at the sky. There is a cloud. It is only a small one. It is over by the church. Has anybody got the basket. Fly in between the maples, round the light, behind the big oak where it is cool, up over the line past the pegs, and down the prop. That was a drop. Was that a drop. That was a drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6aa4df05cb7abaa0d62ede6daf647bea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cca08fc4f4ab53236436220f924f1a5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 18382200
+    RestlessExitVolume: 18379000
+    FrenzyEnterVolume: 18428600
+    FrenzyExitVolume: 18419000
