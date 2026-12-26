@@ -269,6 +269,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "japonensis": ("crane", "japonensis"),
  "helix": ("snail", "helix"),
  "podiceps": ("grebe", "podiceps"),
+ "tursiops": ("dolphin", "tursiops"),
+ "agapornis": ("lovebird", "parrot", "budgerigar", "parakeet", "agapornis"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

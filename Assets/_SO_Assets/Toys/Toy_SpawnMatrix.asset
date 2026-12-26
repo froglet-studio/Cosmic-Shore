@@ -2943,6 +2943,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1d7b157c60291b5723c4d7be3fef1e00, type: 2}
     - {fileID: 11400000, guid: d8ce06be16da088c39dbe260c5e62a4b, type: 2}
     - {fileID: 11400000, guid: f6b6da8768019dcc26ddebc522b04fa5, type: 2}
+  - Name: Podiceps
+    ElementConfigs:
+    - {fileID: 11400000, guid: 57f3acdfe660783417d4e45576e1bfe3, type: 2}
+    - {fileID: 11400000, guid: 640084e85d2f328c5d7d63b3846efbe0, type: 2}
+    - {fileID: 11400000, guid: 2c1f5a1cbc161b07257151659ee31226, type: 2}
+    - {fileID: 11400000, guid: da987c6d6ab719fbdd4f21e49b2b4c32, type: 2}
+  - Name: Tursiops
+    ElementConfigs:
+    - {fileID: 11400000, guid: cd28dae33aa58c58624c4bea12bfc524, type: 2}
+    - {fileID: 11400000, guid: f65f4796cffbe94f2e432b00c2a49706, type: 2}
+    - {fileID: 11400000, guid: c1f7f880dadfd522bdca727df65b0800, type: 2}
+    - {fileID: 11400000, guid: b691c07cff672989c4efd1ee58758d23, type: 2}
+  - Name: Agapornis
+    ElementConfigs:
+    - {fileID: 11400000, guid: 46a83364a8cefc3469d364d93859c420, type: 2}
+    - {fileID: 11400000, guid: 5198c176f3e89073e1f5e5bcbb24b503, type: 2}
+    - {fileID: 11400000, guid: 91a58bf364de4e45112304073ff33aac, type: 2}
+    - {fileID: 11400000, guid: 5f18a9b39346557af1fee6e1f19863cf, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -5013,6 +5031,12 @@ MonoBehaviour:
     Description: "two red-crowned cranes dancing: bills touching, necks bent like hooks, wings thrown up, a drooping bustle and one leg lifted"
   - Species: Helix
     Description: "two Roman snails courting: horns touching, a coiled shell on each back, a long flat foot tapering out behind each"
+  - Species: Podiceps
+    Description: "two great crested grebes in the weed dance: up on the water breast to breast, bills touching, a beard of weed between them"
+  - Species: Tursiops
+    Description: "two bottlenose dolphins beak to beak: each arched like a bow, hooked fin, curved flippers, broad flat flukes"
+  - Species: Agapornis
+    Description: "two lovebirds: stout little parrots with big round heads and hooked bills touching, a short square tail each"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
