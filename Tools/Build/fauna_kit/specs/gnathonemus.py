@@ -43,7 +43,7 @@ S = 18.0
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z - S)
     Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z - S)          # the other plane: how thin it is
-    limbs.append(rib(f"Finger{k}", None, [P(1.0, 16.4), P(1.0, 28.0), P(1.2, 40.0), P(1.0, 52.0), P(0.3, 60.0)], (2.2, 1.6), 2.6, sway=dict(TAP, phase=3.14159 * k)))          # the finger on its chin
+    limbs.append(rib(f"Finger{k}", None, [P(1.0, 16.4), P(1.0, 28.0), P(1.2, 40.0), P(1.0, 52.0), P(0.3, 60.0)], (2.2, 1.6), 2.6, sway=TAP))          # the finger on its chin
     edge = rib(f"Side{k}", None, [P(1.8, 16.4), P(3.0, 29.0), P(8.0, 27.0), P(14.0, 18.0), P(18.6, 4.0), P(20.0, -14.0), P(18.0, -38.0), P(12.0, -62.0), P(4.0, -82.0), P(2.4, -98.0)], (2.8, 1.6), 3.4)
     limbs.append(edge)
     prisms += K.plates(edge, (0.32, 0.45, 0.58), (0.5, 2.0, 4.8))
