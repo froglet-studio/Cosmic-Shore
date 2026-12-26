@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It** (2026-12-25), three cells:
+
+- **It Took a Thousand Years to Make One**: They cut the bog up with a long spade and it comes out like cake. Then they stand the pieces up in little castles, four leaning and one on top, hundreds of them, and go home, and the wind does the rest. Under the grass it is all water, standing up. The donkey has done his bit for today.
+- **It Went In With a Red Sock**: The washing of the whole city comes here. It is beaten on a stone, boiled in a copper as big as a house, and hung out by colour in two storeys, all the way round. They have never lost a shirt. That one is yours. It used to be white.
+- **Third One Along, With the Bear on It**: A bee can not read, so somebody painted a picture on every door, a moon, a tree, a heart, a house. There are seventy-five doors and nobody ever goes in the wrong one. The third one along has a bear on it. There is also a bear.
+
 **It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins** (2026-12-25), three cells:
 
 - **It Goes Over Every Single Hill**: There was a way round every one of these hills. The wall goes over the top. It has a tower at each bend with a fire on the roof, and when one man lights his, the next one sees it and lights his too, apart from the two who are asleep. A man on the other side has brought a ladder. He says that he is just looking.

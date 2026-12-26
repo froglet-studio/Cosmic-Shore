@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Took a Thousand Years to Make One**: Drop into the cuttings and fly along the water between the brown walls, then up over the edge and in and out of the little castles to the house with the smoke.
+2. **It Went In With a Red Sock**: Fly between the lines with the sheets on one side and the shirts on the other, down along the river between the tubs, and up through the steam over the copper.
+3. **Third One Along, With the Bear on It**: Come in with the bees past the painted doors, over the flowers and round behind, where the bear has got one paw full of honey and has not heard the man coming.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins". Never run in Unity. Toy Box, Cell Selector.
