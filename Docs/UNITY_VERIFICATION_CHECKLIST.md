@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Had It in the Book Upside Down, They Thought the Mouth Was a Jellyfish and The Professors Laughed (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Had It in the Book Upside Down**: fly along between the spines, then under between the legs. Is there room?
+2. **They Thought the Mouth Was a Jellyfish**: go in between the arms and out along a fin. Does it read as one animal?
+3. **The Professors Laughed**: follow the hose from the face to the hand. Can you count five eyes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Came in the Box, It Only Eats Salad and Somebody Has Left the Bath Running (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

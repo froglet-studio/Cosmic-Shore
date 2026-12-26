@@ -15342,6 +15342,14 @@ And three that are safe where they are:
 
 They ask for a creature with a hard box that can be flown into, for one that harms nobody until it is crowded, and for one that builds a wet house round itself.
 
+And three from half a billion years ago:
+
+- **They Had It in the Book Upside Down**: Hallucigenia walking over the top of the core on seven pairs of thin legs, with seven pairs of spines on its back.
+- **They Thought the Mouth Was a Jellyfish**: Anomalocaris from in front, two great spiny arms and a round mouth, with the core in the middle of the mouth.
+- **The Professors Laughed**: Opabinia, five eyes on stalks and a nose like a hose with a hand on the end, going round under the core to pick it up.
+
+They ask for a creature with no right way up, for one that is three creatures until it is seen whole, and for one with a long arm for a nose.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
