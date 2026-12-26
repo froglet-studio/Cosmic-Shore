@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cat Is Perfectly Well and the Cat Is Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cat Is Perfectly Well and the Cat Is Not
+  Description: There is a cat in the box. There is also a very small bit of something in there that may go off in the next hour, or it may not, and it is exactly as likely as not, and if it does then there is a hammer, and there is a bottle. So has it? You would say it either has or it hasn't. But when things are as small as that they do not seem to make up their minds until somebody looks. And nobody has looked. So it has gone off, and it has not, and there is a cat sitting up washing one ear, and there is a cat lying down, and it is the same cat, and the lid is on. He only said it to show how silly it was. He did not have a cat. He had a dog called Burschie. The cat has been in there since 1935, and it would like you to know that it has been able to see out the entire time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f6a6092bc3b09885555bc634041ca3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faa4d10903c1e5eb14209f87afcf58bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 15291200
+    RestlessExitVolume: 15288000
+    FrenzyEnterVolume: 15337600
+    FrenzyExitVolume: 15328000

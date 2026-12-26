@@ -190,7 +190,7 @@ FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Snowflake", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Edelweiss", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.45},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Vorticella", "Space"), ("Tardigrade", "Time"), ("Daphne", "Charge"), ("Mayfly", "Mass"))]

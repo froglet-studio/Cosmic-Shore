@@ -82,6 +82,15 @@ uniform float _HaloStrength;
 uniform float _HaloCount;
 uniform float _HaloSize;
 uniform float _HaloWidth;
+uniform float _TrunkStrength;
+uniform float _TrunkCount;
+uniform float _TrunkWidth;
+uniform float _TrunkSeed;
+uniform float _RockStrength;
+uniform float _RockCount;
+uniform float _RockOpen;
+uniform float _RockSeed;
+uniform vec4 _RockDirection;
 uniform float _DriftSpeed;
     float hash31(vec3 p)
     {
@@ -822,6 +831,73 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // TREE TRUNKS
+    // Four rows of trunks standing round the cell one behind another, drawing together overhead as trunks do when you look up.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeTrunks(vec3 dir)
+    {
+        if (_TrunkStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = length(vec3(dir.x, 0.0, dir.z));
+        if (level < 0.10) return vec4(0.0, 0.0, 0.0, 1.0);
+        float around = atan(dir.z, dir.x) / 6.2831853 + 0.5;
+        float open = smoothstep(0.10, 0.45, level);
+        float roots = 1.0 + 0.7 * smoothstep(0.15, 0.75, -dir.y);
+        vec3 light = vec3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        // The nearest row first
+        for (float k = 0.0; k < 4.0; k += 1.0)
+        {
+            float away = k / 3.0;
+            float many = floor(_TrunkCount * (1.0 + 0.7 * k) + 0.5);
+            float p = around * many + (valueNoise(dir * vec3(1.5, 4.0, 1.5) + k * 11.0) - 0.5) * min(0.30, many * 0.013);
+            float id = floor(p);
+            float tree = id - many * floor(id / many);
+            float grown = hash31(vec3(tree + 0.5, k * 3.0 + _TrunkSeed, 5.0));
+            float thick = _TrunkWidth * (0.10 + 0.16 * hash31(vec3(tree + 0.5, k * 3.0 + _TrunkSeed, 9.0))) * roots;
+            float off = p - id - 0.5 - (hash31(vec3(tree + 0.5, k * 3.0 + _TrunkSeed, 13.0)) - 0.5) * 0.36;
+            float soft = 0.0003 * many / level;
+            float cover = (1.0 - smoothstep(thick - soft, thick + soft, abs(off))) * open;
+            if (grown < 0.22) cover = 0.0;
+            float side = max(thick - off, 0.0) / thick;
+            float bark = valueNoise(vec3(tree * 7.0 + off / thick * 3.0, dir.y / level * 9.0, k * 5.0));
+            vec3 body = _CellOverlayColor.rgb * (0.015 + 0.07 * away * away + exp(-side * 5.0) * (0.12 + 0.30 * away) + 0.05 * bark * bark);
+            light += body * cover * show;
+            show *= 1.0 - cover;
+        }
+        return vec4(light * _TrunkStrength, mix(1.0, show, sat(_TrunkStrength)));
+    }
+
+    // ================================================================
+    // ROCK WITH OPENINGS
+    // The whole sky is the inside of a cave but for one mouth, or several, that the sky shows through.
+    // rgb is the rock's light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeRock(vec3 dir)
+    {
+        if (_RockStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float deep = 10.0;
+        for (float k = 0.0; k < 7.0; k += 1.0)
+        {
+            if (k >= _RockCount) break;
+            vec3 at = k < 0.5 ? _RockDirection.xyz : hash33(vec3(k * 2.3 + 1.0, _RockSeed + 4.0, k * 1.9 + 3.0)) - 0.5;
+            float size = _RockOpen * (k < 0.5 ? 1.0 : 0.35 + 0.55 * hash31(vec3(k * 4.1 + 2.0, 6.0, _RockSeed + 1.0)));
+            deep = min(deep, acos(max(-1.0, min(1.0, dot(dir, normalize(at))))) - size);
+        }
+        // The broken edge
+        deep += ((valueNoise(dir * 3.2 + _RockSeed) - 0.5) * 0.9 + (valueNoise(dir * 8.0 + 9.0) - 0.5) * 0.36 + (valueNoise(dir * 23.0 + 5.0) - 0.5) * 0.10) * min(_RockOpen, 0.6);
+        float cover = smoothstep(0.0, 0.006, deep);
+        if (cover < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        // Beds of rock, lit from the opening and dark away from it
+        float bed = 1.0 - abs(2.0 * valueNoise(dir * vec3(5.0, 19.0, 5.0) + (valueNoise(dir * 4.0) - 0.5) * 5.0) - 1.0);
+        float near = exp(-max(deep, 0.0) * 3.2);
+        vec3 body = _CellOverlayColor.rgb * (0.012 + 0.03 * bed * bed + near * (0.03 + 0.26 * bed * bed * bed) + 0.55 * exp(-max(deep, 0.0) * 45.0));
+        return vec4(body * cover * _RockStrength, 1.0 - cover * sat(_RockStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -872,6 +948,10 @@ uniform float _DriftSpeed;
         color += computeHalos(dir);
         vec4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
+        vec4 trunks = computeTrunks(dir);
+        color = color * trunks.w + trunks.rgb;
+        vec4 rock = computeRock(dir);
+        color = color * rock.w + rock.rgb;
 
         return vec4(color, 1.0);
     }

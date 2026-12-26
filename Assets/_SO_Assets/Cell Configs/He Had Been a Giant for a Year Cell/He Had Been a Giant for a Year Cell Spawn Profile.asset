@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Had Been a Giant for a Year Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 33398a94c898a1387699abac4ee76871, type: 2}
+  - {fileID: 11400000, guid: 5a717d628ccacee732e38e7630940111, type: 2}
+  - {fileID: 11400000, guid: 407ba7e7c81be904c07b6f0e9e5c1506, type: 2}
+  - {fileID: 11400000, guid: 62c8d2f0227a8d67391dfd79a7527a5c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8693626e96608b8e044ca60b7989af40, type: 2}
+  - {fileID: 11400000, guid: 1d42d9f2cf63768affa1f59a96d90c3f, type: 2}
+  - {fileID: 11400000, guid: 32953a6c58a269fe7d5235bda52be305, type: 2}
+  - {fileID: 11400000, guid: eccd0f5a386669e89d1258b315527b8f, type: 2}

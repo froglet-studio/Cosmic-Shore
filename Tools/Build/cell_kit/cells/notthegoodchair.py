@@ -196,7 +196,7 @@ SHOTS = {
     "jars": eye(-X * 460 - Z * 0 - UP * 60 + Z * 560, at(-0.30, 3.0) * 900, UP, 104),
     "back": eye(-Z * 860 + X * 60 + UP * 260, UP * 40, UP, 118),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Plumage", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Knitting", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

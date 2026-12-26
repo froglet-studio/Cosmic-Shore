@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Thought That He Was a Skier Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Thought That He Was a Skier
+  Description: Two people were walking in the mountains, and they had gone a bit the wrong way, and there was somebody lying in the ice. They could only see his back. They thought, poor man, he has been skiing. And they told the police, and the police came with a drill. And somebody else had a go with a ski stick. And then they found his axe. And the axe was made of copper. So somebody came who knew about axes, and he took one look and he went quite white, and he said, this man is five thousand years old. He was older than the pyramids. He had got a hat on, made of bear, and shoes with grass in, and a bag with some mushrooms for if he was not well. He had got a bad knee, and somebody had drawn little lines on it for him to make it better. He had had his dinner not an hour before, and it was goat. And they looked at him for ten years before anybody saw that there was an arrow in his shoulder. So then they knew that he had been in a hurry. They have got him in a fridge now, and they squirt him with water. It is just the right amount of cold. And nineteen people who live down in the valley are his cousins.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0105b028f1d8c1d5dee1c18466d866c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7263b35ad01009a23eb0780b269b0832, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 41113200
+    RestlessExitVolume: 41110000
+    FrenzyEnterVolume: 41160600
+    FrenzyExitVolume: 41151000

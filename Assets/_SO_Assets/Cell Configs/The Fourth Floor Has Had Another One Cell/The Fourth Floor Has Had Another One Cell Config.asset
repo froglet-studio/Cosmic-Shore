@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fourth Floor Has Had Another One Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fourth Floor Has Had Another One
+  Description: It was in the leaflet. It said, each home will enjoy its own tree. It had a drawing. They were the size of a lamp, in the drawing, and there was a man under it with a glass of something. And they brought them up in the lift, with a sack round the bottom, and everybody signed. Nobody had read the back. It is a very good building for them. It is warm, and somebody talks to them. The one on the second floor has gone up to have a look at the third. The people on three do not mind, they have never had plums before. There is a woodpecker who has got the flat with the sun in the morning. If you ring the bell on four there is a wait, and then you hear somebody coming, a long way off, in boots. The postman has got a stick. When it is windy the whole thing goes shhh, from the bottom to the top, and all the children stop, because they think it means them. Fly up the outside, in and out of the balconies, through at three, once round the light, and off the roof. Watch out for her washing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2b156441b0a3ca23414bb7dd7ea6423, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f78fd348375da2e56b2bdb0458aaee8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 45026200
+    RestlessExitVolume: 45023000
+    FrenzyEnterVolume: 45073600
+    FrenzyExitVolume: 45064000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came in From the Edges and Met in the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came in From the Edges and Met in the Middle
+  Description: Somebody spilt the tea. It is a ring. You would think that it would be a brown patch, just as brown all over, but it has gone and put itself all round the outside, and there is hardly anything in the middle. The tea is held on to by its edge. It can't pull it in. So it dries from there, and more has to come out from the middle to fill it up, and it brings everything with it. All the little brown bits are being walked out to the edge and left there. They go out in a crowd. They are packed in like people at a barrier, and there are more behind. If they had been long and thin, like little sausages, it would not have worked, and they would have got themselves in a tangle on the top and dried where they were. But they are round. So it is a ring, and it has gone on the good table, and nobody is going to say who did it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f31b713caf6785d038c01cc8c61b99b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f669eb6ca5cfc2c9f06a3e00fdcac8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 7885200
+    RestlessExitVolume: 7882000
+    FrenzyEnterVolume: 7932600
+    FrenzyExitVolume: 7923000

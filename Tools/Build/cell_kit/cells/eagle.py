@@ -216,7 +216,7 @@ SHOTS = {
 FLORA = [
     {"species": "Edelweiss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Conifer", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Conifer", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Lupin", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

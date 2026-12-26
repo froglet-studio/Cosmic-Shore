@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bulbs Are in the Grass and They Are Not Plugged In Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bulbs Are in the Grass and They Are Not Plugged In
+  Description: He had come up here for the thunder. They built him a shed with a roof that slid, and a mast through the middle of it with a copper ball on the top, and round the floor of the shed there was a coil fifty feet across. There was a sign on the fence that said to keep out, and that there was great danger. He put cork on the bottom of his shoes. He told the man at the switch to close it, and not to open it until he said. It began as a snapping sound. Then there was lightning coming out of the ball, and it was going up, and it got to be over a hundred feet long, and you could hear it fifteen miles away. People walking in the town saw sparks between their feet and the road. Horses felt it through their shoes, and left. The butterflies went round and round with blue light on the ends of their wings. Two hundred lamps were standing in the ground out in the field, and nobody had joined them to anything, and they all came on. Then it stopped, and he shouted at the man that he had not said to stop. The man had not touched it. It was the power station. It was on fire. The core is the copper ball, and he is sitting under it on a chair, in his good coat, with a book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b08bf8ccf87350cc026aedaf4f5d8fc0, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ceab2c8f62fcabc7ea996720822042d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31b71e164bbe60af9a6101c12579ec36, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 100785200
+    RestlessExitVolume: 100782000
+    FrenzyEnterVolume: 100843600
+    FrenzyExitVolume: 100834000

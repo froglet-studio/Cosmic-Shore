@@ -202,7 +202,7 @@ SHOTS = {
     "tail": {"pos": at(820, -100, 740).tolist(), "target": at(460, -60, 0).tolist(), "fov": 100},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "TreeFern", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Banksia", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Horsetail", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
