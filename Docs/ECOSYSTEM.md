@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes** (2026-12-25), three cells:
+
+- **Has This Got a Second Floor**: Fifty moving stairs in the air, some going up and some coming down, and everybody on them holding on to the rail. Most of them get to a floor. A floor is about as big as a table. One of them does not get to anything, and there is a man at the top of it, looking.
+- **There Are No Brakes As Such**: Three wheels, a plank and a sail, on a beach as flat as a table. Twenty-six of them are all going for the same flag, and a few are doing it on two wheels. In the middle of all this there is a woman with a very small dog called Admiral. She was here first.
+- **Bring Your Other Shoes**: Twice a month the sea comes in to have a look at the church. They put out planks end to end across the square and everybody walks along them, one way or the other, with their cases. The band has rolled its trousers up and carried on. So has the waiter.
+
 **It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It** (2026-12-25), three cells:
 
 - **It Took a Thousand Years to Make One**: They cut the bog up with a long spade and it comes out like cake. Then they stand the pieces up in little castles, four leaning and one on top, hundreds of them, and go home, and the wind does the rest. Under the grass it is all water, standing up. The donkey has done his bit for today.

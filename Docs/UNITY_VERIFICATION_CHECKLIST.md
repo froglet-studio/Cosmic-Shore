@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Has This Got a Second Floor**: Go up between two handrails over the hats, change at a floor, come down underneath the next one past the works, and find the man with nowhere to get off.
+2. **There Are No Brakes As Such**: Get in among the sails and go round with them between the flags, low over the sand, then pull up along a kite string to see who is winning.
+3. **Bring Your Other Shoes**: Come in over the roofs to the square, follow the planks to the five doors, go once round the bell tower, and leave down the canal between the striped poles and the black boats.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It". Never run in Unity. Toy Box, Cell Selector.
