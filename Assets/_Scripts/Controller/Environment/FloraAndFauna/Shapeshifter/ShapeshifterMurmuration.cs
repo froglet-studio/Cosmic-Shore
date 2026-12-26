@@ -120,8 +120,8 @@ namespace CosmicShore.Gameplay
             public float Roll = 0f, RLev = -1f;
             /// <summary>Conveyor (2026-12-25, whole-body travel): each member keeps a direction along the colony's medial line and
             /// streams that way over the surface until it is within CEnd (share of the body's length) of the head or tail, then
-            /// turns back, so members travel the whole body. Conv blends it with the side-axis stream: 0 = as before.</summary>
-            /// <summary>CMass 1: a member's place along the body is the share of the body's mass behind it (not its share of the
+            /// turns back, so members travel the whole body. Conv blends it with the side-axis stream: 0 = as before.
+            /// CMass 1: a member's place along the body is the share of the body's mass behind it (not its share of the
             /// length), so turns land in the bulk and a thin tip (bill, tentacle) never holds a turn the bodies can't reach.</summary>
             public float Conv = 0f, CEnd = 0.12f, CMass = 0f;
             public int Style = 1, Cycle = 240;
