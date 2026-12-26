@@ -303,7 +303,7 @@ def prefab(m):
     text = text.replace("52600000000001", "52700000000001").replace("SpawnableGarland", name)
     text = re.sub(r"(m_Script: \{fileID: 11500000, guid: )\w{32}", r"\g<1>" + L.guid_of(os.path.join(REPO, SCRIPT)), text)
     text = re.sub(r"(?m)^  seed: \d+$", f"  seed: {m.SEED}", text)
-    held = f"  layout: {{fileID: 4900000, guid: {guid(m.KEY, 'layout')}, type: 3}}\n  layoutKey: \n"
+    held = f"  layout: {{fileID: 4900000, guid: {guid(m.KEY, 'layout')}, type: 3}}\n"
     named = f"  layout: {{fileID: 0}}\n  layoutKey: {m.KEY}\n"
     return name, text.rstrip("\n") + "\n" + (held if unlisted(m) else named)
 
