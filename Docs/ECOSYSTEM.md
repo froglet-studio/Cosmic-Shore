@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing** (2026-12-25), three cells:
+
+- **A Hundred Today**: The core has been iced and there are a hundred candles on it, because that is how many it is. Everybody is helping to blow them out. One side has been done, with a curl of smoke going up from every candle, and on the other side they are all still burning. One has lit itself again.
+- **That Pole Goes Somewhere**: They got to the camp site after dark. One tent has gone up perfectly with a light on inside. The others have gone up inside out, or sprung open like a large spider, or fallen in on whoever was in them, and one has blown away with somebody holding on to the ropes.
+- **Every One Round the Wrong Thing**: There are prizes on posts all over the core, and if you get a ring over one you can take it home. A great many rings are in the air. Two have gone round the man who runs it, and one, thrown much too hard, has gone right round the core.
+
 **Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean** (2026-12-25), three cells:
 
 - **Hand the Mat Back at the Bottom**: The core is inside a helter skelter. The slide starts at a little turret at the top of the sky and comes down round and round, getting wider as it goes. One person has stopped half way with a queue behind, one is walking up it, and one has gone a good deal further than the sand.

@@ -3000,6 +3000,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A Hundred Today, That Pole Goes Somewhere, Every One Round the Wrong Thing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **A Hundred Today**: Fly low between the candles from the side that is out to the side that is not, and find the one that came back.
+2. **That Pole Goes Somewhere**: Fly in at the front of the good tent and out of the back, and then up after the one that got away.
+3. **Every One Round the Wrong Thing**: Fly through as many rings as you can, and then once round inside the big one.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean". Never run in Unity. Toy Box, Cell Selector.
