@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There** (2026-12-25), three cells:
+
+- **He Has Never Once Hit the Mat**: a street that goes all the way round, with one boy on a bicycle, forty papers in the air and a dog at every gate
+- **One, Two, and Up She Goes**: a striped circus tent as big as the world, half way up, with everybody pulling on a rope
+- **They Are All Still in There**: a mountain of white steps, sawn into blocks, which is where the statues come from
+
 **If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine** (2026-12-25), three cells:
 
 - **If It Gets Warm We Sink**: a town on concrete legs on frozen ground, with its hot water going round the streets in pipes

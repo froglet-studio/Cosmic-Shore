@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Never Once Hit the Mat**: Fly down the middle of the street behind the bicycle, dodge the papers, then hop over the roofs to look at the washing
+2. **One, Two, and Up She Goes**: Go in under the edge of the cloth between two ropes, round the four poles and the ring, then out over the elephant, who has a rope all to herself
+3. **They Are All Still in There**: Come down the soapy slide with the blocks, stop at the one who is nearly out of the rock, then go underneath to see everybody who is finished
+4. Frame rate in each with the plants grown.
+
 ## 🔴 If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine". Never run in Unity. Toy Box, Cell Selector.
