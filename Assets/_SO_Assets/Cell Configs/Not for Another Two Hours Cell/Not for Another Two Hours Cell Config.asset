@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not for Another Two Hours Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not for Another Two Hours
+  Description: It has to dry. It is on both sides, and it goes up past the elbows, and it took from breakfast until three. There is a peacock on it, and a vine with four hundred leaves, and a sun in the middle of each hand. There is a name hidden in it somewhere, and he has got to find it, or she is allowed to laugh at him. The core is the bride. She must not touch a thing. She must not touch a cup, or a door, or her own nose. It has been one hour. Her aunts have gone down to see about the rice, and they left her, quite by herself, with her hands up in the air like somebody being robbed. They left a tray of sweets as well. It is right there. They are the ones with the silver on. And her brother has come in. He is six. He has both of his hands. He has looked at the tray, and he has looked at her, and he is just beginning to understand what sort of a day this is going to be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64863a970948146af0dc7c18d4b73bb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6038e88346fe145da69bf980a8e233a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 151442200
+    RestlessExitVolume: 151439000
+    FrenzyEnterVolume: 151522600
+    FrenzyExitVolume: 151513000
