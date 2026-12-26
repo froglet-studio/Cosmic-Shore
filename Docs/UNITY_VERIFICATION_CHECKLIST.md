@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was Only a Brown Bird a Minute Ago, He Grew It Specially, You Just Stand There With Your Mouth Open, It Was Its Garden First, It Will Not Go Without the Goat, Is That You or the Wireless, There Was Never Any Brandy, It Is Six Feet Down and That Wakes It Up, He Was on My Side of the Path, You Just Have to Go Limp (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only a Brown Bird a Minute Ago**: do you see the two eyes on the wings, and do you find the bird?
+2. **He Grew It Specially**: does it read as a newt, and do you see the crest?
+3. **You Just Stand There With Your Mouth Open**: does it read as a bear, and do you find the salmon?
+4. **It Was Its Garden First**: does it read as a robin, and do you see the spade?
+5. **It Will Not Go Without the Goat**: does it read as a horse, and do you find the goat?
+6. **Is That You or the Wireless**: do they read as seals, and do you find the hole in the ice?
+7. **There Was Never Any Brandy**: does it read as a big dog?
+8. **It Is Six Feet Down and That Wakes It Up**: does it read as a giraffe, and do you find the calf?
+9. **He Was on My Side of the Path**: do you see two tigers boxing?
+10. **You Just Have to Go Limp**: does it read as a lioness, and do you find the cub?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Only Until the Eagle Goes, Is Everybody Here, It Was a Piece of Carpet, Keep Going, It Is Nearly Stiff, That Is Everybody, She Used to Know Where the Water Was, He Does Better Facing North East, They Have Got Very Flat Feet, Somebody Has Opened the Door, It Moves Into a Bigger Room Every Month (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

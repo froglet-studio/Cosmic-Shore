@@ -16650,6 +16650,21 @@ And ten more, from a deer under a river to a nautilus going up:
 
 They ask for a small creature that can hold its breath, a crowd that leaves all at once, a foam that sets, and a shell that gets a new room when its owner has grown.
 
+And ten more, from a sunbittern to a lioness with her cub:
+
+- **It Was Only a Brown Bird a Minute Ago**: a sunbittern with its wings and tail open in a half circle behind the core, and an eye painted on each wing.
+- **He Grew It Specially**: a great crested newt bent round the core in his crest, dancing.
+- **You Just Stand There With Your Mouth Open**: a brown bear standing over the core at the top of a waterfall, and a salmon on its way in.
+- **It Was Its Garden First**: a robin above the core, beside the handle of a spade that somebody has left standing.
+- **It Will Not Go Without the Goat**: a racehorse's neck and head coming round the core, and the small goat that it lives with.
+- **Is That You or the Wireless**: Weddell seals hanging under the ice round the core, singing, by a hole.
+- **There Was Never Any Brandy**: a St Bernard standing over the core in the snow.
+- **It Is Six Feet Down and That Wakes It Up**: a giraffe standing over the core with a calf on its way to the ground.
+- **He Was on My Side of the Path**: two tigers on their back legs, boxing over the core.
+- **You Just Have to Go Limp**: a lioness walking over the core with a cub hanging from her mouth.
+
+They ask for a bird with a second bird painted on it, a newt that grows a crest for one spring, a seal that sings through ice, and a cat that carries its young by the neck.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
