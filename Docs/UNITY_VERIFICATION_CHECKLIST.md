@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Came in the Box, It Only Eats Salad and Somebody Has Left the Bath Running (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Came in the Box**: go in by one window and out by another. Are they wide enough, and does it read as a fish?
+2. **It Only Eats Salad**: fly up between the horns and round the edge of the collar. Is it a face at once?
+3. **Somebody Has Left the Bath Running**: go in between the bubbles. Can you find the way, and can you find the froghopper?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Does It Need One More Thing, It Walked All the Way Here on Its Own and Nobody Has Ever Spent It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

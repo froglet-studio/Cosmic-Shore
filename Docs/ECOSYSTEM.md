@@ -15334,6 +15334,14 @@ And three from the floor of the sea:
 
 They ask for plants that a creature picks and wears, for a creature that walks along the bottom and clears up, and for one with doors right through it.
 
+And three that are safe where they are:
+
+- **It Came in the Box**: a cowfish, a square fish with horns at both ends, with the core inside the box and six-sided windows to go in by.
+- **It Only Eats Salad**: the face of a triceratops as wide as the cell, three horns and a painted collar, with the core on the end of its nose.
+- **Somebody Has Left the Bath Running**: a young froghopper head down on a stalk, in a heap of a hundred bubbles, with the core for the big one.
+
+They ask for a creature with a hard box that can be flown into, for one that harms nobody until it is crowded, and for one that builds a wet house round itself.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
