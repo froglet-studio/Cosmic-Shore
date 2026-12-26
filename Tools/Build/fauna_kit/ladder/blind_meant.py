@@ -403,6 +403,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "alaus": ("an eyed click beetle", ["click beetle", "elater", "alaus"], ["beetle"]),
  "graphosoma": ("a striped shield bug", ["shield bug", "stink bug", "graphosoma", "minstrel", "shieldbug"], ["bug", "colorado", "beetle"]),
  "leptoglossus": ("a leaf-footed bug", ["leaf-footed", "leaf footed", "leptoglossus", "coreid", "squash bug"], ["bug", "assassin"]),
+ "bitis": ("a Gaboon viper", ["gaboon", "viper", "puff adder", "bitis", "rattlesnake"], ["snake", "python", "boa"]),
+ "alpheus": ("a pistol shrimp", ["pistol shrimp", "snapping shrimp", "alpheus"], ["shrimp", "crayfish", "lobster", "prawn"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
