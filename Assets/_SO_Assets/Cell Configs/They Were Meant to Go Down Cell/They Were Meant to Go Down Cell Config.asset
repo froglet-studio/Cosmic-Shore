@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Meant to Go Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Meant to Go Down
+  Description: A pig has four tusks. Two grow up, and two grow down. In this pig the two that should have gone down have turned round and gone up as well, through the top of its nose, and then over, towards its own forehead. Nobody knows what they are for. They break if it fights with them. It does not discuss it, and it is in every other way a sensible animal that likes mud. The core has got in behind the bars. Go in over the snout, between the tusks, round behind the core, and out past an ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f53d4bd97892804f68583a46e6672ee7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a2a39abe45c59d9836b9b6cd9b2a7b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 51825200
+    RestlessExitVolume: 51822000
+    FrenzyEnterVolume: 51876600
+    FrenzyExitVolume: 51867000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing at the Front of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing at the Front of It
+  Description: Everybody is going forwards. There has not been an accident. There is not a cow. A long time ago, about ten to eight, somebody looked at a sign and touched the brake, and the one behind touched it a bit more, and the one behind that stopped. Those people are at work by now. They have had their coffee. But the stop is still here, and it is going backwards, at about the speed of a bicycle, and it goes through everybody, and each of them gets to the front of it and looks for what it was, and it was nothing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08d502fcff9639bd24597831472ce6a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca342629f3449437d56167a0559a5b74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 33098200
+    RestlessExitVolume: 33095000
+    FrenzyEnterVolume: 33145600
+    FrenzyExitVolume: 33136000

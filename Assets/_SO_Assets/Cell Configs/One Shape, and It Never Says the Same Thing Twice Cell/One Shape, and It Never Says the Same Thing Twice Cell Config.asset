@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Shape, and It Never Says the Same Thing Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Shape, and It Never Says the Same Thing Twice
+  Description: People had looked for it for sixty years, one single tile that will cover a floor right out to the edge of everything and never fall into a pattern. Some thought there was no such thing. Then a retired man in Yorkshire, who cut shapes out of card because he liked to, wrote to somebody and said that this one was behaving oddly. It looks like a hat, or a shirt that has not been tucked in. A few of them have to be put down back to front, and those are the gold ones, and no gold one ever touches another. He has been asked since to do a bathroom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0235c0ced749a17b26da4bb8a3e58ea7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cec825bd7159ee9c5631704b6c6d7dc9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 40590200
+    RestlessExitVolume: 40587000
+    FrenzyEnterVolume: 40636600
+    FrenzyExitVolume: 40627000

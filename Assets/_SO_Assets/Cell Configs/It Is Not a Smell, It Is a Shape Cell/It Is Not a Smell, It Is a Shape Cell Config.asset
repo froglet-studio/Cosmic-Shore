@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not a Smell, It Is a Shape Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not a Smell, It Is a Shape
+  Description: The soup has gone past the end of it, and some of the soup came in. It is only bits. They are all shapes. They float up to the roof, where it is wet, and there are ten million small wires hanging down, and each one has a lock on it, and there are about four hundred sorts of lock. One of the bits goes into three of them and not into the others. That is onions. It goes straight upstairs, it does not stop at the desk, and you are six, and it is raining, and somebody is in the kitchen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e19f4f6de67a51c2595398916f042b82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 899d4072f4ca57a7f813ea7b2f5a0069, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 27868200
+    RestlessExitVolume: 27865000
+    FrenzyEnterVolume: 27927600
+    FrenzyExitVolume: 27918000

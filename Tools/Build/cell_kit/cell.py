@@ -76,6 +76,7 @@ WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voy
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
+LONGEST_NAME = 58
 
 
 def guid(key, name):
@@ -233,6 +234,8 @@ def problems(m, w, flora, fauna, Lad):
         out.append("the volume ladder is out of order")
     if ":" in m.DESCRIPTION or "\n" in m.DESCRIPTION:
         out.append("DESCRIPTION holds a colon or a line break, which breaks its asset")
+    if len(m.NAME) > LONGEST_NAME:
+        out.append(f"NAME is {len(m.NAME)} characters, over {LONGEST_NAME}: the Toy Box looks up no name over 60, and a path that holds it twice nears what Windows allows")
     return out
 
 

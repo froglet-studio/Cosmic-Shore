@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Really There for the Fish Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Really There for the Fish
+  Description: As soon as the ice is thick enough to hold a car, out comes a town. It has got streets, and the streets have got names. Every house is one room, and in every room there is a stove, and a chair, and a man, and a hole. There is a string going down the hole. It is very quiet. He has got a flask. If you ask him what he is doing he says fishing, and he has said that every winter since he was a boy, and nobody has ever seen a fish. Mrs Olsen has got curtains. There is a church, on skis. Underneath, it is all dark green with a hundred round lights in the roof, and a very old pike is going along from one to the next, looking up at the boots. Then one day in March somebody hears a noise like a door, and they all go home, rather fast, with their houses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e87d894338046cf43070a8a8eb9b4d54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4b104016859e2bfd4911fe38877f76bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 91599200
+    RestlessExitVolume: 91596000
+    FrenzyEnterVolume: 91646600
+    FrenzyExitVolume: 91637000
