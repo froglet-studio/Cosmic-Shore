@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Heard Them Coming, Once**: Come in from the sea down the line of arcs into the middle of the biggest dish, then turn and go along the long wall.
+2. **They Built It on Wool**: Get down on the rails behind the last coach and follow the train through its own steam.
+3. **The Lake Came Up the Garden**: Start low over the ice by the huts, go up the stacks and over the fence, and circle the chimney.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off". Never run in Unity. Toy Box, Cell Selector.

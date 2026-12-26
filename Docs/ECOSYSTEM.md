@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden** (2026-12-25), three cells:
+
+- **It Heard Them Coming, Once**: Three round concrete dishes and one long curved wall on a beach, all looking out to sea. An aeroplane is coming to each dish, with the noise spreading out in front of it in arcs.
+- **They Built It on Wool**: A railway that goes round a world of bog on a raft of branches and fleeces. The raft is pressed down under the train and rises in a wave before and behind it, and the sheep have stopped to look.
+- **The Lake Came Up the Garden**: A house on a lawn, with the ice of the whole lake pushed up over the fence towards it in stacks of plates. A gnome stands in a gap where the ice went round it, and there are fishing huts out on what is left.
+
 **It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off** (2026-12-25), three cells:
 
 - **It Is Coming, but There Is Time for Tea**: A glacier coming down a valley all the way round the world, in curved bands, with a string where a row of flags used to be and the flags bent like a bow below it. There is a hut on it, with two people at a table.
