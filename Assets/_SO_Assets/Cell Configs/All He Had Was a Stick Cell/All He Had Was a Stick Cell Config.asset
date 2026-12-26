@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All He Had Was a Stick Cell Config
+  m_EditorClassIdentifier:
+  CellName: All He Had Was a Stick
+  Description: There is a well in the south where on one day of the year, at twelve o'clock, the sun goes all the way down and shines on the bottom. Somebody told him that. He was in the north, in a library, and on the same day at the same time he went out into the yard with a stick, and it had a shadow. It was not much of one. But if the sun is a long way off, then it is the same sun, and it comes in just as straight, so it is not the light that is leaning. It is the stick. And that is only right if the ground is bent. He measured how much. It was one part in fifty. So he sent out a man who was good at walking the same length of step every time, and he walked to the well, and counted. Then he timesed it by fifty. That is how big it is. He was very nearly right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44595b01d759106ac83a83491560f1f4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be8cfb4faa27f552a6ac512c1fb72ca0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 8633200
+    RestlessExitVolume: 8630000
+    FrenzyEnterVolume: 8679600
+    FrenzyExitVolume: 8670000

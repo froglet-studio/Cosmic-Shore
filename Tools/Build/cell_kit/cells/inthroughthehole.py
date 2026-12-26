@@ -12,6 +12,7 @@ KEY = "inthroughthehole"
 SEED = 2704
 NAME = "You Have Never Seen Anything the Right Way Up"
 DESCRIPTION = "The light comes in at the front through a hole that somebody opens and shuts, and through a glass that somebody squeezes, and lands on the back of the dark upside down. There is a house and a tree and a person waving, all standing on their heads. Where the wire goes out there is a place with nothing in it at all, and you have never noticed, because somebody colours it in. By the time it has got to where you are it is the right way up and a tenth of a second old. You are told that this is now."
+SUBJECT = "The inside of an eye, pupil, iris, lens and retina, with the picture upside down on the back, a camera obscura."
 ORIGIN = {
     "maker": "a hole, a glass, and the back of the dark",
     "today": "a house and a tree and somebody waving, all standing on their heads",

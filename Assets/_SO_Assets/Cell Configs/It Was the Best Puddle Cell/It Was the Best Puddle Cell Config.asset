@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Best Puddle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Best Puddle
+  Description: A giant sloth went through here. It was as big as a bus and it was in no hurry. It left forty holes in the mud, and each of them was as long as a bath, and then it rained. Well. There were five children. You can see what happened, because the mud went hard and it is all still here. They came in at a walk. Here is where the first one saw it. Here is where they all began to run. After that you can not really tell whose feet are whose. There is one place where somebody very small has jumped in the same puddle eleven times. There are some big footprints, too, a mother's, and they come as far as the edge, and they stop, and they turn round, and then they come back, and then she has jumped in as well. People came with brushes and little flags, ten thousand years after. They were very quiet about it. One of them had to go outside for a minute. The core is the smallest one. She had the best puddle. She would like to go again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 370f0f25d552bd72e4a21477a9fe9dd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77d405c312111f0d2bd451d97ee53589, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 211365200
+    RestlessExitVolume: 211362000
+    FrenzyEnterVolume: 211461600
+    FrenzyExitVolume: 211452000

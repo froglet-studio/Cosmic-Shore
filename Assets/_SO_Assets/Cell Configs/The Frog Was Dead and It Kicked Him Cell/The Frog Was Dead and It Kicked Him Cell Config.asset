@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Frog Was Dead and It Kicked Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Frog Was Dead and It Kicked Him
+  Description: A disc of silver, a disc of zinc, and a piece of card that has been in salt water. And then again, and again, as high as it will go before it falls over. He put a wet finger on the top and a wet finger on the bottom and it bit him, and it went on biting him. Until then it had only ever come out of the sky, or off a cat, and gone at once. This one stayed. It had begun with a friend of his and a frog's leg, and they had not been able to agree whose electricity it was. It was not the frog's.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d0710bd66f296298f3397dc0690fd8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ac24acbc3f2c6cfad6d2cf0cf2e4ead, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 47759200
+    RestlessExitVolume: 47756000
+    FrenzyEnterVolume: 47805600
+    FrenzyExitVolume: 47796000

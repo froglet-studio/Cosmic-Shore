@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Raincoat Made Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Raincoat Made
+  Description: The ruler of Egypt wanted to be friends with the king of France, so he sent him a giraffe. She came down the Nile, and she came over the sea in a ship with a hole cut in the deck for her neck. There had not been one in France before. Nobody knew how you got a giraffe to Paris. In the end she walked. It is five hundred and fifty miles. A professor went with her, and he was not very well, and he walked all of the way too. She had three cows, because she only drank milk. She had a raincoat made, in two parts, with the king's flowers on, and she had some boots. In Lyon there were thirty thousand people in the square, and she looked at every one of them, and then she licked a horse. It took forty-one days. The king fed her rose petals out of his hand. After that everybody went mad. There was giraffe wallpaper, and giraffe soap, and giraffe gingerbread, and the ladies had their hair done so high, like a giraffe, that they had to sit on the floor of the carriage. She lived there for eighteen years. A man called Atir slept up a ladder by her head, and brushed her every night. The core is the giraffe. She is having a look at you. She has just thought of something, but she is not going to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f517ea9da9a4b64be55fdd01ba3f6111, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29405b67335fec74892a3bdd238eb0b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6cf143a5523615c3ec4c792b8bf2482, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 73985200
+    RestlessExitVolume: 73982000
+    FrenzyEnterVolume: 74087600
+    FrenzyExitVolume: 74078000

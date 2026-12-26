@@ -12,6 +12,7 @@ KEY = "onefootprint"
 SEED = 2705
 NAME = "There Is No Wind There and Nobody to Walk on Them"
 DESCRIPTION = "A boot, and a boot, and a boot, in dust as fine as flour. There is no rain there and there are no brooms. They will look as they do now when the mountains at home have been worn flat. There is a thin gold machine with its feet in dishes, and a flag with a wire along the top because there was nothing to fly it, and a mirror that somebody left for a laser to find, and two golf balls. The Earth is up there the size of a thumb, and he put up his thumb and it was gone."
+SUBJECT = "The first footprints on the Moon, and the lander, flag and astronaut in the dust."
 ORIGIN = {
     "maker": "two people, for two hours and a half",
     "today": "exactly as they left it",

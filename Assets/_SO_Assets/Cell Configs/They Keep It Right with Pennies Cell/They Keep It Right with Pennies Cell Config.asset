@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Keep It Right with Pennies Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Keep It Right with Pennies
+  Description: There are four of them, and they are as big as a house, and from in here they are all back to front. The light comes in through the glass. They have got the glass out of the front one, to clean it, and so that is the way in. You can see the hands go by outside, very slowly, like somebody walking past a window who does not want to be asked in. There is a pigeon that gets on at a quarter to and gets off at a quarter past. It has done it for years. It thinks that it is travelling. There is a man on a rope outside with a sponge, and he is doing the seven, and he has got one hour before something comes round and takes his bucket off him. Everybody in the town looks up and puts their watch right. Nobody has ever wondered who tells the clock. The core is the weight on the bottom of the pendulum. It is as heavy as eleven horses, and it goes over there, and then it comes back, and that is the whole of what time is. There is a little shelf on the top of it with a pile of old pennies on. If you put one more on then it goes faster by two fifths of a second a day. If you take one off then everybody in the town is late. There are nine on at the moment. There were ten. It is Mr Bell. He was short for the bus, and he is going to put it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf06008e73d047c0f81b068a8d139556, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a28257732b5f9a1491a17018bc769455, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 101318200
+    RestlessExitVolume: 101315000
+    FrenzyEnterVolume: 101455600
+    FrenzyExitVolume: 101446000

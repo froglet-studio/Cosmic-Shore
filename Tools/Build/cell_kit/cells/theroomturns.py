@@ -12,6 +12,7 @@ KEY = "theroomturns"
 SEED = 2707
 NAME = "It Is Not the Weight That Is Turning, It Is You"
 DESCRIPTION = "There is a long wire from the top of a dome, and a brass ball on the end of it, and round it on the floor a ring of small pegs. It goes to and fro. Every few minutes it knocks over a peg, and always the next one. Nobody has touched it. It is going the way it always went, and the floor is turning under it, and the dome, and the street outside, and all the people who came in to look. They used to know that the world went round. This was the first time that anybody could stand and watch it."
+SUBJECT = "Foucault's pendulum, swinging in one plane while the Earth turns, knocking over pegs."
 ORIGIN = {
     "maker": "somebody who had it hung in a dome so that everybody could come",
     "today": "swinging",

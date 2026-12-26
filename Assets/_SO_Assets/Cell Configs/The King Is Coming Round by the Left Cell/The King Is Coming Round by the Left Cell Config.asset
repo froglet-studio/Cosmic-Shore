@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Is Coming Round by the Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Is Coming Round by the Left
+  Description: There is not enough water. Nobody has told the king. There are one thousand and four hundred fountains, and there is enough water for about nine of them. So there is a boy behind every hedge with a whistle. When the king comes round the corner the boy blows it, and a man down here puts his whole back into a wheel, and up it all goes, very high, with a rainbow in it, and the king says, ah. Then he walks on. Then the next boy blows, and it all has to go off again quick. The king has never seen one start and he has never seen one stop. He thinks that is what they are like. It is a very wet job. There are twenty miles of pipe, and it is all lead, and it all leaks on Gerard. The core is the big ball in the middle where the water comes to. Every pipe that there is goes into it or comes out of it, and it hums. It is the only one that knows how much there is left. The king is coming round by the left. He said that he would go round by the right. He has never once gone round by the left, and there is only one whistle going, and it is going and going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b055fdcafdb32056362d0c099750865a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee84421a445ece67ff263bf801d25a74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14900
+    RestlessExit: 14700
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 196202200
+    RestlessExitVolume: 196199000
+    FrenzyEnterVolume: 196298600
+    FrenzyExitVolume: 196289000

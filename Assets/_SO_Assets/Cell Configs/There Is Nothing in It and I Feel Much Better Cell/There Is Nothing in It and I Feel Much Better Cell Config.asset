@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing in It and I Feel Much Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing in It and I Feel Much Better
+  Description: They gave half of them the medicine, and the other half got one that looked just like it and had sugar in. That was only so as to be fair. But a good many of the sugar ones got better. They were not making it up. Tell somebody that it will stop hurting, and there is a cupboard in the head with something in it for that, and the door opens. Two work better than one. Big ones work better than small ones, and it helps if whoever gives it to you has a white coat. It even works if they tell you. This one has come open, and as you see, it is all sugar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9d71c877dbd7a23b395c6e9123fb320, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34bf5430ad84f8b20bc9515ec91b3d6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 30565200
+    RestlessExitVolume: 30562000
+    FrenzyEnterVolume: 30611600
+    FrenzyExitVolume: 30602000

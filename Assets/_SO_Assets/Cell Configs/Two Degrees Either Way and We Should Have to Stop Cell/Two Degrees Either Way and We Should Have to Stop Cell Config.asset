@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Degrees Either Way and We Should Have to Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Degrees Either Way and We Should Have to Stop
+  Description: There is a small person at the bottom of the brain with a thermometer, who has never once been thanked. A bit too warm, and all the little doors in the skin are opened and the taps are turned on. A bit too cold, and the doors are shut, and every hair is told to stand up, as if you still had fur, and the muscles are set to shivering, which is work for no reason but the heat. Two degrees either way and we should have to stop. When you are ill it puts the needle up on purpose, and you ask for a blanket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b19cc5ca99fcf879c5053a5f8e3d1bc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9801011c888b56cc7289f7d503bb979, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 30160200
+    RestlessExitVolume: 30157000
+    FrenzyEnterVolume: 30206600
+    FrenzyExitVolume: 30197000

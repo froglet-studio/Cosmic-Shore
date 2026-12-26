@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Right, They Just Never Built It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Right, They Just Never Built It
+  Description: People used to work out the tables by hand, and other people copied them, and ships ran into things. He said that he wished it could be done by steam. So he drew it. There is a stack of wheels for every number, and each wheel has got the figures on it from nought to nine, and when one of them goes past nine it reaches round behind and gives the next one up a push. You turn the handle. It adds up, and it does not get bored, and it prints it so that nobody can copy it down wrong. It has thousands of pieces. He fell out with the man who was making them, and he fell out with the government, and he had a long quarrel with some people who played the barrel organ. A hundred and fifty years after, somebody made one from the drawings. They turned the handle, and it was right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9c60a07abcb7fda2ae92be53c5105c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 205865355cbdbba7c38890c1fe9201d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 20899200
+    RestlessExitVolume: 20896000
+    FrenzyEnterVolume: 20945600
+    FrenzyExitVolume: 20936000

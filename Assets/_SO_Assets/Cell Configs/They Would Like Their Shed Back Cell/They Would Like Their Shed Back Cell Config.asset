@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Like Their Shed Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Like Their Shed Back
+  Description: He only went down for the mower. He opened the door, and he shut it again, and he went back up the path rather quietly and told his wife. They have not cut the grass this year. It is up to the washing line. They have bought a new spade, and hung it in the kitchen. There are four of them. One has eaten a glove. One lives in a flowerpot and thinks that he cannot be seen, and he is right as far as his ears. One of them has killed the hose. The fourth one has found the bicycle bell, and he found it at ten to five this morning. There are deckchairs, and there are the paints for every room that the house has ever been, and there is a wasp who was here first. They put out a bowl of dog food every night with a plate over it. They say that it is for a dog. They have not got a dog. The core is the mother. She has got one eye open. She has seen him come down the path every evening and stand there with his hands in his pockets. She thinks that he is probably lonely. She might let him have the mower.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bb532ae4d1d76a44fdb563490c8d7089, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5495e2d7d703c70f254592dbed67f4aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 125689200
+    RestlessExitVolume: 125686000
+    FrenzyEnterVolume: 125748600
+    FrenzyExitVolume: 125739000

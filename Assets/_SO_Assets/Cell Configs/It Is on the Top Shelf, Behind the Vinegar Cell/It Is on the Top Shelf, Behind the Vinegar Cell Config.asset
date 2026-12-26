@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is on the Top Shelf, Behind the Vinegar Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is on the Top Shelf, Behind the Vinegar
+  Description: Two men in another country had won a very big prize. It was a medal, and it was gold, and it had their names on. They were not allowed to have it at home, because of who was in charge there, so they had sent it here to be looked after. And now the soldiers were coming up the street. You could hear the boots. If they found it then those two would be in terrible trouble. It is too heavy to throw. You cannot bury a thing with somebody's name on. There was a man called George, and he said, give it here. He put the medals in a jug of something horrible. Gold does not melt in anything. It took all afternoon. It went, very slowly, and he kept on looking at the door, and in the end there was only a big jar of orange water. He put it on the shelf with the others. Then they came in. They looked in every drawer. They looked in the clock. One of them picked it up and he put it down again. It was there for five years. When it was all over he came back, and it was still on the shelf, and nobody had even dusted it. He took the gold out of the water, and he sent it to the people who give the prize, and they made the same two medals again. The core is the jar. It does look a bit like squash. It says, do not drink, and it means it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5983c380a935b47e1defeea34e74d4a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2677b6cf6cd55d9bde21f82b8d50a5c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 177369200
+    RestlessExitVolume: 177366000
+    FrenzyEnterVolume: 177465600
+    FrenzyExitVolume: 177456000

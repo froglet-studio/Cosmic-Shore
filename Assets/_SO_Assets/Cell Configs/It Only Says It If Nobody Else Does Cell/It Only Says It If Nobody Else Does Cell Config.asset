@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Says It If Nobody Else Does Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Says It If Nobody Else Does
+  Description: There is a flat tin box under the skin, just below the collar bone, about as big as a biscuit. A wire goes down from it inside a vein, and round the corner, and it is screwed into the wall of the heart. It does not do the beating. It listens. If the heart says now, then it says nothing, it is very polite. If the heart has stopped to think about something, it counts to one, and then it gives it a small tap. It goes on like that, day and night, for ten years, and he has forgotten that it is there. He plays bowls. You are not supposed to lean over an engine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74864386d47efdeb56ebb884c629ca35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a73f2a78304a18d035e414f512db459, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 77103200
+    RestlessExitVolume: 77100000
+    FrenzyEnterVolume: 77149600
+    FrenzyExitVolume: 77140000

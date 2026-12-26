@@ -12,6 +12,7 @@ KEY = "akinkinit"
 SEED = 2689
 NAME = "It Has Got a Kink in It, So It Is Raining on You"
 DESCRIPTION = "Ten miles up a river of wind goes round the top of the world, faster than a train and thinner than a county is wide. On a good day it runs nearly straight and keeps the cold in. Today it has five great bends in it. Where it swings down the cold comes down inside it, and where it swings up the warm goes up, and on the edge of each bend a storm is winding itself round. One aeroplane is riding along in it and will be an hour early. One is coming the other way."
+SUBJECT = "The jet stream, a river of fast wind high round the pole, with big meanders that bring weather."
 ORIGIN = {
     "maker": "the cold and the warm, leaning on each other",
     "today": "five bends in it, and one of them is over you",

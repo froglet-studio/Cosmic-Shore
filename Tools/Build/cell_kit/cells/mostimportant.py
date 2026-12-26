@@ -12,6 +12,7 @@ KEY = "mostimportant"
 SEED = 2693
 NAME = "It Is Not Being Born and It Is Not Getting Married"
 DESCRIPTION = "A little ball of cells, all alike, all on the outside. Then in one place they begin to push in. The dent gets deeper and turns into a pocket, and the pocket into a tube that goes right through, and now there is an inside and an outside and something in between, a front end and a back end, and a mouth to be. You did this when you were a fortnight old and smaller than a full stop. A man who studied it all his life said that this, and not your wedding, is the most important time you will ever have."
+SUBJECT = "Gastrulation, a ball of cells folding in on itself to make a gut and three layers in an embryo."
 ORIGIN = {
     "maker": "a ball of cells, all alike, all on the outside",
     "today": "a fortnight old, and smaller than a full stop",

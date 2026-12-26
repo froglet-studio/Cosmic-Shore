@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Knew When the Games Were On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Knew When the Games Were On
+  Description: They had only gone for sponges. The first man was down for five minutes, and he pulled on the rope, and when they got the helmet off he was as white as a sheet. He said that the whole of the bottom was covered in people, and horses. So the captain put on the suit himself, and he came up with an arm. It was a bronze one. They had been going to Rome, for somebody's garden. There is a marble horse. There is a boxer who has been half eaten by something, and the half that was in the sand has still got all of his muscles. There are four hundred jars, and an octopus has got the lease on most of them. The captain sent it all up on ropes, and it was a very good year for museums, and there was one lump that nobody looked at. It was green, and it was as big as a loaf. It sat in a box for eight months, and then it fell in half, and there was a gear wheel in it. Nobody was meant to have those. Not for another fourteen hundred years. The core is the front of it. You turned a handle on the side. It told you where the sun was, and where the moon was, and if the moon was going to go a funny colour, and when. There was a small dial on the back all to itself. They took years over that one. It tells you which summer the running and the jumping are on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca81860b72ceb0c38a5d29ac9f185ae6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2763782b980e7418339d0fbef7894cab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 105290200
+    RestlessExitVolume: 105287000
+    FrenzyEnterVolume: 105349600
+    FrenzyExitVolume: 105340000
