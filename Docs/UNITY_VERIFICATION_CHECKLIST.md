@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Trying to Undo Itself**: Go in between the strands by the three hooks, where they are still apart, and stay with them until the wooden cone lets them close.
+2. **If You Fall Out, You Saw It in Half**: Skim over one island, drop under its edge to see what is rotting away below, and go through the gap in the one that was sawn.
+3. **It Is Touching the Roof**: Wind up either stair, go round the high walk, and look for the orange palm and the six people who are having a meeting about it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In". Never run in Unity. Toy Box, Cell Selector.
