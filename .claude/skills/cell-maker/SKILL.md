@@ -567,6 +567,10 @@ Lessons from the pictures so far:
 - **An arch, repeated, is the cheapest strong road there is**: thirteen staples are 390 prisms and read from every side (`onestapleleft`).
 - **Clear the places the pictures are taken from.** Scattered things land in front of the camera: refuse any within 330 of a shot (`mindknuckles`).
 - **Twelve of one thing, all facing out from the core, read from every side** and leave wide lanes between (`holdinghands`). Use the corners of a twenty-sided solid, turned so that none points at the camera.
+- **A thing everybody has held reads from its outline alone.** The fire extinguisher (`pullthepin`), the stethoscope (`sorrycold`) and the clothes peg (`pegbag`) are known in one look, because each has one part that nothing else has: the squeezed handle, the two ear pieces, the coil. Draw that part first and largest.
+- **A pattern on the wall must not repeat the thing in front of it.** Turn the thing round before you change its colours: the clothes peg vanished behind its own sheet until the camera went to the other side.
+- **A disc is a rim of eight and a middle that does not touch them.** With the middle too wide, 44% of the paper circles (`littlecircles`) were taken away as overlaps, and they read as crosses.
+- **One path through bubbles or beads: make each one bigger than the last, and further from it.** The strings in `cheers` read as rising with nothing moving.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
