@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Nose Is for the Weather Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Nose Is for the Weather
+  Description: In summer the steppe is mostly dust, and there are a hundred thousand of them running in it, and the nose takes the dust out. In winter it is forty below, and the nose is full of small warm corridors, and by the time the air has gone all the way round it is fit to breathe. So it is an antelope, with everything an antelope has, and on the front there is this. Come in with the dust, round the core, up one nostril as far as you like, out and over the bridge between the eyes, and up a horn, which has rings to count.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d586d17f7784460819d4cfebdb43d9f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8ab877e797f705c52fb789e2c20cc0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 44999200
+    RestlessExitVolume: 44996000
+    FrenzyEnterVolume: 45047600
+    FrenzyExitVolume: 45038000
