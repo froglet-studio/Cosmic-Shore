@@ -43,8 +43,8 @@ for k, a in enumerate(K.angles(N)):
         c, h = CENTRES[j]
         ring = rib(f"Round{k}_{j}", "Core", [P(0.4, c + h), P(0.60 * r, c + 0.97 * h), P(0.97 * r, c + 0.80 * h), P(r, c), P(0.97 * r, c - 0.80 * h), P(0.60 * r, c - 0.97 * h), P(0.4, c - h)], (1.1, 1.0), 2.4, sway=dict(CRAWL, phase=0.6 * j)) if j else             rib(f"Round{k}_0", None, [P(0.4, -1.8), P(0.4, c + h), P(0.55 * r, c + 0.90 * h), P(0.90 * r, c + 0.50 * h), P(r, c), P(0.90 * r, c - 0.55 * h), P(0.55 * r, c - 0.92 * h)], (1.4, 1.1), 1.5)
         limbs.append(ring)
-        if j % 2:          # a crease on every other fold
-            limbs.append(rib(f"Crease{k}_{j}", f"Round{k}_{j}", [K.along(ring, 0.50)[0], P(0.5 * r, c + 0.16 * h), P(0.4, c)], (0.7, 0.6), 2.4, sway=dict(CRAWL, phase=0.6 * j)))
+        if j % 2:          # every other fold goes right over the back
+            limbs.append(K.hoop(f"Crease{k}_{j}", ring, a, c, 0.75, (0.8, 0.8), 2.6, sway=dict(CRAWL, phase=0.6 * j)))
         if j:          # and a stump foot on every one
             limbs.append(rib(f"Stub{k}_{j}", f"Round{k}_{j}", [K.along(ring, 0.42)[0], P(r + 2.6, c + 1.0), P(r + 3.4, c + 0.1), P(r + 2.6, c - 0.7), P(r, c - 1.3)], (1.0, 1.0), 1.4, sway=dict(CRAWL, phase=0.6 * j)))
     for j in range(1, ROUNDS):          # two hooks to a foot

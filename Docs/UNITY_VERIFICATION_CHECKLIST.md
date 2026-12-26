@@ -3330,6 +3330,11 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 79. **Aurelia, SandDollar, Phyllosoma**: ride each in all four elements. Do the moon jelly's four rings show from in front, and does its skirt stay joined to the rim as the hem pulls in? Does the sand dollar still read against a busy cell, being open between its petals and its rim? Do the lobster larva's lamps stay on their poles while its ten legs row?
 80. **Tipula, Vinegaroon, Uroplatus, Fregata** (the first bodies with hoops right round them and a line down the back): ride each in all four elements. Do they look solid from in front and from the edge, where earlier creatures vanish? Do the crane fly's legs trail without crossing its wings? Do the frigatebird's scissors open and close cleanly?
 81. **Seventeen bodies given thickness** (the creatures of points 74 to 77 and Arthropleura's vaulted back): turn each one edge-on. Is there a body to see, and do the hoops stay on it as it bends? AngelShark, EagleRay and Bipalium bend the most.
+82. **Sixty-one older bodies given thickness**: sow a few in the Fauna Possession Lab and turn each edge-on (Manatee, Orca, Whaleshark, Ostrich, Siphon, Matamata, Lion). Is there a body to see, and does it stay on as the creature bends and attacks? In a swarm (Mote, Midge), is the frame time what it was? OrchidMantis now strikes with its arms, not its ribs.
+83. **Puffer, Dunkleosteus, Oarfish, Chlamyphorus**: does the Puffer read as a ball from every side, spines included? Do the Dunkleosteus's blades stay clear of each other in an attack? Does the 170-unit Oarfish turn without folding, and do the Chlamyphorus's hands stay joined to it while it digs?
+84. **Cetorhinus, Mudskipper, Sagittarius**: seen from ahead, does the Cetorhinus's mouth read as an open hoop joined to its body? Do the Mudskipper's hands stay joined to its elbows while it rows? Do the Sagittarius's legs trail without crossing the tail?
+85. **Pagurus, Caddis, Apteryx**: do the Pagurus's claws read as open pincers, clear of its feelers? Do the Caddis's stones stay on its tube as it bends? Does the Apteryx's hair trail back while its legs stride?
+86. **Weta, Orycteropus, Aphrodita**: do the Weta's feelers clear its hind legs as they sweep? Do the Orycteropus's ears stay clear of its claws? Does the Aphrodita's fringe run in a wave, and hold its frame rate at 34 bristles a body?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -3362,6 +3367,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Stentor, Pollen, Clematis (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Pollen drifts; Stentor holds on by its foot; Clematis stands on the ground.
+
+1. **Stentor**: about 380 prisms, 140 units tall, a striped trumpet with a crown of hairs that winds down into its throat. Can a vessel fly in at the mouth and reach the crystal?
+2. **Pollen**: about 430 prisms, 115 units across, a ball of net with a spike on every knot. Is there a gap in the net that a small vessel fits through, and do the round windows read as windows?
+3. **Clematis**: about 1,130 thin prisms, 160 units tall, a ball of silk tails that all swirl one way. Does the frame rate hold with several in a cell, and does the silk still show at a distance?
 
 ## 🔴 Lepidodendron, Ceratium, Gloriosa (2026-12-26)
 
