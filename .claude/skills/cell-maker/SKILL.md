@@ -60,6 +60,9 @@ A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`
 - **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
 - **Motes** read best when they are a known thing (Key, Spoon, Note, Boat, Snowflake).
 - `write` warns when more than twelve cells share a wall and a sky. Take the warning.
+- **Dress a batch in one go, side by side.** Eleven of one afternoon's thirty cells had been given Contours and six had Ripples, one at a time and each for a good reason. Print the `PARTS` line of the whole batch, then give no two the same wall and take a wall out of the story (Rails for the man on the railway, Telegraph for the crystal radio, Geese for the first flight, Rigging for the submarine).
+- **Let the core wear the subject, or live in it.** Headphones on it, a barrel or a tin box round it, a horn opening behind it, a hose arching over it: these read at the first look. A table with small people round it needs a second look, so give it one very large thing as well.
+- **Little machines go on a thin rail, half as big again as you think.** On a solid shelf the parts were cut away by the shelf or hidden behind it.
 
 ## 2. Write the world: `cells/<key>.py`
 

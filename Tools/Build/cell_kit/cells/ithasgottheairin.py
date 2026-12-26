@@ -67,7 +67,7 @@ def build(w):
                 continue
             band = abs(m) in (3, 10)
             w.part = "band" if band else "tin"
-            w.plate(p + o * (9 if band else 0), o, X, (math.tau * R / n * 0.93, 7 if band else 13, 64), TIN if band else W.BLUE)
+            w.plate(p + o * (9 if band else 0), o, X, (math.tau * R / n * 0.93, 6 if band else 13, 64), TIN if band else W.BLUE)
     for c in (-440, 0, 440):                                                 # little round windows. They are not very little
         for i in range(30):
             g = math.tau * i / 30
@@ -191,7 +191,7 @@ SHOTS = {
     "under": eye([-560, -760, -640], [-60, -420, 0], 104),
     "along": eye([-1130, 160, -260], [0, 0, 0], 106),
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Contours", "cytoplasm": ("Pappus", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Bronchi", "membrane": "PaperChains", "cytoplasm": ("Pappus", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
