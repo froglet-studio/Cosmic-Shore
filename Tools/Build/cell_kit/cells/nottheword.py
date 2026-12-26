@@ -225,7 +225,7 @@ SHOTS = {
     "round": eye(X * 560 - Z * 420 + UP * 260, -X * 200 - Z * 900 + UP * 60, UP, 112),
     "back": eye(-Z * 660 - X * 100 + UP * 330, UP * 20, UP, 120),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Helix", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Cone", "membrane": "Script", "cytoplasm": ("Helix", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
     {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

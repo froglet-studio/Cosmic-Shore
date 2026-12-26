@@ -15,7 +15,7 @@ KEY = "pitcher"
 SEED = 61
 NAME = "Pitcher"
 DESCRIPTION = "The core has fallen into a giant pitcher plant. Drop in over the ribbed lip, dodge the hairs in the throat, circle the belly, and find one of the clear windows to get out."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Dust", "streams"),
+PARTS = {"nucleus": "Bud", "membrane": "Ivy", "cytoplasm": ("Dust", "streams"),
          "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a pitcher plant that grew up round the core and took it for a meal",

@@ -254,7 +254,7 @@ SHOTS = {
     "between": look(W.unit(FEET[2] + FEET[5]) * 820, W.unit(FEET[2] + FEET[7]) * 640, 100, W.unit(FEET[2] + FEET[5])),
     "gap": look(by(3, 330, 800, 0.4), by(3, 0, 740), 88, FEET[3]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Dust", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Dust", "streams"), "sky": "Barometer"}
 FLORA = [
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},

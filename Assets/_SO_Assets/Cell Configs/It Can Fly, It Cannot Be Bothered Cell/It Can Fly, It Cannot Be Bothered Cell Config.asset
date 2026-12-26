@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Fly, It Cannot Be Bothered Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Fly, It Cannot Be Bothered
+  Description: It has perfectly good wings. It uses them to turn corners. If you count its legs while it is running there are eleven, and if you count them when it stops there are two, and it has a lizard. The core is what the legs are going round. Get in among the feet, keep up with them if you can, and leave by the road before somebody blows a horn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 862668a20d29da66dc155251d62a62c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 297e6cd20a565ba24d40a0f5fc742b63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 49633200
+    RestlessExitVolume: 49630000
+    FrenzyEnterVolume: 49684600
+    FrenzyExitVolume: 49675000

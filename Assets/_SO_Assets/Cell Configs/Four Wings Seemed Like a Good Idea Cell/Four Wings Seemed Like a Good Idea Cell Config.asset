@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Wings Seemed Like a Good Idea Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Wings Seemed Like a Good Idea
+  Description: It had feathers on its arms, like anybody, and feathers on its legs just as long, and nowhere to put them when it was walking. Up a tree it was a different animal. It jumped, and put out everything it had, and steered with a fan on the end of a tail. Somebody tried two wings after that and it caught on. The core is what it is coming down round. Fly up between the legs, over the back, and out along an arm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb677d1d10b5e7ccedc891331acaf971, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77275dec131f8adcf95aedd9f8106faa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 25882200
+    RestlessExitVolume: 25879000
+    FrenzyEnterVolume: 25933600
+    FrenzyExitVolume: 25924000

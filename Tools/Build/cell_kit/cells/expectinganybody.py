@@ -144,7 +144,7 @@ SHOTS = {
     "inside": eye(at(-660, -1010, -200), at(-640, 200, -190), 100),
     "back": eye(at(330, -160, -1090), at(0, 20, 0), 110),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

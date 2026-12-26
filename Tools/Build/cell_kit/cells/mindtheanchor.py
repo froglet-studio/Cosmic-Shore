@@ -273,7 +273,7 @@ SHOTS = {
     "ribs": look(berth(3)[0] + berth(3)[2] * 270 + berth(3)[1] * 90, berth(3)[0] + berth(3)[1] * 80, 106, berth(3)[1]),
     "face": look(berth(2)[0] + berth(2)[2] * 330 + berth(2)[1] * 130, berth(2)[0] + berth(2)[1] * 120, 100, berth(2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ash", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Ash", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -89,6 +89,7 @@ def first_run_prompts(p):
             p.wait(5)
             p.click("Button_Continue")
         p.click("Button_No thanks")
+        p.click("GuestLoginButton")                      # the sign-in window; the run is offline, so this is a local profile
         if p.click("UsernameInputField"):
             p.do("type perfpilot")
             p.wait(5)

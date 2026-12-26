@@ -166,7 +166,7 @@ SHOTS = {
     "elbow": eye(X * 260 - Z * 640 - UP * 420, X * 860 + Z * 160, UP, 104),
     "back": eye(-Z * 700 - UP * 560, UP * 160, UP, 116),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Feather", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Feather", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

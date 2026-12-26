@@ -227,7 +227,7 @@ SHOTS = {
     "brass": eye(X * 300 - Z * 700 + UP * 500, X * 200 - Z * 760 - UP * 100 + X * 300, UP, 110),
     "back": eye(-Z * 640 - X * 460 + UP * 200, UP * 0, UP, 116),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Note", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Roots", "cytoplasm": ("Note", "layers"), "sky": "Murk"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

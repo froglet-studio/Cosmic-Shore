@@ -152,7 +152,7 @@ SHOTS = {
     "star": {"pos": (D1 * 1010 + O1 * 260).tolist(), "target": (D1 * 700).tolist(), "fov": 88},
     "skin": {"pos": (W.unit(D0 + O0 * 0.35) * 540).tolist(), "target": (W.unit(D0 - O0 * 0.5) * 470).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 0.8},
     {"species": "Earthstar", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.6},

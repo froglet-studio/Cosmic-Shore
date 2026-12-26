@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Bubble That Did It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Bubble That Did It
+  Description: A pistol shrimp has one claw as big as the rest of it. It shuts so fast that a bubble jumps out of the water in front, and the bubble is what goes off with a bang. The core is the bubble. Fly out from between the two fingers, through the rings one after another, and come back along the bottom past the goby, who shares the hole and does the looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bd6ffe69b8e76499e05ab8020dd1c38, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a19e96e47a0573bab0e5111e94476c3a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 54181200
+    RestlessExitVolume: 54178000
+    FrenzyEnterVolume: 54229600
+    FrenzyExitVolume: 54220000

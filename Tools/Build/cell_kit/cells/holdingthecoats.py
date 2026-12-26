@@ -329,7 +329,7 @@ SHOTS = {
     "floor": eye(at(0.0, 0.1) * 640 + AXIS * -400, at(0.0, 5.4) * 760 + AXIS * -300, AXIS, 100),
     "above": eye(at(0.0, 2.4) * 420 + AXIS * 900, at(0.0, 5.0) * 260 + AXIS * -100, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Zoetrope", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If Yours Is the Left One Then Mine Is the Right One Cell Config
+  m_EditorClassIdentifier:
+  CellName: If Yours Is the Left One Then Mine Is the Right One
+  Description: One flash goes into a crystal and two come out, and they go off to opposite ends of everything, each with one glove in a box. Nobody has looked. And it is stranger than that, because until somebody looks it is not that they do not know which glove it is, it is that the glove does not know either. Then one box is opened, and it is a left one, and the other, at that same moment, however far, is a right. Einstein did not like it at all. It has been tried many times and it does it every time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2c5938e1e48649ea33c640246f32ceb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 636f27019e2022f18cfcae90237feee1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 20313200
+    RestlessExitVolume: 20310000
+    FrenzyEnterVolume: 20360600
+    FrenzyExitVolume: 20351000

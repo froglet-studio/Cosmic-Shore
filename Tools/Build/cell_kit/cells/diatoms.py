@@ -216,7 +216,7 @@ SHOTS = {
 }
 _d, _n, _e = seat(math.pi / 6, 0)
 SHOTS["tube"].update(pos=[float(x) for x in seat(math.pi / 6 - 0.25, -0.16)[0] * 660], target=[float(x) for x in seat(math.pi / 6 + 0.35, 0.25)[0] * 520])
-PARTS = {"nucleus": "Radiolarian", "membrane": "Ammonites", "cytoplasm": ("Ring", "clumps"), "sky": "Shallows"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Ammonites", "cytoplasm": ("Plankton", "clumps"), "sky": "Shallows"}
 FLORA = [
     {"species": "Diatom", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 7.4},
     {"species": "Diatom", "element": "Charge", "count": 6, "cap": 6, "sites": W.BASKET, "scale": 3.4},

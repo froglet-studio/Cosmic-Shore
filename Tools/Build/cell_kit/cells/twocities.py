@@ -211,7 +211,7 @@ SHOTS = {
     "road": drive(0, 20, (0, 30)),
     "between": drive(1, 60, (170, 20), 14, 92),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Wicker", "cytoplasm": ("Dust", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Basalt", "membrane": "CityLights", "cytoplasm": ("Dust", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "DragonTree", "element": "Mass", "count": 5, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
