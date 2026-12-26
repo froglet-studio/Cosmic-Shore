@@ -66,14 +66,14 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(rib(f"{w}Band{k}_{i}", f"{w}Sail{k}", [K.along(front, x)[0], K.along(back, x - 0.02)[0]], (5.0, 5.0), 5.0, sway=sw))
     pin = rib(f"Pin{k}", f"Side{k}", [K.along(chest, 0.97)[0], P(2.6, -44.0), P(2.6, -80.0), P(2.8, -112.0), P(4.2, -128.0), P(1.2, -136.0)], (2.0, 2.0), 5.4)          # as thin as a pin
     limbs.append(pin)
-    for i in range(7):          # in joints
-        e = K.along(pin, 0.06 + 0.12 * i)[0]
+    for i in range(6):          # in joints
+        e = K.along(pin, 0.06 + 0.14 * i)[0]
         r0, z0 = K.rz(e)
         limbs.append(rib(f"Joint{k}_{i}", f"Pin{k}", [e, K.polar(r0 * 1.2, a + math.pi / 2, z0), K.polar(r0, a + math.pi, z0)], (2.2, 2.2), 3.4))
     limbs.append(rib(f"Tong{k}", f"Pin{k}", [K.along(pin, 0.93)[0], P(6.0, -140.0), P(2.4, -148.0)], (1.8, 0.7), 2.8))          # and a small pair of tongs
 membranes += [K.web("Side0", "Side1", 2), K.web("Pin0", "Pin1", 2), K.web("Face0", "Face1", 2)]
 prisms.append(K.sting(tail, -LONG - 23.6, 5.0))
-SKIN = ["Lens{k}", "Prop{k}", "Tong{k}", "ForeBand{k}_0", "HindBand{k}_0"] + [f"Joint{{k}}_{i}" for i in range(7)]
+SKIN = ["Lens{k}", "Prop{k}", "Tong{k}", "ForeBand{k}_0", "HindBand{k}_0"] + [f"Joint{{k}}_{i}" for i in range(6)]
 FORMS = {
     "Time": K.form(limbs, N, "front pair, back pair, and it has not moved at all.", grow=[("stream", "ForeSail{k}", 0.95, (0.5, 0.0, -1.0), 16.0)]),
     "Charge": K.form(limbs, N, "it opens them at you, slowly.", grow=[("blade", "HindSail{k}", 0.95, (1.0, 0.0, -0.3), 7.0)], thorns=["ForeSail{k}"], bare=SKIN),
