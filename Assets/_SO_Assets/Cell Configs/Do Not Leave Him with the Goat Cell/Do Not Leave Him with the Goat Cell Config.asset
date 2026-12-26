@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Leave Him with the Goat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Leave Him with the Goat
+  Description: You have got to get over the river, and there is a very small boat. You have got a wolf and a goat and a cabbage. You may well ask. There is only room for you and one of them. If you leave the wolf with the goat then there will not be a goat, and if you leave the goat with the cabbage there will be a goat and it will look at you. So you take the goat. That is easy. You go back. You take the cabbage, and now you have got the goat and the cabbage together, and nobody has thought what to do. This is the part where you have to think. You bring the goat back. It feels all wrong, and the goat is not pleased, and that is why nobody gets it. You leave him there and take the wolf. Then you go back again, all by yourself, for the goat. It is seven times over the river. A monk wrote it down for a king twelve hundred years ago, and he said it was to make young people sharp. The wolf has been very good.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86cd21444867b7bac4a2bbf3b15ffd3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e6a439eb2929e50ea06b1dedc6a67c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 14494200
+    RestlessExitVolume: 14491000
+    FrenzyEnterVolume: 14541600
+    FrenzyExitVolume: 14532000

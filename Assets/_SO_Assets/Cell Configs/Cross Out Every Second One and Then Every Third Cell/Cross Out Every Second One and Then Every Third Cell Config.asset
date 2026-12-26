@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Cross Out Every Second One and Then Every Third Cell Config
+  m_EditorClassIdentifier:
+  CellName: Cross Out Every Second One and Then Every Third
+  Description: They are all in a row, with their numbers on. We will begin with two. Two can stay. But then every second one after that has to sit down, four and six and eight, all the way along until you can't see them. Three can stay. Then every third one sits down, and some of them are sitting already. Four has gone. Five can stay. You go on like that, and there are fewer and fewer still on their feet, and they look a bit lonely. Nobody can be shared out by them, and they can't be shared out by anybody. You would think that they must stop. You would think there would be a last one, with nobody left standing after him. There isn't. A man in Egypt showed why in about four lines, and it has not needed mending in two thousand three hundred years. Sometimes there are two with only one between them, and nobody knows if that goes on for ever. They wave to each other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f1ab113a6ccc6140f956d35a21ff5abb, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b596787c0d4aa41fbf8f8a4290436065, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad2d547b416fd459fdf565f7d34eeefc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 10129200
+    RestlessExitVolume: 10126000
+    FrenzyEnterVolume: 10175600
+    FrenzyExitVolume: 10166000
