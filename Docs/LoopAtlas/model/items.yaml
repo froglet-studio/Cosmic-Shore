@@ -405,3 +405,41 @@ items:
       the game work it competes with, and lets an editor plan it like any other idea.'
   src:
   - 'Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673'
+- id: cell-lineup-pick
+  name: Pick what the next cells need
+  area: art
+  is: Choose which new rule of growth or building comes next, and which of the 14 cells left in the lineup follow it.
+  in: x
+  prop:
+    s: add
+    note: 'Twenty-one of the 24 drawn cells are built (PRs #3048 to #3077; the eleven newest landed on 2026-12-24), four
+      more fungus cells joined them (PR #3077), and three are left: Curtains, Double Helix and Glass Sponge, all living
+      plants. So the open choice is the next rule, and the "needs" lines of cell.py origins now point at two. Seven cells
+      show a dead giant and lack the living one that would leave it (Medusae, Nautilus, Whale Fall, Moth Court, Kraken,
+      Siphonophore, Urchins). Volvox already has the missing half: since PR #3076 a giant can swim in a seat inside its
+      cell, so letting the Luna Moth, the Kraken and the Siphonophore come in from outside the membrane is the shortest
+      step. Four more want a plant that spreads by itself, along a line, at the edge of its patch or underground (Plumes,
+      Fiddleheads, Fairy Rings, Gill Hall). A new rule is Garrett''s to decide: put these two in front of him with the cells
+      each would let the game make by itself, and build the one he picks through /ecology. None of the 27 kit cells has
+      been opened in Unity, so fly them first (idea cell-flythrough).'
+  src:
+  - 'Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; cell.py origins; .claude/skills/cell-maker/SKILL.md;
+    PRs #3038, #3048, #3054, #3056, #3057'
+- id: cell-flythrough
+  name: A short film of every new cell from the running game
+  area: tooling
+  is: One clip per cell-kit world, filmed in Amoebius, so a person can judge 27 cells in one sitting and fly only the ones
+    in doubt.
+  in: x
+  prop:
+    s: add
+    note: 'Fifteen cells landed on 2026-12-24 alone and none of the 27 cell-kit worlds has been opened in Unity: their hand
+      tests wait in UNITY_VERIFICATION_CHECKLIST.md, and the pictures that judged them are drawn offline, which is how plants
+      that never mended passed until the shipped growth code was run (18 of 24 failed, PR #3073). Since 2026-12-24 the running
+      engine can do the looking: a film script sets up any cell on a known frame (--do FRAME:toybox cell=Volvox, PR #3084)
+      and the film cameras run on Linux with software rendering. Film each cell twice, just stood up and again when its
+      plants have stopped growing, from outside and along its flying line, and lay the clips on one page with the cell''s
+      Description and its hand-test questions. Garrett marks each one keep, change or fly it, and the checklist shrinks
+      to the doubtful ones. It does not replace Unity: frame rate, stings and touch still need the editor.'
+  src:
+  - 'PRs #3067, #3073, #3084; Port/CLAUDE.md (toybox QUERY); Docs/ECOSYSTEM.md sections 72 and 73; Docs/UNITY_VERIFICATION_CHECKLIST.md'
