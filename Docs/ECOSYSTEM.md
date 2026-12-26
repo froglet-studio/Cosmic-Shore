@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing** (2026-12-25), three cells:
+
+- **Somebody Very Big Was Thirsty**: Stone jars as tall as a person, standing about on a grassy hill, and nobody knows who made them. The hill has a nose, and he is holding one more jar on his stomach.
+- **We Live Over There Now**: Round felt houses being taken down and moved to where the grass is. One has its coat half off, one is only its bones, and the rest are on camels going round the world.
+- **On Your Left You Will See Nothing**: A little boat full of people in blue raincoats, going up to a waterfall the shape of a horseshoe, with the people who are staying dry along the top.
+
 **They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine** (2026-12-25), three cells:
 
 - **They Were Trees on Tuesday**: A mountain of fat white monsters, which are fir trees that have been snowed on sideways, lit by coloured lamps. A cable car goes over the top, and skiers come down between them.

@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Very Big Was Thirsty, We Live Over There Now, On Your Left You Will See Nothing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Very Big Was Thirsty**: Fly round the hill between the jars, look into one, then go up over his knees and see what the hill really is.
+2. **We Live Over There Now**: Fly in under the coat as it comes off the big house, look up at the wheel in the roof, then follow the camels to the other side.
+3. **On Your Left You Will See Nothing**: Come up the river behind the boat, go over everybody's heads and as close to the water as you dare.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Were Trees on Tuesday, He Came Down Here for a Drink, It Is Not an Engine". Never run in Unity. Toy Box, Cell Selector.
