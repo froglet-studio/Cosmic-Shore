@@ -2577,6 +2577,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0a15ef2dee52cf2a9658bbbbd0515ec9, type: 2}
     - {fileID: 11400000, guid: 9e9cc242fae9c67eb4035efaf431fcd9, type: 2}
     - {fileID: 11400000, guid: 902a06be8a1824d178305682fa9d84c9, type: 2}
+  - Name: Macrochelys
+    ElementConfigs:
+    - {fileID: 11400000, guid: 09aec69c1a7b8b280e9bfea754b116e2, type: 2}
+    - {fileID: 11400000, guid: 270d094efc487acc1557f45e921b32e5, type: 2}
+    - {fileID: 11400000, guid: dde278811e94a63c423090a558a81e03, type: 2}
+    - {fileID: 11400000, guid: 00efa9a380b64dd96834aa578df255c9, type: 2}
+  - Name: Alectis
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1334055d32830aee796fa885952e36d9, type: 2}
+    - {fileID: 11400000, guid: 2a9e6f217742eddee99ce49068d6dd70, type: 2}
+    - {fileID: 11400000, guid: b2b3f9b5fa5d8d39711217990209fcd1, type: 2}
+    - {fileID: 11400000, guid: 5cbe5274da96880c296df23d82b8edf1, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4525,6 +4537,10 @@ MonoBehaviour:
     Description: "A many-plumed moth: no wings, only twenty-four feathers that have agreed to act as if it did."
   - Species: Duliticola
     Description: "A trilobite beetle, who decided not to grow up: a great shield, a tiny head, and a spike at the side of every plate."
+  - Species: Macrochelys
+    Description: "An alligator snapping turtle: a rock with a mountain range on it, a saw for an edge, and a mouth."
+  - Species: Alectis
+    Description: "A pennant fish: a mirror the shape of a kite that turns edge on and is not there. Its streamers still are."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

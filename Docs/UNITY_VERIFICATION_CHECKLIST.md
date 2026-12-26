@@ -2268,6 +2268,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 124. **Rupicola, Ceratogaulus**: ride each in all four elements. Does the cock-of-the-rock's disc stay flat and whole while the wings beat across it? Do the gopher's spades dig without passing through its head?
 125. **Alucita**: ride each in all four elements. Do the two fans open and close like a hand without the plumes crossing, and are the combs of hairs still visible at the distance a cell is played at?
 126. **Duliticola**: ride each in all four elements. Do the three big plates stay clear of each other as the body wags, and does the small head stay in front of the shield?
+127. **Macrochelys, Alectis**: ride each in all four elements. Do the pennant fish's long streamers ripple without tangling in the fork of its tail? Do the snapping turtle's limbs stay outside its shell?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
