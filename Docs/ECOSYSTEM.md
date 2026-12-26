@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off** (2026-12-25), three cells:
+
+- **Nobody Put Them There Either**: Frozen ground where every stone has walked to the edge of its own small hill of mud, until they are all standing in rings. In eleven places the ice has grown up in thin needles with a boulder on top. One stone is in the wrong ring and two people are discussing it.
+- **It Never Gets to the Bottom**: A ridge goes all the way round, with a sea of cloud on one side that is too full. It pours over at every low place in the ridge, slides down towards a sunny valley with houses in it, and is gone before it lands. Somebody in the hut on the top is out with a broom.
+- **A Hill With the Top Rubbed Off**: Rings of rock, one inside the next, that were once a round hill in layers like an onion. The hill itself is drawn over the top of them, thinner the higher it goes, with a slice cut out so you can see in. Two people are looking at it from a tin with a window, and nine camels are walking over it.
+
 **The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over** (2026-12-25), three cells:
 
 - **The Moon Does Most of the Work**: A stone dam goes all the way round, with the sea on one side and a full pond on the other, and eight pairs of gates that the sea pushes open by itself. The mill sits on the dam with its wheel underneath. The moon is up there with three ropes tied to the top of the water.

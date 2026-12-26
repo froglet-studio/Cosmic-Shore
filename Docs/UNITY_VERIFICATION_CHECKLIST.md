@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Put Them There Either**: Follow the lanes of stones between the rings, go round the columns of ice, and thread between the needles under a boulder.
+2. **It Never Gets to the Bottom**: Come up from the valley underneath the falling cloud, go over at a low place, and skim along the top of the cloud from one peak to the next.
+3. **A Hill With the Top Rubbed Off**: Go in where the slice has been cut, pass between one layer and the next all the way round, and come out through the hole at the top.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over". Never run in Unity. Toy Box, Cell Selector.
