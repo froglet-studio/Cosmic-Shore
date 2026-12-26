@@ -15310,6 +15310,14 @@ And three about going to a very great deal of trouble:
 
 They ask for a creature that eats the ground and lives in the hole, for one that can make a flat thing look round, and for one that uses the ground to be louder.
 
+And three about keeping very still:
+
+- **Mind You Do Not Wake Them**: seven sperm whales and a small one asleep, standing on their tails round the core, with the light coming down between them.
+- **You Can See What It Is Thinking**: a barreleye, a fish with a glass forehead, with the core inside and its two green barrels of eyes looking up through the top.
+- **There Is Nobody Here**: a bittern beside the core with its bill straight up, being a reed, in a bed of real ones.
+
+They ask for a creature that hangs still and can be flown among, for one that is clear in one place, and for one that is taken for a plant until it moves.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

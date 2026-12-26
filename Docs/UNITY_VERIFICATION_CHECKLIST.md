@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Mind You Do Not Wake Them, You Can See What It Is Thinking and There Is Nobody Here (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mind You Do Not Wake Them**: go round close to the heads and down past the tails. Is there room? Which one of them is awake?
+2. **You Can See What It Is Thinking**: go in under the dome and round the barrels. Do the hoops read as glass?
+3. **There Is Nobody Here**: fly round behind the stems. How long is it before you see the bird?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Somebody Has to Eat the Rock, Well, What Do You Think and Can Anybody Hear Me (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
