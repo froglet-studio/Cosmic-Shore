@@ -16530,6 +16530,21 @@ And ten more, nearly all of them things that animals really did:
 
 They ask for a creature that shows somebody the way to a thing it can't open, one that remembers who it was, one that goes up the plants instead of round them, and one that makes a hole in a cloth and leaves it there.
 
+And ten more, from a lugworm to a guinea pig:
+
+- **You Have Only Ever Seen the Other End**: a lugworm at home in its burrow, cut open to see, with its heap on the beach on top.
+- **He Comes Here Every Day As Well**: a budgie talking to the one in the mirror, and the core is the mirror.
+- **Has Everybody Got Somebody to Hold**: a wolf spider with all her children on her back, and the core underneath them.
+- **Mind the Two Little Hairs**: a trap-jaw ant with its jaws set open round the core, and a springtail getting out of the way.
+- **It Is Coming from That Dot**: a skylark over its field, with the song coming down round the core.
+- **It Was Here Before There Was a River**: a sturgeon in five rows of armour going round the core with its whiskers down.
+- **It Is Best Not to Ask About the Ball**: two burying beetles holding the core between them, with their children begging on the top.
+- **It Smells Like a Chip Shop in Here**: a vinegaroon with its claws out, its whip over the core, and its spray going up.
+- **It Is Half Way Through Getting Changed**: a round ptarmigan, half brown and half white, with the core for its middle.
+- **Was That the Fridge**: the whole face of a guinea pig, with the core for its nose and three slices of cucumber.
+
+They ask for a creature that answers its own reflection, one that carries a hundred small ones that get off one at a time, a trap with a trigger that anybody can brush, and one whose coat goes by the calendar.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

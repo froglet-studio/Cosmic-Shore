@@ -3104,6 +3104,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 You Have Only Ever Seen the Other End, He Comes Here Every Day As Well, Has Everybody Got Somebody to Hold, Mind the Two Little Hairs, It Is Coming from That Dot, It Was Here Before There Was a River, It Is Best Not to Ask About the Ball, It Smells Like a Chip Shop in Here, It Is Half Way Through Getting Changed, Was That the Fridge (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **You Have Only Ever Seen the Other End**: does it read as a worm in a burrow under a beach, and do you find the heap?
+2. **He Comes Here Every Day As Well**: do you see two budgies and a mirror, and is it clear that they are the same one?
+3. **Has Everybody Got Somebody to Hold**: do you see a spider, and do the small ones on her back read as small spiders?
+4. **Mind the Two Little Hairs**: do the jaws read as jaws, and can you fly between them and the core?
+5. **It Is Coming from That Dot**: do you find the bird by following the notes up, and the other one on the nest?
+6. **It Was Here Before There Was a River**: does it read as a fish with armour, and do you find its whiskers?
+7. **It Is Best Not to Ask About the Ball**: do they read as beetles, and do you see who is on the top?
+8. **It Smells Like a Chip Shop in Here**: do you make out claws, body and whip, and see where the spray comes from?
+9. **It Is Half Way Through Getting Changed**: does it read as one bird in two coats?
+10. **Was That the Fridge**: does the face read as a guinea pig's?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 So That Is Where They Go, This Way, Do Keep Up, They Were Here Before the Road, It Has Come Back for Another Go, Eleven Days Without Sitting Down, The Piglets Were Let Off, They Are Not Stuck, He Was a Hundred and Thirty at the Time, She Is in Charge of the Trains, It Only Eats the Good Ones (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
