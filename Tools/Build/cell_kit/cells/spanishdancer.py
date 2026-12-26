@@ -16,7 +16,7 @@ KEY = "spanishdancer"
 SEED = 257
 NAME = "The Skirt"
 DESCRIPTION = "A sea slug swims by dancing. Its skirt sweeps nearly the whole way round the core in ruffles, and you can ride the folds like waves, dive under the hem, and cut through the feathers of its gills."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Veil"}
+PARTS = {"nucleus": "Bud", "membrane": "Netting", "cytoplasm": ("Petal", "streams"), "sky": "Veil"}
 ORIGIN = {
     "maker": "a living sea slug, startled off a living reef in the middle of the night",
     "today": "swimmers push with a tail or a fin and the rest of them keeps still",

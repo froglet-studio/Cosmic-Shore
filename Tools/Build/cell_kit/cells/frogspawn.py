@@ -175,7 +175,7 @@ SHOTS = {
     "egg": {"pos": [930, 190, 250], "target": [820, 40, 30], "fov": 80},
     "reeds": {"pos": [560, 520, 560], "target": [420, 330, 80], "fov": 84},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Tadpole", "clumps"), "sky": "Colony"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Bulrushes", "cytoplasm": ("Tadpole", "clumps"), "sky": "Colony"}
 FLORA = [
     {"species": "Frogspawn", "element": "Time", "count": 24, "cap": 24, "sites": W.WATER, "scale": 6.4},
     {"species": "Frogspawn", "element": "Space", "count": 24, "cap": 24, "sites": W.BASKET, "scale": 4.2},

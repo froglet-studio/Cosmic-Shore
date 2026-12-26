@@ -216,7 +216,7 @@ SHOTS = {
     "medal": eye(X * 760 + Z * 60 + UP * 60, X * 300 - Z * 880 + UP * 120, UP, 108),
     "round": eye(-X * 620 - Z * 100 + UP * 60, X * 100 - Z * 960, UP, 112),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "Window"}
+PARTS = {"nucleus": "Shields", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "Window"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -103,7 +103,7 @@ SHOTS = {
     "ghost": {"pos": (D1 * 780 + np.cross(D1, G1) * 460).tolist(), "target": (D1 * 660 + G1 * 40).tolist(), "fov": 82},
     "under": {"pos": (D1 * 462 + G1 * 175).tolist(), "target": (D1 * 640 + G1 * 10).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Telegraph", "cytoplasm": ("Snowflake", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Shattered", "membrane": "Telegraph", "cytoplasm": ("Needles", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Snowflake", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "FrostFlower", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

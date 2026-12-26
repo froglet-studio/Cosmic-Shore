@@ -207,7 +207,7 @@ SHOTS = {
     "above": eye((-620, 560, 720), (60, -60, 40), 106),
     "wake": eye((-820, -480, -420), (120, -60, 60), 106),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Filings", "cytoplasm": ("Spore", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Filings", "cytoplasm": ("Diatom", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

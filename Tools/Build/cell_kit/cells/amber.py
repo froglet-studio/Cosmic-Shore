@@ -161,7 +161,7 @@ SHOTS = {
     "wood": {"pos": (D0 * 700 + np.cross(D0, G0) * 480).tolist(), "target": (D0 * 790).tolist(), "fov": 94},
     "pool": {"pos": (D0 * 540 + G0 * 330).tolist(), "target": (D0 * 520).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Beads", "cytoplasm": ("Drop", "clumps"), "sky": "Well"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Beads", "cytoplasm": ("Needles", "clumps"), "sky": "Well"}
 FLORA = [
     {"species": "Horsetail", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "TreeFern", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},

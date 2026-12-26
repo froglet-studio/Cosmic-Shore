@@ -34,7 +34,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL  # noqa: E402
+
+MB.MEMBRANES.update(WL.WALLS)
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -115,6 +117,19 @@ ABOUT = {
     "Stairwell": "two flights of stairs winding round one well",
     "Nest": "twigs wound round three eggs",
     "Parasols": "twelve beach umbrellas with their feet together",
+    "Diatom": "a glass boat with ribs", "Needles": "a pair of pine needles", "Krill": "a shrimp with its back bent",
+    "Salt": "three cubes of salt grown together", "Sherd": "a piece of a broken pot", "Bone": "a small long bone",
+    "Shaving": "a curl of wood off a plane", "Copepod": "a copepod, feelers out", "Acorn": "an acorn in its cup", "Sprig": "the end of a fern",
+    "Bismuth": "square terraces stepping down into their own middles",
+    "Pumice": "stone that was froth, holes of every size",
+    "Agate": "a stone cut in slices, ring inside ring",
+    "Nautilus": "a nautilus sawn down the middle, every room showing",
+    "Husk": "a winter cherry's lantern worn to its veins, the berry in it",
+    "Croziers": "fern heads still wound up on themselves",
+    "Pollen": "high ridges fenced with spines, open between",
+    "Linked": "smoke rings, every one through every other",
+    "Antlers": "shed antlers hooked together until they held",
+    "Shields": "oval shields of chalk, spoked, each lapped on the next",
     "Girders": "a dome of open girders, some bays never closed",
     "Constellation": "bright knots joined by hairlines, most of the wall empty",
     "Bunting": "strings of pennants, lifting as the wind goes by",
@@ -141,6 +156,10 @@ ABOUT = {
     "Lampions": "strings of paper lanterns, swinging", "Flames": "tongues of flame in outline", "Lightning": "forked lightning, caught",
     "Steam": "wisps that rise and roll over", "Pawprints": "the tracks of something that walked round", "Ammonites": "ribbed ammonites lying as they settled",
     "Labyrinths": "round mazes scratched on the wall",
+    "Bulrushes": "stands of bulrushes, leaning with one wind", "Lilypads": "lily pads from underneath", "Blossom": "crooked boughs in blossom",
+    "Netting": "a trawl hung up to dry", "Woodgrain": "the grain of a plank, parting round its knots", "CityLights": "a town at night, only its windows",
+    "Knitting": "squares of plain knitting and the yarn between", "Script": "lines of handwriting", "Bats": "a ribbon of bats going out",
+    "Toadstools": "toadstools in rows and rings", "Zellige": "panels of star tiles", "Ivy": "ivy going up",
     "Confetti": "a pinch of cut paper", "Dart": "a paper plane", "Star": "a five-pointed star", "Note": "a quaver",
     "Button": "a coat button", "Whelk": "a turret shell", "Bee": "a bee", "Spark": "a four-armed glint",
     "Bubbles": "three bubbles going up", "Rain": "a handful of rain", "Jelly": "a small jellyfish", "Tadpole": "a tadpole in mid-stroke",
@@ -589,7 +608,7 @@ def wearers():
 QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 

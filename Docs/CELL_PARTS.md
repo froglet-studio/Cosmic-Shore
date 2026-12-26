@@ -58,6 +58,16 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Stairwell | two flights of stairs winding round one well | houses, towers, dungeons, slides |
 | Nest | twigs wound round three eggs | birds, burrows, hay, things with a home |
 | Parasols | twelve beach umbrellas with their feet together | rain, balloons, bells of flowers, fairs |
+| Bismuth | square terraces stepping down into their own middles | crystals, mines, towers of squares |
+| Pumice | a thin ball with holes of every size | caves, sponges, volcanoes, cheese |
+| Agate | a stone cut in slices, ring inside ring | strata, tree rings, cakes, cut fruit |
+| Nautilus | a nautilus sawn down the middle, every room showing | shells, pearls, grottoes |
+| Husk | a winter cherry's lantern worn to its veins, the berry in it | fruit, pods, seed heads |
+| Croziers | fern heads still wound up on themselves | ferns, vines, tails and tentacles |
+| Pollen | high ridges fenced with spines, open between | flowers, bees, burrs, cacti |
+| Linked | smoke rings, every one through every other | chains, magnets, hoops, fields |
+| Antlers | shed antlers hooked together | deer and other beasts, bare woods, thorns |
+| Shields | oval shields of chalk, spoked like wheels | chalk, wheels, armour, tortoises |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
@@ -125,6 +135,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Pawprints | the tracks of something that walked right round | still | animals, lost things, long walks |
 | Ammonites | ribbed ammonites lying as they settled | still | sea beds, rock, shells, deep time |
 | Labyrinths | round mazes, one way in | still | puzzles, queues, burrows, offices |
+| Bulrushes | stands of bulrushes | lean with one wind | ponds, river banks, herons, frogs |
+| Lilypads | lily pads from underneath, notched and ribbed | still | ponds, pond life |
+| Blossom | crooked boughs in blossom | still | orchards, single flowers, bees |
+| Netting | a trawl hung up to dry, with its floats | still | the sea, nets of every kind |
+| Woodgrain | the grain of a plank, parting round its knots | still | trees, timber, things made of wood |
+| CityLights | a town at night, only its windows | still | towns, stations, lifts, buses |
+| Knitting | squares of plain knitting and the yarn between | still | wool, beds, jumpers |
+| Script | lines of handwriting | still | books, pens, notes, names |
+| Bats | a ribbon of bats going out | rock and pitch as they fly | caves with a way out, night |
+| Toadstools | toadstools in rows | still | fungi, the floor of a wood |
+| Zellige | panels of star tiles, missing at the edges | still | baths, halls, mosques, kitchens |
+| Ivy | ivy going up, a leaf at every turn | still | gardens, ruins, climbers |
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -132,7 +154,8 @@ whose blue is as dark as the birds are and swallows them.
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
-Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), and `Dust` for the shared one.
+Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
+Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern), and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
@@ -236,7 +259,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py`, `parts/membranes.py` or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py`, `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

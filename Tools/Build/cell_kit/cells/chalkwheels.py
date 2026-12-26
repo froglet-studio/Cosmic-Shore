@@ -172,7 +172,7 @@ SHOTS = {
     "under": eye(_T * 735, W.unit(_T - 0.9 * _V) * 620, 96, _T),
     "hub": eye(SEATS[LOOSE[-1]] * 1130 - GAP * 420, SEATS[15] * 700, 84),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Lace", "cytoplasm": ("Ring", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Shields", "membrane": "Lace", "cytoplasm": ("Copepod", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Diatom", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
     {"species": "GlowThreads", "element": "Time", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.5},

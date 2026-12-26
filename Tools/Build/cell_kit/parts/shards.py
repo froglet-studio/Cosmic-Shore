@@ -303,12 +303,98 @@ def boat():
     return M.join(outward(hull), outward(sail))
 
 
+def diatom():
+    """A pennate diatom: a glass frame pointed at both ends, a rib along it and ribs across."""
+    rim = np.array([(2.5 * math.sin(a), 0, 7.0 * math.copysign(abs(math.cos(a)) ** 1.35, math.cos(a))) for a in np.arange(8) * math.pi / 4])
+    return M.join(M.tube(rim, 0.85, 1.3, up=(0, 1, 0), sides=3, closed=True), M.strut((0, 0.1, -6.2), (0, 0.1, 6.2), 0.6, 0.8, up=(0, 1, 0), sides=3),
+                  *(M.strut((-2.0, 0.1, z), (2.0, 0.1, z), 0.55, 0.7, up=(0, 1, 0), sides=3) for z in (-2.2, 2.2)))
+
+
+def needles():
+    """A pair of pine needles, still in the sheath they grew from."""
+    return M.join(M.spike((0, 0, 3.6), (0, 0, 6.6), 0.75, 5), *(M.tube([(e * 0.15, 0, 4.4), (e * 0.9, 0.2, 0.0), (e * 2.2, 0.9 * (e > 0), -8.2)], 0.55, sides=3, taper=lambda t: 1.1 - 0.8 * t)
+                                                                for e in (1, -1)))
+
+
+def krill():
+    """A shrimp with its back bent and its legs under it."""
+    back = np.array([(0, 0.2, 4.6), (0, 1.3, 1.6), (0, 0.9, -1.8), (0, -1.1, -4.2)])
+    out = [M.tube(back, 1.9, 2.1, up=(0, 1, 0), sides=4, taper=lambda t: 0.55 + 1.2 * t * (1 - t) * 1.6 - 0.25 * t)]
+    out += [M.spike((0, 0.4, 4.4), (e * 2.0, 2.4, 7.4), 0.2, 3) for e in (1, -1)]
+    out += [M.spike((e * 0.3, 0.2, z), (e * 0.9, -2.3, z - 0.9), 0.3, 3) for z in (2.8, 0.9, -0.9) for e in (1, -1)]
+    out += [M.spike((0, -0.9, -4.0), (e * 1.5, -2.6, -6.0), 0.55, 3) for e in (1, -1)]
+    return M.join(*out)
+
+
+def salt():
+    """Three cubes of salt grown into one another."""
+    cube = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float)
+    box = M.skin([cube[[0, 4, 6, 2]], cube[[1, 5, 7, 3]]])
+    tilt = lambda a, b: np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]) @ np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
+    return M.join(*(M.place(outward(box), tilt(a, b), at, r) for a, b, at, r in ((0.3, 0.4, (0, 0, 1.6), 2.0), (1.0, 0.2, (0.8, 1.0, -1.8), 1.4), (0.2, 1.1, (-0.6, -0.7, -4.0), 0.95))))
+
+
+def sherd():
+    """A piece of a broken pot, still curved the way the pot was."""
+    f = lambda s, q: [q * (2.5 - 0.9 * s + 0.5 * math.sin(5 * s)), 1.5 - 1.7 * (q * 0.8 + 0.15) ** 2 - 0.9 * (2 * s - 1) ** 2, -5.0 + 9.8 * s + 0.9 * q * (1 - 2 * s)]
+    return outward(M.sheet(f, (0, 0.35, 0.7, 1), (-1, -0.2, 0.5, 1), 0.65))
+
+
+def bone():
+    """A small long bone, two knuckles in front and one behind."""
+    ends = [ball((r, r, r * 1.2), (x, 0, z)) for r, x, z in ((1.15, 0.95, 5.0), (1.15, -0.95, 5.0), (1.05, 0, -5.0))]
+    return M.join(M.tube([(0, 0, -5.4), (0, 0.25, 0), (0, 0, 5.0)], 1.6, sides=4, taper=lambda t: 1.0 if t in (0, 1) else 0.72), *ends)
+
+
+def shaving():
+    """A curl of wood off a plane."""
+    t = np.linspace(0, 1, 10)
+
+    def f(s, q):
+        a, r = 9.0 * s, 0.7 + 1.9 * s
+        return [r * math.cos(a), r * math.sin(a), 5.6 - 9.5 * s + q * 1.25]
+    return outward(M.sheet(f, t, (-1, 1), 0.22))
+
+
+def copepod():
+    """A copepod: a drop of a body with its two long feelers held out, and a forked tail."""
+    out = [M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-2.4, 0.4), (0.6, 1.5), (3.4, 1.35), (5.0, 0.4))])]
+    for e in (1, -1):
+        out += [M.tube([(e * 0.4, 0.2, 4.2), (e * 3.4, 0.9, 3.4), (e * 5.6, 0.5, -0.4)], 0.42, sides=3, taper=lambda s: 1.1 - 0.8 * s),
+                M.spike((e * 0.15, 0, -2.2), (e * 1.3, 0, -6.4), 0.34, 3)]
+    return M.join(*out)
+
+
+def acorn():
+    """An acorn, point first, its cup behind."""
+    ring = lambda z, r: M.loop(6, r) + np.array([0, 0, z])
+    nut = np.concatenate([M.skin([ring(-1.6, 1.75), ring(1.8, 1.8)]), M.spike((0, 0, 1.8), (0, 0, 5.4), 1.8, 6)])
+    cup = M.skin([ring(-4.0, 0.9), ring(-2.8, 2.4), ring(-1.0, 2.45), ring(-0.9, 1.6)])
+    return M.join(nut, cup, M.spike((0, 0, -3.6), (0.7, 0, -6.4), 0.42, 3))
+
+
+def sprig():
+    """The end of a fern: a stem and its leaflets, shorter toward the tip."""
+    out = [M.spike((0, 0, -6.6), (0, 0.5, 6.4), 0.32, 3)]
+    for i, z in enumerate((-4.4, -2.2, 0.0, 2.0, 3.8)):
+        long_ = 3.7 - 0.62 * i
+        for e in (1, -1):
+            a, b = np.array([0, 0.08 * z, z]), np.array([e * long_, -0.5, z + 1.5 - 0.1 * i])
+            m, w = a * 0.6 + b * 0.4, np.array([0, 0, 0.80 - 0.07 * i])
+            ring = np.array([m - w, m + (0, 0.45, 0), m + w])
+            nxt = np.roll(ring, -1, 0)
+            out.append(outward(np.concatenate([np.stack([ring, nxt, np.broadcast_to(b, ring.shape)], 1), np.stack([nxt, ring, np.broadcast_to(a, ring.shape)], 1)]) - m) + m)
+    return M.join(*out)
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
           "Drop": drop, "Ash": ash, "Burr": burr,
           "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark,
           "Bubbles": bubbles, "Rain": rain, "Jelly": jelly, "Tadpole": tadpole, "Rod": rod, "Gull": gull, "Butterfly": butterfly,
-          "Key": key, "Coin": coin, "Spoon": spoon, "Bolt": bolt, "Boat": boat}
+          "Key": key, "Coin": coin, "Spoon": spoon, "Bolt": bolt, "Boat": boat,
+          "Diatom": diatom, "Needles": needles, "Krill": krill, "Salt": salt, "Sherd": sherd, "Bone": bone, "Shaving": shaving,
+          "Copepod": copepod, "Acorn": acorn, "Sprig": sprig}
 
 
 def mesh(name):

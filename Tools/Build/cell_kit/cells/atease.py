@@ -187,7 +187,7 @@ SHOTS = {
     "candles": front(LIGHTS[0], 0.4, 760, 440, 900, 0),
     "slit": eye(O[0] * 560, O[0] * 1100, O[1], 84),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shields", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "LanternCap", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.3},

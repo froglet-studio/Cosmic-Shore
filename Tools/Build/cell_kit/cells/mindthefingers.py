@@ -136,7 +136,7 @@ SHOTS = {
     "cup": eye([330, -420, 960], [-240, 40, 0], 104),
     "above": eye([-380, 1000, -330], [40, 200, 40], 110),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Brambles", "cytoplasm": ("Ash", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Brambles", "cytoplasm": ("Ash", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

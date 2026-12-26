@@ -159,7 +159,7 @@ SHOTS = {
     "over": ride(LAPS[2] - 40, 8, 300, 90, 200),
     "under": ride(LAPS[3] - 26, 7, -190, -60, -120),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Spore", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Roots", "cytoplasm": ("Spore", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Elkhorn", "element": "Time", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Staghorn", "element": "Space", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.3},

@@ -262,7 +262,7 @@ SHOTS = {
     "church": on(FRONT + 0.95, 0.0, 640, FRONT + 1.6, 1.0, 660, 106),
     "above": look(at(FRONT - 1.4, 0.15, 1000), at(FRONT - 0.7, 0.1, 480), 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Drop", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Copepod", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

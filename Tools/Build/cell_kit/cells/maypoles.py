@@ -177,7 +177,7 @@ SHOTS = {
     "under": by(3, 545, 95, 0.9, 900, 96),
     "ring": by(4, 545, 330, 1.7, 560, 78),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Linked", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

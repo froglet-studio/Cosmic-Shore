@@ -174,7 +174,7 @@ SHOTS = {
     "toe": {"pos": P(300, -260, 1090).tolist(), "target": P(-30, -330, 500).tolist(), "fov": 100},
     "door": {"pos": P(-420, -230, -980).tolist(), "target": P(-60, 0, -330).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Twilight"}
+PARTS = {"nucleus": "Rootball", "membrane": "Ivy", "cytoplasm": ("Petal", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

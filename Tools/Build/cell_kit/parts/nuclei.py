@@ -872,6 +872,221 @@ def parasols():
     return M.join(*out)
 
 
+def bismuth():
+    """Hopper crystals: square terraces that grew fastest at their edges, so each one steps down into its own middle."""
+    out = []
+
+    def hopper(F, at, wide, steps, sink, tall):
+        for i in range(steps):
+            h = wide * (1 - i / (steps + 0.6))
+            w = wide / (steps + 0.6) * 0.62
+            c = [F @ np.array([x * h, y * h, tall - sink * i]) + at for x, y in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+            for a, b, e in zip(c, c[1:] + c[:1], (1, 0, 1, 0)):
+                d = W.unit(b - a) * w * 0.5 * (1 if e else -1)
+                out.append(M.strut(a - d, b + d, w, sink * 1.15, up=F[:, 2]))
+    for e in AXES:
+        F = W.frame(e)
+        hopper(F, np.zeros(3), 0.47, 5, 0.075, 0.80)
+        for x, y in ((1, 1), (-1, -1)):                        # smaller ones start on its corners, a little higher
+            hopper(F, F @ np.array([x * 0.33, y * 0.33, 0]), 0.17, 3, 0.05, 0.87)
+    for d in CUBE:
+        F = np.column_stack([np.sign(d[0]) * np.eye(3)[0], np.sign(d[1]) * np.eye(3)[1], np.sign(d[2]) * np.eye(3)[2]])
+        for a, b in ((0, 1), (1, 2), (2, 0)):                  # the frame between: edges of the cube it is trying to be
+            p = F @ np.full(3, 0.53)
+            out.append(M.strut(p, p - F[:, a] * 0.30, 0.055, 0.055, up=F[:, b]))
+    return M.join(*out)
+
+
+def pumice():
+    """Stone that was froth when it set: a thin ball with holes of every size, each stopped by the ones beside it."""
+    rng, at, wide = np.random.default_rng(3), [], []
+    for d in W.unit(rng.normal(size=(6000, 3))):               # the largest hole that fits, from 0.36 down to a pinprick
+        gap = min([np.linalg.norm(d - p) - w for p, w in zip(at, wide)], default=9.0) - 0.050
+        most = 0.36 if len(at) < 60 else 0.17
+        if gap > (0.20 if len(at) < 14 else 0.07):
+            at.append(d)
+            wide.append(min(gap, most))
+    holes = [(p * 0.88, w * 0.92) for p, w in zip(at, wide)] + [(np.zeros(3), 0.78)]
+
+    def solid(p):
+        f = np.linalg.norm(p, axis=-1) - 0.98
+        for c, k in holes:
+            f = np.maximum(f, k - np.linalg.norm(p - c, axis=-1))
+        return f
+    return M.smooth(M.nets(solid, -1.09, 1.09, 0.063), 3)
+
+
+def agate():
+    """A stone cut into slices and the slices eased apart: ring inside ring in each, and quartz in the hollow."""
+    out, n = [], 40
+    a = np.arange(n) * 2 * math.pi / n
+    for h in (-0.72, -0.26, 0.26, 0.72):
+        edge = math.sqrt(0.985 ** 2 - (abs(h) + 0.05) ** 2)
+        last, k = None, 0
+        while edge - 0.135 * k > 0.16:                         # the bands keep the outline of the hollow they filled
+            r = (edge - 0.135 * k) * (1 + (0.030 + 0.016 * k) * (np.sin(3 * a + 2.2 * h) + 0.6 * np.sin(5 * a - 1.7 * h))) / (1.05 + 0.02 * k)
+            last = np.column_stack([r * np.cos(a), np.full(n, h), r * np.sin(a)])
+            out.append(M.tube(last, 0.080 if k % 2 == 0 else 0.030, 0.085 if k % 2 == 0 else 0.05, up=(0, 1, 0), closed=True))
+            k += 1
+        for p in last[::4]:
+            out.append(M.spike(p, p * (0.30, 1, 0.30), 0.036, 5, shoulder=0.5))
+        for b in range(0, n, 8):                               # hairline cracks hold a slice's bands to one another
+            q = np.array([math.cos(a[b] + h), 0, math.sin(a[b] + h)])
+            out.append(M.strut(q * 0.20 + (0, h, 0), q * edge * 0.95 + (0, h, 0), 0.016, sides=3))
+    return M.place(M.join(*out), W.frame(W.unit(np.array([0.35, 1.0, 0.2]))))
+
+
+def nautilus():
+    """A nautilus sawn down the middle: every room it lived in and walled off behind it."""
+    out, grow, turns = [], 0.155, 3.05 * 2 * math.pi
+    r = lambda a: math.exp(grow * (a - turns))
+    at = lambda a, q: np.array([q * r(a) * math.cos(a), q * r(a) * math.sin(a), 0])
+    inner = math.exp(-grow * 2 * math.pi)                      # the whorl before stands this far in
+
+    def outer(s, q):                                           # the shell's back, rolled round the coil and in at both sides
+        a = turns * s
+        t, c = q * 1.55, at(a, 1)
+        return c - c * 0.27 * (1 - math.cos(t)) + np.array([0, 0, 0.50 * r(a) * math.sin(t)])
+    out.append(facing(M.sheet(outer, np.linspace(0, 1, 84), np.linspace(-1, 1, 9), lambda s, q: 0.008 + 0.024 * s)))
+    a = 0.9
+    while a < turns - 1.9:                                     # each wall bows back from the mouth
+        def wall(s, q, a=a):
+            half = 0.36 * r(a) * math.sin(math.pi * (0.10 + 0.80 * s))
+            return at(a - 0.30 * math.sin(math.pi * s), (inner + (1 - inner) * s) * 0.985) + np.array([0, 0, q * half])
+        out.append(facing(M.sheet(wall, (0, 0.25, 0.5, 0.75, 1), (-1, 0, 1), 0.008 + 0.014 * r(a))))
+        a += 0.47
+    s = M.join(*out)
+    s = s - (s.max((0, 1)) + s.min((0, 1))) / 2                # its middle, not its first room, stands at the centre
+    return M.place(s / np.linalg.norm(s, axis=2).max() * 0.99, W.frame(W.unit(np.array([0.5, 0.35, 1.0]))))
+
+
+def husk():
+    """A winter cherry's lantern after the frost: the paper gone, the veins left, and the berry still in it."""
+    ribs, out = 10, []
+    prof = lambda s: (0.80 * math.sin(math.pi * s ** 0.82) ** 0.75 + 0.02, 0.86 - 1.78 * s)
+    pt = lambda s, a: np.array([prof(s)[0] * (1 + 0.07 * math.cos(ribs / 2 * a)) * math.cos(a), prof(s)[1], prof(s)[0] * (1 + 0.07 * math.cos(ribs / 2 * a)) * math.sin(a)])
+    rng = np.random.default_rng(6)
+    for k in range(ribs):
+        a = 2 * math.pi * k / ribs
+        out.append(M.tube([pt(s, a) for s in np.linspace(0.01, 0.995, 19)], 0.050 if k % 2 == 0 else 0.032, sides=5, up=lambda q: q, taper=lambda t: 1.15 - 0.5 * t))
+        gap = 2 * math.pi / ribs
+        for i in range(1, 10):                                 # side veins leave on a slant and meet halfway, never level
+            s0 = i / 10.5
+            m = pt(min(0.97, s0 + 0.075 + rng.uniform(-0.015, 0.02)), a + gap * (0.5 + rng.uniform(-0.08, 0.08)))
+            out += [M.tube([pt(s0, a), (pt(s0 + 0.045, a + gap * 0.25)), m], 0.017, sides=3, up=lambda q: q),
+                    M.tube([pt(s0 + 0.01, a + gap), (pt(s0 + 0.05, a + gap * 0.75)), m], 0.017, sides=3, up=lambda q: q)]
+            if i < 9:
+                out.append(M.tube([m, pt(min(0.985, s0 + 0.14), a + gap * (0.5 + rng.uniform(-0.2, 0.2)))], 0.012, sides=3, up=lambda q: q))
+    out += [bead((0, 0.10, 0), 0.31, 2), M.tube([(0, 0.38, 0), (0.01, 0.6, 0), (0, 0.86, 0)], 0.05, sides=5),
+            M.tube([(0, 0.84, 0), (0.03, 0.93, 0.02), (0.10, 0.985, 0.05)], 0.075, sides=5, taper=lambda t: 1 - 0.3 * t)]
+    return M.join(*out)
+
+
+def croziers():
+    """Fern heads before they open: every frond still wound up on itself, with its leaflets wound up along it."""
+    out = [bead((0, 0, 0), 0.13, 1)]
+    dirs = M.relaxed(18, 9, rounds=30, jitter=0.3)
+    for i, d in enumerate(dirs):
+        x, y = W.tangent_pair(d)
+        c, s = math.cos(i * 2.4), math.sin(i * 2.4)
+        x = x * c + y * s
+        t = np.linspace(0, 1, 40)
+        a = 2 * math.pi * 1.9 * t
+        coil = 0.215 * np.exp(-1.35 * t)
+        eye = d * 0.745
+        ring = eye + np.outer(coil * np.cos(a), x) + np.outer(coil * np.sin(a), d)
+        foot = np.array([d * 0.10, d * 0.32 + x * 0.10, d * 0.55 + x * 0.205])
+        line = np.vstack([foot, ring])
+        out.append(M.tube(line, 0.062, sides=5, up=np.cross(d, x), taper=lambda u: 0.95 - 0.55 * u))
+        w = np.cross(d, x)
+        for k in range(1, 30, 2):                              # leaflets, shut like fists, down both sides
+            p = ring[k]
+            out_ = W.unit(p - eye)
+            for e in (1, -1):
+                out.append(M.spike(p + w * e * 0.012, p + w * e * (0.085 - 0.045 * t[k]) + out_ * 0.045 * (1 - 0.6 * t[k]), 0.020 * (1 - 0.4 * t[k]), 4))
+    return M.join(*out)
+
+
+def pollen():
+    """A grain of dandelion pollen: high ridges fenced with spines, and open windows between them."""
+    v1, t1 = M.icosphere(1)
+    corners, edges = M.dual(t1, v1)
+    out = []
+    for i, j, _p, _q in edges:
+        a, b = corners[i], corners[j]
+        arc = [W.unit(a * (1 - s) + b * s) for s in np.linspace(0, 1, 6)]
+        out.append(M.tube([q * 0.80 for q in arc], 0.040, 0.085, up=lambda q: q))
+        out += [M.spike(q * 0.83, q * 0.995, 0.021, 4) for q in arc[:-1]]
+        out.append(M.tube([q * 0.60 for q in arc], 0.022, 0.03, up=lambda q: q, sides=3))
+    out += [M.tube([c * 0.56, c * 0.68, c * 0.80], 0.034, sides=4) for c in corners]
+    return M.join(*out)
+
+
+def linked():
+    """Rings of smoke that can never be parted: every hoop goes through every other, and no two touch."""
+    out, n = [], 48
+    t = np.arange(n) * 2 * math.pi / n
+    for lat, count, w in ((0.30, 5, 0.040), (0.72, 9, 0.034), (1.12, 9, 0.034), (1.42, 5, 0.030)):
+        for k in range(count):                                 # fibres of the Hopf map, brought down to our three dimensions
+            f = 2 * math.pi * k / count + lat
+            q = np.column_stack([math.cos(lat) * np.cos(t + f), math.cos(lat) * np.sin(t + f), math.sin(lat) * np.cos(t), math.sin(lat) * np.sin(t)])
+            p = q[:, :3] / (1 - 0.86 * q[:, 3:4])
+            out.append((p, w))
+    far = max(np.linalg.norm(p, axis=1).max() for p, _w in out)
+    return M.join(*[M.tube(p / far * 0.97, w, closed=True, sides=5) for p, w in out])
+
+
+def antlers():
+    """Shed antlers, laid together one hooked in the next until they held as a ball."""
+    out = []
+    v = M.icosphere(0)[0]
+    rng = np.random.default_rng(7)
+    for i, d in enumerate(v):
+        for e in (1, -1):
+            x = W.unit(W.tangent_pair(d)[0] * math.cos(i * 1.7) + W.tangent_pair(d)[1] * math.sin(i * 1.7)) * e
+            z = np.cross(d, x)
+            beam = []
+            for s in np.linspace(0, 1, 11):
+                th = 0.10 + 1.12 * s
+                q = d * math.cos(th) + x * math.sin(th) + z * e * 0.30 * math.sin(2.4 * s)
+                beam.append(W.unit(q) * (0.72 + 0.20 * math.sin(math.pi * (0.15 + 0.7 * s))))
+            out.append(M.tube(beam, 0.085, sides=6, taper=lambda t: 1.05 - 0.75 * t ** 1.3))
+            out.append(bead(beam[0], 0.066))
+            for s, long_ in ((1, 0.17), (4, 0.27), (6, 0.25), (8, 0.18)):
+                p, on = beam[s], W.unit(beam[s + 1] - beam[s - 1])
+                up = W.unit(p)
+                side = np.cross(on, up) * (1 if s % 4 else -1)
+                mid = p + (on * 0.30 + side * 0.75 + up * 0.10) * long_ * 0.6
+                tip = mid + (on * 0.85 + side * 0.25 + up * 0.20) * long_ * (0.7 + 0.2 * rng.random())
+                tip *= min(1, 0.99 / np.linalg.norm(tip))
+                out.append(M.tube([p, mid, tip], 0.050, sides=5, taper=lambda t: 1.1 - 0.9 * t))
+    return M.join(*out)
+
+
+def shields():
+    """The coat of one drifting cell of the sea: oval shields of chalk, spoked like wheels, each lapped under the next."""
+    out = []
+    for i, d in enumerate(M.relaxed(24, 11, rounds=60, jitter=0.2)):
+        x, y = W.tangent_pair(d)
+        c, s = math.cos(i * 1.9), math.sin(i * 1.9)
+        x, y = x * c + y * s, y * c - x * s
+        lean = 0.16
+        n = 16
+        a = np.arange(n) * 2 * math.pi / n
+
+        def ring(f, h, a=a, x=x, y=y, d=d):
+            p = np.outer(0.345 * f * np.cos(a), x) + np.outer(0.265 * f * np.sin(a), y)
+            return W.unit(d * 0.93 + p) * (0.925 + h + lean * (p @ x))[:, None]
+        rim, hub = ring(1.0, 0.0), ring(0.40, -0.035)
+        out += [M.tube(rim, 0.046, 0.030, up=lambda q: q, closed=True, sides=4), M.tube(hub, 0.034, 0.05, up=lambda q: q, closed=True, sides=4)]
+        out += [M.strut(hub[k], rim[k], 0.026, 0.018, up=d) for k in range(n)]
+        out += [M.strut(hub[1], hub[9], 0.024, up=d), M.strut(hub[6], hub[14], 0.024, up=d)]
+        low = ring(0.40, -0.035) - d * 0.12                    # a tube joins it to a second, smaller shield beneath
+        out.append(M.tube(low, 0.03, 0.05, up=lambda q: q, closed=True, sides=4))
+        out += [M.strut(hub[k], low[k], 0.018, sides=3) for k in range(0, n, 3)]
+    return M.join(*out)
+
+
 def rest(make):
     """A nucleus with working parts, as it stands before anything has turned."""
     still, moving = make()
@@ -889,4 +1104,6 @@ NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "W
           "Gears": lambda: rest(gears), "PuzzleBall": lambda: rest(puzzleball), "Kusudama": kusudama, "Turbine": lambda: rest(turbine), "Suds": suds, "Flock": flock,
           "Scaffold": scaffold, "Ribcage": ribcage,
           "Iris": lambda: rest(iris), "Storm": lambda: rest(storm), "Splash": splash, "Segments": segments, "Orrery": lambda: rest(orrery),
-          "Ladder": ladder, "Bronchi": bronchi, "Stairwell": stairwell, "Nest": nest, "Parasols": parasols}
+          "Ladder": ladder, "Bronchi": bronchi, "Stairwell": stairwell, "Nest": nest, "Parasols": parasols,
+          "Bismuth": bismuth, "Pumice": pumice, "Agate": agate, "Nautilus": nautilus, "Husk": husk, "Croziers": croziers, "Pollen": pollen,
+          "Linked": linked, "Antlers": antlers, "Shields": shields}

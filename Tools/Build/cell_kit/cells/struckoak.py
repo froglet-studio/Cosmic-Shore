@@ -122,7 +122,7 @@ SHOTS = {
     "inside": {"pos": (AX * 470 + X * 20).tolist(), "target": (AX * 900 + Y * 10).tolist(), "fov": 100},
     "crown": {"pos": (AX * 960 - X * 560 - Y * 120).tolist(), "target": (AX * 850).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Shaving", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "FallFern", "element": "Mass", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.9},
     {"species": "Foxglove", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

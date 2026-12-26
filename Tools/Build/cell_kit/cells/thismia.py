@@ -177,7 +177,7 @@ SHOTS = {
     "above": {"pos": P(-500, 860, 500).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-330, -480, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Cone", "membrane": "Canopy", "cytoplasm": ("Spore", "clumps"), "sky": "Veil"}
+PARTS = {"nucleus": "Cone", "membrane": "Toadstools", "cytoplasm": ("Spore", "clumps"), "sky": "Veil"}
 FLORA = [
     {"species": "Clubmoss", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "InkCap", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

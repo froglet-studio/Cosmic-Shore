@@ -16,7 +16,7 @@ KEY = "wentletrap"
 SEED = 17
 NAME = "Wentletrap"
 DESCRIPTION = "A staircase shell winds up and over the core in one open spiral. Enter at the mouth, race up through its ribs as the turns tighten, and slip out between two of them before the top."
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"),
+PARTS = {"nucleus": "Nautilus", "membrane": "Ripples", "cytoplasm": ("Ring", "streams"),
          "sky": "Drifters"}
 ORIGIN = {
     "maker": "fallen fauna: a giant sea snail whose shell was left, ribs whole and skin worn through",

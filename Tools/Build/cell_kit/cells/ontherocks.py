@@ -156,7 +156,7 @@ SHOTS = {
     "lemon": eye([-820, 420, 700], [-200, 260, 60], 104),
     "under": eye([420, -780, 680], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Strata", "cytoplasm": ("Snowflake", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Strata", "cytoplasm": ("Salt", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "Snowdrop", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Pineapple", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

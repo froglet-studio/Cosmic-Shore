@@ -303,7 +303,7 @@ SHOTS = {
     "through": look(W.unit(road(0, GATE) - Y * 0.75) * 600, road(0, GATE) * 580, 98, road(0, GATE)),
     "cross": look(road(1, 0.45) * 760, road(1, 0.0) * 510, 104, road(1, 0.2)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Drop", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

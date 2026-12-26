@@ -185,7 +185,7 @@ SHOTS = {
     "scoop": eye(S * 1120 + T * 190 + N * 190, S * 300 + N * 60, 100),
     "back": eye(N * -1060 - S * 330 - UP * 160, [0, -60, 0], 114),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Swirl", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Croziers", "membrane": "Swirl", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

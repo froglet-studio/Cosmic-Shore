@@ -341,7 +341,7 @@ SHOTS = {
     "swimmer": face(1, 480, 88),
     "cage": eye(_s.at(-560, 0, 190), _s.at(300, 0, 170), -_c, 84),
 }
-PARTS = {"nucleus": "Druse", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "cytoplasm": ("Bone", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "MapLichen", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.5},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},
