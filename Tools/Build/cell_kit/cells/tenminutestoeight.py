@@ -377,7 +377,7 @@ SHOTS = {
     "bird": look(X * 700 + Y * 420 + Z * 160, X * 500 + Y * 90, 104, X),
     "far": look(eye(3.9, 1000, 120), Y * 150, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Petal", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Pendulums", "cytoplasm": ("Petal", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

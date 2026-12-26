@@ -131,7 +131,7 @@ SHOTS = {
     "other": by(4, 330, 300, 400, 60, 170, 0, 86),
     "low": by(3, -330, 60, 330, 40, 150, 0, 92),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Shattered", "membrane": "Pendulums", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
 FLORA = [
     {"species": "Lupin", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

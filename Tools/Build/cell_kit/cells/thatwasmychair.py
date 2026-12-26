@@ -215,7 +215,7 @@ SHOTS = {
     "late": look(at(math.tau * 9.5 / N + 0.32, 1010, 170)[0], at(math.tau * 9.5 / N, 850, 60)[0], 88, Y),
     "lamps": look(at(5.4, 540, 600)[0], at(6.0, 780, 200)[0], 92, Y),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Foam", "cytoplasm": ("Ring", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Dominoes", "cytoplasm": ("Ring", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

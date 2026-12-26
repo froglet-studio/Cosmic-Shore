@@ -399,7 +399,7 @@ SHOTS = {
     "claw": look(CLAW * 800 - X * 330, CLAW * 680, 104, CLAW),
     "far": look(-MAIN * 330 + Y * 950, MAIN * 80, 106, MAIN),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Splinter", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Cranes", "cytoplasm": ("Splinter", "clumps"), "sky": "Smoke"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -292,7 +292,7 @@ SHOTS = {
     "spade": by(THINGS[1], 350, -170, 740, 690),
     "surf": by(W.unit(SEA + 0.55 * H[:, 0]), 250, 160, 610, 480, 92),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Ammonites", "cytoplasm": ("Wreck", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Cone", "membrane": "Kites", "cytoplasm": ("Wreck", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},

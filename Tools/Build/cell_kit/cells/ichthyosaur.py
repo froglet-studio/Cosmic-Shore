@@ -16,7 +16,7 @@ KEY = "ichthyosaur"
 SEED = 1113
 NAME = "It Has Already Seen You"
 DESCRIPTION = "No animal has ever had a bigger eye for its size. It was as wide as a dinner plate, and it had a collar of bone plates round it so that the sea could not squash it flat, and what it was for was seeing squid in a place where nobody else could see anything at all. The core is the eye. Fly in through the ring of plates and round the back of it, or go down between the teeth."
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Minnow", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Watchers", "cytoplasm": ("Minnow", "layers"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living ichthyosaur a long way down",
     "today": "a creature sees as well as it is lit",

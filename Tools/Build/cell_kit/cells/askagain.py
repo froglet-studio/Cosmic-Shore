@@ -145,7 +145,7 @@ SHOTS = {
     "answer": eye(WIN * 900 - S * 380 - T * 160, WIN * 520, 100),
     "behind": eye(-WIN * 780 + S * 420 + UP * 160, WIN * 200, 110),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Strata", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Watchers", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "SpiderLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

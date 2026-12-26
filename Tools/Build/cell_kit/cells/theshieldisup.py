@@ -141,7 +141,7 @@ SHOTS = {
     "from the sun": eye([1060, 240, -500], [0, 0, 0], 106),
     "side": eye([-130, 260, -1130], [0, 0, 0], 114),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Constellation", "cytoplasm": ("Dust", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Windings", "membrane": "Compasses", "cytoplasm": ("Dust", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

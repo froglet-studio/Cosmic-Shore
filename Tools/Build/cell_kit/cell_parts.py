@@ -34,9 +34,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW  # noqa: E402
 
-MB.MEMBRANES.update(WL.WALLS)
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -61,6 +61,17 @@ BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
 ABOUT = {
+    "Pendulums": "rows of pendulums, each a little faster than the last",
+    "Weathercocks": "weathercocks swinging to one wind",
+    "Sunflowers": "sunflowers turning to a sun that goes round them",
+    "Watchers": "pairs of eyes, following something behind you",
+    "Compasses": "compasses hunting for a north that wanders",
+    "Brollies": "umbrellas from above, being twirled",
+    "Carillon": "bells rung in rounds",
+    "Mobiles": "hanging mobiles, arms under arms",
+    "Dominoes": "rows of dominoes going down and getting up",
+    "Kites": "kites leaning on one wind",
+    "Cranes": "tower cranes slewing over a town",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -642,7 +653,8 @@ def wearers():
 
 
 # parts that never crowd the world in front of them: thin, dark and mostly open
-QUIET = {"Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
+QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Brollies", "Carillon", "Mobiles", "Dominoes", "Kites", "Cranes",
+         "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
          "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}

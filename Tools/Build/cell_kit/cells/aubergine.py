@@ -206,7 +206,7 @@ SHOTS = {
     "above": {"pos": P(-470, 700, 730).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
     "low": {"pos": P(-300, -500, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Mobiles", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Maize", "element": "Mass", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.4},
     {"species": "Chilli", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},

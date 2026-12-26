@@ -157,6 +157,17 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Toadstools | toadstools in rows | still | fungi, the floor of a wood |
 | Zellige | panels of star tiles, missing at the edges | still | baths, halls, mosques, kitchens |
 | Ivy | ivy going up, a leaf at every turn | still | gardens, ruins, climbers |
+| Pendulums | rows of pendulums | let go together, each a little faster than the last | clocks, waiting, swings |
+| Weathercocks | weathercocks on their rods | swing to one wind that changes its mind | roofs, farms, wind |
+| Sunflowers | open sunflowers in patches | faces follow a sun that goes right round | gardens, summer, anything that is a sun |
+| Watchers | pairs of round eyes | all look at one thing going round behind you | the dark, hiding, being watched |
+| Compasses | compasses, large and small | hunt for a north that wanders | magnets, the lost |
+| Brollies | umbrellas from above | twirl | rain, beaches, crowds |
+| Carillon | rows of bells | ring in rounds, down each row | bells, churches |
+| Mobiles | arms hung under arms, a leaf at each end | each arm drifts round | nurseries, hanging things |
+| Dominoes | long winding rows of dominoes | go down one after another, and get up again | games, cards |
+| Kites | kites with bowed tails | lean and nod on one wind | beaches, kite days |
+| Cranes | tower cranes with a load on the hook | slew to and fro | docks, building sites, yards |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -301,9 +312,14 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
 
+- **A wall's piece turns but cannot travel**: its place is fixed and its turn is baked at 24 keys in a 12 second loop. So a moving wall is made of
+  things that swing, tip, slew, spin or look, at most six swings in a loop. One cause for the whole wall (one wind, one sun, one thing to watch) reads better than
+  a cause for each piece. Pieces of 100 to 250 units read from the core; at half that they were specks. A piece that swings out of the wall must stay inside
+  1,050 to 1,400 at every phase; `write` checks only the first.
+
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (`parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is
