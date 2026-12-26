@@ -2237,6 +2237,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 93. **Macracantha, Kudu, Eunice**: ride each in all four elements. Do the spider's horns frame the view behind without hiding the sting's line? Do the kudu's horns read as a corkscrew from the ride camera? Does the long worm bend through a hard turn, or swing like a stick?
 94. **Murex, Theraphosa**: ride each in all four elements. Does the Venus comb read as a shell or as ribs? One of two judges missed it, twice. Do the tarantula's legs cross each other as it walks?
 95. **Chalcosoma, Myrmecocystus, Olindias**: ride each in all four elements. Do the beetle's side horns look joined to its shoulders? Does the honeypot ant's globe hide the way ahead of anything flying behind it? Do the jelly's curls stay wound in a hard turn? Its Time form is close to the vertex limit (5,056 of 5,072).
+96. **Heterocentrotus, Oryx, Parthenope**: ride each in all four elements. Do the urchin's clubs look solid, and do they stay square to the ball when it turns? Do the oryx's horns stay straight in a hard turn, and clear of its legs? Do the elbow crab's arms bend at the elbow without the claws crossing in front of the heart? The urchin's Mass form sits exactly on the vertex limit (5,072).
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
