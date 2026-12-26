@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Roof Is Mostly Dinner, They Were Expecting Somebody, He Started It with a Bit in His Pocket** (2026-12-25), three cells:
+
+- **The Roof Is Mostly Dinner**: An island where every house has a roof of seaweed much bigger than itself, purple and grey and hanging down to the doors. The biggest is being mended by people on ladders with a ring of others round it twisting the rope, and a sheep is standing on top. There are drying racks along the shore, and boats
+- **They Were Expecting Somebody**: A country of vineyards and small houses with an orange concrete fort in nearly every garden, each with a slit to look out of. The biggest one is open at the front and has a cow in it, with a cafe outside, and there is one in the middle of a football pitch with the match going on round it
+- **He Started It with a Bit in His Pocket**: An enormous ball of orange string on a hill under a roof on tall posts, with the first small piece still in the middle of it. The loose end goes round and round the world held up by a long line of people, past the shops, the trucks, the water towers and the corn
+
 **It Has Slid In Again, It Is Uphill, and the Barrels Know It, It Is Only a Stick at the Moment** (2026-12-25), three cells:
 
 - **It Has Slid In Again**: A great ditch cut round the whole world with seven shelves on each side, orange and purple and plain, and steam shovels and little trains at work on all of them. In one place the hill has come down over everything and four trains are sticking out of it
