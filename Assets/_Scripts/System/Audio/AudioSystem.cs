@@ -316,13 +316,16 @@ namespace CosmicShore.Core
             "RuntimeManager.Update(), not in the prism code that caused it. " +
             "ProjectileLaunch belongs here for the same reason: Projectile.LaunchProjectile " +
             "plays one per ROUND, and a held full-auto fires 180 rounds/s (Sparrow) to " +
-            "450 rounds/s (Brittle Star, five guns).")]
+            "450 rounds/s (Brittle Star, five guns). VesselImpact and TrackImpact play one " +
+            "per PRISM a hull touches, and flying through a wall touches several a frame.")]
         GameplaySFXCategory[] throttledCategories =
         {
             GameplaySFXCategory.BlockDestroy,
             GameplaySFXCategory.FloraCollision,
             GameplaySFXCategory.CreatureBlockHit,
             GameplaySFXCategory.ProjectileLaunch,
+            GameplaySFXCategory.VesselImpact,
+            GameplaySFXCategory.TrackImpact,
         };
 
         [FormerlySerializedAs("blockDestroyMaxPerWindow")]
@@ -339,6 +342,12 @@ namespace CosmicShore.Core
             "Sliding window (seconds) over which burstThrottleMaxPerWindow is " +
             "counted, per throttled category.")]
         float burstThrottleWindow = 0.1f;
+
+        [SerializeField, Min(1), Tooltip(
+            "Most one-shots of ANY kind that may start in one frame. Within a frame each event also " +
+            "starts only once, unless a repeat is clearly nearer to the player: identical sounds " +
+            "started together are not heard as two, they only add up and clip.")]
+        int maxOneShotStartsPerFrame = 6;
 
         [Header("Logging")]
         [SerializeField, Tooltip(
@@ -371,6 +380,7 @@ namespace CosmicShore.Core
         // first use, by EnsureThrottleState.
         float[] _throttleWindowStart;
         int[] _throttleWindowCount;
+        float[] _throttleWindowNearest;
 
         // Held gameplay SFX: owned instances for LOOPING / sustaining category events (Boost
         // Activate), one per (owner, category). See StartHeldGameplaySFX. A plain list - there are
@@ -445,6 +455,7 @@ namespace CosmicShore.Core
                 return;
             }
             Instance = this;
+            FMODOneShotVolumeHelper.MaxStartsPerFrame = maxOneShotStartsPerFrame;
         }
 
         void Start()
@@ -797,10 +808,14 @@ namespace CosmicShore.Core
 
             if (GameplaySFXEvents.TryGetValue(category, out var reference) && !reference.IsNull)
             {
-                if (!PassesGameplaySFXThrottle(category)) return;
+                Vector3 at = spatial ? worldPosition : Vector3.zero;
+                float distance = FMODOneShotVolumeHelper.DistanceToListener(reference, at);
+                // The frame first, so a repeat that would not play does not use up the category's window.
+                if (!FMODOneShotVolumeHelper.CanStartThisFrame(reference, distance)) return;
+                if (!PassesGameplaySFXThrottle(category, distance)) return;
 
                 float volume = ResolveFMODSFXVolume() * GetCategoryVolumeScale(category);
-                FMODOneShotVolumeHelper.PlaySFXOneShot(reference, spatial ? worldPosition : Vector3.zero, volume);
+                FMODOneShotVolumeHelper.PlaySFXOneShot(reference, at, volume);
                 return;
             }
 
@@ -976,6 +991,20 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
+        /// Plays a vessel ability's one-shot at <paramref name="worldPosition"/>. The local pilot always hears their own.
+        /// Another pilot's (AI or remote) is heard only if the event is authored 3D: a 2D event has no distance, so every
+        /// rival's ability would sound at full volume on the player's own hull (<c>Docs/AudioSystem/SOUND_LANGUAGE.md</c>
+        /// section 4, rule 5).
+        /// </summary>
+        public void PlayVesselSFXEvent(EventReference reference, Vector3 worldPosition, IVesselStatus pilot)
+        {
+            if (reference.IsNull) return;
+            bool isLocal = pilot?.Player != null && pilot.IsLocalUser;
+            if (!isLocal && !FMODOneShotVolumeHelper.IsPositional(reference)) return;
+            PlaySFXEvent(reference, worldPosition);
+        }
+
+        /// <summary>
         /// Plays an FMOD event attached to <paramref name="attachTo"/> with
         /// the SFX slider volume applied. The instance follows the GameObject
         /// for the duration of playback.
@@ -1051,6 +1080,8 @@ namespace CosmicShore.Core
         /// <see cref="burstThrottleWindow"/> seconds, counted INDEPENDENTLY per
         /// category so a burning forest cannot starve plain block destruction.
         /// Returns false to drop the one-shot; non-throttled categories always pass.
+        /// A full window still lets in one that is clearly nearer to the player than any it
+        /// admitted, so a rival's far prisms cannot use up the sound of the player's own.
         ///
         /// <para>This used to gate BlockDestroy alone, which is the one prism
         /// destruction category the ecology does NOT use: HealthPrism overrides
@@ -1060,7 +1091,7 @@ namespace CosmicShore.Core
         /// unbounded number of CreateInstance/start commands that FMOD then paid
         /// for inside RuntimeManager.Update().</para>
         /// </summary>
-        bool PassesGameplaySFXThrottle(GameplaySFXCategory category)
+        bool PassesGameplaySFXThrottle(GameplaySFXCategory category, float distance)
         {
             int slot = ThrottleSlotOf(category);
             if (slot < 0) return true;   // not a burst category - always passes
@@ -1072,11 +1103,14 @@ namespace CosmicShore.Core
             {
                 _throttleWindowStart[slot] = now;
                 _throttleWindowCount[slot] = 0;
+                _throttleWindowNearest[slot] = float.MaxValue;
             }
 
-            if (_throttleWindowCount[slot] >= burstThrottleMaxPerWindow) return false;
+            if (_throttleWindowCount[slot] >= burstThrottleMaxPerWindow
+                && !OneShotFrameGate.IsClearlyNearer(distance, _throttleWindowNearest[slot])) return false;
 
             _throttleWindowCount[slot]++;
+            _throttleWindowNearest[slot] = Mathf.Min(_throttleWindowNearest[slot], distance);
             return true;
         }
 
@@ -1100,6 +1134,7 @@ namespace CosmicShore.Core
             if (_throttleWindowStart != null && _throttleWindowStart.Length == n) return;
             _throttleWindowStart = new float[n];
             _throttleWindowCount = new int[n];
+            _throttleWindowNearest = new float[n];
         }
 
         void InitializeMenuAudioEvents()

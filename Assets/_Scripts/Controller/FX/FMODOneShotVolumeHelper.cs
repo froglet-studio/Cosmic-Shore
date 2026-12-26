@@ -81,6 +81,48 @@ namespace CosmicShore.Gameplay.Audio
             return safe;
         }
 
+        // ── How many may start in one frame ─────────────────────────────────────
+
+        /// <summary>Most one-shots that may start in one frame; <c>AudioSystem</c> writes its inspector value here.</summary>
+        public static int MaxStartsPerFrame { get; set; } = 6;
+
+        static readonly OneShotFrameGate _frameGate = new();
+        static readonly Dictionary<(int, int, int, int), bool> _positional = new();
+
+        /// <summary>
+        /// True when the event is authored 3D, so its position decides how loud it is. False for a 2D event, which is
+        /// exactly as loud from across the course as from the player's own hull. Undeterminable (banks still loading)
+        /// counts as positional and is asked again. One native query per event.
+        /// </summary>
+        public static bool IsPositional(EventReference reference)
+        {
+            var key = KeyOf(reference);
+            if (_positional.TryGetValue(key, out bool cached)) return cached;
+            if (!FmodSafe.TryCreateInstance(reference, out EventInstance probe)) return true;
+            bool known = probe.getDescription(out FMOD.Studio.EventDescription desc) == FMOD.RESULT.OK && desc.isValid();
+            bool is3D = true;
+            known = known && desc.is3D(out is3D) == FMOD.RESULT.OK;
+            probe.release();
+            if (!known) return true;
+            _positional[key] = is3D;
+            return is3D;
+        }
+
+        /// <summary>How far from the player's hull a one-shot is heard from: 0 for a 2D event, and with no hull to hear from.</summary>
+        public static float DistanceToListener(EventReference reference, Vector3 worldPosition)
+        {
+            var listener = ShipStudioListenerGate.ActiveListener;
+            return listener && IsPositional(reference) ? Vector3.Distance(listener.position, worldPosition) : 0f;
+        }
+
+        /// <summary>Would a one-shot of this event at this distance be let in this frame (<see cref="OneShotFrameGate"/>)?
+        /// Asked before a caller spends its own rate limit on it.</summary>
+        public static bool CanStartThisFrame(EventReference reference, float distance) =>
+            _frameGate.CanStart(KeyOf(reference), Time.frameCount, distance, MaxStartsPerFrame);
+
+        static bool TakeFrameStart(EventReference reference, Vector3 worldPosition) =>
+            _frameGate.TryStart(KeyOf(reference), Time.frameCount, DistanceToListener(reference, worldPosition), MaxStartsPerFrame);
+
         /// <summary>
         /// Refuses the call and reports it ONCE per event. Fail-loud by policy: a mis-authored
         /// looping event is an authoring bug that must be visible, and playing it anyway is what
@@ -113,6 +155,7 @@ namespace CosmicShore.Gameplay.Audio
         {
             if (reference.IsNull) return;
             if (volume <= 0f) return;
+            if (!TakeFrameStart(reference, worldPosition)) return;
 
             // FmodSafe: no throw on a missing event / dead system, reported once per event, and
             // nothing is created while the application is quitting.
@@ -139,6 +182,7 @@ namespace CosmicShore.Gameplay.Audio
             if (reference.IsNull) return;
             if (attachTo == null) return;
             if (volume <= 0f) return;
+            if (!TakeFrameStart(reference, attachTo.transform.position)) return;
 
             if (!FmodSafe.TryCreateInstance(reference, out EventInstance instance)) return;
 

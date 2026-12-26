@@ -208,7 +208,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, at);
+            if (audio) audio.PlayVesselSFXEvent(reference, at, _status);
         }
 
         void ClearWaves()
