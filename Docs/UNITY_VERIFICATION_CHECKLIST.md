@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Is in It Twice**: Start behind the camera, go along the faces the way it turns, and then come back behind the benches with the boy
+2. **The Buffalo Decide When It Is Over**: Fly low up the field against the race, through the spray of the biggest pair, and look for the farmer doing the splits
+3. **Push It Up a Bit Toward Iceland**: Come down between the lamps, go round under the balcony, and then follow the arrows behind the ships
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River". Never run in Unity. Toy Box, Cell Selector.

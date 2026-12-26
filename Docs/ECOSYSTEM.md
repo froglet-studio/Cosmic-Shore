@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Is in It Twice, The Buffalo Decide When It Is Over, Push It Up a Bit Toward Iceland** (2026-12-25), three cells:
+
+- **He Is in It Twice**: The whole school standing in six rows round a clockwork camera on a tripod, the small ones on the grass and the tall ones on tables. The same boy stands at both ends, and behind the benches you can see him running from one to the other. The school building stands behind that
+- **The Buffalo Decide When It Is Over**: Seven pairs of water buffalo racing round a flooded field that goes right round the world, each with a farmer on a plank holding both tails and water flying up on both sides. One pair has disagreed. There are rice terraces, huts, palms, flags and everybody's mother along the banks
+- **Push It Up a Bit Toward Iceland**: A map of the whole sea with coasts and countries on it, and fleets of little ships being pushed about by people with very long rakes. A round balcony hangs all the way round it with people looking down, and there are green lamps over it, telephones, and a clock with coloured pieces
+
 **The Dog Knows and the Sheep Do Not, Outside Passengers Hold On to Your Hats, You Say Sorry to the River** (2026-12-25), three cells:
 
 - **The Dog Knows and the Sheep Do Not**: A sheepdog trial on a green hill, with one enormous dog lying down in the grass looking at five sheep, a shepherd with a crook and a whistle, three gates and a very small pen. The dog's way round is drawn on the grass, and stone walls and farms go on round the rest of the world
