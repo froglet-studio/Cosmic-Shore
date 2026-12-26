@@ -26,7 +26,7 @@ Several people make cells at once, and four were made twice in one day by lookin
 Run it again each time, just before the first line of a new cell: never read a saved copy. A black hole was drawn twice within half an hour from a copy
 an hour old. The later one is dropped, unless the two can be made plainly different (a gramophone became a record player: same core, no shared shape).
 
-**Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. A search by
+**Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. It takes several files at once: give it the whole batch in one run, because runs side by side slow each other down. A search by
 word misses a double whose text never names its subject. `near` compares what each cell says of itself, rare words counting for more: at 0.28 or over it is very likely the same
 subject, from 0.20 read that cell and look at its picture, and under that the subject is nearly always free. It found ten doubles that word searches had passed in one thread, and a brass orrery here that was drawn, flown and thrown away
 (Give or Take a Moon already is one). Run it once more on the finished file, before `write`: a strange attractor passed on its opening line and was found on its full text, where the words weather and butterfly were (They Set Off Together, 0.33). It also says `TAKEN` when the key or the name is gone already, and names any cell called after a rare word of yours, however low the score. Its score is about words, not looks: a planet covered in small
@@ -45,6 +45,15 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
 A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`), but form, colour blocks and cast must carry the difference.
+
+**Dress it to be seen** (what the cell-parts thread learned dressing 630 cells):
+
+- **Ask how much of the core shows** before choosing one: `cell_parts.py covered <key>`. Under 40% covered, take a rare core that fits the subject. Over 65%, a new core is wasted; think about the wall, the sky and the motes.
+- **Walls.** Made things take the thin dark ones (Rails, Telegraph, PaperChains, Rigging, Score, Tracery, Trellis), wild things take Fronds, Brambles or Geese. A wall drawn in lines needs lines 6 to 10 wide. A wall of small solid shapes needs a black sky.
+- **Never put a sky made of lines (Currents, Marbling) behind a wall made of lines** (Strata, Contours, Swirl, Filings, Labyrinths, Orbits, Score, Ripples). The two tangle.
+- **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
+- **Motes** read best when they are a known thing (Key, Spoon, Note, Boat, Snowflake).
+- `write` warns when more than twelve cells share a wall and a sky. Take the warning.
 
 ## 2. Write the world: `cells/<key>.py`
 
