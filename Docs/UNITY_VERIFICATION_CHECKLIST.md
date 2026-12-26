@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Sneeze Down There**: Go up the tower floor by floor to the hand at the top, look down at all the hats, and come back round under the balconies to see how the other one is doing.
+2. **Good Evening, Everyone**: Go along the road between the two walkers, off it in among the heaps, through under the long racks, and see if you can find the one that has turned round.
+3. **Nobody Step on It Yet**: Follow the carpet along the street and through the flower arches, square by square, over the people on their knees and under the canopy, then up past the bell.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring". Never run in Unity. Toy Box, Cell Selector.

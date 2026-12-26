@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet** (2026-12-25), three cells:
+
+- **Do Not Sneeze Down There**: A tower nine floors high with no bricks in it, only people, each lot standing on the shoulders of the lot below. The top floor is six years old and has a hand up, which is how you know that it counts. There is another one round the back that has started to lean, and the whole town is holding them both up.
+- **Good Evening, Everyone**: When the hay is cut they hang it on poles to dry, and it comes out about as tall as a person, with shoulders. There are more than a hundred of them in the field and they all face the road. Two people are walking home along it with a lamp each. They are not running. One of the heaps is looking the other way.
+- **Nobody Step on It Yet**: They have been up all night doing the street in petals, and every family has made one square. It goes nearly all the way round. The last lot are still on their knees with the baskets, because somebody ran out of yellow, and the procession has just come round the corner behind them.
+
 **Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring** (2026-12-25), three cells:
 
 - **Pull, and Do Not Stand Underneath**: Two towers on wheels, each as tall as a church and held together with cane, are being pulled through the town by everybody in it on ropes. The wheels have eyes, so as to see the road. There are people on every floor and on every roof, and the brakes are a man with a piece of wood.
