@@ -15230,6 +15230,14 @@ And three about being bigger, longer and rounder than anybody expects:
 
 They ask for a creature that folds its wings and walks when the ground is worth looking at, for one so rarely seen that only its passing is known, and for one that closes into a ball when something big comes near, and rolls.
 
+And three about having a great deal of one thing, whether that is neck, skin or fin:
+
+- **Nobody Got a Clear Picture**: a plesiosaur rowing under the core on four paddles, with its neck most of the way round it.
+- **Falling Very Nicely Indeed**: a sugar glider with its arms and legs out, and the core under its chin.
+- **It Is Not for the Wind**: a sailfish arched over the core with its sail up, and the sardines on the other side.
+
+They ask for a creature whose head and body are in two different places, for one with no engine that spreads itself out and falls a long way sideways, and for a wall that a creature can put up and take down.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

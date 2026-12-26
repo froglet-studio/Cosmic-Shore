@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Nobody Got a Clear Picture, Falling Very Nicely Indeed and It Is Not for the Wind (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Got a Clear Picture**: follow the neck from the shoulders, over the core, to the face. Do the paddles look like paddles from where you start?
+2. **Falling Very Nicely Indeed**: fly from hand to foot across the blanket and behind the ears. Do you see a glider at once, or a kite?
+3. **It Is Not for the Wind**: fly between the spines of the sail, then down the bill to the sardines. Is there room between the spines?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Could Also Fly, That Is Where the Stories Come From and Go Away I Am a Ball (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
