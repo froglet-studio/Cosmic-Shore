@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Cat
+  Description: It wasn't the dog, whatever anybody says. This one has lived on the cat since Tuesday and has no plans to move. It is as thin as a coin so that it can run between the hairs, and every spine on it points backwards, so you can't comb it out. The knees are the clever bit. There is a lump of rubber in each hip, squashed flat and held with a catch, and when the catch goes it leaves faster than a rocket and has no idea where it will land. Fly up through the fur and round the big back legs, but not directly behind them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 611e6c2df500541eb1aeb73beccfba62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29528657877ace6c4e9ed317d600f691, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 60077200
+    RestlessExitVolume: 60074000
+    FrenzyEnterVolume: 60124600
+    FrenzyExitVolume: 60115000

@@ -157,9 +157,9 @@ PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Burr", "streams"
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
     {"species": "GlowThreads", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "StarMoss", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Haircap", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Pineapple", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.35},
+    {"species": "Artichoke", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Spore", "Mass"), ("Wisp", "Time"), ("Glasscud", "Space"), ("Isopod", "Charge"), ("Plume", "Mass"))]
+    ("Paramecium", "Space"), ("Phage", "Time"), ("Tripos", "Charge"), ("VelvetWorm", "Mass"))]
 HIVES = []

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Drop It You Have to Sing Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Drop It You Have to Sing
+  Description: There are eight of you and one pot. It was a wedding present and it comes out every eleven years. The core is down in the middle of the cheese and it is very hot and it does not let go of anything. Everybody has a fork as long as an arm, with a coloured end, so that there is no arguing about whose is whose, and there is a great deal of arguing about whose is whose. Fly up a rope. It is as thick as a leg at the bottom and it goes to a hair, and then somebody winds it. Go under and see the flame, it is only a small one. Up there one fork has no bread on it at all. He is looking at the ceiling. He is hoping that nobody counts. There are rules, there have been rules for hundreds of years, up in the snow. If you drop it you have to sing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eaefd4c0c529ee1147ef15efc5410f4a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 555ff353c3d1660e85fc89b6c2df79a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 52148200
+    RestlessExitVolume: 52145000
+    FrenzyEnterVolume: 52196600
+    FrenzyExitVolume: 52187000

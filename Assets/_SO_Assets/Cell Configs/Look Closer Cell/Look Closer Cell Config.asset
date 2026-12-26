@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Look Closer Cell Config
+  m_EditorClassIdentifier:
+  CellName: Look Closer
+  Description: It is a cabbage, if you ask it quickly. If you ask it slowly it is a spire. The spire is made of spires, going round and up in a very good order, and each of those is made of spires, going round and up in the same good order, and somebody was once asked to count them and went in with a sandwich and a pencil. He is understood to be making progress. You can boil it for eight minutes. Most people have not got the nerve. Fly in at the open side, down the streets between the spires, round the core, and out over the top of the tallest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3362d62fa3fc7e8a15e89d89aad5a4b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adea388bd462f1abe790ddc563ef3d59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 13800
+    FrenzyExit: 13200
+    RestlessEnterVolume: 129989200
+    RestlessExitVolume: 129986000
+    FrenzyEnterVolume: 130036600
+    FrenzyExitVolume: 130027000

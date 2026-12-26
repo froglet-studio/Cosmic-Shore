@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is Somebody There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is Somebody There
+  Description: A cave with a river in it, a mile down, where it has never once been light. Nobody who lives here has any eyes, and nobody has ever mentioned it. The core is an olm. He is a hundred and four. He last had something to eat in the spring of the year before last, and he did not care for it. He goes nearly twice round the room, and he is not sure what the other end is doing. There is somebody in the hole in the wall. It is a man in a helmet, and he is stuck at the waist. He has a lamp on his head, and it is the first light that there has ever been in here, and he can see everything, all of it, going back and back, and he is crying. Is somebody there, says the olm. You sound cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 408e32494bdac0003e591b799a4c93d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d1855b5e8d4a6b44b512ff2b4b0e83a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13500
+    RestlessExit: 13300
+    FrenzyEnter: 26000
+    FrenzyExit: 25400
+    RestlessEnterVolume: 303255200
+    RestlessExitVolume: 303252000
+    FrenzyEnterVolume: 303392600
+    FrenzyExitVolume: 303383000

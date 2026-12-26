@@ -705,8 +705,107 @@ Each of these was wrong in the first picture and right after the change named.
   sideways direction stood on edge and looked like fins with gaps. If a leaf is a row of slats in the first picture, check this before its shape.
 * **Look the name up before drawing.** Search `author_spawn_matrix_roster.py` for the plant and its other names. A second Fiddlehead was drawn, overwrote the
   first one's files and passed every check; `author_figure_flora_assets.py` now refuses a name that another tool made.
+* **A ring of bells needs air between the bells.** Sixteen bells on three stems, each as wide as its gap, closed into skirts; ten on two stems, a quarter
+  narrower and held out on longer hooks, are bells. A flat flower that lies face up is a mat from the side: turn it outward, square to the pilot's line.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
+* **Something round and soft is many small tufts on a ball, never four big lumps.** Cotton's bolls were crates at four locks of three plates; rings of 6, 7, 5 and 1
+  small plates that each face outward read as a ball at once, for the same volume.
+* **A crown of single arching boughs is a palm.** For any other tall tree let each bough climb, fork in two and end level, with flat hands of leaves only past the fork.
+* **Spines hide whatever grows among them.** The barrel cactus's flowers vanished until the two top rows of spines went and each petal gained an outer half that
+  opens past the ball. Give the flower its own clear air, and thin the spines before you enlarge the flower.
+* **A big body beside the crystal needs a root to it.** The drawing tool says "out of the body's reach" for every prism when nothing stands within 12 units: run a
+  short `stalk` from beside the crystal to under the body.
+* **Flowers do not show on a textured barrel.** A cycadeoid (star flowers set into a trunk of leaf bases) was a brick pot with small flowers and a heap of boxes with
+  large ones. Put flowers on stems, on a crown or on a smooth surface; a tiled trunk is a pattern of its own and wants nothing on it.
+* **On a packed spire, four flowers to a ring and a gap between rings.** A hyacinth with 54 stars was a corn cob; with 16, each a third larger and held off the stem on
+  its tube, it was a hyacinth. Two-lipped mouths (a snapdragon) never read at any size: a flower on a spire must be a star, a bell, a cup or a hanging petal.
+* **A curl needs short prisms.** Wind a line round its direction (`wind` in `bed_figures.py`) with at least ten prisms to a turn; at six the hazel was a zigzag.
+* **A heart leaf or a round one wants a middle.** Two curved lobes alone draw a hoop; lay a wide tapering strap between them.
+* **Three big fruits beat five small ones.** A chestnut with five boughs, fifteen fans of leaves and five burrs was a bush of noise at 793 prisms; three boughs, a fan at
+  each end and three burrs a third larger were a chestnut at 542. When a plant tangles, cut the count and grow the part that names it.
+* **Lay the part that names it first, or beside the rest.** `finish` drops a prism that overlaps an earlier one. Bladderwrack's bubbles, drawn on its straps after the straps,
+  were all gone without a word; read the `parts` count the drawing prints. Set on the edges of the strap they stayed.
+* **Fan flat fronds wide and draw three.** Four upright fans of forked straps stood as the walls of a box; three leaning out at about 40 degrees were a seaweed.
+* **One broad blade with three points beats three narrow blades.** A sea holly's ruff of eighteen thin blades was a sunflower's blur at 845 prisms; eight broad blades, each ending in
+  three separate points, were a ruff at 559. Give a band of bark the same care: shorten the drum under it, or the band overlaps and is dropped.
+* **Structure reads, contents do not.** A tent of stilts and an umbrella made of umbrellas were right on the first drawing; peas inside a pod, twice redrawn, stayed a grey slab.
+  Choose plants whose outline is the idea, and leave the ones whose idea is inside something.
+* **Small things made large are the richest seam.** A liverwort, a ladder lichen and a nodding moss all read on the first drawing, because a small plant is
+  mostly one bold shape. Look at the forest floor and through a hand lens before drawing another tree. Search the whole
+  roster for the common name first: the game already had a PixieCup and a Haircap from the alpine set.
+* **Open work needs room to be open.** A whisk of bowed wires 1.5 units from its stalk was a knot; at 3.9 units, and half as many, it was an egg-beater.
+  Dropped the same day: a Stemonitis, which came out as a second Bottlebrush. Compare with the nearest plant already in the game before polishing.
+* **Legs that meet delete each other.** Two of a tree's three roots vanished below the joint because they ran into one another. Stop them a
+  prism short, start the trunk above them, and compare the printed count of the part with the count you drew.
+* **Whorls up a stem are a Christmas tree.** A waterwheel plant was drawn twice, as three stems and as one, and was a tangle and then a tree. The parachute flower that replaced it
+  (vase, thin neck, umbrella on posts) read at once: look for a plant with one wide part held away from another by something thin.
+* **Mark the first prism of every separate limb.** "Prisms are out of the body's reach" means nothing ties that limb to the crystal: pass `True` as `plate`'s last argument for the first
+  prism of each root, shell plate or stem. `t` from `walk` is not zero on the first step, so count with `enumerate`.
+* **Turn one flower toward the side view.** A flat flower that faces outward is a line from the side; give one stem in the set an angle that shows its face, or the picture (and the player) sees only wires.
+* **Leaves go above or away, never beside.** A hooded lily with a leaf next to each flower was a heap; one leaf on a taller stem, over the top of both flowers, was a parasol and the flowers read.
+* **Few and big beats many and small.** Doll's eyes with 75 small berries was a bottlebrush; with 38 berries half as big again, each with its dark spot, it was looking at you. Take prisms out of the count and put them into the one thing the plant is known for.
+* **Toes need daylight.** A kangaroo paw of five fat tubes was a bouquet; four thinner tubes set 35 degrees apart, with claws thrown wide at the mouths, was a paw. If a part has to be counted, leave a gap as wide as the part.
+* **A big plain surface is a rest.** The elephant's ear is the calmest plant in the set and the easiest to find in a crowded cell: five leaves, each one shape, hung so that they face outward.
+* **A crumpled ribbon is a twig.** Witch hazel was tried twice, with 23 flowers and with 10, and dropped: a narrow strip that zigzags looks the same as the branch it sits on. A flower needs one surface wider than its stem.
+* **Hang a nodding flower on a long arm.** Turk's cap lilies on arms of 4 or 5 prisms piled up round the stem; at 7 or 8, and four flowers instead of five, every rolled petal and every stamen showed.
+* **List the plants before drawing, not after.** A traveller's palm was drawn a second time because the list was read too late: `ls Assets/_Prefabs/FloraAndFauna | grep Flora.prefab`.
+* **A round body is a lathe.** `lathe()` in `pod_figures.py` turns a list of (height, radius) into staves: a balloon, an acorn in its cup and a gourd with a waist each came right on the first drawing. Nine to eleven staves a storey read as round. Import it instead of placing plates by hand.
+* **Hang heavy fruit from an arch, not a pole.** Let the stem rise for its first quarter, then bend it over to one side: the fruit hangs clear of the stem, of the ground and of the crystal. The first fruit goes at about 45 percent of the stem's length, never lower.
+* **A spire of cups is a brush.** Bells of Ireland was tried with 60 cups and with 24, and dropped: cups that face outward all round a stem hide one another. Three big things on one arch beat a ring of them.
+* **A dish is three rings, not two.** With two, each plate has to be so wide that wedges of sky open between them at the rim; three rings of 6, 9 and 13 plates, each lifted a little more than the last, close up into a bowl. Three columns with a dish 17 units in radius read at once; five columns with smaller ones were a thicket.
+* **A stem can be the path.** Spiral ginger is a corkscrew 9 units in radius with one leaf to a step, 220 prisms in all, and a pilot can fly up the stairwell. Before adding parts, ask what the stem itself could do.
+* **Every node carries one thing or nothing.** Sargassum with a leaf or a float at every node was moss; float, leaf, bare, float, leaf, bare let every float be seen.
+* **A cone is open because its scales point different ways.** With every scale at one angle and as many as fit, a pine cone was a beehive. Seven to a row in seven rows, the top ones hanging, the last ones straight out, and each tip a thick lip turned back up, reads as a cone from any side.
+* **Crowded balloons need a rule for the crowd.** Bubble coral shrinks each new balloon until it touches its neighbours and drops it when it gets too small, so nothing passes through anything and no two are one size.
+* **Grow round the crystal, not beside it.** A hollow trunk of staves at 15.6 units (the crystal needs 12 clear), with a doorway left out of three of them, puts the light inside the plant. The same goes for a ring of stumps. Each stave starts its own limb from the crystal.
+* **Small round fruit is one stout block, not a cage.** Jaboticaba berries built of twelve staves each were a tangle of 1,100 prisms. One cube a berry, each turned its own way, five to a storey and in five sizes, reads as crowded fruit at 410.
+* **A sign that hangs out of a cup needs its own way out.** The crocus's three saffron threads rise between two petals and bend over the rim, so they are seen from every side; inside the cup nobody would see them.
+* **A round floor is three planks, not six wedges.** Wedges meet at the middle, overlap, and the clip pass takes half of them away. A middle plank and two shorter ones beside it, each floor turned half a radian from the last and every second one drawn in a little, made the stromatolite solid layered stone with 170 prisms in place of 390.
+* **Drops, dew and beads need a second colour, and a plant has one.** The bleeding tooth's red drops were only blocks on a rim. Leave out a plant whose sign is a colour.
+* **Fewer and larger, twice more (2026-12-26).** A silversword's column with 78 small daisies was a rough pipe; 44 daisies half as large again read as flowers. A bramble with something at every joint of its canes was a hedge; leaves and berries at every second joint let the arch show, and the arch is what names it. Before adding a part, look at whether the line under it can still be seen.
+* **A fork that forks is the cheapest intricate plant (2026-12-26).** The reindeer lichen is one rule applied five times: go on, then split in three, each piece shorter (0.86, 0.80, 0.74, 0.62) and thinner (0.70), turned by about a radian so no two splits line up. Fifteen lines of code, 950 prisms, and it reads as itself from every side. Let the clip pass thin the crowded middle.
+* **Let one part curl round the crystal.** A wall laid along a line in plan (`plan(u, t)`: an arc with waves in it, wider at the top) gives the crested cactus a room with the crystal in it and one way in.
+* **Hair hangs close and starts at the top.** Loose locks standing off a column read as wire. Eighty locks that leave
+  the wall a little and then fall straight down it, most of them near the crown, read as a beard (`OldManCactus`).
+* **Fans that all face the crystal make a bowl.** Nine of them merged into one basket. Five, each turned its own way and
+  set at two distances, read as five fans (`Padina`).
+* **A name search does not find a twin.** A second Chinese lantern plant got as far as a commit because the first is
+  called `PaperLantern`, and a second reindeer lichen was only renamed when the name was taken: a taken name means a taken plant. List `Lifeforms/Figures/*.bytes` and read every name before drawing, and search the drawings'
+  docstrings for the plant's common names.
+* **Lace is the cheapest big form there is.** Long lines one way, short bars across them, and nothing in the holes: a
+  corkscrew 93 units tall took 690 prisms (`Archimedes`), and all three lace bodies read on the first drawing. What it
+  needs is a heavier outline than filling (rim 2.6, ribs 1.9, cross bars 1.0 to 1.4) and one surface function
+  `at(i, u)` that every bar takes both its ends from, so the holes stay four-sided however the sheet bends.
+* **Look before you name the drawing file, too.** `lace_figures.py` was already four shipped plants when a new file of
+  that name was written over it. The roster check caught it ("species with no description"); `ls Tools/Build/*_figures.py` first is cheaper.
+* **Cuts show in one sheet, not in two.** A notched star (`Micrasterias`) with a front face and a back face was a fan:
+  each face filled the other's gaps. One thick sheet, with arms that fork (`limb()` calling itself), was the star at once.
+* **Fewer, larger discs.** Twenty-four wheels on a globe were a crust; fourteen of the same total area, each dished to the
+  globe and set over and under its neighbours, were wheels (`Coccolith`).
+* **A vase needs a closed rim and a thin foot.** Dinobryon's vases with eight separate lip plates were flowers, and with fat feet they were one knobbly branch.
+  One ring of short plates round the top and a foot a quarter as wide as the belly made every one a vase.
+* **What is inside must be wider than what holds it.** Spirogyra's ribbon was lost among the rings of its own walls. Half the rings, thin edges and a ribbon
+  one and a half times as wide, and the thread is glass.
+* **Parts that meet in the middle need something drawn there.** Asterionella's rods with bare inner ends were a scatter of planks. A seam winding up the
+  hub, and a ring at both ends of every rod, made them one stair.
+* **Turn a square plate an eighth of a turn and the bark is diamonds.** Lepidodendron's pole is one plate shape, each on its corner, every row half a step round.
+  Nothing else was needed to make it the scale tree.
+* **A petal needs an unbroken edge more than it needs a fold.** Gloriosa's petals with every plate folded the other way were chopped spikes. A smooth ripple (a sine
+  along the edge) and one continuous rim of thin bars, and they were fire.
+* **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
+* **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
+* **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
+* **A thin wing needs a ridge.** Star fruit built from flat faces was a stack of tiles. One square bar along the outline of each wing, with a thin web behind it, gave five clean edges.
+* **One arched stem, not two.** Solomon's seal with a second stem beside it was a thicket; alone, with half the leaves at a third more size, the bells under the arch read at once. A line with things hung from it needs empty space under it.
+* **A single gesture carries a plain plant.** Garlic scapes are a bulb, a stem and a bud, but the full loop in the stem names them. Give a loop a little sideways drift (0.24 of a step) so it clears itself.
+* **Staves make a body, small cubes make rubble.** A turnip, a cherry and an aubergine built with `lathe()` (8 to 12 staves a storey, 4 to 6 storeys) read at once. Romanesco built from 500 little knobs, and a five-ribbed cactus built from thin walls, did not: dropped. Fewer, larger, curved to one surface.
+* **Hung fruit is measured from the ground up.** Add the fruit's length to the drop of its stem before choosing the node, or it ends up under the floor (y = -13).
+* **Look in `Assets/_Prefabs/FloraAndFauna` before drawing**, not only in the `*_figures.py` files: Fiddlehead, Lotus and GiantKelp are older plants with their own code.
+* **A pair of hooks opens before it closes.** Two arcs that turn inward from the start cross at the root and end up facing away. Start each heading outward by about 70 degrees and turn it slowly in, and the tips meet.
+* **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
+* **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
+  `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
 
 ## 10. Checklist for a new or reworked species
 

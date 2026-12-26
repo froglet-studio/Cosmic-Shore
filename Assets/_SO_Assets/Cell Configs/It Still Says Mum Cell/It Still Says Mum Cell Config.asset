@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Still Says Mum Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Still Says Mum
+  Description: The ink was not supposed to be there, so somebody ate it. That was their job. But it was ink, and there was nothing to be done with it, so they just stood there, full, holding it. That was forty years ago. Every so often one of them gets old and lets go, and the next one along bends down and picks it up and stands in the same place. So it has gone a bit soft at the edges, and it still says Mum. Fly round the heart from one to the next, and come up under the needle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e306dab1686d06e29b767d865e76298, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 620ff372fc8bd17a9e1b1235bd038858, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 54189200
+    RestlessExitVolume: 54186000
+    FrenzyEnterVolume: 54236600
+    FrenzyExitVolume: 54227000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Nobody Saw It Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Nobody Saw It
+  Description: From behind the bins. Over the washing. Backwards. It went up and it hung there, and there was time to think about tea, and it came down through the hoop without touching a thing. The core is the ball and it is just at the bottom of the net, where the net goes tight and says the best word there is. Swish. Come up through the net after it, in at the bottom and out at the top, while the strings are still jumping. That is the hand, still up in the air. You are supposed to leave it there. It is good manners. Now look round slowly, as if it always goes in. There is a cat. There is a lamp post. Everybody was called in five minutes ago. It went in from behind the bins, backwards, and nobody saw it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a87d4ac64f34875230eecfd045626f83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e33f364a7156c1df2103c83c0a141532, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 30904200
+    RestlessExitVolume: 30901000
+    FrenzyEnterVolume: 30952600
+    FrenzyExitVolume: 30943000

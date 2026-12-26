@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only One on Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only One on Monday
+  Description: Somebody brought it home from abroad because it was pretty. And it is pretty. It has got a flower like a peacock, and it floats, each of its stalks has a little balloon in it, and she put it in the pond, just the one. And on the Friday there were two, which was nice. She gave one to a friend. And now it is August, and you cannot see the pond, and you cannot see the friend's pond, and there is a man from the council standing on the bank looking at a lake with a clipboard, and there is no lake. There is a lawn. And a boat in the middle of it, stuck. Fly over the leaves, between the balloons, round the core, and down through the roots, where it is dark and the fish have moved in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4398c77ab4f8dd9cac03c9a021923fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f18c701c3060251d1593316be75d9b84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 32010200
+    RestlessExitVolume: 32007000
+    FrenzyEnterVolume: 32056600
+    FrenzyExitVolume: 32047000

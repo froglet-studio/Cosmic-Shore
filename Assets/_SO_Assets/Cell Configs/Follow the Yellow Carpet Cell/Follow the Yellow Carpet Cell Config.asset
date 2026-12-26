@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Follow the Yellow Carpet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Follow the Yellow Carpet
+  Description: Three petals go up and three come down, and that is the whole idea, and queens have put it on flags. The ones that come down have a yellow carpet along the middle, and lines painted either side of it, all of them pointing the same way. You could not get lost if you tried. Fly in along a carpet, under the roof, round the core, up inside the three tall ones where the light comes through, and down another carpet and away. Please wipe your feet. That is what it is for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02abe424c70b29beaff420039d704d4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b1f988690369f87501dab670e501867, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 32119200
+    RestlessExitVolume: 32116000
+    FrenzyEnterVolume: 32165600
+    FrenzyExitVolume: 32156000
