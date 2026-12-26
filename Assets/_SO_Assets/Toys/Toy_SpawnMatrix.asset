@@ -2061,6 +2061,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 98445f02107ab8ffef6db4fb1975109e, type: 2}
     - {fileID: 11400000, guid: 4be6be91a957aa8149e98aaf2f0abe1f, type: 2}
     - {fileID: 11400000, guid: e82dd65d40755ce265893e9865aaa07c, type: 2}
+  - Name: Weta
+    ElementConfigs:
+    - {fileID: 11400000, guid: 283c01670d0ef6b7bafa6bdea798f830, type: 2}
+    - {fileID: 11400000, guid: 6f64989c1715ff9a81c8750ccdfa9e94, type: 2}
+    - {fileID: 11400000, guid: e4a215812bd0329406ea342a37f7b5ab, type: 2}
+    - {fileID: 11400000, guid: d909ce4102cc92073410cf09f4ef3444, type: 2}
+  - Name: Orycteropus
+    ElementConfigs:
+    - {fileID: 11400000, guid: b347343fcb07c5a42e539013ee243c7b, type: 2}
+    - {fileID: 11400000, guid: c58b29d783f38d011ffb06b53376c44a, type: 2}
+    - {fileID: 11400000, guid: 9de013c4c6c23c244ffd121f2af8356c, type: 2}
+    - {fileID: 11400000, guid: b55445b7fb2b6e6aa3155fc3d2f3588e, type: 2}
+  - Name: Aphrodita
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4283d9be621909b7b30b059d2f051438, type: 2}
+    - {fileID: 11400000, guid: 5a71717b8d0a1e0e0aeb40a9bcac164b, type: 2}
+    - {fileID: 11400000, guid: c70fd292f22fc4f09e9cdabb734d9532, type: 2}
+    - {fileID: 11400000, guid: 97b520e0681c6af920b30b3ed18e57f3, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3837,6 +3855,12 @@ MonoBehaviour:
     Description: "A caddisfly larva: a small keen head and six legs out of the end of a tube of rough stones"
   - Species: Apteryx
     Description: "The kiwi: a pear of loose hair on two stout legs, with a long straight bill"
+  - Species: Weta
+    Description: "The giant weta: a banded barrel, huge thorny hind legs and feelers that sweep right round it"
+  - Species: Orycteropus
+    Description: "The aardvark: a tube of a snout, a donkey's ears and nails like spades"
+  - Species: Aphrodita
+    Description: "The sea mouse: an oval of scales in a thick fringe of bristles that runs in waves"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
