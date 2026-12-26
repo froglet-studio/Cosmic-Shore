@@ -38018,6 +38018,30 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Sixteen forests, It Is Not Letting Go Yet to Salt, Vinegar, Mustard, Pepper (2026-12-26, `claude/forest-cells-108`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hugback,crescentwood,longnose,plentyhorn,rockingwood,barrelraising,sawntree,armwrestle,flatpacktree,earwood,bubblepipe,handstand,onemanband,wintersleep,treewheel,skippingtrees}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the sixteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is Not Letting Go Yet: in under an elbow, round the light, up past the cheek and through its hair, and down round the fingers.
+- [ ] It Is Mostly Trees Up There: in between the horns, round the light, along through the trunks, over the nightcap, and out at the bottom point, and say good evening.
+- [ ] It Was Like That Before: along the front of it from the end of his face, round the light, in and out of the twigs, past the nest, and up behind him and over his hat.
+- [ ] There Is Far Too Much, Do Take Some: in round the light, along the inside of the curl where it is only the size of a drainpipe, over the back of the horn, and out through the front with everything else.
+- [ ] He Has Never Once Left the Room: in between his ribs, round the light, out over his shoulder and up through the mane, past both ears, and down the long tail, and under him between the rockers while he is up at that end.
+- [ ] It Only Leaks Until It Is Wet: in at the front where the gap is, round the light, up and out with the leaves, and round under the big hoop before it drops.
+- [ ] He Has Done This Before: in between the boxes, round the light, in at the sawn end and out through the leaves, up over the saw, and down the cape.
+- [ ] Neither of Them Has Blinked Since April: in under the hands, round the light, up through the fingers, and over the top of each of them where the leaves are coming off with the effort, and round the back.
+- [ ] There Is One Left Over: in between the boughs, along a dotted line, round the light, down the hole for the long bolt, and out past the key.
+- [ ] They Never Stop Growing: in along the big curl at the top, round and down behind it, over the lobe past the lady, and in through the pines, and round the light.
+- [ ] Do Not Breathe In: up the stem, down round the bowl, over the lip and in under the big one, round the light, and out through the side of it without a sound.
+- [ ] It Is Quite Different From Down Here: up between his arms, and past his face, it is the right way up if you roll over, then in at his tummy and round the light, and out by the boots.
+- [ ] He Does Not Take Requests: in through the front of the drum, round the light, and out between the strings, over the cymbals just after they have gone, not before, up past his face, and into the horn and round.
+- [ ] Do Not Shut the Door So Hard: in over its shoulder, down the inside where it is warm and all tummy, right round the light, under its chin, not too near, and out between the pines going up, and wait, and then going down.
+- [ ] Eleven Miles and It Can Still See Its House: in between the rungs, not on them, they are coming round, past its knees, right through the spokes and round the light, and get in behind it and see if you can keep up.
+- [ ] Salt, Vinegar, Mustard, Pepper: in under the rope, and go round with it, over the light and under the light and over, four times, and then out past the one on the right, who will do pepper if you look at it.
+
 ## 🔴 Sixteen forests, There Is a Wren in It Somewhere to Say Ninety Nine (2026-12-26, `claude/forest-cells-107`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{beardwood,lightstangle,framewood,hedgepot,treehouse,hangbasket,hatwood,globewood,whalewood,brollywood,piewood,lenswood,leafline,ringwood,portraitwood,sicktree}.py`.

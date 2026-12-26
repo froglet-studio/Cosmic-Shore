@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: You Will Have to Speak Up Cell Spawn Profile
+  m_Name: They Never Stop Growing Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,8 +19,8 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: dced6dad78ab02b226d2f741ca92d3ec, type: 2}
-  - {fileID: 11400000, guid: 3d3a765f6c9bbc4438e19598a75764ef, type: 2}
+  - {fileID: 11400000, guid: 2cd18743d9f6016d5c8aaa58c2978780, type: 2}
+  - {fileID: 11400000, guid: 2dcc8ba03a3a25a43a04ade4ef81f482, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1
