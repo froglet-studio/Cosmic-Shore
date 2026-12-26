@@ -3104,6 +3104,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 So That Is Where They Go, This Way, Do Keep Up, They Were Here Before the Road, It Has Come Back for Another Go, Eleven Days Without Sitting Down, The Piglets Were Let Off, They Are Not Stuck, He Was a Hundred and Thirty at the Time, She Is in Charge of the Trains, It Only Eats the Good Ones (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **So That Is Where They Go**: do you see a stork, and does the spear read as going through its neck?
+2. **This Way, Do Keep Up**: fly through the cells of the comb. Can you find the bird from behind it?
+3. **They Were Here Before the Road**: does the sign read as a sign with the core in it, and do you find the one with a passenger?
+4. **It Has Come Back for Another Go**: do you see a whale and a ship from the first view, and the hole in the side?
+5. **Eleven Days Without Sitting Down**: do you see a bird from underneath, and the others behind it?
+6. **The Piglets Were Let Off**: does her face read as a pig's, and can you count six on the rail?
+7. **They Are Not Stuck**: do they read as goats, and can you count nine?
+8. **He Was a Hundred and Thirty at the Time**: does the core show through the shell, and do you notice the hippo?
+9. **She Is in Charge of the Trains**: does her face read as a cat's, and do you notice the train?
+10. **It Only Eats the Good Ones**: do you see a jumper, and do you find what is eating it?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Prefers It Like That, He Will Be on the Next One, There Was a Mussel in Both of Them, It Was Down There the Whole Time, They Have Been at the Cream Again, What Is Different, It Said, Colour, It Took Her Three Days to Get It Right, Nobody Would Have Him on a Fourth One, It Was the Boots They Followed and It Left Her Half a Heart (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

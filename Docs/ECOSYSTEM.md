@@ -16515,6 +16515,21 @@ And ten more, each a true story about one animal and the people that it knew:
 
 They ask for a creature that learns from the one next to it, one that waits for one person, one that says thank you, and one that will follow whatever it saw first.
 
+And ten more, nearly all of them things that animals really did:
+
+- **So That Is Where They Go**: a stork home on its chimney with a spear through its neck, and the core under its wing.
+- **This Way, Do Keep Up**: a honeyguide looking back over its shoulder, and the core in the wild comb that it found.
+- **They Were Here Before the Road**: toads crossing a road in the rain, with the core in the middle of the warning sign.
+- **It Has Come Back for Another Go**: a sperm whale putting its forehead into a ship, with the core in the bend of its back.
+- **Eleven Days Without Sitting Down**: a godwit from underneath, over the middle of the sea, with the core for its heart.
+- **The Piglets Were Let Off**: a sow standing up in the dock, six piglets along the rail, and a judge in a wig.
+- **They Are Not Stuck**: nine goats standing about in the top of a tree.
+- **He Was a Hundred and Thirty at the Time**: a baby hippo asleep by a very old tortoise, with the core inside the shell.
+- **She Is in Charge of the Trains**: a cat in a railway cap, with a train going round her feet.
+- **It Only Eats the Good Ones**: a jumper with a hole in it round the core, and the caterpillars that did it.
+
+They ask for a creature that shows somebody the way to a thing it can't open, one that remembers who it was, one that goes up the plants instead of round them, and one that makes a hole in a cloth and leaves it there.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
