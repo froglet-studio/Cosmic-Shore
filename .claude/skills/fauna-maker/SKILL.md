@@ -657,6 +657,7 @@ named in at least one round):
   - **The second plane brings back dropped animals.** The hoopoe had been given up as unreadable because its crest stands up while its wings lie flat. With the crest in `Q`, two judges of two named it, and a Nyctosaurus with its forked crest as well. Before giving an animal up for good, ask which plane its famous part lives in. The coelacanth came back the same way, two of two.
   - **A crest must start on the forehead.** Parasaurolophus's crest, rooted where the head meets the neck, was an axolotl's gills or a pair of flippers. Rooted two thirds of the way up the face, rising over the skull and lying close along the neck, both judges named it.
   - **Three facts name an animal; one alone does not.** The John Dory got the surest answers so far (3 of 3, twice) from a deep round body, one ringed spot and long trailing threads, each drawn once and large. When a judge is unsure, add the second or third fact before adding detail to the first.
+  - **A crest feather is a leaf, not a line.** The cockatoo's crest was a fish's fin when webbed into one sheet and spider legs when drawn as single ribs. Two ribs that meet at a forward-curled tip, webbed only to each other, four of them from one spot on the brow, and both judges named the species.
   Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)

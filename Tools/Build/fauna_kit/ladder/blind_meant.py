@@ -179,6 +179,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "parasaurolophus": ("a Parasaurolophus", ["parasaurolophus"], ["hadrosaur", "duck-billed", "lambeosaur", "corythosaurus", "dinosaur"]),
  "gallus": ("a cockerel", ["rooster", "cockerel", "chicken", "junglefowl", "cock"], ["bird", "peacock", "turkey", "pheasant"]),
  "zeus": ("a John Dory", ["john dory", "dory", "zeus faber"], ["fish", "angelfish", "moonfish", "lookdown", "threadfin", "batfish"]),
+ "basilisk": ("a plumed basilisk", ["basilisk", "basiliscus", "sailfin lizard"], ["lizard", "iguana", "dimetrodon", "chameleon", "spinosaurus"]),
+ "cacatua": ("a cockatoo", ["cockatoo", "cacatua", "cockatiel"], ["parrot", "hoopoe", "bird", "macaw", "crested bird"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
