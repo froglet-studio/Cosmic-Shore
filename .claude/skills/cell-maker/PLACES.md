@@ -538,7 +538,7 @@ what it sheds, what holds it. The wall is a backdrop and the nucleus must stay s
 - **Never dress a cell in its subject's own shape.** Peacock's fans were lost beside a spiky seed-head core and came back beside plain rings;
   Diatoms were lost against a six-sided wall; Thistledown's seed heads were lost against leaves. A wall the subject would
   build itself is no exception: Combwild on a wall of comb was blue holes behind blue holes, and came forward against bare roots.
-- A pale or fine subject wants a dark sky (Starfield, Abyss). Lotus only showed its flowers once the clouds of Murk were gone.
+- A pale or fine subject wants a dark sky (Starfield, Smoke, Beacon, Abyss; take the rarer). Lotus only showed its flowers once the clouds of Murk were gone.
 - The core is now the brightest thing in the view. Put the subject beside it or across it, so that it shows as a shape against the light.
 
 ## Before you merge

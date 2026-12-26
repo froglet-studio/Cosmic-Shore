@@ -4985,6 +4985,55 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: And Then There Was No Hill and 42 more small worlds (waiting to be listed)
+
+Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
+
+1. **And Then There Was No Hill**: Ride the rails once round, over the top with the train. Does it feel upside down up there?
+2. **Two Biscuits With It**: Fly in with the blood and out at the other side. Can you tell the round town from the bunches of grapes outside?
+3. **Do Not Eat It Over the Keyboard**: Find the bitten end and look into the layers. Can you count the turns?
+4. **My Dog Has Fleas**: Fly along one string, over the core and up to the pegs, then go in behind. Do the strings look as if they are shaking?
+5. **Most of You Will Not Pass**: Follow the class in and out between the teachers and leave by the door at the bottom. Is the door easy to find?
+6. **Do Not Think About It**: Fly along inside the painted hoop, then under the skirt. Can you tell that it is one hoop in six places?
+7. **Two Arms, Folded**: Fly along the dough from one end to the other. Can you follow it through the twist?
+8. **It Has Gone Up My Nose**: Look it in the eyes, then go round behind and up through the hair. Is it funny or is it frightening?
+9. **You Were Supposed to Eat It Sooner**: Go in between two scales, then up to the bees. Does the brush look soft?
+10. **Bring the Sun Down**: Fly along the beam from the core to the eye. Are the two bends clear?
+11. **It Is Chips Again**: Go into the bag, up the corkscrew and down to the chips. Is the way up clear?
+12. **Somebody Said Boo**: Look it over from outside, then go in to where the fright is let go. Can you tell which part is doing it?
+13. **Hotter Than the Sun, Mind the Paint**: Fly right round the ring inside the magnets. Do you lose your way?
+14. **Ten Thousand Eyes and Nothing Yet**: Go in through the door and look round the wall. Do the bulbs feel as if they are watching?
+15. **It Has Not Touched the Pan**: Go underneath, between the drop and the pan. Is there room, and can you see that it is not touching?
+16. **It Undid Itself**: Follow the water right round, out of one colour and into the next, until you are back. Does it read as one line?
+17. **Give It a Push**: Look along the side for the daylight under a puck, then go round the track twice. Are you back the right way up?
+18. **Four Minutes Left**: Fly out along one spiral from a star to the edge. Do the ripples look as if they are moving?
+19. **One Word Wrong**: Go into the open clam and find the two cuts. Is it clear what is being cut?
+20. **Nobody Can Go and Fix It**: Fly in between the sheets, then up to the mirror. Can you find the screwdriver?
+21. **Up the Middle and Down the Sides**: Go up with the gold, over the top and down with the teal. Does it bring you back to where you started?
+22. **It Has Been Very Quiet Lately**: Follow the sea floor down past the core and come up through a volcano. Can you see the house on the edge?
+23. **Now, Now, Now**: Follow the gold from the lump, over the bridge and down both sides. Does it read as one message on its way?
+24. **It Was Brighter Than All the Others**: Fly in between the fingers and out along a jet. Does it feel as if it is still going outwards?
+25. **Take Your Coat Off First**: Go in from above and out below, past the hands. Can you tell that they are holding the core?
+26. **It Fits, It Clicks, It Locks**: Go in through the front, look at the lid from below, and find the lock that is undone. Can you see that the walls are woven?
+27. **It Is Not for Nothing**: Fly along the tube from the stone to the closed end. Is it clear who is hiding in there?
+28. **Round and Round and Out**: Go round with the gold, a little wider each time, and out at the edge. Does it feel like being sped up?
+29. **Close It Like a Book**: Start at the open end and fly along the zip. Can you see that the back is closing over?
+30. **It Has to Be Copied Before Tonight**: Follow the ladder to where it comes apart, and then each half. Do both halves come out whole?
+31. **All Together Now**: Fly down the coil from the lamp to the mirror. Can you tell the waves inside are all in step?
+32. **Up, Up, Not Yet, Now**: Go from the small crater up through the cloud to the fingers. Is it clear where it has come from and where it is going?
+33. **There Is Something Living in the Gutter**: Fly under the rings and look for everyone who lives here. How many different living things can you count?
+34. **It Is Mostly Not There**: Fly along a gold line past the core, then find the one that came back. Can you find the gun?
+35. **The Short Way Is Shut**: Go up the gold river, down the teal curtain and home along the bottom. Does it read as one loop?
+36. **Sixty of Us and Nobody at the End**: Fly out through a five and in through a six. Is there room in both?
+37. **You Are in the Way**: Come in with the wind from the rake, go round the core and into a whirl. Can you fly the inside of the whirl?
+38. **You Will Hear About This in a Minute**: Start in the quiet rows in front, go through the gold cone and down to the street. Can you tell which houses have heard it?
+39. **It Climbs Out of the Cup**: Go up the inside of the cup, over the lip and down to the drop. Then look at the umbrella from underneath.
+40. **Every Two Days, on the Dot**: Go in at the torn seam, round the rust and out with the first ones. Can you count the ones still inside?
+41. **Tap Tap Tap Tap**: Fly up through the waves from the bowl to the stone, then down the pipe with the sand.
+42. **Everybody Near Me Agrees**: Fly from one room into the next. Can you see the arrows turn round by degrees in the wall between?
+43. **Which One of You Did It**: Come in through one door and fly to the screen. Do you see stripes where nobody lands?
+44. **New walls, skies and motes** on Music Box, Night at the Fair, Two Keeps, Mainboard, Observatories, Switchback and Kite Day (already listed): does each still show its own things clearly, and does the wall belong to it?
+
 ## 🔴 Cell kit: Do Not Take Your Eye Off It and 19 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
