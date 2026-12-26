@@ -583,6 +583,9 @@ Lessons from the pictures so far:
 - **A rope is three strands laid round one another**, one of them pale (`headsorheels`, `rope`). A single rod with the same length reads as a pipe.
 - **Let the core do something to the thing.** The best of its batch, the trampoline (`onemorejump`), is a flat mat until the core lands in it; the sail (`holdontosomething`) is a flat cloth until the core fills it. Draw the moment when the core pushes hardest.
 - **A path drawn in places needs few and big ones.** Eighteen small boomerangs were confetti; nine larger ones, eight pale and one painted (`itcomesback`), are one throw.
+- **A flat thing is a room when there are three of it.** One flat tree is a drawing; three standing behind one another with straight wires through them all (`standononeleg`) is a place to fly in, along the wires.
+- **A spinning thing is drawn by what it throws.** The arms look the same still or turning. Draw each drop or spark where a straight throw has taken it by now, from where the arm was when it left (`goodshoes`, `givitapoke`), and the curl comes out right by itself.
+- **Try the three teams the other way round before you redraw.** The placenta (`lunchisserved`) was a purple smudge; the same prisms with the tree in gold are a coral.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
