@@ -166,18 +166,18 @@ def build(w):
     ys = np.linspace(-800, 800, 41); qs = np.linspace(0, math.tau, 67)
     def hole(q, y):
         d = abs((q - PF + math.pi) % math.tau - math.pi); return (d / 0.80) ** 2 + ((y + 10) / 390) ** 2 < 1      # a hollow in its chest
-    w.part = "great bark"; T.sheet(w, lambda q, y: at(q) * rr(q, y) + U * y, qs, ys, second, skip=lambda i, j: hole((qs[i] + qs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2) or (j % 7 == 3 and i % 5 == 1) or (i % 6 == 4 and j % 9 < 4), thick=11)
+    w.part = "great bark"; T.sheet(w, lambda q, y: at(q) * rr(q, y) + U * y, qs, ys, second, skip=lambda i, j: hole((qs[i] + qs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2) or (j % 7 == 3 and i % 5 == 1) or (i % 6 == 4 and j % 9 < 4), thick=7)
     lip = [at(PF + 0.84 * math.cos(v)) * (rr(PF, 0) + 34) + U * (-10 + 415 * math.sin(v)) for v in np.linspace(0, math.tau, 57)]; rod_(lip, 46, 40, second, "great lip", 44)
     BY = lambda q: 500 + 90 * math.sin(q - PF + 0.5)            # it has a bandage on
     for k in range(3):
-        rod_([at(q) * (rr(q, -470) + 34 + 5 * k) + U * (-470 - 62 * k + 60 * math.sin(q - PF + 0.4) + 14 * math.sin(2 * q + k)) for q in np.linspace(0, math.tau, 91)], 58, 15, subject, "great bandage", 46)
+        rod_([at(q) * (rr(q, -470) + 58 + 9 * k) + U * (-440 - 70 * k + 60 * math.sin(q - PF + 0.4) + 14 * math.sin(2 * q + k)) for q in np.linspace(0, math.tau, 91)], 62, 24, subject, "great bandage", 46)
     F9 = lambda x, y, z=0: at(PF - x / 560) * (rr(PF, y) + 26 + z) + U * y
     for s in (-1, 1):                                           # only a cough
         ec = (s * 210, 610); n = at(PF - ec[0] / 560); t = np.cross(U, n)
         for r, m, tm in ((0, 1, second), (22, 7, second), (46, 13, leaf_), (68, 18, leaf_)):
             for j in range(m):
                 v = math.tau * j / m; w.part = "great eyes"; w.plate(F9(ec[0], ec[1], 26) + (t * math.cos(v) + U * math.sin(v)) * r, n, t * -math.sin(v) + U * math.cos(v), (20, 15, 21), tm)
-        rod_([F9(ec[0] + s * x, ec[1] + 78 - 0.16 * (x + 90) , 48) for x in np.linspace(-100, 100, 7)], 42, 26, second, "great brows", 34)
+        rod_([F9(ec[0] + s * x, ec[1] + 104 - 0.16 * (x + 90) , 60) for x in np.linspace(-100, 100, 7)], 42, 26, subject, "great brows", 34)
         rod_([F9(ec[0] + x, ec[1] - 96 - 16 * (1 - (x / 80) ** 2), 26) for x in np.linspace(-80, 80, 6)], 18, 18, subject, "great bags", 32)
     rod_([F9(x, 470 - 0.0016 * x * x + 0, 34) for x in np.linspace(-170, 170, 12)], 34, 30, subject, "great mouth", 32)
     m0 = F9(60, 466, 40); md = W.unit(0.55 * G + X + 0.30 * U); rod_([m0 + md * v for v in range(20, 290, 38)], 30, 30, leaf_, "great thermometer", 38); solid(m0 + md * 306, (np.cross(md, U), np.cross(md, np.cross(md, U)), md), (30, 30, 34), 14, (24, 13, 24), lambda e: subject, "great thermometer")
@@ -185,23 +185,23 @@ def build(w):
     arms = [([at(0.10) * 520 + U * 640, at(0.05) * 700 + U * 700, at(0.0) * 860 + U * 640, at(0.0) * 900 + U * 470], 60), ([at(2.95) * 520 + U * 640, at(3.0) * 700 + U * 640, at(3.0) * 800 + U * 440, at(2.7) * 850 + U * 240, at(2.3) * 800 + U * 180], 62), ([at(-0.9) * 420 + U * 800, at(-0.9) * 560 + U * 950], 50), ([at(-2.2) * 420 + U * 800, at(-2.2) * 560 + U * 950], 50), ([at(4.7) * 300 + U * 820, at(4.7) * 420 + U * 1010], 46), ([at(1.1) * 380 + U * 790, at(1.1) * 430 + U * 980], 40), ([at(2.1) * 380 + U * 790, at(2.1) * 430 + U * 990], 40)]
     tips = []
     for pts, r0 in arms:
-        w.part = "great arms"; T.stem(w, W.resample(pts, 28), lambda v: r0 - 0.55 * r0 * v, 9, 28, second, thick=11); tips.append((pts[-1], W.unit(pts[-1] - pts[-2])))
+        w.part = "great arms"; T.stem(w, W.resample(pts, 28), lambda v: r0 - 0.55 * r0 * v, 9, 28, second, thick=8); tips.append((pts[-1], W.unit(pts[-1] - pts[-2])))
     sl = arms[1][0]                                             # one bough in a sling
     for k in range(9):
         v = k / 8; p = sl[2] * (1 - v) ** 2 + 2 * v * (1 - v) * sl[3] + v * v * sl[4]; 
-        rod_([p + U * 84 + W.unit(p - U * (p @ U)) * 46, p - U * 78 + W.unit(p - U * (p @ U)) * 52, p - U * 104, p - U * 78 - W.unit(p - U * (p @ U)) * 52], 44, 14, subject, "great sling", 40)
+        rod_([p + U * 84 + W.unit(p - U * (p @ U)) * 46, p - U * 78 + W.unit(p - U * (p @ U)) * 52, p - U * 104, p - U * 78 - W.unit(p - U * (p @ U)) * 52], 48, 24, subject, "great sling", 40)
     rod_([sl[3] + U * 100, at(2.75) * 740 + U * 560, at(2.6) * 640 + U * 790], 34, 14, subject, "great sling", 42)
-    for i in range(210):                                        # a bit yellow in October
-        c, g = tips[(0, 2, 3, 4, 5, 6, 0)[i % 7]]; d0 = np.asarray(W.fibonacci(210)[i]); d = W.unit(d0[0] * X + d0[1] * U + d0[2] * G); p = c + d * (96 + 50 * math.sin(2.7 * i)) - U * 10
+    for i in range(420):                                        # a bit yellow in October
+        c, g = tips[(0, 2, 3, 4, 5, 6, 0)[i % 7]]; d0 = np.asarray(W.fibonacci(420)[i]); d = W.unit(d0[0] * X + d0[1] * U + d0[2] * G); p = c + d * (90 + 150 * ((i * 0.7549) % 1)) - U * 40
         if np.linalg.norm(p) > 1120:
             continue
-        x = W.unit(np.cross(d, U + 0.3 * X)); w.part = "great leaves"; w.plate(p, W.unit(d + 0.5 * np.cross(d, x)), x, (56, 12, 60), leaf_)
+        x = W.unit(np.cross(d, U + 0.3 * X)); w.part = "great leaves"; w.plate(p, W.unit(d + 0.5 * np.cross(d, x)), x, (58, 22, 64), leaf_)
     LQ = PF + 1.02; base = at(LQ) * 1000 - U * 560; topl = at(LQ) * 640 + U * 120; sd = np.cross(U, at(LQ))      # the tree surgeon has got his ladder up
     for s in (-1, 1):
-        rod_([base + sd * s * 58 + (topl - base) * v for v in np.linspace(0, 1, 18)], 19, 19, leaf_, "great ladder", 44)
+        rod_([base + sd * s * 58 + (topl - base) * v for v in np.linspace(0, 1, 18)], 28, 28, leaf_, "great ladder", 44)
     for k in range(13):
-        c = base + (topl - base) * (k + 0.6) / 13.4; w.part = "great ladder"; w.plate(c, W.unit(topl - base), sd, (15, 15, 92), leaf_)
-    Q = 1.0; ft = base + (topl - base) * 0.50 + at(LQ) * 46 + U * 16; hp = ft + U * 176 * Q; at9 = person(hp, W.unit(U - 0.12 * at(LQ)), W.unit(-at(LQ) - 0.5 * sd), Q, (((-66, 100, 60), (-40, 120, 130)), ((70, 110, 60), (60, 150, 130))), (((-26, -88, 14), (-28, -165, 0)), ((26, -78, 34), (30, -120, 10))), subject, False, leaf_, subject, second, "great surgeon")
+        c = base + (topl - base) * (k + 0.6) / 13.4; w.part = "great ladder"; w.plate(c, W.unit(topl - base), sd, (22, 22, 84), leaf_)
+    Q = 1.0; ft = base + (topl - base) * 0.50 + at(LQ) * 74 + U * 30; hp = ft + U * 176 * Q; at9 = person(hp, W.unit(U - 0.12 * at(LQ)), W.unit(-at(LQ) - 0.5 * sd), Q, (((-66, 100, 60), (-40, 120, 130)), ((70, 110, 60), (60, 150, 130))), (((-26, -88, 14), (-28, -165, 0)), ((26, -78, 34), (30, -120, 10))), subject, False, leaf_, subject, second, "great surgeon")
     hd = hp + U * 200; e_ = at(PF + 0.93) * 660 + U * 60; rod_([hd - U * 60 + G * 60, hd - U * 120 + G * 120, hp + G * 170 - U * 30, e_ + G * 90 - U * 60, e_], 15, 15, subject, "great listener", 34); w.part = "great listener"; w.plate(e_ - at(PF + 0.93) * 10, at(PF + 0.93), U, (56, 16, 56), subject)
     for i in range(26):
         e = np.asarray(W.fibonacci(26)[i]); d = W.unit(e[0] * X + e[1] * U + e[2] * G); w.sow(d * 1130, d, W.BED)

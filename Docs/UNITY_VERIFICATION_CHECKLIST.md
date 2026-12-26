@@ -36742,6 +36742,30 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Sixteen forests, There Is a Wren in It Somewhere to Say Ninety Nine (2026-12-26, `claude/forest-cells-107`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{beardwood,lightstangle,framewood,hedgepot,treehouse,hangbasket,hatwood,globewood,whalewood,brollywood,piewood,lenswood,leafline,ringwood,portraitwood,sicktree}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the sixteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Is a Wren in It Somewhere: in at his mouth, he has got it open anyway, round the light, down through the beard between the pines, and out by the hen.
+- [ ] He Put Them Away Nicely: in at the loop, round the light, over and under and under and over, and out along the plug.
+- [ ] Please Do Not Touch the Trees: in under the gold, round the light, in between the trees that are paint and out between the ones that are not.
+- [ ] He Was Only Going to Tidy It Up: in at the front where he went too far, round the light, up under the lid, and out by the spout.
+- [ ] No Grown-Ups: in where the door ought to be, round the light, up through the hole in the roof, and down by the bucket.
+- [ ] It Wants Watering Twice a Day: in over the edge between the trunks, round the light, down through where the moss has gone, and out along the ivy.
+- [ ] Would the Lady in Front: in through the net, round the light, out over the ribbon and between the trees, and round under the brim where it is quiet.
+- [ ] Wherever It Stops: in through the sea, round the light, up under the biggest wood, and out over the top, and mind the finger.
+- [ ] They Have Lit a Fire on It: in over the socks, round the light, along the wood to where it goes thin, and under the great pleats of the bottom of it, and up past the eye.
+- [ ] It Is Only Raining Under Here: in where the drips are, round the light, up the wound up trunks to where it all folds in, and out down one of the ribs to the point.
+- [ ] It Did Say Pine: in where the slice was, along the path between the trunks, round the light, up through the lattice with the birds, and round the edge where it is crimped.
+- [ ] One of Them Is Waving: in under the lashes, round the light, up over the lid, and along the rim, and down the handle past the thumb, and land in the small wood.
+- [ ] Get the Leaves In: in between the maples, round the light, behind the big oak where it is cool, up over the line past the pegs, and down the prop.
+- [ ] He Made It Himself: in through the ring, round the light, along the inside of the band where it says always, and up past the pair of them, and into the blossom.
+- [ ] He Has Got Your Nose: in over the fish, round the light, up the big bough and past the uncles, and round behind the one that is turned to the wall.
+- [ ] Say Ninety Nine: in at the hollow, round the light, up the inside past the ribs of it, and out along the good arm, and mind the thermometer.
+
 ## 🔴 Seventeen forests, Quick, Be a Tree to They Were Out of Flowers (2026-12-26, `claude/forest-cells-106`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{birdtree,housetree,treemove,cubewood,stavewood,twotrees,plugwood,fanwood,dustpan,doorwreath,icecreamwood,broccoli,weighwood,charmwood,kebabwood,drey,bunchwood}.py`.
