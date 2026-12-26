@@ -96,6 +96,7 @@ class Config7:
     hyg_size_w: float = 0.0
     hyg_floor_w: float = 0.0       # hybrids shrinking below hyg_floor x the bigger parent cost this (a blob is no chimera)
     hyg_floor: float = 0.4
+    hyg_replace: float = 0.25      # share of hybrid pool samples replaced per draw (lower = hybrids age longer)
     forked_from: dict = field(default_factory=dict)   # {"run", "step"}: checkpoints up to step are the parent's copies
     hyg_pool: int = 48
     forms_per_step: int = 4
@@ -233,7 +234,7 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
             hidx = rng.choice(cfg.hyg_pool, H, replace=False)
             xh = hpool[hidx].float()
             pa, pb = hpa[hidx].copy(), hpb[hidx].copy()
-            new = rng.random(H) < 0.25
+            new = rng.random(H) < cfg.hyg_replace
             if new.any():
                 xn, na, nb = fresh(int(new.sum()))
                 xh[torch.from_numpy(new)] = xn; pa[new] = na; pb[new] = nb
