@@ -16168,6 +16168,84 @@ And three that do something odd with their faces:
 
 They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
 
+And three that would rather do it their own way:
+
+- **Nobody Here but Us Branches**: a family of frogmouths pretending to be a branch, with the core sitting in the row and pretending as well.
+- **It Would Rather Walk**: a handfish climbing over the core on its hands, looking cross.
+- **That Noise Is His Chest**: a sage grouse in the middle of his dance, with the core for the middle of his chest.
+
+They ask for a creature that is safe only while it keeps perfectly still, for a creature that has one way to get about and prefers another, and for one that plays its own chest like a drum.
+
+And three with their own idea of which way to go:
+
+- **It Came Down the Stairs Like That**: a nuthatch coming down a tree head first, with the core wedged in the bark for it to hammer at.
+- **Everybody Has the Right of Way**: whirligig beetles going round and round the core on the top of a pond.
+- **It Is Not Carrying That**: a llama that has been given the core to carry, and has sat down.
+
+They ask for a creature that is at home the wrong way up, for one that watches two worlds at once, and for one that knows what it can carry and will not be talked round.
+
+And three that are not finished being what they are:
+
+- **It Is Wearing Its Dinner**: a blue dragon floating on its back under the top of the sea, with the core for the bubble it swallowed.
+- **It Is Mostly Skin**: a colugo in the middle of a jump over the forest, with every bit of skin pulled out flat and the core holding on underneath.
+- **He Is Going to Be a Mother**: a ribbon eel that has gone once round the core to see who is on the other side.
+
+They ask for a creature that puts on the weapons of whatever it eats, for one that is all sail and carries its young on the way, and for one that takes turns at being each.
+
+And three with not very much time:
+
+- **It Could Go at Any Moment**: a grasshopper with the core on its back and both its knees up.
+- **It Had Plans for Tomorrow**: a mayfly on its one evening, with the core between its wings.
+- **It Came with Gears**: a young planthopper with two gear wheels on its hips, which it really has, about to jump over the core.
+
+They ask for a creature that winds itself up first and lets go all at once, for one that has one evening and dances all of it, and for one that grew a machine part and used it.
+
+And three who would rather not:
+
+- **The First Step Is a Hundred Metres**: a day-old barnacle gosling on its way down the cliff, with the core falling beside it.
+- **There Is a Snake on Each Corner**: an atlas moth just out of its cocoon, its wings hanging each side of the core like curtains.
+- **He Is Staying Exactly Where He Is**: a cross lumpsucker stuck to the top of the core, minding his eggs.
+
+They ask for a creature that jumps first and learns to fly a good deal later, for one that has somebody frightening painted on its edges, and for a father that will not let go.
+
+And three that made their own arrangements:
+
+- **One of These Is Not Grass**: a meadow of eelgrass round the core, and five pipefish standing in it being eelgrass.
+- **It Did the Corners Last**: a bagworm leaning out of its house of sticks, with the core indoors.
+- **The Nose Is for the Weather**: a saiga over the core with its great nose let down on one side, taking the dust out of the air.
+
+They ask for a creature that stands with the plants and does what they do, for one that builds its house round itself and wears it, and for one that has a machine for weather on the front of its face.
+
+And three that you might take for something else:
+
+- **It Is Not a Wasp**: a hoverfly standing still in the air over a daisy, with the core for the middle of the daisy.
+- **You Will Have to Speak Up**: an aardvark digging, with the core between its front feet and the hill coming out behind.
+- **That Used to Be Me**: a soft new crab standing on its own empty shell, with the core inside the shell.
+
+They ask for a harmless creature that wears the coat of a dangerous one, for one that goes through whatever is in front of it, and for one that has to leave itself behind to grow.
+
+And three that are nearly all legs:
+
+- **It Only Came In for the Light**: a table lamp with the core for its bulb, and two crane flies that have come in for it.
+- **If You Come In They All Bounce**: a crowd of harvestmen hanging up over the core with their legs hooked together.
+- **It Is Not Sharing That**: a coconut crab up a palm tree with the core for its coconut, taking the husk off in strings.
+
+They ask for a creature that cannot leave a light alone, for a crowd that turns into one big animal when it is touched, and for a creature that has grown out of every house there is.
+
+And nine more, each with one trick of its own:
+
+- **Do Not Look Up**: a peregrine diving past the core with its wings shut, and the air parting round it.
+- **He Always Reverses In**: a warthog looking out of its burrow with the core between its tusks.
+- **It Can Manage, Thank You**: a click beetle jumping off its back and over the core, in five moments.
+- **Help Yourselves**: a mother caecilian coiled round the core, with nine young eating her skin.
+- **Backwards, and in Yellow Trousers**: a manakin sliding backwards along a branch, three times, towards one who is watching.
+- **Back in the Spring**: a mountain weta frozen solid over the core, with one foot up.
+- **He Has Been Practising**: a turkey at full display with the core for its chest.
+- **Strictly Speaking, It Is Falling**: a flying squirrel spread out flat, with the core against its stomach.
+- **Everybody Sway**: a leaf insect hanging from a twig, among some leaves.
+
+They ask for creatures whose way of living is a trick: falling, jumping without legs, freezing, being eaten a little, or being mistaken for something else.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
