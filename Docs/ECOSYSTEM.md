@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow** (2026-12-25), three cells:
+
+- **It Was Not Here on Wednesday**: A new black volcano standing up out of the sea, throwing hot rocks about, with lava going down it in three streams. There is a beach round the bottom with two flags, some seals and one tomato, and ships have come to look.
+- **You Can Only See It From Up There**: Green hills with a great long horse cut into the side of one, and the whole village standing along it with hammers. There is a village, a ring of old banks on the far side and two small aeroplanes.
+- **The Daisies Are a Bit Slow**: A flower clock as big as a park, standing on iron legs, with a hedge round it and two gardeners on planks. All its gears are underneath, and a wooden bird is coming out of a hut to say the time.
+
 **She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs** (2026-12-25), three cells:
 
 - **She Came in Two Hundred and Fourteen Boxes**: A giant copper lady half put together, with her head on the ground looking at the sky, one hand up inside a scaffold with a torch in it, and an iron ladder standing where the rest of her will go.

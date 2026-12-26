@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was Not Here on Wednesday**: Climb the side of the cone between two streams of lava, look into the top, dodge the rocks, and come down through the steam to the ships.
+2. **You Can Only See It From Up There**: Fly along the horse from the tail to the eye, then go up beside an aeroplane and look back.
+3. **The Daisies Are a Bit Slow**: Go round over the numbers with the big hand, then dive over the edge and come back underneath between the gears.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs". Never run in Unity. Toy Box, Cell Selector.
