@@ -191,6 +191,25 @@ def turn_note(w):
     return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
 
 
+STUNTED = 0.25                                # a plant that keeps less than this share of the prisms it has at full size
+
+
+def stunted(m):
+    """Plants sized so small that they stop at a prism or two. PhyllotacticFlora will not lay a prism within 1.5 u of another
+    (Claim), and that 1.5 does not shrink with the plant: once a step is shorter, the next one is always refused."""
+    out = []
+    for f in m.FLORA:
+        scale = f.get("scale", 1.0)
+        if scale >= 1 or L.figure_table(f["species"]):
+            continue
+        count = lambda at: len(L.plant(f["species"], f["element"], scale=at).pos)
+        n, whole = count(scale), count(1.0)
+        if n < STUNTED * whole:
+            enough = next(at / 20 for at in range(int(scale * 20) + 1, 21) if count(at / 20) >= 0.5 * whole)
+            out.append(f"{f['species']} {f['element']} at scale {scale} stops at {n} prisms of {whole}: give it {enough} or more")
+    return out
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
@@ -406,6 +425,9 @@ def run(m, check):
             print("  waiting to be listed (cell.py list)")
         else:
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
+        print("".join(f"  NOTE {b}\n" for b in stunted(m)), end="")       # cells from before this was known still pass
+    else:
+        bad += stunted(m)
     for b in bad:
         print("  FAIL " + b)
     print(crush_note(w) + turn_note(w), end="")
