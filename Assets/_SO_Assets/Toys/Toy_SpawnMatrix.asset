@@ -3758,6 +3758,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4e70adb0b44ed7002e84dc8de9afac6b, type: 2}
     - {fileID: 11400000, guid: 3243165886839fc0dcd633753bb5c317, type: 2}
     - {fileID: 11400000, guid: e8d1ef0909d4611e1ea1842e43ef77ec, type: 2}
+  - Name: Coccolith
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7a2977cc9a4aa6a59ced5f60445fef67, type: 2}
+    - {fileID: 11400000, guid: c096d8c2b37f9a74431c60907d51920a, type: 2}
+    - {fileID: 11400000, guid: e10b5ddf48177758f996c8b6b8ba8959, type: 2}
+    - {fileID: 11400000, guid: eb8bf4a757dc5eb1b7b02398efa47b28, type: 2}
+  - Name: Micrasterias
+    ElementConfigs:
+    - {fileID: 11400000, guid: c585423fec67b65b1ec04f6b023f1f57, type: 2}
+    - {fileID: 11400000, guid: 3b7aef5c7cd671ffe3f6a8ca74b5010c, type: 2}
+    - {fileID: 11400000, guid: 20d3037580680e49bf26a8f88c9b9666, type: 2}
+    - {fileID: 11400000, guid: c619eaa789ccec75b0dd43c6abc4aeb2, type: 2}
+  - Name: WaterNet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5bd356ad351b0f6c6084510000bfeb68, type: 2}
+    - {fileID: 11400000, guid: 1d1d7f35fe36d905b89a701cdcf242f4, type: 2}
+    - {fileID: 11400000, guid: c3927554be737d1919f7360fd79ddaa1, type: 2}
+    - {fileID: 11400000, guid: 308a562d6071fe67cae7ed69bcb18dc1, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5043,6 +5061,12 @@ MonoBehaviour:
     Description: "It built the first reef there ever was, and then did not stay to see what moved in. Each element is its own plant."
   - Species: LacePlant
     Description: "It left out everything it did not need, and what it did not need was the leaf. Each element is its own plant."
+  - Species: Coccolith
+    Description: "One of these is nothing. Enough of them is a white cliff. Each element is its own plant."
+  - Species: Micrasterias
+    Description: "One cell, folded once and cut very carefully with scissors. Each element is its own plant."
+  - Species: WaterNet
+    Description: "It catches nothing. It is a net made of net, and what it makes is more net. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

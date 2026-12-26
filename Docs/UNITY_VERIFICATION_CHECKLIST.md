@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Drifters: Coccolith, Micrasterias, WaterNet (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. All three drift: they need no ground.
+
+1. **Coccolith**: about 580 prisms, a globe 70 units wide made of thirteen overlapping wheels, with one missing. Can a vessel get in through the gap, and through the eye of a wheel?
+2. **Micrasterias**: one flat star 86 units wide and about 9 thick. Is it seen well enough edge on, or does a pilot fly into it?
+3. **WaterNet**: about 530 prisms, a bag of six-sided meshes 106 units long with a small net inside. Do the meshes stay six-sided as it grows? Can a vessel fly in at the open top?
+
 ## 🔴 Bodies made of holes: Archimedes, Archaeocyath, LacePlant (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
