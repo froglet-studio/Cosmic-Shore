@@ -60,7 +60,7 @@ namespace CosmicShore.Launcher
                 var ws = new Workspace(s, tools);
                 var jobs = new LauncherJobs(s, tools, ws);
                 // the warm engine builds first when it has to (no window); any other link opens the launcher for that
-                if (scene.Warm is not { } warm) return jobs.TryPlayDirect(scene.PlayerArgs());
+                if (scene.Warm is not { } warm) return jobs.TryPlayDirect(scene.PlayerArgs(), scene.Online, scene.Join?.Commit);   // a join plays online, and only from the commit the host plays (another build goes through the launcher)
                 bool started = jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null, () => HostGone(warm.Owner), HostPid(warm.Owner));
                 inUse = !started && jobs.FilesInUse != null;
                 return started;

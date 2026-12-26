@@ -92,6 +92,8 @@ namespace CosmicShore.Player
                     case "--arcade" when i + 1 < args.Length: ArcadeAutoStart.Mode = args[++i]; break;
                     case "--arcade-intensity" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Intensity); break;
                     case "--arcade-players" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Players); break;
+                    case "--join" when i + 1 < args.Length: { string id = args[++i]; if (HubJoin.SessionOk(id)) HubJoin.Session = id; else Console.Error.WriteLine("--join: not a party session id"); break; }
+                    case "--join-watch": HubJoin.Watch = true; break;
                     case "--screenshot" when i + 1 < args.Length: screenshot = args[++i]; break;
                     case "--frames" when i + 1 < args.Length: int.TryParse(args[++i], out frames); break;
                     case "--headless": headless = true; break;
@@ -342,6 +344,8 @@ namespace CosmicShore.Player
                 ToyBoxRun.Tick(f);
                 HubParty.Tick(f);
                 AiSeat.Tick(f);
+                HubJoin.Tick();
+                HubPresence.Tick();
                 control?.BeforeTick(f);
                 long tickStart = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (control is { WantsFrame: true }) control.AfterPresent(_ => throw new InvalidOperationException("a --headless player draws nothing; start it with a window (xvfb-run on a server) to take screenshots"), width, height);
@@ -372,6 +376,7 @@ namespace CosmicShore.Player
                 }
             }
             Console.WriteLine($"[player] {frames} frames, active scene '{lastScene}', {CosmicShore.Engine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Length} live behaviours");
+            HubPresence.Close();
             if (train == null && judge == null) { NetTestLog.Write(quit ? "quit" : "frames done"); SessionReport.Write(quit ? "quit" : "frames done"); }
             boot.Log.PrintSummary();
             if (reportRender) { RenderInventory.PrintNetwork(); RenderInventory.Print(); }

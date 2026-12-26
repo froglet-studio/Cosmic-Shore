@@ -21,6 +21,13 @@ namespace CosmicShore.Launcher
     /// so this link is honoured only when the launcher was started with a control key in its environment
     /// (<see cref="KeyVariable"/>, which the player then demands on every request). A web page can open a link but
     /// cannot set a variable, so a warm link from a page is refused, and it never opens the launcher's window.</para>
+    /// <para><b>Joining a teammate.</b> <c>amoebius://join/SESSION[?watch=1&amp;commit=SHA&amp;at=X,Y&amp;size=WxH]</c> starts
+    /// the game ONLINE and, once its menu is up, presses the game's own Join on the pilot whose party session that is
+    /// (the player's <c>HubJoin</c>). The link names a session and nothing else: the game joins it only when it sees
+    /// that pilot in its own online list, through the same checks as the Join button, so a link cannot take a player
+    /// anywhere the game's own menu could not. <c>watch=1</c> joins as a spectator; <c>commit</c> is the commit the
+    /// host's game was built from, and a build from another commit is not started without the launcher (which then
+    /// gets the branch and builds it).</para>
     /// </summary>
     public static class TestSceneLink
     {
@@ -51,8 +58,14 @@ namespace CosmicShore.Launcher
         public static bool IsWarm(string? arg) =>
             arg != null && arg.StartsWith(Scheme + "://warm", StringComparison.OrdinalIgnoreCase);
 
-        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id, Placement? At = null, WarmEngine? Warm = null)
+        /// <summary>A teammate's party to join: its session id, whether only to watch, the commit the host plays (or null).</summary>
+        public sealed record JoinParty(string Session, bool Watch, string? Commit);
+
+        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id, Placement? At = null, WarmEngine? Warm = null, JoinParty? Join = null)
         {
+            /// <summary>True when this link's game must run online (signed in, parties through UGS): a join.</summary>
+            public bool Online => Join != null;
+
             /// <summary>The extra player arguments for one PLAY (<see cref="LauncherJobs.Play(IReadOnlyList{string})"/>).</summary>
             public IReadOnlyList<string> PlayerArgs()
             {
@@ -70,6 +83,7 @@ namespace CosmicShore.Launcher
                 }
                 // amoebius://start is the whole game, as START opens it: no arcade card
                 var a = Mode.Length > 0 ? new List<string> { "--arcade", Mode } : new List<string>();
+                if (Join is { } j) { a.Add("--join"); a.Add(j.Session); if (j.Watch) a.Add("--join-watch"); }
                 if (Intensity > 0) { a.Add("--arcade-intensity"); a.Add(Intensity.ToString(CultureInfo.InvariantCulture)); }
                 if (Players > 0) { a.Add("--arcade-players"); a.Add(Players.ToString(CultureInfo.InvariantCulture)); }
                 if (Seed is int s) { a.Add("--seed"); a.Add(s.ToString(CultureInfo.InvariantCulture)); }
@@ -83,11 +97,16 @@ namespace CosmicShore.Launcher
                 return a;
             }
 
-            public string Label => Warm != null ? "the engine, kept warm for a host app" : Mode.Length == 0 ? "the whole game" : $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
+            public string Label => Warm != null ? "the engine, kept warm for a host app" : Join is { } j ? (j.Watch ? "watching a teammate's game" : "joining a teammate's game") : Mode.Length == 0 ? "the whole game" : $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
         }
 
         static readonly Regex ModeRx = new("^[A-Za-z][A-Za-z0-9]{1,40}$", RegexOptions.CultureInvariant);
         static readonly Regex IdRx = new("^[A-Za-z0-9][A-Za-z0-9/._-]{0,80}$", RegexOptions.CultureInvariant);
+        static readonly Regex SessionRx = new("^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$", RegexOptions.CultureInvariant);
+        static readonly Regex CommitRx = new("^[0-9a-f]{7,40}$", RegexOptions.CultureInvariant);
+
+        /// <summary>A party session id as a link or a control command may give it: 8 to 64 letters, digits, <c>_</c> and <c>-</c>.</summary>
+        public static bool SessionOk(string? session) => session != null && SessionRx.IsMatch(session);
 
         /// <summary>True when a command-line argument is one of our links (the OS passes the clicked URL as one argument).</summary>
         public static bool IsLink(string? arg) =>
@@ -108,9 +127,10 @@ namespace CosmicShore.Launcher
             int q = rest.IndexOf('?');
             if (q >= 0) { query = rest[(q + 1)..]; rest = rest[..q]; }
             var parts = rest.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length > 0 && parts[0].Equals("join", StringComparison.OrdinalIgnoreCase)) return ParseJoin(parts, query, out error);
             // amoebius://start[?at=X,Y&size=WxH]: the whole game with no card opened (the Froglet Hub's Play on a game)
             bool whole = parts.Length == 1 && parts[0].Equals("start", StringComparison.OrdinalIgnoreCase);
-            if (!whole && (parts.Length != 2 || !parts[0].Equals("play", StringComparison.OrdinalIgnoreCase))) { error = "expected amoebius://play/MODE or amoebius://start"; return null; }
+            if (!whole && (parts.Length != 2 || !parts[0].Equals("play", StringComparison.OrdinalIgnoreCase))) { error = "expected amoebius://play/MODE, amoebius://start or amoebius://join/SESSION"; return null; }
             string mode = whole ? "" : Uri.UnescapeDataString(parts[1]);
             if (!whole && !ModeRx.IsMatch(mode)) { error = $"bad mode '{mode}'"; return null; }
             int intensity = 0, players = 0; int? seed = null; string id = whole ? "game" : mode;
@@ -149,6 +169,43 @@ namespace CosmicShore.Launcher
             }
             var place = at is { } a && size is { } b ? new Placement(a.x, a.y, b.w, b.h) : null;
             return new Scene(mode, intensity, players, seed, id, place);
+        }
+
+        static Scene? ParseJoin(string[] parts, string query, out string error)
+        {
+            error = "";
+            if (parts.Length != 2) { error = "expected amoebius://join/SESSION"; return null; }
+            string session = Uri.UnescapeDataString(parts[1]);
+            if (!SessionOk(session)) { error = "bad session id"; return null; }
+            bool watch = false; string? commit = null;
+            (int x, int y)? at = null; (int w, int h)? size = null;
+            foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
+            {
+                int eq = pair.IndexOf('=');
+                string k = eq < 0 ? pair : pair[..eq], v = eq < 0 ? "" : Uri.UnescapeDataString(pair[(eq + 1)..]);
+                switch (k)
+                {
+                    case "watch":
+                        if (v != "0" && v != "1") { error = $"bad watch '{v}'"; return null; }
+                        watch = v == "1";
+                        break;
+                    case "commit":
+                        if (!CommitRx.IsMatch(v)) { error = $"bad commit '{v}'"; return null; }
+                        commit = v;
+                        break;
+                    case "at":
+                        if (!TryPair(v, ',', -32000, 32000, out var xy)) { error = $"bad position '{v}'"; return null; }
+                        at = xy;
+                        break;
+                    case "size":
+                        if (!TryPair(v, 'x', 160, 16000, out var wh)) { error = $"bad size '{v}'"; return null; }
+                        size = wh;
+                        break;
+                    default: break;
+                }
+            }
+            var place = at is { } a && size is { } b ? new Placement(a.x, a.y, b.w, b.h) : null;
+            return new Scene("", 0, 0, null, "join", place, null, new JoinParty(session, watch, commit));
         }
 
         static Scene? ParseWarm(string link, string? controlKey, out string error)

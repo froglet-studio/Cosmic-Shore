@@ -149,8 +149,10 @@ namespace CosmicShore.Launcher
         /// <summary>Extra player arguments for the next PLAY only (STUDIOS' PLAY IN ENGINE: <c>--arcade MODE</c>); cleared when it launches.</summary>
         IReadOnlyList<string>? _oneShotArgs;
 
-        /// <summary>PLAY, with <paramref name="extraArgs"/> added to this one launch.</summary>
-        public void Play(IReadOnlyList<string> extraArgs) { _oneShotArgs = extraArgs; Play(); }
+        /// <summary>Where each game PLAY started says what it is doing (branch, commit, scene, mode, vessel, party), one
+        /// <c>PID.json</c> per running game, for a host app to read (the player's <c>HubPresence</c>; docs/LAUNCHER.md
+        /// "Join links and the presence file").</summary>
+        public static string PresenceDir => Path.Combine(LauncherSettings.DataDir, "presence");
 
         bool _oneShotSilent;
 
@@ -158,7 +160,7 @@ namespace CosmicShore.Launcher
         /// PLAY with extra arguments and, when <paramref name="silent"/>, no audio at all: the new Amoebius window's engine is
         /// an input-output engine (words and input in, frames out) and carries no sound (Shombith, 2026-12-20).
         /// </summary>
-        public void Play(IReadOnlyList<string> extraArgs, bool silent) { _oneShotArgs = extraArgs; _oneShotSilent = silent; Play(); }
+        public void Play(IReadOnlyList<string> extraArgs, bool online = false, bool silent = false) { _oneShotArgs = extraArgs; _oneShotSilent = silent; Play(online); }
 
         /// <summary>
         /// A second engine from the build PLAY made (Reel's take B): silent, offline, its own profile so the two never
@@ -445,6 +447,7 @@ namespace CosmicShore.Launcher
             var commit = ProcessRunner.Capture(_tools.Git ?? "git", "-C", _ws.Dir, "rev-parse", "--short", "HEAD");
             if (commit != null) psi.Environment["COSMIC_SHORE_COMMIT"] = commit;
             if (PlayingOnline) NetLogEnvironment(psi, "main");
+            psi.Environment["COSMIC_SHORE_PRESENCE_DIR"] = PresenceDir;
             PruneSessions();
 
             // Published only once it has started: the UI reads GameRunning every frame, and on Windows
@@ -473,9 +476,9 @@ namespace CosmicShore.Launcher
         /// under a day old. Returns false otherwise, and the caller opens the launcher, which pulls and builds as
         /// PLAY always has. Offline, like START. The session still leaves its report for the CLAUDE page.
         /// </summary>
-        public bool TryPlayDirect(IReadOnlyList<string> extraArgs)
+        public bool TryPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, string? commit = null)
         {
-            try { return DirectReady() && LaunchDirect(extraArgs); }
+            try { return DirectReady() && BuiltFromCommit(commit) && LaunchDirect(extraArgs, online); }
             catch (Exception) { return false; } // anything unexpected: the launcher opens and says what is wrong
         }
 
@@ -596,6 +599,10 @@ namespace CosmicShore.Launcher
             return from != null && File.ReadAllText(stampFile).Trim() == from;
         }
 
+        /// <summary>True when no commit is asked for, or the player was built from it (a link's short or full hash).</summary>
+        bool BuiltFromCommit(string? commit) =>
+            string.IsNullOrEmpty(commit) || (BuiltFrom() is { } from && from.StartsWith(commit, StringComparison.OrdinalIgnoreCase));
+
         /// <summary>There is a finished build of the player, of whatever commit.</summary>
         bool EngineBuilt()
         {
@@ -612,8 +619,8 @@ namespace CosmicShore.Launcher
         }
 
         /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
-        /// does (a host app's warm engine that asked for it: the Froglet Hub's Play together). <paramref name="profile"/>
-        /// replaces SETTINGS' profile (an AI seat's own, TestSceneLink.AiProfile).</summary>
+        /// does (a join link, or a host app's warm engine that asked for it: the Froglet Hub's Play together).
+        /// <paramref name="profile"/> replaces SETTINGS' profile (an AI seat's own, TestSceneLink.AiProfile).</summary>
         bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false, string? profile = null)
         {
             string exe = PlayerExe;
@@ -636,6 +643,7 @@ namespace CosmicShore.Launcher
             if (_hostPid > 0) psi.Environment[LeftGames.HostVariable] = _hostPid.ToString(CultureInfo.InvariantCulture);
             if (profile != null) psi.Environment["COSMIC_SHORE_PROFILE"] = profile;
             else if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+            psi.Environment["COSMIC_SHORE_PRESENCE_DIR"] = PresenceDir;
             Directory.CreateDirectory(SessionsDir);
             psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}{(profile != null ? "-" + profile : "")}.json");
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;

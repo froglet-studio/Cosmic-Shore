@@ -122,7 +122,7 @@ namespace CosmicShore.Launcher
             (args.Link != null ? args.Auto == "link" && LinkScene(args.Link) != null : args.Auto == null);
 
         /// <summary>The level (or the whole game) a clicked link asks this window for; null for a refused link and for a host app's warm one.</summary>
-        static TestSceneLink.Scene? LinkScene(string link) => TestSceneLink.Parse(link, out _) is { Warm: null } scene ? scene : null;
+        static TestSceneLink.Scene? LinkScene(string link) => TestSceneLink.Parse(link, out _) is { Warm: null, Join: null } scene ? scene : null;   // a join link starts online on its own path
 
         /// <summary>A tester who already has the repo should not download it a second time.</summary>
         void DetectExistingClone()
@@ -270,6 +270,12 @@ namespace CosmicShore.Launcher
                         // amoebius://play/MODE?i=&p=&seed=&scene= (TestSceneLink): PLAY with that arcade mode opened.
                         var scene = TestSceneLink.Parse(_args.Link ?? "", out var why);
                         if (scene == null) _jobs.Log.Add(LogKind.Error, "Test scene link refused: " + why);
+                        else if (scene.Join is { } join)
+                        {
+                            _jobs.Log.Add(LogKind.Info, (join.Watch ? "Watching" : "Joining") + " a teammate's game: this game starts online" +
+                                (join.Commit != null ? $" (their game was built from {join.Commit}; a build from another commit may be refused by the game)." : "."));
+                            _jobs.Play(scene.PlayerArgs(), online: true);
+                        }
                         else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); if (_linkScene == null) _jobs.Play(scene.PlayerArgs()); }   // the new window starts it in its own view
                         break;
                     case "play-online": _jobs.Play(online: true); break;
