@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It** (2026-12-25), three cells:
+
+- **It Did Not Even Slow Down**: A mail train going through a small station at full speed with the net out, and thirty people inside it sorting letters on the way.
+- **He Said That It Would Work**: The end of a pier, with real feathers, a bath, a flying bicycle and a cardboard dragon all just off the edge of it, and a red buoy a long way out.
+- **Nobody Saw Them Do It**: A town where somebody has knitted a cover for everything in one night, the tank, the bus, the lamp posts, and the general on his horse.
+
 **There Is Only the One Passenger, He Has Been Promoted Again, The Kitchen Is in Another Country** (2026-12-25), three cells:
 
 - **There Is Only the One Passenger**: A train with four empty carriages coming through the snow, to a platform with one girl on it, who is going to school.

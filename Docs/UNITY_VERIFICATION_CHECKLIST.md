@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Did Not Even Slow Down, He Said That It Would Work, Nobody Saw Them Do It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Even Slow Down**: Go along inside the train between the sorters, out at the door with the net, and on past the hooks where the next bags are waiting.
+2. **He Said That It Would Work**: Run down the pier past everybody and off the end of the ramp, and then weave in and out of the ones who are still up.
+3. **Nobody Saw Them Do It**: Follow the wool from the bus to the tank and up to the general, and then go and see who has got hold of the other end.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Only the One Passenger, He Has Been Promoted Again, The Kitchen Is in Another Country (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Only the One Passenger, He Has Been Promoted Again, The Kitchen Is in Another Country". Never run in Unity. Toy Box, Cell Selector.
