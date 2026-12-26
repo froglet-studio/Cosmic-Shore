@@ -795,6 +795,10 @@ Each of these was wrong in the first picture and right after the change named.
   along the edge) and one continuous rim of thin bars, and they were fire.
 * **Fewer knots make a clearer net.** The pollen grain with 84 knots was a burr; with 52, thinner strands and one spike a knot, the net, the spikes and the windows all read. Widen the ball before adding detail.
 * **One turn for everything.** Every tail on the clematis ball bends the same way round the stalk; from above that is a whirl, and a ball of random tails is only fluff.
+* **Split every stretch at ten units.** A prism grows from a neighbour within twelve units, measured from centre to
+  centre. Let the stalk helper cut its own line into pieces of ten or less, and "out of reach" never comes back.
+* **A spring needs five turns.** Three and a half turns of a wound stalk read as a wavy root; five or more of the same
+  width read as a spring, and the bell on it as something that could be gone in an instant.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.
