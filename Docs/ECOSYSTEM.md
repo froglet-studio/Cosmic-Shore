@@ -15526,6 +15526,14 @@ And three with something remarkable on the front of their heads:
 
 They ask for a creature that settles things by picking the other one up, for a hunter that sharpens its own jaw, and for one that carries an instrument about.
 
+And three that ought not to be able to do what they do:
+
+- **It Has Not Hit Anything Yet**: a flying snake, flat as a belt, swimming through the air in wide bends round the core.
+- **There Is a Smell of Cow**: a hoatzin on a branch over a river, with its crest up, its wings out, and its chick climbing back up by the claws on its wings.
+- **It Has One More Than You Do**: a tuatara's head from above, with the core for the third eye in the top of it.
+
+They ask for a snake that flies without anything to do it with, for a bird whose children have hands, and for a creature with an eye that only knows whether it is day.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

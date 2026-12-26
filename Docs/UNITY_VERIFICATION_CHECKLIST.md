@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Not Hit Anything Yet, There Is a Smell of Cow and It Has One More Than You Do (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Hit Anything Yet**: come in under the chin and follow the bends round the core to the tail. Is it one line you can follow?
+2. **There Is a Smell of Cow**: go in under a wing, past the core, up the neck and through the crest. Can you find the chick?
+3. **It Has One More Than You Do**: land on the nose, go up between the eyes, round the core and down along the spines. Does it read as a face from the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Is Only Moving It, It Never Got Round to Teeth and It Only Knows One Note (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
