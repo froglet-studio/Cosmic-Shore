@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Robin Has Not Moved Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Robin Has Not Moved
+  Description: He does it by weight. He has always done it by weight. You bring in your wood, and he puts it in the one side, and he puts something in the other side until it is level, and then he looks over his glasses and he tells you a number. And hers went up. The whole wood went up, with the cottage, and somebody in the cottage said ooh. And there was nothing in the other side. There was a robin that had come in for a warm. So he tapped it, he tapped the glass, only there is not any glass. He took a tree out. He put a tree back. He has blown on it. And the robin has not moved, and it is only a small robin, and it is looking straight at him. Fly in under the beam, round the light, down over the tops of the pines, and across to see the bird. Do not say a word to it. It has been like that all week.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcc99b59636a9dedc5c88cd03c5b65e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f2d1aaa8e636f6bf7db13c5530a3ae8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 12564200
+    RestlessExitVolume: 12561000
+    FrenzyEnterVolume: 12610600
+    FrenzyExitVolume: 12601000
