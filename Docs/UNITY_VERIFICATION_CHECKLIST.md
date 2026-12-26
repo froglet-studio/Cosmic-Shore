@@ -4814,6 +4814,69 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 129. **Lepas**: ride each in all four elements. Do the goose barnacle's feet curl in and out between its two valves without passing through them?
 130. **Kentrosaurus, Cucumaria**: ride each in all four elements. Do the Kentrosaurus's plates and tail spikes read as two different things at a distance? Do the sea apple's feelers bend in one after another?
 131. **Balistoides**: ride each in all four elements. Do the triggerfish's two swimming fins ripple in turn? Do its spots stay round when it bends?
+132. **Deinocheirus, Centrocercus**: ride each in all four elements. Do the Deinocheirus's claws stay clear of its bill as the arms reach? Do the sage grouse's sacs swell and settle inside the ruff?
+133. **Synthetoceras, Gnathonemus**: ride each in all four elements. Does the Synthetoceras's nose horn read as one stem and a fork from every side? Does the elephantnose's finger tap from side to side without splitting in two?
+134. **Henodus**: ride each in all four elements. Does the Henodus's shell stay one flat tile as its feet paddle? Can a vessel pass between two rows of its tiles?
+135. **Edestus**: ride each in all four elements. Do the Edestus's two blades open and close without crossing? Do the saw teeth stay on the inside edges?
+136. **Gerrothorax**: ride each in all four elements. Do the Gerrothorax's gills wave clear of its front hands? Does the broad head stay in one piece as it turns?
+137. **Cotylorhiza, Cyanea**: ride each in all four elements. Cotylorhiza and Cyanea in the Fauna Possession Lab: the fried egg's dish claps while its dome keeps still, and its buttons bob on their stalks; its attack is a lunge, not a whip. The lion's mane's bell shuts first and its hair follows later, without the bundles tangling into one rope.
+138. **Zanclus**: ride each in all four elements. Zanclus in the Fauna Possession Lab: the side fins row, the plate glides, and the two long ribbons bend late and never cross the tail. Seen from ahead it nearly vanishes, as the fish does.
+139. **Caprella, Apalone**: ride each in all four elements. Caprella and Apalone in the Fauna Possession Lab: the skeleton shrimp's stick bows as one piece and its great claws grip without passing through its body. The softshell's paddles row corner and corner, its rim ripples, and its disc shows no gap down the middle.
+140. **Betta, Thunnus**: ride each in all four elements. Betta and Thunnus in the Fauna Possession Lab: the fighting fish's veils ripple as cloth and never pass through its body or tail. The tuna's front half stays still while its stalk and crescent beat, and it is one of the fastest things in the lab.
+141. **Hapalochlaena, Amphiprion**: ride each in all four elements. Hapalochlaena and Amphiprion in the Fauna Possession Lab: the octopus's rings lie on its skin and travel with the arms, without floating off as they curl. The clownfish's side fins row, its three bars stay across the body, and its fin reads as two humps.
+142. **Dytiscus**: ride each in all four elements. Dytiscus in the Fauna Possession Lab: both oars pull together and glide between strokes, and the hairs on them bend with the oar. The line round the edge stays inside the body's outline.
+143. **Nematistius**: ride each in all four elements. Nematistius in the Fauna Possession Lab: the seven plumes ripple one after another and never touch, while the forked tail does the work. Beside Alectis it must read as a different fish: a comb in front, not streamers behind.
+144. **Ceratophrys**: ride each in all four elements. Ceratophrys in the Fauna Possession Lab: the round body fills and empties like a breath without tearing its skin, and the folded back legs push without passing through it.
+145. **Anhinga**: ride each in all four elements. Anhinga in the Fauna Possession Lab: the wings beat from the shoulder with the open fingers following, the neck stays straight and thin, and the bars on the tail stay on the tail.
+146. **Laphria**: ride each in all four elements. Laphria in the Fauna Possession Lab: the single pair of wings blurs while the body keeps still, the bristled legs hang and gather, and the two round eyes look solid from ahead.
+147. **Chelodina**: ride each in all four elements. Chelodina in the Fauna Possession Lab: the neck is as long as the shell and leads the body, the four feet paddle corner and corner, and from the side the shell has depth.
+148. **Triturus, Calopteryx**: ride each in all four elements. Triturus and Calopteryx in the Fauna Possession Lab: the newt's tail does the swimming while the ragged crest stands clear of the back; the damselfly beats its front pair and then its back pair while the needle stays still.
+149. **Actias, Brachypelma**: ride each in all four elements. Actias and Brachypelma in the Fauna Possession Lab: the moth's ribbons follow a beat behind its wings; the tarantula walks four feet down and four up on legs that stay thick to the pad.
+150. **Spirobranchus, Balaena**: ride each in all four elements. Spirobranchus and Balaena in the Fauna Possession Lab: the worm's two spiral crowns are solid ramps that sway gently; the whale beats its flukes slowly and light shows through the bristle in its open mouth.
+151. **Caligo, Musca**: ride each in all four elements. Caligo and Musca in the Fauna Possession Lab: the butterfly's two ringed eyes stay flat in the wing through a whole beat; the fly's wings blur while its body holds still.
+152. **Uca, Tridacna, Chiton**: ride each in all four elements. Uca, Tridacna and Chiton in the Fauna Possession Lab: the crab waves both claws, up and out and back; the clam's two shells open and close a little and the lips would fit; the chiton's eight plates hold their shape while the belt ripples.
+153. **Enhydra**: ride each in all four elements. Enhydra in the Fauna Possession Lab: the otter lies still and only the webbed hind feet paddle, and the shell stays put between its two short arms.
+154. **Myrmeleon, Euprymna**: ride each in all four elements. Myrmeleon and Euprymna in the Fauna Possession Lab: the antlion keeps still while its jaws open and shut; the bobtail hovers on its two round fins and its eight arms curl one after another.
+155. **Solaster, Acherontia**: ride each in all four elements. Solaster and Acherontia in the Fauna Possession Lab: the star's arms lift one after another; the moth beats fast and shallow and the skull on its back keeps its shape while the wings move.
+156. **Phrynosoma, Symphysodon**: ride each in all four elements. Phrynosoma and Symphysodon in the Fauna Possession Lab: the lizard waits flat and steps with its short legs; the discus hangs still, rows with its two small fins, and a slow wave runs round its long fins.
+157. **Chelmon, Artemia**: ride each in all four elements. Chelmon and Artemia in the Fauna Possession Lab: the butterflyfish hangs and rows with its small fins; a wave runs up the shrimp's leaves from back to front and never stops.
+158. **Torpedo, Scyliorhinus**: ride each in all four elements. Torpedo and Scyliorhinus in the Fauna Possession Lab: the ray's disc stays still while the fan of its tail sweeps; the purse's strings curl slowly while the shark inside keeps rowing.
+159. **Macrotermes, Argyroneta**: ride each in all four elements. Macrotermes and Argyroneta in the Fauna Possession Lab: the queen barely moves while her attendants fuss round her; the spider's front legs feel about while its bell stays round.
+160. **Colinus**: ride each in all four elements. Colinus in the Fauna Possession Lab: one egg rocks, then the next, and the sticks of the nest stay still.
+161. **Lycosa, Cymothoa**: ride each in all four elements. Lycosa and Cymothoa in the Fauna Possession Lab: the spider's legs go four and four while the young stay put on her back; the fish's tail sweeps and the louse in its mouth stays between the jaws.
+162. **Vipera**: ride each in all four elements. Vipera in the Fauna Possession Lab: the rope of two turns as it goes, the heads lean in and out, and the two never come apart.
+163. **Helostoma, Cygnus**: ride each in all four elements. Helostoma and Cygnus in the Fauna Possession Lab: from the side, the two fish push and give without their lips coming apart, and the two swans bow while their bills stay together. From straight ahead both are thin.
+164. **Japonensis**: ride each in all four elements. Japonensis in the Fauna Possession Lab: from the side, the two cranes bow and lift their wings while their bills stay together, and the lifted legs step.
+165. **Helix**: ride each in all four elements. Helix in the Fauna Possession Lab: a slow wave runs along each foot, the horns feel about, and the two faces stay together.
+166. **Podiceps, Tursiops, Agapornis**: ride each in all four elements. Podiceps, Tursiops and Agapornis in the Fauna Possession Lab: the grebes sway and their weed swings a beat late, the dolphins' tails beat up and down, the lovebirds nibble. In all three the faces stay together at the heart.
+167. **Giraffa, Equus**: ride each in all four elements. Giraffa and Equus in the Fauna Possession Lab: the giraffes' necks sway slowly with their muzzles together, the horses' manes and tails blow, and nobody's legs cross.
+168. **Amblyrhynchus**: ride each in all four elements. Amblyrhynchus in the Fauna Possession Lab: the two foreheads stay together while the long tails swim, and the ragged crest stands up all along each back.
+169. **Zalophus, Aix**: ride each in all four elements. Zalophus and Aix in the Fauna Possession Lab: the sea lions sway with their noses together, the ducks bob and their sails stay up.
+170. **Ceratotherium**: ride each in all four elements. Ceratotherium in the Fauna Possession Lab: the two horn tips stay together while the bodies step forward and back.
+171. **Bactrianus**: ride each in all four elements. Bactrianus in the Fauna Possession Lab: the two noses stay together while the long legs walk, and the humps keep their shape.
+172. **Phoenicopterus**: ride each in all four elements. Phoenicopterus in the Fauna Possession Lab: the two bent bills stay together, the necks sway, and the long legs step.
+173. **Diplodocus**: ride each in all four elements. Diplodocus in the Fauna Possession Lab: the two small heads stay together, the pillars walk, and the lash runs down each long tail.
+174. **Smilodon**: ride each in all four elements. Smilodon in the Fauna Possession Lab: the noses stay together, the long teeth hang clear of the legs, and the thick forelegs walk.
+175. **Velociraptor**: ride each in all four elements. Velociraptor in the Fauna Possession Lab: the jaws stay together, the arm feathers fan, and the lifted claws stay clear of the ground foot.
+176. **Saiga**: ride each in all four elements. Saiga in the Fauna Possession Lab: the noses stay touching, the legs walk in turn, and the horns stay on the brow.
+177. **Merops**: ride each in all four elements. Merops in the Fauna Possession Lab: the bill tips stay together, the folded wings lie along the back, and the tail streamers trail last.
+178. **Delphinapterus**: ride each in all four elements. Delphinapterus in the Fauna Possession Lab: the beaks stay together, the flukes beat up and down (not side to side), and the paddles follow.
+179. **Pachycephalosaurus**: ride each in all four elements. Pachycephalosaurus in the Fauna Possession Lab: the domes stay touching, the legs stride in turn, and the tails stay straight.
+180. **Threskiornis, Tapirus**: ride each in all four elements. Threskiornis and Tapirus in the Fauna Possession Lab: the bill tips and the trunks stay touching, the legs walk in turn, and the ibis's plumes trail last.
+181. **Dryocopus**: ride each in all four elements. Dryocopus in the Fauna Possession Lab: the bills meet at the heart, the feet stay near the trunk as it sways, and the tails do not cross it.
+182. **Micromys**: ride each in all four elements. Micromys in the Fauna Possession Lab: hands and feet stay by the stalk as it sways, and the tails stay wound round it.
+183. **Ailurus**: ride each in all four elements. Ailurus in the Fauna Possession Lab: the paws stay by the trunk, and the ringed tails swing without crossing it.
+184. **Hylobates**: ride each in all four elements. Hylobates in the Fauna Possession Lab: the hands stay on the heart while the bodies swing, and the free arms do not cross the sting.
+185. **Litocranius**: ride each in all four elements. Litocranius in the Fauna Possession Lab: the muzzles stay together, the bodies stay upright either side of the sting, and the folded forelegs do not cross it.
+186. **Raphus, Meleagris**: ride each in all four elements. Raphus in the Fauna Possession Lab: the bills stay together, the tail curls bob, and it waddles. Meleagris: the fan stays whole while it sways, and the dragged wings do not cross the legs.
+187. **Dachshund, Quetzalcoatlus**: ride each in all four elements. Dachshund in the Fauna Possession Lab: the noses stay together, the tails wag, and the short legs trot without crossing. Quetzalcoatlus: the furled wings stay shut and clear of the hind legs.
+188. **Poodle, Greyhound**: ride each in all four elements. Poodle in the Fauna Possession Lab: the wool balls stay on the legs and the tail while it prances. Greyhound: the flung forelegs do not cross the sting.
+189. **Geococcyx, Antilope**: ride each in all four elements. Geococcyx in the Fauna Possession Lab: the legs run without crossing the sting and the tail steers. Antilope: the horns stay clear of the other animal while it stamps.
+190. **Llama, Paradisaea**: ride each in all four elements. Llama in the Fauna Possession Lab: the ears stay up and clear of the other animal. Paradisaea: the plumes shiver without tearing, and the wires stay clear of the sting.
+191. **Elasmotherium, Carnotaurus**: ride each in all four elements. Elasmotherium in the Fauna Possession Lab: the horns stay clear of each other as it sways. Carnotaurus: it runs without its feet crossing the sting, and the tail steers.
+192. **Deinotherium, Macrauchenia**: ride each in all four elements. Deinotherium in the Fauna Possession Lab: the trunk tips stay together and the tusks stay clear of the forelegs as it walks. Macrauchenia: the trunks stay at the heart and the toes do not cross the sting.
+193. **Corgi, Corythosaurus**: ride each in all four elements. Corgi in the Fauna Possession Lab: the ears stay apart and stiff while the short legs trot. Corythosaurus: the bills stay together, and the arms and hind legs do not cross as it walks.
+194. **Protoceratops, Hydrochoerus**: ride each in all four elements. Protoceratops in the Fauna Possession Lab: the frills keep clear of the shoulders as it walks. Hydrochoerus: a gap stays open between the two muzzles below the noses, seen from the side.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -4846,6 +4909,43 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Fig, Hollyhock (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Hollyhock stands on the ground. Fig is a cut bough, so it also suits a cell with no floor.
+
+1. **Fig**: about 660 prisms, 205 units across, half a fig with the crystal at its heart and a whole one beside it. Can a vessel take the crystal from the open side, and does the ring of seeds round it still read in the Mass form?
+2. **Hollyhock**: about 900 prisms, 283 units tall, the crystal in its lowest and greatest flower. Can a vessel take it from the front? The judges found the round leaves at the foot a muddle: do they read in motion?
+
+## 🔴 Lemon, SnakePlant (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. SnakePlant stands on the ground. Lemon is a cut bough, so it also suits a cell with no floor.
+
+1. **Lemon**: about 660 prisms, 185 units across, half a lemon with the crystal at the middle of its eight wedges, and a whole one beside it. Can a vessel take the crystal from the open side, and do the wedges still read in the Mass form?
+2. **SnakePlant**: about 610 prisms, 210 units tall, nine stiff leaves round the crystal. Can a vessel drop in from above, and do the leaves stay upright rather than lean together?
+
+## 🔴 Holly, Poinsettia, Avocado (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Poinsettia and Avocado stand on the ground. Holly is a cut sprig, so it also suits a cell with no floor.
+
+1. **Holly**: about 510 prisms, 180 units across and 85 tall, three spiny leaves round six berries, two more down the twig. Can a vessel reach the crystal between the berries, and do the spines still sit on the leaf edge in the Mass form?
+2. **Poinsettia**: about 640 prisms, 165 units across, three tiers of pointed bracts with a ring of small cups on top. Does it read as a star from above in all four elements?
+3. **Avocado**: about 630 prisms, 185 units tall, a fruit cut open on a bent bough with the crystal in the hollow, and one whole fruit beside it. Can a vessel take the crystal from the open side without hitting the cut face?
+
+## 🔴 Cashew, Nutmeg (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Both stand on the ground.
+
+1. **Cashew**: about 930 prisms, 160 units tall and across, a crooked trunk, three boughs, and under each tuft an apple with a curved nut hanging below it. Can a vessel fly in between the boughs to the crystal, and does the nut stay curved in all four elements?
+2. **Nutmeg**: about 560 prisms, 125 units tall, a fruit in two open halves with a seed in a net of lace. Is there still a gap between the lace and the seed in the Charge form?
+
+## 🔴 VeiledLady, Mandrake, Peanut (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. VeiledLady stands on the ground. Mandrake and Peanut are shown lifted out of it, root and all, so they also suit a cell with no floor.
+
+1. **VeiledLady**: about 660 prisms, 140 units tall, a pitted cap on a white stalk with a net skirt round it. Can a vessel fly under the hem and up between the net and the stalk, and does the net still read in the Mass form?
+2. **Mandrake**: about 640 prisms, 170 units tall, a root with two arms and two legs under a rosette of broad leaves. Does it stand on its feet rather than sink to the knees where a cell has ground?
+3. **Peanut**: about 1,460 prisms, 130 units tall and 155 across, seven netted shells hanging on pegs from a low bush. Does the frame rate hold with several in a cell?
 
 ## 🔴 Vorticella, GlobeThistle, Tubularia (2026-12-26)
 
