@@ -1268,7 +1268,7 @@ namespace CosmicShore.Gameplay
         {
             if (Time.time < _vesselScanAt) return;
             _vessels.Clear();
-            _vessels.AddRange(Object.FindObjectsByType<VesselStatus>(FindObjectsSortMode.None));   // once a second, not per frame
+            _vessels.AddRange(VesselStatus.Live);   // the registry, not a scene walk; once a second, not per frame
             _vesselScanAt = Time.time + 1f;
         }
 

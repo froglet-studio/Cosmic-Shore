@@ -15,6 +15,27 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public abstract partial class Fauna : MonoBehaviour, ILifeFormEntity
     {
+        static readonly List<Fauna> s_live = new();
+
+        /// <summary>
+        /// Every enabled fauna (creatures and their managers), kept by OnEnable/OnDisable: the active and enabled ones
+        /// <c>FindObjectsByType&lt;Fauna&gt;</c> answers, without walking every object loaded (see
+        /// <see cref="VesselStatus.Live"/> for what that walk cost). Copy it before doing anything that can spawn,
+        /// enable, disable or kill a fauna while you iterate.
+        /// </summary>
+        public static IReadOnlyList<Fauna> Live => s_live;
+
+        // Drops only dead entries, never live ones, for VesselStatus.ResetLive's reason: Play is entered without a
+        // domain or a scene reload, so a fauna in the open scene may have registered before this runs.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetLive() => s_live.RemoveAll(f => !f);
+
+        /// <summary>Puts this fauna in <see cref="Live"/>. An override must call the base.</summary>
+        protected virtual void OnEnable() => s_live.Add(this);
+
+        /// <summary>Takes this fauna out of <see cref="Live"/>. An override must call the base.</summary>
+        protected virtual void OnDisable() => s_live.Remove(this);
+
         [Header("Data References")]
         [Inject] GameDataSO gameData;
         [SerializeField] protected CellRuntimeDataSO cellData;
