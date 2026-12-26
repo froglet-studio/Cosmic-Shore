@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Even Sneeze Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Even Sneeze
+  Description: It rained all night, and it was too cold to be rain, and it did not notice that until it had landed. And every single thing has got a coat on. Every twig. There is a coat on the gate, and there is a coat on the spider's web, and there is a coat on a coat. And the birches were ever so good about it. They stood there, and they stood there, and they got heavier, and about four in the morning one of them said, I will just have a sit down. And now they have all got their heads on the floor. And it is a lovely day. And there is no wind at all, not a breath. And everything is going, ting. And there is a robin on that branch there and he has just this minute breathed in, he has had a tickle all morning. And everything in the whole wood is looking at him. Fly in under the first hoop, round the light, along under all of them, and out through the fringe. Mind your elbows. Do not touch anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2b40353094dcb487d2294adc1b6379e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd0dc0a02ac48affad5c1f56368ce754, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 47185200
+    RestlessExitVolume: 47182000
+    FrenzyEnterVolume: 47231600
+    FrenzyExitVolume: 47222000

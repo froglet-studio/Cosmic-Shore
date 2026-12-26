@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Threw a Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Threw a Stone
+  Description: He had lost a goat. It was a hot day, and there was a hole in the cliff, and the goat might be in it, or it might not, and it was a long way up. So he threw a stone in to see. And the hole went smash. That was not the noise that a goat makes. He ran away, because that is the sensible thing to do. The next day he came back with his cousin. There were jars in there, as tall as he was, with lids on, standing in rows in the dark, and in the jars there were rolled up skins with writing on, and they had been there for two thousand years. Somebody had put them there to be safe, and had been going to come back for them on the Thursday. The core is the jar that he hit. It would like to say that it had not got a scratch on it until then. The goat was asleep on the roof the whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b7529b334df4cac647c6d45df7bcded, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f66ee60aaf520b8b20091f7586e9920d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17600
+    RestlessExit: 17400
+    FrenzyEnter: 32200
+    FrenzyExit: 31600
+    RestlessEnterVolume: 335274200
+    RestlessExitVolume: 335271000
+    FrenzyEnterVolume: 335326600
+    FrenzyExitVolume: 335317000

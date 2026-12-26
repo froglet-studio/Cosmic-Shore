@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Less Time Than Reading This Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Less Time Than Reading This
+  Description: Something the size of a football ground has just stopped very suddenly. The ground did what water does when you drop a pebble in it. It went down in the middle and up all round, and then the middle came up again, and it is still up, because by then the ground had remembered that it was ground. The layers have been peeled back at the edge like the lid of a tin, so the oldest is on the top. What was in the hole is on its way out, in a great cone that is wider every moment, with a gap on the side that the stone came in from. Fly up inside it, between the sheets. The one who said that it would miss is standing just over there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 72683980d749c1f0108a6607d014a74a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6552ec6e29e8bae9e6ee6ad44e16634, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 64030200
+    RestlessExitVolume: 64027000
+    FrenzyEnterVolume: 64077600
+    FrenzyExitVolume: 64068000

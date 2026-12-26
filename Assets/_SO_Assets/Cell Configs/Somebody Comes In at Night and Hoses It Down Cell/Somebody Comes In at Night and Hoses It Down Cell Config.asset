@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Comes In at Night and Hoses It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Comes In at Night and Hoses It Down
+  Description: All day long you think, and it makes a mess. There is nowhere to put it, because there are no drains in there, and for a long time nobody could make out where it went. Then somebody looked at one that was asleep. When you go to sleep they all shrink a bit, and there are lanes between them that were not there before, and the water comes in down the outside of the pipes, in time with your heart, and goes through all the lanes and takes out the rubbish. That is what it is for. So when you cannot think straight, it is only that nobody has been round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c12a15eae959c28b659d4ce2047dc225, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a72364fce868b265858149ada7e98b24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 34550200
+    RestlessExitVolume: 34547000
+    FrenzyEnterVolume: 34597600
+    FrenzyExitVolume: 34588000

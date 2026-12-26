@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had a Door Put On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had a Door Put On
+  Description: It is a thousand years old, and it is not there. I mean the middle is not there. It went, about the time of the Armada, and the tree did not seem to mind, they only use the outside. And somebody looked in and thought, well, that is a room. And they put a door on. And there was a table, and there was a bench that went all the way round, and fifteen people had their dinner in it, and there was a man who kept his pig in it, not at the same time. And they found a cannonball in the wall. And a king hid in it, but a king hid in all of them, he cannot have done anything else. And every spring it puts its leaves out as if nothing had happened. And I sat in there out of the rain. And I could hear it. It is not quiet. It goes, very slightly, like a ship. Fly in at the door, round the lamp, up where the roof was, and out by the chimney. Knock first. It is only manners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d8aa39b046aad6a5959c2b4ba6425b62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48503184e12f8c3d01d641e3188383ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 25725200
+    RestlessExitVolume: 25722000
+    FrenzyEnterVolume: 25771600
+    FrenzyExitVolume: 25762000

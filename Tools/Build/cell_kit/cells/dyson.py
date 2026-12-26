@@ -192,7 +192,7 @@ SHOTS = {
     "along": look(W.unit(W.tangent_pair(RINGS[5][1])[0]) * (RINGS[5][0] + 34), W.tangent_pair(RINGS[5][1])[1] * RINGS[5][0], 92),
     "star": look(H @ np.array([-420, 520, -260]), H @ np.array([80, 380, 180]), 90),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Orbits", "cytoplasm": ("Splinter", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

@@ -16,7 +16,7 @@ SEED = 36
 NAME = "Manta Cyclone"
 DESCRIPTION = "Sixteen great manta rays circle the core nose to tail, spinning the water into a feeding cyclone. Join the line, ride the streams of plankton between their wings, and climb the spiral to its open top."
 PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Dust", "layers"),
-         "sky": "Abyss"}
+         "sky": "Pleats"}
 ORIGIN = {
     "maker": "living mantas feeding together: the ring they swim pulls their food into the middle",
     "today": "schools steer by their neighbours (the schooling fauna); none makes a current or feeds in formation",

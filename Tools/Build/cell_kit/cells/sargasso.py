@@ -119,7 +119,7 @@ SHOTS = {
     "over": {"pos": _at(1.6, 1000, 330), "target": _at(2.2, 640, 40), "fov": 88},
     "out": {"pos": _at(3.4, 520, -60), "target": _at(3.8, 960, 40), "fov": 96},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Minnow", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Ammonites", "cytoplasm": ("Minnow", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "TubeSponge", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

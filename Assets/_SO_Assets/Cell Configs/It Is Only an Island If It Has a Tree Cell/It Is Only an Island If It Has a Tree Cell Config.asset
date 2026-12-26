@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only an Island If It Has a Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only an Island If It Has a Tree
+  Description: There are one thousand eight hundred and sixty-four. There was an argument about it. It has to stay up out of the water all the year round, and it has to have a tree on it, or else it is a rock and it does not count, and there is a man who goes round to look. That one has a tree and a house and nothing else, and if you want to go for a walk you have to do it round the kitchen. That one is a whole castle, that somebody began for his wife. Those two are in different countries, and there is a bridge between them the length of a bed, so that you can go abroad to put the bins out. In the winter it all freezes, and then it is only one place, and everybody goes and looks in at everybody else's window. There is one that is for sale. The tree is not looking well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cbe0f6d8b1c36986a64cada3807869d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff1053f6f81b21325726eee461117a63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 47642200
+    RestlessExitVolume: 47639000
+    FrenzyEnterVolume: 47688600
+    FrenzyExitVolume: 47679000

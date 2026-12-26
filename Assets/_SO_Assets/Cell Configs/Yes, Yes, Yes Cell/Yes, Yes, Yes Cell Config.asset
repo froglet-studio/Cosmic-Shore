@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Yes, Yes, Yes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Yes, Yes, Yes
+  Description: They will agree to anything. There are thirty of them, out in a field, with nobody about, and all day and all night they say yes. Down goes the big iron head, right down, and it thinks about it, and up it comes. Under each one there is a hole no wider than a plate and two miles deep, and every nod brings up about a cupful. They were all started at different times, so there is always one going down as another comes up, and if you look at the whole field at once it makes you want to agree with something. Somebody has painted that one to look like a grasshopper. The cows are used to it. The one by the gate stopped in the summer, with its head up, and it has a nest on it now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0c5ffe4e72cb1e73e584d8e3e0e1c1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f93bcc927e80a43e74e5bde076a6b8d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 50820200
+    RestlessExitVolume: 50817000
+    FrenzyEnterVolume: 50867600
+    FrenzyExitVolume: 50858000

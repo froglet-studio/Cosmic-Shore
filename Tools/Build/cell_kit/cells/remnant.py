@@ -167,7 +167,7 @@ SHOTS = {
     "bow": by(SHOTS_OUT[2], 330, 160, 900, 930, 86),
     "front": by(FINGERS[15], -260, 230, 960, 800, 94),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Splinter", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.7},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},

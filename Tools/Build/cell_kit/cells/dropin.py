@@ -216,7 +216,7 @@ SHOTS = {
     "tube": by(1.0, -330, 420, 1.55, -420, 330),
     "bowl": {"pos": (H @ np.array([0.62, 0.1, 0.78]) * 800).tolist(), "target": (Z * 470).tolist(), "fov": 90, "up": Z.tolist()},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Knot", "membrane": "Beads", "cytoplasm": ("Ring", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.5},

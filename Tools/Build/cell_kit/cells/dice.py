@@ -130,7 +130,7 @@ SHOTS = {
     "low": by(0, -330, 180, 560, 640, 92),
     "many": by(7, 330, -330, 960, 600, 92),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Cone", "membrane": "Orbits", "cytoplasm": ("Splinter", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

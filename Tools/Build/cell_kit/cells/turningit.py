@@ -203,7 +203,7 @@ SHOTS = {
     "queue": eye(-X * 180 + Z * 970 + UP * 60, at(-0.12, 0.60) * 880, UP, 96),
     "round": eye(X * 620 + Z * 80 + UP * 100, X * 260 - Z * 900 - UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Splinter", "clumps"), "sky": "Lattice"}
+PARTS = {"nucleus": "Basalt", "membrane": "Ivy", "cytoplasm": ("Splinter", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

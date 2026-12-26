@@ -185,7 +185,7 @@ SHOTS = {
     "hatch": {"pos": P(60, -770, 700).tolist(), "target": P(-10, -540, 0).tolist(), "fov": 100},
     "inside": {"pos": P(0, 300, -610).tolist(), "target": P(210, 420, 300).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Spillikins", "cytoplasm": ("Dust", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Haircap", "element": "Mass", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Time", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.7},

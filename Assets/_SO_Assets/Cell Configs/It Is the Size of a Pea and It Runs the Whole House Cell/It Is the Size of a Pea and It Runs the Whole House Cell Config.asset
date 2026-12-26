@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Size of a Pea and It Runs the Whole House Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Size of a Pea and It Runs the Whole House
+  Description: It hangs under the brain in a small bony saddle, on a stalk, like a cherry. It has two halves, and they do not come from the same place at all. The back one is a piece of brain that came down, and the front one is a piece of the roof of a mouth that went up. It sends letters. Grow a bit. That is enough. Make some milk. Hold on to the water, she has forgotten her bottle. It has never seen any of the people that it writes to, and it knows what they are doing because they write back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f307fb8190d0a65e3d4aa33a02526075, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bddb7078444254c442b6efed06668378, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 47793200
+    RestlessExitVolume: 47790000
+    FrenzyEnterVolume: 47839600
+    FrenzyExitVolume: 47830000

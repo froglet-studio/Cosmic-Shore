@@ -136,7 +136,7 @@ SHOTS = {
     "hall": {"pos": (HALLS[4] * 760).tolist(), "target": (PILLARS[3] * 700).tolist(), "fov": 86},
     "steps": {"pos": (HALLS[2] * 560).tolist(), "target": (W.unit(HALLS[2] + 0.8 * W.tangent_pair(HALLS[2])[1]) * 560).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Basalt", "cytoplasm": ("Splinter", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Basalt", "cytoplasm": ("Copepod", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.89},
     {"species": "Coral", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.89},

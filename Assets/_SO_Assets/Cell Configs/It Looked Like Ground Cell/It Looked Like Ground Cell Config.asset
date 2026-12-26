@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looked Like Ground Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looked Like Ground
+  Description: Up on the plain there is grass, and in the grass there is a hole. It is not a very big one. You would have to be not looking. In four hundred thousand years a good many people have been not looking, and this is where they went. There is a heap. It starts at the bottom, with things that nobody has got a name for, and goes up through giant kangaroos, and some wombats the size of a car, and a bird that could not fly and found that out again, and on the top there is a sheep. The core is the skull of the lion with the pouch. She did not fall. She heard all the noise, and thought about how much dinner there must be down there, and she jumped. It was the best idea she had ever had, for about a week. Mind the edge. It still looks like ground.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc73b3c23ef5763b46039520f8c633e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 92a9e7f4c9ec6b5c64fff1549778aaab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 234950200
+    RestlessExitVolume: 234947000
+    FrenzyEnterVolume: 235013600
+    FrenzyExitVolume: 235004000

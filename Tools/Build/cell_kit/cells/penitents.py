@@ -151,7 +151,7 @@ SHOTS = {
     "sun": by(1.35, 1.2, 760, 0.2, 1.2, 960, 92),
     "over": by(1.9, 4.6, 860, 1.4, 3.9, 520, 88),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Snowflake", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

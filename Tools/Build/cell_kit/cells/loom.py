@@ -189,7 +189,7 @@ SHOTS = {
     "reed": view(2, WOVEN + SHED * 0.45, 150, 230, WOVEN, 0, 0, 86),
     "under": view(0, 0.5, 120, -120, 1.2, 0, 0, 88),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Helix", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Clockwork", "cytoplasm": ("Helix", "even"), "sky": "Smoke"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.8},
     {"species": "Tendril", "element": "Time", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.6},

@@ -16,7 +16,7 @@ SEED = 77
 NAME = "Seahorse"
 DESCRIPTION = "A seahorse holds on to the core with his tail while his young drift out of the pouch. Fly down through the coil, up his ridged back, and under his long bowed snout."
 PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Helix", "clumps"),
-         "sky": "Abyss"}
+         "sky": "Pleats"}
 ORIGIN = {
     "maker": "one living seahorse that took the core for something to hold on to",
     "today": "a colony of members keeps a body's shape (the giants of ECOSYSTEM 26); none holds on to anything",

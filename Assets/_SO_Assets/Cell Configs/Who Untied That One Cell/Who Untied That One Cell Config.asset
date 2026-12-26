@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Untied That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Untied That One
+  Description: All of the winds live here when they are not wanted. They have got a sack each. The old man ties them up with string at the end of the day and hangs them on a hook, and they grumble a bit, and then they go to sleep. There is the one off the sea, which is always damp. There is the one that slams doors. There is a very small one that only goes down people's necks. You are not to touch them. There is a notice. A sailor was in here last week, and he was told not to touch them, and he had a good look at the notice, and he said that he quite understood. And then he went off to have his dinner, and that sack over there is flat. The core is the big one. It does not come out very often. It has got two ropes on it, and eleven patches, and it has heard the little one go, and it has just taken a deep breath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c70be0c357a4c59103f30a04c8f1fb4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 13d9e60b23ed5abd2da063ac4418e4a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 247414200
+    RestlessExitVolume: 247411000
+    FrenzyEnterVolume: 247479600
+    FrenzyExitVolume: 247470000

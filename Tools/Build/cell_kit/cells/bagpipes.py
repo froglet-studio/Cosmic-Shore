@@ -211,7 +211,7 @@ SHOTS = {
     "chanter": {"pos": P(-960, 90, 560).tolist(), "target": P(0, 0, 0).tolist(), "fov": 112},
     "behind": {"pos": P(-330, 380, -980).tolist(), "target": P(0, 60, 0).tolist(), "fov": 112},
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Pappus", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Tussock", "cytoplasm": ("Pappus", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

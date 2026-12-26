@@ -230,7 +230,7 @@ SHOTS = {
     "hang": look(deck(0.50, HANGS[0][1] - 0.5)[0] * 690, deck(*HANGS[0])[0] * 880, 84, deck(*HANGS[0])[0]),
     "through": front(4, 520, 60, 420, 170, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Filings", "cytoplasm": ("Dust", "clumps"), "sky": "Pencil"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

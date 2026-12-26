@@ -142,9 +142,259 @@ def burr():
     return M.join(*out)
 
 
+def confetti():
+    """A pinch of cut paper, every piece curled its own way."""
+    out = []
+    for i, (x, y, z, a) in enumerate(((0, 0, 4.5, 0.3), (6, 3, -6, 1.7), (-5, 5, -1, 2.6), (2, -7, 1, 4.1))):
+        c, s = math.cos(a), math.sin(a)
+        f = lambda u, v: [1.5 * v * c - 0.7 * u * u * s, 1.5 * v * s + 0.7 * u * u * c, 2.6 * u]
+        out.append(M.place(outward(M.sheet(f, (-1, 0, 1), (-1, 1), 0.2)), None, (x, y, z)))
+    return M.join(*out)
+
+
+def dart():
+    """A paper plane."""
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * q * 3.3 * s, 0.75 * q * s, 6.2 - 11 * s], (0.03, 0.55, 1), (0, 1), 0.16))
+    keel = outward(M.sheet(lambda s, q: [0, -1.7 * q * s, 6.0 - 10.5 * s], (0.03, 1), (0, 1), 0.16))
+    return M.join(wing(1), wing(-1), keel)
+
+
+def star():
+    """A five-pointed star, thick in the middle, flying point first."""
+    t = math.pi / 2 + np.arange(10) * math.pi / 5
+    r = np.where(np.arange(10) % 2 == 0, 1.0, 0.42)
+    rim = np.column_stack([3.0 * r * np.cos(t), 0 * t, 5.4 * r * np.sin(t)])
+    out = []
+    for y, flip in ((0.95, True), (-0.95, False)):
+        f = np.stack([rim, np.roll(rim, -1, 0), np.broadcast_to([0, y, 0], rim.shape)], 1)
+        out.append(f[:, ::-1] if flip else f)
+    return outward(np.concatenate(out))
+
+
+def note():
+    """A quaver: the head leads, the stem and flag follow."""
+    head = M.icosphere(0)[0][M.icosphere(0)[1]] * np.array([1.45, 0.75, 1.15]) + np.array([-1.0, 0, 4.2])
+    flag = outward(M.sheet(lambda s, q: [0.3 + 2.7 * math.sin(1.9 * s), 0, -5.6 + 4.6 * s + q * 0.75 * (1 - s) + 0.1 * q], (0, 0.5, 1), (-1, 1), 0.3))
+    return M.join(head, M.strut((0.3, 0, 4.4), (0.3, 0, -6.2), 0.42, up=(0, 1, 0)), flag)
+
+
+def button():
+    """A coat button, rim and cross-thread."""
+    t = np.arange(10) * 2 * math.pi / 10
+    rim = M.tube(np.column_stack([2.5 * np.cos(t), 0 * t, 3.9 * np.sin(t)]), 0.8, 0.8, up=(0, 1, 0), sides=3, closed=True)
+    return M.join(rim, M.strut((-2.4, 0, 0), (2.4, 0, 0), 0.5, up=(0, 1, 0), sides=3), M.strut((0, 0, -3.8), (0, 0, 3.8), 0.4, up=(0, 1, 0), sides=3))
+
+
+def whelk():
+    """A turret shell, tip first: whorl upon whorl, each turned on from the last."""
+    whorl = ((-4.6, 0.5), (-3.4, 2.2), (-1.7, 1.5), (-1.0, 1.95), (0.7, 1.1), (1.3, 1.4), (2.9, 0.65), (6.4, 0.06))
+    return outward(M.skin([M.loop(5, r, r * 0.9, turn=0.42 * i) + np.array([0.12 * (-1) ** i, 0, z]) for i, (z, r) in enumerate(whorl)]))
+
+
+def bee():
+    """A bee, going home."""
+    body = outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-4.2, 0.1), (-2.2, 1.05), (0.4, 1.15), (1.0, 0.6), (2.6, 1.0), (4.2, 0.35))]))
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * (0.5 + 3.4 * s), 0.9 + 0.8 * s, 1.4 - 1.9 * s + q * 0.95 * math.sin(math.pi * (0.15 + 0.7 * s))], (0, 1), (-1, 1), 0.14))
+    return M.join(body, wing(1), wing(-1))
+
+
+def spark():
+    """A four-armed glint, drawn out along its way."""
+    ends = np.array([[2.6, 0, 0], [0, 2.6, 0], [-2.6, 0, 0], [0, -2.6, 0]], float)
+    waist = np.array([[0.42, 0.42, 0], [-0.42, 0.42, 0], [-0.42, -0.42, 0], [0.42, -0.42, 0]], float)
+    ring = np.stack([ends, waist], 1).reshape(-1, 3)
+    return outward(np.concatenate([np.stack([ring, np.roll(ring, -1, 0), np.broadcast_to([0, 0, 7.2], ring.shape)], 1),
+                                   np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
+
+
+def ball(radius, at):
+    v, t = M.icosphere(0)
+    return outward(v[t] * radius + np.asarray(at, float))
+
+
+def bubbles():
+    """Three bubbles going up, the biggest first."""
+    return M.join(ball((2.0, 2.0, 2.0), (0, 0, 3.4)), ball((1.25, 1.25, 1.25), (1.9, 0.6, -1.0)), ball((0.8, 0.8, 0.8), (-1.6, -0.9, -4.6)))
+
+
+def rain():
+    """A handful of rain: five long threads, none level with another."""
+    return M.join(*(M.spike((x, y, z - 4.2), (x, y, z + 4.2), 0.3, 3, shoulder=0.8)
+                    for x, y, z in ((0, 0, 5), (5.5, 2.5, -3), (-4.5, 4.5, -9), (-3, -6, 1), (4, -5, -13))))
+
+
+def jelly():
+    """A jellyfish: the bell leads, four threads follow."""
+    bell = M.skin([M.loop(6, r) + np.array([0, 0, z]) for z, r in ((0.3, 1.7), (0.9, 2.5), (3.0, 2.1), (5.0, 0.5))])
+    return M.join(outward(bell), *(M.spike((1.5 * math.cos(a), 1.5 * math.sin(a), 0.6), (0.9 * math.cos(a + 0.9), 0.9 * math.sin(a + 0.9), -7.5 + k % 2 * 2.2), 0.24, 3)
+                                   for k, a in enumerate(np.arange(4) * math.pi / 2 + 0.4)))
+
+
+def tadpole():
+    """A round head and a tail in mid-stroke."""
+    wave = lambda s, q: [1.5 * math.sin(4.4 * s) * s, q * 1.25 * math.sin(math.pi * (0.2 + 0.75 * s)), 1.6 - 8.6 * s]
+    return M.join(ball((1.75, 1.55, 2.4), (0, 0, 3.6)), outward(M.sheet(wave, (0, 0.33, 0.66, 1), (-1, 1), 0.3)))
+
+
+def rod():
+    """A microbe: a blunt rod, and the whips that drive it."""
+    body = M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-1.4, 0.35), (-0.7, 1.3), (4.6, 1.3), (5.5, 0.4))])
+    whips = []
+    for a in np.arange(2) * math.pi:
+        t = np.linspace(0, 1, 4)
+        whips.append(M.tube(np.column_stack([(0.4 + 1.5 * t) * np.cos(a + 2.2 * t), (0.4 + 1.5 * t) * np.sin(a + 2.2 * t), -0.9 - 5.6 * t]), 0.34, 0.34, up=(0, 0, 1), sides=3,
+                            taper=lambda s: 1.1 - 0.9 * s))
+    return M.join(outward(body), *whips)
+
+
+def gull():
+    """A gull on set wings, the way a child draws one, with a body between."""
+    body = M.spike((0, 0, -3.6), (0, 0, 4.4), 0.75, 4, shoulder=0.6)
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * 6.4 * s, 1.9 * math.sin(2.5 * s) - 0.5 * s, 1.2 + 1.6 * math.sin(math.pi * s) - 3.6 * s * s + q * 1.35 * (1 - 0.8 * s)],
+                                     (0, 0.45, 1), (-1, 1), 0.24))
+    return M.join(body, wing(1), wing(-1))
+
+
+def butterfly():
+    """Two pairs of wings, half shut, on a thread of a body."""
+    def wing(e, z, reach, drop, half, rows):
+        return outward(M.sheet(lambda s, q: [e * (0.15 + reach * s), 2.1 * s, z + drop * s + q * half * math.sin(math.pi * (0.14 + 0.6 * s))], rows, (-1, 1), 0.2))
+    return M.join(M.spike((0, 0, -3.4), (0, 0, 4.0), 0.42, 4), *(wing(e, *w) for e in (1, -1) for w in ((1.4, 4.0, 1.7, 2.3, (0, 0.55, 1)), (-1.4, 2.9, -2.0, 1.8, (0, 1)))))
+
+
+def key():
+    """A door key, going in teeth first."""
+    a = np.arange(7) * 2 * math.pi / 7
+    bow = M.tube(np.column_stack([2.1 * np.cos(a), 0 * a, 2.1 * np.sin(a) - 4.6]), 0.75, 0.75, up=(0, 1, 0), sides=3, closed=True)
+    return M.join(bow, M.strut((0, 0, -2.8), (0, 0, 6.4), 1.05, up=(0, 1, 0), sides=3), M.strut((0, 0, 5.6), (2.5, 0, 5.6), 1.0, 0.6, up=(0, 1, 0), sides=3),
+                  M.strut((0, 0, 3.4), (1.8, 0, 3.4), 1.0, 0.6, up=(0, 1, 0), sides=3))
+
+
+def coin():
+    """A coin in the air, its face proud of its rim."""
+    face = lambda y, r: np.array([[r * math.cos(t), y, 1.35 * r * math.sin(t)] for t in np.arange(8) * math.pi / 4])
+    return outward(M.skin([face(-0.62, 1.6), face(-0.4, 3.1), face(0.4, 3.1), face(0.62, 1.6)]))
+
+
+def spoon():
+    """A spoon, bowl first."""
+    f = lambda s, q: [q * (0.42 + (1.75 * math.sin(math.pi * max(0, (s - 0.5) / 0.52)) if s > 0.5 else 0.25 * (1 - 2 * s))),
+                      0.8 * q * q * (s > 0.5) - 1.0 * math.sin(math.pi * max(0, s - 0.45) / 0.6) + 0.9 * (1 - s) ** 2, -6.8 + 13.6 * s]
+    return outward(M.sheet(f, (0, 0.5, 0.62, 0.78, 0.93, 1.0), (-1, 0, 1), 0.3))
+
+
+def bolt():
+    """A bolt with its nut part way on."""
+    ring = lambda z, r, k: M.loop(k, r) + np.array([0, 0, z])
+    return M.join(outward(M.skin([ring(-5.6, 2.1, 6), ring(-3.7, 2.1, 6)])), M.strut((0, 0, -3.8), (0, 0, 6.6), 1.5, up=(0, 1, 0), sides=4),
+                  outward(M.skin([ring(1.4, 1.9, 6), ring(3.0, 1.9, 6)])))
+
+
+def boat():
+    """A folded paper boat."""
+    keel, bow, stern = np.array([0, -1.3, 0.0]), np.array([0, 1.5, 6.4]), np.array([0, 1.5, -6.4])
+    side = [np.array([e * 1.9, 0.9, 0.0]) for e in (1, -1)]
+    peak = np.array([0, 3.6, 0.0])
+    front, back = np.array([0, 0.4, 2.7]), np.array([0, 0.4, -2.7])
+    hull = np.array([[keel, side[0], bow], [side[1], keel, bow], [side[0], keel, stern], [keel, side[1], stern],
+                     [bow, side[0], side[1]], [stern, side[1], side[0]]])
+    sail = np.array([[peak, side[0] * (0.45, 1, 1), front], [peak, front, side[1] * (0.45, 1, 1)], [peak, back, side[0] * (0.45, 1, 1)], [peak, side[1] * (0.45, 1, 1), back],
+                     [side[0] * (0.45, 1, 1), side[1] * (0.45, 1, 1), front], [side[1] * (0.45, 1, 1), side[0] * (0.45, 1, 1), back]])
+    return M.join(outward(hull), outward(sail))
+
+
+def diatom():
+    """A pennate diatom: a glass frame pointed at both ends, a rib along it and ribs across."""
+    rim = np.array([(2.5 * math.sin(a), 0, 7.0 * math.copysign(abs(math.cos(a)) ** 1.35, math.cos(a))) for a in np.arange(8) * math.pi / 4])
+    return M.join(M.tube(rim, 0.85, 1.3, up=(0, 1, 0), sides=3, closed=True), M.strut((0, 0.1, -6.2), (0, 0.1, 6.2), 0.6, 0.8, up=(0, 1, 0), sides=3),
+                  *(M.strut((-2.0, 0.1, z), (2.0, 0.1, z), 0.55, 0.7, up=(0, 1, 0), sides=3) for z in (-2.2, 2.2)))
+
+
+def needles():
+    """A pair of pine needles, still in the sheath they grew from."""
+    return M.join(M.spike((0, 0, 3.6), (0, 0, 6.6), 0.75, 5), *(M.tube([(e * 0.15, 0, 4.4), (e * 0.9, 0.2, 0.0), (e * 2.2, 0.9 * (e > 0), -8.2)], 0.55, sides=3, taper=lambda t: 1.1 - 0.8 * t)
+                                                                for e in (1, -1)))
+
+
+def krill():
+    """A shrimp with its back bent and its legs under it."""
+    back = np.array([(0, 0.2, 4.6), (0, 1.3, 1.6), (0, 0.9, -1.8), (0, -1.1, -4.2)])
+    out = [M.tube(back, 1.9, 2.1, up=(0, 1, 0), sides=4, taper=lambda t: 0.55 + 1.2 * t * (1 - t) * 1.6 - 0.25 * t)]
+    out += [M.spike((0, 0.4, 4.4), (e * 2.0, 2.4, 7.4), 0.2, 3) for e in (1, -1)]
+    out += [M.spike((e * 0.3, 0.2, z), (e * 0.9, -2.3, z - 0.9), 0.3, 3) for z in (2.8, 0.9, -0.9) for e in (1, -1)]
+    out += [M.spike((0, -0.9, -4.0), (e * 1.5, -2.6, -6.0), 0.55, 3) for e in (1, -1)]
+    return M.join(*out)
+
+
+def salt():
+    """Three cubes of salt grown into one another."""
+    cube = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float)
+    box = M.skin([cube[[0, 4, 6, 2]], cube[[1, 5, 7, 3]]])
+    tilt = lambda a, b: np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]) @ np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
+    return M.join(*(M.place(outward(box), tilt(a, b), at, r) for a, b, at, r in ((0.3, 0.4, (0, 0, 1.6), 2.0), (1.0, 0.2, (0.8, 1.0, -1.8), 1.4), (0.2, 1.1, (-0.6, -0.7, -4.0), 0.95))))
+
+
+def sherd():
+    """A piece of a broken pot, still curved the way the pot was."""
+    f = lambda s, q: [q * (2.5 - 0.9 * s + 0.5 * math.sin(5 * s)), 1.5 - 1.7 * (q * 0.8 + 0.15) ** 2 - 0.9 * (2 * s - 1) ** 2, -5.0 + 9.8 * s + 0.9 * q * (1 - 2 * s)]
+    return outward(M.sheet(f, (0, 0.35, 0.7, 1), (-1, -0.2, 0.5, 1), 0.65))
+
+
+def bone():
+    """A small long bone, two knuckles in front and one behind."""
+    ends = [ball((r, r, r * 1.2), (x, 0, z)) for r, x, z in ((1.15, 0.95, 5.0), (1.15, -0.95, 5.0), (1.05, 0, -5.0))]
+    return M.join(M.tube([(0, 0, -5.4), (0, 0.25, 0), (0, 0, 5.0)], 1.6, sides=4, taper=lambda t: 1.0 if t in (0, 1) else 0.72), *ends)
+
+
+def shaving():
+    """A curl of wood off a plane."""
+    t = np.linspace(0, 1, 10)
+
+    def f(s, q):
+        a, r = 9.0 * s, 0.7 + 1.9 * s
+        return [r * math.cos(a), r * math.sin(a), 5.6 - 9.5 * s + q * 1.25]
+    return outward(M.sheet(f, t, (-1, 1), 0.22))
+
+
+def copepod():
+    """A copepod: a drop of a body with its two long feelers held out, and a forked tail."""
+    out = [M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-2.4, 0.4), (0.6, 1.5), (3.4, 1.35), (5.0, 0.4))])]
+    for e in (1, -1):
+        out += [M.tube([(e * 0.4, 0.2, 4.2), (e * 3.4, 0.9, 3.4), (e * 5.6, 0.5, -0.4)], 0.42, sides=3, taper=lambda s: 1.1 - 0.8 * s),
+                M.spike((e * 0.15, 0, -2.2), (e * 1.3, 0, -6.4), 0.34, 3)]
+    return M.join(*out)
+
+
+def acorn():
+    """An acorn, point first, its cup behind."""
+    ring = lambda z, r: M.loop(6, r) + np.array([0, 0, z])
+    nut = np.concatenate([M.skin([ring(-1.6, 1.75), ring(1.8, 1.8)]), M.spike((0, 0, 1.8), (0, 0, 5.4), 1.8, 6)])
+    cup = M.skin([ring(-4.0, 0.9), ring(-2.8, 2.4), ring(-1.0, 2.45), ring(-0.9, 1.6)])
+    return M.join(nut, cup, M.spike((0, 0, -3.6), (0.7, 0, -6.4), 0.42, 3))
+
+
+def sprig():
+    """The end of a fern: a stem and its leaflets, shorter toward the tip."""
+    out = [M.spike((0, 0, -6.6), (0, 0.5, 6.4), 0.32, 3)]
+    for i, z in enumerate((-4.4, -2.2, 0.0, 2.0, 3.8)):
+        long_ = 3.7 - 0.62 * i
+        for e in (1, -1):
+            a, b = np.array([0, 0.08 * z, z]), np.array([e * long_, -0.5, z + 1.5 - 0.1 * i])
+            m, w = a * 0.6 + b * 0.4, np.array([0, 0, 0.80 - 0.07 * i])
+            ring = np.array([m - w, m + (0, 0.45, 0), m + w])
+            nxt = np.roll(ring, -1, 0)
+            out.append(outward(np.concatenate([np.stack([ring, nxt, np.broadcast_to(b, ring.shape)], 1), np.stack([nxt, ring, np.broadcast_to(a, ring.shape)], 1)]) - m) + m)
+    return M.join(*out)
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
-          "Drop": drop, "Ash": ash, "Burr": burr}
+          "Drop": drop, "Ash": ash, "Burr": burr,
+          "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark,
+          "Bubbles": bubbles, "Rain": rain, "Jelly": jelly, "Tadpole": tadpole, "Rod": rod, "Gull": gull, "Butterfly": butterfly,
+          "Key": key, "Coin": coin, "Spoon": spoon, "Bolt": bolt, "Boat": boat,
+          "Diatom": diatom, "Needles": needles, "Krill": krill, "Salt": salt, "Sherd": sherd, "Bone": bone, "Shaving": shaving,
+          "Copepod": copepod, "Acorn": acorn, "Sprig": sprig}
 
 
 def mesh(name):
@@ -153,9 +403,25 @@ def mesh(name):
 
 # ── how they are strewn: the twin of CytoplasmLayout.Density in the game ──────────────────────
 
-LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3}
+# Two motes in one field: (the first, the second, one in how many is the second). SnowChanger draws the second in the first
+# one's material, so both take a cell's tint. The second is the rarer and the one looked for: keep it the more knowable shape.
+PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinewood": ("Snowflake", "Needles", 3),
+         "Seafront": ("Rain", "Gull", 7), "Puddle": ("Drop", "Boat", 6), "Pond": ("Bubbles", "Tadpole", 3), "Cinders": ("Ash", "Spark", 4),
+         "Wreck": ("Sherd", "Coin", 4), "Workbench": ("Shaving", "Bolt", 4), "Kitchen": ("Salt", "Spoon", 4),
+         "Meadow": ("Pappus", "Butterfly", 6), "Plankton": ("Diatom", "Copepod", 3), "Swarm": ("Krill", "Jelly", 6),
+         "Birdsong": ("Feather", "Note", 3), "Midnight": ("Grain", "Star", 6), "Dig": ("Grain", "Bone", 6), "Understorey": ("Spore", "Sprig", 3),
+         "Culture": ("Helix", "Rod", 2), "Reef": ("Bubbles", "Minnow", 2), "Pockets": ("Button", "Key", 3), "Parade": ("Confetti", "Dart", 4),
+         "Tideline": ("Ring", "Whelk", 3), "Hedgerow": ("Burr", "Samara", 3), "Cavern": ("Splinter", "Drop", 3)}
+
+LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
+FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
+KEEP_FIGURE = 0.025
 TRIES = 20
+TRIES_FIGURE = 48
+SIZE_FIGURE = 1.8                                    # and need larger motes, or the figure is lost at a cell's distances
+HOOPS = ((0.4319, 0.8639, 0.2592, 0.56), (-0.8536, 0.2988, 0.4268, 0.72), (0.2261, -0.3618, 0.9044, 0.88))
+AXIS, ACROSS_A, ACROSS_B = (0.379, 0.7581, 0.5307), (0.8945, -0.4472, 0.0), (0.2373, 0.4747, -0.8476)
 
 
 def density(layout, p):
@@ -172,16 +438,36 @@ def density(layout, p):
     elif layout == "clumps":
         c = np.sin(7.1 * x + 1.3 * np.sin(3 * y)) * np.sin(6.3 * y + 1.3 * np.sin(3 * z)) * np.sin(6.9 * z + 1.3 * np.sin(3 * x))
         d = np.clip((c - 0.35) / 0.35, 0, 1) ** 2
+    elif layout == "rings":                          # three great hoops, each leaning its own way
+        d = np.zeros(len(p))
+        for hx, hy, hz, r in HOOPS:
+            h = hx * x + hy * y + hz * z
+            off = np.sqrt(np.maximum((p * p).sum(1) - h * h, 0)) - r
+            d = np.maximum(d, np.exp(-(h * h * 420 + off * off * 260)))
+    elif layout == "rays":                           # beams from the core out to the wall
+        u, v, w = (p / (np.linalg.norm(p, axis=1, keepdims=True) + 1e-6)).T
+        c = np.sin(6.1 * u + 1.1 * np.sin(4 * v)) * np.sin(5.7 * v + 1.3 * np.sin(3.7 * w)) * np.sin(6.5 * w + 1.2 * np.sin(4.3 * u))
+        d = np.clip((np.abs(c) - 0.3) / 0.35, 0, 1) ** 2
+    elif layout in ("braid", "whorl"):
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r = np.hypot(a, b)
+        if layout == "braid":                        # one great ring plaited from three strands
+            tube = np.hypot(r - 0.62, h) - 0.24
+            strand = np.cos(3 * np.arctan2(h, r - 0.62) - 7 * np.arctan2(b, a))
+            d = np.clip((strand - 0.1) / 0.6, 0, 1) * np.exp(-tube ** 2 * 160)
+        else:                                        # two arms winding out, like a galaxy's
+            d = np.clip((np.cos(2 * np.arctan2(b, a) - 10 * r) - 0.2) / 0.6, 0, 1) ** 2 * np.exp(-h * h * 9)
     else:
         return np.ones(len(p))
-    return KEEP + (1 - KEEP) * d
+    keep = KEEP_FIGURE if layout in FIGURES else KEEP
+    return keep + (1 - keep) * d
 
 
 def field(layout, count, seed=1, radius=1200.0):
     rng = np.random.default_rng(seed)
     out = np.zeros((count, 3))
     open_ = np.arange(count)
-    for _ in range(TRIES):
+    for _ in range(TRIES_FIGURE if layout in FIGURES else TRIES):
         v = rng.normal(size=(len(open_), 3))
         q = v / np.linalg.norm(v, axis=1, keepdims=True) * rng.random((len(open_), 1)) ** (1 / 3)
         out[open_] = q
@@ -204,6 +490,8 @@ def laid(name, layout="even", crystal=(0, 0, 0), spacing=120, radius=1200.0):
     x /= np.linalg.norm(x, axis=1, keepdims=True)
     F = np.stack([x, np.cross(z, x), z], 2)
     xy = d * 10 / 3 + 0.25
-    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy - 0.0])
-    s = mesh(name)
-    return (np.einsum("nij,tcj,nj->ntci", F, s, size) + p[:, None, None]).reshape(-1, 3, 3)
+    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy]) * (SIZE_FIGURE if layout in FIGURES else 1)
+    first, second, every = PAIRS.get(name, (name, None, 0))
+    other = np.arange(count) % every == every - 1 if second else np.zeros(count, bool)       # CytoplasmKinds.IsCompanion
+    stand = lambda mote, at: (np.einsum("nij,tcj,nj->ntci", F[at], mesh(mote), size[at]) + p[at][:, None, None]).reshape(-1, 3, 3)
+    return np.concatenate([stand(first, ~other)] + ([stand(second, other)] if second else []))

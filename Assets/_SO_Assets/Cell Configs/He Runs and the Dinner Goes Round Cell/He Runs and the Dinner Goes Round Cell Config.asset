@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Runs and the Dinner Goes Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Runs and the Dinner Goes Round
+  Description: There is a goose, and there is half a pig, and there are nineteen chickens on a stick. They all have to be turned. If you stop turning them then one side is black and the other side is not dinner. It takes four hours. They used to have a boy, and the boy used to stop. So now they have got Biscuit. He is long, and low, and bandy, and he lives in a wheel up on the wall, with a rope from the wheel to the stick, and he runs, and the dinner goes round, and he has never got any nearer to it at all. He gets Sundays off. He goes to church, and people put their feet on him. The core is the pot. It has been on since the old lord. Nobody has ever seen the bottom. It says that Biscuit gets the bone, and that he always has, and that nobody up there knows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09f555fbf7ffdd3d2994435a1dbd12e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2cd8bf2f8b5fe7f713df466d56f5bb63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 272227200
+    RestlessExitVolume: 272224000
+    FrenzyEnterVolume: 272292600
+    FrenzyExitVolume: 272283000

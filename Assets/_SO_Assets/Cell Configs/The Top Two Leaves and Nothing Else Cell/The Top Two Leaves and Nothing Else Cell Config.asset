@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Top Two Leaves and Nothing Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Top Two Leaves and Nothing Else
+  Description: Every hedge goes round the hill at one height, and the one above it does the same, and it has been like that for so long that the hills have come to look like something wound out of thick green rope. There is just room between two hedges for one person going sideways. You take the top two leaves and nothing else, and you drop them over your shoulder into the basket without looking, and you go on to the next one, and there are eleven million. The house at the top smells wonderful. It is nearly four in the afternoon, and everybody has stopped for a cup of coffee. Fly low along a row with a hedge on each side, right round a hill, and hop over into the next.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eadd704b0a857f871da77fbdce2e81fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be5a59df2f22ac1c2ad9bc1d7262a32a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 41741200
+    RestlessExitVolume: 41738000
+    FrenzyEnterVolume: 41788600
+    FrenzyExitVolume: 41779000

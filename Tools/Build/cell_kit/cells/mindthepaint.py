@@ -265,7 +265,7 @@ SHOTS = {
     "bow": back(-0.62, 700, -190, 0.0, 560, 0, 94),
     "old": back(5.2, 800, -300, 6.4, 480, 0, 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.24},
     {"species": "Bladderwrack", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.24},

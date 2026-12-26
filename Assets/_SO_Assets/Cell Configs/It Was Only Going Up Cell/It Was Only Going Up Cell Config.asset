@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Going Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Going Up
+  Description: It comes up over there every night, and it goes over the top of the wood, and it goes down over there. And nobody has ever given it a thought. And tonight it did not go quite high enough. And there was a sort of a creak. And it is not hurt. It is only stuck. It has got a branch under one arm, and it has got a branch down the back, and it has gone a bit quiet. And there are some stars in there as well, look, that were following it. And the tide is standing about on the beach with nothing to do. And everybody has come out in their nightclothes, and somebody has said, do not pull. And there is a man with a ladder, and he has got a broom. And he is going to give it one good push, on three. And the owl says, on three, or after three. Fly in through the gap in the branches, round the light, along the biggest bough, and out by the ladder. Mind the stars. They are only resting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0006267d1c550ee48fb7d8b3b7cdb23b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fc7cdec5b700b9030e8a0f3911ffaaf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 16306200
+    RestlessExitVolume: 16303000
+    FrenzyEnterVolume: 16353600
+    FrenzyExitVolume: 16344000

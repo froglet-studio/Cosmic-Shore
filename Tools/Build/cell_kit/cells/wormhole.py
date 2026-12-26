@@ -281,7 +281,7 @@ SHOTS = {
     "clock": look(way(0, HALF)[0] + way(0, HALF)[1] * 300 + way(0, HALF)[3] * 60, way(0, HALF)[0] + way(0, HALF)[3] * 230, 84),
     "road": look(H @ (W.unit([-0.7, -0.62, 0.3]) * 640), H @ (W.unit([-1, 0.05, 0.05]) * 470), 86),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Swirl", "cytoplasm": ("Splinter", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Did Not Shut the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Did Not Shut the Door
+  Description: There were diamonds here, just lying about, and people picked them up at night on their hands and knees, by the moon. So they built a town. It had a ballroom, and an ice factory, and a swimming bath, and a lemonade cart that called at every door. Then there were better diamonds further down the coast, and they all went in one week, and they left the doors open. The sand had been waiting outside for forty years. It came in quite politely. It has done the hall and the dining room, and it is half way up the stairs. It is up to the third drawer. It takes its time, and it leaves everything very smooth, and it has never broken a cup. The core is the ball on the bottom of the banisters. It has been polished by every hand in the house. It has worked out that the sand will be up to its chin in about nine years, and it has asked if somebody could pop down and shut the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b395234928c31d511a94c894a6bca1c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1f19faa766f1407edc81f9ed0f27791, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 310430200
+    RestlessExitVolume: 310427000
+    FrenzyEnterVolume: 310483600
+    FrenzyExitVolume: 310474000

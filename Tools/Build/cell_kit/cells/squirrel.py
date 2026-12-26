@@ -16,7 +16,7 @@ KEY = "squirrel"
 SEED = 173
 NAME = "The Acorn"
 DESCRIPTION = "A squirrel sits on an oak bough with the core for its acorn. Climb the long curl of its tail, drop between its ears and slide down the cup into its hands."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Spillikins", "cytoplasm": ("Oakfall", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living oak that wanted its seed carried, and the living squirrel that will forget where it put it",
     "today": "plants spread only to the ground next to them",

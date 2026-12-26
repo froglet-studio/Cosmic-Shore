@@ -126,7 +126,7 @@ SHOTS = {
     "eye": eye(ring(0.0, R, 380), ring(0.0, R, -300), 100, EX),
     "core": eye(ring(3.3, 470, 120), ring(2.3, R, -60), 104),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Storm", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

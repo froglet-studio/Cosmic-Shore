@@ -109,7 +109,7 @@ SHOTS = {
     "slats": {"pos": (D0 * 690 + np.cross(D0, G0) * 190 + G0 * 120).tolist(), "target": (D0 * 780).tolist(), "fov": 94},
     "foot": {"pos": (D0 * 520 - G0 * 170).tolist(), "target": (D0 * 720).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Feather", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Feather", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "BirdOfParadise", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
     {"species": "Monstera", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Breathed In and Had My Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Breathed In and Had My Hat
+  Description: Two brothers were out after a deer, and they heard a whistling noise, and it was coming out of the grass. There was a hole there about as big as a bucket. One of them bent down to look, and it blew his hat off. That was a very good trick. So the next day they came back with all of their friends, and he said, watch this, and he bent down, and it breathed in. It has got the hat now. It is because of the weather. When the sky is heavy then the cave breathes in, and when the sky is light then it breathes out, and there is a hundred and fifty miles of it in there and only the one nose. The core is the breath. It has been collecting. It has got a bishop's and a cook's and nine off a wedding, and it is about to let go of the lot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef67c21aad98f5237cc20d67f70b16fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74c0d0e1c4d6859fedfa5daacbfe40ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 222085200
+    RestlessExitVolume: 222082000
+    FrenzyEnterVolume: 222144600
+    FrenzyExitVolume: 222135000

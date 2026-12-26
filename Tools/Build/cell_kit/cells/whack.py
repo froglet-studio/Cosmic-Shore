@@ -209,7 +209,7 @@ SHOTS = {
     "under": under((EMPTY + [0])[0]),
     "faces": face(TALL[3], 420, 240, -200),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "PaperChains", "cytoplasm": ("Leaf", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

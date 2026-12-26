@@ -223,7 +223,7 @@ SHOTS = {
     "parcel": front(PARCELS[9], 4.2, 690, 380, 540, 0),
     "kettle": front(KETTLES[0], 1.3, 800, 400, 830, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Ash", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Masonry", "nucleus": "Windings", "cytoplasm": ("Ash", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

@@ -166,7 +166,7 @@ SHOTS = {
     "through": eye(X * 760 + Z * 60 + UP * 120, X * 120 - Z * 900 + UP * 60, UP, 110),
     "back": eye(-X * 560 - Z * 560 + UP * 60, X * 500 - Z * 700 - UP * 80, UP, 110),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Fangs", "cytoplasm": ("Helix", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Fangs", "cytoplasm": ("Helix", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

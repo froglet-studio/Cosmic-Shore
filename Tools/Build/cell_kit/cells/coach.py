@@ -219,7 +219,7 @@ SHOTS = {
     "wheel": {"pos": P(-760, -640, 520).tolist(), "target": P(60, -160, 0).tolist(), "fov": 108},
     "stalk": {"pos": P(-420, 960, 420).tolist(), "target": P(0, 60, 0).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Rails", "cytoplasm": ("Bolt", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "LanternCap", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

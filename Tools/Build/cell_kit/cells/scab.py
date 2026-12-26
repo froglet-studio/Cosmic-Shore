@@ -212,7 +212,7 @@ SHOTS = {
     "edge": eye(on(720, 260, 330), on(420, -260, 60), 94, N),
     "net": eye(W.unit(N + X * 0.9 + Y * 0.3) * 800, W.unit(N * 0.8 - X * 0.4) * 480, 96),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Crazing", "cytoplasm": ("Rod", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},

@@ -273,7 +273,7 @@ SHOTS = {
     "umpire": seat(3, 0.72, 0.02, 190, 0.26, 0.085, 140, 80),
     "stand": seat(9, 0.0, 0.72, 330, 0.3, 1.45, 60, 86),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Bunting", "cytoplasm": ("Dust", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

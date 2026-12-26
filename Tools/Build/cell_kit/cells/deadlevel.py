@@ -146,7 +146,7 @@ SHOTS = {
     "under": eye([-560, -420, 860], [0, -160, 0], 106),
     "above": eye([-320, 900, 620], [0, -40, 0], 108),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Bamboo", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

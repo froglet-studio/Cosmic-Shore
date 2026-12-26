@@ -141,7 +141,7 @@ SHOTS = {
     "tiger": {"pos": (D1 * 720 + np.cross(D1, W.unit(wind(D1))) * 380).tolist(), "target": (D1 * 730).tolist(), "fov": 84},
     "silk": {"pos": (D0 * 880 - G0 * 480).tolist(), "target": (D0 * 850 + G0 * 200).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Fronds", "cytoplasm": ("Pappus", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 9, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

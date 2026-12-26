@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Stripe Was the Shed Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Stripe Was the Shed
+  Description: A wasp goes to a fence, and she scrapes a bit off, and chews it, and flies home with it under her chin, and lays it down in one thin stripe. Then she goes and gets another one. This is all paper. They were doing it a very long time before anybody else. You can see where they have been. The pale ones are the fence. The green one is Mr Okafor's gate. That red stripe was the shed. There is a bit on the third floor, by the stairs, that used to be a deckchair, and if you look closely it says PROP, and next to it, ERTY O. Nobody is in charge, but every room has got six sides, and they all fit. The core is where it began. The queen made that herself in April, all on her own, in the cold, with twelve small rooms and a roof. They have built five thousand on to it since. She still says that it was cosier.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ce8b82956c6213e32b6594a7f46711a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 309e944e23b6acd939abfdea2fb45f6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15400
+    RestlessExit: 15200
+    FrenzyEnter: 28000
+    FrenzyExit: 27400
+    RestlessEnterVolume: 295786200
+    RestlessExitVolume: 295783000
+    FrenzyEnterVolume: 295839600
+    FrenzyExitVolume: 295830000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Only Fallen Off Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Only Fallen Off Twice
+  Description: It is a barrel. It is made of planks, and it is thirty feet across, and you stand round the top and look down into it. Then Maureen comes in at the bottom on a motorcycle and rides up the side. She is sixty-eight. She goes round until she is lying flat on the air with her arms folded, and she takes a banknote off the rail, and she says thank you. The whole barrel moves when she goes past. You can feel it in your teeth. It is held together with a wire rope and a man called Den. Nobody is allowed to be insured. The core is the lion. There used to be a lion, he went in the sidecar, everybody had one. He has been retired since before the war. He still comes in and sits in the middle and goes round with his eyes, and at the end he is the one who is sick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d26fcd4b0c2fce99fe39881644542028, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f91449a375300d104f353f2afdfdd392, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 203911200
+    RestlessExitVolume: 203908000
+    FrenzyEnterVolume: 203963600
+    FrenzyExitVolume: 203954000

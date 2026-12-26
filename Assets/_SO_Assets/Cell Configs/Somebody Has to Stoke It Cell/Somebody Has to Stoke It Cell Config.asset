@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has to Stoke It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has to Stoke It
+  Description: Upstairs it is marble. They come in at the front, and they give their sandals to a man, and they sit, and they say that it is lovely and warm, and is it not clever. Nobody asks. Well, this is why. The floor is not on the ground. It is standing on four hundred little piles of tiles, and there is a gap, and it is about as high as a boy. There is a fire at one end, and all of the hot goes along under here between the piles, and up inside the walls, and out at the roof. And somebody has to crawl along with a brush and get the soot out. He is nine. He is called Marcus. He knows every pile. He has got a cat. The core is the warm. It comes through every day, on its hands and knees, and it says good morning to him, and it goes up through the floor and gets no thanks at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6432eb9fd1e4f3c83a2bf3c750be8a6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 364126c1dcd3bfd71401f142c36b4e9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 26500
+    FrenzyExit: 25900
+    RestlessEnterVolume: 352820200
+    RestlessExitVolume: 352817000
+    FrenzyEnterVolume: 352873600
+    FrenzyExitVolume: 352864000

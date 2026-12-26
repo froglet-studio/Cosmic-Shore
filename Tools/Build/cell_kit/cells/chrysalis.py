@@ -17,8 +17,8 @@ KEY = "chrysalis"
 SEED = 63
 NAME = "Chrysalis"
 DESCRIPTION = "Something is hatching with the core still inside it. Dive in at the split, slide round between the case and the core, and come out through the folds of two wet new wings."
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"),
-         "sky": "Hearth"}
+PARTS = {"nucleus": "Windings", "membrane": "Butterflies", "cytoplasm": ("Pappus", "streams"),
+         "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living moth, at the hour it leaves its case: the core was the heart it changed round",
     "today": "a shapeshifter passes from one body to another (ECOSYSTEM 71), never through a still stage",

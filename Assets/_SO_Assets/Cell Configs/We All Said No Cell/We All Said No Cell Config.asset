@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We All Said No Cell Config
+  m_EditorClassIdentifier:
+  CellName: We All Said No
+  Description: First there was a beetle. It bit a slit in the side, and laid an egg, and went off, and it has never been thanked. The slit is as wide as a pencil. You have to be quite flat. They are bats, and they are as big as a bumblebee, and they have got a flat head, on purpose, and little sticky pads on their thumbs like a suction hook in a bathroom. There are forty-one of them in here. It is smooth all the way up. They hold on to the wall, and then they hold on to each other, and then somebody else comes in and says is there room, and they all say no, and then there is. It smells of hot green tea and of bat. The core is the one in the middle. It has got no wall of its own and it has never once been cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f53b5b36d556e687e3c59d5f0344940, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a95351598cd099a3a7e99909433863c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 176328200
+    RestlessExitVolume: 176325000
+    FrenzyEnterVolume: 176388600
+    FrenzyExitVolume: 176379000

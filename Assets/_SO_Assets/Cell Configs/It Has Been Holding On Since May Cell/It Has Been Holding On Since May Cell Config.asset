@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Holding On Since May Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Holding On Since May
+  Description: He is supposed to be thinking. He told everybody that he was going out here to have a think. And it is a warm afternoon, and he has had his lunch, and he has put his hat over his eyes so that he can think better. And you can hear him thinking, it is a sort of a snore. And up there, there is an apple. And it has been holding on since May. And it has just gone, tick. And it is on its way. And there is a worm in it, and he has come to the window, and he is looking down, and he has seen the hat. And all the other apples have seen it, and they are not saying a word. And in about a second there is going to be a bonk, and he is going to say ow, and then he is going to say, hang on. And everything will be different, there will be sums. But it has not got there yet. It is still only a nice afternoon. Fly in under the branches, round the light, down beside the apple, and out past his feet. He has got odd socks on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31a27dbbe804fdc58df7bdf51491fb22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0c980d6d1acd4164817a8676e4eec73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 19537200
+    RestlessExitVolume: 19534000
+    FrenzyEnterVolume: 19583600
+    FrenzyExitVolume: 19574000

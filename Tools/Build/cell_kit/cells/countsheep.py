@@ -229,7 +229,7 @@ SHOTS = {
     "face": look(W.unit(X * 0.80 + Y * 0.60) * 960, W.unit(X * 0.78 + Y * 0.60) * 456, 80, X),
     "line": look(beside(0.40, 10, 230, -260), beside(0.40, 0, 40, 190), 92, track(0.40)[1]),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Lampions", "cytoplasm": ("Pappus", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Blowball", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

@@ -138,7 +138,7 @@ SHOTS = {
     "round": eye(at(2.6, 820, 560), at(1.7, 680, 0), 104),
     "back": eye(-AX * 1060 - S * 420, UP * 0, 110),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Drop", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Bolt", "layers"), "sky": "River"}
 FLORA = [
     {"species": "SpiralAloe", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Honesty", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

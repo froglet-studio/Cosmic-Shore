@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Moved the Gnomes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Moved the Gnomes
+  Description: It is a serious lake. It is the deepest one there is, and it is black, and it is cold all year. You need to do a course. You go down the wall with a rope, and at the bottom, when you cannot see the top any more and you are thinking about your mum, there is a small white fence. There is a gate. Inside it there are gnomes. One is fishing. One has got a wheelbarrow, and one is sitting on a toadstool having a rest. Nobody will say who began it. The police sent some divers down and they took them all away, for safety. By the next Sunday there were more. Some of them had brought a pond. The core has got a red hat on, and it is not saying anything. Go round quietly. Somebody has cut the grass, and there is not any grass. The one with the lantern was over on the left last time, you are nearly sure of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be19f2c2520d7bb933b130184dc6ab6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8fd2054771b68970b9dce34c20b79cbb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 159841200
+    RestlessExitVolume: 159838000
+    FrenzyEnterVolume: 159897600
+    FrenzyExitVolume: 159888000

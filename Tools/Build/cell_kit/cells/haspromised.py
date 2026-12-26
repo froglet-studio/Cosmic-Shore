@@ -178,7 +178,7 @@ SHOTS = {
     "throat": eye(X * 640 + Z * 200 + UP * 60, -Z * 960 - UP * 60, UP, 106),
     "back": eye(-Z * 860 + X * 60 + UP * 60, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Rootball", "membrane": "Ripples", "cytoplasm": ("Gull", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

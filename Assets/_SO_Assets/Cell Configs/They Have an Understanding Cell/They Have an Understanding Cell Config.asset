@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have an Understanding Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have an Understanding
+  Description: There is a plant in the desert and there is a moth. And the plant cannot have any children without the moth, and the moth cannot have any children without the plant. That is it. Nobody else will do. If there is no moth there is no plant, and if there is no plant there is no moth, and it has been like that for forty million years. And nobody signed anything. And the moth comes at night, and it makes a ball of pollen, and it tucks it under its chin, and flies to another flower, and it pushes it down the hole. On purpose. It is not an accident, like a bee. It knows exactly what it is doing. And then it lays one egg. Not two. It could lay ten, and nobody would see. But it does not, because that would be the end of the arrangement. I know people who have been married forty years who could learn from that moth. Fly up into the bell, round the light, and out between two petals. Leave everything as you found it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8798ed6df6f3b5113e0736f29f3b5f54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbee23b0213a86cd1f7b341859191594, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3806ed94078f7ef1d87cd10cdc9432ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 25036200
+    RestlessExitVolume: 25033000
+    FrenzyEnterVolume: 25084600
+    FrenzyExitVolume: 25075000

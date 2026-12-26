@@ -264,7 +264,7 @@ SHOTS = {
     "stop": by(ANG[3] - 0.32, 880, 160, ANG[3], 965, 30, 80),
     "quay": by(ANG[4] - 0.72, 560, 60, ANG[4], 560, 0, 78),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Orbits", "cytoplasm": ("Dust", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Willow", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

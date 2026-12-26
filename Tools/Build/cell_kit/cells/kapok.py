@@ -134,7 +134,7 @@ SHOTS = {
     "crest": {"pos": (D0 * 790 + O0 * 300 + Q0 * 160).tolist(), "target": (D0 * 560).tolist(), "fov": 88},
     "crown": {"pos": (D0 * 720 + O0 * 210).tolist(), "target": (D0 * 1010 - O0 * 90).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Pappus", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Heliconia", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},
     {"species": "TreeFern", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.6},

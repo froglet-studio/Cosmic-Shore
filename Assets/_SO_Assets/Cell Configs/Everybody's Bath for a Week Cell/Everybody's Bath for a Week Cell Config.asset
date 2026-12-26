@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody's Bath for a Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody's Bath for a Week
+  Description: There are people playing football on the roof. They have no idea. Under the grass there is a room as big as the park, and it is all pillars and arches, thousands of bricks, every one of them laid by hand and very neatly, and then they filled it up with water so that nobody would ever see it. It is where the bath comes from. It is where the tea comes from. Once in ten years they let it all out, and three men go in with brooms and big boots, and one lamp each. It takes them a week. They try not to talk. If you say good morning in there it goes round behind the pillars and comes back at about ten past nine. Sid dropped a spoon in 1987. They all stop and listen, and they are nearly sure that they can still hear it. The core is the plug. It is a very ordinary plug. It is on a chain. Before they go home they all stand and look at it, and then at the other two, and nobody wants to be the one who forgot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1920dc42ceaade0d6f10557b1c682fd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5df4c79c8f72aeacdcdb1459f8a38013, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 252576200
+    RestlessExitVolume: 252573000
+    FrenzyEnterVolume: 252672600
+    FrenzyExitVolume: 252663000

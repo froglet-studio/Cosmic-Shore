@@ -101,7 +101,7 @@ SHOTS = {
     "up": eye(_a * 540 - _s * 90, _a * 1000 + _s * 90, 96),
     "arch": eye(_a * 590 - W.unit(_b - _a * (_a @ _b)) * 120, _b * 640, 94),
 }
-PARTS = {"nucleus": "Chromatin", "cytoplasm": ("Pappus", "streams"), "sky": "Hearth"}
+PARTS = {"membrane": "Masonry", "nucleus": "Chromatin", "cytoplasm": ("Pappus", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.6},
     {"species": "StarMoss", "element": "Mass", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 0.8},

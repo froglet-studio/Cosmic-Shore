@@ -175,7 +175,7 @@ SHOTS = {
     "field": eye(at(-1000, 330, -300), at(200, 60, 0), 112),
     "above": eye(at(160, 1060, 200), at(100, 0, 0), 112),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Lightning", "cytoplasm": ("Dust", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

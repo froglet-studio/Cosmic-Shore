@@ -203,7 +203,7 @@ SHOTS = {
     "round": eye(X * 620 + Z * 60 + UP * 100, X * 260 - Z * 900 - UP * 60, UP, 112),
     "back": eye(-X * 560 - Z * 420 + UP * 60, X * 500 - Z * 860 - UP * 160, UP, 112),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Roots", "cytoplasm": ("Samara", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Brambles", "cytoplasm": ("Samara", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Heliconia", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "BirdOfParadise", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

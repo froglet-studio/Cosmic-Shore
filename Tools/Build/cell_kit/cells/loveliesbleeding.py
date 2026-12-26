@@ -167,7 +167,7 @@ SHOTS = {
     "above": {"pos": P(-200, 740, 790).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-360, -430, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Rootball", "membrane": "Trellis", "cytoplasm": ("Petal", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Foxglove", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},

@@ -208,7 +208,7 @@ SHOTS = {
     "hilt": {"pos": P(230, 1000, 500).tolist(), "target": P(0, 60, 200).tolist(), "fov": 108},
     "queue": {"pos": P(-900, -380, 460).tolist(), "target": P(0, -60, 0).tolist(), "fov": 106},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Druse", "membrane": "Flames", "cytoplasm": ("Spore", "layers"), "sky": "Smoke"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

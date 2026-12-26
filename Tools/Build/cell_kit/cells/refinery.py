@@ -282,7 +282,7 @@ SHOTS = {
     "flare": by(3, 60, -420, 520, 480, 78, 40, -205),
     "over": by(4, -250, 220, 520, 160, 84),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Girders", "cytoplasm": ("Ash", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

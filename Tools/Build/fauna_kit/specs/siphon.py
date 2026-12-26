@@ -31,6 +31,7 @@ for k, a in enumerate(K.angles(N)):
     sail = K.grown(f"Sail{k}", f"Top{k}", pleats, girth=(1.1, 0.8), design="rib", section=2, step=1.4)
     limbs += [top, under, sail]
     membranes += [K.web(top, under, 4), K.web(sail, top, 2)]
+    limbs += [K.hoop(f"Bulge{k}_{j}", host, a, z, 0.36, (0.9, 0.8), 2.4) for j, (host, z) in enumerate(((top, 3.4), (top, 0.8), (under, -4.6)))]          # the float is a bag of gas
     for j, (share, long, swing) in enumerate(((0.05, 52.0, 1.0), (0.17, 26.0, 2.0), (0.30, 42.0, 3.0), (0.44, 18.0, 3.0), (0.56, 31.0, 4.0))):    # fishing lines, long and short by turns
         r0, z0 = K.rz(K.along(under, share)[0])
         pts, steps = [P(r0, z0)], max(6, round(long / 3.6))

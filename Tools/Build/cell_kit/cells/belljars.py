@@ -176,7 +176,7 @@ SHOTS = {
     "broken": {"pos": (F[4] * 850 + SIDE(4, 1.0) * 640).tolist(), "target": (F[4] * 760).tolist(), "fov": 88},
     "inside": {"pos": (F[8] * 760 + SIDE(8, 2.0) * 60).tolist(), "target": (F[8] * 560).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Armillary", "membrane": "Tracery", "cytoplasm": ("Dust", "clumps"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Mass", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.7},

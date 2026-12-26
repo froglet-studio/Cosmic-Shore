@@ -68,6 +68,10 @@ namespace CosmicShore.Core
             int code = e is RequestFailedException failed ? failed.ErrorCode : 0;
             CSDebug.LogWarning($"[PasswordSignIn] {action} refused ({code}: {e.Message})");
             if (code == CommonErrorCodes.TransportError) return words.OfflineLine;
+            // The service, or another sign-in still running: nothing is wrong with what the player typed.
+            if (code == CommonErrorCodes.Timeout || code == CommonErrorCodes.ServiceUnavailable ||
+                code == CommonErrorCodes.TooManyRequests || code == AuthenticationErrorCodes.ClientInvalidUserState)
+                return words.ServiceBusyLine;
             if (code == AuthenticationErrorCodes.InvalidParameters)
                 return action == Action.SignIn ? words.SignInFailedLine : words.BadPasswordLine;
             return action == Action.SignIn ? words.SignInFailedLine : words.CreateFailedLine;

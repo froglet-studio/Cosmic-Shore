@@ -202,7 +202,7 @@ SHOTS = {
     "chase": by(math.tau * 1.15 + 0.7, 0, 170, 160, 110, 98, 0.5),
     "start": by(0.05, 90, 260, 520, 120, 90, 0.0),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Labyrinths", "cytoplasm": ("Grain", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

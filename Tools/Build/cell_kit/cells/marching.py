@@ -237,7 +237,7 @@ SHOTS = {
     "along": see(9.5, -0.75, 20, 390, 120, 94),
     "crowd": look(at(4.4, 0, 300)[0] + Y * 560, at(4.9, 0, 260)[0], 94, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Drizzle", "cytoplasm": ("Note", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

@@ -136,7 +136,7 @@ SHOTS = {
     "feet": eye(-_d * 60 + _x * 445, _d * 620 + _x * 330, 100, _y),
     "room": eye(_d * 566 + _x * 30, _d * 720 - _x * 60, 104, _y),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Filings", "cytoplasm": ("Dust", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.3},
     {"species": "Sunflower", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},

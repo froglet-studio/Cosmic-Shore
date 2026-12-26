@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Rained Since 1971 Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Rained Since 1971
+  Description: It does not rain here. There was some in 1971, and people still talk about it. But the sea is only over there, and every morning a cloud gets up off it and walks through, and walks out the other side, and never leaves a drop. So they put up nets. It is only the sort of net that you would put over strawberries. The cloud goes through the holes and leaves its water on the string, and it runs down into a gutter, and down a pipe, and into a tank, and then there are tomatoes. The cloud has a neat square hole in it after each one. Nobody thinks that it has noticed. The beetle worked this out first, by standing on his head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68fa08ac6972a8679fffda63eec9c8b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea4bdfbfd78ec63107fcc383a843cf72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 57370200
+    RestlessExitVolume: 57367000
+    FrenzyEnterVolume: 57417600
+    FrenzyExitVolume: 57408000

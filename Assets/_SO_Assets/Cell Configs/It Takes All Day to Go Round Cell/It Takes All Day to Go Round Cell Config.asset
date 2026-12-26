@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes All Day to Go Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes All Day to Go Round
+  Description: From up here somebody has dropped a lot of plates. From down there it is a field, and it takes twenty minutes to walk across. There is a pipe in the middle that goes down to some rain from the last ice age, and a long arm on wheels, and the arm goes round the pipe and lets the rain out. It takes a day and a night. Just behind it everything is dark and dripping, and just in front of it everything is hoping. Where the arm stops there is a line. On this side of the line is wheat, up to your chest, and one step further there is a lizard. A boy called Idris is paid to walk with it. He has been round nine hundred times and is no nearer to anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b16eef0563cc0b6d96353f3402f48e81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1eda535f33ac18a4a9840cf6fd943b8d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 31679200
+    RestlessExitVolume: 31676000
+    FrenzyEnterVolume: 31726600
+    FrenzyExitVolume: 31717000

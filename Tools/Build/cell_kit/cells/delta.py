@@ -169,7 +169,7 @@ SHOTS = {
     "between": seen(3, 1.0, 1, 330, 60, 52),
     "source": seen(4, 0.55, 2, -60, 380, 60),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Contours", "cytoplasm": ("Boat", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Cattail", "element": "Mass", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "Lotus", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},

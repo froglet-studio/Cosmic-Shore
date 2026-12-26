@@ -236,7 +236,7 @@ SHOTS = {
     "roof": eye(-X * 560 - UP * 330 + Z * 200, UP * 900 + X * 200, UP, 108),
     "above": eye(UP * 860 + Z * 200, -UP * 200, Z, 104),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Mudflat", "cytoplasm": ("Ash", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Mudflat", "cytoplasm": ("Ash", "clumps"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

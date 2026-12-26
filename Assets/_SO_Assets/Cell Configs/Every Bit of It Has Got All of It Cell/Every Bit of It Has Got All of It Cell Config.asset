@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Bit of It Has Got All of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Bit of It Has Got All of It
+  Description: It is a picture of a bird on a piece of glass, only there is no bird on the glass, there are only ripples, much too small to see, where one light ran into another one. Shine the same light through it again and the bird is standing there behind it, and you can walk round and see its other side. And then he dropped it. You would think that somebody would get the beak and somebody would get the tail. But no. Hold up any piece, and look through it like a keyhole, and there is the whole bird. It is a bit more blurred in the small ones. That is all that you lose. There are nine pieces on the floor and there are nine birds, and he has not told anybody about the first eight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39e1685eb3d44b13bb479c5d38ebadd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a44081b2db45d4a8eaa57a285245cdea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 5935200
+    RestlessExitVolume: 5932000
+    FrenzyEnterVolume: 5981600
+    FrenzyExitVolume: 5972000

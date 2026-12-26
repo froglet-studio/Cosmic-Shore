@@ -271,8 +271,9 @@ namespace CosmicShore.Gameplay
         /// </summary>
         internal static class ColorSupport
         {
-            // each patched camera's own settings: the opaque copy's and the depth texture's
-            static readonly Dictionary<Camera, (CameraOverrideOption colour, CameraOverrideOption depth)> s_patched = new();
+            // each patched camera's own opaque-copy setting; its depth texture is a BlackHoleLens.DepthClaims claim,
+            // shared with the full lens's CameraSupport so neither restores depth under the other
+            static readonly Dictionary<Camera, CameraOverrideOption> s_patched = new();
             static readonly HashSet<Camera> s_needed = new();
             static readonly List<Camera> s_release = new();
             static readonly Plane[] s_planes = new Plane[6];
@@ -321,10 +322,10 @@ namespace CosmicShore.Gameplay
                 if (s_patched.ContainsKey(cam)) return;
                 var data = cam.GetUniversalAdditionalCameraData();
                 if (data == null) return;
-                s_patched[cam] = (data.requiresColorOption, data.requiresDepthOption);
+                s_patched[cam] = data.requiresColorOption;
                 data.requiresColorOption = CameraOverrideOption.On;
                 // the depth texture: what is in front of a hole is never bent, and a bent ray never picks it up
-                data.requiresDepthOption = CameraOverrideOption.On;
+                BlackHoleLens.DepthClaims.Claim(cam, data);
             }
 
             internal static void EndFrame()
@@ -345,11 +346,10 @@ namespace CosmicShore.Gameplay
 
             static void Restore(Camera cam)
             {
-                if (s_patched.TryGetValue(cam, out var original) && cam != null && cam.TryGetComponent<UniversalAdditionalCameraData>(out var data))
-                {
-                    data.requiresColorOption = original.colour;
-                    data.requiresDepthOption = original.depth;
-                }
+                if (!s_patched.TryGetValue(cam, out var colour)) return;
+                if (cam != null && cam.TryGetComponent<UniversalAdditionalCameraData>(out var data))
+                    data.requiresColorOption = colour;
+                BlackHoleLens.DepthClaims.Release(cam);
                 s_patched.Remove(cam);
             }
 

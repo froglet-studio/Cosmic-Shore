@@ -203,7 +203,7 @@ SHOTS = {
     "answer": read(14.5, -170, 500, 100),
     "plane": look(page(START + SG * 18.8 * 316 / R1, 330, 740)[0], page(START + SG * 17.4 * 316 / R1, 170, 960)[0], 80),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

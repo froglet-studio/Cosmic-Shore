@@ -155,7 +155,7 @@ SHOTS = {
     "coil": eye([460, -300, 900], [-60, 40, 0], 100),
     "behind": eye(-AX * 960 + S * 540, UP * 0, 114),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Strata", "cytoplasm": ("Grain", "layers"), "sky": "Spiral"}
+PARTS = {"nucleus": "Moire", "membrane": "Strata", "cytoplasm": ("Grain", "layers"), "sky": "Spiral"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

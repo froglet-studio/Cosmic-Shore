@@ -179,7 +179,7 @@ SHOTS = {
     "torn": door(0, 520),
     "inside": {"pos": [560, 330, 120], "target": [760, 560, -60], "fov": 84},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Spore", "layers"), "sky": "Tissue"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Lilypads", "cytoplasm": ("Spore", "layers"), "sky": "Tissue"}
 FLORA = [
     {"species": "PixieCup", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 1.8},
     {"species": "Lantern", "element": "Time", "count": 8, "cap": 11, "sites": W.LEDGE, "scale": 1.4},

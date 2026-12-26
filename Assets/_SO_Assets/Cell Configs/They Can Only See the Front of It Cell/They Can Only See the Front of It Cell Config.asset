@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Can Only See the Front of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Can Only See the Front of It
+  Description: From out there it is a forest at midnight, and people have cried. From in here it is some wood. Every tree is flat, and it has a number on the back, and a stick to hold it up, and a bag of sand to hold the stick. All those ropes go up to a floor made of slots that nobody in the audience knows about, and every rope has got something on the end, a palace, or a storm, or half a ship. That big sheet of tin is the thunder. You take hold of the corner and shake it. The moon is a real one, though, they could not get a wooden one to look right. Two people are standing in the dark being the back end of a dragon, and one of them has just remembered that they left the oven on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bccbd42f4e296e5a66b78225055ed4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32c4e945503359efdb3d9a236da261af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 78927200
+    RestlessExitVolume: 78924000
+    FrenzyEnterVolume: 78974600
+    FrenzyExitVolume: 78965000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went Through It or She Went Past It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went Through It or She Went Past It
+  Description: It is a lot of very small rings, and a wire. If the wire goes through the ring then that is a one. If it goes past then it is a nought. That is all there is to it, and there are thousands and thousands of them. They got women from the watch factory and the cloth mill to do it, because they were the only people who could, and they sat across from each other and passed the needle through. It took eight weeks to knit one. If you went past when you ought to have gone through, then it would think the wrong thing, for ever, a long way from home. Nothing can make it forget. You can drop it, and you can hit it with lightning, and somebody did, twelve and a half miles after they left, and all the lights went out. When they came on again it still knew the way to the moon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fd9c93f44c3b71324a2f7e46e13d202a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c47f8417556a85b4d686270f69bf7d43, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 24233200
+    RestlessExitVolume: 24230000
+    FrenzyEnterVolume: 24280600
+    FrenzyExitVolume: 24271000

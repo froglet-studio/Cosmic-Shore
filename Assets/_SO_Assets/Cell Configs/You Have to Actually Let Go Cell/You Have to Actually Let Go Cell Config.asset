@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Actually Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Actually Let Go
+  Description: There is a man called Marcus and he has clipped you on twice and he has pulled it, look, he has pulled it, he says you could hang a cow off that. And you are standing on a plank. And there is a tree, and you have got both arms round it. And everybody has gone. Your sister has gone. A lady of seventy has gone, and she said wheee. And he says, sit back in it. And he says, you just have to step off, and I said, I am going to, and he said, you have to actually let go of the tree. And I said I have. And he said, you have not. And there were eleven people behind me. And then there is a noise like a bee in a tin, and it is you. And it is all going past, it is going past very fast and it is all green, and there is a second, about half way, when you are not frightened of anything. And then there are wood chips. And then you want to go again. Fly in off the platform, down along the wire, round the light, and into the net. Marcus says mind your teeth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a4be3619a240b7bbfc135a235ba5996, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56a6f5278a81c737fa8ca131bec6b77d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 11823200
+    RestlessExitVolume: 11820000
+    FrenzyEnterVolume: 11871600
+    FrenzyExitVolume: 11862000

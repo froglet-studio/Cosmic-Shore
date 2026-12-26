@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly Not There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly Not There
+  Description: It was as if you had fired a cannon at a sheet of tissue paper and it had come back and hit you. That is what he said. They sat in the dark for half an hour first, so that their eyes would be good enough, and counted flashes. Nearly all of them went through as if there was nothing there. There is nothing there. But one in eight thousand came back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8372208f323354c200c50a342012e31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0cad9a9ce4234b3488f9e0a7854a731, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 21982200
+    RestlessExitVolume: 21979000
+    FrenzyEnterVolume: 22030600
+    FrenzyExitVolume: 22021000

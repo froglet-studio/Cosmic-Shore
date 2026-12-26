@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It Six Hours a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It Six Hours a Day
+  Description: It was sinking. It is the longest one in the country, and it was eight hundred years old, and somebody had stood it on some trees, in a bog. There were cracks in it that an owl lived in. They dug down to have a look, and the hole filled up with water. So they sent for a diver. His name was William. He went down in a big brass hat, and it was so black that there was no use in a lamp, and he did it all by feeling. He put down bags of cement, one at a time, for six years. He put down twenty-five thousand of them. He took his hat off for his lunch, and he had a pipe, and at the weekend he went home on his bicycle, which was seventy miles. The core is the cathedral. It says that it felt somebody take the weight. It never saw who.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 111a8eb18097d4ae07e246afd272b0a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a4358dfaea21b5659e2a9dfe68a776b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 323946200
+    RestlessExitVolume: 323943000
+    FrenzyEnterVolume: 324001600
+    FrenzyExitVolume: 323992000

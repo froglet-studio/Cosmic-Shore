@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Never Really Touched Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Never Really Touched Anything
+  Description: It is a needle, and at the end of the needle there is a point, and at the end of the point there is one. It goes along. It does not touch. It gets near enough for something to jump across, and if more jumps it goes up a bit, and if less jumps it comes down, and somebody writes down how high. That is all, line after line, like mowing. In the morning there was a picture, and it was hills. So then they used it to push them about, and made a pond.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9bf2cc65e88caef13089930e6f3b439c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5859124308d111ce7b9b33ba692c03f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 23685200
+    RestlessExitVolume: 23682000
+    FrenzyEnterVolume: 23737600
+    FrenzyExitVolume: 23728000

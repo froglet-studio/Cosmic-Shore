@@ -129,7 +129,7 @@ SHOTS = {
     "door": {"pos": (DOOR * 470 + X * 90).tolist(), "target": (DOOR * 1050).tolist(), "fov": 92},
     "wasp": {"pos": (T.spread(7, 5, jitter=0.3)[3] * 800 + T.round_about(T.spread(7, 5, jitter=0.3)[3], 5.0) * 300).tolist(), "target": (T.spread(7, 5, jitter=0.3)[3] * 670).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Spore", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Husk", "membrane": "Blossom", "cytoplasm": ("Spore", "clumps"), "sky": "Tissue"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.7},
     {"species": "Protea", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

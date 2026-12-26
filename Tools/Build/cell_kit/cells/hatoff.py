@@ -369,7 +369,7 @@ SHOTS = {
     "usher": eye(at(0.0, BACK + 1.62) * 800 + AXIS * -110, at(0.0, BACK + 1.02) * 760 + AXIS * -230, AXIS, 92),
     "beam": eye(at(0.0, BACK + 0.12) * 720 + AXIS * 640, at(0.0, 0.0) * 900 + AXIS * 180, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

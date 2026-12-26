@@ -249,7 +249,7 @@ SHOTS = {
     "corners": look(page(STEPS[2] + 0.2, 0.40)[0] * 760, page(STEPS[2], 0.0)[0] * 540, 84),
     "bin": look(-UP * 790 + H[:, 2] * 300, -UP * 570, 84),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Spillikins", "cytoplasm": ("Feather", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

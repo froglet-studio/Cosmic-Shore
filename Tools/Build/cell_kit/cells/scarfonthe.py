@@ -215,7 +215,7 @@ SHOTS = {
     "cat": eye(at(-0.10, 1.75) * 1020, at(-0.40, 2.30) * 850, UP, 92),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Ash", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Steam", "cytoplasm": ("Ash", "clumps"), "sky": "Hush"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

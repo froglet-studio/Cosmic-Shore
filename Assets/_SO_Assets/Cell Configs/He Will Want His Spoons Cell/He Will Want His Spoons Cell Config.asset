@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Want His Spoons Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Want His Spoons
+  Description: They dragged it up from the river, all forty oars of it, with ropes and a great deal of shouting. Then they dug a hole the shape of a ship and put the ship in. Then they stood round and thought about what he would want. He will want his sword. He will want his other sword. He will want a pot as big as a cow, in case people come, and a harp, and the bottle that leaks. He has to pay the ones who row, so there is one gold penny for each of them, and one over. Has anybody packed his spoons? They went back for the spoons. Then they put the hill on. That was thirteen hundred years ago. All of the wood has gone. There is only the mark that it left in the sand, every plank, as thin as a shadow, and the nails, in rows, exactly where they always were, not holding anything. Today there is a woman up there with a small brush. The core is his helmet. It has got its own eyebrows. It has been ready to go this whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32f324edbb5ecd20aef527b6f137d3ec, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c428d0fcca8feef7640d1a027a334d7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de12daf5f1f661d5ada456116e51d9b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 176680200
+    RestlessExitVolume: 176677000
+    FrenzyEnterVolume: 176740600
+    FrenzyExitVolume: 176731000

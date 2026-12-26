@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Used to Be a Mouse's Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Used to Be a Mouse's
+  Description: There was a mouse, and she made it very nice, and then she went to live with her sister. It still smells of her a bit. That is what the queen liked. She had been under the snow by herself since October, and she flew along that bank for nine days with her nose down, looking in at every hole. Most of them were just holes. This one had moss in, and some sheep, and half a letter. So she shut the door and made a pot out of wax, and filled it up with honey, and sat down on her first eggs like a hen. She shivers, to keep them warm. She can reach the pot from where she is sitting. It is the size of a thimble and it is all there is, and it is raining. The core is the ball of eggs that she is sitting on. It is just getting to the interesting part. Somebody inside it has said, are we there yet, in a very small buzz.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e12a861193dc54fdd3711a344f3e22d0, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50a7c4990b83f80e9e8cc0d85e5db19b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 870f9a1158517ac6c33b09db638376c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 236137200
+    RestlessExitVolume: 236134000
+    FrenzyEnterVolume: 236202600
+    FrenzyExitVolume: 236193000

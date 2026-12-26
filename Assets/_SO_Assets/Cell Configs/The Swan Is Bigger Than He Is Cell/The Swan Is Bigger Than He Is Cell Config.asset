@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Swan Is Bigger Than He Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Swan Is Bigger Than He Is
+  Description: They swam over. It was not so far in those days, and elephants float. There were big ones to begin with, as big as you like. But there is not a great deal to eat on an island, and nobody there to be frightened of, and the smaller you are the longer your dinner lasts. So each one was a little bit less than its mother. It took them a long time. Now the tallest one comes up to the edge of a table. The dormice went the other way. Nobody was chasing them, so they stopped hiding, and when you stop hiding there is no reason to be little. They are as big as cats. And there is the swan. She is taller than any elephant here. She cannot fly any more, she has not been able to for years, but nobody has cared to bring it up. The core is the smallest elephant. He is just as fierce as the first ones were. He has got it all, he has got the ears, he has got the stamp. The swan has asked him to move over a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a78d03e1060002d67da7889228193384, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b86ecd62beea3d5fd72395d15ef26ccf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 27400
+    FrenzyExit: 26800
+    RestlessEnterVolume: 222790200
+    RestlessExitVolume: 222787000
+    FrenzyEnterVolume: 222849600
+    FrenzyExitVolume: 222840000

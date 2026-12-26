@@ -180,7 +180,7 @@ SHOTS = {
     "sky": eye(at(300, 420, 960), at(260, 160, 200), 100),
     "back": eye(at(260, -160, -1080), at(0, 0, 0), 110),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Shoal", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Shoal", "cytoplasm": ("Dust", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "PricklyPear", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

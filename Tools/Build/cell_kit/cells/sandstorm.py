@@ -220,7 +220,7 @@ SHOTS = {
     "over": look(place(edge(5.4) - 0.40, 5.4, 640)[0], place(edge(5.4) + 0.5, 5.4, 60)[0], 90),
     "behind": look(place(0.42, 1.6, 150)[0], place(edge(1.6), 1.6, 180)[0], 92),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Filings", "cytoplasm": ("Grain", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Touch Your Eyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Touch Your Eyes
+  Description: It has got a door and a blue number on it, and an aunt. It never rains in here and it is never cold, so everything comes in here in the autumn, and gets hung up. There are four thousand peppers. They are on strings, with a knot between each one, and when the wind comes in at the door they rattle, like somebody going through a box of beads. There is garlic in plaits, and corn, and tobacco, and there are lemons in the back room, in the dark, that will not be ready until June. A cousin came last year, from the city. He helped with the peppers all morning, and he was very good at it, and then he rubbed his eye. The core is the onion. It has not done anything. It has only been sitting here. Everybody who comes near it bursts into tears and it has started to take it personally.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5b33cced7ca91f7226cb82c25aa7cf8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 428281b65abd698935089879803e48da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14800
+    RestlessExit: 14600
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 309115200
+    RestlessExitVolume: 309112000
+    FrenzyEnterVolume: 309180600
+    FrenzyExitVolume: 309171000

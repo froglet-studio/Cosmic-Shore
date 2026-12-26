@@ -26,7 +26,7 @@ void main(){
 
         // Colours go up as the GPU receives them (Material.GetShaderColor): the plain ones
         // linearised, the [HDR] ones as stored. Vectors are never converted.
-        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection" };
+        static readonly string[] VectorProps = { "_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection" };
         static readonly string[] ColorProps =
         {
             "_DeepColor", "_AmbientColor", "_GalacticColor", "_GalacticEmission", "_NebulaColor1", "_NebulaColor2",
@@ -40,6 +40,8 @@ void main(){
             "_NebulaStrength", "_NebulaScale", "_DustStrength", "_DustScale", "_CoreBrightness", "_CoreSize", "_CoreHaloSize",
             "_AndromedaBrightness", "_AndromedaSize", "_CellOverlayStrength", "_CellOverlayScale", "_CellEdgeSharpness",
             "_AtmosphereStrength", "_AtmosphereHeight", "_AtmosphereFalloff", "_DriftSpeed",
+            "_CurtainStrength", "_CurtainScale", "_CurtainHeight", "_SisterStrength", "_SisterCount", "_SisterSize", "_SisterSeed", "_SisterVeins",
+            "_ShaftStrength", "_ShaftScale", "_ShaftFalloff", "_CurrentStrength", "_CurrentScale", "_CurrentLines", "_CurrentWidth",
         };
 
         // StaticSkyPanorama.shader's fragment: the direction to the panorama's uv exactly as

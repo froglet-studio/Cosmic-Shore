@@ -144,7 +144,7 @@ SHOTS = {
     "head": eye(at(480, 360, 860), at(-60, 560, 0), 106),
     "far": eye(at(-560, 60, -960), at(0, 40, 0), 110),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "River"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Pappus", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

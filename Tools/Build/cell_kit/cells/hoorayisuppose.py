@@ -146,7 +146,7 @@ SHOTS = {
     "streamers": eye(-AX * 1080 + UP * 200, UP * 0, 112),
     "under": eye(-UP * 1040 + AX * 480, UP * -100, 108, AX),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Cilia", "cytoplasm": ("Ring", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Cilia", "cytoplasm": ("Ring", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Not Been Very Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Not Been Very Well
+  Description: Come in, dear, it is open. She has not been very well. She has got a bit of a throat. And she has got the nightcap on, with the frill, and she has got the covers right up. And you do say to yourself, that is a big nose. But then you do not like to say. It is the light, that is what it is, it is that lamp. And you say, what big ears you have got. And there is a sort of a pause. And she says, they run in the family. And you say, what big eyes. And she says, sit down, dear, sit a bit nearer, I can not see you all the way over there. And there is a tail. There is definitely a tail, it is hanging out at the bottom, and it is wagging. And you have got a cake, and some butter, and you are the only person in this wood who has not noticed. Fly in over the foot of the bed, round the light, under the covers, and out past the slippers. They are the wrong way round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf5341b1fef69427943a173d0a6b1175, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41bf7bdd51900bb8bea23e2ea1490464, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 28164200
+    RestlessExitVolume: 28161000
+    FrenzyEnterVolume: 28212600
+    FrenzyExitVolume: 28203000

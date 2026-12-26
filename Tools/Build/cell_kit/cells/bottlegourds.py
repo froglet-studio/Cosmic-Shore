@@ -109,7 +109,7 @@ SHOTS = {
     "among": {"pos": (F[9] * 660 + W.tangent_pair(F[9])[0] * 300).tolist(), "target": (F[12] * 900).tolist(), "fov": 96},
     "below": {"pos": (F[5] * 520 + W.tangent_pair(F[5])[1] * 120).tolist(), "target": (F[5] * 1000).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Segments", "membrane": "Foam", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "Poppy", "element": "Charge", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Allium", "element": "Space", "count": 7, "cap": 11, "sites": W.BED, "scale": 0.7},

@@ -251,7 +251,7 @@ SHOTS = {
     "scoop": eye(at(-0.62, 4.95) * 800, SCOOP * 600, AXIS, 90),
     "window": eye(at(0.10, 1.10) * 640, WINDOW * 1100, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Grain", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Suds", "cytoplasm": ("Grain", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},

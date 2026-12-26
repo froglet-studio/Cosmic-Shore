@@ -219,7 +219,7 @@ SHOTS = {
     "place": look(at(1.40, 990, 200), at(1.47, 740, 30), 86, Y),
     "cup": look(at(T0 + 0.36, 1070, -60), at(T0 + 0.05, 930, -130), 86, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "PaperChains", "cytoplasm": ("Petal", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Calla", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

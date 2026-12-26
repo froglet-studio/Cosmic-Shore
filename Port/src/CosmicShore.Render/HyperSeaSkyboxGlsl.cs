@@ -55,6 +55,23 @@ uniform vec4 _AtmosphereColor;
 uniform float _AtmosphereStrength;
 uniform float _AtmosphereHeight;
 uniform float _AtmosphereFalloff;
+uniform float _CurtainStrength;
+uniform float _CurtainScale;
+uniform float _CurtainHeight;
+uniform vec4 _SisterDirection;
+uniform float _SisterStrength;
+uniform float _SisterCount;
+uniform float _SisterSize;
+uniform float _SisterSeed;
+uniform float _SisterVeins;
+uniform vec4 _ShaftDirection;
+uniform float _ShaftStrength;
+uniform float _ShaftScale;
+uniform float _ShaftFalloff;
+uniform float _CurrentStrength;
+uniform float _CurrentScale;
+uniform float _CurrentLines;
+uniform float _CurrentWidth;
 uniform float _DriftSpeed;
     float hash31(vec3 p)
     {
@@ -590,6 +607,145 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // CURTAINS
+    // Light hung in folds round the sky: a hem that wavers, a sharp lower edge, and rays that climb and fade from it.
+    // Two of them, one behind the other, so the folds pass across each other as they drift.
+    // ================================================================
+
+    vec3 computeCurtains(vec3 dir, float time)
+    {
+        if (_CurtainStrength < 0.001) return vec3(0.0, 0.0, 0.0);
+        float wide = max(length(vec3(dir.x, 0.0, dir.z)), 1e-4);
+        vec3 color = vec3(0.0, 0.0, 0.0);
+        for (float k = 0.0; k < 2.0; k += 1.0)
+        {
+            vec3 ring = vec3(dir.x / wide, 4.7 + 9.1 * k, dir.z / wide);
+            float hem = _CurtainHeight + 0.16 * k + 0.55 * (valueNoise(ring * 1.7 + time * _DriftSpeed * 0.4) - 0.5)
+                      + 0.10 * (valueNoise(ring * _CurtainScale * 2.0) - 0.5);
+            float above = dir.y - hem;
+            if (above <= 0.0) continue;
+            // Where the cloth turns edge on it is bright, where it faces us it is thin
+            float fold = valueNoise(ring * _CurtainScale + time * _DriftSpeed);
+            fold = 0.12 + 1.5 * fold * fold;
+            float ray = valueNoise(ring * _CurtainScale * 9.0 + vec3(0.0, 0.0, time * _DriftSpeed * 2.0));
+            float tall = 0.16 + 0.42 * valueNoise(ring * _CurtainScale * 1.6 + 31.0);
+            float light = smoothstep(0.0, 0.035, above) * exp(-above / tall) * fold * (0.45 + 0.9 * ray * ray);
+            vec3 hue = mix(_NebulaColor2.rgb, _NebulaColor3.rgb, sat(above / tall * 0.55));
+            color += hue * light * (1.0 - 0.45 * k);
+        }
+        return color * _CurtainStrength;
+    }
+
+    // ================================================================
+    // SISTER CELLS
+    // Other cells, far off in the same sea: balls with a wall you see through, veins on the near side and the far, and a
+    // nucleus alight inside. rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeSisters(vec3 dir)
+    {
+        if (_SisterStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 light = vec3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        vec3 lamp = normalize(_CoreDirection.xyz);
+        for (float k = 0.0; k < 8.0; k += 1.0)
+        {
+            if (k >= _SisterCount) break;
+            vec3 at = k < 0.5 ? _SisterDirection.xyz : hash33(vec3(k * 3.1 + 1.0, _SisterSeed + 2.0, k * 1.7 + 5.0)) - 0.5;
+            at = normalize(at);
+            float along = dot(dir, at);
+            if (along <= 0.0) continue;
+            float size = _SisterSize * (k < 0.5 ? 1.0 : 0.22 + 0.55 * hash31(vec3(k * 5.3 + 2.0, 7.0, _SisterSeed + 3.0)));
+            vec3 off = (dir - at * along) / size;
+            float r2 = dot(off, off);
+            // A breath of light round the wall, gone within float a radius
+            float glow = exp(-max(sqrt(r2) - 1.0, 0.0) * 9.0) * 0.07 * smoothstep(0.0, 0.35, along);
+            if (r2 >= 1.0)
+            {
+                light += _CellOverlayColor.rgb * glow * _SisterStrength * show;
+                continue;
+            }
+            float z = sqrt(1.0 - r2);
+            vec3 front = off - at * z;
+            vec3 back = off + at * z;
+            float rim = 1.0 - z;
+            rim *= rim;
+            float sunlit = 0.25 + 0.75 * sat(dot(front, lamp) * 0.5 + 0.5);
+            float veinNear = 1.0 - smoothstep(0.0, 0.038, abs(valueNoise(front * _SisterVeins + k * 7.0) - 0.5));
+            float veinFar = 1.0 - smoothstep(0.0, 0.038, abs(valueNoise(back * _SisterVeins + k * 7.0) - 0.5));
+            vec3 body = _CellOverlayColor.rgb * (0.05 + 1.05 * rim) * sunlit
+                       + _NebulaColor3.rgb * (0.50 * veinNear * sunlit + 0.16 * veinFar);
+            // The nucleus is a ball too: bright on the side the light comes from
+            vec3 seat = off - cross(at, lamp) * 0.16;
+            float n2 = dot(seat, seat) / 0.07;
+            float bulge = sqrt(sat(1.0 - n2));
+            float facing = sat(dot(seat / 0.265 - at * bulge, lamp) * 0.6 + 0.4);
+            body += _CoreHaloColor.rgb * ((n2 < 1.0 ? 1.0 : 0.0) * (0.03 + 0.50 * facing * facing + 0.10 * (1.0 - bulge)) + 0.05 * exp(-n2 * 0.6));
+            float edge = 1.0 - smoothstep(0.97, 1.0, r2);
+            light += body * edge * _SisterStrength * show;
+            show *= 1.0 - edge * (0.62 + 0.30 * rim);
+        }
+        return vec4(light, show);
+    }
+
+    // ================================================================
+    // SHAFTS OF LIGHT
+    // Beams that fan from one place in the sky and lose themselves on the way, as light does coming down through water.
+    // ================================================================
+
+    vec3 computeShafts(vec3 dir, float time)
+    {
+        if (_ShaftStrength < 0.001) return vec3(0.0, 0.0, 0.0);
+        vec3 source = normalize(_ShaftDirection.xyz);
+        float along = dot(dir, source);
+        vec3 side = dir - source * along;
+        float reached = length(side);
+        side = side / max(reached, 1e-4);
+        float drift = time * _DriftSpeed;
+        float wide = valueNoise(side * _ShaftScale + drift * 0.6);
+        float fine = valueNoise(side * _ShaftScale * 2.7 + vec3(9.0, drift, 4.0));
+        float beam = smoothstep(0.38, 0.95, wide * 0.65 + fine * 0.45);
+        // At the source every beam runs together into one soft light
+        beam = mix(0.55, beam, smoothstep(0.02, 0.35, reached));
+        float reach = exp((along - 1.0) * _ShaftFalloff);
+        float mouth = exp((along - 1.0) * 26.0);
+        return (_NebulaColor2.rgb * beam * reach + _GalacticEmission.rgb * mouth * 0.35) * _ShaftStrength;
+    }
+
+    // ================================================================
+    // CURRENTS
+    // The lines a chart draws where water runs level: one fine line for each step of a slow swell, close where it is
+    // steep and wide where it is calm. As thin at the horizon as overhead, whatever the screen.
+    // ================================================================
+
+    float currentLevel(vec3 dir, float drift)
+    {
+        vec3 p = dir * _CurrentScale;
+        vec3 bend = vec3(valueNoise(p * 1.3 + vec3(3.1, drift, 0.0)), valueNoise(p * 1.3 + vec3(0.0, 8.7, drift)),
+                             valueNoise(p * 1.3 + vec3(drift, 0.0, 5.9)));
+        return valueNoise(p + (bend - 0.5) * 1.8 + 13.0) * _CurrentLines;
+    }
+
+    vec3 computeCurrents(vec3 dir, float time)
+    {
+        if (_CurrentStrength < 0.001) return vec3(0.0, 0.0, 0.0);
+        float drift = time * _DriftSpeed * 0.25;
+        // How fast the level climbs, measured a hair to either side: it turns a height into a distance across the sky
+        vec3 u = normalize(cross(dir, abs(dir.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        float level = currentLevel(dir, drift);
+        float eastward = currentLevel(dir + u * 0.004, drift) - level;
+        float northward = currentLevel(dir + cross(dir, u) * 0.004, drift) - level;
+        float steep = sqrt(eastward * eastward + northward * northward) * 250.0;
+        float away = abs(fract(level) - 0.5) / max(steep, 1e-3);
+        float ink = 1.0 - smoothstep(_CurrentWidth, _CurrentWidth * 2.2, away);
+        // Every fourth line is drawn heavier, and calm water is left blank
+        float heavy = fract(floor(level) * 0.25) < 0.1 ? 1.0 : 0.45;
+        ink *= heavy * smoothstep(0.3, 5.0, steep);
+        vec3 hue = mix(_CellOverlayColor.rgb, _NebulaColor2.rgb, sat(level / _CurrentLines));
+        return hue * ink * _CurrentStrength;
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -624,6 +780,17 @@ uniform float _DriftSpeed;
 
         // 9. Atmosphere bridge - directional haze in membrane palette
         color += computeAtmosphereBridge(dir);
+
+        // 10. Shafts of light and curtains - lit water, only in a cell's own sky
+        color += computeShafts(dir, time);
+        color += computeCurtains(dir, time);
+
+        // 11. Currents - level lines, only in a cell's own sky
+        color += computeCurrents(dir, time);
+
+        // 12. Sister cells - they stand before the rest, so they shut some of it out
+        vec4 sisters = computeSisters(dir);
+        color = color * sisters.w + sisters.rgb;
 
         return vec4(color, 1.0);
     }

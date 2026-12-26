@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Knows One Note Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Knows One Note
+  Description: The thing on the back of its head is a pipe as long as you are, doubled over, and all of it is nose. When it blows, everybody in the valley knows about it, and where it is, and that it is well. It only has the one note. Another one always answers. Fly in along the note, round the core, up the neck, and out by the end of the pipe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24cc46455dc0206575c1356deb343c08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6eb7bf95a8ad4a4728ee33bbc843c7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 46545200
+    RestlessExitVolume: 46542000
+    FrenzyEnterVolume: 46595600
+    FrenzyExitVolume: 46586000

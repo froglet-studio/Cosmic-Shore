@@ -16,7 +16,7 @@ KEY = "swan"
 SEED = 137
 NAME = "The Swan"
 DESCRIPTION = "A great swan carries the core between its raised wings. Fly up the long neck, slip between two feathers into the bright cup, and follow the cygnets round the water."
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flock", "membrane": "Plumage", "cytoplasm": ("Button", "clumps"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living swan that took the core for one of its young and lifted it out of the cold",
     "today": "a creature never carries anything but its own heart",

@@ -231,7 +231,7 @@ SHOTS = {
     "twist": by(6, 60, -320, 60),
     "inside": by(9, 95, 40, -30, 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Constellation", "cytoplasm": ("Splinter", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

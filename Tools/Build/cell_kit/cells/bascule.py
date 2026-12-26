@@ -235,7 +235,7 @@ SHOTS = {
     "between": look(at(math.tau * 1 / N, 800, 420)[0], at(math.tau * 1 / N, 740, -80)[0], 92, at(math.tau * 1 / N, 1)[1]),
     "rising": look(at(math.tau * 2.4 / N, 940, 640)[0], at(math.tau * 2.0 / N, 690, 0)[0], 84, at(math.tau * 2.3 / N, 1)[1]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Key", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lotus", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

@@ -230,7 +230,7 @@ SHOTS = {
     "pool": eye(-X * 300 - Z * 690 - UP * 300, at(-0.94, 3.5) * 1000, UP, 100),
     "back": eye(-Z * 890 + X * 230 + UP * 60, UP * 30, UP, 108),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Dust", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Bats", "cytoplasm": ("Dust", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

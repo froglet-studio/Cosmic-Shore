@@ -330,7 +330,7 @@ SHOTS = {
     "table": eye(at(0.55, FRONT + 2.25) * 850, at(0.30, FRONT + 2.9) * 590, at(0.4, FRONT + 2.9), 88),
     "along": eye(at(-0.1, FRONT + 2.35) * 700, at(0.1, FRONT + 1.5) * 860, AXIS, 98),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Spoon", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

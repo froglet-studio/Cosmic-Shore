@@ -319,7 +319,7 @@ SHOTS = {
     "coils": eye(MONSTER * 300 + AXIS * 900 - _go * 300, W.unit(COILS[0] + COILS[1]) * 760, AXIS, 92),
     "switch": eye(SWITCH * 560 + AXIS * 520, SWITCH * 1000 - AXIS * 20, AXIS, 88),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Scaffold", "cytoplasm": ("Bolt", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

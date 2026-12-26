@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Cross for a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Cross for a Day
+  Description: It is his turn this year. His uncle did it before, and his uncle's uncle did it before that. You get a ladder made of grass, three hundred feet of it, and you tie it to a tree at the top, and it had better be a good tree. Then you go down over the edge, with no shoes on, and two long poles, and a basket. Your cousins light a fire at the bottom, and the smoke goes up, and the bees go off in one great black sheet and hang about in the air and say what they think of you. And you swing in, and you cut off the bottom half, and you leave them the top. That is the rule. That is why there is always some next year. The core is the biggest comb of all. It has been in the same place since before the village. It only wants to know if he has remembered to say thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0e8ddd8cb9ae3678583796c0b62ee8e4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66bbfa2efa6452e7ac01cccd75b13ba4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e41ea764a6f5a60debfd3211e8a27c14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 270284200
+    RestlessExitVolume: 270281000
+    FrenzyEnterVolume: 270386600
+    FrenzyExitVolume: 270377000

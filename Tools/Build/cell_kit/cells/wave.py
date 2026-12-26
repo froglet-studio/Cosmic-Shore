@@ -206,7 +206,7 @@ SHOTS = {
     "barrel": ride(0, -0.55, 0.50, 0.45, 0.5, 0.35, 0.42, 84),
     "beach": ride(0, -0.5, 1.7, 0.5, 0.15, 0.1, 0.5, 80),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Shattered", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "GiantKelp", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 3.2},
     {"species": "Frond", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.5},

@@ -207,7 +207,7 @@ SHOTS = {
     "cloth": {"pos": P(-1030, 330, -200).tolist(), "target": P(0, 0, 0).tolist(), "fov": 106},
     "legs": {"pos": P(-560, -560, 780).tolist(), "target": P(0, -120, 0).tolist(), "fov": 108},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meander", "membrane": "Lace", "cytoplasm": ("Dust", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

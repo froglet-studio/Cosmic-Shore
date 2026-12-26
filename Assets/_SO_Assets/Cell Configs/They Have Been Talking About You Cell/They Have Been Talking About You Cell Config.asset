@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Talking About You Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Talking About You
+  Description: It looks very quiet from up here. They are just standing there. They have been just standing there for two hundred years, not saying anything, and you walk about between them with your sandwiches and you think, what a lovely peaceful place. Now get down. Get right down, and go under the edge, and look. That is what they are like. Every single one of them is on the line. The big one is telling the little one to stand up straight. The one that fell over is still getting sugar from the one next door. The birches have got something going with the firs and everybody knows. And it all goes through the middle, and the middle does not repeat things. The middle only says, oh, really. And there was something about sandwiches. Fly in on the edge of it, with the wood above you and the talk below you, round the light the way that the threads go, and up through the hole, and stand very still. They know which one you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a437b9c2924c3d5e3d91f45793cde205, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 027b66e00c682e5bf5b747557dd72a1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 14100
+    FrenzyExit: 13500
+    RestlessEnterVolume: 29528200
+    RestlessExitVolume: 29525000
+    FrenzyEnterVolume: 29574600
+    FrenzyExitVolume: 29565000

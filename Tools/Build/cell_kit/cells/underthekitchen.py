@@ -247,7 +247,7 @@ SHOTS = {
     "down": eye(A(-2.02, -1.95, -440), A(-2.5, -0.5, -470), AXIS, 92),
     "well": eye(A(-2.0, 2.9, 120), A(-2, 0.6, 430), AXIS, 88),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Tracery", "cytoplasm": ("Drop", "even"), "sky": "Leadlight"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

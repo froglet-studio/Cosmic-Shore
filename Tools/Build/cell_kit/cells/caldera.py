@@ -208,7 +208,7 @@ SHOTS = {
     "down": by(3, 60, 0.5, 430, (0, 0, 60), 92),
     "village": by(4, 110, 2.0, 300, (245, 2.4, 190), 84),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Contours", "cytoplasm": ("Ash", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Lupin", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

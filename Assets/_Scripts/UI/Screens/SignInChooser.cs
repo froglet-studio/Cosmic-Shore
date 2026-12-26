@@ -148,6 +148,12 @@ namespace CosmicShore.UI
 
         public void Bind(IPlatformSignIn service) => _service = service;
 
+        /// <summary>Locks the CHOOSE face while Play as guest is signing in; the next <see cref="ShowChoose"/> unlocks it.</summary>
+        public void SetBusy(bool busy)
+        {
+            if (chooseGroup) chooseGroup.interactable = !busy;
+        }
+
         bool IsUsable(SignInProvider provider) => _service != null && _service.IsAvailable(provider);
 
         /// <summary>A usable provider starts its sign-in; a locked one only says it is not available yet.</summary>
@@ -278,6 +284,7 @@ namespace CosmicShore.UI
                 foreach (var row in trailingRows)
                     if (row) y = Place(row, y);
             SetHeight(y - rowGap + bottomPadding);
+            if (!fallback && guestRow) fallback = guestRow.gameObject;   // Back from another face: never leave the pad on nothing
             var target = first ? first : fallback;
             Select(target);
             return target;

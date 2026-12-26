@@ -279,7 +279,7 @@ SHOTS = {
     "boxes": eye(_d * 830 - _a * 260, _d * 1040 + _a * 190, _u, 88),
     "scenery": eye(_m - W.unit(np.cross(AXIS, _m)) * 330 + W.unit(_m) * 40, _m, AXIS, 88),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"membrane": "Tracery", "nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Leadlight"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 6, "cap": 8, "sites": W.CLIMB, "scale": 1.4},
     {"species": "CaveFlower", "element": "Charge", "count": 6, "cap": 8, "sites": W.LEDGE, "scale": 1.5},

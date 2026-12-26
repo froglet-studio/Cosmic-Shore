@@ -197,7 +197,7 @@ SHOTS = {
     "between": eye(way(1.62, 0.30) * 752, way(0.80, 0.0) * 740, 104, way(1.45, 0.05)),
     "rims": eye(way(0.50, 1.02) * 1120, way(0.05, 0.35) * 640, 98),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Contours", "cytoplasm": ("Rod", "layers"), "sky": "Pencil"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Bromeliad", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

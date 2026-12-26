@@ -242,7 +242,7 @@ SHOTS = {
     "horse": before(_h, 250, 330, 380, 84),
     "guard": before(_g, 330, 250, -120, 84),
 }
-PARTS = {"nucleus": "Armillary", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
+PARTS = {"membrane": "Crazing", "nucleus": "Armillary", "cytoplasm": ("Splinter", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "MapLichen", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.5},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},

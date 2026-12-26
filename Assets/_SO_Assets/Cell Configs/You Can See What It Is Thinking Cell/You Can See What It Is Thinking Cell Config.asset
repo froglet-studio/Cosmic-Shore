@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can See What It Is Thinking Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can See What It Is Thinking
+  Description: The top of its head is glass. Its eyes are inside, two green barrels pointing straight up through its own forehead, so that it can lie in the dark and watch for something to eat going over. What look like two sad eyes at the front are its nostrils. The core is what is on its mind. Go in under the dome, round the barrels, and out along the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4871571a2b594b1f8057aa6f62824d11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 764ab05b5f9313d39e4f339274fc3959, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14400
+    FrenzyExit: 13800
+    RestlessEnterVolume: 21138200
+    RestlessExitVolume: 21135000
+    FrenzyEnterVolume: 21185600
+    FrenzyExitVolume: 21176000

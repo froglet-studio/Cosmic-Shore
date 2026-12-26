@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hill Turned Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hill Turned Over
+  Description: They built the house in the summer, and it was a lovely spot. It was warm. That was the thing about it, the snow never lay there. And you could feel it go up, and you could feel it go down, about four times in a minute, and he said that is the wind. And they put in the pines for the shelter, and they did very well. And there was a sort of a cave, further along, with a hot draught coming out of it, and they dried the washing there. And she never said anything, but she did think that it was a funny shape for a hill. And one night in March the whole of the house went slowly over to one side. And all the plates came off. And there was a noise, like a cow in a church. And everything stopped, and the pines were all pointing at Leicester. And then a voice said, five more minutes. Fly in under the chin, round the light, over the hip through the trees, and round by the feet. Mind the washing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4161aef4305704cc436e19bdd1e9807, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5a9c0275ffbe5916a33a90c79da75d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 42473200
+    RestlessExitVolume: 42470000
+    FrenzyEnterVolume: 42519600
+    FrenzyExitVolume: 42510000

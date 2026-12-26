@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has to Go Down and Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has to Go Down and Look
+  Description: There is a mountain, and it has got the water. There is a town, and it has not. It is forty miles. If you put the water in a ditch then the sun will drink it before lunch. So they dug under. They dug a hole, and a man went down it on a rope with a lamp, and dug along to where the next hole was going to be. He had to come out in the right place. He had two lamps and a bit of string, and he always did. It goes down ever so slightly the whole way, about the height of a cup in a street. It is three thousand years old, and there is water in it now, and they take turns with it, by a clock. Once a year somebody has to go down and look. He wears white. That is so that he is dressed for it, if the roof comes in. He says that it is lovely and cool, and that you can hear the next man singing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10b27f8094b94476fdb6762bd139a704, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa40389487ccc5678b899135bed3c712, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 27200
+    FrenzyExit: 26600
+    RestlessEnterVolume: 142167200
+    RestlessExitVolume: 142164000
+    FrenzyEnterVolume: 142220600
+    FrenzyExitVolume: 142211000

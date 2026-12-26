@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not All Come at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not All Come at Once
+  Description: It is out of the rain there. That was the reason. The rock sticks out over the top, and the river goes along the bottom, and neither of them can get at it. So they cut holes in the cliff, and knocked beams into the holes, and built it on the ends of the beams, forty rooms, with red doors and little curly roofs. Then people came to see it, and would not go in. They said, what is holding that up? You could see their point. So the monks put some sticks under it. They go all the way down to a ledge. You can wobble them with a finger. They do not do anything. But everybody felt a great deal better, and up they came. It has been there for fifteen hundred years. There is a new monk, and he has been told about the sticks, and he has been told not to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68dec7c8f09cd67305fb7957c5cd6c17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89f194925ecabc2ccf5c7d58e379e00f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 247194200
+    RestlessExitVolume: 247191000
+    FrenzyEnterVolume: 247259600
+    FrenzyExitVolume: 247250000

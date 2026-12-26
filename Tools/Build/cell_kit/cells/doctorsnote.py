@@ -237,7 +237,7 @@ SHOTS = {
     "straw": eye(Z * 980 + X * 160 + UP * 60, np.array([600.0, 300.0, 420.0]), UP, 88),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Wicker", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shattered", "membrane": "Clockwork", "cytoplasm": ("Leaf", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

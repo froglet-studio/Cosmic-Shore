@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Built the Town on Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Built the Town on Top
+  Description: The mud used to come up through the floor. So they said, we will have a new street, and we will have it one floor up. They did not knock anything down. They built walls along the edges of the road, and they filled it in, and there was the new street, up at the bedroom windows. For a year or two you came out of the shop and there was a ladder. You went up it to cross the road, and you came down another one. A horse fell off. Then they put a lid over the pavements as well, and everybody went in by the bedroom, and after a bit they forgot. It is all still here. There is the barber's, with his pole. There is a bank. There is a door with a bell on it. There are bits of thick glass let into the lid, to give a bit of light, and they have gone purple, and all day long there are feet going over them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d107bd4745ce47c55577c42f875059b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5190acdff0b60b9def988ce20c4751ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 102428200
+    RestlessExitVolume: 102425000
+    FrenzyEnterVolume: 102487600
+    FrenzyExitVolume: 102478000

@@ -14186,6 +14186,587 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart** (2026-12-25), three cells:
+
+- **She Only Started on Tuesday**: A small town with steep roofs and one long line of dancers going right through it, round and round and down to the other end of the world, because nobody is able to stop.
+- **The Trees Were Here First**: A palace of glass and iron with three whole elm trees inside it, two crystal fountains, a great many visitors, and some sparrows.
+- **The Goals Are Three Miles Apart**: A football match with a whole town playing in it, one enormous heap of people in the middle, and a mill stone on a wall for each goal.
+
+**Where Did You Think They Went, The Birds Won, He Asked for One More Row** (2026-12-25), three cells:
+
+- **Where Did You Think They Went**: A very long car factory with a banked race track on its roof, new cars going round it, and a ramp like a snail shell at each end that they came up by.
+- **The Birds Won**: Enormous running birds going in every direction over a wheat field, and three soldiers in a small lorry who were sent to do something about it.
+- **He Asked for One More Row**: A warship covered in carvings on its very first day, leaning right over in the harbour with water coming in at the lowest cannon doors, and the king watching.
+
+**There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down** (2026-12-25), three cells:
+
+- **There Is Still Room on the Top**: A train on a long low viaduct, full inside and full on the roof, going right round the world, with a family running after it carrying a mattress.
+- **Would Somebody Give Me a Hand**: Cable cars on a street as steep as a wall, with tall houses down both sides, and a wooden turntable at the bottom where a car is being pushed round by hand.
+- **He Has Not Taken the Mast Down**: A wooden bridge like a rainbow, made of beams that hold each other up, covered in market stalls, with a boat coming at it that has not taken its mast down.
+
+**If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are** (2026-12-25), three cells:
+
+- **If It Holds Them It Will Hold You**: A road hung on wires between two stone towers, high over a river, with twenty-one elephants walking across it to show everybody that it is safe.
+- **Everybody Is Moving, Including the Church**: A town that has been put on wheels and is going two miles down the road, church first, with the smoke still coming out of the chimneys.
+- **The Horse Knows Where They Are**: Shrimp fishers in yellow coats, each up on a great big horse, walking through the waves with a net behind.
+
+**They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down** (2026-12-25), three cells:
+
+- **They Are Waiting for It to Let Go**: A ship which was only meant to be there for the summer, held fast by the ice until it feels like letting go. The crew are playing football with goals made out of oars. The penguins have come to see what the noise is, and the dogs have houses made of snow.
+- **They Are Being Paid by the Mile**: Two railways that were being built towards each other from both ends of a country, and have just gone past each other. Nobody had told them where they were meant to meet. They waved, and carried on, because they are paid by the mile.
+- **Somebody Has Got Theirs Upside Down**: A whole crowd in a great big dish, holding up a coloured card each. Together they make one enormous smiling face, and nobody in it can see what it is. One card is wrong, and she has seen it.
+
+**Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast** (2026-12-25), three cells:
+
+- **Nobody Was Allowed to Say Anything**: A stone needle being stood on its end in the middle of Rome in 1586, by nine hundred men and a hundred and forty horses. Anybody who made a noise was going to be in terrible trouble. Then the ropes began to smoke, and one sailor shouted to put water on them, and he was right.
+- **You Have to Do That Forty Times**: A line of people going up a mountain of snow in 1898, one behind another, to look for gold. Nobody was let over the top without a ton of food, so all of them had to carry it up in bits, one sack at a time. The way down for the next sack is by shovel.
+- **They Have Been Walking Since Breakfast**: A cathedral that has not got a top yet, with a crane on it which is worked by two men walking round and round inside a wheel. They have not got anywhere. The stone has, and it does not look happy about it.
+
+**The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath** (2026-12-25), three cells:
+
+- **The Elephant Got Off Before the Station**: A railway that hangs upside down over a river, because there was nowhere left in the town to put it. In 1950 they gave a young elephant a ride on it to get in the newspapers. It did not like it, so it jumped out, landed in the river, and was quite all right.
+- **He Is Shouting at a Radio**: A camel race across a desert, where the riders are robots the size of a small boy. The owners drive along next to the track, leaning out of the window and shouting into a radio. The camels take no notice of either of them.
+- **It Is Quite Big Underneath**: A very large ship with the sea let out from under it, standing on nothing but wooden blocks, while seven people paint the bottom red. The door at the end has all of the sea on the other side, and it leaks. They have missed a bit, and there is somebody on the steps to tell them.
+
+**They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes** (2026-12-25), three cells:
+
+- **They Will Not Let Her on the Bus**: A carnival going all the way round a town in the middle of the night, with people in the middle of feather costumes as wide as the street. The steel drums are on the back of two lorries. There is a bus at the stop with its door open, and she has asked it twice.
+- **He Is Winning, but He Has Not Got Anybody on Him**: A horse race over nine hedges, with ten of the horses in the air at the same time. Five of the riders are sitting on the grass. The horse in front is a long way ahead, and has nobody on his back at all.
+- **This One Still Goes**: Fourteen things in a muddy ring, all driving into each other until only one of them is left. One is on its roof, some are steaming, and somebody has brought a caravan. The man on top of the pile has a flag and is trying to see who has won.
+
+**And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go** (2026-12-25), three cells:
+
+- **And the Wardrobe Is Coming on the Next One**: A street with far too many scooters on it, and something enormous tied on the back of every one. There is a wardrobe, a pig, a bath, a tree in a pot and a family of four. Nobody has ever found out which wire belongs to which house.
+- **He Has Taken It Up the Wrong Stairs**: A hill covered in painted houses, one on top of another, with stairs where the streets ought to be. The postman has gone up four hundred steps with a parcel, and the tall blue house it is for is round the other side.
+- **Which Way Is It Going to Go**: A tree so big that nine people are standing in the bite they have cut out of the front of it. Two more are out on boards at the back, one on each end of a very long saw. Everybody else has pitched their tent where it will not fall, apart from one.
+
+**They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again** (2026-12-25), three cells:
+
+- **They Are Half an Inch Out**: A great steel arch over a harbour, built from both sides at once, on the day the two halves are meant to meet. A man on one half is holding his hand out to a man on the other. All the boats have stopped underneath to see.
+- **Sit Still, William, You Are on the Post Office**: A model village in somebody's garden, with a church and a railway and very small front doors, and people walking down the middle of it with their knees level with the roofs. The gardener is doing a tree with nail scissors. The cat has lain down in the high street.
+- **She Won the Big Hat Again**: Thirty-four cows walking down from the mountain for the winter in one long line, each with a crown of flowers on its head and an enormous bell. The one in front gave the most milk, so hers is twice as big. The whole valley has come out to look, and some of them are on the balconies.
+
+**He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose** (2026-12-25), three cells:
+
+- **He Has Got the Wrong Boots On**: A ski race down the one side of a mountain that is far too steep. There are five of them on the way down, leaning over as far as they can go at every gate. Everybody's grandmother is behind the nets with a bell.
+- **That Is Our Sofa**: A bonfire as tall as a church, made out of doors and chairs and pallets, before anybody has lit it. The whole village is still bringing things, and there are people on the ladders passing them up. Two men are carrying something that looks familiar, and the sofa is already at the top.
+- **That Was My Nose**: A swimming race over a bit of sea that is only four miles across, with no lanes at all. There are canoes down both sides to keep everybody together, and two ferries waiting for them to go past. One of them is going the other way and having a lovely time.
+
+**It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday** (2026-12-25), three cells:
+
+- **It Takes It Eleven Miles to Stop**: A ship as long as a street, with everybody's boxes on it, being turned round in a harbour that was built for fishing boats. Four very small tugs are pulling it with ropes and two are pushing with their noses. The pilot has got as far as the ladder.
+- **You Are Sitting on the Next One**: The tallest chimney in a town that used to have forty, coming down one brick at a time. Two men are sitting on the top of it with a hammer each, and the bricks go down the middle.
+- **There Was Not an Island Here on Monday**: A ship that swallows sand from the bottom of the sea and blows it out in a great arch, and where it lands there is an island in the shape of a tree. They have sold some of it already. Somebody has been there with a deck chair since about ten o'clock.
+
+**It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners** (2026-12-25), three cells:
+
+- **It Is Quicker Than Carrying It**: A wooden trough full of water that starts in the wood at the top of the mountain and comes down to the lake on tall legs, going nearly twice round the world. Whole trees are riding down it. Two of them have somebody on, standing up.
+- **Left a Bit, It Is Your Kitchen**: A neighbour said that he was thinking of moving, so everybody came and picked up his house. There are seventy-two people under the bamboo, and it is going down the road to the four rows of stones where it will live. His granny would not get out.
+- **It Will Not Go Round Corners**: The longest car in the world on the flattest lake in the world, with an engine down each side and a tail so that it stays that way round. It goes in at one gate and out at the other, and somebody at the side has a stopwatch.
+
+**Put the Furniture On, Which One Is Ours, Now We Go Backwards** (2026-12-25), three cells:
+
+- **Put the Furniture On**: Two paddle steamers racing down a wide brown river, one just in front of the other, with sparks coming out of all four chimneys. They have burned the coal and the deck chairs, and that is most of a piano. Everybody in the county has come down to the bank.
+- **Which One Is Ours**: A square where eleven tram lines all go through the middle, in every direction, with the wires over the top. In the only place where nothing goes there is a man on a box with a long iron stick. He has never got one wrong.
+- **Now We Go Backwards**: A mountain that was too steep to go round, so the railway goes up the front of it in zigzags. At each corner the train stops, somebody waves a flag, and it goes up the next bit backwards.
+
+**I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was** (2026-12-25), three cells:
+
+- **I Have Changed My Mind**: A gorge that goes all the way round, with one thin bridge over it and somebody on the end of a very long piece of elastic. Six more are waiting on the bridge, and they have gone quiet. There are goats on the ledges and three rafts on the river.
+- **Did Anybody Bring a Towel**: A ship that has just been let go sideways, because the river was not long enough to do it the other way. All the water that was where the ship is now is standing up on the other side, over the people who came to watch.
+- **He Only Came Out to See What the Noise Was**: A lighthouse with a wave behind it that is as high as it is, and it has come round both sides. The door is on the side where the wave is not. It is open, and he is standing there with a cup of tea.
+
+**The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back** (2026-12-25), three cells:
+
+- **The Top Does Not Know Yet**: Three blocks of flats that nobody was fond of, and somebody has just pressed the button. One has only heard about it, one is broken in the middle and leaning on itself, and one is a heap with its top floor lying on it in one piece.
+- **It Is Only a Pipe, Gerald**: A pipe that goes right round the world in zigzags, so that it can stretch, and it stands on legs so that the caribou can walk under it. Nearly all of them have. Gerald has stopped to look at it.
+- **They Do Not Answer Back**: A village in the hills where nearly everybody moved away, and somebody made a doll of each of them and put it where they used to be. There are some at the bus stop, some in the field and two at school. One of the people is real, and she is waving.
+
+**It Is Only Steam, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
+
+- **It Is Only Steam**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.
+- **He Has Gone Back for His Hat**: A wire between two towers, and one person on it with a long bending pole, who was nearly across. Everybody in the square has their face up. The hat is on the other tower.
+- **He Has Run Out of Flat**: A car with a jet engine in it, going for the record on a dried-up salt lake that goes right round the world. The bang is spreading out behind it, and so is a wall of dust that has got all the way round to the front.
+
+**One Breath Each, Every One of Them Has Got a Hat On, Pull** (2026-12-25), three cells:
+
+- **One Breath Each**: The bottom of the sea, with round pieces of the top of it overhead and a boat on each. Twenty women are going up and down between the two with a hook and a net and no air at all. An octopus is watching them do it.
+- **Every One of Them Has Got a Hat On**: A city of towers, and on every roof a wooden water tank on four legs with a pointed hat. There is washing between the roofs that are the same height, and the pigeons are going round once more before they go home.
+- **Pull**: A clay pigeon shoot. Two little houses throw orange plates at one another, and most of them burst in the middle. One has got clean through, and nobody is talking about it. The real pigeon is sitting on the roof.
+
+**Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not** (2026-12-25), three cells:
+
+- **Everybody Off the Ice Please**: A skating rink with a machine going round it in long laps, laying a wet shining stripe over all the scratches. Everybody is leaning on the boards waiting, except one who has not noticed and one who is lying down.
+- **Somebody Let Go**: A hundred people have jumped out of four aeroplanes and are holding hands in the shape of a flower, all falling together. One of them is late. The ones who left early are hanging under their parachutes.
+- **He Has Got Some, Look, No He Has Not**: A river full of people shaking pans, with wooden water channels coming down to it from the hills on legs, and tents all over the banks. One of them has got his arms in the air. The shovel shop is doing very well.
+
+**There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground** (2026-12-25), three cells:
+
+- **There Is Another One Round the Outside**: A fort in the shape of a star, with a moat round it in the shape of a bigger star. It has six points so that every wall has another wall to look along it. Nobody ever attacked it, except the sheep.
+- **It Has Been Low Tide Since Nineteen Seventy**: Nine fishing ships stand on their keels in the sand, a long way from what is left of their sea. The piers go out over nothing, the cranes have their hooks down, and the lines in the sand are the years it left in.
+- **Thirteen Times Round and Then the Ground**: A pole taller than the church, and four people coming down off the top of it by their feet, on ropes that unwind. It takes thirteen turns. The fifth one stays up there and plays the flute.
+
+**It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt** (2026-12-25), three cells:
+
+- **It Curls Up and Waits**: A canal goes round a town, and eight footbridges cross it. Each is eight pieces long and rolls itself up when a boat comes, and each has got a little further than the last, from lying flat to a shut wheel holding its own tail.
+- **Point It at the Red Bit**: A new hill is pouring lava down on a harbour town, and it has already had the baker's. Thirteen hoses run up from the sea, and the whole town is out there cooling the front of it down, one bit at a time.
+- **They Grew It to Stop the Salt**: A tax on salt, and a hedge of thorns grown right across a country so that nobody could carry any past it. It winds round every village because every village asked. Six gates have queues, and everywhere else the sacks go over the top.
+
+**It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It** (2026-12-25), three cells:
+
+- **It Is Dirty Again at the Top**: A very tall building made entirely of windows, with six people hanging down the outside of it on ropes and cradles. It takes them a year to reach the bottom, and by then the top wants doing.
+- **They Drank the Lake Again**: A hill of forest is burning, and beside it lies a lake. Four aeroplanes come down one after another, skim the water with a hole open in the floor, and go up again to drop the lake on the fire.
+- **That Is a Long Way to Carry It**: A line of camels crosses the desert with slabs of salt tied to both sides, from the pans where people lever it out of the ground to a town that is waiting for it.
+
+**Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River** (2026-12-25), three cells:
+
+- **Squares, All the Way to the Sky**: A desert on its way to a railway line, and thousands of little walls of straw poked into the sand in squares to hold it still. Beyond the last square the dunes are still loose, and forty people are kneeling there with spades.
+- **Could You Send Back the Dish**: A deep canyon that goes right round the core with a village cut into each side of it, purple on one side and orange on the other. There are ledges, doors and ladders, and ropes over the gap with a basket on each.
+- **It All Goes Back in the River**: A city made of blocks of ice for one month, with lights frozen inside them. A tower stands in the middle, a slide winds down from it past the wall and the five gates, and the river it was cut from is at the bottom.
+
+**Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread** (2026-12-25), three cells:
+
+- **Please Pass on the Outside**: One great rock standing on its own, with a path of planks bolted to the outside of it that goes nearly twice round and up to a tea house on the top. There is a chain to hold, and a stretch that nobody finished, with holes for your toes.
+- **It Has Only Ever Been Shut Once**: A river mouth with a high sea on one side and a low town on the other, and two curved gates swinging shut between them. Each hangs on two long arms from an enormous ball on the bank.
+- **It Is Mostly Going to Be Bread**: A conveyor belt sixty miles long that carries a mountain, a bit at a time, over hills, two roads and three gardens to a ship. The wind takes the dust off it in one long white line.
+
+**Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It** (2026-12-25), three cells:
+
+- **Do Not Stand Under Dennis**: A hay barn with one side open, and a line of eleven people going up a stair of bales from the trailer to the roof, with a bale in the air between each of them and the next. The one in orange has just dropped his.
+- **It Throws It Over the Wood**: A snow plough train with one great wheel of blades on the front, biting into a drift and throwing it in a long arc over a wood. Behind it is a trench with straight walls, exactly as wide as a train.
+- **Nobody Has Ever Seen Them Do It**: A desert of grass with eighty-four bald round patches of red sand in it, all the same distance apart and each with a taller edge. In the largest, nine people are dancing round a fire.
+
+**They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear** (2026-12-25), three cells:
+
+- **They Have Each Got Their Own Hole**: a black volcano planted with vines, each at the bottom of its own pit behind its own small wall
+- **Somebody Said They Had Measured It**: a windmill blade as long as a street, stuck at a corner in a village
+- **It Is Nine Miles Long and It Must Not Tear**: a paper mill bent into a ring, where one sheet goes over and under every roller
+
+**Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us** (2026-12-25), three cells:
+
+- **Nobody Can Get Out**: a market where the shops are boats and so are the customers, jammed in from bank to bank
+- **There Is Nothing Holding It Up**: a dry stone wall that goes round the world three times, up hill and down, with one gap in it
+- **It Was Not Us**: rings and rings of rings flattened into a wheat field, with somebody looking down at it from above
+
+**He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There** (2026-12-25), three cells:
+
+- **He Has Never Once Hit the Mat**: a street that goes all the way round, with one boy on a bicycle, forty papers in the air and a dog at every gate
+- **One, Two, and Up She Goes**: a striped circus tent as big as the world, half way up, with everybody pulling on a rope
+- **They Are All Still in There**: a mountain of white steps, sawn into blocks, which is where the statues come from
+
+**If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine** (2026-12-25), three cells:
+
+- **If It Gets Warm We Sink**: a town on concrete legs on frozen ground, with its hot water going round the streets in pipes
+- **It Has Been Lit Since Grandfather**: a brick kiln built as one ring round the core, with a fire that walks round it
+- **He Said It Would Be Fine**: a seven tier wedding cake going down a long flight of steps, carried by four people who cannot see their feet
+
+**They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken** (2026-12-25), three cells:
+
+- **They Were All Having Their Tea**: a lifeboat going down its slip, out of a house on tall legs and into a bad sea
+- **We Do It Again Every Year**: a rope bridge being made of grass by two villages, over a deep gap with a river in it
+- **If You Can See It, It Has Broken**: a silk mill, with thousands of bobbins below and a tent of threads above them
+
+**Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One** (2026-12-25), three cells:
+
+- **Hit It Until It Stops Leaking**: one enormous barrel round the core, being pulled into shape with a rope, with the fire lit inside it
+- **Do Not Lean on That**: Ten thousand pots, put out to dry in the sun on every step and every wall and every roof. The whole street is made of pots, all the way round. It has only ever gone wrong twice. Somebody has let the goat out.
+- **France Is That One**: It is thirty-three kilometres, and she has greased herself all over like a cake tin. There is somebody in the boat with some soup on the end of a pole. She will know it by the tower. She cannot see the tower yet.
+
+**You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down** (2026-12-25), three cells:
+
+- **You Would Not Know It Was a Bridge**: There are houses on both sides, all the way along, and shops underneath them with their signs out over the street. It is only when somebody opens a back window to throw something out that you hear the river. That one leans. They have asked it not to.
+- **It Brings Its Own Lake**: a gold dredge four floors high, floating in a pond that it takes with it across dry land
+- **One of Them Is Upside Down**: They go along in single file, forty thousand an hour, jingling. They are washed, and filled, and somebody puts a lid on. Then they go past a person on a stool, who looks at every single one of them, and has just stood up.
+
+**It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast** (2026-12-25), three cells:
+
+- **It Was Too Hot Indoors**: There is no air at all. So everybody has pulled the mattress out of the window and on to the fire escape, all the way up both sides of the street, and somebody with a very big spanner has opened the hydrant. It is a quarter to four.
+- **Do Not Kink It**: It goes from there to there, and they are putting it in the ground all in one go, like a very long worm. Seven tractors have got hold of it, and not one of them may sneeze. In two years nobody will know that it was here, except the cows, who like it, because it is warm.
+- **There Was No Barn at Breakfast**: There was no barn at breakfast. By eleven it was lying about on the grass, in slices. Now everybody who can lift has got hold of a long pole, and somebody has just said the word. Lunch has been ready since ten.
+
+**Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes** (2026-12-25), three cells:
+
+- **Keep Left, Keep Left**: It opens its mouth, and they drive in, one behind the other, and somebody in a yellow coat waves both arms. Then it opens the other end, and they all drive out again, and it is another country. The roofs are different. The lorries go round and come back.
+- **It Works If Nobody Stops**: There are no lights. There are buses and bicycles, and a cow, and two people carrying a mirror, and they all go across at once, from every side. There is a policeman on a box, who has put his whistle away. It works, as long as nobody stops.
+- **Mind Your Tomatoes**: The market is on the railway line. Eight times a day somebody rings a bell, and they all pull their awnings in, and the train goes over the vegetables. Then they put them all out again. There is always one who is late.
+
+**The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went** (2026-12-25), three cells:
+
+- **The Desert Is Leaking**: At the edge of the desert there is a cliff, and the sand goes over it, all day and all night, in long yellow falls that do not make a sound. It has been at it since before there was anybody to look. Somebody has come out with a broom.
+- **Everybody Is Looking the Wrong Way**: It is all on at once, and everybody is watching the running. She has just gone over the bar, higher than anybody has ever been, and there will never be another one like it. Nobody saw. There was a pigeon.
+- **So That Is Where It Went**: They have let the water out of the moat for the first time in six hundred years. There is a suit of armour with somebody's duck in it, and a bath, and four hundred spoons. And there is the crown. They hanged a man for that.
+
+**None of Them Go Anywhere, Is He Allowed to Do That, It Is a Green One** (2026-12-25), three cells:
+
+- **None of Them Go Anywhere**: He sells doors. They stand in rows in a field, each in its own frame, and you can go through all of them. He says that none of them go anywhere. There is a line of them that starts by the gate and goes off into the air, and the one at the end is shut, and there is a light on behind it.
+- **Is He Allowed to Do That**: They all set off at once, over the bridges and round the town. The one in front has been in front all the way, and looks as if he has only gone out for a paper. The one at the back is in a rhinoceros, and has stopped for a sandwich.
+- **It Is a Green One**: They only went to get some chips. It is dark now, and it is raining, and there are a great many tents in the field, and they were all bought at the same shop. Theirs is a green one. It was by the tall flag. It was not that tall flag.
+
+**They Have Been Seen off Iceland, Pull Number Nineteen, It Was Eleven Yards Out** (2026-12-25), three cells:
+
+- **They Have Been Seen off Iceland**: A box fell off a ship in a small storm, and the lock was not much of a lock. Twenty-eight thousand ducks got out. They have been going round and round the sea ever since, over the top and back underneath, and all of them are smiling.
+- **Pull Number Nineteen**: There is a hut with a stove in it, and one man, and a row of long levers. He knows which. When he pulls one, a wire goes tight over the fields, an arm drops a mile away, and a train that has been waiting since ten past sets off.
+- **It Was Eleven Yards Out**: They measured the whole country in triangles, from one hill to another hill to another hill, and it took them thirty-one years. When they had got all the way round they were standing eleven yards from where they had started. Nobody is going round again.
+
+**It Has Got the Name All the Way Through, Whose Is the Red Sock, There Is a Space by the Bin** (2026-12-25), three cells:
+
+- **It Has Got the Name All the Way Through**: It starts as a lump as fat as a cottage, with the letters in it as big as you are. Then they pull it, and lean back, and pull it, until it has gone nearly three times round the world and you can put it in your pocket. It says the same thing all the way.
+- **Whose Is the Red Sock**: It is ten past two in the morning, and twelve machines are going round, and one person is reading. Somebody has put a red sock in. Nobody has said anything yet, but everything is coming out pink. Number six has had too much powder.
+- **There Is a Space by the Bin**: The train got in at ten to seven, and by seven everybody was here. It is all umbrellas, in rows, right down to the water. There is one place left on the whole beach, and you can see why. So can the wasps.
+
+**It Is a Boat That Does Not Go Anywhere, Somebody Has Let a Dog In, It Only Goes Forwards** (2026-12-25), three cells:
+
+- **It Is a Boat That Does Not Go Anywhere**: There is a bank of sand here that has had nineteen ships. So they painted a boat red, wrote HERE on the side of it, and tied it up with a chain that goes half way round the world. Everybody else goes past, and waves. The crew have grown tomatoes.
+- **Somebody Has Let a Dog In**: The band is playing in the park, and everybody is listening with their eyes shut. The tune goes out under the roof on its five lines and away over the trees. A dog has got the end of the trombone, and so far it is all in time.
+- **It Only Goes Forwards**: A railway engine cannot turn round by itself. So they built a table for it to stand on, and six people push. It weighs a hundred and ten tons, and it goes round quite easily, which nobody has ever got used to. The one that was done before it has gone.
+
+**Nobody Is to Look, There Is a Handkerchief in the Middle, She Is Winning All of Them** (2026-12-25), three cells:
+
+- **Nobody Is to Look**: The guard is being changed in front of the palace, and it is the hottest day of the year. A hundred and forty-four of them are standing still in wool with a bear on each head. The third from the left has gone over, quite slowly, like a tree. Nobody is to look. A boy has looked.
+- **There Is a Handkerchief in the Middle**: Two villages have got hold of one rope, and they have been pulling since dinner time over a river with a pig on the far side of the argument. The handkerchief has not moved. The rope goes all the way round and joins up at the back, and nobody has gone to look.
+- **She Is Winning All of Them**: Forty people sit in a ring at forty boards, thinking as hard as they can. One girl goes round the inside. She stops, looks, moves something, and goes on to the next one. Three have gone home already. She has got school tomorrow.
+
+**Is That All of It, It All Came Out of There, Lane Four Has a Seal in It** (2026-12-25), three cells:
+
+- **Is That All of It**: They paste the world on in strips, like peeling an orange backwards. Eight are on. One is half on, and it has most of the sea in it, and there are three to go. A dozen little ones are hung up to dry, and one of them has got two Australias. Nobody has noticed.
+- **It All Came Out of There**: Everything that was in the house is out on the grass, in the same places, with the carpets down and the lamps on. It has all got to go in the van. It did last time. The piano has got as far as the ramp, with four people under it and a cat on the top.
+- **Lane Four Has a Seal in It**: They built a pool in the sea, so that you could swim in the sea without being in the sea. It has eight lanes, and there is a seal in one of them who has been told, and was very polite about it. Now and then a wave comes over the wall to see how it is going.
+
+**Yours Is the Third Drawer Up, Has Everybody Washed Their Feet, It Is Only Raining on Number Six** (2026-12-25), three cells:
+
+- **Yours Is the Third Drawer Up**: A hotel that is one very large chest of drawers, bent round until the ends met. Every room is a drawer. You get in, and somebody pushes you shut. It is quite comfortable, but it is best not to sneeze, or everybody has to say bless you. The feet are other guests.
+- **Has Everybody Washed Their Feet**: They have picked all of it. It is in the big tub on legs, and nine people are walking about on it, singing a song with forty verses. The juice comes out of a pipe at the bottom, where there are people with buckets. You will have had some.
+- **It Is Only Raining on Number Six**: There are fifteen tables in this restaurant and it is raining on one of them. The cloud came in with a party of four, and they went, and it did not. The waiter is holding an umbrella and has said that he is very sorry, and that it does seem to like fish.
+
+**Has This Got a Second Floor, There Are No Brakes As Such, Bring Your Other Shoes** (2026-12-25), three cells:
+
+- **Has This Got a Second Floor**: Fifty moving stairs in the air, some going up and some coming down, and everybody on them holding on to the rail. Most of them get to a floor. A floor is about as big as a table. One of them does not get to anything, and there is a man at the top of it, looking.
+- **There Are No Brakes As Such**: Three wheels, a plank and a sail, on a beach as flat as a table. Twenty-six of them are all going for the same flag, and a few are doing it on two wheels. In the middle of all this there is a woman with a very small dog called Admiral. She was here first.
+- **Bring Your Other Shoes**: Twice a month the sea comes in to have a look at the church. They put out planks end to end across the square and everybody walks along them, one way or the other, with their cases. The band has rolled its trousers up and carried on. So has the waiter.
+
+**It Took a Thousand Years to Make One, It Went In With a Red Sock, Third One Along, With the Bear on It** (2026-12-25), three cells:
+
+- **It Took a Thousand Years to Make One**: They cut the bog up with a long spade and it comes out like cake. Then they stand the pieces up in little castles, four leaning and one on top, hundreds of them, and go home, and the wind does the rest. Under the grass it is all water, standing up. The donkey has done his bit for today.
+- **It Went In With a Red Sock**: The washing of the whole city comes here. It is beaten on a stone, boiled in a copper as big as a house, and hung out by colour in two storeys, all the way round. They have never lost a shirt. That one is yours. It used to be white.
+- **Third One Along, With the Bear on It**: A bee can not read, so somebody painted a picture on every door, a moon, a tree, a heart, a house. There are seventy-five doors and nobody ever goes in the wrong one. The third one along has a bear on it. There is also a bear.
+
+**It Goes Over Every Single Hill, You Can See Them From Space, It Only Wants the Tins** (2026-12-25), three cells:
+
+- **It Goes Over Every Single Hill**: There was a way round every one of these hills. The wall goes over the top. It has a tower at each bend with a fire on the roof, and when one man lights his, the next one sees it and lights his too, apart from the two who are asleep. A man on the other side has brought a ladder. He says that he is just looking.
+- **You Can See Them From Space**: Ten small boats, and each has more lamps on it than the whole town. The light goes straight down through the water, and the squid come up out of the dark to see what it is, which is how it works. The moon is out as well. Nobody has noticed.
+- **It Only Wants the Tins**: It is a magnet as big as a house, and it has got nine cars on it. Every one of them was somebody's favourite. They go in at one end of the press as a car, and they come out at the other as a cube. The dog at the gate is called Duchess and she is no trouble.
+
+**Do Not Sneeze Down There, Good Evening, Everyone, Nobody Step on It Yet** (2026-12-25), three cells:
+
+- **Do Not Sneeze Down There**: A tower nine floors high with no bricks in it, only people, each lot standing on the shoulders of the lot below. The top floor is six years old and has a hand up, which is how you know that it counts. There is another one round the back that has started to lean, and the whole town is holding them both up.
+- **Good Evening, Everyone**: When the hay is cut they hang it on poles to dry, and it comes out about as tall as a person, with shoulders. There are more than a hundred of them in the field and they all face the road. Two people are walking home along it with a lamp each. They are not running. One of the heaps is looking the other way.
+- **Nobody Step on It Yet**: They have been up all night doing the street in petals, and every family has made one square. It goes nearly all the way round. The last lot are still on their knees with the baskets, because somebody ran out of yellow, and the procession has just come round the corner behind them.
+
+**Pull, and Do Not Stand Underneath, Do Not Look at the Blue Bit, That Was One Ring** (2026-12-25), three cells:
+
+- **Pull, and Do Not Stand Underneath**: Two towers on wheels, each as tall as a church and held together with cane, are being pulled through the town by everybody in it on ropes. The wheels have eyes, so as to see the road. There are people on every floor and on every roof, and the brakes are a man with a piece of wood.
+- **Do Not Look at the Blue Bit**: A glacier with six great cracks in it and a line of people going across, all on one rope. When they come to a crack they put a ladder down flat and walk over it. Someone has marked the way with little flags. The man at the tent said that he would just stay and mind the stove.
+- **That Was One Ring**: Six men with hammers are beating a small packet, and there is gold in it, getting thinner. On five tables you can see how big it was, and how big it is after lunch. It is going on the roof, which is about two thirds done. Somebody opened a door, and some of it is going to be the sea's.
+
+**Pass the Salt Along, Would You, After the Drum, Not on the Drum, It Needs a Bit More of Something** (2026-12-25), three cells:
+
+- **Pass the Salt Along, Would You**: Every table in the village has been put end to end down the middle of the street, and the street goes nearly twice round the world. Everybody is at it. There is soup, and a pie, and a fish that is looking up. The salt is at the other end and it was asked for some time ago.
+- **After the Drum, Not on the Drum**: A race for long thin boats with a dragon's head on the front, a drummer behind it and everybody else paddling. Six of them are going very fast. The seventh is round the other side going in a circle, because half of them were looking at a duck.
+- **It Needs a Bit More of Something**: A pan of rice as wide as the square, with prawns round the edge that are all looking at you, and lemons. Seven cooks are stirring it with oars from the tops of ladders. Underneath is the fire, and going away round the world is the queue, and everybody has brought a plate.
+
+**Closed on Account of the Volcano, It Has No Brakes, It Is a Bath, You Go In Between the Toes** (2026-12-25), three cells:
+
+- **Closed on Account of the Volcano**: A smoking mountain with a railway up one side and a cafe all the way round the top. The chairs are stacked and the last train is going down with everybody in it. There is one man still at a table, who has not decided between the cake and the other cake, and the waiter is being very good about it.
+- **It Has No Brakes, It Is a Bath**: A race down a very steep hill with straw along both sides, for things that were not made to race. There is a bath, a piano, a bed, a sofa, a shed and a banana. One of them took that bend perfectly, and then there was another bend.
+- **You Go In Between the Toes**: A rock with straight sides and a palace on the top, with a swimming pool. The only way up is a stair that begins between two enormous stone paws and goes on round the outside. The rest of the lion fell off some time ago. The gardens at the bottom are perfectly square and the water still works.
+
+**They Have Put the Cup on the Library, It Goes On the End of That One, Undo Your Seat Belt** (2026-12-25), three cells:
+
+- **They Have Put the Cup on the Library**: A model of a new town, made of white card, with bits of sponge on pins for trees and blue paper for the river. A very big hand is putting in one more tower. There is a cup of coffee where the library goes, and the cat has sat down on the hospital.
+- **It Goes On the End of That One**: A big ship that is being put together out of slices, like a loaf the wrong way round. A crane is holding the next one, and you can see into everybody's bedroom, and somebody is in the bath. There is a lady on a stand with a bottle, and she has been practising.
+- **Undo Your Seat Belt**: A road across a frozen lake, which will not be there in April. The lorries go along it a long way apart with their doors open, in case. There is a cafe on skis with a very big cup on the roof, one crack that is longer than it used to be, and a place at the bottom where it is April already.
+
+**He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass** (2026-12-25), three cells:
+
+- **He Has Had That Pole Since His Father**: Thirty-three fishermen, each sitting on his own pole in the sea with the waves going by underneath. Now and then one of them has got something. There is one new pole with a ribbon on it and nobody up there. On the beach are the bicycles, the baskets and a cat who has been here since four.
+- **He Was Only Cooking His Supper**: Eleven hills with a tower on every one, and fires on the towers, each one lit by somebody who had just seen the one before. It is the fastest message there is. It started with a man and three sausages, and it stops at the last tower but one, because the next man is asleep in bed.
+- **It Is Only a Kind of Grass**: A tall new building in a cage of poles, all of it bamboo and every joint tied with string. Men are walking about on it nine floors up with no ropes, handing each other more. Two lorries are bringing some that is a good deal longer than they are, and round the back it is still growing.
+
+**It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow** (2026-12-25), three cells:
+
+- **It Does That When You Sit on It**: A very tall sand dune with three twisted arms. When anybody slides down it on a tray, the whole hill hums, and you can see the sound going out in rings. Four people have come with horns to play along, and one is lying down with his ear to the sand. The camels have gone round the other side.
+- **The Tomatoes Have Drifted**: A lake with long gardens floating on it, rows of tomatoes and beans on rafts, with houses on legs at the top. People row with one leg so as to have both hands free. One garden has come undone and is sailing up into the air with somebody still watering it, and underneath there is a cat who jumps through a hoop.
+- **It Is Two Seconds Slow**: A garden of enormous stone things for telling the time. There is a staircase to nowhere as high as a tower, with two curved arms to catch its shadow, two bowls you can stand inside to read the sky, and twelve small ones in a ring. The king has come out with an umbrella and is looking at his watch.
+
+**It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful** (2026-12-25), three cells:
+
+- **It Has Rained Once This Year**: A dry world where all the bushes have ended up in stripes, like a tiger, because each one lives on the water that the last one dropped. There is one cloud and everybody has gone to stand under it with their arms up. The goats have the rest, and there is a long queue at the well.
+- **We Counted Them Twice**: More than forty round hills, all exactly alike, standing in shallow water with rice in it. People are counting them and putting a flag on each one. One has a door, two windows and smoke coming out of it, and one is twice as tall as the rest and was not there yesterday.
+- **It Might Come in Useful**: A rubbish tip in very good order, with a heap of chairs, a heap of bicycle wheels, a heap of fridges, a heap of pianos and a heap of lamps. A crane has got hold of one more piano. The man in charge sits in an armchair on a carpet, and the people in the queue are taking things home again.
+
+**The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There** (2026-12-25), three cells:
+
+- **The Other Half Must Be Somewhere**: A round mountain that has been cut straight down the middle, with a flat side as high as a town. There are three tents hanging on it by a rope with people going to bed in them. Its skin is coming off in layers at the back. The other half is lying round the far side of the world, where nobody has looked.
+- **He Wanted Somewhere Quiet**: A very steep rock in the sea with six hundred steps going round it to a ledge with six stone huts on it, like beehives. It is covered in puffins, who are not quiet, and three of the men have got their fingers in their ears. There is another rock with no room left on it at all.
+- **It Is a Bit Breezy Out There**: A drilling platform on four striped legs in very high waves. It has a tower with a pipe going all the way down, a flame on the end of a long arm, and rooms like boxes. A helicopter is having a fourth go at landing, and four hats have already gone.
+
+**Do Not Drop Your Keys, It Is All Tomatoes, The Small Ones Are at That End** (2026-12-25), three cells:
+
+- **Do Not Drop Your Keys**: A pale flat reef with a perfectly round hole in the middle of it, going straight down. There are long stone teeth under the edge from when it was a dry cave, and five divers on a rope. Everything that anybody has ever dropped is at the bottom, and it is quite tidy.
+- **It Is All Tomatoes**: Eight long tunnels of white sheets that go all the way round, with tomatoes on strings inside every one. One small house in the middle has a garden and two cows. She has said no eleven times, and three men have come with a form.
+- **The Small Ones Are at That End**: A long beach that the sea has thrown up in four steps and sorted by size, from peas at one end to potatoes at the other. The boats have to be pulled up it with a winch every time, and there are tall black sheds along the top.
+
+**Set Your Watch by It, Do Not Get It in Your Eyes, Nobody Was Playing** (2026-12-25), three cells:
+
+- **Set Your Watch by It**: A warm lake with mountains round it and a storm standing over the middle, throwing ten bolts of lightning at once. It gets here at seven every night and goes home at five in the morning. Everybody has brought a chair out on to the end of their house to watch.
+- **Do Not Get It in Your Eyes**: Towers of salt and stone like cauliflowers, standing in a lake that used to cover them. The shore goes up in steps, one for every year the water went down. There is a good jetty with a good boat tied to it, and they are both a long way up in the air.
+- **Nobody Was Playing**: A field of snow that the wind has rolled up like carpets, fourteen of them, with a hole down the middle of every one and a track behind it. A snowman was there the whole time and did not see anybody do it.
+
+**He Only Meant to Land for a Minute, Stand Back a Bit Further Than That, Excuse Me** (2026-12-25), three cells:
+
+- **He Only Meant to Land for a Minute**: Nine mountains with straight sides and flat tops, like tables, each with plants on it that do not grow on any of the others. Waterfalls come off the edges and turn into nothing on the way down, and two of the tables have a cloth of cloud on. A small aeroplane is stuck in the ground on one of them.
+- **Stand Back a Bit Further Than That**: The whole front of a glacier, leaning out over the sea, with one piece of it as big as a church already on the way down. There is a ring of splash, three waves going away from it, and three boats that have changed their minds.
+- **Excuse Me**: Thirty small grey volcanoes with cold mud in them. Some have a bubble at the top that is nearly ready, and some have just gone pop. Several people have come to look, and three of them have brought an umbrella.
+
+**Nobody Put Them There Either, It Never Gets to the Bottom, A Hill With the Top Rubbed Off** (2026-12-25), three cells:
+
+- **Nobody Put Them There Either**: Frozen ground where every stone has walked to the edge of its own small hill of mud, until they are all standing in rings. In eleven places the ice has grown up in thin needles with a boulder on top. One stone is in the wrong ring and two people are discussing it.
+- **It Never Gets to the Bottom**: A ridge goes all the way round, with a sea of cloud on one side that is too full. It pours over at every low place in the ridge, slides down towards a sunny valley with houses in it, and is gone before it lands. Somebody in the hut on the top is out with a broom.
+- **A Hill With the Top Rubbed Off**: Rings of rock, one inside the next, that were once a round hill in layers like an onion. The hill itself is drawn over the top of them, thinner the higher it goes, with a slice cut out so you can see in. Two people are looking at it from a tin with a window, and nine camels are walking over it.
+
+**The Moon Does Most of the Work, It Is a Bridge and Also a Ferry, Let It Go Over** (2026-12-25), three cells:
+
+- **The Moon Does Most of the Work**: A stone dam goes all the way round, with the sea on one side and a full pond on the other, and eight pairs of gates that the sea pushes open by itself. The mill sits on the dam with its wheel underneath. The moon is up there with three ropes tied to the top of the water.
+- **It Is a Bridge and Also a Ferry**: Two towers on each side of a river with a great beam across the top of them, and no road. A platform with four cars and one bicycle on it hangs from the beam on very long wires, and everybody else is waiting in a queue while a ship goes under.
+- **Let It Go Over**: A railway goes right round a mountain under a long wooden roof, and three avalanches are coming down, over the roof and off the edge. A train with a wedge on the front of it as big as a house is throwing snow out of the way in the gap.
+
+**You Can Hear It Groaning From the Next Town, Mrs Wu Has Got Her Radio On, It Got Up Behind the Fourth One** (2026-12-25), three cells:
+
+- **You Can Hear It Groaning From the Next Town**: A river with five great wooden wheels in it, each one as tall as a church, lifting jars of water up to a stone channel in the sky. The channels go off on tall arches over the flat roofs of a town.
+- **Mrs Wu Has Got Her Radio On**: Four walls of flats, nine floors high, folded round a yard. Every balcony has something on it, such as shirts on poles, a tree in a bucket, a bird in a cage or somebody waving. A wedding cake is coming down on a rope.
+- **It Got Up Behind the Fourth One**: Thirteen stone towers in a row along the top of a hill like the teeth of a comb, with the sun coming up behind them, and one person on a step looking at it. Everybody is holding hands. There is a fort with three walls on the other side.
+
+**Do Not Go Over the Bump, Whatever You Do, Do Not Let Go, Hello, Can You Hear Me Over There** (2026-12-25), three cells:
+
+- **Do Not Go Over the Bump**: A car as big as a football pitch, with eight tracks and a man in each corner, taking a rocket and its red tower along a road of river stones. There is a shed with the biggest door in the world, a launch pad on a hill, and crocodiles watching.
+- **Whatever You Do, Do Not Let Go**: A long street with houses on both sides and a parade going along it, with balloons as big as houses. There is a dog, a teapot, a fish, a potato and a duck with a hat full of rain, and people holding on to all of them.
+- **Hello, Can You Hear Me Over There**: A ship on top of the sea with a long cable coming out of the back of it, down through the dark and over all the hills on the bottom, to an island with a hut on it. Fish with their own lights are having a look.
+
+**The Next Bend Is on Thursday, It Has Only Ever Been to the Other Side, It Has Been Told to Move Back a Bit** (2026-12-25), three cells:
+
+- **The Next Bend Is on Thursday**: A red desert with one road going right round it, and one lorry with four trailers on the road. There are flat-topped mountains, wind pumps, kangaroos, and a pub with nothing on either side of it.
+- **It Has Only Ever Been to the Other Side**: A wide river with a ferry in the middle of it that pulls itself across on a chain. You can see right down between the waves to the bottom, where the chain lies, and there are fish going past it.
+- **It Has Been Told to Move Back a Bit**: A striped lighthouse standing on beams and rollers on a long piece of railway, being pushed away from the edge of a cliff by five men, while people watch from chairs. There is a round pond where it used to be.
+
+**Hello, Is Anybody There, Mind the Chimney, This Used to Be Somebody's Shirt** (2026-12-25), three cells:
+
+- **Hello, Is Anybody There**: A radio dish as wide as a valley, held up on posts over a green country of hills like eggs. Three towers stand round it with a cabin hung between them on wires, and two people are walking about on it in shoes like dinner plates.
+- **Mind the Chimney**: A whole house on its way down the river on a barge, with a floating crane holding it from above, the curtains still up, a cat on the roof and a lady on the front step. Everybody is waving from the bridges.
+- **This Used to Be Somebody's Shirt**: A paper mill in a ring, with a water wheel, ten great hammers, tubs with a man shaking a sieve at each one, a press and a mountain of rags. Over it all there are hundreds of sheets hung on ropes to dry.
+
+**It Was Not Here on Wednesday, You Can Only See It From Up There, The Daisies Are a Bit Slow** (2026-12-25), three cells:
+
+- **It Was Not Here on Wednesday**: A new black volcano standing up out of the sea, throwing hot rocks about, with lava going down it in three streams. There is a beach round the bottom with two flags, some seals and one tomato, and ships have come to look.
+- **You Can Only See It From Up There**: Green hills with a great long horse cut into the side of one, and the whole village standing along it with hammers. There is a village, a ring of old banks on the far side and two small aeroplanes.
+- **The Daisies Are a Bit Slow**: A flower clock as big as a park, standing on iron legs, with a hedge round it and two gardeners on planks. All its gears are underneath, and a wooden bird is coming out of a hut to say the time.
+
+**She Came in Two Hundred and Fourteen Boxes, They Are Not Really There for the Fish, The Boats Go By Upstairs** (2026-12-25), three cells:
+
+- **She Came in Two Hundred and Fourteen Boxes**: A giant copper lady half put together, with her head on the ground looking at the sky, one hand up inside a scaffold with a torch in it, and an iron ladder standing where the rest of her will go.
+- **They Are Not Really There for the Fish**: A shell of ice with a village of tiny huts on it, each one round a hole, with a stove, a chair and a man. Underneath it is dark green, with lines hanging down and a very old pike.
+- **The Boats Go By Upstairs**: Flat fields at the bottom of what used to be a sea, with a wall of earth all the way round, windmills along the top, and ships going past higher than the roofs.
+
+**They Are All Going the Other Way, They Do Not Like to Be Hurried, It Is Only an Island If It Has a Tree** (2026-12-25), three cells:
+
+- **They Are All Going the Other Way**: Thirty pools winding up round the core like a stair, with a waterfall from each one to the next and big fish jumping up every one of them, all the way to a dam with a lake behind it.
+- **They Do Not Like to Be Hurried**: Six rafts of poles with hundreds of oysters hanging down from them on ropes over the floor of a bay, and a man on a box on every raft.
+- **It Is Only an Island If It Has a Tree**: Thirty small round islands, each with a house and a tree, joined by little arched bridges, and one with a whole castle on it that somebody began for his wife. Sailing boats go between them.
+
+**Nobody Has Told Them It Is Over, It Has Never Been in a Hurry Either, It Goes Down When You Put the Kettle On** (2026-12-25), three cells:
+
+- **Nobody Has Told Them It Is Over**: Iron forts standing in the sea on long legs, seven to a set, with thin bridges between them. There are cormorants on some of the roofs, and tomatoes on two.
+- **It Has Never Been in a Hurry Either**: A digging machine as big as a town, with a wheel of eighteen buckets that is taking a slice off a hill, and a belt along its back that puts the hill down again on the other side.
+- **It Goes Down When You Put the Kettle On**: A town of small houses with six great iron cages standing in it. Each cage has a round tank inside that goes up as it fills with gas, and one of them is empty because they took the tank away.
+
+**They Walked, If You Must Know, It Has to Break on the First Go, They Are Taking the Lake Away** (2026-12-25), three cells:
+
+- **They Walked, If You Must Know**: A green island with rows of giant stone figures standing with their backs to the sea. Some are still in the rock where they were cut, some have fallen over, and two are being walked along the road on ropes.
+- **It Has to Break on the First Go**: A very big ship on its slipway, a moment after it was let go, with the props falling away, the chains getting up off the ground on both sides, and the bottle still on its string.
+- **They Are Taking the Lake Away**: A frozen lake being cut into squares. A road of black water runs all the way round it with blocks of ice floating along it one behind another, to three tall sheds with ramps up to the door.
+
+**Nobody Has Come Back for Them, Yes, Yes, Yes, There Is Only One Front Door** (2026-12-25), three cells:
+
+- **Nobody Has Come Back for Them**: Great round stones lying about on a beach, cracked all over with yellow in the cracks. Some are still half in the cliff, and one has come open with somebody sitting in it.
+- **Yes, Yes, Yes**: Twenty-three oil pumps with heads like horses, nodding all over a round field, every one at a different place in its nod.
+- **There Is Only One Front Door**: Nine round houses made of earth, every one a plain wall outside and four floors of balconies inside, with a smaller ring in the middle and a hall in the middle of that.
+
+**Take the Second Exit, They Are Only Resting, They Change the Rope When It Breaks** (2026-12-25), three cells:
+
+- **Take the Second Exit**: A ball of roads in the air round a town. It has twelve roundabouts, every one has five roads, and every road goes to another roundabout.
+- **They Are Only Resting**: A desert yard full of old aeroplanes, all parked the same way, with silver paper over their windows. One has lost its nose and one has lost a wing, and two more are just coming in.
+- **They Change the Rope When It Breaks**: Thirteen pillars of rock with a small monastery on the top of each one, and somebody half way up beside every pillar in a net.
+
+**Mind the Blue, It Is Not a Lake, It Is Lunch, We Put Them Like That on Purpose** (2026-12-25), three cells:
+
+- **Mind the Blue**: A dyers' yard with more than a hundred round vats of colour set side by side, men treading in them, and long wet cloths hung over tall frames so that they come down on both sides.
+- **It Is Not a Lake, It Is Lunch**: A bog full of cranberries on the one day of the year that it is flooded, with the berries floating in great round rafts, a yellow rope round each, and pipes lifting them over the bank into lorries.
+- **We Put Them Like That on Purpose**: A sea wall right round the world, made of concrete things with four legs that are heaped up three deep. Waves come in on one side and lose their way in the gaps, and there is a quiet harbour on the other.
+
+**It Opens in the Middle on Thursdays, Four Thousand Front Doors, It Takes All Day to Go Round** (2026-12-25), three cells:
+
+- **It Opens in the Middle on Thursdays**: Two roads of planks laid over boats, going right round a sea and crossing twice, so that they rise and fall in waves. One of them has been opened, with its loose boats floated to one side, and a ship under full sail is in the gap.
+- **Four Thousand Front Doors**: Seven round towers built for pigeons, each with a curl of birds coming home to it. Three of them have a side fallen out, so that you can see the rows of square doors and the ladder that turns on a pole.
+- **It Takes All Day to Go Round**: Fifteen round fields in a desert, each drawn by a long arm on wheels with water falling from it. The wheat is one colour behind the water and pale in front of it, and there are lizards at the edges.
+
+**It Has Not Rained Since 1971, It Would Like to Lie Down, Neither of Them Moves** (2026-12-25), three cells:
+
+- **It Has Not Rained Since 1971**: Fifteen nets stood up along the ridges of a dry mountain while a cloud goes through them in long rolls. The cloud has a gap in it behind every net, and pipes run down to round tanks and tomatoes. There is a very large beetle standing on its head.
+- **It Would Like to Lie Down**: Four radio masts as thin as ladders, each held up by fifteen wires and sending rings of noise out from the top. Below them are fields with hedges, cows, and a hut at the foot of each mast. Somebody is going up one of them in a lift.
+- **Neither of Them Moves**: Three huge fields ploughed in long lines, with a steam engine on each side of every field and a see-saw plough on a wire between them. The part that has been ploughed is a different colour, and the gulls are behind the plough.
+
+**Do Not Drop Anything, It Goes In Empty, The Beams Are for Standing On** (2026-12-25), three cells:
+
+- **Do Not Drop Anything**: A bowl of mesh in a hollow of the hills, and hung over the middle of it, on cables from three towers, a three-cornered bridge with a round room under it.
+- **It Goes In Empty**: Eight nets as big as houses along one shore, each hung from four bent poles on the end of a beam, with stones on ropes to balance it. Each one is a bit further down than the last.
+- **The Beams Are for Standing On**: A great mosque of mud, all buttresses, with three towers and rows of beams sticking out of it. People with baskets are running to it from the mud pits, and it is orange as far up as they have got with the mending.
+
+**It Heard Them Coming, Once, They Built It on Wool, The Lake Came Up the Garden** (2026-12-25), three cells:
+
+- **It Heard Them Coming, Once**: Three round concrete dishes and one long curved wall on a beach, all looking out to sea. An aeroplane is coming to each dish, with the noise spreading out in front of it in arcs.
+- **They Built It on Wool**: A railway that goes round a world of bog on a raft of branches and fleeces. The raft is pressed down under the train and rises in a wave before and behind it, and the sheep have stopped to look.
+- **The Lake Came Up the Garden**: A house on a lawn, with the ice of the whole lake pushed up over the fence towards it in stacks of plates. A gnome stands in a gap where the ice went round it, and there are fishing huts out on what is left.
+
+**It Is Coming, but There Is Time for Tea, It Lets Them In, Quick, Take the Roof Off** (2026-12-25), three cells:
+
+- **It Is Coming, but There Is Time for Tea**: A glacier coming down a valley all the way round the world, in curved bands, with a string where a row of flags used to be and the flags bent like a bow below it. There is a hut on it, with two people at a table.
+- **It Lets Them In**: Heart-shaped walls of stone built on a tidal flat, that let fish in when the sea is high and keep them when it goes. Curls of tide hang over them.
+- **Quick, Take the Roof Off**: A hill town of round white houses with cone roofs of loose stone, and one of them has its roof in a heap on the ground.
+
+**They Said It Would Be Out by Friday, Nobody Is Driving Any of These, They Can Only See the Front of It** (2026-12-25), three cells:
+
+- **They Said It Would Be Out by Friday**: A great round hole in a desert, going down in ledges, with fires burning on every ledge because somebody lit the gas fifty-four years ago. The drill that began it is lying on its side in there, and people have come with tents to sit round the edge.
+- **Nobody Is Driving Any of These**: A railway yard on the inside of a great hoop, where one line goes over a little hill and splits and splits again into sixteen. An engine pushes the wagons up from behind, and after the top they roll down into the right train by themselves.
+- **They Can Only See the Front of It**: Behind the scenes of a theatre that goes all the way round, with painted trees held up by sticks and bags of sand, ropes going up to a floor made of slots, a sheet of tin for the thunder, a dragon with people in it, and a curtain with somebody peeping through.
+
+**The Wind Reads Them Out, You Go Up It on a Donkey, It Gets Smaller Every Time Round** (2026-12-25), three cells:
+
+- **The Wind Reads Them Out**: Nine mountains with a tall pole on the top of each, and ropes of little flags from every pole to the next one and down to the ground all round. The colours always come in the same order, and the wind blows them all the same way.
+- **You Go Up It on a Donkey**: Six round towers with the road on the outside, winding up and getting narrower to a little room with eight windows. There are donkeys on the way up, and a city of flat roofs all round the bottom.
+- **It Gets Smaller Every Time Round**: A field of wheat on the inside of a great hoop, cut from the outside in, so that the lines all go round what is left. In what is left are four hares, two mice, a pheasant and a fox, and the machine is coming round again.
+
+**They Found the Road With a Stick, It Has Only One Chance to Unfold, It Goes In as a Brick and Comes Out as a Ribbon** (2026-12-25), three cells:
+
+- **They Found the Road With a Stick**: A road cut down through very deep snow, all the way round the world. The walls are in layers with one layer to a storm, there are three buses along the bottom, a machine throwing the last of it over the side, and flags on top where somebody felt for the road.
+- **It Has Only One Chance to Unfold**: A space telescope half way through opening, with a mirror of eighteen six-sided pieces and one wing still coming round, a small mirror out in front on three long legs, and a sunshade of five sheets each pulled out flat.
+- **It Goes In as a Brick and Comes Out as a Ribbon**: A steel works wound round the core. A bucket tips, a thick red hot brick goes in, and thirteen pairs of rollers make it wider and thinner until a man at the end is rolling it up.
+
+**The Client Is Not in a Hurry, They Are Going to Meet in the Middle, Two Leaves and One That Has Not Made Up Its Mind** (2026-12-25), three cells:
+
+- **The Client Is Not in a Hurry**: A cathedral of nine tall towers like dripped sand, some finished and some only up to the knees, with cranes growing out of them and scaffolding on nearly everything. Inside, every pillar is a tree that branches and branches again to hold up the roof.
+- **They Are Going to Meet in the Middle**: Two tunnels dug from opposite sides, each a long sleeve of wall in rings with a train of carts in it, and at the front of each a machine with a wheel of teeth. There is one thin wall of chalk left, with an ear against it on both sides.
+- **Two Leaves and One That Has Not Made Up Its Mind**: Thirteen hills of tea, with every hedge clipped into a row that keeps to one height all the way round, so that the whole world looks like a thumb print. There are pickers with baskets and a drying shed on some of the tops.
+
+**You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet** (2026-12-25), three cells:
+
+- **You Cannot See What Is Holding It Up**: A road all the way round the world above a sea of cloud, hung from seven tall masts on fans of cable. Both sides of every fan match, because each one has to pull as hard as the other.
+- **Each One Has Its Own Temperature**: A hot spring as wide as a field, in rings of colour, each ring being whatever likes to live in water exactly that hot. The orange runs over the edge in fingers. There is a boardwalk, a herd standing in the warm, and a hat.
+- **Nobody Has Managed It Yet**: A town on a river with two islands and seven bridges. An orange ribbon shows the longest walk that there is over the bridges without using one twice, and it stops with the orange bridge still to go, because every bit of land here has an odd number of bridges.
+
+**There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door** (2026-12-25), three cells:
+
+- **There Is Not Much Behind It**: Five palace fronts, two floors of columns with the roof broken in the middle on purpose, cut into one striped cliff that goes all the way round. Each has a door as high as a cathedral's and one small empty room behind it.
+- **It Goes Over Its Own Tail**: A railway that climbs a mountain in loops, each one coming back over the top of itself. The train is so long that the engine is on the bridge while the last carriage is still underneath, and the driver and the guard are waving.
+- **Do Not Slam the Door**: A village at the bottom of a round valley after nine days of snow. The whole side of the valley is one sheet of it in courses, with fences holding it, a crack that was not there yesterday, and a great curl hanging over the top with nothing under it.
+
+**It Is Stuck, The Back Row Gets What Is Left, Everybody's Washing Is Grey** (2026-12-25), three cells:
+
+- **It Is Stuck**: A canal through sand that goes right round the world, with a very long ship wedged across it from bank to bank, one small digger at its nose, and a queue of ships behind.
+- **The Back Row Gets What Is Left**: Fifteen windmills standing in the sea in rows. A corkscrew of wind comes off the ends of the arms of each one and gets wider and looser until it reaches the next.
+- **Everybody's Washing Is Grey**: A town of brick ovens shaped like bottles. Some are lit and smoking, and some are cold and open, with clay boxes piled up inside them, among small houses and lines of washing.
+
+**Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter** (2026-12-25), three cells:
+
+- **Nobody Told Them Where to Go**: Three tall boards of pins round the core, with slots underneath. Every ball that falls goes left or right by chance ten times, and all of them together always make the same hill.
+- **The Wave Is Not Going Anywhere**: A river that runs right round the core, with three waves in it that stand still while the water goes through them, a rider on each and a queue on the bank.
+- **Nobody Has Made Any Batter**: A sea that is starting to freeze. Hundreds of round plates of ice with turned-up edges ride up and down on the swell, with three long gaps between them.
+
+**There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping** (2026-12-25), three cells:
+
+- **There Is Only the One Rope**: Three steep hills with a railway up each. Two cars hang on the two ends of one rope that goes round a wheel at the top, so they always pass each other in the middle.
+- **Mind the Anchor**: A beach where great ships are being taken apart. One is whole, one is cut into slices, one is half gone, and one has only its ribs left, with a football inside.
+- **Do Not Look Now, but the Ladder Is Slipping**: A ladder slipping down a wall, drawn at every moment of it, twelve times over. The straight ladders make a curved star with six points round the core, and the man half way up goes round a perfect circle.
+
+**They Go Along Together for Six Miles, You Can Walk Right Over It, It Looks Like Rain** (2026-12-25), three cells:
+
+- **They Go Along Together for Six Miles**: A dark warm river and a pale cold one that have met and run along in one bed, side by side, with curls all down the line between them.
+- **You Can Walk Right Over It**: A flat striped field with twelve square yards dug down into it, a tree in each, and rooms with round-topped doors in all four walls.
+- **It Looks Like Rain**: One of each kind of cloud at its own height, from the flat grey one on the hills up to the hooks of ice, and a storm cloud that goes up through all of them and spreads out sideways at the top.
+
+**Six Sides, and Nobody Drew Them, Is Anybody Going to Be Sick, It Is Cooler in the Basement** (2026-12-25), three cells:
+
+- **Six Sides, and Nobody Drew Them**: The top of Saturn. Bands of cloud go round a hole in the middle, and the fast wind among them has six straight sides, with an Earth hung beside one corner to show the size.
+- **Is Anybody Going to Be Sick**: Four mountainsides with one road over all of them and forty-eight bends in it. There is a bus stuck on a bend, some people on bicycles, and soup at the top.
+- **It Is Cooler in the Basement**: A mud town in the desert with a tall wind tower on every big house. The wind goes in hot at the top and comes out cold at the bottom, over the water that is the core.
+
+**It Is Trying to Undo Itself, If You Fall Out, You Saw It in Half, It Is Touching the Roof** (2026-12-25), three cells:
+
+- **It Is Trying to Undo Itself**: A rope being made all the way round the core. Three strands of yarn, each twisted one way, are let go together and wind round each other the other way, under the beams of a long shed.
+- **If You Fall Out, You Saw It in Half**: Six floating islands made of cut reeds laid crosswise, with reed houses, lookouts and boats that have faces. One island has just been sawn in two.
+- **It Is Touching the Roof**: A palm house of iron ribs and hoops built round the whole core, with palms, bananas, two winding stairs, a high walk and one palm that has reached the glass.
+
+**Three Thousand Five Hundred Steps, Somebody Gave Every One of Them, It Weighs the Same with a Boat In** (2026-12-25), three cells:
+
+- **Three Thousand Five Hundred Steps**: A stepwell. Four walls of small flights go down in diamonds, eleven landings deep, and the core is the water at the bottom.
+- **Somebody Gave Every One of Them**: Three ways over a hill, each one inside a tunnel of orange gates that stand close behind one another, with stone foxes watching.
+- **It Weighs the Same with a Boat In**: Four great wheels that lift canal boats. Each has two baths that always stay level, and there is a low canal on the ground and a high one on legs.
+
+**They Are Digging It Up Again, It Has Never Once Got Out, Turn It Over and It Will Stand** (2026-12-25), three cells:
+
+- **They Are Digging It Up Again**: Everything that is under a street, with the street taken away: a train, a brick drain, a water pipe, a gas pipe and a tray of telephone wires, each going round the core its own way.
+- **It Has Never Once Got Out**: A long bent tube of glass hoops round the core with three beams of light in it, each one bouncing off the inside all the way round.
+- **Turn It Over and It Will Stand**: A church of arches over the core, and hanging under the floor the same arches made of chain with small bags on them.
+
+**Every Family Has Four, One of Them Is Holding All the Rest, It Is Not the Water That Moves** (2026-12-25), three cells:
+
+- **Every Family Has Four**: A bowl of small salt ponds in twelve steps with the core at the bottom of it. Each pond is one colour, and five ditches bring the water down from the rim.
+- **One of Them Is Holding All the Rest**: A river round the core with a wall of logs stopped in it. The logs are piled one on another as high as they would go, and one orange log at the bottom of the front is holding them.
+- **It Is Not the Water That Moves**: One skin of sea in two great heaps, one of them under a small moon and one on the far side, with the core and its harbour inside. Boats ride on the heaps and lie on their sides in the harbour.
+
+**It Has to Come Out Even, The Neighbours Are on the Ceiling, There Is Nobody Inside It** (2026-12-25), three cells:
+
+- **It Has to Come Out Even**: Six wavy rings round the core, one outside another. The smallest has two waves in it and the biggest has seven, and each one meets its own tail exactly. Two people on the core are trying for two and a half with a rope.
+- **The Neighbours Are on the Ceiling**: A country on the inside of a great drum, with the core for its sun. Three valleys with rivers, houses and woods go up the wall, and between them are three long windows.
+- **There Is Nobody Inside It**: Four beasts made of pipe, walking round the core on many legs with the wind in their sails. Every leg is the same eleven sticks.
+
+**She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody** (2026-12-25), three cells:
+
+- **She Comes Back on the Same Day**: The way Venus goes as we see her, for eight years, drawn as one road round the core that never lifts. It comes in close five times and makes a small loop each time, and ends where it began.
+- **Now It Has Gone Past**: An ambulance on a road right round the core, and the sound of its siren as great rings, each one round the place where it was made. They are squeezed together in front and spread out behind.
+- **For a Week They Thought It Was Somebody**: A dead star with a beam out of each side. It turns, so the light that has already left lies in two great spirals, and round the middle runs the strip of chart paper that it was found on.
+
+**Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going** (2026-12-25), three cells:
+
+- **Three Suns and Eleven Dogs**: A sledge and eleven dogs on hard snow under a sky with two rings round a low sun, a line of light right round the world, a smile above it, and a false sun on each side.
+- **About as Fast as Your Fingernails Grow**: The floor of an ocean in one great shell round the core. It is made along a glowing crack, carries the same stripes away on both sides, and dives under a country with volcanoes at each end.
+- **That Is Not Rain, Look Which Way It Is Going**: Six tall hollow pipes of water standing between the sea and the cloud, sea, pipe and cloud all one sheet, with fishing boats getting out of the way and one that was not quick enough.
+
+**It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It** (2026-12-25), three cells:
+
+- **It Was Going to Be a Hat**: Crochet with one stitch too many in every three. It starts as a striped hat on the core and opens out into a great ruffled sheet, with more edge than there is room for.
+- **It Thinks It Is Going Down**: A long water screw lying in half a pipe, with the core on its shaft. Every turn of it holds a pool, and every pool is truly level although the screw is not.
+- **They Live on Either Side of It**: One wall with no edges and no corners that cuts all the room there is into two mazes of the same shape, orange on one side and blue on the other, with no way from the one to the other.
+
+**Neither of Them Would Slow Down, The Top Two Leaves and Nothing Else, Nobody Is Playing a Tune** (2026-12-25), three cells:
+
+- **Neither of Them Would Slow Down**: The join between two winds, one sheet of cloud right round the core with a warm side and a cold side. It is nearly flat at one end and at the other it has rolled itself up into great spirals.
+- **The Top Two Leaves and Nothing Else**: Round hills of tea, with every hedge following one height all the way round, pickers with baskets on their backs, and a house on the top.
+- **Nobody Is Playing a Tune**: Six ribbons woven into a wide band round the core. Each is the path of one bell through sixty changes of real change ringing, with the six ringers on the core and the bells above them.
+
+**Twice a Year It Changes Its Mind, It Took Less Time Than Reading This** (2026-12-25), two cells:
+
+- **Twice a Year It Changes Its Mind**: A river that runs right round the core between its banks, and coming up it the wrong way one long step of water from bank to bank, with smaller ones behind it, surfers on the front and cows on the bank.
+- **It Took Less Time Than Reading This**: A crater four seconds after the stone hit. The rings of the ground are still going down and up, the middle has come up again, the beds at the edge are peeled back like the lid of a tin, and everything that was in the hole is on its way out in a cone.
+
 **Nobody Has Ever Seen One Do It, The Wind Did All of This by Itself, Somebody Has Coloured Them In** (2026-12-25), three cells:
 
 - **Nobody Has Ever Seen One Do It**: A dry lake bed cracked into tiles all round the core, and on it stones as big as pianos, each with a long track behind it that nobody saw it make.
@@ -15180,6 +15761,598 @@ And three that are telling you something:
 - **You Were Told Twice**: a spotted skunk standing on its hands with its tail up and the core against its chest, which is the last of its three warnings.
 
 They ask for a creature with two sides, one that its prey sees and trusts and one that is watching, for a pair where one shuts itself in and the other does nothing but feed it, and for a creature with three warnings, each plainer than the last, before the thing it is warning about.
+
+And three with something on their minds:
+
+- **No Hurry on My Account**: a vulture has settled in a dead tree right behind the core, and is leaning over with its head on one side to see how it is getting on. The core is perfectly well.
+- **Not That One**: a snake has come for the core, and a secretary bird is standing over it with one foot in the air.
+- **It Is Not Even Angry**: an electric eel lying round the core with the current on. Its head is one end of the battery and its tail the other, and every line runs between them the way the field of two such poles does.
+
+They ask for a creature that settles beside whoever is weakest and only waits, for a creature with nothing sharp on it that lifts a foot where everybody can see it and then stamps, and for a creature with a field: lines that stand in the space round it and bend when a pilot flies through them.
+
+And three that nobody would have made up:
+
+- **It Was Only Sitting There**: an archerfish has just put its nose out of the water and shot a beetle off a leaf, right over the top of the core. Three others saw it too.
+- **Somebody Sewed This Together**: a platypus curled round the core, made of the bill, coat and tail of three other animals, with big stitches where they join and a label on its ankle.
+- **It Is a No**: a porcupine has turned its back and put up every quill, with the core in the middle of them. It is looking over its shoulder to see whether you have understood.
+
+They ask for a creature that throws a mouthful of what it lives in at whatever sits out of reach, for a patchwork that comes apart along its seams, and for a creature that is all edges when it is worried and all fur when it is not.
+
+And three that are busy:
+
+- **Do Not Close Yet**: a moray eel has gone over the top of the core and opened its mouth, and a shrimp has climbed in to do its teeth. Two more shrimps are waiting.
+- **I Know You Are Under There**: a hammerhead going round the core, sweeping its head over the sand. Seven rays are buried down there, and all that shows of each is an outline and two eyes.
+- **This Is a Good One**: a gorilla has found out what noise the core makes. One fist has just landed on it, the other is on its way, and the sound is going out in rings.
+
+They ask for a truce, in which a small creature feeds on what sticks to a big one that holds still for it, for a hunter that feels where living things are through whatever they hide under, and for a sound that is also a place: rings that go out from a blow and push whatever they pass.
+
+And three in a situation:
+
+- **Fly Away Home**: a ladybird has thrown its wing cases open round the core and is about to go. It has seven spots, and there was a rhyme about its house. The greenfly on the stem are very pleased.
+- **Four Hundred Million Years and Then This**: a wave has turned a horseshoe crab over, and all ten legs are going. You look into the bowl of its shell with the core in the middle.
+- **Just Right**: somebody has lit a fire round the core, and a salamander has come in out of the cold and gone to sleep in it.
+
+They ask for a lid, a creature that is a smooth hard dome until it opens and can only fly while it can be hurt, for an armoured creature with a right way up that somebody could be kind enough to flip, and for a warm place that some creatures keep out of and one sleeps in.
+
+And three with something to look after:
+
+- **It Had Just Swept**: something round has rolled down the hill and stopped in a badger's front door. It has both paws on the core and its nose down to it, and the clean straw is out to air.
+- **It Is Moving House**: an octopus is walking across the sea bed on the tips of two arms, with half a coconut held under it and the core inside for furniture.
+- **Mind Your Father**: a cassowary is standing over the core as if it had just hatched, and his four striped chicks are all going different ways.
+
+They ask for a home that a creature digs, keeps clean and comes to the door of, for hands that gather hard things others have left and fit them together, and for a parent whose small ones wander off a little way and run back under it.
+
+And three that are busy with something hard:
+
+- **Quite Comfortable Up Here**: an ibex has walked up the front of a dam to lick the salt out of the stones, and stands on one of them with all four feet. Its ridged horns go up over the core and down the other side.
+- **Nearly Through**: a nut weevil has its arms round a hazelnut, which is the core, and is drilling into it with a nose longer than itself.
+- **She Has Never Been in Anybody's Ear**: an earwig mother is minding her eggs, and has bent right over backward to put her pincers round the biggest one, which is the core.
+
+They ask for a grip that holds on a wall, for a drill that works at one spot until it is through and leaves the hole for others, and for a mother who gathers her eggs into one heap and stands over them.
+
+And three that are in no hurry:
+
+- **Ten More Minutes**: a ring-tailed lemur is sitting in the sun, which is the core, with its arms open. Its striped tail goes round everything.
+- **Not Before Thursday**: a koala is fast asleep on the core in the fork of a gum tree, holding on with both arms and both legs.
+- **It Has Never Got Its Feet Wet**: a pond skater is standing over the core on the skin of the water, with rings going out from each of its feet.
+
+They ask for a creature that is slow until it has warmed itself at the core, for a sleeper that everything else can live round, and for a surface that light creatures stand on and feel ripples through.
+
+And three that are each very good at one thing:
+
+- **It Has All Day**: a shoebill is standing among the papyrus with its enormous bill over the core, not moving.
+- **It Lets Go on Purpose**: a gibbon is hanging from a branch by one hand with the core in its feet, and its other arm is already on its way to the next branch.
+- **All Night, Every Night**: a cricket has put up its wings and is singing, with the core between them. The clear panes in the wings can be flown through, and its feelers go right round the cell.
+
+They ask for a hunter that waits in one place and moves once, for a swinger that goes from spindle to spindle by its hands, and for a singer that its own kind can hear across the cell.
+
+And three that notice things:
+
+- **It Heard You Take Off**: a fennec is sitting on a dune at night with the core between its paws. Its ears are bigger than its head, and can be flown into.
+- **It Got Up and Left**: a feather star has let go of the reef and is swimming, half its arms up and half down, with the core in the middle.
+- **Do Not Tap on the Glass**: a mantis shrimp has unfolded one club and hit the core with it. The rings between them are the water boiling.
+
+They ask for ears that know what moves on the far side of the cell, for a plant that lets go and swims somewhere better, and for a hammer that hits one prism once and has to wait.
+
+And three that carry something:
+
+- **An Angel Until Lunchtime**: a sea angel, clear all through, with the core where its heart is. Six orange arms come out of its head when it sees food.
+- **Two Short and One Long**: a firefly over long grass with the core for its lamp. Somebody in the grass has answered.
+- **It Kept the Stings**: a flame sea slug arched over the core, on its way to an anemone. The stings it eats end up in the tips along its back.
+
+They ask for a glass creature whose crystal shows from every side, for a light that one creature uses to talk to another, and for a thief that eats danger prisms and wears them.
+
+And three that have found a way round it:
+
+- **It Brought the Air Down Itself**: a water spider climbing into its silk bell, and the core is the air it has carried down.
+- **That Is Not Its Head**: a thorny devil on top of the core with its real head tucked down and the false one held up.
+- **Falling Slowly, on Purpose**: a flying fish going over the core with all four wings open and the tip of its tail still beating the water.
+
+They ask for a creature that carries small crystals to one place, for a decoy with a second crystal that is empty, and for a glider that leaves its hunter by going where it cannot follow.
+
+And three that carry more than they need to:
+
+- **Mind the Children**: a scorpion with her young asleep on her back, her claws open round the core and her tail up over it.
+- **Mostly Tail**: a quetzal leaving its branch, with two plumes so long that they go right round the core.
+- **Nobody Has Liked to Ask**: a treehopper with four hairy balls on stalks on its head, and the core for the fifth. Nobody knows what they are for.
+
+They ask for young that ride on their mother, for a living trail that others can follow to find the creature, and for a part that does nothing at all and that other creatures cannot stop looking at.
+
+And three that are waiting for something:
+
+- **Do Come In**: an ant lion's pit in dry sand, with its jaws open round the core and an ant on the slope, walking up and going down.
+- **Knock, Knock**: an aye-aye on a bough, tapping on the core with its one long finger and listening for something inside.
+- **That Makes Ten Legs**: a jacana on the lily pads who has picked up all of his chicks under his wings. Only their legs show.
+
+They ask for a hunter that never moves and shapes the ground instead, for a listener that finds what is hidden by tapping, and for a parent that picks up its young and carries them off.
+
+And three that carry the core about with them:
+
+- **Do Not Make Her Laugh**: a honeypot ant hanging from the roof of the nest, so full of honey that the core is her tail end. Her sisters hang beside her.
+- **It Is Wearing Them**: an assassin bug walking home with the core on its back and eight of the ants it has eaten stuck over it.
+- **All It Does Is Row**: a comb jelly with the core inside it, eight rows of combs beating in waves, and two long fishing lines out.
+
+They ask for a creature that stores food for its own kind and gives it back, for a hunter that wears what is left of its meals and can shed the lot, and for one whose prisms change colour in waves that show which way it is about to go.
+
+And three with the core inside them:
+
+- **She Made It Herself**: an argonaut, an octopus in the paper shell she makes for her eggs, with the core for a lamp inside it.
+- **Mostly Mouth**: a gulper eel with its mouth open round the core, and a long thin tail with a light on the end.
+- **You Can See His Supper**: a glass frog on the back of a leaf, clear underneath, so the core shows as what he has inside. His eggs are beside him.
+
+They ask for a creature that builds a shell round something it wants to keep and can leave it behind, for a mouth that closes on a whole patch of the cell, and for a clear body that shows what it ate last.
+
+And three of animals with one very good tool:
+
+- **It Was the Bubble That Did It**: a pistol shrimp that has just let its big claw go, with the core for the bubble and rings going out through the water.
+- **Never Needed a Jaw**: a lamprey from the front, ring after ring of teeth and the core going down.
+- **With Her Own Bill**: a tailorbird sewing two living leaves together round the core, with the thread still in her bill.
+
+They ask for a creature that throws a bubble which bursts a moment later and pushes everything away, for one that fastens on to something bigger and rides along, and for one that joins two living plants with a thread.
+
+And three about what animals do with their dinner:
+
+- **They Do Not Eat It**: leafcutter ants on the road home, round and round the core, each with a piece of leaf held up like a sail, down to the mushroom garden at the bottom.
+- **Nearly All Legs**: a sea spider with the core for a body. It has no room for a stomach, so it keeps that in its legs, and you can see it there.
+- **Worth a Nibble**: a manatee holding the core in her flippers and trying it with her lips, with her calf above.
+
+They ask for creatures that cut one plant to feed another, for one that is nearly all limb and can lose any of them and go on, and for one that takes hold of a new thing and feels it all over before deciding.
+
+And three about good manners:
+
+- **It Saw You First**: a jumping spider that has turned round to look at you, with the core between its front legs and a thread tied on behind.
+- **So They Cannot Eat Each Other**: a lacewing with her wings folded over the core like a tent, laying each egg on the end of its own thread.
+- **Leave Some and It Grows Back**: three naked mole rats round one big root, which is the core. They eat the middle and leave the skin on, so it lives.
+
+They ask for a creature that turns to look at the nearest pilot, for one that hangs each egg on a stalk out of reach of the others, and for creatures that eat a plant only as fast as it grows.
+
+And three about home and family:
+
+- **It Stings Everybody Else**: four clownfish living in an anemone, with the core for its mouth.
+- **Has Everybody Got a Seat**: an opossum going along a bough with all nine young on her back and her tail round the core.
+- **Nobody Has Cleaned in There**: a hoopoe bringing a grub to the door of an old hollow tree. The core lives inside.
+
+They ask for one creature that can live among the danger prisms of another, for small creatures that ride on a big one and drop off when they are grown, and for a smell that turns bigger creatures away from a nest.
+
+And three about waiting for somebody:
+
+- **May I Have the Pleasure**: two grebes standing up on the water with weed in their bills and the core between them.
+- **It Has to Come Up Sometime**: a white bear lying by a gap in the ice with her nose over the edge. The core is what she is waiting for.
+- **We Thought You Were Dead**: a coelacanth arched over the core, with a stone fossil of the same fish underneath.
+
+They ask for a dance that makes two creatures a pair, for a hunter that lies still beside an opening and strikes only at what comes through, and for a kind that everybody has stopped counting and that comes back up from the deep.
+
+And three about effort, and doing without it:
+
+- **Do Not Tell Her It Is Heavy**: a bumblebee flying home with the core slung underneath her in all six legs.
+- **He Has Not Flapped All Day**: a condor with his wings bent right round the core and his fingers spread over the mountains.
+- **Pretend to Be a Sponge**: a frogfish sitting among the sponges on its hands, with its fishing rod out over the core.
+
+They ask for a creature that picks up what it has found and carries it home whole, for air that rises over the core so wide wings can stay up for nothing, and for a creature that takes on the form of the plant it sits beside until it moves.
+
+And three about where water stops:
+
+- **Everybody Had the Same Idea**: nine gannets going into the sea at once, every one pointed at the core, and the fish leaving underneath.
+- **Perfectly Happy Up Here**: a mudskipper propped on its elbows over the core with its sail up, a long way from the sea.
+- **Whatever You Do Do Not Stop**: a basilisk lizard running across a pond on its back legs. The core is the next step.
+
+They ask for hunters that all go for one place the moment one of them does, for a creature of the water that can spend a while out of it, and for one that can cross what would drown it as long as it keeps its speed up.
+
+And three about being bigger, longer and rounder than anybody expects:
+
+- **It Could Also Fly**: a pterosaur as tall as a giraffe, walking over the core on the knuckles of its folded wings.
+- **That Is Where the Stories Come From**: an oarfish winding up past the core, a silver ribbon with a mane down the whole of its back.
+- **Go Away I Am a Ball**: a woodlouse most of the way to being a ball, with the core shut up inside it among its legs.
+
+They ask for a creature that folds its wings and walks when the ground is worth looking at, for one so rarely seen that only its passing is known, and for one that closes into a ball when something big comes near, and rolls.
+
+And three about having a great deal of one thing, whether that is neck, skin or fin:
+
+- **Nobody Got a Clear Picture**: a plesiosaur rowing under the core on four paddles, with its neck most of the way round it.
+- **Falling Very Nicely Indeed**: a sugar glider with its arms and legs out, and the core under its chin.
+- **It Is Not for the Wind**: a sailfish arched over the core with its sail up, and the sardines on the other side.
+
+They ask for a creature whose head and body are in two different places, for one with no engine that spreads itself out and falls a long way sideways, and for a wall that a creature can put up and take down.
+
+And three about not being worried, whether or not one should be:
+
+- **Nobody Had Ever Bothered It**: a dodo, open on one side, with the core in its stomach and a great hooked bill.
+- **Just a Twig, Thank You**: a stick insect standing over the core on six thin legs among the bramble that it eats.
+- **Nobody Look at the Stoat**: a stoat dancing over the core, its white front winding round it, and three rabbits who have stopped to watch.
+
+They ask for a creature with no fear in it, which walks up to a pilot to see what it is, for one that is taken for a plant until nobody is near, and for a hunter that is watched on purpose while it comes a little closer.
+
+And three about a face, a coat and a nose, each taken a good deal further than usual:
+
+- **It Is Rude to Stare**: a mandrill's face filling one side of the cell, with ridged cheeks, an orange beard, and the core for its nose.
+- **Room for One More Under Here**: a yak standing over the core, its hair hanging to the ground all round and parted at the front like curtains.
+- **It Does Not Do Hedges**: a sawfish going over the core, showing its smile, with a saw as long as a door and a shoal below it.
+
+They ask for a face whose colours come up brighter as a pilot comes nearer, for shelter that walks, with a space beneath it where the wind does not reach, and for one long blade that both feels for a heartbeat and does what happens next.
+
+And three about one part of an animal that has gone much further than the rest:
+
+- **One of Them Got Out of Hand**: a fiddler crab with the core between the fingers of its enormous claw, and the rest of it at the far end of the arm.
+- **Both Eyes on You**: a flounder lying flat under the core with a floor's worth of spots on its back, both eyes on one side and a fringe that ripples.
+- **It Took Me Twenty Minutes**: a frigatebird with its head back and its wings out, and the core inside its blown-up throat.
+
+They ask for a creature that is lopsided on purpose, for one that takes its colours up from the ground and is found only when it moves, and for something enormous that is kept folded away until the right week.
+
+And three about dressing up, for a week, for a fright and for no reason at all:
+
+- **It Only Has a Week**: a moon moth spread out behind the core, with an eye that is not an eye on each wing and two long twisted tails.
+- **Do Not Step on the Train**: a blanket octopus trailing her spotted cloak round under the core, and him, actual size.
+- **Nobody Has Asked About the Horns**: a long-horned orb weaver in its web, with the core between two horns three times as long as the spider.
+
+They ask for a part that is made to be lost, for a creature that is suddenly ten times the size and can leave a piece of itself behind, and for something magnificent that does nothing at all.
+
+And three about what is going on inside something, or under its skin:
+
+- **So That Is Where It Keeps It**: a woodpecker's head with one side open and the core for its brains, and a tongue so long that it goes right round them and in again at the nose.
+- **Pretty, but Put It Down**: a cone snail with the core inside its patterned shell, its nose up, and its harpoon out.
+- **I Thought I Felt Something**: a Surinam toad from above, with the core in the middle of her back and thirty young looking out of it all round.
+
+They ask for a creature that uses its own head as a hammer, for something slow with one fast part, and for a parent that is itself the nest.
+
+And three about what a creature does with the core once it has got it:
+
+- **I Will Have That Open in a Minute**: a macaw with its wings thrown up, holding the core in both feet while it looks for the place to lean.
+- **They Can Hear Him in the Next Bay**: a bull elephant seal face on, with his nose hanging down over his open mouth and the core for the roar. His wives are asleep underneath.
+- **Have the Lot**: a sea cucumber that has thrown its insides at a crab, with the core in among the threads.
+
+They ask for a creature that can work a shell open and leave the inside whole, for a sound that pushes, and for a creature that throws what it is made of and grows it again.
+
+And three about getting hold of the wrong idea:
+
+- **It Is Not Enjoying That**: a slow loris with both arms up and the core for its stomach. It looks delighted, and is reaching for the poison in its elbows.
+- **It Seems to Be Going Our Way**: eleven remoras stuck to the core by the tops of their heads, all streaming the same way, waiting for it to go somewhere.
+- **It Had Not Made Up Its Mind**: the first bird, teeth, claws, feathers and all, in a split slab of stone, with the core where its heart was.
+
+They ask for a creature with a warning that looks like a welcome, for one that travels by holding on to whatever is going past, and for a dead creature that leaves its print.
+
+And three about having too much, or not enough, of oneself:
+
+- **It Has Left Itself Behind**: a tarantula's old skin with its legs in the air and the core inside, the lid off, and the new tarantula underneath.
+- **You Have Something on Your Antlers**: a moose just up from under a lake, wearing most of it, with the core between its antlers and a frog.
+- **That Is All There Is of It**: an ocean sunfish on its side, all face and fins and no tail, with the core in its middle and five small fish going over it for lice.
+
+They ask for a creature that leaves its old body standing for something smaller to move into, for one that carries things off by accident, and for one that comes to be looked after.
+
+And three about going to a very great deal of trouble:
+
+- **Somebody Has to Eat the Rock**: the five jaws of a sea urchin from underneath, shut round the core with their points together.
+- **Well, What Do You Think**: a great argus with his wings opened into a funnel of golden balls round the core. His head is looking round the edge, and she is standing in front.
+- **Can Anybody Hear Me**: a kakapo blown up like a ball in the bowl that it has dug, booming, with the core for its breath.
+
+They ask for a creature that eats the ground and lives in the hole, for one that can make a flat thing look round, and for one that uses the ground to be louder.
+
+And three about keeping very still:
+
+- **Mind You Do Not Wake Them**: seven sperm whales and a small one asleep, standing on their tails round the core, with the light coming down between them.
+- **You Can See What It Is Thinking**: a barreleye, a fish with a glass forehead, with the core inside and its two green barrels of eyes looking up through the top.
+- **There Is Nobody Here**: a bittern beside the core with its bill straight up, being a reed, in a bed of real ones.
+
+They ask for a creature that hangs still and can be flown among, for one that is clear in one place, and for one that is taken for a plant until it moves.
+
+And three about doing a lot with very little:
+
+- **One Thread Is Plenty**: a bolas spider on a twig, swinging the core on the end of one thread, and a moth on its way to it.
+- **The One Underneath Does Everything It Does**: a pond skater standing on the water, and another standing on the other side of the same water, with the core half way through.
+- **There Was a Bird Here a Minute Ago**: a superb bird of paradise in the middle of his dance, a black oval with two eyes and a wide smile, and the core for the nose.
+
+They ask for a creature that swings a weight on a line, for a skin across a cell that light things can stand on, and for a creature that puts on another shape to be looked at.
+
+And three from the floor of the sea:
+
+- **Does It Need One More Thing**: a decorator crab with the core under its shell and most of a reef on top, sponges, anemones and weed, holding up one more piece.
+- **It Walked All the Way Here on Its Own**: a sea pig, a see-through balloon on feet, with the core inside for its dinner, and five others all facing the same way.
+- **Nobody Has Ever Spent It**: a sand dollar as wide as the cell, with a flower drawn on it, five holes right through, and the core in the middle of the flower.
+
+They ask for plants that a creature picks and wears, for a creature that walks along the bottom and clears up, and for one with doors right through it.
+
+And three that are safe where they are:
+
+- **It Came in the Box**: a cowfish, a square fish with horns at both ends, with the core inside the box and six-sided windows to go in by.
+- **It Only Eats Salad**: the face of a triceratops as wide as the cell, three horns and a painted collar, with the core on the end of its nose.
+- **Somebody Has Left the Bath Running**: a young froghopper head down on a stalk, in a heap of a hundred bubbles, with the core for the big one.
+
+They ask for a creature with a hard box that can be flown into, for one that harms nobody until it is crowded, and for one that builds a wet house round itself.
+
+And three from half a billion years ago:
+
+- **They Had It in the Book Upside Down**: Hallucigenia walking over the top of the core on seven pairs of thin legs, with seven pairs of spines on its back.
+- **They Thought the Mouth Was a Jellyfish**: Anomalocaris from in front, two great spiny arms and a round mouth, with the core in the middle of the mouth.
+- **The Professors Laughed**: Opabinia, five eyes on stalks and a nose like a hose with a hand on the end, going round under the core to pick it up.
+
+They ask for a creature with no right way up, for one that is three creatures until it is seen whole, and for one with a long arm for a nose.
+
+And three that look worse than they are:
+
+- **It Only Wants the Small Ones**: a basking shark coming straight on with its mouth open and the core in the doorway, with five hoops of gills to fly out by.
+- **It Will Be Ready in a Minute**: a dimetrodon side on to the core with its sail up behind it, warming.
+- **Mine Are Further Apart**: a stalk-eyed fly with the core for its head and its two eyes a long way out on either side, and another fly come to measure.
+
+They ask for a creature that is a net, for one that has to be warmed by the core before it can do anything, and for creatures that settle a quarrel by looking.
+
+And three that leave in a hurry:
+
+- **It Is Mostly Leg**: a jerboa in the middle of a hop, with the core for its round body, very long ears and a flag on the end of its tail.
+- **It Has Two Hundred Eyes and No Head**: a scallop standing open with the core in its doorway and a row of eyes along each edge, and the starfish it is leaving because of.
+- **It Did Say Not to Touch**: a bombardier beetle firing, with the core for the bang, and a toad on the wrong end of it.
+
+They ask for a creature that is never where it was going to be, for one that sees all along its edge and has nobody in charge, and for one with a bang in it that pushes away whatever has hold of it.
+
+And three that are easy to miss, or very hard to:
+
+- **Nothing to Hide**: a glass octopus with its eyes, its nerves and its supper showing, and the supper is the core.
+- **Nobody Knows What the Plates Are For**: a stegosaur side on, with the core for the round middle of it and a row of tall plates to slalom through.
+- **It Has Been There the Whole Time**: a snow leopard lying along a ledge over the core, with its tail hung all the way round.
+
+They ask for a creature that can be seen through, for one that opens a row of plates when it is looked at, and for one that nobody sees until it moves.
+
+And three that are proud of one thing:
+
+- **It Can Throw Its Face**: a goblin shark with its jaws out in front of its head and shut round the core, and the rest of it still arriving.
+- **That One Is Not Square**: a wombat that has stacked up its cubes, and has come back to look at the round one.
+- **You Can Hear It from the Road**: a mole cricket under the burrow it sings in, two trumpets on one round room, with the core for the note.
+
+They ask for a creature that can send its jaws on ahead of it, for one that builds in squares and leaves a wall behind it, and for one that is as loud as the room it digs.
+
+And three from the bottom of the sea and the middle of it:
+
+- **They Are All the Same One**: a chain of salps winding up round the core, clear barrels with their dinner showing, the smallest first.
+- **It Grows Its Own on Its Arms**: a yeti crab holding its two furry arms up on either side of the core, which is the hot water its garden needs.
+- **There Is Always One Who Brings a Fork**: a trilobite with three long prongs on the front of it, and the core sitting in them.
+
+They ask for a creature that is one or fifty and comes apart in lengths, for one that is somebody else's ground, and for one that carries a thing in front of it because the others have not got one.
+
+And three that are keeping an eye on something:
+
+- **It Has Already Seen You**: an ichthyosaur going past with the core for its eye, inside the ring of bone plates that kept the eye in shape.
+- **Everybody Is Behind Her**: seven echidnas nose to tail in a ring round the core, the biggest in front and the smallest last.
+- **It Has Put Some By**: a pika with a mouthful of flowers on top of its haystack, and the core in the middle of the hay.
+
+They ask for a creature that turns the whole of itself to point one great eye at you, for creatures that make a line behind whoever is in front, and for one that carries living things home and dries them.
+
+And three that make something out of themselves, or out of mud:
+
+- **Please Do Not Upset It**: a horned lizard flat on the sand under the core, squirting two jets from its eyes that meet over the top.
+- **It Is All One Piece**: a silkworm curled round the core inside its own cocoon, which is one thread wound in eights, with a gap still open.
+- **She Never Had a Lesson**: a potter wasp finishing the lip of a mud jug that has the core inside it, and two small pots further along the branch.
+
+They ask for a creature that goes through its answers one at a time and has a last one nobody would guess, for one that makes a room round itself out of one line, and for one that throws a pot, stops it up and goes on to the next.
+
+And three that go round and come back, two of them in a hurry:
+
+- **It Always Comes Back to the Same Place**: a limpet seen from underneath, with the core as the foot it holds on with and the ribbed shell as a roof.
+- **It Has Not Been Down Since Tuesday**: an albatross with its wings right round the core, bringing a squid to the chick on its nest.
+- **It Can Fly, It Cannot Be Bothered**: a roadrunner with a lizard in its bill, and eleven legs going round the core like spokes.
+
+They ask for a creature that comes home to one place and wears the ground there to its own shape, for one that takes its height from the wind and pays nothing for it, and for one so fast that its legs are in all their places at once.
+
+And three that hunt in the dark, each without chasing anything:
+
+- **She Throws It**: a net-casting spider hanging head down, holding her net open by its corners with the core in it.
+- **It Is Not a Branch After Nine**: a potoo on a stump with its mouth wide open and the core inside, and its eyes open too.
+- **It Will Be Along in a Minute**: a velvet worm curled round one side of the core, with the glue it has just squirted tangled all round the other.
+
+They ask for a creature that carries its web in its hands and throws it, for one that hides by being the next piece of whatever it is sitting on, and for one that ties up its dinner from across the room and walks over in its own time.
+
+And three that are not quite what they look like:
+
+- **It Does Not Bite and It Does Not Sting**: a whip spider with its two thorny arms in a ring round the core, and its two long whips feeling the walls.
+- **She Thinks It Is Dinner**: a leatherback turtle coming down on the core, which has a frill and strings on and looks like a jellyfish.
+- **There Are Quite a Few of Them**: one krill with the core in the basket of its legs, and thirty more going by.
+
+They ask for a creature that finds everything out by touch and is gentle about it, for one that goes by the look of a thing and can be wrong, and for one that makes a basket of itself and strains a whole sea through it.
+
+And three about waiting for the right time of year:
+
+- **It Has Two Summers**: Arctic terns going round the core from the bottom ice to the top ice, two of them close to.
+- **Not Before the Bluebells**: a dormouse asleep in its nest with the core in its lap and its tail up beside it.
+- **It Has Got Legs Now**: a frog in five steps round the core, from jelly to tadpole to legs to frog.
+
+They ask for a creature that follows the summer from pole to pole of its cell, for one that turns itself down to almost nothing for half the year, and for one that is one animal in the water and another out of it.
+
+And three with an odd habit each:
+
+- **It Has Waited Years for This Puddle**: a tadpole shrimp with the core under its shield, among more legs than anybody has the patience for.
+- **It Has Got Itself in a Knot About It**: a hagfish tied in a real knot round the core, over and under, with its slime everywhere.
+- **It Has Been Up and Down the Row Twice**: two waxwings with the core between their bills, each trying to give it to the other.
+
+They ask for a creature that can wait for years as a speck of dust, for one that can tie a knot in itself and slide out of it, and for one that hands its dinner along until somebody will take it.
+
+And three built on an unusual plan:
+
+- **Cut It in Half If You Like**: a flatworm that somebody cut up, five heads out from the core like a star, each with crossed eyes.
+- **It Does Not Go Out to Eat**: a tripod fish on its three stilts at the bottom of the sea, hands out, with the core underneath.
+- **Four Wings Seemed Like a Good Idea**: a microraptor coming down with feathers on its arms and its legs, and the core in the middle of them.
+
+They ask for a creature that can be made again from any piece of itself, for one that stands still on stilts and lets the sea bring things, and for one with a wing on every limb.
+
+And three with a tool of its own each:
+
+- **Born With One in Its Mouth**: a spoonbill in the shallows that has shut its bill on the core.
+- **He Built It Himself**: a stickleback's nest woven round the core, open at both ends, with him over the door and her having a look.
+- **Nothing Has Tried It Twice**: an ankylosaur under the core, with its tail swung right over and the club about to come down.
+
+They ask for a creature that feels for its food and never looks, for one that builds a house out of the plants of the cell, and for one that answers with its tail.
+
+And three that found a way round something:
+
+- **It Has Not Got a Fridge**: a masked shrike on a thorn bush wound round the core, with its beetles hung up on the thorns.
+- **It Is Mostly Feet**: a flying frog seen from underneath, all four webbed feet spread, with the core for a stomach.
+- **She Can Hear It Through the Wood**: an ichneumon wasp drilling into a log, with the front of the log cut away and the core inside.
+
+They ask for a creature that hangs its food on the thorns of the cell, for one that opens its feet and comes down as slowly as it likes, and for one that can reach what is hidden inside something solid.
+
+And three that are not what they look like:
+
+- **It Used to Have a Brain**: a sea squirt on its rock, a jar with two spouts and the core in the basket inside, and one of its young swimming past.
+- **That Is Not the Way It Is Going**: a horned sidewinder thrown over the core in one great loop, with the marks of where it has been on the sand.
+- **It Was Called That First**: a red panda along a bough, with its ringed tail hung down and round under the core.
+
+They ask for a creature that is quick when it is young and then turns into a jar, for one that touches the ground in two places only and goes off to one side, and for one that hangs itself over a bough and stays there.
+
+And three that do not know how they look:
+
+- **It Thinks It Is Hidden**: a tortoise beetle on a leaf with holes in it, under a shell that is gold on top and clear all round, with the core for its body.
+- **Some of the Leaves Are Smiling**: a matamata on a river bed, a turtle got up as a heap of leaves, with its wide mouth open and the core on the way in.
+- **This Is Just How It Walks**: a sifaka crossing open ground in one sideways jump over the core, arms out, with thorn trees behind it.
+
+They ask for a creature that shuts itself in under a window, for one that is a heap of leaves with a mouth in it and lets the river bring its food, and for one that has to dance across wherever there are no trees.
+
+And three that do a thing their own way round:
+
+- **It Is Everybody Else That Is Upside Down**: a backswimmer rowing on its back under the top of a pond, with the core on its belly and rings in the water over it.
+- **It Likes to Keep the Road Clear**: an elephant shrew on the road it sweeps every morning, with its long nose over the core, feeling which end to push.
+- **They Were Meant to Go Down**: a babirusa's face, with the core on the bridge of its nose and its four tusks grown up round it.
+
+They ask for a creature that is a boat, keel up, and takes the top of the water for the ground, for one with roads of its own that it keeps clear, and for one whose teeth grow up through its nose and round again.
+
+And three with one part far too big:
+
+- **It Is a Vegetarian**: a therizinosaur with three great claws on each side of the core, reaching past it for a branch of ginkgo.
+- **It Does Its Thinking With the Outside**: a pachycephalosaur running at you with its head down, and the core for the thick round bone on top.
+- **He Would Like You to See His Feet**: a blue-footed booby standing on the core, which is the present, and holding up one foot.
+
+They ask for a creature with terrible claws that uses them for leaves, for one that settles things with the outside of its head, and for one that is judged by its feet and holds them up.
+
+And three that are much larger or odder than they need to be:
+
+- **It Will Hear About It Shortly**: a diplodocus standing right over the core, head on the ground at one end of the cell and tail at the other, and somebody has trodden on the tail.
+- **It Does Not Look Like This at Home**: the face of a blobfish that has been brought up to the top, all slid down, with the core for its nose.
+- **They Are Only Comparing**: two fringeheads with their mouths open at each other like umbrellas, the core between them, and the shell they both want underneath.
+
+They ask for a creature so long that it takes a while to hear from its own tail, for one that is kept in shape by where it lives, and for one that settles a fight by whose mouth is wider.
+
+And three that are spread out for everybody to see:
+
+- **This Face Is for Visitors**: a puss moth caterpillar with its neck pulled up into a large red face with two false eyes, and the core for the small real head in the middle.
+- **Mind the Rug**: a wobbegong, a shark with a pattern and a fringe, lying over the core like a rug thrown over a chair.
+- **Nobody Told Its Feathers**: a cormorant on a post with both wings hung out to dry and the core in front of its chest.
+
+They ask for a creature with a second face that it keeps for visitors, for one that takes the shape of what it lies on, and for a diver that gets wet and has to be hung up afterwards.
+
+And three with something remarkable on the front of their heads:
+
+- **He Is Only Moving It**: a Hercules beetle on a rotten bough, with the core picked up between its two horns.
+- **It Never Got Round to Teeth**: Dunkleosteus, a fish in a mask of bone plates, with the core half way through its jaws.
+- **It Only Knows One Note**: Parasaurolophus calling through the long pipe on its head, and the sound going away round the core in hoops.
+
+They ask for a creature that settles things by picking the other one up, for a hunter that sharpens its own jaw, and for one that carries an instrument about.
+
+And three that ought not to be able to do what they do:
+
+- **It Has Not Hit Anything Yet**: a flying snake, flat as a belt, swimming through the air in wide bends round the core.
+- **There Is a Smell of Cow**: a hoatzin on a branch over a river, with its crest up, its wings out, and its chick climbing back up by the claws on its wings.
+- **It Has One More Than You Do**: a tuatara's head from above, with the core for the third eye in the top of it.
+
+They ask for a snake that flies without anything to do it with, for a bird whose children have hands, and for a creature with an eye that only knows whether it is day.
+
+And three that are easily taken for something else:
+
+- **It Does Not Keep the Rain Off**: an umbrellabird with its umbrella up and its long feathered tie hanging down, and the core between the tie and its chest.
+- **People Keep Saying Hummingbird**: a hawk moth hanging in the air at a flower, its wing drawn three times over, with its tongue on the core.
+- **It Can Wash Its Own Ears**: an okapi standing over the core on striped legs, its head turned right round and its tongue on the way to its ear.
+
+They ask for a bird that wears things that are not for the weather, for a moth that stands still in the air to drink, and for a creature that looks put together from two others.
+
+And three that come down to who is holding on to the ground:
+
+- **Somebody Has Hold of the Other End**: a robin with its heels dug in, pulling at an earthworm that goes once round the core and is still half in its hole.
+- **The Sand Moved**: a bobbit worm out of the sea bed, with its jaws thrown open on either side of the core.
+- **The Feet Are the Right Size**: a lynx crossing deep snow over the core, on feet as wide as its face.
+
+They ask for a long creature that holds on to its own front door, for a hunter that lives in a hole in the floor, and for a creature on snowshoes it grew itself.
+
+And three that wrap something round the core and keep it there:
+
+- **It Has Been Lived in Twice**: the empty shell of a glyptodon, every tile a flower, with the core lit inside it like a hearth.
+- **The Small One Is a Melon**: a tapir standing over the core, with her striped calf in front.
+- **You Made It Jump**: a ribbon worm that has thrown its branching tree round the whole core.
+
+They ask for a shell somebody else can move into, for a young one that looks nothing like its mother, and for a creature that throws a tree out of its face.
+
+And three from the shore and the sea bed:
+
+- **The Eyes Are Made of Stone**: a chiton picked off its rock and curling up round the core, with eyes set into its eight plates.
+- **It Walks on Its Fingers**: a gurnard on the sea bed, with its fins thrown open like wings and six fingers down to the sand.
+- **It Has Tied Itself Down**: a mussel with the core between its shells, held to the rock by forty ropes it made itself.
+
+They ask for a creature that sees with its armour, for a fish that walks and tastes with its fingers, and for a creature that ties itself down.
+
+And three with one very good trick each:
+
+- **The Rest Is Exaggeration**: an elasmotherium, the hairy one-horned rhinoceros behind the unicorn, with its horn going up over the core.
+- **You Will Not Feel a Thing**: down the throat of a leech, with three round saws set about the core.
+- **They All Do It at Once**: fourteen sawfly grubs round the edge of a leaf, tails up, with the core in the hole they have eaten.
+
+They ask for a creature a story could have started from, for a bite that takes the pain away first, and for a row of creatures that all do the same thing at the same moment.
+
+And three that carry some very odd equipment:
+
+- **Nobody Knew Where It Went**: a helicoprion in profile, with the core at the middle of its spiral saw of teeth.
+- **It Must Not Let Go**: a violet snail hanging from the raft of bubbles it blew, with the core for the biggest bubble.
+- **He Has Brought His Own Crane**: a giraffe weevil reaching over the core with its hinged neck, and the leaf half rolled.
+
+They ask for a creature that keeps every tooth it ever had, for one that builds the thing that keeps it afloat, and for one with a crane on the front.
+
+And three from the top of the sea and just under it:
+
+- **It Is Only Opening a Letter**: a skimmer flying with its long lower bill in the water, slitting the sea beside the core.
+- **It Has Never Been Dusted**: a cowrie from underneath, the core inside, with its cloak coming up both sides to polish the shell.
+- **Some of Them Go Left**: a Portuguese man o' war under sail, with the core inside the float and its strings spread below.
+
+They ask for a creature that finds its dinner by running a finger along the water, for one that wears itself outside its own house, and for a creature that is a crew with a sail.
+
+And three that hold something up on either side of the core:
+
+- **It Is Sorry About Your Window**: a may bug taking off, with the core between its two open fans.
+- **It Was Bigger Than the Door**: a sea scorpion longer than a man, with the core between its claws.
+- **It Is Being a Snake at the Moment**: a mimic octopus with six arms down a hole and two held out in stripes, all the way round the core.
+
+They ask for a creature with a fan on each side of its face, for a jointed creature big enough to be frightened of, and for one that decides what to pretend to be when it sees who is asking.
+
+And three that carry something splendid on either side of the core:
+
+- **It Will Use Them**: a boxer crab with a live sea anemone in each claw, and the core behind its guard.
+- **Somebody Has Been Twisting It**: a markhor on a ledge, with the core between its two corkscrew horns.
+- **All of Them Have One**: an emperor tamarin looking down over its moustache, which goes down both sides of the core.
+
+They ask for a creature that arms itself with other creatures and looks after them, for a goat whose horns nobody could possibly explain, and for a very small creature with something very large on its face.
+
+And three that have made room for the core:
+
+- **There Is Somebody in My Place**: bee-eaters lined up on one twig to keep warm, with the core in the warm place in the middle, and one more who wants to be let in.
+- **She Is Standing Right Next to Him**: a bellbird singing the core out of its open bill at his mate, with three long wattles hanging down in front.
+- **It Has Never Once Had a Drink**: a gerenuk standing on its hind legs, with its neck over the core, eating the top of a thorn tree.
+
+They ask for small bright creatures that keep warm by sitting in a row, for a creature so loud that the one it is singing to has to lean back, and for a creature that gets to the top of things by standing up.
+
+And three that have the core in the middle of what they are doing:
+
+- **It Is Doing It for No Reason**: a beluga under the ice blowing rings, each bigger than the last, with the core in the second.
+- **Go Under, It Will Not Notice**: a Japanese spider crab standing over the core on its long banded legs.
+- **He Is Only Saying Good Morning**: a howler monkey at sunrise with his mouth wide open, the core for his throat and his beard standing out all round it.
+
+They ask for a creature that makes something round and pretty, looks at it, and makes another, for a creature that is a very small roof on a very large set of pillars, and for one that shouts in the morning so that nobody has to fight.
+
+And three that have the core inside, or in their arms:
+
+- **It Has Eaten Something Round**: a python that has swallowed the core and is lying very still, stretched until you can see in between its scales.
+- **She Will Not Be Going Out Again**: an octopus mother in her den, her arms round the core and her eggs hung in strings behind it.
+- **Nobody Has Caught Him Yet**: a sheep that got out six years ago and has not been shorn since, with the core under the wool.
+
+They ask for a creature that takes on more than it can manage and then has to lie down, for a creature that stays in for as long as it takes, and for one that is mostly what it is wearing.
+
+And three that do something odd with their faces:
+
+- **It Can Come Out Again Later**: a chipmunk with both cheeks full, trying to get the core in as well.
+- **Please Do Not Pop It**: a hooded seal blowing a balloon out of his own nose, with the core inside it, and the seal it is meant to impress.
+- **There Is a Nose at the Door**: a polar bear looking down through a hole in the ice, with the core coming up for air.
+
+They ask for a creature that carries more than itself home in its face, for a creature that turns part of itself inside out to be admired, and for a hunter that looks in at your door and waits.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.

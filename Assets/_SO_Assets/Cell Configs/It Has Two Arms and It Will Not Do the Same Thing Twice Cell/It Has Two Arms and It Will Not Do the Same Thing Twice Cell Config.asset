@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Two Arms and It Will Not Do the Same Thing Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Two Arms and It Will Not Do the Same Thing Twice
+  Description: It is an arm, and on the end of it is another arm. That is all there is. There is no trick in it. You pull it up and let it go, and it swings, and it goes right over the top, and it stops dead, and thinks, and goes the other way. So you do it again. You pull it up to the very same place, or the same as near as you can see, and for three swings it is the same, you could lay one over the other. Then it is not. It is never the same again, not if you did it until the sun went out. You did not do anything wrong. It was a hair to the left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc6fd09e755255c23fd2b6c89f28b78a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4550ab760e40c651b0fba1b77acb24ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 13212200
+    RestlessExitVolume: 13209000
+    FrenzyEnterVolume: 13260600
+    FrenzyExitVolume: 13251000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nearly All Legs Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nearly All Legs
+  Description: A sea spider is nearly all legs. There is no room for a stomach in the middle, so it keeps that in the legs too, and you can see it going down every one of them. The core is all the body it has. Pick a leg and fly along the inside of it from the hip to the claw, or go in and out of all eight and count them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 157613e1e0d109bee1ab0ff73373e5b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f02e5c88860fc017382bd5c88b966ac1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 12833200
+    RestlessExitVolume: 12830000
+    FrenzyEnterVolume: 12882600
+    FrenzyExitVolume: 12873000

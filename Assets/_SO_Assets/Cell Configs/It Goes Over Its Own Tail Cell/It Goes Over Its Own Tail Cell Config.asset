@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Over Its Own Tail Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Over Its Own Tail
+  Description: A train cannot climb. It can go up a very little, if it is given a long time. So when the men came to the mountain with their railway, they could not go up it and they could not go round it, and one of them drew a pig's tail on a bit of paper. The line goes round in a circle, and comes back over the top of itself, and it is one bridge higher than it was. Then it does that again. If the train is a long one, the driver can look straight down out of the window and see the guard, who is still going the other way, and has not started yet. They wave. It is the only place in the world where they ever meet. Take the line up, three times round, and then three times round to come down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fdcbec3e08a489d30bfdb3f652966878, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b385e007ba1ca8484eef4f4c734b4bcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 36463200
+    RestlessExitVolume: 36460000
+    FrenzyEnterVolume: 36510600
+    FrenzyExitVolume: 36501000

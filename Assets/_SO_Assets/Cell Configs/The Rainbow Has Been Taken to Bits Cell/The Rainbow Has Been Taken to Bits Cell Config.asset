@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rainbow Has Been Taken to Bits Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rainbow Has Been Taken to Bits
+  Description: It went in white. It came out in all its bits, laid side by side, the way you would lay out a watch. Everybody had seen that. Then somebody looked closer, with a better piece of glass, and there were lines in it, thin black ones, hundreds, where there was no light at all. They are always in the same places. Something in the sun has kept those bits for itself. You can tell who, by which. There was one lot that nobody knew. So they called it after the sun, and it was in there twenty-seven years before they found any here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15689765b58313970420d7c4787077f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 145246a1fd239d21b642e8b294e7527f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 34795200
+    RestlessExitVolume: 34792000
+    FrenzyEnterVolume: 34852600
+    FrenzyExitVolume: 34843000

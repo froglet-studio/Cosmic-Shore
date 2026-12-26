@@ -364,7 +364,7 @@ SHOTS = {
     "ramp": ramp(1, -230, 330, 200, -80, 150, 88),
     "chairs": look(PEAKS[2][0] * 830 + PEAKS[2][1] * 330, PEAKS[2][0] * 640 - PEAKS[2][1] * 30, 84),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Crazing", "cytoplasm": ("Snowflake", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Lupin", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

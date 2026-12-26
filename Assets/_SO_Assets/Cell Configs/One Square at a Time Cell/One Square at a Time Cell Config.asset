@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Square at a Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Square at a Time
+  Description: There is a paper tape, and it goes on for ever, and it is marked off in squares. There is a little machine that sits on it. It can only see the one square. It looks at what is there, and it looks at its list, and the list says rub that out and put this, and move along one, and now you are cross instead of cheerful, so use the other page. That is all it ever does. It has no idea what the sum was. But a young man who was lying in a meadow, having a rest from running, saw that if you gave it enough tape and enough time then it could do any sum that anybody could, and play chess, and answer the telephone. And then he saw that there were some things it could never tell you, and the first of them was whether it was ever going to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5e0f30a642cc607d482e5ea24b10dd6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0102574dd3e85e66585ffe851dfd19c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 11469200
+    RestlessExitVolume: 11466000
+    FrenzyEnterVolume: 11515600
+    FrenzyExitVolume: 11506000

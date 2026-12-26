@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Am Not Doing That Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Am Not Doing That
+  Description: You have to hold it like this. No, like this, with your thumbs out. And you do not grip it, and you do not think about it, and you just walk. And we walked. We went all round the edge, and he looked like a man carrying an invisible tray. And my auntie said, it is wet everywhere, it is Wales. And he said nothing. And we went by the gate. And it went. It went down, like a dog that has seen something. And his knuckles were white, and the bark was coming off in his hands, and he said, I am not doing that. He said, look at my hands, I am not doing it. And he gave it to me, and I walked over the same place, and nothing happened at all, and I was a bit sad. And then I was not thinking about it. And it nearly took my arms off. Fly in between the fists, round the light, down with the point, and round with the water. My auntie went and stood by the car.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a39024e42333a83028a1a62fe2eb21b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91d7c734a0d60499a171cbf36c483d6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 14962200
+    RestlessExitVolume: 14959000
+    FrenzyEnterVolume: 15008600
+    FrenzyExitVolume: 14999000

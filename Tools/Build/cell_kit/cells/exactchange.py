@@ -240,7 +240,7 @@ SHOTS = {
     "keypad": eye(at(0.45, FRONT + 2.75) * 560, PAD * 1100, AXIS, 88),
     "coins": front(COINS[3], 0.6, 640, 330, 520, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Gears", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Like a Birthday Cake Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Like a Birthday Cake
+  Description: We had been rubbing it for an hour. It has to be the right wood, he said, and it has to be the right string, and it has to be you that does it. And my arm had gone. And there was brown dust, and then there was black dust, and then there was a bit of smoke and I thought that is just me. And he said, stop. He said, look. And there was a tiny little orange thing in the dust, no bigger than a lentil. And he tipped it in the grass, and he folded the grass over it like a letter, and he gave it to me. To hold. In my hands. And he said, now blow on it. And I went to, and he said, no, not like a birthday cake. He said, like you are telling it something. And I did. And it got brighter. And I did it again and it got brighter, and it made a noise. Fly in over the thumbs, round the light, out through the straw, and up with the smoke. What did you tell it? I am not saying.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60ebaa28aab433c9961dd489532b6db9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec84f9389867e29d2325e7e713b6a223, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 26206200
+    RestlessExitVolume: 26203000
+    FrenzyEnterVolume: 26252600
+    FrenzyExitVolume: 26243000

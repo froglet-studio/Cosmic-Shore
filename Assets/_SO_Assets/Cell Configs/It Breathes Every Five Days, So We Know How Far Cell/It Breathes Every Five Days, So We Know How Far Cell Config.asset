@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Breathes Every Five Days, So We Know How Far Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Breathes Every Five Days, So We Know How Far
+  Description: There is a kind of star that cannot keep still. Its skin lets the heat out and it sinks, and the sinking shuts the heat in, and it swells, and so on for ever, once in five days for this one. Henrietta Leavitt looked at glass plates of them in 1908 and saw that the slow ones are the bright ones. So if you count how long one takes, you know how bright it is, and if you know how bright it is, you know how far off it must be. Here is one breath of it, in ten slices, going round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89d988e09a40b02de761f99151c04e71, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a87ee0993582861e513afd9735691ee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00e38419f2636f50e65e8ab08e586f4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 48398200
+    RestlessExitVolume: 48395000
+    FrenzyEnterVolume: 48444600
+    FrenzyExitVolume: 48435000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Opens in the Middle on Thursdays Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Opens in the Middle on Thursdays
+  Description: Nobody could build a bridge here because there was nothing to stand it on. So they stood it on boats. There are two hundred of them, side by side, with their noses to the current, and planks over their backs, and it goes up and down in a long slow wave so that you walk uphill to the middle of every boat and down again. A donkey does it without looking. On Thursdays at eleven they undo some of the boats and float them out to one side, and there is a gap, and a ship goes through it. The people who were in a hurry stand at the edge with their toes over. Somebody always sells them a melon. It has been here for nine hundred years, and there is not one plank in it that is more than six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d59ea7a5f394d43d9cb01e61c7522797, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bea13a0ff961c403ce7cd1d6cc8239de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a14edd7d46971a739b65f4d9a3631e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 48715200
+    RestlessExitVolume: 48712000
+    FrenzyEnterVolume: 48761600
+    FrenzyExitVolume: 48752000

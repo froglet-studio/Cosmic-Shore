@@ -200,7 +200,7 @@ SHOTS = {
     "inside": eye(LINE[_m], LINE[_m + 8], 108, W.unit(LINE[_m]).round(3).tolist()),
     "taps": eye(at(3.55, -0.72, 1120), at(2.9, -0.55, 860), 100),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Nest", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Blue Because It Is Late Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Blue Because It Is Late
+  Description: It is the best blue that there is. Nobody has a paint for it. They have switched all the lights off so that you can see. It is a pool, as deep as a tall house, and the water is so clean that it is hardly there, and down at the bottom there is a sort of a crate with rods in it, all in rows, and round the crate it is blue. You ask the lady if the rods are blue. She says no. Little bits come out of them, and they are going faster than the light is. You say that nothing can go faster than light. She is so pleased. She says that nothing can, in a hurry, in the open. But light has to slow down in the water, the same as you do, and the little bits do not. So they get there first. It is the light being late. That is what the blue is. A man fell in once. He swam ever such a long way round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9efce1dbfd665559aab7daf44f937fa6, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc8ab1c67fe327c6bc92ed764bdd72ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84148ef1a661bf2e1891c34b2b59760e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 189115200
+    RestlessExitVolume: 189112000
+    FrenzyEnterVolume: 189171600
+    FrenzyExitVolume: 189162000

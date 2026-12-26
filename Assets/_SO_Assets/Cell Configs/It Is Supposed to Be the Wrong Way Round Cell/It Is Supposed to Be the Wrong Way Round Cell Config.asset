@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Supposed to Be the Wrong Way Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Supposed to Be the Wrong Way Round
+  Description: The cake shop shuts at six. Then they move the flour. There is a door behind the flour, and nine steps, and it is hot and it smells of ink. They have to get two thousand done before the milk comes. One of them picks the letters out of the box, and he does it without looking, and backwards. One of them pulls the big handle. One of them hangs up the sheets to dry, on strings, all over the ceiling, like washing, and the cat walks along underneath and gets the news on its back. Every time there are boots going over the grating everybody stops, with the handle half way. Then the boots go away. It is only one page. It says what really happened. The core is a letter e. It has been used four hundred times on every single sheet and it is worn quite smooth. People tell it that it is the wrong way round. It is supposed to be the wrong way round. It comes out right in the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14f58c8d24867e43faae65498b51acbd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 851406e9768a561dcbbdf697b6923c1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 241431200
+    RestlessExitVolume: 241428000
+    FrenzyEnterVolume: 241483600
+    FrenzyExitVolume: 241474000

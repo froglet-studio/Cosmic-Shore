@@ -192,7 +192,7 @@ SHOTS = {
     "under": eye((-760, 380, -160), (260, -120, -880), 104),
     "side": eye((960, 430, 330), (0, 0, 20), 108),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Rod", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

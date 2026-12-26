@@ -162,7 +162,7 @@ SHOTS = {
     "under": view(3, 0.1, 0.1, -150, 0.55, 0, 20, 90),
     "between": view(1, 0.0, -0.75, 40, 0.3, 0, 60, 88),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Dart", "even"), "sky": "Lattice"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.9},
     {"species": "Lotus", "element": "Mass", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},

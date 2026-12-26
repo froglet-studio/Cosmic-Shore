@@ -181,7 +181,7 @@ SHOTS = {
     "wall": by(9, -330, 160, 900, 800, 92),
     "star": by(5, 330, 300, 760, 800, 92),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Filings", "cytoplasm": ("Dust", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},

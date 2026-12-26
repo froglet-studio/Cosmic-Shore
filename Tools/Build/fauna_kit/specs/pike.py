@@ -77,3 +77,6 @@ SPEC = {
                    "for": "duel", "charge": {"speed_scale": 4.5, "seconds": 0.5, "rest": 4.0},
                    "feel": "Slow and still until RT: one huge lunge along your aim, then 4 s spent. Wait for the shot."},
 }
+
+
+K.solid(SPEC)          # drawn flat, then given its thickness

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is About Ten Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is About Ten Past
+  Description: You pick it, and you hold it up, and you blow. And you count. And however many blows it takes, that is what the time is. That is how it was explained to me. And I had a watch on. I had been given it for my birthday, and it said twenty to four. And I blew, and it was one o'clock. And I thought, well, one of these is wrong. And do you know, I looked at them both. And one of them had been made in a factory, and it ticked. And the other one had grown out of a crack by the bins, on its own, and it was perfectly round, and every bit of it was about to go somewhere. So I put it down as one o'clock. I had my dinner again. Fly in on the side that has gone, round the light, between the stalks, and away down the wind with the others. You may land absolutely anywhere. It will come up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a46718cd307dfadcbda00dff6a7780ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2adf6374415850c09d3134c1b0128b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 29740200
+    RestlessExitVolume: 29737000
+    FrenzyEnterVolume: 29786600
+    FrenzyExitVolume: 29777000

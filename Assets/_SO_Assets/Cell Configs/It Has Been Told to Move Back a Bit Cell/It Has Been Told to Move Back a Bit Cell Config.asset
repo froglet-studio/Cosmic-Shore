@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Told to Move Back a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Told to Move Back a Bit
+  Description: It used to be half a mile from the sea, and nobody moved it. The sea came to look. So now it is going for a walk. They dug underneath and put in a hundred jacks, and lifted it up the width of a hand, and slid in some rails, and rubbed them with soap. It is taller than twenty houses and it has never been anywhere. Five men push, and it goes as far as a boot, and then they stop and a man looks at a glass of water on the top step. Then they do it again. It takes twenty three days. A crowd has come with chairs. Behind it there is a long flat road where it has been, and a round hole that is already a pond. The keeper is still up there doing the windows. He says that the view is just the same but that his bicycle is now rather a long way away.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60730fd1f44f19b7266744ddaf71493f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4961429d5863c085560f13553549321, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 48544200
+    RestlessExitVolume: 48541000
+    FrenzyEnterVolume: 48591600
+    FrenzyExitVolume: 48582000

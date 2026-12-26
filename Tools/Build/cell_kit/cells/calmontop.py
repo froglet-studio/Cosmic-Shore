@@ -272,7 +272,7 @@ SHOTS = {
     "feathers": see(1500, 330, 800, 900, 120, 660, 104),
     "still": see(-900, 60, 760, -100, 0, 690, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Splash", "membrane": "Contours", "cytoplasm": ("Rain", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "SeaPen", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -253,7 +253,7 @@ SHOTS = {
     "desks": eye(at(0.15, 1.10) * 700, at(-0.05, 0.40) * 930, UP, 96),
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 + UP * 60, UP, 112),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Plumage", "cytoplasm": ("Petal", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Plumage", "cytoplasm": ("Petal", "layers"), "sky": "Marbling"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

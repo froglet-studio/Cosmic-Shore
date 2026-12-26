@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now It Has Gone Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now It Has Gone Past
+  Description: Nee, it says, and every nee goes out in a ring, the same in all directions, and by the time that it says nor it is somewhere else. So the rings are all squeezed up in front and spread out behind, and that is why it is high when it is coming, and then it goes past, and drops, like somebody letting go of a rope. The driver does not know about this. For the driver it is one note all day long. Everybody on the pavement knows, and every child does it, with a toy one, and with their own mouth. A man in Holland once put fifteen trumpets on a train to make sure. Fly in from behind, where the rings are wide apart, and feel them come closer and closer together until you are at the front.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e1a9d1d33597897e31455f8c65cc22d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be3e14d5c2ca20c9bcd86ac9d05347f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 64361200
+    RestlessExitVolume: 64358000
+    FrenzyEnterVolume: 64408600
+    FrenzyExitVolume: 64399000

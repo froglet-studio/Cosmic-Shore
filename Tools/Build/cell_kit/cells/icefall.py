@@ -224,7 +224,7 @@ SHOTS = {
     "lower": view(0.55, 330, 560, 0.60, 90, 600, 84),
     "shaft": {"pos": (SHAFTS[0] * 985).tolist(), "target": (SHAFTS[0] * 450).tolist(), "fov": 88, "up": [0, 1, 0]},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Splinter", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "GlacierMouse", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.4},

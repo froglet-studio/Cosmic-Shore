@@ -145,7 +145,7 @@ SHOTS = {
     "bowl": by(8, 0.75, 0.2, 0.75, -0.5, -0.1, 0.45, 100),
     "under": by(3, 1.3, -1.0, -0.8, 0, 0, 0.1, 90),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Telegraph", "cytoplasm": ("Ring", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "Blowball", "element": "Space", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.8},

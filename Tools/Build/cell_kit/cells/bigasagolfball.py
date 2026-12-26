@@ -120,7 +120,7 @@ SHOTS = {
     "between": eye(S * 560 + DOOR * 360, S * 300 - DOOR * 700 + UP * 120, 100),
     "side": eye(S * 1130 + DOOR * 420 + UP * 120, DOOR * 160, 112),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Snowflake", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Agate", "membrane": "Shoal", "cytoplasm": ("Snowflake", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Snowdrop", "element": "Mass", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Edelweiss", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

@@ -170,7 +170,7 @@ SHOTS = {
     "crown": {"pos": [520, 960, 420], "target": [-60, 640, -60], "fov": 82},
     "under": {"pos": [420, 420, -160], "target": [-60, 700, 160], "fov": 86},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Linked", "membrane": "Roots", "cytoplasm": ("Splinter", "braid"), "sky": "Starfield"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.2},
     {"species": "BeardLichen", "element": "Time", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.8},

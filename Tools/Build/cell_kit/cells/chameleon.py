@@ -17,7 +17,7 @@ KEY = "chameleon"
 SEED = 83
 NAME = "The Chameleon"
 DESCRIPTION = "It holds the core between its feet and has just fired its tongue. Race the tongue to the fly, loop the great coil of the tail, and cut under the belly between four gripping hands."
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "River"}
+PARTS = {"nucleus": "Meander", "membrane": "Pawprints", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living hunter that wears the colours of whoever holds the core",
     "today": "a prism keeps the colour of the team that laid it until it is stolen",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was to Get the Other One Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was to Get the Other One Down
+  Description: The ball was an accident. The shoe was to get the ball down. And it was a good shot, it hit it, and the ball went up a bit. And the shoe stayed there. So the other shoe was to get the shoe. And then I had no shoes on. So I threw a stick. You would think a tree would give you back a stick. And Tom had a frisbee, and he said watch this. And then Tom's mum's umbrella. And then there was a sort of a gap, while we thought, and then we did the chair. And it had all gone quite quiet up there. It looked nice. It looked like it had been shopping. And then Tom said he would go up. And he has been up there for some time. And I have been to get a bigger thing. Fly in through the branches, round the light, past the chair, and out by Tom. He says he is not stuck. He says he likes it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 145ecde1bcb529c1ffc83102258dcfcf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bbc4e0964a79126e7c7c63a7fe71a0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 13430200
+    RestlessExitVolume: 13427000
+    FrenzyEnterVolume: 13477600
+    FrenzyExitVolume: 13468000

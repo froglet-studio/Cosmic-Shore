@@ -133,7 +133,7 @@ SHOTS = {
     "bore": {"pos": (D0 * 536 - G0 * 130).tolist(), "target": (D0 * 505 + G0 * 160).tolist(), "fov": 88},
     "stand": {"pos": (F[3] * 800 + T.round_about(F[3], 1.0) * 430).tolist(), "target": (F[3] * 810).tolist(), "fov": 84},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Grain", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Ocotillo", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "CenturyPlant", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

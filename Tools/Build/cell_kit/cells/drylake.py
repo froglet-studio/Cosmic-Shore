@@ -231,7 +231,7 @@ SHOTS = {
     "water": look(SEEDS[WET] * 760 + W.tangent_pair(SEEDS[WET])[1] * 190, SEEDS[WET] * 470, 90),
     "rim": look(SEEDS[BOATS[3]] * 700 + W.tangent_pair(SEEDS[BOATS[3]])[0] * 330, SEEDS[BOATS[3]] * 600 - W.tangent_pair(SEEDS[BOATS[3]])[0] * 60, 94),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Crazing", "cytoplasm": ("Dust", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

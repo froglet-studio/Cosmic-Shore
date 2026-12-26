@@ -128,7 +128,7 @@ SHOTS = {
     "between": eye(W.unit(_d + 0.45 * _v) * 985, W.unit(_d * 0.6 - _v) * 960, 96),
     "deep": eye(W.unit(_u + 0.2 * AXIS) * 745, W.unit(_v + 0.4 * _u) * 700, 96),
 }
-PARTS = {"nucleus": "Radiolarian", "cytoplasm": ("Ring", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Beads", "cytoplasm": ("Splinter", "layers"), "sky": "Leadlight"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.3},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.8},

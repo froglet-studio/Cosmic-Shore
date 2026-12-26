@@ -176,7 +176,7 @@ SHOTS = {
     "over": by(8, -330, 330, 560, 330, 92),
     "poles": look(W.unit(POLES[4] + POLES[7] + POLES[5] * 0.5) * 690 , W.unit(POLES[7]) * 640, 98, POLES[4]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Roots", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

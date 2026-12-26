@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Asked About the Horns Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Asked About the Horns
+  Description: In the middle of this web there is a small, bright spider with two enormous horns on its back. They go up and round and nearly meet, and the core is what is between them. It does not seem to be able to do anything with them. It gets on with its web. Fly up one horn and down the other, then out along a thread to the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9554dfcdb2ccec750f322cf0ce03053b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7012d01a1d6cd18c7d7b89929ce392b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 12123200
+    RestlessExitVolume: 12120000
+    FrenzyEnterVolume: 12172600
+    FrenzyExitVolume: 12163000

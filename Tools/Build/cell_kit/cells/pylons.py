@@ -133,7 +133,7 @@ SHOTS = {
     "under": by(0.51, 0, 520, 0.045, 0, 590, 100),
     "far": by(0.7, -420, 900, 0.03, 40, 560, 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Windings", "membrane": "Telegraph", "cytoplasm": ("Pappus", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},

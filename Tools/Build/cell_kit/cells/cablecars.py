@@ -218,7 +218,7 @@ SHOTS = {
     "station": by(3, 0.60, 30, 40, 0.99, -60, 80),
     "chairs": {"pos": (at(1.0, 0.72) * 660).tolist(), "target": (at(1.75, 0.98) * 580).tolist(), "fov": 90, "up": at(1.0, 0.72).tolist()},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Druse", "membrane": "Rails", "cytoplasm": ("Snowflake", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Space", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.5},

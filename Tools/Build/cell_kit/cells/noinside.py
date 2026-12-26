@@ -212,7 +212,7 @@ SHOTS = {
     "gap": look(-X * 330 + Y * 80 + Z * 450, X * 330 - Y * 160 + Z * 440, 104, Y),
     "bottom": look(X * 330 - Y * 1000 + Z * 380, -Y * 760, 98, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Bubbles", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Sargassum", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.3},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.3},

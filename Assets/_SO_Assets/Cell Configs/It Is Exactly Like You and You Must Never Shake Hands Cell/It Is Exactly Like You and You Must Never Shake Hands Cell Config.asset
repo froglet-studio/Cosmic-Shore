@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Exactly Like You and You Must Never Shake Hands Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Exactly Like You and You Must Never Shake Hands
+  Description: It looks the same and weighs the same. It is only the other way about. The first time that anybody made any they made nine, and they were gone before anybody could look. Now they are kept in a bottle with no sides, held up in the middle of nothing by magnets, because if one of them so much as leans on a wall there is a small flash, and a little less wall, and none of it. There should have been as many of them as there are of us. Somewhere right at the beginning somebody miscounted, by one in a thousand million, and that is everything there is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef665b8bcaac4a56f329767aa126f67f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21f32fbd642308901fba555d230fcc15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 20912200
+    RestlessExitVolume: 20909000
+    FrenzyEnterVolume: 20958600
+    FrenzyExitVolume: 20949000

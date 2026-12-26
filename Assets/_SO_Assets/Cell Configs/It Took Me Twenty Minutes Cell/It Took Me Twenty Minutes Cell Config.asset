@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Me Twenty Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Me Twenty Minutes
+  Description: For most of the year this is a plain black bird. This week it has a balloon. It has put its wings out and its head right back, and it is rattling its bill at everybody who flies over. The core is inside the balloon. Go in through the net of it and round, then out along a wing and up to the end of that long hooked bill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fdbfca33392ef8fe1f932158aa8e1f2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 540d3ff864088f4fcb7b82fb29ad361d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 18446200
+    RestlessExitVolume: 18443000
+    FrenzyEnterVolume: 18497600
+    FrenzyExitVolume: 18488000

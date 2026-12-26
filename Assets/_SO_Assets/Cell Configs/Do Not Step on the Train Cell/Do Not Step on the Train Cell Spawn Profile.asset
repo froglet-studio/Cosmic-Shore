@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Do Not Step on the Train Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 2ff70cc49e95a0980f5a963ab2843474, type: 2}
+  - {fileID: 11400000, guid: 3970428b6f7e7059b408e23d7c303bec, type: 2}
+  - {fileID: 11400000, guid: 4d597738ec8e3c698964f2e601e8e23f, type: 2}
+  - {fileID: 11400000, guid: 7a156fbec177ff770885379e2ef91ea5, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6ad9ad399cde1320aa5688217136b253, type: 2}
+  - {fileID: 11400000, guid: d514808ba271bf2723499662f11607d5, type: 2}
+  - {fileID: 11400000, guid: 57d3a1e2a20c8b492c5ddd5820d346a7, type: 2}
+  - {fileID: 11400000, guid: dbb23fa64dcbe183d37d9ebdd6dcfed0, type: 2}

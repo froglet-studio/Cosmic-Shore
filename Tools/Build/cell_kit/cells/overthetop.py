@@ -188,7 +188,7 @@ SHOTS = {
     "bottom": look(-Y * 940 + Z * 360 + X * 420, -Y * 900 - X * 100, 94),
     "window": look(-X * 350 + Z * 560 + Y * 330, -X * 640 + Y * 420, 94),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Cilia", "cytoplasm": ("Ring", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Cilia", "cytoplasm": ("Ring", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

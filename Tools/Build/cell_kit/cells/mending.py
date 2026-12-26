@@ -151,7 +151,7 @@ SHOTS = {
     "net": eye(at(2.0, 1160, 60), at(2.6, 800, -20), 100, at(2.0, 1, 0)),
     "stacks": eye(at(1.0, 420, 1000), at(3.0, 700, 420), 96, (0, 0, 1)),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Dust", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "GlowThreads", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

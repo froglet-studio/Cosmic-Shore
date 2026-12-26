@@ -157,7 +157,7 @@ SHOTS = {
     "vessels": eye(_s * 1110 + UP * 200, [0, 0, 0], 110),
     "behind": eye(-DOOR * 1060 + UP * 420, [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
 FLORA = [
     {"species": "Mistletoe", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hibiscus", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

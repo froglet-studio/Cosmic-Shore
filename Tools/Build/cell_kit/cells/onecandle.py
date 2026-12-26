@@ -162,7 +162,7 @@ SHOTS = {
     "tip": eye(at(0, 40, 520), at(0, 0, 1100), 104, EX),
     "pool": eye(at(4.0, 420, -600), at(0.8, 200, -560), 104),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Rigging", "cytoplasm": ("Ash", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Never Been Introduced Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Never Been Introduced
+  Description: There are two countries in here, but it is all one web. It covers the whole wall. It is made of trumpets, one next to another, all grown together at the edges, like a street, and there is somebody at the back of each. There are sixty-nine thousand of the first kind and forty-two thousand of the second. Anywhere else, the first kind eats the second kind. It is well known. It is in the books. But there is no light at all in here, and there are so many midges, off the warm water, that nobody has ever needed to go and find out who is next door. They feel a tap through the wall sometimes. They tap back. The core is where all of the threads end up. It can feel both of them at once. It knows what the books say. It has decided that it is none of its business.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30312536bc5c69970b4a07925bc0bda6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3ca3cdde5c1d03905760c56f748285a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15500
+    RestlessExit: 15300
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 233198200
+    RestlessExitVolume: 233195000
+    FrenzyEnterVolume: 233274600
+    FrenzyExitVolume: 233265000

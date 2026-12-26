@@ -15,7 +15,7 @@ KEY = "stingray"
 SEED = 547
 NAME = "That Is Not Its Face"
 DESCRIPTION = "A stingray is going up past the core with its pale side to you, smiling. Those are its nostrils. Fly up the middle over the gills, round the rippling edge of a wing and down the other side, where the eyes are, then follow the tail to the sting."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Foam", "cytoplasm": ("Jelly", "streams"), "sky": "Currents"}
 ORIGIN = {
     "maker": "a living stingray, getting up off the sand",
     "today": "a creature looks the same to its prey as it does to itself",

@@ -104,7 +104,7 @@ SHOTS = {
     "bough": {"pos": (W.unit(X + UP * 0.35) * 800).tolist(), "target": (W.unit(X * 0.4 + Y + UP * 0.1) * 880).tolist(), "fov": 90},
     "fist": {"pos": (W.unit(X - UP * 0.4 + Y * .2) * 690).tolist(), "target": (W.unit(X * .4 - UP + Y * .3) * 480).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Samara", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Antlers", "membrane": "Canopy", "cytoplasm": ("Samara", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "LeafSpray", "element": "Time", "count": 14, "cap": 18, "sites": W.LEDGE, "scale": 0.9},
     {"species": "BeardLichen", "element": "Time", "count": 16, "cap": 24, "sites": W.LEDGE, "scale": 0.8},

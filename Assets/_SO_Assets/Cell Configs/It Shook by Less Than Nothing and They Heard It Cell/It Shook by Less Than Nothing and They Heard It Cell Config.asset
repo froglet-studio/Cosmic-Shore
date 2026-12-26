@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Shook by Less Than Nothing and They Heard It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Shook by Less Than Nothing and They Heard It
+  Description: It is two corridors, and they are both exactly as long as each other. Light goes down one and light goes down the other, and it comes back, and one lot is put against the other lot and there is nothing there, it is dark, because they are the same. That is all it does. It sits there being the same. Then one Monday it was not. One corridor was longer, by a bit so small that there is nothing to say it is as small as, and then the other one was, and then the first one. It went whoop. Two black holes had bumped, a thousand million years ago, and that was the floor moving.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89093a057677cf92147cdc766e1a7892, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f490226cf23b7b029a29de4dd87796a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 24471200
+    RestlessExitVolume: 24468000
+    FrenzyEnterVolume: 24518600
+    FrenzyExitVolume: 24509000

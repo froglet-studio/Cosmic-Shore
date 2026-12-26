@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Summer in It and They Have Only Now Let It Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Summer in It and They Have Only Now Let It Out
+  Description: It was a fern as high as a house, and there were dragonflies as big as gulls, and nobody had learned yet how to eat wood. So it fell in the bog, and the next one fell on it. Then there was mud, and a sea, and a mile of rock. The green went, and the water was pressed out, and it lay there and was black. Somebody has just split a piece of it with a spade. There is the leaf, with all its ribs. He puts the other half on the fire, and out comes an afternoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64d1006b77f4476bc4022a79cd7887ee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e59c588119b05f215baa35577a2bdbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 25064200
+    RestlessExitVolume: 25061000
+    FrenzyEnterVolume: 25110600
+    FrenzyExitVolume: 25101000

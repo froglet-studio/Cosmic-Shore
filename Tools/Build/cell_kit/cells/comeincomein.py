@@ -241,7 +241,7 @@ SHOTS = {
     "tail": eye(-Z * 830 - UP * 330 + X * 260, -UP * 200, UP, 104),
     "above": eye(UP * 880 + Z * 330, UP * 0, Z, 104),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Walk Right Over It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Walk Right Over It
+  Description: You are walking across a flat field, and there is the top of a tree sticking out of it. That is odd, so you go over to look, and it is a village. All of it is downstairs. Each of the houses is a square hole, as deep as a house is high, with a yard at the bottom and a tree in the yard and washing out, and there are rooms dug into all four of the sides, with round tops to the doors. The earth is soft and yellow and stands up by itself. It is warm in there in the winter and cool in the summer. You can walk right over the whole place and not know, apart from the smoke, and the smell of somebody's lunch. Go down in one and come up in another. There are ways through.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90556e8518d776ae1d730232177727a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23627a9d543b94905b653d65233df602, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 92280200
+    RestlessExitVolume: 92277000
+    FrenzyEnterVolume: 92327600
+    FrenzyExitVolume: 92318000

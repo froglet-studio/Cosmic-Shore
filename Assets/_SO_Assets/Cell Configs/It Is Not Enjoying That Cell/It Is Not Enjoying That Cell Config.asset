@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Enjoying That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Enjoying That
+  Description: If you tickle a slow loris it puts both arms up, and everybody says how sweet, it wants some more. It keeps poison in its elbows. It has put its arms up so as to get at it, and next it is going to bite somebody. The core is its stomach. Fly in there if you must, up under one arm and out past the hand, and do not tickle it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f013804dfc522915d3faa6dfe010796c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d57f7575b19d3527a4f70b45ef459c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 26797200
+    RestlessExitVolume: 26794000
+    FrenzyEnterVolume: 26851600
+    FrenzyExitVolume: 26842000

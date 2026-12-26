@@ -288,7 +288,7 @@ SHOTS = {
     "bath": eye(-X * 860 + Z * 300 - UP * 60, -X * 620 - UP * 480 - Z * 210, UP, 100),
     "phone": eye(-X * 60 - Z * 640 - UP * 90, X * 330 - UP * 420 - Z * 760, UP, 100),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Kelp", "cytoplasm": ("Minnow", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Knot", "membrane": "Kelp", "cytoplasm": ("Minnow", "layers"), "sky": "Pleats"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

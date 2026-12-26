@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly Leg Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly Leg
+  Description: It is a ball of fluff with somebody else's legs on. They are four times too long. It has ears as big as its body and a tail as long as two of it, with a black and white flag on the end to steer by. It never walks. It has just heard something, so it is on its way somewhere else. The core is the ball. Fly down the tail to the flag, then up between the ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e07a1c5377acfd02a504575b5591595b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97dbf702a4236850d34b7e92b54d5112, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 19319200
+    RestlessExitVolume: 19316000
+    FrenzyEnterVolume: 19368600
+    FrenzyExitVolume: 19359000

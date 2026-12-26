@@ -13,7 +13,7 @@ KEY = "antbridge"
 SEED = 700
 NAME = "Ant Bridge"
 DESCRIPTION = "Hundreds of ants have linked legs into bridges and closed them into a cage round the core. Thread the triangles, run beneath a sagging chain, and watch for the soldiers' jaws at the knots."
-PARTS = {"nucleus": "Knot", "membrane": "Wicker", "cytoplasm": ("Grain", "clumps"),
+PARTS = {"nucleus": "Moire", "membrane": "Wicker", "cytoplasm": ("Grain", "clumps"),
          "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living nest of ants on the march, making a shelter out of their own bodies for the night",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Out by That Much Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Out by That Much
+  Description: They had started on the other side on the same day. There was a photograph. They had a string, and a star, and a man with a very hard pencil. After that it was seven years, and you could not hear anything but your own side. You had to think, they are over there. They are having their sandwiches. Then one Tuesday there was a knock. Everybody put down what they had. They knocked back, and there was a wait, and it was the right number of knocks. A stone came out, and there was a lamp in the hole, and a hand came through it, and it was just like one of ours. The core is the last lump. It had been holding both of them up. They got out a ruler, after they had all stopped crying. They were out by that much. It is in the wall still, the step, if you look. They have never had it smoothed off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e93b0f687065ae6bce1bdfbc77e3ab79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 806d5ff1e138b967716cfb3cb0d4fc3f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 219546200
+    RestlessExitVolume: 219543000
+    FrenzyEnterVolume: 219599600
+    FrenzyExitVolume: 219590000

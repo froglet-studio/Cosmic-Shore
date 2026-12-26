@@ -274,7 +274,7 @@ SHOTS = {
     "pits": look(at(300, 0, 170)[0], at(300, 150 * (1 if at(300)[3] @ H[:, 1] > 0 else -1), 20)[0], 86),
     "over": look(W.unit(LAP[960]) * 880 + H[:, 1] * 160, W.unit(LAP[960]) * 560, 90),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Rails", "cytoplasm": ("Splinter", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

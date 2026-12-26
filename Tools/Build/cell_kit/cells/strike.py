@@ -172,7 +172,7 @@ SHOTS = {
     "after": by(2, -330, -160, 800, 260, 0, 760, 96),
     "last": by(3, 60, 430, 800, 260, 0, 600),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Knot", "membrane": "Bunting", "cytoplasm": ("Ring", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.6},
     {"species": "Allium", "element": "Space", "count": 3, "cap": 5, "sites": W.CLIMB, "scale": 0.6},

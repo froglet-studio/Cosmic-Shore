@@ -120,7 +120,7 @@ SHOTS = {
     "into": {"pos": (D0 * 1080 + O0 * 40).tolist(), "target": (D0 * 560).tolist(), "fov": 88},
     "foot": {"pos": (W.unit(D0 + O0 * 0.6) * 540).tolist(), "target": (D0 * 640).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Tussock", "cytoplasm": ("Spore", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 22, "cap": 30, "sites": W.BED, "scale": 1.0},
     {"species": "Edelweiss", "element": "Mass", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.9},

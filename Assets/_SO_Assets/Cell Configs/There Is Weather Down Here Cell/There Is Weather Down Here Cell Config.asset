@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Weather Down Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Weather Down Here
+  Description: A man went in out of the rain. He was looking for a certain sort of wood. He heard a river, and there was a wind coming out, and there was a cloud, and he thought that he would go home. It was eighteen years before he could find it again. You could put a street in here. You could put the flats in as well, and hang the aeroplane that they were going to be hit by. The roof has come down in two places, a long time ago, and the light gets in there and stands on the floor, and wherever it stands there is a jungle. It is a proper one. There are monkeys that came in by the hole. The trees are thirty metres tall and they have never been outside. The core is the cloud. It has never been outside either. It has heard that there is a big one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5aab341b0830046b963eac47f7b1eaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 387cddad4702267f03c245749b01b592, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 142112200
+    RestlessExitVolume: 142109000
+    FrenzyEnterVolume: 142179600
+    FrenzyExitVolume: 142170000

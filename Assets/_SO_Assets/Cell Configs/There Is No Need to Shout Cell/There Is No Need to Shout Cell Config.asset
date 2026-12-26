@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is No Need to Shout Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is No Need to Shout
+  Description: She has got it all organised. She has got a hook. It goes round the hook first, so it does not pull, because the first one just went up it like a rope, in boots, and she had to have a lie down. And it takes four hours to wash, and it takes three days to dry, and she has to hang it out of the window, and people see it and they think it is an invitation. And they stand down there and they shout. And she says, there is no need to shout, it is hair, it is not a telephone. And she can do a plait with three, and she can do one with five, and she can do a thing with nine that she is not going to show anybody. And he has been very nice, this one. He took his boots off. He has brought a ladder. And she looked at the ladder, and she looked at the hair, and she thought, well, that would have saved us all a lot of trouble. Fly in at the window, round the light, out along the plait, twice round, and down. He has put the kettle on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c78f5f02780a7517a2c15a15194c342c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68f57a2593a4cc3e3d58878da7987895, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 33716200
+    RestlessExitVolume: 33713000
+    FrenzyEnterVolume: 33765600
+    FrenzyExitVolume: 33756000

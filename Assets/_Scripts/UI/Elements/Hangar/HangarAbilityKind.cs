@@ -47,13 +47,13 @@ namespace CosmicShore.UI
         {
             (HangarAbilityKind.Sense, new[] { "sight", "scope", "pathfinder", "sonar", "scan", "radar", "targeting" }),
             (HangarAbilityKind.Phase, new[] { "fold", "slip", "blink", "phase", "warp", "drop" }),
-            (HangarAbilityKind.Stance, new[] { "/", "stance", "dig in", "plant", "weapon systems" }),
+            (HangarAbilityKind.Stance, new[] { "/", "stance", "dig in", "plant", "weapon systems", "card" }),
             (HangarAbilityKind.Pull, new[] { "dipole", "winch", "steal", "rider", "tether", "grapple", "hook", "lure" }),
-            (HangarAbilityKind.Strike, new[] { "wrecking", "joust", "claw", "slash", "blade", "sword" }),
+            (HangarAbilityKind.Strike, new[] { "wrecking", "joust", "claw", "slash", "blade", "sword", "quickdraw", "danger share" }),
             (HangarAbilityKind.Shot, new[] { "cannon", "rocket", "shot", "spike", "gun", "sting", "missile", "bomb" }),
             (HangarAbilityKind.Burst, new[] { "kabloom", "blast", "obliteration", "ripple", "bloom", "nova", "burst" }),
             (HangarAbilityKind.Build, new[] { "trail", "wall", "slab", "seed", "seeding", "creation", "forge", "switch", "track", "ring", "dust" }),
-            (HangarAbilityKind.Boost, new[] { "boost", "afterburner", "rush", "soar", "throttle", "spool", "fuel", "speed", "dash", "skimming", "fill rate" }),
+            (HangarAbilityKind.Boost, new[] { "boost", "afterburner", "rush", "soar", "throttle", "spool", "fuel", "speed", "dash", "dart", "slingshot", "skim", "skimming", "yawstery", "fill rate" }),
         };
 
         static readonly (HangarAbilityKind kind, string[] words)[] DescriptionRules =
@@ -62,7 +62,7 @@ namespace CosmicShore.UI
             (HangarAbilityKind.Phase, new[] { "ghost", "phase out", "puts you there", "teleport", "blink" }),
             (HangarAbilityKind.Stance, new[] { "toggle", "switches the", "stop to", "dig in", "parked", "brake", "cycle your" }),
             (HangarAbilityKind.Pull, new[] { "black hole", "wormhole", "chain", "latch", "steal", "tether" }),
-            (HangarAbilityKind.Strike, new[] { "cord", "slicing", "joust", "wrecking", "ram", "bounce" }),
+            (HangarAbilityKind.Strike, new[] { "cord", "slicing", "joust", "wrecking", "ram", "bounce", "light the blade" }),
             (HangarAbilityKind.Shot, new[] { "fire", "shot", "round", "rocket", "cannon", "gun", "bomb", "spike", "projectile", "bullet" }),
             (HangarAbilityKind.Burst, new[] { "blast", "explosion", "bloom", "punch", "ripple", "cone", "disc", "shock" }),
             (HangarAbilityKind.Build, new[] { "trail", "prism", "wall", "slab", "seed", "ring", "rail", "deploy", "mint", "forge", "dust", "wake" }),

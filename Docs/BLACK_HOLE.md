@@ -371,7 +371,10 @@ hole changes is discarded and keeps exactly what the camera drew. A camera that 
 **What is not bent:** for each hole, a pixel whose opaque depth is in front of the hole by more than 2.6 r_s (the
 studio's `sceneZ < wC.z − wM.w`), so a vessel between you and the hole is drawn unbent over it. The depth texture is OFF
 in `URP_Asset`; `BlackHoleLens.CameraSupport` turns it on for every enabled game camera while a hole is live and
-restores each camera's own setting after. A ray bent off the screen shows the screen MIRRORED at its edge, as in the
+restores each camera's own setting after. Every owner of that setting (`CameraSupport` and the lens lite's
+`ColorSupport`) takes it through `BlackHoleLens.DepthClaims`, counted per camera, so the first to let go never switches
+depth off under the other and the last puts back the camera's own value (2026-12-23: a Goby vortex ring ending under a
+lens-lite hole bent what stood in front of it, then left depth on for the session). A ray bent off the screen shows the screen MIRRORED at its edge, as in the
 studio.
 
 **Why it changed (2026-10-10, the user's playtest of a Stoat pair in lava lamp).** Unity drew one lens SPHERE per hole,

@@ -56,6 +56,18 @@ namespace CosmicShore.Gameplay
                  "in every layout and no part of the cell is left empty.")]
         [SerializeField] CytoplasmLayout layout = CytoplasmLayout.Even;
 
+        [Tooltip("How large the shards are, against the size they have always been. The layouts that draw one figure across " +
+                 "the cell use larger ones, or the figure is lost. The stretch with distance from the crystal is unchanged.")]
+        [SerializeField, Min(0.1f)] float shardSize = 1f;
+
+        [Header("Two Kinds Of Shard")]
+        [Tooltip("A second shard among the first, such as a bee among petals: a shard prefab of one mesh. It wears the " +
+                 "first one's material, so a cell's tint reaches both. Empty = every shard is the first kind.")]
+        [SerializeField] GameObject companion;
+
+        [Tooltip("One shard in this many is the companion. The count, the places and where they point are unchanged.")]
+        [SerializeField, Min(2)] int companionEvery = 5;
+
         [Header("Optional Fields")]
         [SerializeField] bool lookAt;
 
@@ -98,6 +110,11 @@ namespace CosmicShore.Gameplay
         Quaternion[] _shardRot;
         Vector3[] _shardScale;     // the shard's localScale, as the GameObject path would set it
         Matrix4x4[] _matrices;
+        // The companion's own matrices: an instanced call draws one mesh, so the two kinds lie in two arrays, each
+        // without gaps (CytoplasmKinds). Shard i's place, rotation and scale above are kept whole, in field order.
+        Matrix4x4[] _companionMatrices;
+        Mesh _companionMesh;
+        int _every;                  // companionEvery while a companion is drawn, else 0
         // Live shards in the arrays above. The arrays are CAPACITY and grow by doubling as limbs
         // become shards, so _count, never Length, is the shard count.
         int _count;
@@ -251,7 +268,7 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
-                GameObject tempSnow = Instantiate(snow, transform, true);
+                GameObject tempSnow = Instantiate(KindOf(i), transform, true);
                 tempSnow.transform.localScale = Vector3.one * nodeScaler;
                 tempSnow.transform.position = place;
 
@@ -507,7 +524,7 @@ namespace CosmicShore.Gameplay
 
             if (_instanced)
             {
-                while (_matrices.Length < n) GrowInstancedCapacity();
+                while (_shardPos.Length < n) GrowInstancedCapacity();
                 for (int i = 0; i < n; i++)
                 {
                     if (i >= _count)
@@ -531,7 +548,7 @@ namespace CosmicShore.Gameplay
                 {
                     if (i >= shards.Count || !shards[i])
                     {
-                        var shard = Instantiate(snow, transform, true);
+                        var shard = Instantiate(KindOf(i), transform, true);
                         shard.transform.localScale = Vector3.one * nodeScaler;
                         if (_tintMaterial) AssignTint(shard);
                         if (i >= shards.Count) shards.Add(shard); else shards[i] = shard;
@@ -577,7 +594,7 @@ namespace CosmicShore.Gameplay
                 }
                 else
                 {
-                    var fresh = Instantiate(snow, transform, true);
+                    var fresh = Instantiate(KindOf(index), transform, true);
                     fresh.transform.SetPositionAndRotation(position, limbRotation);
                     fresh.transform.localScale = Vector3.zero;
                     if (_tintMaterial) AssignTint(fresh);
@@ -587,7 +604,7 @@ namespace CosmicShore.Gameplay
             else if (_instanced)
             {
                 index = _count;
-                if (index == _matrices.Length) GrowInstancedCapacity();
+                if (index == _shardPos.Length) GrowInstancedCapacity();
                 _shardPos[index] = position;
                 _shardRot[index] = limbRotation;
                 _shardScale[index] = Vector3.zero;
@@ -596,10 +613,10 @@ namespace CosmicShore.Gameplay
             }
             else
             {
-                GameObject shard = Instantiate(snow, transform, true);
+                index = shards.Count;
+                GameObject shard = Instantiate(KindOf(index), transform, true);
                 shard.transform.SetPositionAndRotation(position, limbRotation);
                 shard.transform.localScale = Vector3.zero;
-                index = shards.Count;
                 shards.Add(shard);
                 if (_tintMaterial) AssignTint(shard);   // a tinted cell's new shard wears the tint too
             }
@@ -610,12 +627,16 @@ namespace CosmicShore.Gameplay
 
         void GrowInstancedCapacity()
         {
-            int capacity = Mathf.Max(16, _matrices.Length * 2);
+            int capacity = Mathf.Max(16, _shardPos.Length * 2);
             System.Array.Resize(ref _shardPos, capacity);
             System.Array.Resize(ref _shardRot, capacity);
             System.Array.Resize(ref _shardScale, capacity);
-            System.Array.Resize(ref _matrices, capacity);
+            System.Array.Resize(ref _matrices, capacity - CytoplasmKinds.Companions(capacity, _every));
+            System.Array.Resize(ref _companionMatrices, CytoplasmKinds.Companions(capacity, _every));
         }
+
+        /// <summary>The prefab shard <paramref name="i"/> is made from, on the GameObject path.</summary>
+        GameObject KindOf(int i) => companion && CytoplasmKinds.IsCompanion(i, companionEvery) ? companion : snow;
 
         void Update()
         {
@@ -626,9 +647,18 @@ namespace CosmicShore.Gameplay
             if (_dissolving.Count > 0) DissolveTick();
             if (_instanced)
                 using (s_submit.Auto())
-                    // In calls of 1023, the per-call instance limit NcaCreatureFauna's fallback draw keeps to.
-                    for (int start = 0; start < _count; start += 1023)
-                        Graphics.RenderMeshInstanced(_renderParams, _mesh, 0, _matrices, Mathf.Min(1023, _count - start), start);
+                {
+                    int companions = CytoplasmKinds.Companions(_count, _every);
+                    Submit(_mesh, _matrices, _count - companions);
+                    Submit(_companionMesh, _companionMatrices, companions);
+                }
+        }
+
+        /// <summary>In calls of 1023, the per-call instance limit NcaCreatureFauna's fallback draw keeps to.</summary>
+        void Submit(Mesh mesh, Matrix4x4[] matrices, int count)
+        {
+            for (int start = 0; start < count; start += 1023)
+                Graphics.RenderMeshInstanced(_renderParams, mesh, 0, matrices, Mathf.Min(1023, count - start), start);
         }
 
         void CondenseTick()
@@ -695,6 +725,12 @@ namespace CosmicShore.Gameplay
             // Only Transform + MeshFilter + MeshRenderer: anything else on the shard is behaviour the
             // GameObject path runs and this one would silently drop.
             if (snow.GetComponents<Component>().Length != 3) return false;
+            // A companion that is not one plain mesh sends the whole field down the GameObject path, which draws anything.
+            MeshFilter companionFilter = null;
+            if (companion && (companion.transform.childCount > 0 || companion.GetComponents<Component>().Length != 3 ||
+                              !companion.TryGetComponent(out companionFilter) || !companionFilter.sharedMesh)) return false;
+            _every = companion ? companionEvery : 0;
+            _companionMesh = companion ? companionFilter.sharedMesh : null;
 
             _mesh = filter.sharedMesh;
             _instancedMaterial = new Material(renderer.sharedMaterial) { name = renderer.sharedMaterial.name + " (instanced)", enableInstancing = true };
@@ -709,7 +745,8 @@ namespace CosmicShore.Gameplay
             _shardPos = new Vector3[count];
             _shardRot = new Quaternion[count];
             _shardScale = new Vector3[count];
-            _matrices = new Matrix4x4[count];
+            _companionMatrices = new Matrix4x4[CytoplasmKinds.Companions(count, _every)];
+            _matrices = new Matrix4x4[count - _companionMatrices.Length];
             _count = 0;
             return true;
         }
@@ -718,7 +755,10 @@ namespace CosmicShore.Gameplay
         {
             // The GameObject path parents each shard under this transform with worldPositionStays, so its
             // world scale is this object's lossy scale times the localScale it is given.
-            _matrices[i] = Matrix4x4.TRS(_shardPos[i], _shardRot[i], Vector3.Scale(transform.lossyScale, _shardScale[i]));
+            var matrix = Matrix4x4.TRS(_shardPos[i], _shardRot[i], Vector3.Scale(transform.lossyScale, _shardScale[i]));
+            int slot = CytoplasmKinds.Slot(i, _every);
+            if (CytoplasmKinds.IsCompanion(i, _every)) _companionMatrices[slot] = matrix;
+            else _matrices[slot] = matrix;
         }
 
         void ReorientSlice()
@@ -770,9 +810,8 @@ namespace CosmicShore.Gameplay
                         SafeLookRotation.TrySet(shard.transform, targetAxis, shard);
                 }
 
-                shard.transform.localScale = Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
-                                             Vector3.one * (normalizedDistance * nodeScalerOverThree +
-                                                            nodeSize);
+                shard.transform.localScale = shardSize * (Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
+                                                          Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize));
             }
 
             _reorientCursor = end;
@@ -816,8 +855,8 @@ namespace CosmicShore.Gameplay
                 if (SafeLookRotation.TryGet(dir, out var rot, this, logError: false)) rotation = rot;
             }
             float nodeScalerOverThree = nodeScaler / 3;
-            scale = Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
-                    Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize);
+            scale = shardSize * (Vector3.forward * (normalizedDistance * nodeScaler + nodeSize) +
+                                 Vector3.one * (normalizedDistance * nodeScalerOverThree + nodeSize));
         }
 
         public void SetOrigin(Vector3 o) => origin = o;

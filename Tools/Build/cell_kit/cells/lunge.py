@@ -15,8 +15,8 @@ KEY = "lunge"
 SEED = 52
 NAME = "The Lunge"
 DESCRIPTION = "A great whale has come up under a shoal and closed its mouth round the core instead. Fly in with the fish, brush along the baleen, and get out at the corner of the jaw."
-PARTS = {"nucleus": "Shattered", "membrane": "Shoal", "cytoplasm": ("Ring", "clumps"),
-         "sky": "Abyss"}
+PARTS = {"nucleus": "Shattered", "membrane": "Shoal", "cytoplasm": ("Copepod", "clumps"),
+         "sky": "Elder"}
 ORIGIN = {
     "maker": "one living whale, feeding: it blew a net of bubbles round a shoal and came up through the middle",
     "today": "a whale of the ladder grazes on what it touches; no creature herds its food or builds a trap for it",

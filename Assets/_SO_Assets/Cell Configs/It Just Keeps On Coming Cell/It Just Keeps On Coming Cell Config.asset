@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Just Keeps On Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Just Keeps On Coming
+  Description: It was the end of the last lesson, and she had saved it up. She poured one thing in the bottom of the jar, and then a different thing on the top of it, down a rod, so that they did not mix. Where they touch there is a skin. She picked up the middle of the skin with a pair of tweezers, and it came up in a tent, and then it was a rope. Every time that you pull some away there is a new bit of edge, and it makes itself again. She walked to the back of the room with it. She went out of the door. It isn't in the jar, there is only water and some stuff that smells of fish. It is stockings, and it is parachutes. The bell went, and nobody got up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ccfbb331e562ac04681ca1cd4a7aed33, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6867084a764bb8f1d76a86830bea9b86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 13800
+    FrenzyExit: 13200
+    RestlessEnterVolume: 64289200
+    RestlessExitVolume: 64286000
+    FrenzyEnterVolume: 64335600
+    FrenzyExitVolume: 64326000

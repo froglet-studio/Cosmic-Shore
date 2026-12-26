@@ -199,7 +199,7 @@ SHOTS = {
     "line": look(at(STEP * 3.0, 0, 430)[0], at(STEP * 6.4, 0, 60)[0], 96, at(STEP * 4.0)[1]),
     "ball": look(at(4.6, 380, 330)[0], at(4.0, 0, 760)[0], 92, Y),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Wicker", "cytoplasm": ("Petal", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Orchid", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

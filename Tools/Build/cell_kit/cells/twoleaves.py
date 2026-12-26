@@ -111,7 +111,7 @@ SHOTS = {
     "loops": {"pos": (W.unit(D0 + O0 * 0.95) * 560).tolist(), "target": (W.unit(D0 + O0 * 0.35) * 530).tolist(), "fov": 94},
     "over": {"pos": (W.unit(D0 + O0 * 0.7) * 1090).tolist(), "target": (W.unit(D0 + O0 * 0.4) * 440).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Ivy", "cytoplasm": ("Grain", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Groundsel", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Protea", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

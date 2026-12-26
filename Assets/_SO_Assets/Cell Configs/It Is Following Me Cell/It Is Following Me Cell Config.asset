@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Following Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Following Me
+  Description: It always blows on me. I have moved twice. I was over there, and it blew on me, so I came round here, and it has come round as well. And everybody else is fine. And he said it goes for the nice one, and I said, does it, and I moved again. And after a bit nobody was talking. It was not like when nobody is talking in a car. Everybody was looking at the same bit. There is a bit in the middle, where it is orange and it goes in and out, like something asleep. And you could look at that all night. And I think people have been. I think that is how long we have been at it. Mine had caught fire by then, and I blew it out, and it was black on the outside and I ate it, and it was the best thing I have ever had, and I have not been able to get it to happen at home. Fly in between the logs, round the light, up with the sparks, and back down along somebody's stick. Budge up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 72d974b2f176198d652e26402c9009a6, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bba40e6273e7a5be838700a5cce00fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6ce8be0c3471c9df25d979d4ba7b8ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 21511200
+    RestlessExitVolume: 21508000
+    FrenzyEnterVolume: 21558600
+    FrenzyExitVolume: 21549000

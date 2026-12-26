@@ -155,7 +155,7 @@ SHOTS = {
     "string": eye(_n * -820 - UP * 760, [0, -120, 0], 112),
     "above": eye(UP * 1090 - _n * 200, [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Minnow", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Minnow", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

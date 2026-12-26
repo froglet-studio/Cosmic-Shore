@@ -213,7 +213,7 @@ SHOTS = {
     "foot": by(3, -200, -290, 240, 86, (0, -90, 0)),
     "reel": by(5, 40, 20, 120, 90, (-60, 0, 0)),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Swirl", "cytoplasm": ("Dust", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -145,7 +145,7 @@ SHOTS = {
     "curl": eye([-420, 240, 860], [-300, -160, 200], 100),
     "back": eye(-A * 700 + np.array([0, 60, 820]), [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Shattered", "membrane": "Ripples", "cytoplasm": ("Spoon", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Lantern", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "JugVine", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

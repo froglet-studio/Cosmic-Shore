@@ -194,7 +194,7 @@ SHOTS = {
     "inside": by(6, 40, 90, 10, 706, 104),
     "drum": by(3, 260, -270, 60),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Rigging", "cytoplasm": ("Pappus", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

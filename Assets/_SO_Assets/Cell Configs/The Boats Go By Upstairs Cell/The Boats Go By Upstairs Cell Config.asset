@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Boats Go By Upstairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Boats Go By Upstairs
+  Description: You are standing on the bottom of the sea. It is quite all right. There are cows on it. They built a wall out in the water, all the way round, and they put windmills along the top, and the mills lifted the water out, a bucketful at a time, for thirty years. And then there was some mud with a very surprised crab on it. Now it is all fields, as flat as a table, with a ditch round each one and a road as straight as a ruler. If you look up, a ship is going past, over the roof of the school. Nobody looks up. Somebody goes along the wall every night with a lamp, to see if there is a wet place. They find an anchor sometimes, when they are digging potatoes. Everybody can swim here, and they do it with their shoes on, for the certificate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 596eb91ad319d65d17eae46f920d02d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ad96bded0ce5edac8adaa68ceb910cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 61580200
+    RestlessExitVolume: 61577000
+    FrenzyEnterVolume: 61627600
+    FrenzyExitVolume: 61618000

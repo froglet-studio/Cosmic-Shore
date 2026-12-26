@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mr Pritchard Is Still on the Top Net Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mr Pritchard Is Still on the Top Net
+  Description: It took a hundred men sixty years to make this hole, with candles, and hardly any of them ever stood up straight. There is nothing in it now. So somebody has hung nets across it, from wall to wall, eleven of them, one over another, with slides in between, and you bounce. That is all it is for. You go in at the top and you come out at the bottom and your legs do not work. There are lights that change colour. There is a school party. There is a hen night. The core is Mr Pritchard. He started here at fourteen, carrying. He is eighty-one, and he has only come to show his granddaughter where he used to eat his sandwiches. That was at ten past two. The young man with the whistle has asked him three times. He says one more. He says that he always did wonder what it was like up here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f690b34db728d6a7550cce8ca855b67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dafd6b79f0b889d4aca545f32489c48d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 277423200
+    RestlessExitVolume: 277420000
+    FrenzyEnterVolume: 277476600
+    FrenzyExitVolume: 277467000

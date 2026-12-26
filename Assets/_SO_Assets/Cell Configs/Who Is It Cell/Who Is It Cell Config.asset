@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Is It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Is It
+  Description: Well, she said that they had never had a puncture. And she said, touch wood. And she did it, knock knock. And off she went, and she had forgotten all about it before she got to the car. And in here all the plates came off. And the owl has only been in bed for an hour, and he has come to the door with one eye shut. And the squirrel on the second floor said it is not for us. And there is somebody at the bottom, with a great many legs, who says that he did not order anything. And the woodpecker is ever so excited, he has gone knock knock back, and he has been listening. And nobody is there. Nobody is ever there. This is the fourth time this week. It has worked, mind you. They have never had a puncture. Fly in under the knuckles, round the light, up past the front doors, and in at the one that is empty. He has put his teeth in and everything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92be151df5c93b91eccfb0a2eb503eb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f126f6d484a55837f58c8dc4f8d77ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 11746200
+    RestlessExitVolume: 11743000
+    FrenzyEnterVolume: 11794600
+    FrenzyExitVolume: 11785000

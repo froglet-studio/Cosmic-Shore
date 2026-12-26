@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Only the One Rope Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Only the One Rope
+  Description: The hill is too steep for a train, so there are two cars and one rope, and the rope goes up to the top and round a wheel and down again, with a car on each end of it. When one of them is coming down it pulls the other one up. That is all there is to it. They meet in the middle, every time, exactly, at the only place where there are two tracks, and everybody in the one going up looks at everybody in the one going down. Nobody waves, and then one person does. Then they are gone. If they ever did not meet in the middle, then something would be wrong with the rope. There are three of these hills. Go up with one car and come down with the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96bd7817ad20b784125c6b72b8b54851, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5ca85eca550b719739567e32252bed7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 26494200
+    RestlessExitVolume: 26491000
+    FrenzyEnterVolume: 26541600
+    FrenzyExitVolume: 26532000

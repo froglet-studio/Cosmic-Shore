@@ -183,7 +183,7 @@ SHOTS = {
     "plumes": {"pos": (POLE * 760 + H[:, 0] * 430).tolist(), "target": (POLE * 650).tolist(), "fov": 82, "up": POLE.tolist()},
     "side": by(5, 380, 60, 620, 660),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Shattered", "membrane": "Swirl", "cytoplasm": ("Dust", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},

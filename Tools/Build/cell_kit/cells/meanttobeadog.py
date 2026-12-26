@@ -226,7 +226,7 @@ SHOTS = {
     "bang": by(5, 360, -190, 260, 170, 94),
     "knees": by(4, 0, -420, 90, 130, 92),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Ring", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Pawprints", "cytoplasm": ("Ring", "clumps"), "sky": "Hush"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

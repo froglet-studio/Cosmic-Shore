@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Suns and Eleven Dogs Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Suns and Eleven Dogs
+  Description: It is forty below and the air is full of tiny plates of ice, each with six sides, and they are all falling flat, the way a leaf does. The sun goes through them and comes out bent, always by twenty two degrees, never by less. So there is a ring round the sun, and another ring round that one, and a line through it that goes right round the whole sky, and a smile over the top the wrong way up. And there are two more suns, one on each side, and those are called dogs. The other dogs are down here. There are eleven of them, and they have seen it, and what they would like to know is why we have stopped. Fly up to the real one along the line, and count the suns again when you get there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7030ffe163ac24782b33c1bf9cd3f299, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b72cbb102016b280d3dc3aecae9e6a12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 28472200
+    RestlessExitVolume: 28469000
+    FrenzyEnterVolume: 28519600
+    FrenzyExitVolume: 28510000

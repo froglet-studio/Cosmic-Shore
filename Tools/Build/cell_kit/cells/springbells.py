@@ -14,7 +14,7 @@ KEY = "springbells"
 SEED = 1676
 NAME = "Spring Bells"
 DESCRIPTION = "Bell animals stand all over the core on stalks that are springs. Dive into an open mouth, out through the slits in its side, and wind down the coil to the ground. Four of them have just been startled, and are shut tight."
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Lilypads", "cytoplasm": ("Spore", "streams"), "sky": "Colony"}
 ORIGIN = {
     "maker": "the bell animals themselves, which are alive: each grows its own stalk and splits in two to make the next",
     "today": "the world lays them standing still; anemones and drifters share their water",

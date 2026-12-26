@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection"}
 
 
 def numbers(name=None):
@@ -125,7 +125,91 @@ def _soft(m, d):
     if m["_AtmosphereStrength"] >= 0.001:
         haze = np.exp(-np.abs(d[..., 1] - m["_AtmosphereHeight"]) * m["_AtmosphereFalloff"]) * (0.7 + 0.3 * noise(d * 3 + (17.3, 0, 41.7)))
         front = front + haze[..., None] * m["_AtmosphereColor"] * m["_AtmosphereStrength"]
+    if m["_ShaftStrength"] >= 0.001:
+        source = unit(m["_ShaftDirection"])
+        along = d @ source
+        side = d - along[..., None] * source
+        reached = np.linalg.norm(side, axis=-1)
+        side = side / np.maximum(reached, 1e-4)[..., None]
+        beam = step(0.38, 0.95, noise(side * m["_ShaftScale"]) * 0.65 + noise(side * m["_ShaftScale"] * 2.7 + (9.0, 0, 4.0)) * 0.45)
+        beam = 0.55 + (beam - 0.55) * step(0.02, 0.35, reached)
+        front = front + ((beam * np.exp((along - 1) * m["_ShaftFalloff"]))[..., None] * m["_NebulaColor2"]
+                         + (np.exp((along - 1) * 26) * 0.35)[..., None] * m["_GalacticEmission"]) * m["_ShaftStrength"]
+    if m["_CurtainStrength"] >= 0.001:
+        wide = np.maximum(np.hypot(d[..., 0], d[..., 2]), 1e-4)
+        for k in (0, 1):
+            ring = np.stack([d[..., 0] / wide, np.full(wide.shape, 4.7 + 9.1 * k), d[..., 2] / wide], -1)
+            folds = ring * m["_CurtainScale"]
+            above = d[..., 1] - (m["_CurtainHeight"] + 0.16 * k + 0.55 * (noise(ring * 1.7) - 0.5) + 0.10 * (noise(folds * 2) - 0.5))
+            tall = 0.16 + 0.42 * noise(folds * 1.6 + 31.0)
+            light = step(0.0, 0.035, above) * np.exp(-np.maximum(above, 0) / tall) * (0.12 + 1.5 * noise(folds) ** 2) * (0.45 + 0.9 * noise(folds * 9) ** 2)
+            hue = np.clip(above / tall * 0.55, 0, 1)[..., None]
+            front = front + (m["_NebulaColor2"] * (1 - hue) + m["_NebulaColor3"] * hue) * (light * (1 - 0.45 * k) * m["_CurtainStrength"])[..., None]
     return c, dust, front
+
+
+def _currents(m, d):
+    if m["_CurrentStrength"] < 0.001:
+        return 0.0
+
+    def level(d):
+        p = d * m["_CurrentScale"]
+        bend = np.stack([noise(p * 1.3 + (3.1, 0, 0)), noise(p * 1.3 + (0, 8.7, 0)), noise(p * 1.3 + (0, 0, 5.9))], -1)
+        return noise(p + (bend - 0.5) * 1.8 + 13.0) * m["_CurrentLines"]
+    u = unit(np.cross(d, np.where(np.abs(d[:, 1:2]) < 0.9, [0.0, 1.0, 0.0], [1.0, 0.0, 0.0])))
+    at = level(d)
+    steep = np.hypot(level(d + u * 0.004) - at, level(d + np.cross(d, u) * 0.004) - at) * 250
+    ink = 1 - step(m["_CurrentWidth"], m["_CurrentWidth"] * 2.2, np.abs(np.mod(at, 1.0) - 0.5) / np.maximum(steep, 1e-3))
+    ink = ink * np.where(np.mod(np.floor(at) * 0.25, 1.0) < 0.1, 1.0, 0.45) * step(0.3, 5.0, steep)
+    hue = np.clip(at / m["_CurrentLines"], 0, 1)[:, None]
+    return (m["_CellOverlayColor"] * (1 - hue) + m["_NebulaColor2"] * hue) * ink[:, None] * m["_CurrentStrength"]
+
+
+def _sisters(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_SisterStrength"] < 0.001:
+        return light, show
+    lamp, seed = unit(m["_CoreDirection"]), m["_SisterSeed"]
+    for k in range(int(np.ceil(m["_SisterCount"]))):
+        at = unit(m["_SisterDirection"] if k == 0 else hash33(np.array([k * 3.1 + 1, seed + 2, k * 1.7 + 5])) - 0.5)
+        size = m["_SisterSize"] * (1.0 if k == 0 else 0.22 + 0.55 * hash31(np.array([k * 5.3 + 2, 7.0, seed + 3])))
+        along = d @ at
+        off = (d - along[:, None] * at) / size
+        r2 = np.sum(off * off, -1)
+        glow = np.exp(-np.maximum(np.sqrt(r2) - 1, 0) * 9) * 0.07 * step(0.0, 0.35, along) * ((along > 0) & (r2 >= 1))
+        light += (glow * show * m["_SisterStrength"])[:, None] * m["_CellOverlayColor"]
+        on = np.flatnonzero((along > 0) & (r2 < 1))
+        off, r2 = off[on], r2[on]
+        z = np.sqrt(1 - r2)
+        front, back = off - at * z[:, None], off + at * z[:, None]
+        rim = (1 - z) ** 2
+        sunlit = 0.25 + 0.75 * np.clip(front @ lamp * 0.5 + 0.5, 0, 1)
+        vein = [1 - step(0.0, 0.038, np.abs(noise(side * m["_SisterVeins"] + k * 7.0) - 0.5)) for side in (front, back)]
+        seat = off - np.cross(at, lamp) * 0.16
+        n2 = np.sum(seat * seat, -1) / 0.07
+        bulge = np.sqrt(np.clip(1 - n2, 0, 1))
+        facing = np.clip((seat / 0.265 - at * bulge[:, None]) @ lamp * 0.6 + 0.4, 0, 1)
+        heart = (n2 < 1) * (0.03 + 0.50 * facing ** 2 + 0.10 * (1 - bulge)) + 0.05 * np.exp(-n2 * 0.6)
+        body = (((0.05 + 1.05 * rim) * sunlit)[:, None] * m["_CellOverlayColor"] + (0.50 * vein[0] * sunlit + 0.16 * vein[1])[:, None] * m["_NebulaColor3"]
+                + heart[:, None] * m["_CoreHaloColor"])
+        edge = 1 - step(0.97, 1.0, r2)
+        light[on] += body * (edge * show[on] * m["_SisterStrength"])[:, None]
+        show[on] *= 1 - edge * (0.62 + 0.30 * rim)
+    return light, show
+
+
+def _over(m, d, soft):
+    """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
+    back, dust, front = soft
+    light, show = _sisters(m, d)
+    return ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light
+
+
+def whole(m, d):
+    """The sky at N directions with nothing worked out coarsely: what the shader gives there."""
+    back, dust, front = _soft(m, d)
+    return _over(m, d, (back, dust[:, None], front))
 
 
 def _heat(m, t):
@@ -244,8 +328,5 @@ def backdrop(name, camera, size):
     def grow(a):
         a = a if a.ndim == 3 else a[..., None]
         return np.stack([np.asarray(Image.fromarray(a[..., k].astype("<f4")).resize((w, h), Image.BICUBIC)) for k in range(a.shape[2])], -1)
-    back, dust, front = map(grow, small)
-    d = rays(camera, w, h).reshape(-1, 3)
-    shape = (h, w, 3)
-    net = _net(m, d)
-    return np.maximum((back + _stars(m, d).reshape(shape)) * dust + front + (net if np.isscalar(net) else net.reshape(shape)), 0)
+    soft = [grow(a).reshape(w * h, -1) for a in small]
+    return np.maximum(_over(m, rays(camera, w, h).reshape(-1, 3), soft), 0).reshape(h, w, 3)

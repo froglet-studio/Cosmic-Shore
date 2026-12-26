@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Bent, and That Is Why There Is Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Bent, and That Is Why There Is Anybody
+  Description: Water is one big one and two small ones, and it is bent. If it were straight it would be a gas and there would be no sea. Because it is bent it has a front and a back, and every one of them reaches for the backs of its neighbours, and lets go, and reaches for somebody else, a million million times a second. That is all that wet is. It climbs up trees by it, and holds up a pond skater, and pulls itself round into drops. There is one here with its hands full who has never once let go of anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9274aa450d18815fac9a7d31da1281b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9685bce5e1d0f6e9db32f55bd3bc4410, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 23861200
+    RestlessExitVolume: 23858000
+    FrenzyEnterVolume: 23908600
+    FrenzyExitVolume: 23899000

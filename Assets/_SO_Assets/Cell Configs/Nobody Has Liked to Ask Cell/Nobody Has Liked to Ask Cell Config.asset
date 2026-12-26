@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Liked to Ask Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Liked to Ask
+  Description: A treehopper is sitting on a stem with that on its head. There are four small ones on stalks, and a long one behind, and the big one in the middle is the core. They are hollow. Fly out along each stalk and round the ball at the end, then down the neck to the face, which does not seem to think there is anything to explain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee8be7bc417eaa9dfb3ef5792b03af9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0621eccbd0ffcfc4ee23491ad2e409f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 39190200
+    RestlessExitVolume: 39187000
+    FrenzyEnterVolume: 39240600
+    FrenzyExitVolume: 39231000

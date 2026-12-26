@@ -231,7 +231,7 @@ SHOTS = {
     "papers": by(3, 520, 330, -200, (250, 200, 0), 86),
     "gears": by(4, 60, 230, 420),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Telegraph", "cytoplasm": ("Ash", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Calla", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Thought It Looked Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Thought It Looked Cold
+  Description: She had done all of us. She had done my dad, and she had done the dog, and she did one for the teapot. And there was wool left. And she could see it from the window, stood out there with nothing on since October. And she did not say anything to anybody. But we could hear her going, in the evenings, tick, tick, tick, and it was getting longer and longer, and I said who is that for, and she said, somebody with long arms. And in the morning it had it on. It had a roll neck. It had a pattern across the front with the snow on, and it fitted. She had been out there at night with a tape measure and a stepladder. And people came. And the man from the council came, and he had a form. And he looked at it for a while, and he asked her if she did hats. Fly in at the hole in the front, round the light, up inside, and out of the neck. Leave the hole. She is coming back to do that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7f90607511e888ceb42d91958380ed81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0af6877163fb40acc04fb4737c8b123d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 23233200
+    RestlessExitVolume: 23230000
+    FrenzyEnterVolume: 23280600
+    FrenzyExitVolume: 23271000

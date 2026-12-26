@@ -16,7 +16,7 @@ KEY = "raccoon"
 SEED = 367
 NAME = "By Feel"
 DESCRIPTION = "A raccoon is washing the core in a stream, by feel, with its mind on something else. Fly under the arch of its back, down its arms to the ten long fingers in the water, and through the rings of its tail."
-PARTS = {"nucleus": "Basalt", "membrane": "Roots", "cytoplasm": ("Drop", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Basalt", "membrane": "Pawprints", "cytoplasm": ("Bubbles", "streams"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living raccoon, and the stream it takes everything to",
     "today": "a crystal is eaten the moment it is reached",

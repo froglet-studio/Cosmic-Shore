@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Go Out to Eat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Go Out to Eat
+  Description: It lives at the bottom, where there is nothing to look at, so it hardly has eyes. It stands on the ends of two fins and its tail, as high off the mud as it can get, with its face into the current, and holds out its hands. Whatever comes along bumps into them. It has been standing in the same place since about Easter. The core has drifted in underneath. Go round between the legs, and up past its hands, and try not to bump into them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d62108fac011b2a17430ffa27d9a239b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b53f0429c0a263588fe232d30b0fc5a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 41855200
+    RestlessExitVolume: 41852000
+    FrenzyEnterVolume: 41902600
+    FrenzyExitVolume: 41893000

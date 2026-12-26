@@ -297,7 +297,7 @@ SHOTS = {
     "pump": look(spot(2.05, 0.55) * (G0 + 330), spot(1.6, 0.80) * (G0 + 300), 82),
     "cactus": look(spot(0.97, 0.80) * (G0 + 430), UP * (G0 + 300), 84),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Cone", "membrane": "Crazing", "cytoplasm": ("Grain", "streams"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.5},
