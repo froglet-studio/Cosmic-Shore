@@ -176,7 +176,7 @@ def build(w):
     w.part = "spores"
     for q in range(40):
         a = W.GOLDEN * q
-        r = 130 + 330 * ((q * 0.618) % 1)
+        r = 130 + 330 * ((q * 0.7549) % 1)
         x = W.unit(np.cross(U, AXIS))
         y = np.cross(AXIS, x)
         p = AXIS * (640 + 380 * ((q * 0.37) % 1)) + (x * math.cos(a) + y * math.sin(a)) * r
