@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Lets Go and She Turns Over, They Took It in Turns, You Can Wash With It, It Does the Press-Ups First, It Has Not Been Able to Shut the Door Since It Was Three, It Was Not Hungry, As Big As a Car, He Said, He Started It and Now They Are All Doing It, It Is Only Going As Far As the Next Tree, It Comes Off on Your Hands (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Lets Go and She Turns Over**: do you see two birds, and is it clear that the lower one is on its back?
+2. **They Took It in Turns**: do they read as birds standing up, and do you notice the scribble on the egg?
+3. **You Can Wash With It**: do you make out the shell, the foot and the horns, and do any of the purses have somebody in them?
+4. **It Does the Press-Ups First**: does it read as a lizard with its flag out, and do you find the other one?
+5. **It Has Not Been Able to Shut the Door Since It Was Three**: do you see the shell at the bottom, and does the neck come out of it?
+6. **It Was Not Hungry**: does it read as a very large woodlouse, and do you find all three fish?
+7. **As Big As a Car, He Said**: does it read as a fish's face, and do you find the bicycle?
+8. **He Started It and Now They Are All Doing It**: can you see the wave go round, from arms up to arms down?
+9. **It Is Only Going As Far As the Next Tree**: do the claws read as claws, and do you find the other passengers?
+10. **It Comes Off on Your Hands**: do the wings read as red, and is the water under them the same colour?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 You Have Only Ever Seen the Other End, He Comes Here Every Day As Well, Has Everybody Got Somebody to Hold, Mind the Two Little Hairs, It Is Coming from That Dot, It Was Here Before There Was a River, It Is Best Not to Ask About the Ball, It Smells Like a Chip Shop in Here, It Is Half Way Through Getting Changed, Was That the Fridge (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

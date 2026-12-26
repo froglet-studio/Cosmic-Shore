@@ -16545,6 +16545,21 @@ And ten more, from a lugworm to a guinea pig:
 
 They ask for a creature that answers its own reflection, one that carries a hundred small ones that get off one at a time, a trap with a trigger that anybody can brush, and one whose coat goes by the calendar.
 
+And ten more, from two harriers to a turaco:
+
+- **He Lets Go and She Turns Over**: two harriers passing the core from one to the other in the air, and she is upside down.
+- **They Took It in Turns**: the last two great auks on their rock, with the core for the only egg.
+- **You Can Wash With It**: a whelk on top of the ball of eggs that it has just made round the core.
+- **It Does the Press-Ups First**: an anole bent round the core, and the core is the flag that it lets down from its throat.
+- **It Has Not Been Able to Shut the Door Since It Was Three**: a geoduck whose neck goes all the way round the core.
+- **It Was Not Hungry**: a giant isopod at the bottom of a tank, arched over the core, and three mackerel that it doesn't want.
+- **As Big As a Car, He Said**: the whole front of the catfish that lives under every dam, with the core in its mouth.
+- **He Started It and Now They Are All Doing It**: a ring of prairie dogs throwing their arms in the air, one after another.
+- **It Is Only Going As Far As the Next Tree**: a false scorpion getting a lift on a beetle, with its claws round the core.
+- **It Comes Off on Your Hands**: a turaco having a bath, its red wings round the core, and the red coming off in the water.
+
+They ask for a thing that can be dropped to a friend and caught, a shout that goes round a town like a yawn, a creature that gets about by holding on to another one, and water that takes on the colour of whoever was in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
