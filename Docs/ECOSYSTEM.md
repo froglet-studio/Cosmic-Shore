@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Has Put Their Whole Arm In, Please Send Help, and a Spoon, It Has Been Raining for Three Hundred Years** (2026-12-25), three cells:
+
+- **Somebody Has Put Their Whole Arm In**: A chocolate fountain at the top of the core and another at the bottom. Chocolate falls in long smooth curtains from one dish to a bigger one, and guests stand round with fruit on sticks.
+- **Please Send Help, and a Spoon**: The core is an island with one tree, one person and one parrot. Nineteen bottles as big as buses go round it on the current, each with a letter rolled up inside.
+- **It Has Been Raining for Three Hundred Years**: The core is a giant planet with no ground, only weather. Bands of wind slide past each other and curl where they rub, and eight storms stand up out of the clouds. The big one has a calm middle with somebody in it under an umbrella.
+
 **The Starfish Has Plenty of Time** (2026-12-25), one cell:
 
 - **The Starfish Has Plenty of Time**: Under the sea ice, very cold salt water drips from the roof and makes itself a pipe of ice on the way down. Eleven of these fingers hang here. Where one has touched the floor the floor freezes, and the starfish are leaving.
