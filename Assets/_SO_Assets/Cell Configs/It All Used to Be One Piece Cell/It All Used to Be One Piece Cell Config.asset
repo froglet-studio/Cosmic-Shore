@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It All Used to Be One Piece Cell Config
+  m_EditorClassIdentifier:
+  CellName: It All Used to Be One Piece
+  Description: Anybody can see it. If you cut round the edges with some scissors then this one goes into the side of that one. He said so, and they told him to stick to the weather. But the same small lizard is in the rocks on both sides, and it could not swim that far. There is a mountain that stops at the sea and it starts again on the other side. It was all one country once, and you could have walked the whole way, if there had been anybody. Then it tore. It comes up hot in the crack and sets, and pushes, and more comes up. You could watch it for your whole life, and it would go the length of your bed. He went off to measure the ice and he did not come back, and it was thirty years before they said that he was right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d494e0a3ca51b011778579f1570d9663, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ab5e998ff93f195b136ba352d84b0d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 24531200
+    RestlessExitVolume: 24528000
+    FrenzyEnterVolume: 24577600
+    FrenzyExitVolume: 24568000

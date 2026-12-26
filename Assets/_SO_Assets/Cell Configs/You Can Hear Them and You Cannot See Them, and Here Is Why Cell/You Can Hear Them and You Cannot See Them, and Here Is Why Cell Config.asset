@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Hear Them and You Cannot See Them, and Here Is Why Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Hear Them and You Cannot See Them, and Here Is Why
+  Description: Somebody is talking on the other side of the wall, and there is a door. The voice comes through the door in long slow waves, as long as you are, and a wave that long takes no notice of a corner. It opens like a fan, and it is in the whole of your room. The light came to the same door in waves so short that a thousand of them would sit on a pin, and it went straight on across the carpet in the shape of a door. So you know who it is, and what they said about you, and you have not been seen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 604fadb02fb726e32ec98dc52a7088d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22bbfe261e44099c42b3b26f623d6b6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 39260200
+    RestlessExitVolume: 39257000
+    FrenzyEnterVolume: 39306600
+    FrenzyExitVolume: 39297000

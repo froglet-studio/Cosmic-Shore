@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not the Pigeons Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not the Pigeons
+  Description: They had a big tin horn in a field in New Jersey, for listening to balloons, and there was a hiss in it. They pointed it at the city and there was a hiss. They pointed it at nothing and there was a hiss. There were two pigeons living in the narrow end, so they sent them away in a box, and the pigeons came back. They got in with a brush and cleaned it, and there was still a hiss. It came from everywhere, day and night, winter and summer. It was the light from when everything began, and it had been going all that time, and it had got rather cold. They were given a prize. Nobody said a word to the pigeons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e7e99952d6c69c82984f34d92ec3d93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1967be6e91ab99a05515489c2f9a930, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 64169200
+    RestlessExitVolume: 64166000
+    FrenzyEnterVolume: 64216600
+    FrenzyExitVolume: 64207000
