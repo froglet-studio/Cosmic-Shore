@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Out by the Weekend Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Out by the Weekend
+  Description: They were drilling, and the ground gave a cough, and the drill went down the hole, and the hut went down after it, and the kettle. Nobody was hurt. But there was a smell of gas. Somebody very clever did a sum, and he said that the thing to do was to light it. It would burn off. It would be out by the weekend. That was more than fifty years ago. He did not say which weekend. People come and camp next to it now. They have brought chairs. You can do a sausage from quite a long way off, if you have got the stick for it. There is a camel who comes for the warm. The core is the gas ring. It has never been so popular. The drill is still down there, and so is the kettle, and the kettle has been ready for a very long time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 159a45dcc7fdc446c6383c4acdacc260, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5f145b8f2a18d65578589febb7215863, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 164413200
+    RestlessExitVolume: 164410000
+    FrenzyEnterVolume: 164466600
+    FrenzyExitVolume: 164457000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing Nice in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing Nice in Here
+  Description: It has to stay shut for a hundred thousand years. That was the easy part. The hard part was the sign. Nobody is going to be able to read by then, or not in anything that we would know. So they had a meeting. One of them said, big spikes, hundreds of them, so that it looks as if the ground does not like you. One of them said, faces, being sick. One of them said that what you want is a cat. You make a cat that goes a different colour if it is near the stuff, and then you make up a song about it, and people will always keep a cat, and they will always remember a song. They wrote it all down. The core is the lid. It would like everybody to go home. The trouble is that it does look very interesting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c5d65c3478ec0f46024c3dba91a7f483, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c31fb21c5a3542b739c77bcb035e2494, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 232340200
+    RestlessExitVolume: 232337000
+    FrenzyEnterVolume: 232416600
+    FrenzyExitVolume: 232407000
