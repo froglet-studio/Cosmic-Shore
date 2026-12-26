@@ -1284,7 +1284,7 @@ namespace CosmicShore.Gameplay
             }
             else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
-                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(SwimForward(swim), SwimUp(swim), out var heading, this))
                 desiredRotation = heading;
 
             swim = SmoothSteering(swim, flockData: data is MurmurationDataSO);
@@ -1353,6 +1353,10 @@ namespace CosmicShore.Gameplay
         /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
         /// surface).</summary>
         protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
+
+        /// <summary>The way a creature swimming its own way faces: along <paramref name="swim"/>, unless a species draws
+        /// its body along another line (a folded shapeshifter leans along the spine it patrols).</summary>
+        protected virtual Vector3 SwimForward(Vector3 swim) => swim;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,

@@ -378,7 +378,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void Turn(Transform skin, float dt, Vector3 camera)
         {
-            if (!_asset.RagdollTurns || _form < 0) return;
+            if (!_asset.RagdollTurns || _form < 0 || _foldShown > 0) return;
             if (_to >= 0)
             {
                 _chain?.Straighten();
@@ -447,6 +447,50 @@ namespace CosmicShore.Gameplay
         }
 
         readonly float[] _x = new float[3], _rot = new float[9];
+
+        // ---------------------------------------------------------------- the fold (a folding mimic's patrol bodies)
+        int _foldShown;
+        float[] _foldRest, _foldCentres;
+        int _foldRestForm = -1;
+        float _foldRestWidth = -1f;
+
+        /// <summary>
+        /// Show the body <paramref name="level"/> of <see cref="ShapeshifterLibraryAsset.FoldLevels"/> along the turning line
+        /// toward its form folded into a needle (0: its form). At rest only; the ragdoll bend waits while it is folded.
+        /// Prisms ride their seat vertex. Call every frame; a level whose skin is not built yet keeps what was shown.
+        /// </summary>
+        public void Fold(int level)
+        {
+            if (_to >= 0 || _form < 0) { _foldShown = 0; return; }   // a change shows its own decode
+            if (level <= 0)
+            {
+                if (_foldShown > 0) { _foldShown = 0; Unbend(); }
+                return;
+            }
+            if (level == _foldShown) return;
+            if (!_asset.TryFoldSkin(_form, level, _width, out var mesh, out var folded)) return;
+            if (_foldRestForm != _form || Mathf.Abs(_foldRestWidth - _width) > 1e-4f)
+            {
+                _foldRest ??= new float[_lib.VertexCount * 3];
+                _foldCentres ??= new float[_lib.Strands * _lib.Rings * 3];
+                _asset.RestSkin(_form, _width, _foldRest, _foldCentres);
+                _foldRestForm = _form;
+                _foldRestWidth = _width;
+            }
+            _chain?.Straighten();
+            _bentShown = false;
+            _filter.sharedMesh = mesh;
+            _foldShown = level;
+            var seats = _lib.Forms[_form].Prisms;
+            for (int i = 0; i < _prisms.Count; i++)
+            {
+                var hp = _prisms[i];
+                int s = _seat[i];
+                if (!hp || s < 0) continue;
+                int v = seats[s].Vertex * 3;
+                hp.transform.localPosition = At(seats[s]) + new Vector3(folded[v] - _foldRest[v], folded[v + 1] - _foldRest[v + 1], folded[v + 2] - _foldRest[v + 2]);
+            }
+        }
 
         void Unbend()
         {

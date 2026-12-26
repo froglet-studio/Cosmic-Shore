@@ -510,6 +510,8 @@ def shapes_asset(forms):
         f"  ragdollTurns: 1\n  ragdollStiffness: {RAGDOLL_STIFFNESS}\n  bendsAFrame: {BENDS_A_FRAME}\n  bendReach: {BEND_REACH}\n"
         f"  murmurationFields: {{fileID: 4900000, guid: {meta_guid(MURMURATION_FIELDS)}, type: 3}}\n"
         f"  mimicMurmuration: 1\n  mimicStepsPerSecond: {MIMIC_STEPS_A_SECOND}\n  mimicSeconds: {MIMIC_SECONDS}\n"
+        # the lionfish fold + align recipe (2026-12-26): OFF until Garrett takes draft PR 3401
+        "  foldThinSpines: 0\n"
         f"  ecology: 1\n  ecologyTarget: {ECOLOGY_TARGET}\n  ecologyStepsPerSecond: {ECOLOGY_STEPS_A_SECOND}\n  ecologyTuned20261224: 1\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"

@@ -244,6 +244,8 @@ public static class Program
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
         Patrol(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_patrol_reference.json"));
+        Fold(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_patrol_reference.json"),
+             Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_fold_reference.json"), lib, genome);
         Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
         TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
@@ -402,6 +404,76 @@ public static class Program
             $"{partCount} thin parts over {K} phases, {partsBad} unlike the lab's (worst number off {partWorst:0.000000}); {patrolling} members patrol, " +
             $"{slotBad} slots unlike; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; " +
             $"recipe by swarm size {(atOk ? "right" : "WRONG")}");
+    }
+
+    // B31. FOLD + ALIGN (the lionfish, 2026-12-26) against school.js/score.js and evalcore.js: the spiny swarm of B30 with
+    // patrol bodies folding and leaning (each member's fold, level, roll and drawn heading after 1 to 120 steps), the fold
+    // recipe's names ("fold:") only with the switch on, and ShapeshifterGenome.Fold against the lab's genome fold.
+    static void Fold(string patrolPath, string path, ShapeshifterLibrary lib, ShapeshifterGenome genome)
+    {
+        using var pdoc = JsonDocument.Parse(File.ReadAllText(patrolPath));
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var pr0 = pdoc.RootElement; var r = doc.RootElement;
+        int D = pr0.GetProperty("dims")[0].GetInt32(), H = pr0.GetProperty("dims")[1].GetInt32(), W = pr0.GetProperty("dims")[2].GetInt32(), K = pr0.GetProperty("K").GetInt32();
+        int n = D * H * W, per = (n + 7) / 8;
+        var packed = Convert.FromBase64String(pr0.GetProperty("occ").GetString());
+        var occ = new byte[K][];
+        for (int k = 0; k < K; k++) { occ[k] = new byte[n]; for (int i = 0; i < n; i++) occ[k][i] = (byte)((packed[k * per + (i >> 3)] >> (7 - (i & 7))) & 1); }
+        var field = new ShapeshifterMurmuration.Field(D, H, W, K, (float)pr0.GetProperty("h").GetDouble(), (float)pr0.GetProperty("area").GetDouble(), occ, null, 0f);
+        field.Build();
+        field.BuildParts();
+        var set = new ShapeshifterMurmuration.Settings();
+        foreach (var kv in r.GetProperty("settings").EnumerateObject()) set.Set(kv.Name, (float)kv.Value.GetDouble());
+        float[] F(JsonElement e, string key) { var a = e.GetProperty(key); var o = new float[a.GetArrayLength()]; for (int i = 0; i < o.Length; i++) o[i] = (float)a[i].GetDouble(); return o; }
+        var hl = F(pr0, "halfLength"); var hw = F(pr0, "halfWidth"); var prisms = new int[hl.Length]; for (int i = 0; i < prisms.Length; i++) prisms[i] = pr0.GetProperty("prisms")[i].GetInt32();
+        var sw = new ShapeshifterMurmuration(field, set, hl, hw, prisms);
+        var init = pr0.GetProperty("init");
+        void Load(JsonElement e, string key, float[] dst) { var a = e.GetProperty(key); for (int i = 0; i < dst.Length; i++) dst[i] = (float)a[i].GetDouble(); }
+        Load(init, "px", sw.Px); Load(init, "py", sw.Py); Load(init, "pz", sw.Pz); Load(init, "vx", sw.Vx); Load(init, "vy", sw.Vy); Load(init, "vz", sw.Vz);
+        Load(init, "hx", sw.Hx); Load(init, "hy", sw.Hy); Load(init, "hz", sw.Hz);
+        for (int i = 0; i < sw.Count; i++) sw.ThinUp[i] = r.GetProperty("thinUp")[i].GetInt32() != 0;   // the lab's, from each body's extents
+        int levelBad = 0, folded = 0, rollAgree = 0, rollSamples = 0; float gtWorst = 0, drawnWorst = 0, placeWorst = 0, len = (float)pr0.GetProperty("len").GetDouble();
+        foreach (var st in r.GetProperty("steps").EnumerateArray())
+        {
+            int t = st.GetProperty("t").GetInt32();
+            while (sw.Time < t) sw.Step();
+            var gt = F(st, "gt"); var roll = F(st, "roll"); var dh = F(st, "drawn"); var px = F(st, "px"); var py = F(st, "py"); var pz = F(st, "pz");
+            for (int i = 0; i < sw.Count; i++)
+            {
+                gtWorst = MathF.Max(gtWorst, MathF.Abs(sw.Gt[i] - gt[i]));
+                if (sw.FoldLevel(i) != st.GetProperty("level")[i].GetInt32()) levelBad++;
+                if (t == 120 && sw.FoldLevel(i) > 0) folded++;
+                float dr = sw.Roll[i] - roll[i]; dr -= MathF.PI * MathF.Floor(dr / MathF.PI + 0.5f);
+                rollSamples++; if (MathF.Abs(dr) < 0.01f) rollAgree++;
+                sw.DrawnHeading(i, out float hx, out float hy, out float hz);
+                drawnWorst = MathF.Max(drawnWorst, MathF.Max(MathF.Abs(hx - dh[i * 3]), MathF.Max(MathF.Abs(hy - dh[i * 3 + 1]), MathF.Abs(hz - dh[i * 3 + 2]))));
+                if (t <= 10) placeWorst = MathF.Max(placeWorst, MathF.Sqrt((sw.Px[i] - px[i]) * (sw.Px[i] - px[i]) + (sw.Py[i] - py[i]) * (sw.Py[i] - py[i]) + (sw.Pz[i] - pz[i]) * (sw.Pz[i] - pz[i])) / len);
+            }
+        }
+        // the roll keeps B27's knife-edge rule: 95% of members agree to 0.01 rad (a target a quarter turn away may go the
+        // other way in single precision)
+        // a fold recipe: names "fold:" overlay the plain recipe only with the switch on, whatever the swarm's size
+        var entry = new ShapeshifterMurmuration.Bank.Entry { SettingNames = new[] { "theta", "at10:theta", "fold:theta", "fold:gmax", "fold:gmode", "fold:slots" },
+                                                             SettingValues = new[] { 0.5f, 0.7f, 0.8f, 0.97f, 2f, 0.27f } };
+        var off = entry.NewSettings(6); var off10 = entry.NewSettings(10); var on = entry.NewSettings(6, true); var on10 = entry.NewSettings(10, true);
+        bool recipeOk = off.Theta == 0.5f && off.GMax == 0f && off10.Theta == 0.7f && on.Theta == 0.8f && on.GMax == 0.97f && on.GMode == 2 && on.Slots == 0.27f
+                        && on10.Theta == 0.8f && entry.HasFold && entry.UsesPatrol;
+        // the genome fold
+        bool layoutOk = r.GetProperty("ns").GetInt32() == lib.Strands && r.GetProperty("nc").GetInt32() == lib.ControlPoints && r.GetProperty("dim").GetInt32() == lib.Dim;
+        float genWorst = 0; int gens = 0;
+        if (layoutOk)
+            foreach (var g in r.GetProperty("genomes").EnumerateArray())
+            {
+                var a = F(g, "a"); var want = F(g, "b"); var got = new float[lib.Dim];
+                genome.Fold(a, 0, (float)g.GetProperty("gf").GetDouble(), got);
+                for (int i = 0; i < lib.Dim; i++) genWorst = MathF.Max(genWorst, MathF.Abs(got[i] - want[i]));
+                gens++;
+            }
+        Bar("B31 a folding mimic folds and leans its patrol bodies as the lab's does", levelBad == 0 && folded > 0 && gtWorst < 1e-5f && rollAgree >= 0.95f * rollSamples
+            && drawnWorst < 1e-3f && placeWorst < 1e-3f && recipeOk && layoutOk && gens == 2 && genWorst < 1e-5f,
+            $"{folded} members folded after 120 steps, {levelBad} fold levels unlike the lab's (fold off by at most {gtWorst:0.0000000}); " +
+            $"{rollAgree} of {rollSamples} rolls agree to 0.01 rad, drawn heading by {drawnWorst:0.000000}, places {100f * placeWorst:0.0000}% of the body; " +
+            $"fold recipe {(recipeOk ? "right" : "WRONG")}; genome fold on {gens} genomes off by at most {genWorst:0.0000000}{(layoutOk ? "" : " (LAYOUT UNLIKE)")}");
     }
 
     // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench

@@ -81,7 +81,7 @@ function compose(LIB, total, kind, rnd, tokens) { if (kind === 'rand') kind = ['
   return list; }
 
 // ---------------------------------------------------------------- the swarm
-const DEF = { theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, tfine: 0, roll: 0, rlev: -1, flat: -1, slots: 0, spull: 0.15, spat: 0.4, sinset: 0.6, smax: 1, sgain: 1, smode: 0, sroot: 0, spick: 0, sl: 1, pa0: 0, tilt: 0, wc: 0, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
+const DEF = { theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, tfine: 0, roll: 0, rlev: -1, flat: -1, slots: 0, spull: 0.15, spat: 0.4, sinset: 0.6, smax: 1, sgain: 1, smode: 0, sroot: 0, spick: 0, gmax: 0, gmode: 0, grate: 0.01, galign: 0, sl: 1, pa0: 0, tilt: 0, wc: 0, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
 function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, DEF, Pin || {}), N = list.length;
   // the mimic's scale m (mimic length / the giant's length) from an area rule: the members' footprints cover a share `cover` of the giant's surface
   let foot = 0; for (const it of list) { const b = BODIES[it.form], e = b.el[it.el]; foot += Math.PI * b.hl * b.hw * e * e; }
@@ -109,6 +109,10 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
   // STRETCH ALONG SPINES (hypothesis, 12-24): a member on a thin part stretches along its heading by st[i] and thins its thinnest axis
   // by 1/st[i] (same volume), up to P.smax, at most 0.01 a step. Target = 1 + (smax - 1) x min(1, thin map x sgain). Needs THINF=1.
   const st = new Float32Array(N).fill(1);
+  const pax = new Float32Array(N * 3);   // ALIGN (12-25): the patrolled part's axis, signed to the body's heading; drawn heading leans to it by P.galign x gt
+  // GENOME THINNING (12-25): gt[i] in 0..1 = how far along the turning line toward the thin genome; target P.gmax x thin map x sgain
+  // (P.gmode 0) or P.gmax for patrol members only (P.gmode 2); at most P.grate a step. Drawing only (evalcore BT levels).
+  const gt = new Float32Array(N);
   const slot = new Int8Array(N).fill(-1), anc = new Float32Array(N * 3), pdir = new Float32Array(N).fill(1);
   if (P.slots > 0 && F.parts && F.parts[0].length) { const ns = Math.min(F.parts[0].length, Math.round(P.slots * N)), ord = Array.from({ length: N }, (_, i) => i).sort((a, b) => P.spick === 1 ? hw[a] - hw[b] : hl[b] / hw[b] - hl[a] / hw[a]);
     for (let q = 0; q < ns; q++) { const i = ord[q], pt = F.parts[0][q]; slot[i] = q; anc[i * 3] = pt.c[0]; anc[i * 3 + 1] = pt.c[1]; anc[i * 3 + 2] = pt.c[2]; } }
@@ -152,6 +156,7 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
         if (best) { anc[i * 3] = best.c[0]; anc[i * 3 + 1] = best.c[1]; anc[i * 3 + 2] = best.c[2]; const a = best.a; let ox = 0, oy = 0, oz = 0; if (P.sroot > 0) { const sgn = ((F.c[0] - best.c[0]) * a[0] + (F.c[1] - best.c[1]) * a[1] + (F.c[2] - best.c[2]) * a[2]) > 0 ? 1 : -1, sh = P.sroot * best.L * sgn; ox = a[0] * sh; oy = a[1] * sh; oz = a[2] * sh; }
           const cx0 = best.c[0] + ox, cy0 = best.c[1] + oy, cz0 = best.c[2] + oz, rx = x - cx0, ry = y - cy0, rz = z - cz0, pr = rx * a[0] + ry * a[1] + rz * a[2], Lr = Math.max(0, best.L * (1 - P.sroot) - hl[i] * P.sinset);
           let sg = pdir[i]; if (pr > Lr) sg = -1; else if (pr < -Lr) sg = 1; pdir[i] = sg; const qx = cx0 + a[0] * Math.max(-Lr, Math.min(Lr, pr)) - x, qy = cy0 + a[1] * Math.max(-Lr, Math.min(Lr, pr)) - y, qz = cz0 + a[2] * Math.max(-Lr, Math.min(Lr, pr)) - z;
+          { const sd = a[0] * hx[i] + a[1] * hy[i] + a[2] * hz[i] < 0 ? -1 : 1; pax[i * 3] = a[0] * sd; pax[i * 3 + 1] = a[1] * sd; pax[i * 3 + 2] = a[2] * sd; }
           const ql = Math.hypot(qx, qy, qz), pull = Math.min(vcap[i], ql * P.spull) / (ql || 1); dx = qx * pull + a[0] * sg * vcap[i] * P.spat; dy = qy * pull + a[1] * sg * vcap[i] * P.spat; dz = qz * pull + a[2] * sg * vcap[i] * P.spat; } }
       // room: bodies keep room by size (long along their heading), and the smaller gives way
       let ex = 0, ey = 0, ez = 0, mvx = 0, mvy = 0, mvz = 0, mw = 0;
@@ -174,12 +179,14 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
         if (sp > vcap[i]) sp = vcap[i]; hx[i] = dxn; hy[i] = dyn; hz[i] = dzn; nx = dxn * sp; ny = dyn * sp; nz = dzn * sp; }
       if (P.smax > 1 && F.thinF) { const a = F.thinF[Math.round(ph) % F.K], xi = Math.max(0, Math.min(F.W - 1, Math.round(px[i]))), yi = Math.max(0, Math.min(F.H - 1, Math.round(py[i]))), zi = Math.max(0, Math.min(F.D - 1, Math.round(pz[i])));
         const tg = P.smode === 2 ? (slot[i] >= 0 ? P.smax : 1) : 1 + (P.smax - 1) * Math.min(1, a[(zi * F.H + yi) * F.W + xi] / 255 * P.sgain), d = tg - st[i]; st[i] += d > 0.01 ? 0.01 : d < -0.01 ? -0.01 : d; }
+      if (P.gmax > 0 && F.thinF) { const a = F.thinF[Math.round(ph) % F.K], xi = Math.max(0, Math.min(F.W - 1, Math.round(px[i]))), yi = Math.max(0, Math.min(F.H - 1, Math.round(py[i]))), zi = Math.max(0, Math.min(F.D - 1, Math.round(pz[i])));
+        const tg = P.gmode === 2 ? (slot[i] >= 0 ? P.gmax : 0) : P.gmax * Math.min(1, a[(zi * F.H + yi) * F.W + xi] / 255 * P.sgain), d = tg - gt[i]; gt[i] += d > P.grate ? P.grate : d < -P.grate ? -P.grate : d; }
       if (P.roll > 0) { F.sample(P.rlev >= 0 ? P.rlev : Math.min(SIG.length - 1, lam[i] + P.sl), ph, px[i], py[i], pz[i], S3); let gx = S3[1], gy = S3[2], gz = S3[3]; const gh = gx * hx[i] + gy * hy[i] + gz * hz[i]; gx -= gh * hx[i]; gy -= gh * hy[i]; gz -= gh * hz[i]; const gl = Math.hypot(gx, gy, gz);
         if (gl > 2e-3) { gx /= gl; gy /= gl; gz /= gl; basisOf(hx[i], hy[i], hz[i], RB, 0); const nr = gx * RB[0] + gy * RB[1] + gz * RB[2], nu = gx * RB[3] + gy * RB[4] + gz * RB[5];
           const tgt = thinUp[i] ? Math.atan2(-nr, nu) : Math.atan2(nu, nr); let d = tgt - roll[i]; d -= Math.PI * Math.round(d / Math.PI); const cap = P.roll * tcap[i]; roll[i] += d > cap ? cap : d < -cap ? -cap : d; } }
       sv[i] = sp; vx[i] = nx; vy[i] = ny; vz[i] = nz; px[i] += nx; py[i] += ny; pz[i] += nz; }
     t++; }
-  return { N, P, m, u, list, vac: { Rf, cw, ch, cd }, px, py, pz, vx, vy, vz, hx, hy, hz, hl, hw, rr, lam, sc, sv, vcap, tcap, far, nprism, roll, slot, st, thinUp, smode: P.smode, step, time: () => t, setTime: (v) => { t = v; }, phase: () => (t % P.cycle) / P.cycle * F.K }; }
+  return { N, P, m, u, list, vac: { Rf, cw, ch, cd }, px, py, pz, vx, vy, vz, hx, hy, hz, hl, hw, rr, lam, sc, sv, vcap, tcap, far, nprism, roll, slot, st, thinUp, smode: P.smode, gt: P.gmax > 0 ? gt : null, pax, galign: P.galign, step, time: () => t, setTime: (v) => { t = v; }, phase: () => (t % P.cycle) / P.cycle * F.K }; }
 
 // world offsets of a member's skin points in grid units: local z = heading, local y = up, local x = right
 function basisOf(hx, hy, hz, out, roll) { let rx = -hy, ry = hx, rz = 0; let l = Math.hypot(rx, ry, rz); if (l < 1e-4) { rx = 1; ry = 0; rz = 0; l = 1; } rx /= l; ry /= l; rz /= l;      // right = up(0,0,1) x heading

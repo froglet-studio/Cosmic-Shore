@@ -125,10 +125,25 @@ namespace CosmicShore.Gameplay
         public Vector3 Up(int i)
         {
             if (_sim == null || _sim.P.Roll <= 0f) return Vector3.up;
-            ShapeshifterMurmuration.Basis(_sim.Hx[i], _sim.Hy[i], _sim.Hz[i], _sim.Roll[i], out _, out _, out _,
-                out float ux, out float uy, out float uz);
+            _sim.DrawnHeading(i, out float hx, out float hy, out float hz);
+            ShapeshifterMurmuration.Basis(hx, hy, hz, _sim.Roll[i], out _, out _, out _, out float ux, out float uy, out float uz);
             return ux * _ax + uy * _ay + uz * _az;
         }
+
+        /// <summary>True when the recipe draws member <paramref name="i"/> along its own heading (folds and leans): the
+        /// body then faces <see cref="Forward"/> instead of its swim.</summary>
+        public bool Leans(int i) => _sim != null && _sim.Folds && _sim.P.GAlign > 0f && _sim.Patrol(i) >= 0;
+
+        /// <summary>Member <paramref name="i"/>'s drawn heading in the world (leaned along the spine it patrols).</summary>
+        public Vector3 Forward(int i)
+        {
+            _sim.DrawnHeading(i, out float hx, out float hy, out float hz);
+            return hx * _ax + hy * _ay + hz * _az;
+        }
+
+        /// <summary>The fold level member <paramref name="i"/> is drawn at (0 its form, up to
+        /// <see cref="ShapeshifterLibraryAsset.FoldLevels"/> its needle).</summary>
+        public int FoldLevel(int i) => _sim == null ? 0 : _sim.FoldLevel(i);
 
         /// <summary>The mimic's size as a share of the colony's own (the murmuration's M); 0 before it runs.</summary>
         public float Scale => _sim?.M ?? 0f;

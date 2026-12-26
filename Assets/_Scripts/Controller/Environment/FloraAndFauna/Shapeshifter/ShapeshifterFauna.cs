@@ -406,6 +406,22 @@ namespace CosmicShore.Gameplay
                 ? mimic.Up(_mimicIndex)
                 : Vector3.up;
 
+        /// <summary>In a mimic whose recipe leans its patrol bodies, it faces along the spine it patrols; else its swim.</summary>
+        protected override Vector3 SwimForward(Vector3 swim) =>
+            MimicRunning(out var mimic) && mimic.Leans(_mimicIndex) && mimic.Forward(_mimicIndex) is var f && f.sqrMagnitude > 1e-6f
+                ? f
+                : swim;
+
+        bool MimicRunning(out ShapeshifterMimic mimic)
+        {
+            mimic = null;
+            if (!IsConverging || _mimicIndex < 0 || !_gatherLead) return false;
+            var m = _gatherLead._mimic;
+            if (m is not { Running: true } || _mimicIndex >= m.Count) return false;
+            mimic = m;
+            return true;
+        }
+
         /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
         /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
         public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
@@ -808,6 +824,8 @@ namespace CosmicShore.Gameplay
             if (_replica.MayDecide && !_published && Stream) PublishCurrent();
             // the skin answers the body's own turning (the ragdoll chain); a change shows its own decode instead
             var eye = Camera.main;
+            // a patrol body of a folding mimic is drawn along the turning line toward its needle (drawing only)
+            _body.Fold(MimicRunning(out var mimic) ? mimic.FoldLevel(_mimicIndex) : 0);
             if (skin && eye) _body.Turn(skin.transform, Time.deltaTime, eye.transform.position);
             if (_body.Changing)
             {

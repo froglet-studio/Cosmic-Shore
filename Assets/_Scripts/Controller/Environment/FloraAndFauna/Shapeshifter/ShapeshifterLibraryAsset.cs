@@ -76,6 +76,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("How long a swarm holds the larger form's shape before it becomes it, from when its field is ready. The " +
                  "lab's swarms take shape in 120 to 240 steps.")]
         [SerializeField, Min(2f)] float mimicSeconds = 16f;
+        [Tooltip("Off (the default): every colony's mimic as shipped. On: a colony whose bank holds a fold recipe (the " +
+                 "lionfish, 2026-12-26) swims it: its thinnest members patrol its spines, fold into needles along the " +
+                 "turning line and lean along the spine they patrol. Drawing only. Lab, fresh 6-10 body swarms: loss " +
+                 "0.848 -> 0.818, spine coverage +50%. Garrett's call (draft PR 3401).")]
+        [SerializeField] bool foldThinSpines;
 
         [Header("Ecology (Garrett, 2026-12-17: \"the ecology test was great\")")]
         [Tooltip("In a cell that grows flora, its shapeshifters meet the cell's demand (ShapeshifterEcology): eating too " +
@@ -254,7 +259,8 @@ namespace CosmicShore.Gameplay
                     _fieldOrder.RemoveAt(i);
                 }
                 // the local maxima are read by any recipe of it with Rel (the plain one, or one for a larger swarm)
-                bool localMax = entry.NewSettings().Rel > 0f || entry.NewSettings(int.MaxValue).Rel > 0f;
+                bool localMax = entry.NewSettings().Rel > 0f || entry.NewSettings(int.MaxValue).Rel > 0f ||
+                                entry.NewSettings(0, foldThinSpines).Rel > 0f;
                 bool patrol = entry.UsesPatrol;
                 task = System.Threading.Tasks.Task.Run(() =>
                 {
@@ -275,7 +281,7 @@ namespace CosmicShore.Gameplay
                 return false;
             }
             field = task.Result;
-            settings = entry.NewSettings(bodies);
+            settings = entry.NewSettings(bodies, foldThinSpines);
             return true;
         }
 
@@ -290,6 +296,7 @@ namespace CosmicShore.Gameplay
             : null;
 
         public bool RagdollTurns => ragdollTurns;
+        public bool FoldThinSpines => foldThinSpines;
         public float RagdollStiffness => ragdollStiffness;
         public float BendReach => bendReach;
 
@@ -335,6 +342,52 @@ namespace CosmicShore.Gameplay
             var f = lib.Forms[form];
             _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, strandWidth);
             Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
+        }
+
+        /// <summary>How far toward the needle the folded form goes (the lab's GF): the whole way.</summary>
+        public const float FoldShare = 1f;
+
+        /// <summary>The fold levels a member is drawn at: 0 (its form) to this (its needle), evenly along the turning line.</summary>
+        public const int FoldLevels = 4;
+
+        readonly Dictionary<int, Mesh> _foldMeshes = new();
+        readonly Dictionary<int, float[]> _foldVertices = new();
+        readonly Dictionary<int, float[]> _foldGenomes = new();
+        float[] _foldState;
+
+        /// <summary>
+        /// The shared skin of <paramref name="form"/> a share <paramref name="level"/> / <see cref="FoldLevels"/> along the
+        /// turning line toward its needle (<see cref="ShapeshifterGenome.Fold"/>), at the form's own centre and scale, and
+        /// its vertices in the body's space (a prism's seat rides them). Built once per form, level and width, inside the
+        /// frame's decode budget: false while it waits for one. Never write to either.
+        /// </summary>
+        public bool TryFoldSkin(int form, int level, float strandWidth, out Mesh mesh, out float[] vertices)
+        {
+            mesh = null; vertices = null;
+            var lib = Library;
+            if (lib == null || form < 0 || form >= lib.Forms.Length || level <= 0) return false;
+            level = Mathf.Min(level, FoldLevels);
+            bool thin = strandWidth < 0.999f;
+            int key = (form * (FoldLevels + 1) + level) * 2 + (thin ? 1 : 0);
+            if (_foldMeshes.TryGetValue(key, out mesh) && mesh) { vertices = _foldVertices[key]; return true; }
+            if (!TakeDecode()) return false;
+            if (!_foldGenomes.TryGetValue(form, out var folded))
+            {
+                folded = new float[lib.Dim];
+                _genome.Fold(lib.Genomes, form * lib.Dim, FoldShare, folded);
+                _foldGenomes[form] = folded;
+            }
+            _foldState ??= new float[lib.Dim];
+            _genome.Shift(lib.Genomes, form * lib.Dim, folded, 0, level / (float)FoldLevels, _foldState);
+            var f = lib.Forms[form];
+            _genome.Decode(_foldState, 0, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, thin ? spaceStrandWidth : 1f);
+            mesh = NewSkin($"{f.Name} (fold {level})");
+            Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
+            mesh.UploadMeshData(false);
+            vertices = (float[])_positions.Clone();
+            _foldMeshes[key] = mesh;
+            _foldVertices[key] = vertices;
+            return true;
         }
 
         /// <summary>New vertices for a body's own mesh (a bend: the normals stay the rest skin's).</summary>
@@ -398,6 +451,11 @@ namespace CosmicShore.Gameplay
                 if (meshes != null)
                     for (int i = 0; i < meshes.Length; i++)
                         if (meshes[i]) DestroyMesh(meshes[i]);
+            foreach (var m in _foldMeshes.Values) if (m) DestroyMesh(m);
+            _foldMeshes.Clear();
+            _foldVertices.Clear();
+            _foldGenomes.Clear();
+            _foldState = null;
             _library = null;
             _genome = null;
             _formMeshes = null;

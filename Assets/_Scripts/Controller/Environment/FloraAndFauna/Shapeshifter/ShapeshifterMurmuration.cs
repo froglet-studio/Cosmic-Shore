@@ -58,11 +58,18 @@ namespace CosmicShore.Gameplay
                 /// <summary>Its recipe for a swarm of <paramref name="bodies"/>: the lab's defaults overlaid with its own learned
                 /// numbers, then with any learned for swarms at least that large (a name "at10:slots" holds from 10 bodies on;
                 /// the thin-spined forms, tuned on 10-16 bodies, 2026-12-25). 0 bodies: the plain recipe.</summary>
-                public Settings NewSettings(int bodies = 0)
+                public Settings NewSettings(int bodies = 0, bool fold = false)
                 {
                     var s = new Settings();
                     for (int i = 0; i < SettingNames.Length; i++)
                         if (SettingNames[i].IndexOf(':') < 0) s.Set(SettingNames[i], SettingValues[i]);
+                    // folding on and a fold recipe learned: it overlays the plain one whatever the swarm's size
+                    if (fold && HasFold)
+                    {
+                        for (int i = 0; i < SettingNames.Length; i++)
+                            if (Folded(SettingNames[i], out string key)) s.Set(key, SettingValues[i]);
+                        return s;
+                    }
                     int best = 0;
                     for (int i = 0; i < SettingNames.Length; i++)
                         if (AtLeast(SettingNames[i], out int least, out _) && least <= bodies && least > best) best = least;
@@ -80,11 +87,29 @@ namespace CosmicShore.Gameplay
                     {
                         for (int i = 0; i < SettingNames.Length; i++)
                         {
-                            string key = AtLeast(SettingNames[i], out _, out string k) ? k : SettingNames[i];
+                            string key = AtLeast(SettingNames[i], out _, out string k) ? k : Folded(SettingNames[i], out string f) ? f : SettingNames[i];
                             if (key == "slots" && SettingValues[i] > 0f) return true;
                         }
                         return false;
                     }
+                }
+
+                /// <summary>True when it holds a fold recipe (names "fold:gmax" and so on: the whole recipe for when the game's
+                /// fold switch is on; the lionfish, 2026-12-26).</summary>
+                public bool HasFold
+                {
+                    get
+                    {
+                        for (int i = 0; i < SettingNames.Length; i++) if (Folded(SettingNames[i], out _)) return true;
+                        return false;
+                    }
+                }
+
+                static bool Folded(string name, out string key)
+                {
+                    bool yes = name.StartsWith("fold:", StringComparison.Ordinal);
+                    key = yes ? name.Substring(5) : name;
+                    return yes;
                 }
 
                 static bool AtLeast(string name, out int least, out string key)
@@ -159,6 +184,13 @@ namespace CosmicShore.Gameplay
             /// at each end. 0 Slots leaves every member exactly as before.</summary>
             public float Slots = 0f, SPull = 0.15f, SPat = 0.4f, SInset = 0.6f, SRoot = 0f;
             public int SPick = 0;
+            /// <summary>Fold and align (school.js "GENOME THINNING" and "ALIGN", 2026-12-25, the lionfish): with GMode 2 a
+            /// patrol member's fold Gt moves toward GMax while it holds a part and toward 0 otherwise, at most GRate a step;
+            /// it is drawn that share along the turning line toward its form folded into a needle, and its drawn heading
+            /// leans GAlign x Gt toward its part's axis. Drawing only: places and headings are exactly as without it. GMode 0
+            /// (the lab's thin map) is not in the game and folds nothing.</summary>
+            public float GMax = 0f, GRate = 0.01f, GAlign = 0f;
+            public int GMode = 0;
             public int Style = 1, Cycle = 240;
 
             /// <summary>The lab's "balanced" recipe (stage 2, plain pull seed 2; the ecology page's recipe.json).</summary>
@@ -184,6 +216,8 @@ namespace CosmicShore.Gameplay
                     case "roll": Roll = v; return true; case "rlev": RLev = v; return true;
                     case "slots": Slots = v; return true; case "spull": SPull = v; return true; case "spat": SPat = v; return true;
                     case "sinset": SInset = v; return true; case "sroot": SRoot = v; return true; case "spick": SPick = (int)v; return true;
+                    case "gmax": GMax = v; return true; case "grate": GRate = v; return true; case "galign": GAlign = v; return true;
+                    case "gmode": GMode = (int)v; return true;
                     case "mmax": MMax = v; return true; case "style": Style = (int)v; return true; case "cycle": Cycle = (int)v; return true;
                 }
                 return false;
@@ -476,6 +510,10 @@ namespace CosmicShore.Gameplay
         /// <summary>The thin part each member patrols (-1: none) and where that part was last seen; its drift direction.</summary>
         readonly int[] _slot;
         readonly float[] _anc, _pdir;
+        /// <summary>Each member's fold (0..1 along the turning line toward its needle; all 0 unless the recipe folds).</summary>
+        public readonly float[] Gt;
+        /// <summary>The axis of the part each member last patrolled, signed to its heading then (school.js pax).</summary>
+        readonly float[] _pax;
         int _t;
 
         // vacancy: a coarse grid (cells of two voxels) of the shape minus the members' own bulk
@@ -533,7 +571,7 @@ namespace CosmicShore.Gameplay
                 }
             }
             // spine patrol: the round(Slots x N) members picked by SPick each hold one thin part, largest part first
-            _slot = new int[n]; _anc = new float[n * 3]; _pdir = new float[n];
+            _slot = new int[n]; _anc = new float[n * 3]; _pdir = new float[n]; Gt = new float[n]; _pax = new float[n * 3];
             for (int i = 0; i < n; i++) { _slot[i] = -1; _pdir[i] = 1f; }
             if (P.Slots > 0 && F.Parts != null && F.Parts[0].Length > 0)
             {
@@ -561,6 +599,26 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The thin part member i patrols, or -1.</summary>
         public int Patrol(int i) => _slot[i];
+
+        /// <summary>True when the recipe folds patrol members (GMode 2 with a GMax).</summary>
+        public bool Folds => P.GMax > 0f && P.GMode == 2;
+
+        /// <summary>Which of the five baked fold levels member i is drawn at (school.js/score.js round(gt x 4)); 0 unfolded.</summary>
+        public int FoldLevel(int i) => Folds ? (int)MathF.Floor(Gt[i] * 4f + 0.5f) : 0;
+
+        /// <summary>Member i's drawn heading (score.js): its heading, leaned GAlign x its fold toward its part's axis while it
+        /// patrols. The heading itself when the recipe does not align.</summary>
+        public void DrawnHeading(int i, out float hx, out float hy, out float hz)
+        {
+            hx = Hx[i]; hy = Hy[i]; hz = Hz[i];
+            if (P.GAlign <= 0f || !Folds || _slot[i] < 0) return;
+            float w = P.GAlign * Gt[i], ax = _pax[i * 3], ay = _pax[i * 3 + 1], az = _pax[i * 3 + 2];
+            if (ax * ax + ay * ay + az * az <= 0.5f) return;
+            hx += (ax - hx) * w; hy += (ay - hy) * w; hz += (az - hz) * w;
+            float l = MathF.Sqrt(hx * hx + hy * hy + hz * hz);
+            if (l == 0f) l = 1f;
+            hx /= l; hy /= l; hz /= l;
+        }
 
         /// <summary>True when member i was beyond its own field on the last step (homing on the coarsest one).</summary>
         public bool Far(int i) => _far[i] != 0;
@@ -671,6 +729,8 @@ namespace CosmicShore.Gameplay
             if (pr > lr) sg = -1; else if (pr < -lr) sg = 1;
             _pdir[i] = sg;
             float c = Math.Max(-lr, Math.Min(lr, pr));
+            float sd = ax * Hx[i] + ay * Hy[i] + az * Hz[i] < 0 ? -1f : 1f;
+            _pax[i * 3] = ax * sd; _pax[i * 3 + 1] = ay * sd; _pax[i * 3 + 2] = az * sd;
             float qx = cx0 + ax * c - x, qy = cy0 + ay * c - y, qz = cz0 + az * c - z;
             float ql = MathF.Sqrt(qx * qx + qy * qy + qz * qz), pull = Math.Min(_vcap[i], ql * P.SPull) / (ql > 0 ? ql : 1);
             dx = qx * pull + ax * sg * _vcap[i] * P.SPat; dy = qy * pull + ay * sg * _vcap[i] * P.SPat; dz = qz * pull + az * sg * _vcap[i] * P.SPat;
@@ -772,6 +832,11 @@ namespace CosmicShore.Gameplay
                     }
                     if (sp > _vcap[i]) sp = _vcap[i];
                     Hx[i] = dxn; Hy[i] = dyn; Hz[i] = dzn; nx = dxn * sp; ny = dyn * sp; nz = dzn * sp;
+                }
+                if (Folds)
+                {
+                    float tg = _slot[i] >= 0 ? P.GMax : 0f, dg = tg - Gt[i];
+                    Gt[i] += dg > P.GRate ? P.GRate : dg < -P.GRate ? -P.GRate : dg;
                 }
                 if (P.Roll > 0) RollToSheet(i, ph);
                 Vx[i] = nx; Vy[i] = ny; Vz[i] = nz; Px[i] += nx; Py[i] += ny; Pz[i] += nz;

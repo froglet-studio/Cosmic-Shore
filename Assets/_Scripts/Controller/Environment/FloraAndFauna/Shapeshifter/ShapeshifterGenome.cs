@@ -262,6 +262,51 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// The genome at <paramref name="a"/> folded into a needle along its own forward axis (local z), written to
+        /// <paramref name="result"/> (from index 0): every trunk and limb segment keeps its length and turns
+        /// <paramref name="fold"/> of the way toward +z or -z, whichever it already leans to (the lab's evalcore.js "GF").
+        /// Widths, rolls and lengths are kept. A swarm member is drawn along the turning line toward it (2026-12-26).
+        /// </summary>
+        public void Fold(float[] a, int oa, float fold, float[] result)
+        {
+            var lib = _lib;
+            int dim = lib.Dim, oo = lib.OffOffsets;
+            Array.Copy(a, oa, result, 0, dim);
+            float gf = fold;
+            double px = a[oa], py = a[oa + 1], pz = a[oa + 2], bx = px, by = py, bz = pz;
+            for (int c = 1; c < _nc; c++)
+            {
+                int o = c * 3;
+                double vx = a[oa + o] - px, vy = a[oa + o + 1] - py, vz = a[oa + o + 2] - pz, l = Math.Sqrt(vx * vx + vy * vy + vz * vz);
+                px = a[oa + o]; py = a[oa + o + 1]; pz = a[oa + o + 2];
+                double sz = vz < 0 ? -1 : 1;
+                double ux = (l != 0 ? vx / l : 0) * (1 - gf), uy = (l != 0 ? vy / l : 0) * (1 - gf), uz = (l != 0 ? vz / l : sz) * (1 - gf) + sz * gf;
+                double ul = Math.Sqrt(ux * ux + uy * uy + uz * uz);
+                if (ul == 0) ul = 1;
+                bx += ux / ul * l; by += uy / ul * l; bz += uz / ul * l;
+                result[o] = (float)bx; result[o + 1] = (float)by; result[o + 2] = (float)bz;
+            }
+            for (int st = 0; st < _ns; st++)
+            {
+                int baseAt = oo + st * (_nc - 1) * 3;
+                double qx = 0, qy = 0, qz = 0, nx = 0, ny = 0, nz = 0;
+                for (int c = 0; c < _nc - 1; c++)
+                {
+                    int o = baseAt + c * 3;
+                    double vx = a[oa + o] - qx, vy = a[oa + o + 1] - qy, vz = a[oa + o + 2] - qz, l = Math.Sqrt(vx * vx + vy * vy + vz * vz);
+                    qx = a[oa + o]; qy = a[oa + o + 1]; qz = a[oa + o + 2];
+                    double dz = vz < 0 ? -1 : 1;
+                    double ux = l != 0 ? vx / l : 0, uy = l != 0 ? vy / l : 0, uz = l != 0 ? vz / l : dz;
+                    ux += (0 - ux) * gf; uy += (0 - uy) * gf; uz += (dz - uz) * gf;
+                    double ul = Math.Sqrt(ux * ux + uy * uy + uz * uz);
+                    if (ul == 0) ul = 1;
+                    nx += ux / ul * l; ny += uy / ul * l; nz += uz / ul * l;
+                    result[o] = (float)nx; result[o + 1] = (float)ny; result[o + 2] = (float)nz;
+                }
+            }
+        }
+
         // One segment a share t from (ax, ay, az) to (bx, by, bz): its length goes evenly, its direction turns the short
         // way round; opposite directions make a half turn about a fixed side.
         void TurnSegment(float ax, float ay, float az, float bx, float by, float bz, float t)

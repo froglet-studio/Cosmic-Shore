@@ -68,4 +68,35 @@ console.log('m', sw.m.toFixed(4), 'far after 40:', Array.from(sw.far).reduce((a,
   fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_patrol_reference.json'),
     JSON.stringify({ dims: [D2, H2, W2], K, h, area: area2, occ: G2.occ, settings: PP, halfLength: hls, halfWidth: hws, prisms: ns,
       m: ps.m, len: FP.len, init: pinit, slot: Array.from(ps.slot), parts, steps: psteps }));
-  console.log('patrol: parts per phase', parts.map((p) => p.length).join(','), 'slots', Array.from(ps.slot).join(',')); }
+  console.log('patrol: parts per phase', parts.map((p) => p.length).join(','), 'slots', Array.from(ps.slot).join(','));
+  // FOLD + ALIGN (the lionfish, 2026-12-26): the same spiny swarm with patrol bodies folding (gmode 2) and leaning along their
+  // part (galign); each member's fold, roll and drawn heading (score.js's lean) after 1, 10, 40, 120 steps. The field needs
+  // the lab's thin map only to exist (gmode 2 never reads it). Then evalcore.js's GENOME FOLD, verbatim, on random genomes
+  // of the game library's layout (the fold is a function of the numbers alone). Bar B31 holds the game to both.
+  { const FF = S.makeField(G2, { parts: true, thin: true }), GP = Object.assign({}, PP, { roll: 1, gmax: 0.9720744, gmode: 2, galign: 1 });
+    const gs = S.makeSchool(FF, G2, BODIES, list, GP, S.mulberry(7)), gsteps = [];
+    for (let t = 1; t <= 120; t++) { gs.step(); if (t === 1 || t === 10 || t === 40 || t === 120) {
+      const dh = [];
+      for (let i = 0; i < gs.N; i++) { let hx = gs.hx[i], hy = gs.hy[i], hz = gs.hz[i];
+        if (gs.galign > 0 && gs.gt && gs.slot[i] >= 0) { const w = gs.galign * gs.gt[i], ax = gs.pax[i * 3], ay = gs.pax[i * 3 + 1], az = gs.pax[i * 3 + 2];
+          if (ax * ax + ay * ay + az * az > 0.5) { hx += (ax - hx) * w; hy += (ay - hy) * w; hz += (az - hz) * w; const l = Math.hypot(hx, hy, hz) || 1; hx /= l; hy /= l; hz /= l; } }
+        dh.push(hx, hy, hz); }
+      gsteps.push({ t, gt: Array.from(gs.gt), level: Array.from(gs.gt).map((g) => Math.round(g * 4)), roll: Array.from(gs.roll), drawn: dh,
+        px: Array.from(gs.px), py: Array.from(gs.py), pz: Array.from(gs.pz) }); } }
+    const lb = fs.readFileSync(path.join(__dirname, '../../../../../Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes'));
+    const NS = lb[6], NC = lb[7], dim = lb.readUInt16LE(10 + 2 * NS + 12), OU = NC * 3, OO = OU + NS, rnd = S.mulberry(31), genomes = [];
+    const fold = (xa, gf) => { const xb = Float32Array.from(xa);   // evalcore.js, GW = GL = 1
+      { let pv = [xa[0], xa[1], xa[2]], pb = [xa[0], xa[1], xa[2]]; for (let c = 1; c < NC; c++) { const o = c * 3, vx = xa[o] - pv[0], vy = xa[o + 1] - pv[1], vz = xa[o + 2] - pv[2], l = Math.hypot(vx, vy, vz); pv = [xa[o], xa[o + 1], xa[o + 2]]; const sz = vz < 0 ? -1 : 1; let ux = (l ? vx / l : 0) * (1 - gf), uy = (l ? vy / l : 0) * (1 - gf), uz = (l ? vz / l : sz) * (1 - gf) + sz * gf; const ul = Math.hypot(ux, uy, uz) || 1; pb = [pb[0] + ux / ul * l, pb[1] + uy / ul * l, pb[2] + uz / ul * l]; xb[o] = pb[0]; xb[o + 1] = pb[1]; xb[o + 2] = pb[2]; } }
+      const ax = 0, ay = 0, az = 1;
+      for (let sg = 0; sg < NS; sg++) { const b = OO + sg * (NC - 1) * 3; let prev = [0, 0, 0], prevB = [0, 0, 0];
+        for (let c = 0; c < NC - 1; c++) { const o = b + c * 3, vx = xa[o] - prev[0], vy = xa[o + 1] - prev[1], vz = xa[o + 2] - prev[2], l = Math.hypot(vx, vy, vz); prev = [xa[o], xa[o + 1], xa[o + 2]];
+          let dx = ax, dy = ay, dz = az; if (vx * ax + vy * ay + vz * az < 0) { dx = -ax; dy = -ay; dz = -az; }
+          let ux = l ? vx / l : dx, uy = l ? vy / l : dy, uz = l ? vz / l : dz; ux = ux + (dx - ux) * gf; uy = uy + (dy - uy) * gf; uz = uz + (dz - uz) * gf; const ul = Math.hypot(ux, uy, uz) || 1;
+          const nx = prevB[0] + ux / ul * l, ny = prevB[1] + uy / ul * l, nz = prevB[2] + uz / ul * l; xb[o] = nx; xb[o + 1] = ny; xb[o + 2] = nz; prevB = [nx, ny, nz]; } }
+      return xb; };
+    for (const gf of [1, 0.6]) { const xa = new Float32Array(dim); for (let i = 0; i < dim; i++) xa[i] = (rnd() - 0.5) * 0.8;
+      xa[OO + 3] = xa[OO]; xa[OO + 4] = xa[OO + 1]; xa[OO + 5] = xa[OO + 2];   // one limb segment of no length
+      genomes.push({ gf, a: Array.from(xa), b: Array.from(fold(xa, gf)) }); }
+    fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_fold_reference.json'),
+      JSON.stringify({ settings: GP, slot: Array.from(gs.slot), thinUp: Array.from(gs.thinUp), steps: gsteps, ns: NS, nc: NC, dim, genomes }));
+    console.log('fold: levels after 120', gsteps[3].level.join(','), 'genome dim', dim); } }
