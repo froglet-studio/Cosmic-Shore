@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If It Gets Warm We Sink**: Fly under the houses, where the cold blows through, follow the pipes along a street and over a crossing, then find the house that got warm
+2. **It Has Been Lit Since Grandfather**: Go into the ring and right round inside it, past the wet bricks, over the fire and out through the hot ones, then up the chimney
+3. **He Said It Would Be Fine**: Start at the top of the stairs, go down over the cake and past everybody holding their breath, then meet the small dog coming up
+4. Frame rate in each with the plants grown.
+
 ## 🔴 They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken". Never run in Unity. Toy Box, Cell Selector.
