@@ -419,7 +419,7 @@ items:
       not a glow. 4) A colony grazing in a cell with no flora throws nothing. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md
       "Bug hunt".'
   src:
-  - 'Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/BLACK_HOLE.md §5.1; branch claude/bughunt-1223'
+  - Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/BLACK_HOLE.md §5.1; branch claude/bughunt-1223
 - id: qa.ecosync-e8-e10
   name: 'Multiplayer: ecology sync hand tests E8-E10 (late joiner and a jousted kaiju, a guest''s swarm kill)'
   area: qa
@@ -427,11 +427,11 @@ items:
   in: x
   prop:
     s: add
-    note: 'Not reproduced yet; found by reading the code on 2026-12-24. E8: P1 jousts a member off the kaiju, then P2
-      joins; expected bug, P2 never sees the carried member (its fix needs a protocol bump). E9: P2 (guest) shoots a swarm
-      member; expected bug, P2 alone sees an extra egg laid and a second member die. E10: a colony grazing in a cell with
-      no flora throws nothing (fixed). Steps: Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; bugs: Docs/Multiplayer/BUGS.md.
-      Send the logs with the editor''s Send to Claude, then "read my multiplayer logs".'
+    note: 'Not reproduced yet; found by reading the code on 2026-12-24. E8: P1 jousts a member off the kaiju, then P2 joins;
+      expected bug, P2 never sees the carried member (its fix needs a protocol bump). E9: P2 (guest) shoots a swarm member;
+      expected bug, P2 alone sees an extra egg laid and a second member die. E10: a colony grazing in a cell with no flora
+      throws nothing (fixed). Steps: Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; bugs: Docs/Multiplayer/BUGS.md. Send the
+      logs with the editor''s Send to Claude, then "read my multiplayer logs".'
   src:
   - 'Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md §4; Docs/Multiplayer/BUGS.md; Docs/MULTIPLAYER_START_HERE.md §5.2 #9'
 - id: qa.stoat-hole-hand-test
@@ -442,16 +442,17 @@ items:
   prop:
     s: add
     note: 'On bleeding-edge, never ticked in the editor: the chase camera (#2871, #2882), the lens-lite hole (#2911), the
-      soliton accretion disk (#2972), the bite along the reticle (#2965), the Mass rebalance (#2966) and the lens depth fix
-      (#3065). Slingshot at I4 as the Stoat: 1) The look: a black disc with a thin ring and the prisms behind bent round it;
-      no square, magenta or lens edge; never a black frame flying through; no seam where two lenses overlap. 2) The disk:
-      swallowed prisms circle the hole one way and are gone two seconds after the last. 3) The bite: LT takes the fauna
-      under the reticle, not the one ahead. 4) The stones: judge the new smaller size. 5) The camera: a full-tilt RT swing
-      eases back and in with no snap. 6) Frame time at I4, look 0 against look 2 and the disk on against off; write both
-      numbers in the checklist. Yash flew 7 Slingshot races on 2026-12-23 and Garrett won one at I4 on 2026-12-21; no checklist
-      item is ticked. Steps: the Stoat sections of Docs/UNITY_VERIFICATION_CHECKLIST.md.'
+      soliton accretion disk (#2972), the bite along the reticle (#2965), the Mass rebalance (#2966) and the lens depth
+      fix (#3065). Slingshot at I4 as the Stoat: 1) The look: a black disc with a thin ring and the prisms behind bent round
+      it; no square, magenta or lens edge; never a black frame flying through; no seam where two lenses overlap. 2) The
+      disk: swallowed prisms circle the hole one way and are gone two seconds after the last. 3) The bite: LT takes the
+      fauna under the reticle, not the one ahead. 4) The stones: judge the new smaller size. 5) The camera: a full-tilt
+      RT swing eases back and in with no snap. 6) Frame time at I4, look 0 against look 2 and the disk on against off; write
+      both numbers in the checklist. Yash flew 7 Slingshot races on 2026-12-23 and Garrett won one at I4 on 2026-12-21;
+      no checklist item is ticked. Steps: the Stoat sections of Docs/UNITY_VERIFICATION_CHECKLIST.md.'
   src:
-  - 'Docs/UNITY_VERIFICATION_CHECKLIST.md (Stoat sections); Docs/BLACK_HOLE.md §5.5; PRs #2871 #2882 #2911 #2965 #2966 #2972 #3065; Yash, 2026-12-26'
+  - 'Docs/UNITY_VERIFICATION_CHECKLIST.md (Stoat sections); Docs/BLACK_HOLE.md §5.5; PRs #2871 #2882 #2911 #2965 #2966 #2972
+    #3065; Yash, 2026-12-26'
 - id: qa.stoat-hole-editmode-run
   name: Run the Stoat and black hole EditMode suites in Unity once
   area: qa
@@ -462,29 +463,30 @@ items:
     note: 'Unity CI''s unity job is skipped on every run (pull request, schedule and manual) because no Unity runner is
       set up, so these suites have only run outside Unity: BlackHoleLensLiteTests, BlackHoleSolitonDiskTests, StoatChaseCameraTests,
       StoatSlingTests, StoatLatchReticleAimTests and StoatLatchTests. Run them in batchmode on bleeding-edge on a machine
-      with the editor (Claude Code on Yash''s PC can do it unattended) and record any failure. Part of QA-EDITMODE-TESTS in
-      Docs/QA/QA_BACKLOG.md.'
+      with the editor (Claude Code on Yash''s PC can do it unattended) and record any failure. Part of QA-EDITMODE-TESTS
+      in Docs/QA/QA_BACKLOG.md.'
   src:
-  - '.github/workflows/unity-ci.yml; Docs/QA/QA_BACKLOG.md QA-EDITMODE-TESTS; Yash, 2026-12-26'
+  - .github/workflows/unity-ci.yml; Docs/QA/QA_BACKLOG.md QA-EDITMODE-TESTS; Yash, 2026-12-26
 - id: qa.idle-menu-speed
-  name: 'Time the idle menu on bleeding-edge, then with a game''s window open (two short captures)'
+  name: Time the idle menu on bleeding-edge, then with a game's window open (two short captures)
   area: qa
-  is: Two automatic captures of Menu_Main in the Unity editor, one with every window closed and one with Skim Race's configure window open.
+  is: Two automatic captures of Menu_Main in the Unity editor, one with every window closed and one with Skim Race's configure
+    window open.
   in: x
   prop:
     s: add
-    note: 'About 6 minutes, on Yash''s PC. Code Optimization = Release, Third Eye closed, Game view focused. 1) Idle: play Menu_Main,
-      close every window so only Home shows, and leave it alone until the badge says the S2-4min capture is done (about 4:30).
-      Stop Play; the capture sends itself. Pass: CPU busy about 12 ms or less and fps near the 75 cap (baseline 11.6 ms, 74
-      fps), KitRectMask2D.Clip called once or twice a frame, TrailDiagnostics.Update under 0.1 ms or not listed (the check
-      #2892 still owes). 2) Window: play again, open Arcade > Skim Race and leave its configure window up until the S2-1min
-      capture is done (about 1:30). Stop Play. Record UGUI.Rendering.UpdateBatches and the KitRectMask2D.Clip calls. Why two:
-      Yash''s 2026-12-24 capture (41 fps, 22.1 ms CPU) was not an idle menu. It had the mode preview camera on and 18 masks
-      awake, the same as beautifulb628''s 31 fps capture that day; idle captures have 1 or 2 awake. The one menu capture since
-      #3083 (beautifulb628, 2026-12-24 16:33, one mask awake) reads 57 fps under a 60 cap, 13.9 ms CPU. If step 2 still shows
-      about 18 masks and 8 ms or more: the likely cause is that the Arcade window stays drawn behind the solid configure window,
-      so its cards'' masks stay awake (ScreenSwitcher only switches off its input). Likely fix, not started: let a window that
-      a solid one covers sleep (ModalWindowManager, KitRectMask2D).'
+    note: 'About 6 minutes, on Yash''s PC. Code Optimization = Release, Third Eye closed, Game view focused. 1) Idle: play
+      Menu_Main, close every window so only Home shows, and leave it alone until the badge says the S2-4min capture is done
+      (about 4:30). Stop Play; the capture sends itself. Pass: CPU busy about 12 ms or less and fps near the 75 cap (baseline
+      11.6 ms, 74 fps), KitRectMask2D.Clip called once or twice a frame, TrailDiagnostics.Update under 0.1 ms or not listed
+      (the check #2892 still owes). 2) Window: play again, open Arcade > Skim Race and leave its configure window up until
+      the S2-1min capture is done (about 1:30). Stop Play. Record UGUI.Rendering.UpdateBatches and the KitRectMask2D.Clip
+      calls. Why two: Yash''s 2026-12-24 capture (41 fps, 22.1 ms CPU) was not an idle menu. It had the mode preview camera
+      on and 18 masks awake, the same as beautifulb628''s 31 fps capture that day; idle captures have 1 or 2 awake. The
+      one menu capture since #3083 (beautifulb628, 2026-12-24 16:33, one mask awake) reads 57 fps under a 60 cap, 13.9 ms
+      CPU. If step 2 still shows about 18 masks and 8 ms or more: the likely cause is that the Arcade window stays drawn
+      behind the solid configure window, so its cards'' masks stay awake (ScreenSwitcher only switches off its input). Likely
+      fix, not started: let a window that a solid one covers sleep (ModalWindowManager, KitRectMask2D).'
   src:
   - 'bugledger/yskha capture_Menu_Main_S2-4min_20261224_151323; bugledger/bidipta capture_Menu_Main_S2_20261224_151156 and
     _163358; Docs/perf/baselines.json; PRs #2892, #3083; Yash, 2026-12-26'
@@ -516,15 +518,34 @@ items:
   in: x
   prop:
     s: add
-    note: 'The Cell Selector went from 47 cells to 330 between 2026-12-24 and 2026-12-25, 310 of them made with the cell
-      kit. Docs/WORLDS_IN_MODES.md says none has been opened in Unity, and their hand tests are more than one person can
-      fly: at two minutes each, 310 worlds are over ten hours. So the need is no longer a film of each cell but a way to
-      choose. Most of it exists: fly.py flies a list of cells in the real game on Linux and photographs each from its own
-      viewpoints, cell.py atlas puts every cell''s first picture on one page and shows which look alike, and cell.py muddle
-      and lost find mixed colours and missing parts. What is missing is the page that joins them, with keep, change or drop
-      beside each world, and somewhere for the answer to go. A kept world goes on a short Unity list, a changed one goes
-      back to its thread with the reason, and a dropped one leaves the lists. Start with one of each look-alike group. Frame
-      rate, stings and touch still need Unity.'
+    note: 'The need has changed from a film of each cell to a gate before the menu. On 2026-12-26 bleeding-edge holds 2,413
+      kit cells (325 the day before): 550 are in the menus and 1,863 wait, in the project but in no list. The next listing
+      puts them all in at once, because cell.py list takes no names, and once a cell is listed the Cell Selector, voyages,
+      the Arkway and the arena''s World line all offer it. None has been opened in Unity (Docs/WORLDS_IN_MODES.md). Listing
+      also costs: the menu holds every listed cell''s layout in memory, 172 MB for 550 by PR #3496''s reckoning, and that
+      PR, which fixes it, is still open. So sort them while they wait. Let cell.py list take names, and make one page of
+      the pictures the kit already draws (cell.py atlas, look and fly), grouped by look-alikes, with keep, change or drop
+      beside each. Only kept cells are listed; a changed one goes back to its thread with the reason. Nobody needs to judge
+      all 1,863: start with the best few of each kind, and let the rest wait at no cost. Frame rate, stings and touch still
+      need Unity.'
   src:
   - 'Tools/Build/cell_kit/fly.py; cell.py atlas, muddle, lost; Docs/WORLDS_IN_MODES.md; PRs #3067, #3073, #3079, #3084,
     #3184, #3187; Docs/UNITY_VERIFICATION_CHECKLIST.md'
+- id: approvals-one-note-per-run
+  name: One approval note for a run of cells, not one per pull request
+  area: tooling
+  is: Fold the notes a repeated kind of work leaves in a teammate's queue into one that keeps itself up to date.
+  in: x
+  prop:
+    s: add
+    note: 'Yash''s approval queue holds 834 waiting notes on 2026-12-26 (approvals.py list), and 693 of them arrived in
+      the last three days. 688 of those are about cells, most from the same few cell threads, and many say in the note that
+      no rule or species changed. The queue sorts by loop impact, so the notes that need Yash''s answer still come first,
+      but nobody can tell from the count that a real question is waiting, and a cell note that does change a rule looks
+      like the rest. Give approvals.py add a series: a note with the same person, author and area as a waiting one updates
+      that note (how many pull requests, the newest one, a link to the list) instead of adding a file. A change to a rule,
+      a species already in the game or a shared file never joins a series and always stands alone. Then fold the 688 waiting
+      ones once, keeping every branch and commit they name. Yash and Shombith decide the rule, since it is Yash''s queue and Shombith''s
+      tool.'
+  src:
+  - Docs/Approvals/Yash (read 2026-12-26); Tools/Build/approvals.py; .claude/skills/cell-maker/SKILL.md
