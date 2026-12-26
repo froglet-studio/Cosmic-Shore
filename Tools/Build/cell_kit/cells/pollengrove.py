@@ -166,7 +166,7 @@ SHOTS = {
     "column": {"pos": P(3.2, 420, 640).tolist(), "target": (AXIS * 860).tolist(), "fov": 90},
     "low": {"pos": P(2.2, 760, -230).tolist(), "target": P(3.0, 520, 120).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bud", "membrane": "Webs", "cytoplasm": ("Bee", "clumps"), "sky": "Dawn"}
 FLORA = [
     {"species": "Gentian", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Haircap", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},

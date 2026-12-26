@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Gets Eleven Minutes a Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Gets Eleven Minutes a Day
+  Description: A bird dropped a seed down a hole. It was a long way down, and it was wet at the bottom, and quite dark, and there was no wind, and nobody. Any other seed would have thought about it. But at noon the sun goes over the top, and one long beam comes down and walks across the floor, and it is there for eleven minutes. The tree has never missed one. It has no branches at all until half way up, because there was nothing to put them out for. It is a hundred and forty feet high, and as thin as a lamp post, and it has two hundred leaves, and each of them knows exactly where to look. It has got ferns round its feet now, and some parrots. The core is up in the top of it, in the leaves. It is still eleven feet short. It has started to hear some sort of noise from up there, and it thinks that it may be a field.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c9eaa65d7882a0ff2fd4bfac326759f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e08cbf3ea862f60a405a4cbcb5a34d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 28000
+    FrenzyExit: 27400
+    RestlessEnterVolume: 302860200
+    RestlessExitVolume: 302857000
+    FrenzyEnterVolume: 302915600
+    FrenzyExitVolume: 302906000

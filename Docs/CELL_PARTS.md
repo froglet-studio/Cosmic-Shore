@@ -14,7 +14,8 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 
 ## What there is
 
-`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code.
+`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code, with how many cells wear each.
+Of two parts that suit, take the rarer: on 2026-12-25, 129 of 325 cells had the Veins wall and 90 the Abyss sky.
 
 | Nucleus | What it is | Good for |
 |---|---|---|
@@ -34,6 +35,19 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | Shattered | a shell the moment after it broke | eggs, storms, waves |
 | Rootball | a strangler's roots round a tree that is gone | forests, mangroves |
 | Cone | a pine cone, dry and open | conifers, seeds |
+| Gears | eight toothed wheels in mesh, eight more inside, all turning | machines, clocks, music boxes |
+| PuzzleBall | ball inside ball inside ball, through round holes | castles, carved things, games |
+| Kusudama | folded paper, twelve blossoms back to back | paper, kites, festivals |
+| Turbine | blades from pole to pole round a shaft | mills, engines, wind |
+| Suds | soap froth, only the edges where bubbles met | baths, spawn, webs |
+| Flock | birds turning together round nothing | birds, open sky |
+| Scaffold | a climbing frame inside two hoops | fairgrounds, building sites, play |
+| Ribcage | the spine and ribs of something very large | bones, wrecks, whales |
+
+**Five of them move**: Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+balls roll) and Peel (the inner ribbon winds). In `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
+and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
+wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
 
 | Membrane | What it is | Moves | Good for |
 |---|---|---|---|
@@ -53,10 +67,22 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | Kelp | long stalks with floats and blades | sways down each stalk | kelp forests, tide pools |
 | Mudflat | dried plates curled at the rim | still | dry lakes, shed skins |
 | Plumage | the inside of a wing | feathers lift as air passes | birds, nests, peacocks |
+| Girders | a dome of open girders, some bays never closed | still | machines, coasters, stations |
+| Constellation | knots joined by hairlines, most of the wall empty | still | night, observatories, any small-featured world |
+| Bunting | strings of pennants | each flag lifts as the wind goes by | fairs, kites, streets |
+| Beads | bead curtains on one current | swings down each thread | rooms, reefs, jewellery |
+| Masonry | old brickwork, gone in places | still | castles, cellars, chimneys |
+| Circuit | tracks on a board, each ending in a pad | still | machines, circuits, games |
+| Stitches | a quilter's running stitch | still | cloth, toys; the quietest wall |
+| Webs | orb webs hung in the gaps | trembles | spiders, attics, woods |
 
-Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr, and
-`Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
+Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
+Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark, and `Dust` for the shared one.
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
+figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
+`whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
+the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
+broad walls the figure is hidden. The count of motes is the same
 in each, and the emptiest place still gets some.
 
 | Sky | What it is | Good for |
@@ -70,6 +96,15 @@ in each, and the emptiest place still gets some.
 | Hearth | the galaxy's heart, near and warm; light comes from one side | hives, nests, forests |
 | Spiral | another galaxy, seen whole | sponges, still worlds |
 | Murk | lit water, deeper on one side | reefs, ponds, kelp |
+| Horizon | one level line of light all round | flat country, ships, fairs |
+| Dawn | light from one end of the sky, gone before the other | mornings, castles, kites |
+| Smoke | small wisps, many, with dark between | webs, fires, chimneys |
+| Beacon | one far light in a ring of haze | coasts, lonely worlds |
+| Edge | a galaxy edge on, one thin bright line | observatories, sharp worlds |
+| Lanterns | few stars and near ones, each with its own arms | music, parties, small rooms |
+| Shallows | the net gone soft, like light on a pool's floor | reefs, whale falls, baths |
+| Leadlight | a fine hard net over slow colour | glass, circuits, chapels |
+| Hush | one slow swell of colour, no feature in it | busy worlds that need a quiet back |
 
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
 game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
@@ -82,7 +117,8 @@ of the membrane radius (`SkyPassage`). What two skies lay alike is mixed all the
 changes in the dark and comes up as the new one. So a sky that moves one thing (Nursery's clouds) crosses more gently than
 one that moves everything (River), and a world with no sky of its own changes nothing.
 
-The kit's pictures do not draw it; look in the real game.
+The kit's pictures do not draw it; `python3 Tools/Build/cell_kit/sky.py [Name ...]` photographs skies in the real game in about a
+minute, one boot for all of them. New numbers in `parts/skies.py` need no asset and no build to be tried.
 
 ## Rules a part may not change
 
@@ -120,5 +156,7 @@ The kit's pictures do not draw it; look in the real game.
 - **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
   that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
 - **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
+- **A mote can be a known thing.** Quavers, paper planes and shells were read at once in the game, at a few units long; a
+  mote of the world's own subject says more than a neutral chip.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.

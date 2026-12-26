@@ -79,6 +79,7 @@ Claude sessions. Full text: `Docs/claude/TEAM_WORKFLOW.md`; rules: `Docs/TEAM.md
 - **Claim shared numbers** (enum values, `GameModes` ids, Netcode hashes, GUIDs) only after checking `bleeding-edge`
   AND the in-flight branches.
 - **Leave a trail:** "Affects: <person>'s <area>" in the commit or PR.
+- **Name your person:** every commit ends with a `Co-authored-by:` line for the person you work with (`GIT_RULES.md` 2.6).
 - **`/ship` merges on a GO** into `bleeding-edge` with a merge commit; "PR only" stops at the PR.
 - **Reports** on an area or person come from `python3 Tools/Build/team_report.py`, never from memory.
 - **Hand-offs** go on the swim lanes board, only once your person says yes, and are never assignments. Editor tests

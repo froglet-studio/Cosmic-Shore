@@ -261,6 +261,7 @@ namespace CosmicShore.UI
             switch (outcome.Status)
             {
                 case SignInStatus.Succeeded:
+                case SignInStatus.Cancelled:   // the player closed the window: the row goes back to how it was
                     break;
                 case SignInStatus.AlreadyHasPilot:
                     ShowConflict(provider, outcome);

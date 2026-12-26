@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Man in a Hole Outside the Bank Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Man in a Hole Outside the Bank
+  Description: You walk on it every day. You have got no idea. He has only come about the water. He has got a map, and it is wrong. There is the gas, and there is the telephone, and there is a wire that nobody will own up to, and under that there is a river. It is a real one, and it used to have ducks. Somebody put a brick lid on it and built a bank. Then there is a train, and all the people on the train are reading. Under the train there is a Roman, or at least there is his lunch. Then there are the legs of the bank, which go down a very long way, because it is standing on mud, and nobody has ever mentioned it to the people in the bank. The core is what they all stopped at. It is a stone. It is far too big to move. Every single one of them had a good look at it, and scratched his head, and went round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3ab9eaca3625b299131de58a9d89408, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: afb3a9c1bf8bffb2ed9ffc763c881736, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 032c83e8c93d42ba29dc44ad5f6d1ba6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 28200
+    FrenzyExit: 27600
+    RestlessEnterVolume: 294216200
+    RestlessExitVolume: 294213000
+    FrenzyEnterVolume: 294269600
+    FrenzyExitVolume: 294260000
