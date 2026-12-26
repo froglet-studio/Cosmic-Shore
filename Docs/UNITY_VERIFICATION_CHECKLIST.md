@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Please Do Not Upset It, It Is All One Piece and She Never Had a Lesson (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Please Do Not Upset It**: does it read as a lizard squirting from its eyes, and is there room to fly between a jet and the core?
+2. **It Is All One Piece**: fly in at the gap and follow the caterpillar round inside. Is there room between it and the silk?
+3. **She Never Had a Lesson**: fly in at the hole in the side of the jug and out of the neck. Is the neck wide enough?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Already Seen You, Everybody Is Behind Her and It Has Put Some By (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

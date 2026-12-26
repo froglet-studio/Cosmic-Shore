@@ -15398,6 +15398,14 @@ And three that are keeping an eye on something:
 
 They ask for a creature that turns the whole of itself to point one great eye at you, for creatures that make a line behind whoever is in front, and for one that carries living things home and dries them.
 
+And three that make something out of themselves, or out of mud:
+
+- **Please Do Not Upset It**: a horned lizard flat on the sand under the core, squirting two jets from its eyes that meet over the top.
+- **It Is All One Piece**: a silkworm curled round the core inside its own cocoon, which is one thread wound in eights, with a gap still open.
+- **She Never Had a Lesson**: a potter wasp finishing the lip of a mud jug that has the core inside it, and two small pots further along the branch.
+
+They ask for a creature that goes through its answers one at a time and has a last one nobody would guess, for one that makes a room round itself out of one line, and for one that throws a pot, stops it up and goes on to the next.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
