@@ -2292,6 +2292,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 148. **Triturus, Calopteryx**: ride each in all four elements. Triturus and Calopteryx in the Fauna Possession Lab: the newt's tail does the swimming while the ragged crest stands clear of the back; the damselfly beats its front pair and then its back pair while the needle stays still.
 149. **Actias, Brachypelma**: ride each in all four elements. Actias and Brachypelma in the Fauna Possession Lab: the moth's ribbons follow a beat behind its wings; the tarantula walks four feet down and four up on legs that stay thick to the pad.
 150. **Spirobranchus, Balaena**: ride each in all four elements. Spirobranchus and Balaena in the Fauna Possession Lab: the worm's two spiral crowns are solid ramps that sway gently; the whale beats its flukes slowly and light shows through the bristle in its open mouth.
+151. **Caligo, Musca**: ride each in all four elements. Caligo and Musca in the Fauna Possession Lab: the butterfly's two ringed eyes stay flat in the wing through a whole beat; the fly's wings blur while its body holds still.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

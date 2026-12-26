@@ -63,7 +63,7 @@ for k, a in enumerate(K.angles(N)):
         membranes.append(K.web(front, back, 2))
         prisms += K.plates(front, (0.45, 0.80), (0.5, 1.8, 4.4))
         for i, x in enumerate((0.64,)):          # the dark thumbprint
-            limbs.append(rib(f"{w}Band{k}_{i}", f"{w}Sail{k}", [K.along(front, x)[0], K.along(back, x - 0.02)[0]], (5.0, 5.0), 5.0, sway=sw))
+            limbs.append(rib(f"{w}Band{k}_{i}", f"{w}Sail{k}", [K.along(front, x)[0], K.along(back, x - 0.02)[0]], (5.0, 5.0), 5.0))
     pin = rib(f"Pin{k}", f"Side{k}", [K.along(chest, 0.97)[0], P(2.6, -44.0), P(2.6, -80.0), P(2.8, -112.0), P(4.2, -128.0), P(1.2, -136.0)], (2.0, 2.0), 5.4)          # as thin as a pin
     limbs.append(pin)
     for i in range(6):          # in joints

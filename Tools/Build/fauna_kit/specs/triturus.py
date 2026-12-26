@@ -48,16 +48,16 @@ for k, a in enumerate(K.angles(N)):
     saw = [(22.0, 12.0), (11.0, 3.0), (30.0, -2.0), (12.0, -13.0), (30.0, -18.0), (11.0, -29.0), (21.0, -35.0)]          # tall and ragged: a point, a dip, a point
     for i, q in enumerate(saw):
         s0 = K.along(spine, 0.09 + 0.054 * i)[0]
-        limbs.append(rib(f"Quill{k}_{i}", f"Side{k}", [s0, P(*q)], (2.2, 0.8), 8.0, sway=WAVE))
+        limbs.append(rib(f"Quill{k}_{i}", f"Side{k}", [s0, P(*q)], (2.2, 0.8), 8.0))
     crest = [f"Quill{k}_{j}" for j in range(len(saw))]
     for m, n in zip(crest, crest[1:]):
         membranes.append(K.web(m, n, 2))
     for j in (2, 4):
         prisms += K.plates(next(l for l in limbs if l["name"] == crest[j]), (0.72,), (0.5, 1.7, 4.0))
-    fin = rib(f"Fin{k}", f"Side{k}", [K.along(spine, 0.47)[0], P(15.0, -58.0), P(20.0, -72.0), P(20.0, -90.0), P(14.0, -110.0), P(1.0, -132.0)], (2.4, 1.0), 4.4, sway=WAVE)          # the second crest, all tail
+    fin = rib(f"Fin{k}", f"Side{k}", [K.along(spine, 0.47)[0], P(15.0, -58.0), P(20.0, -72.0), P(20.0, -90.0), P(14.0, -110.0), P(1.0, -132.0)], (2.4, 1.0), 4.4, sway=dict(WAVE, amp=6.0))          # the second crest, all tail
     limbs.append(fin)
     prisms += K.plates(fin, (0.36, 0.62), (0.5, 2.0, 5.0))
-    root = rib(f"Root{k}", f"Side{k}", [K.along(spine, x)[0] for x in (0.48, 0.62, 0.8, 0.97)], (1.0, 1.0), 14.0, sway=WAVE)
+    root = rib(f"Root{k}", f"Side{k}", [K.along(spine, x)[0] for x in (0.48, 0.62, 0.8, 0.97)], (1.0, 1.0), 14.0, sway=dict(WAVE, amp=6.0))
     limbs.append(root)
     membranes.append(K.web(root, fin, 2))
     face = rib(f"Face{k}", None, [Q(1.8, 28.4), Q(9.0, 27.0), Q(13.0, 34.0), Q(12.6, 43.0), Q(8.0, 51.0), Q(0.6, 55.0)], (2.4, 1.6), 3.0)          # flat, round, pleased

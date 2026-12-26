@@ -61,7 +61,7 @@ for k, a in enumerate(K.angles(N)):
     membranes += [K.web(fore, fhem, 2), K.web(hind, hhem, 2)]
     prisms += K.plates(fhem, (0.40, 0.70), (0.5, 2.0, 5.0)) + K.plates(hind, (0.30, 0.62, 0.80), (0.5, 1.9, 4.6))
     for w, host, (r0, z0), rr, x, sw in (("Fore", fore, (50.0, 5.0), 6.0, 0.52, BEAT), ("Hind", hind, (37.0, -40.0), 5.4, 0.20, TRAIL)):          # a round window in each
-        limbs.append(rib(f"{w}Ring{k}", host["name"], [K.along(host, x)[0]] + [U(r0 + rr * math.cos(math.pi / 2 - q * 2 * math.pi / 9), z0 + rr * math.sin(math.pi / 2 - q * 2 * math.pi / 9)) for q in range(10)], (2.6, 2.6), 3.4, sway=sw, normal=K.polar(1.0, a + math.pi / 2, 0.0)))
+        limbs.append(rib(f"{w}Ring{k}", host["name"], [K.along(host, x)[0]] + [U(r0 + rr * math.cos(math.pi / 2 - q * 2 * math.pi / 9), z0 + rr * math.sin(math.pi / 2 - q * 2 * math.pi / 9)) for q in range(10)], (2.6, 2.6), 3.4, normal=K.polar(1.0, a + math.pi / 2, 0.0)))
 membranes.append(K.web("Side0", "Side1", 2))
 prisms.append(K.sting(tail, -LONG - 23.6, 5.0))
 SKIN = ["Barb{k}_0", "Barb{k}_1", "Barb{k}_2", "Barb{k}_3", "ForeRing{k}", "HindRing{k}"]
