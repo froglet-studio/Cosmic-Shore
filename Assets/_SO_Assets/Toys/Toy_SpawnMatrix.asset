@@ -3908,6 +3908,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4c03da05ab5b608b96270b5d2be5f673, type: 2}
     - {fileID: 11400000, guid: 95e1c763478fa62612350f468eb8ae48, type: 2}
     - {fileID: 11400000, guid: 0ebd75df1769657a0385047eed9af2d9, type: 2}
+  - Name: Stentor
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1977e079e66ab289b905bca9a31a5842, type: 2}
+    - {fileID: 11400000, guid: b607b182ac73a6b7ceba41cf7c0f104c, type: 2}
+    - {fileID: 11400000, guid: fb5f401664c576bf0259bca508412826, type: 2}
+    - {fileID: 11400000, guid: 99b0a729054360a638ba32d7e969eac5, type: 2}
+  - Name: Pollen
+    ElementConfigs:
+    - {fileID: 11400000, guid: f9e101da87a508890c3215ff40d7f951, type: 2}
+    - {fileID: 11400000, guid: adc92bc26f35cd10183718c3452b6d6d, type: 2}
+    - {fileID: 11400000, guid: 161b6e1990d3850556323ec3e5897844, type: 2}
+    - {fileID: 11400000, guid: 05a242211ee227813085f1ecf179ca00, type: 2}
+  - Name: Clematis
+    ElementConfigs:
+    - {fileID: 11400000, guid: d29372dca1a79359e12530ff29f27cb5, type: 2}
+    - {fileID: 11400000, guid: 0a6609f3079806b5354ee41c4727dce0, type: 2}
+    - {fileID: 11400000, guid: fab07ccc2d0a757a711136ac39e432f1, type: 2}
+    - {fileID: 11400000, guid: e0fbad0025b6907e81eff4757ef19d9a, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5243,6 +5261,12 @@ MonoBehaviour:
     Description: "It has a belt, a suit of plates and three horns, and it is one cell. Each element is its own plant."
   - Species: Gloriosa
     Description: "It hangs its flower the wrong way up and sets it alight. The leaves hold on by their ends. Each element is its own plant."
+  - Species: Stentor
+    Description: "A trumpet, and one single cell. Cut it in two and you have two trumpets. Each element is its own plant."
+  - Species: Pollen
+    Description: "It was meant for one particular flower. It has got into everything else. Each element is its own plant."
+  - Species: Clematis
+    Description: "The flower was nothing much. This is what it was for. Each seed has packed a feather. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
