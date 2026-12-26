@@ -2966,6 +2966,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 73a8f77432c7bc7cc2448c2050bfff08, type: 2}
     - {fileID: 11400000, guid: d8939c34f7a215d1216e0392ec0e4dcf, type: 2}
     - {fileID: 11400000, guid: 54e0cdc9b5075b4588b3e20d4116e86e, type: 2}
+  - Name: BrusselsSprout
+    ElementConfigs:
+    - {fileID: 11400000, guid: 88f9d212fb378a6d14b00f05b8a0b71b, type: 2}
+    - {fileID: 11400000, guid: 95e2aa6ec9b32f3d4732543fd3a9d7a9, type: 2}
+    - {fileID: 11400000, guid: fd964644a3659ee6285f7209bdad71ab, type: 2}
+    - {fileID: 11400000, guid: a150511d2c1def42659ab35703fb7965, type: 2}
+  - Name: Turnip
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4327b9407387c0d699cce95d0fe9e446, type: 2}
+    - {fileID: 11400000, guid: e3ad9f19d1ce5d3bc6eddc65ef92918f, type: 2}
+    - {fileID: 11400000, guid: 2ec9d7e3f0da0b864305cd471abd3fee, type: 2}
+    - {fileID: 11400000, guid: 40e08e4d08b47670ba3c8a014322387b, type: 2}
+  - Name: Cherry
+    ElementConfigs:
+    - {fileID: 11400000, guid: e9a96c4cdffd14de8855f66c230a60da, type: 2}
+    - {fileID: 11400000, guid: c0ab4a290bb747c9dee827f2f5cb8446, type: 2}
+    - {fileID: 11400000, guid: fe9307348ae799696a33a36d28f32c33, type: 2}
+    - {fileID: 11400000, guid: 5d2a4da70d1a92a8425cbe4bd06f0d64, type: 2}
+  - Name: Aubergine
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3076025f1d784a816da79541e79d1036, type: 2}
+    - {fileID: 11400000, guid: 1646b93464d3d6b2580f83ef684a0a2a, type: 2}
+    - {fileID: 11400000, guid: 3c18b6bae0989e2c17375cd86e391734, type: 2}
+    - {fileID: 11400000, guid: da5167d8c621ec7b4d50019cf844c85a, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3987,6 +4011,14 @@ MonoBehaviour:
     Description: "Every paw is asleep. Fly quietly. Each element is its own plant."
   - Species: BubbleCoral
     Description: "Nobody has popped one yet, and everybody has thought about it. Each element is its own plant."
+  - Species: BrusselsSprout
+    Description: "Forty little cabbages, and somebody has to eat them. Each element is its own plant."
+  - Species: Turnip
+    Description: "It could not wait to be pulled up. Each element is its own plant."
+  - Species: Cherry
+    Description: "They only come in twos. Do not ask what happens to one on its own. Each element is its own plant."
+  - Species: Aubergine
+    Description: "Polished every morning. Nobody has seen by whom. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Five kitchen garden plants: Brussels sprouts, fiddleheads, turnips, cherries and aubergines (FigureFlora).
+"""Four kitchen garden plants: Brussels sprouts, turnips, cherries and aubergines (FigureFlora).
 
     python3 Tools/Build/kitchen_figures.py [species ...] [--elements]     # pictures, as fungi_figures.py makes them
 
@@ -12,7 +12,6 @@ import math
 import sys
 
 import fungi_figures
-from bold_figures import square
 from crop_figures import tip
 from flora_figure import TAU, Figure, polar
 from garden_figures import frame, stalk
@@ -54,41 +53,6 @@ def brussels_sprout():
             for s in (-1, 1):
                 a = W.unit(v * s + n * 0.3)
                 f.plate(q + d * 5.0 + a * 6.6, W.unit(W.np.cross(d, a)), d, (1.1, 3.8, 7.4), "leaf")
-    return f.finish(12.0, heart=ROOM)
-
-
-def fiddlehead():
-    """Fiddleheads in spring: a ring of croziers of every height, each still wound up tight, its leaflets folded along the coil."""
-    f = Figure()
-    for k, (turn, tall, S) in enumerate(((0.2, 11, 1.25), (1.5, 6, 0.95), (2.6, 9, 1.10), (3.8, 4, 0.80), (4.9, 8, 1.0))):
-        o = polar(1, turn)
-        v = polar(1, turn + math.pi / 2)
-        stem = walk(o * 13.4 - UP * 13.0, lambda t, o=o: UP + o * 0.42 * t, tall, 5.8)
-        stalk(f, stem, lambda t, S=S: (3.4 - 0.8 * t) * S, "stem")
-        p, g = tip(stem)
-        # the coil: it leans out, then winds inward through two turns and a half, always in the one plane
-        a0 = math.atan2(float(W.np.dot(g, UP)), float(W.np.dot(g, o)))
-        steps, a = 23, a0
-        for j in range(steps):
-            t = j / (steps - 1)
-            L = (5.6 - 3.6 * t) * S
-            a -= (0.36 + 0.42 * t) if j else 0.0
-            d = o * math.cos(a) + UP * math.sin(a)
-            c = p + d * L * 0.5
-            n = W.unit(W.np.cross(d, v))
-            n = n if float(W.np.dot(n, o * math.cos(a + math.pi / 2) + UP * math.sin(a + math.pi / 2))) > 0 else -n      # the outside of the bend
-            w = (2.7 - 1.5 * t) * S
-            f.plate(c, v, d, (w * 1.5, w, L * 0.98), "coil", False)
-            if j > 1:
-                for s in (-1, 1):                               # a pair of folded leaflets, on either cheek of the coil
-                    e = W.unit(v * s * 1.0 + n * 0.55 + d * 0.35)
-                    m = (4.6 - 2.6 * t) * S
-                    f.plate(c + v * s * w * 0.8 + e * m * 0.5, W.unit(d - e * float(W.np.dot(d, e))), e, (L * 0.62, 1.0, m), "leaflet")
-            p = p + d * L
-        for j in range(2, tall, 2):                             # brown paper scales up the stem
-            c, g = stem[j][0], stem[j][1]
-            b = W.unit(v * (1 if j % 4 else -1) + g * 1.1)
-            f.plate(c + v * (1 if j % 4 else -1) * 2.2 * S + b * 2.0, square(o, b), b, (2.6 * S, 0.9, 5.0 * S), "scale")
     return f.finish(12.0, heart=ROOM)
 
 
@@ -198,8 +162,6 @@ def aubergine():
 SPECIES = {
     "BrusselsSprout": (brussels_sprout, "stalks studded with little cabbages under a loose head of leaves",
         "Forty little cabbages, and somebody has to eat them. Each element is its own plant."),
-    "Fiddlehead": (fiddlehead, "a ring of tightly wound fern croziers, no two the same height",
-        "Everything it is going to be is already in there, rolled up. Each element is its own plant."),
     "Turnip": (turnip, "round roots half out of the ground, each with a whip of a tail and a shock of leaves",
         "It could not wait to be pulled up. Each element is its own plant."),
     "Cherry": (cherry, "a bough with cherries in pairs, hung on forked stems under their leaves",

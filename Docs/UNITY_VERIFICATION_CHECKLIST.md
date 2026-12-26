@@ -2809,6 +2809,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 A kitchen garden: BrusselsSprout, Turnip, Cherry, Aubergine (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Turnip**: does the round body read as closed at a distance, and does its tail run into the ground or lie along it?
+2. **BrusselsSprout**: do the buds read as single balls in rings? At about 700 prisms, does it grow without a hitch?
+3. **Cherry**: do the fruit hang in pairs from one point, clear of the bough?
+4. **Aubergine**: does the lowest fruit clear the ground?
+
 ## 🔴 Plants that carry something round and full: LotusPod, PineCone, PussyWillow, BubbleCoral (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

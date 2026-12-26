@@ -758,6 +758,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Every node carries one thing or nothing.** Sargassum with a leaf or a float at every node was moss; float, leaf, bare, float, leaf, bare let every float be seen.
 * **A cone is open because its scales point different ways.** With every scale at one angle and as many as fit, a pine cone was a beehive. Seven to a row in seven rows, the top ones hanging, the last ones straight out, and each tip a thick lip turned back up, reads as a cone from any side.
 * **Crowded balloons need a rule for the crowd.** Bubble coral shrinks each new balloon until it touches its neighbours and drops it when it gets too small, so nothing passes through anything and no two are one size.
+* **Staves make a body, small cubes make rubble.** A turnip, a cherry and an aubergine built with `lathe()` (8 to 12 staves a storey, 4 to 6 storeys) read at once. Romanesco built from 500 little knobs, and a five-ribbed cactus built from thin walls, did not: dropped. Fewer, larger, curved to one surface.
+* **Hung fruit is measured from the ground up.** Add the fruit's length to the drop of its stem before choosing the node, or it ends up under the floor (y = -13).
+* **Look in `Assets/_Prefabs/FloraAndFauna` before drawing**, not only in the `*_figures.py` files: Fiddlehead, Lotus and GiantKelp are older plants with their own code.
 * **A pair of hooks opens before it closes.** Two arcs that turn inward from the start cross at the root and end up facing away. Start each heading outward by about 70 degrees and turn it slowly in, and the tips meet.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
