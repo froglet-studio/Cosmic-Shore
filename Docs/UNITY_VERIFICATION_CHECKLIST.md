@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Quick, Wish for Something, Glop, That Was Not a Whole Minute (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Quick, Wish for Something, Glop, That Was Not a Whole Minute". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Quick, Wish for Something**: Fly up a tail to the spot where they all begin, then turn round and look down at the hill.
+2. **Glop**: Follow the path, then leave it and go down through a crown while it is still up.
+3. **That Was Not a Whole Minute**: Go in between the big hoops and follow a dip all the way round, then find the girl.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Quick, Wish for Something, Glop, That Was Not a Whole Minute** (2026-12-25), three cells:
+
+- **Quick, Wish for Something**: Thirty big shooting stars all come from the same spot in the sky and open out round the core like the ribs of an umbrella. On the hill there is a blanket with four people lying on it and a flask. One of them is looking the wrong way.
+- **Glop**: Steam comes up through mud in ten pots. The mud swells into a dome, then it goes glop and throws up a crown of blobs, and then it starts again. No two next to each other are at the same moment. A wooden path with a rail goes round the middle, and somebody has left one boot.
+- **That Was Not a Whole Minute**: The core keeps five big hoops going round its middle, each a bit behind the one below. Eight of the nine people on the lawn are doing their best with one hoop each. A small girl has nine and has not noticed anybody watching.
+
 **That Is Definitely a Cloud, Everybody Does the Photo, Nobody Move Till It Comes Back** (2026-12-25), three cells:
 
 - **That Is Definitely a Cloud**: The wind goes over seven mountains and leaves a pile of smooth plate-shaped clouds above each one. People have stopped the car and come out to look. One of the seven has windows.
