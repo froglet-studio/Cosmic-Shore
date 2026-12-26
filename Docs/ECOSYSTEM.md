@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Comes at Ten and Goes at Three, It Is Always the Same One That Wins, Pass It On and Do Not Read It** (2026-12-25), three cells:
+
+- **It Comes at Ten and Goes at Three**: A dark village behind a big hill, with three enormous mirrors on the top of it sending the sun down into the square, where everybody has put out a chair.
+- **It Is Always the Same One That Wins**: Three wooden candles as tall as houses, each with a saint on the top and twenty people underneath, running up a steep street that goes round and round a hill.
+- **Pass It On and Do Not Read It**: Two great round libraries, one old and one new, and everybody in the town standing in a line between them, passing books from hand to hand.
+
 **Keep Hold of the Bus, She Is Looking In at the Windows, It Will Not Be Dry for a Hundred Years** (2026-12-25), three cells:
 
 - **Keep Hold of the Bus**: A street full of fog, with a man walking in front of a bus with a flaming torch, and everybody else feeling their way along the railings.
