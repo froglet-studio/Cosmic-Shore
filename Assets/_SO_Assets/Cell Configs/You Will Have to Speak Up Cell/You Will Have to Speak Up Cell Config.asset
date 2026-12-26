@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Have to Speak Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Have to Speak Up
+  Description: She has come about the gutter. She has asked him nicely, and she has asked him from the other side, and he said, mutton. So now she has got her good shoes on and she has climbed up here to say it in. THE GUTTER. It goes in, and it goes round, and it goes in among the trees, and something in there turns over and goes back to sleep. It was one hair, once. He had it out with the tweezers. And there were two, and he thought, well. That was forty years ago and now there are owls. He can hear those. He can hear a biscuit being opened in Belgium. It is only the gutter that he cannot hear. Fly in along the big curl at the top, round and down behind it, over the lobe past the lady, and in through the pines, and round the light. Say something. Say it nicely. He says, half past four.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5db451093bcbab3162bd4c03c165211f, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a95398dccb163a18804351077b065c67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47f17f78056f35655474a76fbde32e2b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 14164200
+    RestlessExitVolume: 14161000
+    FrenzyEnterVolume: 14210600
+    FrenzyExitVolume: 14201000
