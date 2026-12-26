@@ -2330,6 +2330,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 186. **Raphus, Meleagris**: ride each in all four elements. Raphus in the Fauna Possession Lab: the bills stay together, the tail curls bob, and it waddles. Meleagris: the fan stays whole while it sways, and the dragged wings do not cross the legs.
 187. **Dachshund, Quetzalcoatlus**: ride each in all four elements. Dachshund in the Fauna Possession Lab: the noses stay together, the tails wag, and the short legs trot without crossing. Quetzalcoatlus: the furled wings stay shut and clear of the hind legs.
 188. **Poodle, Greyhound**: ride each in all four elements. Poodle in the Fauna Possession Lab: the wool balls stay on the legs and the tail while it prances. Greyhound: the flung forelegs do not cross the sting.
+189. **Geococcyx, Antilope**: ride each in all four elements. Geococcyx in the Fauna Possession Lab: the legs run without crossing the sting and the tail steers. Antilope: the horns stay clear of the other animal while it stamps.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
