@@ -231,7 +231,7 @@ SHOTS = {
     "along": look(spot(2.0, 0.0, 860), spot(2.8, 0.1, 840), 100, spot(2.0, 0, 1)),
     "above": look(Y * 1120, X * 0, 92, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Cutlery", "cytoplasm": ("Spoon", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Sargassum", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "FanPalm", "element": "Mass", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.35},

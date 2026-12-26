@@ -154,7 +154,7 @@ SHOTS = {
     "needles": eye(at(-300, 330, 760), at(80, 420, 40), 96),
     "back": eye(-Z * 760 + UP * 850 - X * 620, UP * 640 - Z * 100, 104),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Cilia", "cytoplasm": ("Barb", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Rootball", "membrane": "Beetles", "cytoplasm": ("Barb", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Poppy", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -16,7 +16,7 @@ KEY = "arctictern"
 SEED = 1128
 NAME = "It Has Two Summers"
 DESCRIPTION = "It weighs as much as an apple. When the days get short at the top of the world it goes to the bottom, where they are getting long, and when they get short there it comes back. It sees more daylight than anything else alive, and by the time it is thirty it could have been to the moon three times. The core is what it goes round. Join on behind the last one at the bottom ice, keep with them all the way up, and turn round."
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Snowflake", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Plumes", "membrane": "Whales", "cytoplasm": ("Quayside", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "living terns on the long way south",
     "today": "a creature lives in one place and puts up with the winter",

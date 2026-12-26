@@ -127,7 +127,7 @@ SHOTS = {
     "arms": eye([-170, 200, -1130], [0, 30, 0], 116),
     "under": eye([-120, -960, -560], [0, 0, 60], 106),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Beads", "cytoplasm": ("Dust", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Atom", "membrane": "Beads", "cytoplasm": ("Dust", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Mistletoe", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 2, "cap": 3, "sites": W.LEDGE, "scale": 0.35},

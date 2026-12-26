@@ -16,7 +16,7 @@ KEY = "ibex"
 SEED = 673
 NAME = "Quite Comfortable Up Here"
 DESCRIPTION = "An ibex has walked up the front of a dam to lick the salt out of the stones, and is standing on one of them with all four feet. Its horns go up over the core and down the other side. Fly along the ridges of the horns, under its chin, and between the wall and the little one, who is learning."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Foam", "cytoplasm": ("Tracks", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living ibex, its kid, and the people who built a wall a hundred metres high and thought that would be the end of it",
     "today": "every creature floats, and nothing in the cell is steep",

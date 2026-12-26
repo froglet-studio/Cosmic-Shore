@@ -16,7 +16,7 @@ KEY = "elephantseal"
 SEED = 1071
 NAME = "They Can Hear Him in the Next Bay"
 DESCRIPTION = "He weighs as much as a lorry, and for three months of the year he does not eat, does not swim and does not stop shouting. His nose hangs down over his own mouth, and is there to make it louder. The core is the shout. Fly in under the nose, round behind the noise and out past a tooth. The ladies are trying to sleep."
-PARTS = {"nucleus": "Shattered", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Jaws", "membrane": "Whales", "cytoplasm": ("Feeding", "streams"), "sky": "Murk"}
 ORIGIN = {
     "maker": "living seals on a cold beach, and nobody else for miles",
     "today": "a creature keeps others off by touching them",

@@ -281,7 +281,7 @@ SHOTS = {
     "house": front(HOUSE, 1.0, 660, 420, 560, 0),
     "pipes": front(BOTTLE, 0.8, 760, 420, 860, 0),
 }
-PARTS = {"nucleus": "Orrery", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Orrery", "cytoplasm": ("Splinter", "clumps"), "sky": "Overhang"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -16,7 +16,7 @@ KEY = "lamprey"
 SEED = 907
 NAME = "Never Needed a Jaw"
 DESCRIPTION = "A lamprey has a round mouth, a lot of teeth in circles, and no jaw. It has managed without one since before there were any. The core has got as far as the middle. Fly straight in at the front past ring after ring of teeth, round the core, out through one of the seven holes in its neck, and away along its back."
-PARTS = {"nucleus": "Cone", "membrane": "Scales", "cytoplasm": ("Splinter", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Jaws", "membrane": "Scales", "cytoplasm": ("Feeding", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living lamprey",
     "today": "a creature takes hold of a prism, eats it and lets go",

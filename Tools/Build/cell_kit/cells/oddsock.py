@@ -158,7 +158,7 @@ SHOTS = {
     "door": eye(AXIS * 480, AXIS * 1110, _x, 96),
     "towel": eye(TOWELS[1] * 560, TOWELS[1] * 880, line(TOWELS[1], 1.0), 90),
 }
-PARTS = {"nucleus": "Storm", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "cytoplasm": ("Dust", "funnel"), "sky": "Abyss"}
 FLORA = [
     {"species": "GhostBells", "element": "Mass", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.2},
     {"species": "StarMoss", "element": "Charge", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},

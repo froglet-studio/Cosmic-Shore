@@ -16,7 +16,7 @@ KEY = "sifaka"
 SEED = 1148
 NAME = "This Is Just How It Walks"
 DESCRIPTION = "In the trees there is nothing better at going from one to the next. Then the trees stop, and there is some open ground, and it has to get across on legs that are made for something else. So it stands up, and puts its arms out, and goes over sideways in great big jumps. It does not think that this is funny. There are eleven of them waiting behind it to do the same. Go under it while it is up, between its feet and round the core, and follow the marks to the far trees."
-PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Samara", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Grove", "membrane": "Geckos", "cytoplasm": ("Samara", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living sifaka in a thorn forest",
     "today": "a creature is at home on the ground, and climbs if it has to",

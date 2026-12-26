@@ -16,7 +16,7 @@ KEY = "lynx"
 SEED = 1172
 NAME = "The Feet Are the Right Size"
 DESCRIPTION = "Each foot is as wide as its face, with fur between the toes, and it walks about on top of the snow, and everything else that lives there falls in up to the middle. It has black tufts on its ears that may be for hearing with, and no tail to speak of. It can see a mouse from the far side of a football field. Go under one great foot, past the core, along the belly, and up over the shoulders to the ears."
-PARTS = {"nucleus": "Shattered", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Herds", "cytoplasm": ("Tracks", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living lynx in a northern winter",
     "today": "a creature sinks as far as it weighs",

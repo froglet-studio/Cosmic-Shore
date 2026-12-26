@@ -310,7 +310,7 @@ SHOTS = {
     "ear": look(-X * 800 + Z * 300 + Y * 330, -X * 460 + Z * 230, 102, Z),
     "far": look(-Z * 760 + X * 760 + Y * 200, Y * 0, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Strata", "cytoplasm": ("Drought", "streams"), "sky": "Sunburst"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

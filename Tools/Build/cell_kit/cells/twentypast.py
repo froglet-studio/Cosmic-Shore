@@ -339,7 +339,7 @@ SHOTS = {
     "tower": eye(at(0.0, TOWERS[2] - 0.42) * 580 + AXIS * -170, tower_at(TOWERS[2]) + AXIS * -230, AXIS, 96),
     "above": eye(at(1.0, GATE + 4.3) * 1020, AXIS * -60, AXIS, 100),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Grain", "even"), "sky": "River"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Playroom", "even"), "sky": "River"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
     {"species": "SeaPen", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
