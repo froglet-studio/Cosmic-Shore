@@ -233,7 +233,8 @@ namespace CosmicShore.Tests
             // 118 -> 120 on 2026-11-16: Marionette (126) and Gorge (127), the Jewel Wasp's Charge and Space games (rows 36-37).
             // 120 -> 121 on 2026-12-01: Treeline (128), the Squirrel's Mass-Space game.
             // 121 -> 122 on 2026-12-03: Undermine (129), the Meerkat's Mass-Space game.
-            Assert.AreEqual(122, values.Length,
+            // 122 -> 123 on 2026-12-09: DolphinMassSpace (130), an unreleased prototype (DOLPHINMASSSPACE.md).
+            Assert.AreEqual(123, values.Length,
                 "GameModes member count changed. Update tests if a game mode was added/removed.");
         }
 
@@ -305,6 +306,7 @@ namespace CosmicShore.Tests
         [TestCase(GameModes.Gorge, 127)]
         [TestCase(GameModes.Treeline, 128)]
         [TestCase(GameModes.Undermine, 129)]
+        [TestCase(GameModes.DolphinMassSpace, 130)]
         public void GameModes_KeyValues_AreCorrect(GameModes mode, int expectedValue)
         {
             Assert.AreEqual(expectedValue, (int)mode,
