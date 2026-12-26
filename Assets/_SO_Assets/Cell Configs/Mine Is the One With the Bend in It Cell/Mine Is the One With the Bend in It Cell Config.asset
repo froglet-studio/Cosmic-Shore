@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mine Is the One With the Bend in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mine Is the One With the Bend in It
+  Description: You have to drop them, you must not throw. You drop them at the same time, on the upstream side, and there is a bit of an argument about what is the same time. And then you run across. It is four steps. And you lean over, and you look, and there is nothing. There is just water. And it goes on being just water. And that is the best bit of the whole thing, if you ask me, I would stop it there. And then something comes out. And you both say, that is mine. And it is a stick, it does not say. She said, mine is the one with the bend in it. And I said, they have all got a bend in them. And then another one comes out, and nobody wants that one. And we did it till it was dark. And I looked it up, and I had won eleven, and she had won eleven, and there was one that never came out at all. I go back and look. Fly in under the arch, round the light, out with the current, and up over the rail. It is still under there. It is having a lovely time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e55506d77fd7e07c9c5262e3948c4a00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8870fcbc8cfbfa688a51d5cb156bc57e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 29474200
+    RestlessExitVolume: 29471000
+    FrenzyEnterVolume: 29523600
+    FrenzyExitVolume: 29514000
