@@ -64,16 +64,16 @@ LETTERS = {
 
 def word(w):
     """The one word on it."""
-    x = -330.0
+    x = -358.0
     for ch in "DON'T":
         rows = LETTERS[ch]
         for j, row in enumerate(rows):
             for i, bit in enumerate(row):
                 if bit == "1":
-                    p = np.array([x + 44 * i, 740 - 46 * j, -500.0])
+                    p = np.array([x + 48 * i, 905 - 48 * j, 90.0])
                     w.part = "word"
-                    w.plate(p, [0, 0, -1], UP, (42, 34, 44), SUN)
-        x += 44 * len(rows[0]) + 32
+                    w.plate(p, [0, 0, -1], UP, (46, 30, 46), SUN)
+        x += 48 * len(rows[0]) + 32
 
 
 def plant(w):
