@@ -2541,6 +2541,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20257697316547bdcca4e5e4024e2b95, type: 2}
     - {fileID: 11400000, guid: fb098d461247e251d8e4c2534ad514b7, type: 2}
     - {fileID: 11400000, guid: 874d7936e00b82a56c708825025341a6, type: 2}
+  - Name: Megaloceros
+    ElementConfigs:
+    - {fileID: 11400000, guid: 262de11c8fc8a67d4ab04ad126d31d79, type: 2}
+    - {fileID: 11400000, guid: ceffe52679ada6c0474bf040194e58fd, type: 2}
+    - {fileID: 11400000, guid: 878167290b73eb9f1dd53ed5af83bfe1, type: 2}
+    - {fileID: 11400000, guid: de9e9ef26cab8ddb166fd79433cf16d2, type: 2}
+  - Name: Polypterus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1e6e191579a538e3657d880ff957b357, type: 2}
+    - {fileID: 11400000, guid: d63514415131978d29bfda9dd63cec62, type: 2}
+    - {fileID: 11400000, guid: a10a883572c5498adfc09014b7a1ec0d, type: 2}
+    - {fileID: 11400000, guid: d91aa61fd483f7116afff7c70dd2f722, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4477,6 +4489,10 @@ MonoBehaviour:
     Description: "A blind white rower out of a flooded cave: a long even row of forked oars, and fangs that are hollow."
   - Species: Chlamydoselachus
     Description: "A frilled shark: an eel's body, a blunt toothed face, six standing gill frills, and every fin crowded at the far end."
+  - Species: Megaloceros
+    Description: "The giant deer: a new pair of doors every spring, a narrow head to carry them, and four fine legs to get them through the trees."
+  - Species: Polypterus
+    Description: "A bichir: scale armour, a row of little flags down each edge, and two fins on stout arms. It can walk if it must."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

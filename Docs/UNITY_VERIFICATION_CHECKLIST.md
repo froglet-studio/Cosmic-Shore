@@ -2264,6 +2264,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 120. **Casuarius**: ride each in all four elements. Does the haystack of quills swing after the stride without crossing the legs, and does the helmet sit still on the head?
 121. **Gerris**: ride each in all four elements. Do the four rings stay round and stay at the ends of the legs as it skates, and does it look right with no water under it?
 122. **Remipes, Chlamydoselachus**: ride each in all four elements. Does the wave run up the remipede's oars from tail to head without the oars tangling? Do the shark's back fins stay whole as it winds?
+123. **Megaloceros, Polypterus**: ride each in all four elements. Do the giant deer's antlers clear the walls and other creatures in a full cell, or does it need more room? Do the bichir's flags ripple one after another?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
