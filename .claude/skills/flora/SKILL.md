@@ -847,6 +847,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Do not let a bent trunk turn over.** `root_figures.lathe` picks a fresh frame at each step and flips where the axis passes about 60 degrees from upright, which tears a ring or a lying trunk. Use
   `holdfast_figures.lathe`, which carries its frame along.
 * **Check the name in the plural and the singular.** Fiddleheads was drawn, judged and tested before anybody saw that Fiddlehead was already in the game. List every `*Flora.prefab` and read it first.
+* **Look a plant up under its other names too.** A lily of the valley was drawn, judged and put in before anybody saw that Muguet, its French name, was already in the game. Search the one-line descriptions in `Tools/Build/*_figures.py` for the shape ("round bells"), not only the names.
+* **A thing people know, with a plant in it, is named at once.** Teapot, boot, barrow, bicycle, boat, well and jar all passed first time, sure 3 of 3: draw the thing plainly and let the flowers be few and tall. Draw glass as thin staves and hoops, so the inside shows.
+* **A round belly needs rows close together at its foot and shoulder.** Where the radius grows by more than about 9 in one row, the next row is out of reach. Start the belly wider, or step by 7.
+* **Hoops with spikes along the top are a rib cage.** A bare willow tunnel read as a skeleton; leaves lying over the roof, and its mouth turned to the viewer, made it a tunnel.
+* **Root a drawing on a piece nothing else overlaps.** A piece that lies inside an earlier one is dropped, and if that was the root the whole plant is "out of reach".
 * **Two shapes that turn into something else.** A thick bare trunk with a small crown is a baobab, so give a winter oak elbows and fine twigs. A cut round face with spokes is a wheel.
 * **Draw what must stay whole first.** A stump's roots drawn after its bark lost their upper ends to it and floated free. Drawn first, the bark filled in round them.
 * **Broad petals laid in rows are a wall.** A pansy came out as a skull: this kit has one colour, so a flower known by its markings is not a subject.

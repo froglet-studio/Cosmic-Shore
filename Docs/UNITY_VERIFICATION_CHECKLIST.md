@@ -4910,6 +4910,27 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 RoseWell, Scarecrow, JarGarden, OldBicycle, FlowerBoat, Teapot (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** RoseWell: down the shaft (about 80 across inside, open at the bottom), past the bucket. Does the bucket leave room?
+2. **JarGarden**: do the thin staves read as glass, and can a vessel see and reach the crystal inside?
+3. **Scarecrow**: is the stitched face visible under the hat from a vessel's height?
+4. **OldBicycle**: do the thin spokes hold up at a distance, or shimmer?
+5. **Taste**: these six, and TreeSwing, FlowerBarrow, Treehouse and OldBoot, are things people made. Do they belong in every cell, or only in some?
+
+## 🔴 Beanstalk, WorldTree, WillowTunnel, TreeSwing, FlowerBarrow, Treehouse, OldBoot, HedgeElephant (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** WillowTunnel, end to end (about 140 across inside, 190 long): does it stay clear when it is grown, and is the roof solid enough to feel like a tunnel?
+2. **TreeSwing**: the crystal hangs between the ropes. Can a small vessel take it by flying through the swing without hitting a rope?
+3. **WorldTree**: does the woven trunk read as woven up close, and do the roots look right in open space?
+4. **FlowerBarrow** should stand on a floor. The barrow rests on its wheel and two legs: does it sit level?
+5. **Treehouse**: the hut is hollow, with a door 24 across and windows, and the crystal is inside. Can a small vessel get in and out?
+6. **HedgeElephant** (2,410 prisms) is the heaviest here. Fly between its legs, and check it does not get confused with the Elephant creature.
+
 ## 🔴 JackOLantern, HangingBasket, BeanTepee, Posy, Cornucopia, HedgeMaze, HedgeHare, SkyIsle, RootBridge, SplitOak, LoopTree, Windthrow (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
