@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Sway Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Sway
+  Description: She has veins, and a brown edge, and a bite out of one side that nobody took. Her legs are leaves as well, smaller ones. When the wind blows she rocks from side to side with the rest of the bush, and when it stops she goes on for a little while so as not to be the first. She does it so well that the others sometimes try to eat her. Come in along the twig, down over her back between the veins, under the core, and up through the real leaves, and see if you can say when you got to them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ea261d58f660ddd6245757e5dc7e0d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bcbf08616165de81fd6101e0710fd76, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 68316200
+    RestlessExitVolume: 68313000
+    FrenzyEnterVolume: 68370600
+    FrenzyExitVolume: 68361000
