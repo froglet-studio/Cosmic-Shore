@@ -84,6 +84,10 @@ HTTP:
     GET  /v1/traffic?game=website&build&days&device   where froglet.games visitors come from: channels, sources,
                                            campaigns, landing pages, pages, countries, devices, clicks; scripted set aside
 
+  2026-12-22 (Shombith): the website store's sales (analytics_sales.py; game=website).
+    GET  /v1/sales?game=website&build&days          the steps from a visit to a sale, money per day, items, sources,
+                                           campaigns, countries, refunds, buyers who never downloaded; signed sales only
+
 Data lives in data_dir (events.db raw, aggregates.db for reading). Standard library only, except the two Claude
 features, which need `pip install anthropic` and ANTHROPIC_API_KEY. Run behind Caddy for HTTPS
 (setup-analytics-vm.sh). README.md beside this file has the whole picture.
@@ -113,6 +117,7 @@ import analytics_notebook as NB  # noqa: E402  the Notebook page's routes
 import analytics_compare as CMP  # noqa: E402  Rev 66 A: the Funnel builder and Release compare
 import analytics_pairs as P  # noqa: E402  the coop pair ladder (nightly, with player ids in events.db)
 import analytics_traffic as TR  # noqa: E402  the website's traffic sources (game `website`)
+import analytics_sales as SL  # noqa: E402  the website store's sales (game `website`)
 import analytics_instrumentation as INS  # noqa: E402  Froglet Atlas: each event's last sighting, and the live feed
 
 CONFIG_PATH = os.path.expanduser(os.environ.get("FROGLET_ANALYTICS_CONFIG", "~/.froglet-analytics/config.json"))
@@ -126,7 +131,8 @@ CONSOLE_FILES = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/notebook.js": ("notebook.js", "text/javascript; charset=utf-8"),
                  "/notebook.css": ("notebook.css", "text/css; charset=utf-8"),
                  "/compare.js": ("compare.js", "text/javascript; charset=utf-8"),
-                 "/traffic.js": ("traffic.js", "text/javascript; charset=utf-8")}
+                 "/traffic.js": ("traffic.js", "text/javascript; charset=utf-8"),
+                 "/sales.js": ("sales.js", "text/javascript; charset=utf-8")}
 CONSOLE_CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                "font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; "
                "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -163,6 +169,9 @@ DEFAULTS = {
     # The other games this server also keeps (GAMES below), each in its own store under <data_dir>/games/<id>. Set []
     # in config.json to keep Cosmic Shore only.
     "games": ["tumult", "website"],
+    # The website store's signing secret (ANALYTICS_SIGNING_SECRET in that repository's tools/store/README.md). Set it in
+    # config.json on the VM only, never in this file. While it is empty no sale is counted.
+    "sales_secret": "",
 }
 
 # Shombith, 2026-12-03: one console for both games, with a Cosmic Shore / Tumult switch. A game besides Cosmic Shore
@@ -305,6 +314,8 @@ class App:
         else:
             self.game_dir, data_dir, schema_path = None, config["data_dir"], config["schema_path"]
         self.store = S.Store(data_dir, schema_events(schema_path), config["extra_events"])
+        if game == "website":
+            self.store.sales_secret = str(config.get("sales_secret") or "")
         if game:
             self._clear_launch_plan_once()
         self.limit = RateLimit(config["ingest_per_minute"])
@@ -895,6 +906,18 @@ def _traffic(h):
     return 200, TR.traffic(_app(h).agg, None if build == "all" else build, days, S.DEVICE_GROUPS.get(device))
 
 
+def _sales(h):
+    """The Sales page (game=website): the froglet.games store. Counts and money only, from aggregates.db."""
+    q = h._params()
+    build = q.get("build") or "release"
+    if build not in V.BUILD_FILTERS:
+        raise S.Invalid(f"build must be one of {list(V.BUILD_FILTERS)}")
+    days = int(q["days"]) if (q.get("days") or "").isdigit() else 30
+    if days not in V.WINDOWS:
+        raise S.Invalid(f"days must be one of {list(V.WINDOWS)}")
+    return 200, SL.sales(_app(h).agg, None if build == "all" else build, days)
+
+
 def _live(h):
     """Froglet Atlas: the newest events of the last minutes, with a day tag per player in place of the id."""
     app = _app(h)
@@ -917,7 +940,7 @@ REV65_DELETE = {"/v1/queries": _queries_delete, "/v1/dashboards": _dashboards_de
                 "/v1/segments": _segments_delete, "/v1/presets": _presets_delete}
 REV65_GET.update(R67_GET)
 REV65_GET.update({"/v1/funnel/steps": _funnel_steps, "/v1/releases": _releases})
-REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live, "/v1/traffic": _traffic})
+REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live, "/v1/traffic": _traffic, "/v1/sales": _sales})
 REV65_POST["/v1/funnel"] = _funnel
 # The Notebook (analytics_notebook.py) mounts its routes into the tables above.
 for _routes, _nb in ((REV65_GET, NB.GET), (REV65_POST, NB.POST), (REV65_PUT, NB.PUT), (REV65_DELETE, NB.DELETE)):
