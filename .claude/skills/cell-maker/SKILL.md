@@ -561,6 +561,12 @@ Lessons from the pictures so far:
 - **Look for a thing whose working part is already a ring or a coil, and put the core in it**: the coil of a safety pin, the pin of a pocket knife, the vein in a liver. The core then explains itself and nothing has to be moved out of its way.
 - **Pipes side by side become one lump.** Thirteen pipes in two colours, turn and turn about, with a pipe's width of dark between them, read as pipes; twenty-three in one colour read as a boulder (`onlyoneway`).
 - **When two teams stay too heavy at the thinnest setting, paint a third of their plates `W.BLUE`** before you touch the shape. The pale plates also draw the pattern (`keepitinabottle`, a chequered shell).
+- **A picture inside a cell needs one team to itself on a pale sheet, nine squares across or more.** The printed cat (`donotopen`) vanished in a colour that its frame also used, and behind twenty rays of light; gold on pale blue with eight rays reads at once.
+- **A face needs eyes a quarter as wide as the head.** The chicks in `onehasgone` were orange balls until the eyes went from 46 to 74 units across and each chick was turned to look at the way in.
+- **When a thing is a set of flat parts, choose the way it points so that the camera stands between them and sees both good sides.** Work out the camera in the thing's own axes (`at(...)`), never in the world's.
+- **An arch, repeated, is the cheapest strong road there is**: thirteen staples are 390 prisms and read from every side (`onestapleleft`).
+- **Clear the places the pictures are taken from.** Scattered things land in front of the camera: refuse any within 330 of a shot (`mindknuckles`).
+- **Twelve of one thing, all facing out from the core, read from every side** and leave wide lanes between (`holdinghands`). Use the corners of a twenty-sided solid, turned so that none points at the camera.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
