@@ -39611,12 +39611,12 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
-## 🔴 Fifteen forests, It Is Not for You to One More and Then I Will Have My Lunch (2026-12-26, `claude/forest-cells-113`, NOT RUN IN EDITOR)
+## 🔴 Fourteen forests, It Is Not for You to One More and Then I Will Have My Lunch (2026-12-26, `claude/forest-cells-113`, NOT RUN IN EDITOR)
 
-Data only, no new C#: `Tools/Build/cell_kit/cells/{wildbridge,daphne,nextgoal,heronry,kitetree,logdrive,foghill,bremenband,longnosewood,hesperides,birnam,tortoisewood,leopardtree,cellowood,onemanwood}.py`.
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wildbridge,daphne,nextgoal,heronry,kitetree,logdrive,foghill,bremenband,hesperides,birnam,tortoisewood,leopardtree,cellowood,onemanwood}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
-- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+- [ ] Toy Box, Cell Selector: each of the fourteen builds with its own sky, core, wall and motes, and nothing stands inside the core
       or outside the membrane.
 - [ ] It Is Not for You: up the fast lane, under the bridge, round the light, and then come over the top with the others.
 - [ ] He Only Wanted a Word: in past him, up the side of her from the roots, along under her arms, and out through her fingers.
@@ -39626,7 +39626,6 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] The Whole Wood Is Going to Town: in with the current, up on one log and down off the next, once round the light, and under the pole.
 - [ ] He Is Fishing for a Cloud: in with the fog, through the net, you will not feel it, once round the light, and down the gutter to the wood.
 - [ ] They Never Did Get to Bremen: in over the top of the cockerel, once round the light, in at the window, and out of the back with the rest of them.
-- [ ] I Was at School: in past his ear, out along the top of it, mind the nest, right round the light, and sit on the very end.
 - [ ] He Has Counted Them Twice: in over his back, he knows that you are there, up through the leaves, once round the light, and count them.
 - [ ] Do Not Look Now but the Wood Is Nearer: in low with the wood, keep in step, once round the light, and stop dead whenever he turns round.
 - [ ] He Only Sat Down for a Minute: in down the road, over the top of the tortoise, up through the wood, once round the light, and go past the hare very quietly.
