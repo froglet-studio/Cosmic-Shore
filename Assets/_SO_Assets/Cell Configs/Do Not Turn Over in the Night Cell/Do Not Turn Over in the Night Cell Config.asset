@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Turn Over in the Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Turn Over in the Night
+  Description: It takes six days to get to the bottom, so you have to sleep on the way. There is no floor. There is a wall, and there is a peg in it, and there is a bed hanging on the peg. It is as wide as you are. You take your boots off and tie them on, and you tie your spoon on, and you tie yourself on, and somebody says good night, and it goes on saying it for a while underneath you. It is very dark. It drips. If you drop anything then you should count. Everybody is asleep, only Bernard is not. Bernard turned over. He has not fallen out. He was only surprised to find how near the edge is. He has got his lamp on. He is thinking about his garden. There is a small bat who sleeps on the end of Bernard's rope, and she has been cross since Monday. The core is Bernard. He would like to know what time it is, but his watch is on the other arm, and he would have to turn over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23416f7db34acb0784656fd8bc6b3724, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e37cdb2ea1748e774eb431a17631d0f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 224824200
+    RestlessExitVolume: 224821000
+    FrenzyEnterVolume: 224877600
+    FrenzyExitVolume: 224868000

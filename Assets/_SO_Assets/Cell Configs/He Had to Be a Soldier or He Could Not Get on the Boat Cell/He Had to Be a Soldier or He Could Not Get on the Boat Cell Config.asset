@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Be a Soldier or He Could Not Get on the Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Be a Soldier or He Could Not Get on the Boat
+  Description: They found him in Persia, when he was about the size of a cat. A boy had him in a sack. The soldiers were Polish, and a long way from home, and they gave the boy some chocolate and a tin of beef for him. He drank milk out of a bottle. Then he found out about beer. He slept in with them, and he liked to wrestle, and he always won, and he learned how to work the shower, and there was never any hot water after that. He used to ride in the front of the lorry with one arm out of the window. When they were sent to Italy the man at the dock said, no animals. So they went away and thought, and they came back, and he had a name, and a number, and a rank, and he was on the list. The man looked at the list. He looked at him. He let him on. They had to carry boxes up a mountain, in the dark, with four big shells in each one, and it takes two men to lift one, and it was very loud. He watched them do it for a while. Then he stood up, and held out his arms. He never dropped any. He went to live in a zoo in Edinburgh when it was over, and if anybody spoke Polish he would sit up. The core is him. He would like to know where you want this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb7b9be52460a726fa38c2950bdaf92b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 083a112caedbc92e2d3ada1933170c02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 100002200
+    RestlessExitVolume: 99999000
+    FrenzyEnterVolume: 100055600
+    FrenzyExitVolume: 100046000

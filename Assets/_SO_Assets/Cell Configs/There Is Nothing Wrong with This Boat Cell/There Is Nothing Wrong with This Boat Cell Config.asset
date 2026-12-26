@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing Wrong with This Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing Wrong with This Boat
+  Description: From the outside you would not know. There is one hole, and it is the size of a pin. The captain has been round and knocked on it, and it went tock, and he said, sound as a bell. He should have listened to what came back. In here it is mostly not there. There are ninety tunnels, and they go on for miles, and they are as round as a pencil and as smooth as a cup, because each of them has been painted white all the way along by the person who dug it. They never bump into one another. You can hear the next one coming through the wood, scrape, scrape, and you both go a bit to the left. It is thought to be very rude to break through. Nobody has ever been to the end. What would you want with an end. They eat as they go, and what they eat is the boat. The core is one of them. He has a hat made of two shells with teeth on it. He is not a bad person. He likes a nice bit of oak. He has started to notice a sort of a light in front of him, and it is quite wet, and he thinks that it is probably nothing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10a526ff96a2f11b2e5d01ad7629382c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c34c991bd4986a9aee2ff819486e4aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 188954200
+    RestlessExitVolume: 188951000
+    FrenzyEnterVolume: 189013600
+    FrenzyExitVolume: 189004000

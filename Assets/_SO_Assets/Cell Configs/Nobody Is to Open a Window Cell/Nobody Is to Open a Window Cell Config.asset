@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Open a Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Open a Window
+  Description: There were two and a half million people in London and all of it went into the river. It had done that for ages. Then there was a very hot summer. It did not rain, and the river went down, and what was in it did not. They had a brand new building, right on the edge, with a lovely view. By the middle of June nobody could go in the library. They soaked the curtains in lime. Every curtain. They put wet sheets up. It came through. One of the ministers ran out of a meeting bent over, with his papers in one hand and a handkerchief on his nose, and there was somebody there to write that down. People had been telling them about the river for years, and it had always been too expensive. It took them eighteen days. That is still the quickest that they have ever done anything. They found an engineer with a big moustache, and he drew eighty-two miles of brick pipes to go under all of it. And he worked out how wide they had to be, for everybody who lived there. And then he said, we are only going to do this once, and there is always something that you did not think of, and he made them twice as wide. They are still using them. The core is the Speaker. He has asked for order. He has asked for a peg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b758497962e3f6f506aed680983497fe, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cbd7dfd5bbb8a8a2ea05ee33bb8f568, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 40524b32f2dcb274aae3844dfeea50bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 128332200
+    RestlessExitVolume: 128329000
+    FrenzyEnterVolume: 128429600
+    FrenzyExitVolume: 128420000

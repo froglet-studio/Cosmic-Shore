@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Would Not Need a Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Would Not Need a Hat
+  Description: It was only for an hour, and there was a breeze. Under the top of his shoulder there is a town where everybody lives in one room, and everybody has got one thing in it that must not be got at, with everything written down in it. Something came in through the roof and began to break the writing. So the one with all the arms has started making parasols. It doesn't keep them. It hands them along, and everybody puts theirs up over the thing that must not be got at, on the sunny side. It takes about three days. That is what a tan is, it is a great many very small umbrellas. The ones at the front did not get theirs in time, and they have gone red, and they have asked to be let go of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f717dd3b77b3d0aca2e0e222179b5332, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 215284285120065812fc1bbf10484144, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 41725200
+    RestlessExitVolume: 41722000
+    FrenzyEnterVolume: 41771600
+    FrenzyExitVolume: 41762000

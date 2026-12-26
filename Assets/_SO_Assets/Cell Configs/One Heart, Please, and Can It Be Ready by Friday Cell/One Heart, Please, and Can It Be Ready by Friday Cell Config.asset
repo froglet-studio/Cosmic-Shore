@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Heart, Please, and Can It Be Ready by Friday Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Heart, Please, and Can It Be Ready by Friday
+  Description: There is a nozzle, and it goes to and fro, and it leaves behind it a thread of jelly with live cells in it, and on top of that another. First there is only a ring on a plate, and then a cup, and then there are two rooms with a wall between them and holes for the pipes. It sags a little, so it is being printed in a bath of something softer that holds it up. Nobody has told the cells anything. About the fourth day, one of them twitches, and the one next to it does it too, and then they are all doing it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c79181b028f79c3002f717f1ebb36f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08a140d3f31632289563f30921ec0fe0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 55449200
+    RestlessExitVolume: 55446000
+    FrenzyEnterVolume: 55495600
+    FrenzyExitVolume: 55486000

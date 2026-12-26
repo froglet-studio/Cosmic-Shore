@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Message From a Tadpole Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Message From a Tadpole
+  Description: A tadpole has lungs and it has gills. When it wants to use the gills it pulls in a mouthful, and slams a small door shut, so that the water does not go down the wrong way. You have got the door, and you have got the order, and you have not got the gills. So now and then, when you have had soup, the sheet under your lungs gives a great tug all by itself, and the door goes bang. Nobody knows how to make it stop. You could try being frightened. There was a man in Iowa who did it for sixty-eight years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3b50c343044742c5b40ce71eb6231857, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3af96168e57bb4d45618ab49aa8f188, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b3298d8a10b2993c06aa4c48c21cf8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 11837200
+    RestlessExitVolume: 11834000
+    FrenzyEnterVolume: 11883600
+    FrenzyExitVolume: 11874000

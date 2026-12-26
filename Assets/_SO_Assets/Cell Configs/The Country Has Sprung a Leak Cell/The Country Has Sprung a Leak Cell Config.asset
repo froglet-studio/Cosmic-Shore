@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Country Has Sprung a Leak Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Country Has Sprung a Leak
+  Description: He had shot crocodiles for a while, and he had been a prisoner in the war and built a very small radio in a clog, and now he was a student, and he did not understand one word that anybody was saying about money. So he thought about it as water. He asked the landlady for her garage. He got some tanks, and some pipes, and the pump that worked the wipers on an old bomber, and he built the whole country, seven feet high. All of the money in England is in there, and it is pink. It goes up the back and it comes down the front. There is a tap for taxes. There is a tank for the savings, and one for the banks, and a little hole at the side where some of it runs away to France. If you turn up the taxes the hospitals fill up and the shops go down, and a pen draws a line about it. He took it to show the professors. They came to laugh, and they stood round it, and it went glug, and nobody laughed, because they could all see what they had been arguing about for years. They made fourteen of them. One man would be the government and another man would be the bank, and they would each turn a tap, and it would go all over the floor. The core is the big tank at the bottom. That is everybody's. Please do not lean on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04ea4777be654e33083d0b235cb09dd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 685d736e6f51cc5c06cb912f66c0c015, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 123284200
+    RestlessExitVolume: 123281000
+    FrenzyEnterVolume: 123339600
+    FrenzyExitVolume: 123330000

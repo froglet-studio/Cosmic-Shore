@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Started Playing the Tune Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Started Playing the Tune Again
+  Description: They are stacked up five high, like sandwiches. There was a wedding in that one. That one went to the sea every August, and it has still got some of the beach in it. The crane has got a magnet as big as a shed, and at the end of the day it picked up a bath, and somebody turned off the wrong switch, and now it cannot let go. There is a dog. There is a sign on the fence with his picture on it, and in the picture you can see all of his teeth. He is asleep on his back in half a caravan. The ice cream van came in on Monday. It has got no wheels, and there is a duck living in the engine. At ten o'clock every night it starts to play the tune. They have looked, and they have taken the wires out, and nobody has ever found out where it keeps it. The core is a car. It is a small round green one, and it has been at the bottom of the heap since the spring. When the tune starts it puts one light on. Then the ones on top of it do. It goes all the way round the yard. Nobody says a word. They all just sit there, with their windows down, and listen to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f1a26c4064ff3bb1f2d8a1a7172c2c1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 52034284dbbe4f9f1e988a92a5da81b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 76842200
+    RestlessExitVolume: 76839000
+    FrenzyEnterVolume: 76901600
+    FrenzyExitVolume: 76892000

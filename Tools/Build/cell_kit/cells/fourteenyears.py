@@ -1,0 +1,266 @@
+"""Inside a dry hill in Arizona, where it is wet, in November 1974."""
+import math
+
+import numpy as np
+
+import quilt as Q
+import room
+import world as W
+from things import ball, eye, floor, limb, loose, seen, line
+
+KEY = "fourteenyears"
+SEED = 5211
+NAME = "They Did Not Tell Anybody for Fourteen Years"
+DESCRIPTION = "There were two students, and what they liked was holes. They had been all over that hill, and it was dry, and there was nothing there. And one day there was a crack in the bottom of a sink hole, and warm air was coming up out of it, and it smelled of bats. So they went in head first. It took them hours. There was one place ten inches high. And then they could stand up. Nobody had ever been in there, not ever, there was no soot and no footprint. And it was still going. Most caves have stopped. This one was dripping, and growing, all of it. There were straws of stone that hung down twenty feet, and you could have broken one with a sneeze. There were things like fried eggs, and like bacon. And they thought about what people do to a cave when they find one. So they did not tell anybody. They called it something else when they wrote about it. They made their friends sign a piece of paper. They did tell the man who owned the hill, four years later. He had five boys and he did not tell anybody either. It was fourteen years. Then it was made into a park, on a day when nobody was looking, and they built it six doors, to keep the wet in. The core is the biggest one. It has put on about an inch since then."
+ORIGIN = {
+    "maker": "two students who had seen what people do",
+    "today": "if you find something perfect then do not say so",
+    "needs": "a wet warm cave with no straight line in it, thousands of thin stone straws hanging down from the roof each with one drop on the end, folded curtains of stone striped like bacon, stumps coming up to meet them, some that have met, twisted small ones that go sideways and up, shelves like fried eggs, a still pool with rafts of stone skin floating on it, a slope of red mud with one single line of footprints, bats, a hole ten inches high with a pair of boots coming out of it, another person already standing up with a lamp on their head and their mouth open, and in the middle one enormous stone column from the floor to the roof, all in frills",
+}
+JADE, RUBY, GOLD = W.TEAMS                                       # cyan, violet, orange
+TEAM = {"J": JADE, "R": RUBY, "G": GOLD, "B": W.BLUE}
+FLOOR = 440.0
+UP = np.array([0.0, 1.0, 0.0])
+X, Z = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+WALL = 1130.0
+
+
+def at(la, lo):
+    return UP * math.sin(la) + (X * math.cos(lo) + Z * math.sin(lo)) * math.cos(la)
+
+
+def spot(front, x, y, r):
+    """A place on the core's face: x to one side and y up, in radians, and the way out from there."""
+    side = np.cross(UP, front)
+    o = W.unit((front * math.cos(y) + UP * math.sin(y)) * math.cos(x) + side * math.sin(x))
+    return o * r, o
+
+
+def wall(w, team=lambda d: W.BLUE, hole=lambda d: False, rows=40, wide=118):
+    w.part = "wall"
+    for a in range(rows):
+        la = -math.pi / 2 + math.pi * (a + 0.5) / rows
+        n = max(3, int(round(math.tau * math.cos(la) * WALL / wide)))
+        for b in range(n):
+            d = at(la, math.tau * (b + 0.5 * (a % 2)) / n)
+            if not hole(d):
+                w.plate(d * (WALL + 12), d, W.unit(np.cross(UP, d)), (math.pi * WALL / rows * 0.92, 14, math.tau * math.cos(la) * WALL / n * 0.95), team(d))
+
+FACE = W.unit(Z + UP * 0.06)
+
+
+def skin(w, team, bump=lambda d: 0.0, count=2600, size=(76, 15, 84), hole=lambda d: d @ Z > 0.80, rough=0.10, seed=1, base=1140):
+    """The rock itself, in rough plates."""
+    r = np.random.default_rng(seed)
+    for d in W.fibonacci(count):
+        if not hole(d):
+            n = W.unit(d + r.normal(0, rough, 3))
+            w.plate(d * (base - bump(d)), n, line(n, 5 * d[0] + 3 * d[1]), size, team(d))
+
+
+def person(w, foot, up, fwd, coat, legs=W.BLUE, k=1.0, arms=((0.7, -0.5), (0.7, -0.5))):
+    """Somebody about ninety tall. arms = (forward, up) of each hand from the shoulder."""
+    p, f, u, s = loose(foot, up, fwd)
+    for e in (-1, 1):
+        limb(w, [p(0, 0, 9 * e * k), p(2 * k, 34 * k, 8 * e * k)], 7 * k, legs, 18 * k)
+    limb(w, [p(0, 34 * k, 0), p(0, 68 * k, 0)], 14 * k, coat, 18 * k, lambda t: 1.1 - 0.2 * t)
+    ball(w, p(2 * k, 84 * k, 0), 11 * k, up, GOLD if coat != GOLD else RUBY, 13 * k, 6 * k)
+    for e, (a, b) in zip((-1, 1), arms):
+        limb(w, [p(0, 62 * k, 14 * e * k), p(16 * a * k, (62 + 16 * b) * k, 18 * e * k), p(36 * a * k, (62 + 34 * b) * k, 13 * e * k)], 5 * k, coat, 15 * k)
+
+def courses(w, team, lo=-math.pi / 2, hi=math.pi / 2, base=1126, tall=82, wide=86, thick=16, hole=lambda d: False, bump=lambda d: 0.0):
+    """Rock in level courses."""
+    rows = max(2, int((hi - lo) * base / tall))
+    for i in range(rows):
+        la = lo + (hi - lo) * (i + 0.5) / rows
+        n = max(4, int(math.tau * math.cos(la) * base / wide))
+        for k in range(n):
+            d = at(la, math.tau * (k + 0.5 * (i % 2)) / n)
+            if d @ Z < 0.80 and not hole(d):
+                w.plate(d * (base - bump(d)), d, np.cross(UP, d), (tall * 0.93, thick, wide * 0.93), team(d, i, k))
+
+
+def on_(a, y, r):
+    return np.array([r * math.cos(a), y, r * math.sin(a)])
+
+
+def round_eye(w, x, y, rings, lift=505):
+    """Rings laid on the core's face, from the outside in: (radius, width, team)."""
+    p, n = spot(FACE, x, y, lift)
+    for R, b, t in rings:
+        w.ring(p, n, R, 24, b, max(6, int(math.tau * R / 30)), t)
+
+
+def coat(w, colour, count=1150, r=496, size=(37, 14, 50), along=lambda d: np.cross(UP, d) + 1e-3 * X):
+    """The core's own skin: colour(x, y, d) gives a team or None, x and y in radians on its face."""
+    side = np.cross(UP, FACE)
+    for d in W.fibonacci(count):
+        y = math.asin(max(-1.0, min(1.0, d @ UP)))
+        x = math.atan2(d @ side, d @ FACE)
+        t = colour(x, y, d)
+        if t is not None:
+            g = along(d)
+            w.plate(d * r, d, W.unit(g - d * (g @ d)), size, t)
+
+def man(w, c, fwd, coat_, k=1.0, face=W.BLUE, hands=((0.9, 0.2), (0.9, 0.2)), legs=W.BLUE, bare=False):
+    """Three hundred tall, and stout."""
+    p, f, u, s = loose(c, UP, fwd)
+    for e in (-1, 1):
+        w.rod([p(0, 6 * k, 30 * e * k), p(0, 116 * k, 26 * e * k)], 48 * k, 48 * k, 40 * k, legs, normal=f); w.plate(p(18 * k, 9 * k, 32 * e * k), u, f, (44 * k, 18 * k, 78 * k), RUBY if not bare else legs)
+    for j in range(4):
+        for e in (-1, 1):
+            w.plate(p(24 * k, (138 + 32 * j) * k, 27 * e * k), f, u, (50 * k, 40 * k, 29 * k), coat_); w.plate(p(-22 * k, (138 + 32 * j) * k, 27 * e * k), f, u, (50 * k, 40 * k, 29 * k), coat_)
+    ball(w, p(4 * k, 296 * k), 42 * k, u, face, 22 * k, 12 * k)
+    for e in (-1, 1):
+        w.plate(p(46 * k, 304 * k, 15 * e * k), f, u, (11 * k, 9 * k, 14 * k), GOLD if face == RUBY else RUBY)
+    w.plate(p(50 * k, 290 * k), f, u, (13 * k, 14 * k, 14 * k), coat_)
+    for e, (a, b) in zip((-1, 1), hands):
+        w.rod([p(0, 240 * k, 66 * e * k), p(52 * a * k, (240 + 52 * b) * k, 74 * e * k), p(120 * a * k, (240 + 120 * b) * k, 46 * e * k)], 30 * k, 30 * k, 34 * k, coat_, normal=u + 0.3 * f)
+    return p, f, u, s
+
+
+
+def pan(w, c, n, a, la, lb, team, s=74, thick=16):
+    """A flat side of something, in panels: la along a, lb across."""
+    n = W.unit(n); a = W.unit(a); b = np.cross(n, a); i = max(1, round(la / s)); j = max(1, round(lb / s))
+    for x in range(i):
+        for y in range(j):
+            w.plate(np.asarray(c, float) + a * la * ((x + 0.5) / i - 0.5) + b * lb * ((y + 0.5) / j - 0.5), n, a, (lb / j * 0.93, thick, la / i * 0.93), team(x, y) if callable(team) else team)
+
+
+
+FL = -690.0
+
+
+def girth(y):
+    return float(np.interp(y, (-720, -640, -520, -400, -250, 0, 250, 400, 520, 640, 800, 960), (640, 560, 520, 510, 540, 556, 530, 470, 380, 290, 220, 250)))
+
+
+def column(w):
+    """It has put on about an inch since then."""
+    tiers = (930, 830, 725, 620, 510, 390, 265, 135, 0, -135, -265, -390, -510, -615)
+    for q, y0 in enumerate(tiers):
+        H = 104 if q < 5 else 128; R0 = girth(y0) + 36; m = max(12, int(math.tau * R0 / 62)); m += m % 2
+        w.part = "frill"
+        for k in range(m):
+            a = math.tau * k / m; o = on_(a, 0, 1); lob = 15 * math.sin(6 * a + q) + 9 * math.sin(11 * a + 2 * q); L = H * (0.80 + 0.24 * math.sin(5 * a + 1.3 * q)); c = on_(a, y0 - L / 2, max(girth(y0) + 22 + lob * 0.6, 470 if abs(y0) < 440 else 0))
+            if float(np.linalg.norm(c)) > 1120:
+                continue
+            w.plate(c, W.unit(o + on_(a + math.pi / 2, 0, 1) * (0.55 if k % 2 else -0.55) + UP * 0.16), W.unit(-UP + o * 0.10), (math.tau * R0 / m * 1.02, 10, L), (GOLD, RUBY, GOLD)[q % 3] if (k * 5 + q) % 23 else W.BLUE)
+        w.part = "top of a frill"
+        m2 = m // 2
+        for k in range(m2):
+            a = math.tau * (k + 0.5) / m2; o = on_(a, 0, 1); R = max(girth(y0) + 8, 452 if abs(y0) < 420 else 0); c = on_(a, y0 + 12, R)
+            if float(np.linalg.norm(c)) < 1120:
+                w.plate(c, W.unit(UP + o * 0.55), W.unit(o - UP * 0.55), (math.tau * R / m2 * 0.94, 15, 58), W.BLUE if q % 3 else GOLD)
+
+
+def roof(w):
+    r = np.random.default_rng(17)
+    w.part = "roof of the cave"
+    for d in W.fibonacci(520):
+        if d[1] > 0.52:
+            c = d * (1092 + 14 * math.sin(9 * d[0]) + 12 * math.sin(8 * d[2])); w.plate(c, W.unit(d + r.normal(size=3) * 0.12), W.unit(np.cross(d, X + Z * 0.3)), (126, 15, 126), W.BLUE)
+    w.part = "straw with a drop on the end"
+    for q in range(330):
+        g = 2.39996 * q; R = 330 + 640 * math.sqrt((q + 0.5) / 330); top = math.sqrt(max(0, 1070 ** 2 - R * R)) - 8; L = (90 + 420 * r.random() ** 2.2) * (1 if R > 560 else 0.5); bot = top - L
+        if top < 300 or (math.sin(g) > 0.75 and R > 700) or (R < girth(top - L) + 90):
+            continue
+        n = max(1, round(L / 100)); 
+        for i in range(n):
+            w.plate(on_(g, top - (i + 0.5) * L / n, R), on_(g, 0, 1), UP, (9, 9, L / n * 0.96), JADE)
+        w.plate(on_(g, bot - 14, R), on_(g, 0, 1), UP, (14, 14, 17), GOLD)
+    w.part = "curtain striped like bacon"
+    for q in range(11):
+        a = 0.56 - q * (math.pi + 1.12) / 10; L0 = 360 + 120 * math.sin(2.2 * q); R0 = 700
+        for i in range(8):
+            b = a + 0.050 * math.sin(1.15 * i + q); R = R0 + 36 * i; top = math.sqrt(max(0, 1080 ** 2 - R * R)); L = L0 * (0.35 + 0.65 * i / 7); n = max(2, round(L / 84)); tn = W.unit(on_(b + math.pi / 2, 0, 1) + on_(b, 0, 1) * -0.55 * math.cos(1.15 * i + q))
+            if R > 985:
+                continue
+            for j in range(n):
+                w.plate(on_(b, top - (j + 0.5) * L / n, R), tn, UP, (37, 9, L / n * 0.95), RUBY if (j + i // 2) % 3 == 0 else (GOLD if (j + i // 2) % 3 == 1 else W.BLUE))
+
+
+def ground(w):
+    r = np.random.default_rng(6)
+    w.part = "red mud"
+    for R in range(560, 960, 78):
+        m = int(math.tau * R / 90)
+        for k in range(m):
+            a = math.tau * (k + 0.5 * ((R // 78) % 2)) / m
+            if math.sin(a) > 0.80 and R > 860:
+                continue
+            y = FL + 0.0009 * (R - 560) ** 2 + 14 * math.sin(5 * a + 0.01 * R); 
+            if math.hypot(R + 40, abs(y) + 20) < 1125:
+                w.plate(on_(a, y - 14, R), W.unit(UP - on_(a, 0, 1) * 0.0018 * (R - 560)), on_(a, 0, 1), (84, 14, 73), W.BLUE)
+    w.part = "stump coming up"
+    for q in range(34):
+        g = 2.39996 * q + 0.6; R = 690 + 220 * ((q * 0.618) % 1); H = 70 + 230 * r.random() ** 1.5; y0 = FL + 0.0009 * (R - 560) ** 2
+        if math.sin(g) > 0.66 or math.hypot(R, y0) > 1080:
+            continue
+        n = max(2, round(H / 42)); 
+        for j in range(n):
+            t = j / n; w.ring(on_(g, y0 + (j + 0.5) * H / n, R), UP, 40 * (1 - 0.62 * t) + 5 * (j % 2), H / n * 0.93, 13, max(6, int(11 * (1 - 0.5 * t))), RUBY if j % 3 == 1 else (GOLD if q % 3 == 0 else W.BLUE))
+        w.plate(on_(g, y0 + H + 6, R), UP, X, (22, 11, 22), JADE)
+    w.part = "wall that has run down"
+    n = 40
+    for k in range(n):
+        a = math.tau * (k + 0.5) / n
+        if math.sin(a) > 0.74:
+            continue
+        for j in range(8):
+            y = -470 + 108 * j; R = min(1050, math.sqrt(1122 ** 2 - (abs(y) + 55) ** 2)) - 26 + 20 * math.sin(7 * a + 0.8 * j); w.plate(on_(a, y, R), W.unit(on_(a, 0, 1) + on_(a + math.pi / 2, 0, 1) * 0.4 * (-1) ** k), UP, (math.tau * R / n * 0.98, 14, 104), W.BLUE)
+    w.part = "still pool"
+    for q in range(60):
+        g = 2.39996 * q; R = 150 * math.sqrt((q + 0.5) / 60); c = np.array([-560.0, FL + 20, 560.0]) + on_(g, 0, R) * np.array([1.2, 1, 1]); w.plate(c, UP, on_(g, 0, 1), (34, 7, 34), JADE if q % 4 else GOLD)
+    w.part = "footprint"
+    for q in range(15):
+        a = 1.12 - 0.115 * q; R = 730 + (22 if q % 2 else -22); y = FL + 0.0009 * (R - 560) ** 2 + 14 * math.sin(5 * a + 0.01 * R); f = on_(a - math.pi / 2, 0, 1); w.plate(on_(a, y + 20, R), UP, f, (24, 7, 52), GOLD)
+    w.part = "student who can stand up"
+    p, f, u, s = man(w, on_(-0.62, FL + 30, 740), W.unit(on_(2.6, 0, 1)), JADE, 0.95, GOLD, ((0.9, 1.2), (0.8, 1.9)), W.BLUE); w.ring(p(0, 366, 0), u, 46, 26, 14, 10, RUBY); w.plate(p(0, 372, 54), f, u, (26, 20, 26), GOLD)
+    for g in range(7):
+        o = s * math.cos(math.tau * g / 7) + u * math.sin(math.tau * g / 7); w.plate(p(0, 372, 0) + f * 190 + o * 34, W.unit(o - f * 0.2), W.unit(f + o * 0.2), (8, 6, 190), GOLD)
+    w.part = "boots coming out of a hole"
+    c = np.array([600.0, FL + 60, 560.0]); f = W.unit(-c * np.array([1, 0, 1])); s = np.cross(UP, f)
+    for g in np.linspace(0.0, math.tau, 13)[:-1]:
+        w.plate(c + s * 120 * math.cos(g) + UP * 58 * math.sin(g) - f * 20, W.unit(f + s * 0.4 * math.cos(g)), W.unit(-s * 120 * math.sin(g) + UP * 58 * math.cos(g)), (30, 46, 52), W.BLUE)
+    for e in (-1, 1):
+        w.rod([c + s * 34 * e - f * 20, c + s * 38 * e + f * 70 - UP * 10], 32, 32, 44, JADE, normal=UP); w.plate(c + s * 40 * e + f * 104 + UP * 6, f, UP, (36, 24, 78), RUBY)
+
+
+def build(w):
+    column(w)
+    roof(w)
+    ground(w)
+    for n, d in enumerate(W.fibonacci(60)):
+        if d @ FACE < 0.4:
+            w.sow(d * (FLOOR + 4), d, (W.BED, W.CLIMB)[n % 2])
+    for k in range(28):
+        d = at((-0.40, 0.42)[k % 2], math.tau * (k + 0.25) / 28)
+        if d @ Z < 0.72:
+            w.sow(d * 960, -d, (W.WATER, W.LEDGE)[k % 2])
+    Q.first(w, "frill", "top of a frill", "roof of the cave", "straw with a drop on the end", "curtain striped like bacon", "red mud", "stump coming up", "wall that has run down", "still pool", "footprint", "student who can stand up", "boots coming out of a hole")
+    room.open_starts(w)
+
+
+
+SHOTS = {
+    "whole": eye(Z * 1060 + UP * 20, UP * 20, UP, 118),
+    "in": eye(X * 560 + Z * 480, X * 700 - Z * 900 + UP * 160, UP, 100),
+    "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
+    "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
+}
+PARTS = {"nucleus": "Cone", "membrane": "Ripples", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+FLORA = [
+    {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
+    {"species": "GreatCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
+    {"species": "ShelfStair", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "DevilsFingers", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 1.1},
+]
+FAUNA = [
+    {"species": "Flittermouse", "element": "Mass", "count": 4},
+    {"species": "Weaver", "element": "Time", "count": 4},
+    {"species": "CaveFish", "element": "Charge", "count": 4},
+    {"species": "Harvestman", "element": "Space", "count": 4},
+]
+HIVES = []

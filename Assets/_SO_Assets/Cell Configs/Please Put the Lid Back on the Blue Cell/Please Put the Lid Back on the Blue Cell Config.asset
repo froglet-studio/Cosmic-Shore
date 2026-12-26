@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Put the Lid Back on the Blue Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Put the Lid Back on the Blue
+  Description: There is a reason that it is by itself. You leave your boots at the door because of the nails in them, and you put on the felt slippers. You do not run. You do not wear wool. You do not say the word. Everybody is very polite in here and moves like people in a church. Red is easy. Gold is only bits of iron, going rusty very fast. Green is not bad at all if you do not breathe it. It is the blue. There has never been a proper blue. It wants copper, and it wants to be hot but not too hot, and just when it is about to be the most beautiful thing that you ever saw, it goes white and sulks. She has been after it for thirty years. She got it once, on a wet Thursday, and nobody was looking. The core is the one who makes them. She has not got any eyebrows. She keeps meaning to grow them again. She has just noticed a piece of string that goes along the shelf, and round the jars, and down the leg of the table and out of the door. She did not put it there. It is getting shorter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 529c1b44ac76fbe939cf8a999715a1b6, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58a746e8dc0e85ddb4c70ac3431af34f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa808783b9226237d01a23ec7d9d6689, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 146102200
+    RestlessExitVolume: 146099000
+    FrenzyEnterVolume: 146161600
+    FrenzyExitVolume: 146152000

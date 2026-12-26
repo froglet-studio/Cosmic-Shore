@@ -12,6 +12,7 @@ KEY = "twentyfour"
 SEED = 2714
 NAME = "Four of Them Have to Agree Before You Know Where You Are"
 DESCRIPTION = "There are about thirty of them up there, going round twice a day, and each of them says the same thing over and over, which is what time it is. That is all they say. You listen to four. One of them sounds a little late, so it is far away, and one is a little less late. Round each of them you can draw a great ball, and you are standing where the balls touch. Their clocks run fast up there, because they are so far from anything heavy, by enough to put you in the next town by Thursday, and somebody has allowed for that."
+SUBJECT = "GPS satellites round the Earth, four signals timed to find one place."
 ORIGIN = {
     "maker": "thirty clocks, thrown very high up",
     "today": "telling everybody the time",

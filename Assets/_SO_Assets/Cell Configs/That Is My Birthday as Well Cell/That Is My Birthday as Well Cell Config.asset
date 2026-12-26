@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is My Birthday as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is My Birthday as Well
+  Description: There are only twenty-three people here. There are three hundred and sixty-five days, so there is plenty of room, and nobody would need to share. So go round and ask. It is as likely as not that two of them have got the same one. It does not seem right. It is because you were thinking about yours. Everybody does. But she has got to be asked about him, and he has got to be asked about the one by the window, and when you have tied a string from everybody to everybody else, there are two hundred and fifty-three strings, and you only need one of them to be tight. There it is. They have both stopped talking, and they are looking at each other. It is the fourth of March. One of them has always had to have it with the sheep, because it was in the lambing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16587289746cf00ab706b98d3a2c072d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7fb7ec04bb5e2f3703e3edae19b82394, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c37d38c4ed4ca9d017d04d76b1ac2a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 18030200
+    RestlessExitVolume: 18027000
+    FrenzyEnterVolume: 18076600
+    FrenzyExitVolume: 18067000

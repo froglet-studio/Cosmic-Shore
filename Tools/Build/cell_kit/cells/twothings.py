@@ -12,6 +12,7 @@ KEY = "twothings"
 SEED = 2709
 NAME = "It Can Only Say Two Things and It Said All of This"
 DESCRIPTION = "There is a road with a gap in it. Right round the gap, not touching, there is a collar. Put a little charge on the collar and the gap closes up and they all run across, and take it off and it opens and nobody can. That is on, and that is off. There are thousands of millions of them on a thing the size of a stamp, and the wall is so thin that now and then one of the runners is simply on the other side without having gone through. It does this thousands of millions of times a second, mostly while it waits for you."
+SUBJECT = "A transistor, a gate that opens and closes a channel between source and drain on a silicon chip."
 ORIGIN = {
     "maker": "light, shone through a stencil",
     "today": "waiting for you",

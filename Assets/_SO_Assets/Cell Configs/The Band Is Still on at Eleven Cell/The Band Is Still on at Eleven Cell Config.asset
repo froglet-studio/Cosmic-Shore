@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Band Is Still on at Eleven Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Band Is Still on at Eleven
+  Description: Everybody got off. It is important to say that first. There were boats enough and it was a flat calm, and the only thing that went down with her was the ballroom. It has been down there for ninety years. It is not in bad order. The chandeliers are all still up, and there is something growing on them that is not glass. The stair goes up round both sides to a door, and out of the door there is only the dark, and sometimes a very long face. An eel has the piano. He is not musical, but he likes to be in it. There are forty tables laid for dinner. The spoons are straight. About once a week a big slow fish comes in at one of the round windows and goes all the way round the floor, in time, or what would be in time, and out at another one. The core is the glass ball that hung in the middle, all little mirrors. There is nothing to light it. But the jellyfish have found out that it goes round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4640115e41a600ed019eef73d937b2db, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f3d0fdf174a44dfc1ccb9539c633c0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9a247ca8d5b0b5b62c91f2bff4f45b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 182905200
+    RestlessExitVolume: 182902000
+    FrenzyEnterVolume: 182964600
+    FrenzyExitVolume: 182955000

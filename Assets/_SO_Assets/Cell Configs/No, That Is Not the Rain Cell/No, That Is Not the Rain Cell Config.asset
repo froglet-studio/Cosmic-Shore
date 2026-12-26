@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: No, That Is Not the Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: No, That Is Not the Rain
+  Description: You think it is raining. Everybody does. They go and look out of the window with a hand out. It is dry. It is them. There are forty thousand of them on the trays, and they are eating mulberry leaves, and each of them is only making a very small noise. They have been eating for twenty-six days and nights. When they came they were as big as a comma. Now they are as long as your finger, and they have grown out of four skins. They do not walk about. They do not look at the view. They will not eat anything else, not even lettuce, and they are upset by loud voices and by onions. So the family goes about in its socks. There is a girl called Mei who runs up with the leaves, and runs down, and runs up. On Thursday it will all go quiet. Everybody will stop and lift up their heads, and look a bit surprised, and begin to spin. The core is one of the trays' best eaters. It has not looked up yet. It has got half a leaf to go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48ac30337b5b4d22ca4ebe105fe6db48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af2ce2b1850cd7e56ccd61c8bd96d876, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 94965200
+    RestlessExitVolume: 94962000
+    FrenzyEnterVolume: 95030600
+    FrenzyExitVolume: 95021000

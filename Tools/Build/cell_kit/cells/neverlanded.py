@@ -12,6 +12,7 @@ KEY = "neverlanded"
 SEED = 2687
 NAME = "It Has Been Flying for Six Years, Lower Than a Hair"
 DESCRIPTION = "Three mirrors are stacked on one post and turning a hundred and twenty times a second, and between them on long thin arms are the heads that read what is written there. They do not touch. They ride on the wind the mirrors make, lower than the thickness of a hair and lower than a fingerprint. Everything somebody has ever saved is down there in rings, holidays and wages and one unfinished novel. There is a speck of dust on the top one, and it is as big as a house, and the arm is on its way round."
+SUBJECT = "The read and write head of a hard disk flying over spinning platters on a cushion of air."
 ORIGIN = {
     "maker": "somebody who did not want to lose anything",
     "today": "a hundred and twenty times round, every second, for six years",

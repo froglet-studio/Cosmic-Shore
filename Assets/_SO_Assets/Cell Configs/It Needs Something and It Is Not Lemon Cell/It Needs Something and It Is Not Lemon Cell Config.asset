@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Needs Something and It Is Not Lemon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Needs Something and It Is Not Lemon
+  Description: He sits in the middle and they go round him in steps, like people at a theatre. There is rose, and there is rose from the other side of the hill, which is a different thing altogether. There is wet dog. There is the inside of a violin. There is one called Tuesday. He dips a strip of paper in and he waves it under his nose with his eyes shut, and he says no. He has been making this one for eleven years. A lady wants it to smell of her grandmother's garden just after somebody has left. He has got the garden. He has got the gate, and the rain that was going to come. It is nearly right. It is so nearly right that he has had to go and sit in the yard. There are sacks and sacks of petals over there, and it takes four tons of them to fill a thing like an egg cup. The copper pot is dripping. It drips all night. A bee has got in and has lost her mind completely. The core is his nose. It is insured for more than the house. He has just thought of it. It is toast. It was toast, all along.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49c5d3b1cf7d906ccee2cee8c40c00ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78d9a52322a97884ee75fe222d2ceca4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 130371200
+    RestlessExitVolume: 130368000
+    FrenzyEnterVolume: 130436600
+    FrenzyExitVolume: 130427000

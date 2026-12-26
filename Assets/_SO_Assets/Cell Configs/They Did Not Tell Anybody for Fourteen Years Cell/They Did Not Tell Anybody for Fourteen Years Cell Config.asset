@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Tell Anybody for Fourteen Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Tell Anybody for Fourteen Years
+  Description: There were two students, and what they liked was holes. They had been all over that hill, and it was dry, and there was nothing there. And one day there was a crack in the bottom of a sink hole, and warm air was coming up out of it, and it smelled of bats. So they went in head first. It took them hours. There was one place ten inches high. And then they could stand up. Nobody had ever been in there, not ever, there was no soot and no footprint. And it was still going. Most caves have stopped. This one was dripping, and growing, all of it. There were straws of stone that hung down twenty feet, and you could have broken one with a sneeze. There were things like fried eggs, and like bacon. And they thought about what people do to a cave when they find one. So they did not tell anybody. They called it something else when they wrote about it. They made their friends sign a piece of paper. They did tell the man who owned the hill, four years later. He had five boys and he did not tell anybody either. It was fourteen years. Then it was made into a park, on a day when nobody was looking, and they built it six doors, to keep the wet in. The core is the biggest one. It has put on about an inch since then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8fac69cafb013558ca8f9766691ecc10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1dc1b9e7514c61c27d86bbaff2397e64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 125566200
+    RestlessExitVolume: 125563000
+    FrenzyEnterVolume: 125642600
+    FrenzyExitVolume: 125633000
