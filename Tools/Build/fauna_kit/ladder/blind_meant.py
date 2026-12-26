@@ -142,6 +142,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "macracantha": ("a long-horned orb weaver", ["orb weaver", "orb-weaver", "macracantha", "horned spider", "spiny spider", "spiny-backed", "spiny backed", "gasteracantha", "spider"], ["crab", "beetle", "arachnid"]),
  "kudu": ("a kudu", ["kudu"], ["antelope", "eland", "nyala", "markhor", "bongo", "addax", "goat", "ibex", "gazelle"]),
  "eunice": ("a bobbit worm", ["bobbit", "eunice", "eunicid"], ["ragworm", "bristle worm", "polychaete", "centipede", "sandworm", "clam worm", "worm"]),
+ "murex": ("a Venus comb murex", ["venus comb", "murex", "sea snail", "spiny shell"], ["shell", "snail", "fish skeleton", "conch", "gastropod"]),
+ "theraphosa": ("a goliath birdeater", ["tarantula", "birdeater", "bird-eater", "bird eater", "theraphosa"], ["spider"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

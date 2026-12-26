@@ -2199,6 +2199,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 390ba27007cb7237bdc0cc869b03aa30, type: 2}
     - {fileID: 11400000, guid: ab001fad35f66fd6c2323e0615b51d2c, type: 2}
     - {fileID: 11400000, guid: aba66ecf80f23b13f5318b9eec913d2e, type: 2}
+  - Name: Murex
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2b3940bbf102ef83f6668eccf5009bf0, type: 2}
+    - {fileID: 11400000, guid: e8d03d209e472f841b9e7aae2058ae2d, type: 2}
+    - {fileID: 11400000, guid: c7c8531f01908f193a103e31460ea854, type: 2}
+    - {fileID: 11400000, guid: dff747617d3c26aab5359c8006773b42, type: 2}
+  - Name: Theraphosa
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0df650c4418a77f21812cb6859d78a89, type: 2}
+    - {fileID: 11400000, guid: 309c63ed33f12d21956651d0011a18de, type: 2}
+    - {fileID: 11400000, guid: 408fb684e9596903bc50c204ed298ee6, type: 2}
+    - {fileID: 11400000, guid: 4f61b743e9bfd96d72c8ea1c1b0e4f5f, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4021,6 +4033,10 @@ MonoBehaviour:
     Description: "A slim striped antelope with two corkscrew horns, wide apart. It stands very still, and then it is gone."
   - Species: Eunice
     Description: "A long ringed worm with two pairs of toothed jaws held open at the front. It waits to be touched."
+  - Species: Murex
+    Description: "The Venus comb: a small round shell with a long tube behind it and a comb of curved spines down each side."
+  - Species: Theraphosa
+    Description: "A spider the size of a dinner plate, all of it hairy. Four feet move while the other four wait."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
