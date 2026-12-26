@@ -128,7 +128,7 @@ SHOTS = {
     "throat": {"pos": (D0 * 660 + G0 * 300).tolist(), "target": (D0 * 730 + G0 * 20).tolist(), "fov": 78},
     "hill": {"pos": (D0 * 560 - S0 * 420).tolist(), "target": (D0 * 780 + S0 * 120).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "membrane": "Fronds", "cytoplasm": ("Pappus", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Foxglove", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "FallFern", "element": "Mass", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

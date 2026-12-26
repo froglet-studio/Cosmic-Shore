@@ -361,7 +361,7 @@ SHOTS = {
     "scarecrow": look(UP * 850 + ax(UP, 1.0)[0] * 400 + ax(UP, 1.0)[1] * 90, UP * 760, 82),
     "rows": look(place(0.35, 0.22) * 760, place(1.05, 0.0) * 480, 88),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Tussock", "cytoplasm": ("Butterfly", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

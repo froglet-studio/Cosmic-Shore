@@ -207,10 +207,108 @@ def spark():
                                    np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
 
 
+def ball(radius, at):
+    v, t = M.icosphere(0)
+    return outward(v[t] * radius + np.asarray(at, float))
+
+
+def bubbles():
+    """Three bubbles going up, the biggest first."""
+    return M.join(ball((2.0, 2.0, 2.0), (0, 0, 3.4)), ball((1.25, 1.25, 1.25), (1.9, 0.6, -1.0)), ball((0.8, 0.8, 0.8), (-1.6, -0.9, -4.6)))
+
+
+def rain():
+    """A handful of rain: five long threads, none level with another."""
+    return M.join(*(M.spike((x, y, z - 4.2), (x, y, z + 4.2), 0.3, 3, shoulder=0.8)
+                    for x, y, z in ((0, 0, 5), (5.5, 2.5, -3), (-4.5, 4.5, -9), (-3, -6, 1), (4, -5, -13))))
+
+
+def jelly():
+    """A jellyfish: the bell leads, four threads follow."""
+    bell = M.skin([M.loop(6, r) + np.array([0, 0, z]) for z, r in ((0.3, 1.7), (0.9, 2.5), (3.0, 2.1), (5.0, 0.5))])
+    return M.join(outward(bell), *(M.spike((1.5 * math.cos(a), 1.5 * math.sin(a), 0.6), (0.9 * math.cos(a + 0.9), 0.9 * math.sin(a + 0.9), -7.5 + k % 2 * 2.2), 0.24, 3)
+                                   for k, a in enumerate(np.arange(4) * math.pi / 2 + 0.4)))
+
+
+def tadpole():
+    """A round head and a tail in mid-stroke."""
+    wave = lambda s, q: [1.5 * math.sin(4.4 * s) * s, q * 1.25 * math.sin(math.pi * (0.2 + 0.75 * s)), 1.6 - 8.6 * s]
+    return M.join(ball((1.75, 1.55, 2.4), (0, 0, 3.6)), outward(M.sheet(wave, (0, 0.33, 0.66, 1), (-1, 1), 0.3)))
+
+
+def rod():
+    """A microbe: a blunt rod, and the whips that drive it."""
+    body = M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-1.4, 0.35), (-0.7, 1.3), (4.6, 1.3), (5.5, 0.4))])
+    whips = []
+    for a in np.arange(2) * math.pi:
+        t = np.linspace(0, 1, 4)
+        whips.append(M.tube(np.column_stack([(0.4 + 1.5 * t) * np.cos(a + 2.2 * t), (0.4 + 1.5 * t) * np.sin(a + 2.2 * t), -0.9 - 5.6 * t]), 0.34, 0.34, up=(0, 0, 1), sides=3,
+                            taper=lambda s: 1.1 - 0.9 * s))
+    return M.join(outward(body), *whips)
+
+
+def gull():
+    """A gull on set wings, the way a child draws one, with a body between."""
+    body = M.spike((0, 0, -3.6), (0, 0, 4.4), 0.75, 4, shoulder=0.6)
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * 6.4 * s, 1.9 * math.sin(2.5 * s) - 0.5 * s, 1.2 + 1.6 * math.sin(math.pi * s) - 3.6 * s * s + q * 1.35 * (1 - 0.8 * s)],
+                                     (0, 0.45, 1), (-1, 1), 0.24))
+    return M.join(body, wing(1), wing(-1))
+
+
+def butterfly():
+    """Two pairs of wings, half shut, on a thread of a body."""
+    def wing(e, z, reach, drop, half, rows):
+        return outward(M.sheet(lambda s, q: [e * (0.15 + reach * s), 2.1 * s, z + drop * s + q * half * math.sin(math.pi * (0.14 + 0.6 * s))], rows, (-1, 1), 0.2))
+    return M.join(M.spike((0, 0, -3.4), (0, 0, 4.0), 0.42, 4), *(wing(e, *w) for e in (1, -1) for w in ((1.4, 4.0, 1.7, 2.3, (0, 0.55, 1)), (-1.4, 2.9, -2.0, 1.8, (0, 1)))))
+
+
+def key():
+    """A door key, going in teeth first."""
+    a = np.arange(7) * 2 * math.pi / 7
+    bow = M.tube(np.column_stack([2.1 * np.cos(a), 0 * a, 2.1 * np.sin(a) - 4.6]), 0.75, 0.75, up=(0, 1, 0), sides=3, closed=True)
+    return M.join(bow, M.strut((0, 0, -2.8), (0, 0, 6.4), 1.05, up=(0, 1, 0), sides=3), M.strut((0, 0, 5.6), (2.5, 0, 5.6), 1.0, 0.6, up=(0, 1, 0), sides=3),
+                  M.strut((0, 0, 3.4), (1.8, 0, 3.4), 1.0, 0.6, up=(0, 1, 0), sides=3))
+
+
+def coin():
+    """A coin in the air, its face proud of its rim."""
+    face = lambda y, r: np.array([[r * math.cos(t), y, 1.35 * r * math.sin(t)] for t in np.arange(8) * math.pi / 4])
+    return outward(M.skin([face(-0.62, 1.6), face(-0.4, 3.1), face(0.4, 3.1), face(0.62, 1.6)]))
+
+
+def spoon():
+    """A spoon, bowl first."""
+    f = lambda s, q: [q * (0.42 + (1.75 * math.sin(math.pi * max(0, (s - 0.5) / 0.52)) if s > 0.5 else 0.25 * (1 - 2 * s))),
+                      0.8 * q * q * (s > 0.5) - 1.0 * math.sin(math.pi * max(0, s - 0.45) / 0.6) + 0.9 * (1 - s) ** 2, -6.8 + 13.6 * s]
+    return outward(M.sheet(f, (0, 0.5, 0.62, 0.78, 0.93, 1.0), (-1, 0, 1), 0.3))
+
+
+def bolt():
+    """A bolt with its nut part way on."""
+    ring = lambda z, r, k: M.loop(k, r) + np.array([0, 0, z])
+    return M.join(outward(M.skin([ring(-5.6, 2.1, 6), ring(-3.7, 2.1, 6)])), M.strut((0, 0, -3.8), (0, 0, 6.6), 1.5, up=(0, 1, 0), sides=4),
+                  outward(M.skin([ring(1.4, 1.9, 6), ring(3.0, 1.9, 6)])))
+
+
+def boat():
+    """A folded paper boat."""
+    keel, bow, stern = np.array([0, -1.3, 0.0]), np.array([0, 1.5, 6.4]), np.array([0, 1.5, -6.4])
+    side = [np.array([e * 1.9, 0.9, 0.0]) for e in (1, -1)]
+    peak = np.array([0, 3.6, 0.0])
+    front, back = np.array([0, 0.4, 2.7]), np.array([0, 0.4, -2.7])
+    hull = np.array([[keel, side[0], bow], [side[1], keel, bow], [side[0], keel, stern], [keel, side[1], stern],
+                     [bow, side[0], side[1]], [stern, side[1], side[0]]])
+    sail = np.array([[peak, side[0] * (0.45, 1, 1), front], [peak, front, side[1] * (0.45, 1, 1)], [peak, back, side[0] * (0.45, 1, 1)], [peak, side[1] * (0.45, 1, 1), back],
+                     [side[0] * (0.45, 1, 1), side[1] * (0.45, 1, 1), front], [side[1] * (0.45, 1, 1), side[0] * (0.45, 1, 1), back]])
+    return M.join(outward(hull), outward(sail))
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
           "Drop": drop, "Ash": ash, "Burr": burr,
-          "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark}
+          "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark,
+          "Bubbles": bubbles, "Rain": rain, "Jelly": jelly, "Tadpole": tadpole, "Rod": rod, "Gull": gull, "Butterfly": butterfly,
+          "Key": key, "Coin": coin, "Spoon": spoon, "Bolt": bolt, "Boat": boat}
 
 
 def mesh(name):

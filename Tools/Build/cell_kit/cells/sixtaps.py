@@ -178,7 +178,7 @@ SHOTS = {
     "rope": eye(ROPE[44], ROPE[52], 100, ROPE[44]),
     "meet": eye((560, -640, 560), (0, 0, 760), 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Webs", "cytoplasm": ("Spore", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.3},
     {"species": "SpiderLily", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},

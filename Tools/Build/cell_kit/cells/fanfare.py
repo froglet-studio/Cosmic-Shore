@@ -165,7 +165,7 @@ SHOTS = {
     "trombone": by(3, -300, 320, 860, 800, 86),
     "score": by(5, 260, 80, 620, 470, 90),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Parasols", "membrane": "Score", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},

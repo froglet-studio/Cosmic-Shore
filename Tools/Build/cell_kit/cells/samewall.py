@@ -201,7 +201,7 @@ SHOTS = {
     "orange2": look(_o[3] * 1.05, _o[3] * 0.8 - W.tangent_pair(W.unit(_o[3]))[1] * 240, 112, W.unit(_o[3])),
     "near": look(X * 900 + Z * 640, X * 300 - Z * 100, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Spore", "clumps"), "sky": "Marbling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

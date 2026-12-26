@@ -130,7 +130,7 @@ SHOTS = {
     "behind": eye(-N * 1120 + X * 200, N * 0, 106),
     "in": eye(at(760, 0.4, 560), at(560, 2.6, -100), 100, N),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Lightning", "cytoplasm": ("Rod", "even"), "sky": "Well"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "LatticeCage", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},

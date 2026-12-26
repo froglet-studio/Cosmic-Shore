@@ -140,7 +140,7 @@ SHOTS = {
     "jaws": eye(at(560, 860, 560), at(0, 560, -80), 104),
     "coil": eye(at(640, -260, 620), at(-60, 60, -60), 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Plumage", "cytoplasm": ("Splinter", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Plumage", "cytoplasm": ("Splinter", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

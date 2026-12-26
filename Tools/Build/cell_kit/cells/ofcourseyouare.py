@@ -194,7 +194,7 @@ SHOTS = {
     "small": eye(at(-0.20, 1.45) * 1040, at(-0.50, 1.18) * 800, UP, 84),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Canopy", "cytoplasm": ("Leaf", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meander", "membrane": "Canopy", "cytoplasm": ("Dart", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Groundsel", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

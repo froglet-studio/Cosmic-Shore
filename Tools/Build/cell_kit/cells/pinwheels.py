@@ -196,7 +196,7 @@ SHOTS = {
     "along": facing(9, 520, 190, -90, 84),
     "sand": facing(5, 360, -130, -40),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Swirl", "cytoplasm": ("Pappus", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.45},
     {"species": "Blowball", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},

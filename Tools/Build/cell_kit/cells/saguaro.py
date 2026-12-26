@@ -141,7 +141,7 @@ SHOTS = {
     "floor": {"pos": (W.unit(C + T.round_about(C, 1) * .55) * 540).tolist(), "target": (W.unit(C - T.round_about(C, 1) * .1) * 560).tolist(), "fov": 88},
     "tips": {"pos": (A * 1130 + VA * 130).tolist(), "target": (A * 940).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Pappus", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Pappus", "even"), "sky": "Elder"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.5},
     {"species": "Rosette", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.5},

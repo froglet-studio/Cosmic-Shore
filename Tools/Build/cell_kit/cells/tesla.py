@@ -257,7 +257,7 @@ SHOTS = {
     "cage": look(CAGE * 760 + W.tangent_pair(CAGE)[0] * 420 + W.tangent_pair(CAGE)[1] * 120, CAGE * 640, 84),
     "inside": look(CAGE * 600 - W.tangent_pair(CAGE)[0] * 60, CAGE * 680 + W.tangent_pair(CAGE)[0] * 200, 100),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Splinter", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Filings", "cytoplasm": ("Splinter", "clumps"), "sky": "Spiral"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

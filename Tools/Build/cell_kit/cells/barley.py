@@ -142,7 +142,7 @@ SHOTS = {
     "ears": {"pos": (D0 * 960 - G0 * 260).tolist(), "target": (D0 * 850 + G0 * 300).tolist(), "fov": 92},
     "among": {"pos": (D0 * 520 + G0 * 220).tolist(), "target": (D0 * 640 + G0 * 700 + S0 * 90).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Nest", "membrane": "Telegraph", "cytoplasm": ("Grain", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Poppy", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
     {"species": "Poppy", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

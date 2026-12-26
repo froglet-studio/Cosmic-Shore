@@ -167,7 +167,7 @@ SHOTS = {
     "fork": eye(-UP * 640 - AHEAD * 860 + SIDE * 330, -UP * 700 - AHEAD * 180, 104),
     "leaf": eye(UP * 640 - AHEAD * 760 + SIDE * 480, -UP * 500, 100),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Spillikins", "cytoplasm": ("Spore", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

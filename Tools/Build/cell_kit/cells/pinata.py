@@ -241,7 +241,7 @@ SHOTS = {
     "stick": look(B(250, 20, 1130), W.unit(B(1, 0, 0)) * 100 + B(520, -60, 560), 92),
     "leg": look(B(740, -640, 640), B(330, -620, 120), 90),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "PaperChains", "cytoplasm": ("Star", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Orchid", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},

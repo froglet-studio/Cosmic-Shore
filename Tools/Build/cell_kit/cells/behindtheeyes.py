@@ -249,7 +249,7 @@ SHOTS = {
     "valve": front(VALVES[1], 3.7, 720, 420, 620, 0),
     "gears": front(TRAINS[0], 1.57, 700, 420, 1000, 0),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Splinter", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Iris", "cytoplasm": ("Splinter", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

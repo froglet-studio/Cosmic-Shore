@@ -155,7 +155,7 @@ SHOTS = {
     "crowd": tower(1, 330, 1.8, 330, 90),
     "top": tower(1, 230, 0.4, 600, 520),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Lampions", "cytoplasm": ("Petal", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},

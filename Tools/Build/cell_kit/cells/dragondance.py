@@ -265,7 +265,7 @@ SHOTS = {
     "inside": along(0.75, 0, 0, 8, 0.785, 0, 96),
     "tail": along(0.03, 290, -190, 90, 0.05, -40),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Parasols", "membrane": "PaperChains", "cytoplasm": ("Note", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Orchid", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.4},

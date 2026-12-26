@@ -239,7 +239,7 @@ SHOTS = {
     "castle": face(4, 620, 340, 330, -110),
     "through": face(2, 270, 255, 250, 240, 96),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Tussock", "cytoplasm": ("Grain", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

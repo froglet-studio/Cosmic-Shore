@@ -200,7 +200,7 @@ SHOTS = {
     "side": look(X * -1120 + Y * 40, Y * 0.0, 92),
     "inside": look(at(math.tau * 2, 500, 0)[0], at(math.tau * 2 + 1.3, 540, 150)[0], 104),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Drizzle", "cytoplasm": ("Dust", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},

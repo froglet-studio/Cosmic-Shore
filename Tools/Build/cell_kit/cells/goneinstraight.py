@@ -171,7 +171,7 @@ SHOTS = {
     "point": eye(at(-0.6, 1040, -480), AX * -480, 104),
     "above": eye(at(0.3, 640, 900), AX * -100, 108),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

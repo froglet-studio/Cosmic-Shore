@@ -274,7 +274,7 @@ SHOTS = {
     "flower": front(3, 260, -60, 20),
     "needle": front(5, 280, 60, -60, 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Stitches", "cytoplasm": ("Dust", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Rose", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},
     {"species": "Foxglove", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},

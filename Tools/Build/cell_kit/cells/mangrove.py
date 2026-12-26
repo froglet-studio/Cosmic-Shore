@@ -147,7 +147,7 @@ SHOTS = {
     "stilts": {"pos": (W.unit(P0 + B0 * .75 - G0 * .3) * 570).tolist(), "target": (W.unit(P0 + B0 * .4 + G0 * .35) * 580).tolist(), "fov": 84},
     "above": {"pos": (W.unit(P0 - G0 * .3) * 1120).tolist(), "target": (P1 * 500).tolist(), "fov": 78},
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Ring", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Ring", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 26, "cap": 40, "sites": W.BED, "scale": 0.45},
     {"species": "Lotus", "element": "Time", "count": 16, "cap": 22, "sites": W.WATER, "scale": 1.0},

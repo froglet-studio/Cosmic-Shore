@@ -241,7 +241,7 @@ SHOTS = {
     "moth": {"pos": P6.at(830, -90, 350).tolist(), "target": P6.at(830, 10, 0).tolist(), "fov": 96},
     "door": {"pos": P2.at(860, -40, 330).tolist(), "target": P2.at(835, 84, 0).tolist(), "fov": 96},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Stitches", "cytoplasm": ("Dust", "clumps"), "sky": "Pencil"}
 FLORA = [
     {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
     {"species": "Saxifrage", "element": "Charge", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.6},

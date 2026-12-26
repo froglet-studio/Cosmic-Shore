@@ -186,7 +186,7 @@ SHOTS = {
     "row": by(6, 3.4, 300, 520, 90, 100),
     "tall": by(2, 0.8, 90, 400, 200, 98),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Lupin", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

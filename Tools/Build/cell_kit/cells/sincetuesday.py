@@ -259,7 +259,7 @@ SHOTS = {
     "sea": look(W.unit(LAND[4] + LAND[6] + LAND[5]) * 960, W.unit(LAND[4] + LAND[6]) * 720, 96, W.unit(LAND[4] + LAND[6] + LAND[5])),
     "up": look(put(6, 0.20, 5.0, 40)[0], put(6, 0.50, 2.4, 330)[0], 96, LAND[6]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Drop", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Coin", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Cattail", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

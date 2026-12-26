@@ -189,7 +189,7 @@ SHOTS = {
     "between": by(4, 210, 60, 250, 330, 100),
     "family": {"pos": (_d * (G0 + 190) + np.cross(_d, W.tangent_pair(_d)[0]) * 330).tolist(), "target": (_d * (G0 + 80)).tolist(), "fov": 80, "up": _d.tolist()},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bud", "membrane": "Lace", "cytoplasm": ("Confetti", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Rose", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

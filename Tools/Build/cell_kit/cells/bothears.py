@@ -116,7 +116,7 @@ SHOTS = {
     "drain": eye(X * 420 - UP * 420 + Z * 930, -UP * 700 - X * 60, 100),
     "back": eye(-Z * 1130 + UP * 200 + X * 200, UP * 60, 106),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Splash", "membrane": "Steam", "cytoplasm": ("Bubbles", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.3},
     {"species": "Blowball", "element": "Space", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.35},

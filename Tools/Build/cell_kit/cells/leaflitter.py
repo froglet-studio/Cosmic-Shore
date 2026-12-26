@@ -193,7 +193,7 @@ SHOTS = {
     "rib": {"pos": (A * 900 + UA * 330).tolist(), "target": (A * 760 - UA * 120).tolist(), "fov": 80},
     "floor": {"pos": (W.unit(PLACE[7] + UA * .3) * 560).tolist(), "target": (W.unit(PLACE[7] + VA * .8) * 560).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Spillikins", "cytoplasm": ("Leaf", "clumps"), "sky": "Well"}
 FLORA = [
     {"species": "Morel", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.8},
     {"species": "LanternCap", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.6},

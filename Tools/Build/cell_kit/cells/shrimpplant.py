@@ -208,7 +208,7 @@ SHOTS = {
     "above": {"pos": P(-480, 830, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-380, -430, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Kelp", "cytoplasm": ("Barb", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Kelp", "cytoplasm": ("Barb", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Time", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.45},

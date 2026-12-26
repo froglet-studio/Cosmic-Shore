@@ -218,7 +218,7 @@ SHOTS = {
     "window": look(frame(1.05)[0] * 1100 + Y * 60, frame(3.6)[0] * 900, 104, Y),
     "kites": look(frame(1.6)[0] * 640 + Y * 160, frame(2.2)[0] * 880 + Y * 40, 100, frame(2.1)[0] * -1),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Pappus", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Lightning", "cytoplasm": ("Pappus", "even"), "sky": "Well"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

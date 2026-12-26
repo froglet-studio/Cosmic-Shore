@@ -190,7 +190,7 @@ SHOTS = {
     "plume": {"pos": P(960, 470, -330).tolist(), "target": P(0, 230, -200).tolist(), "fov": 106},
     "chin": {"pos": P(330, -790, 620).tolist(), "target": P(-60, -200, 0).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Petal", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Petal", "layers"), "sky": "Vigil"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "LanternCap", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
