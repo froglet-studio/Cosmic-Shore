@@ -395,6 +395,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "eretmochelys": ("a hawksbill turtle", ["hawksbill", "sea turtle", "green turtle", "loggerhead", "ridley"], ["turtle", "tortoise", "terrapin"]),
  "portunus": ("a blue swimming crab", ["swimming crab", "blue crab", "portunus", "callinectes", "swimmer crab"], ["crab", "mud crab"]),
  "misumena": ("a crab spider", ["crab spider", "misumena", "goldenrod"], ["spider", "orb weaver"]),
+ "pristiophorus": ("a sawshark", ["sawshark", "saw shark", "pristiophorus"], ["sawfish", "shark"]),
+ "polyphylla": ("a ten-lined June beetle", ["june beetle", "ten-lined", "polyphylla", "june bug", "chafer"], ["beetle", "scarab"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
