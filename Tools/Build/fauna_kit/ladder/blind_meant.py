@@ -460,6 +460,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "pterodaustro": ("a Pterodaustro", ["pterodaustro"], ["flamingo", "pterosaur", "avocet", "ctenochasma"]),
  "lystrosaurus": ("a Lystrosaurus", ["lystrosaurus", "dicynodont"], ["placerias", "hippopotamus", "walrus"]),
  "saddleback": ("a British Saddleback pig", ["saddleback pig", "british saddleback", "saddleback", "hampshire pig", "belted pig", "wessex"], ["pig", "sow", "tapir", "boar"]),
+ "giardia": ("Giardia", ["giardia"], ["trichomonas", "flagellate", "protozoan"]),
+ "stentor": ("a Stentor", ["stentor", "trumpet animalcule"], ["vorticella", "ciliate", "rotifer", "trumpet"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

@@ -2424,6 +2424,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 280. **Kelenken**: ride each in all four elements. Two of two fresh judges named it at the first guess, at the second drawing (terror bird, sure 2 and 2, one of them naming Kelenken). Weak spot: the neck is as thick as the body, so the bird is one even tube.
 281. **Pterodaustro**: ride each in all four elements. Two of two fresh judges named it exactly at the first drawing (sure 2 and 2). Weak spot: the small folded wing could be feathers or skin.
 282. **Saddleback**: ride each in all four elements. Two of two fresh judges named the breed at the first guess, sure 3 and 3 (British Saddleback). Weak spot: the curled tail is an odd loose loop.
+283. **Giardia, Stentor**: ride each in all four elements. Two of two fresh judges named both at the first guess, sure 3 and 3, at the first drawing. One judge said Giardia became clear only after seeing the other picture was a microbe.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
