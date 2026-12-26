@@ -8,7 +8,7 @@ import room
 import world as W
 from things import eye, floor, seen, turned
 
-KEY = "goesround"
+KEY = "turnswhenyoufly"
 SEED = 2393
 NAME = "It Goes Round If You Come In"
 DESCRIPTION = "It is not switched on. There is no switch. It was made by somebody who had some tiles left over, and he put them up in rings, and gave every tile a tilt, one way in this ring and the other way in the next. And he stepped back to see if they were straight. They turned. He stopped, and they stopped. He took a step forwards, and they turned the other way. He went and got his brother, and the brother stood in the door and said that they were not doing anything. He said, come here, then. He said, no, walk. They were in there until it got dark, two grown men, going backwards and forwards, and saying there it goes. Every tile is glued down. You can go in and out as fast as you like and they will all go round for you, and when you have gone they do not. The core goes round as well, but it always did."
