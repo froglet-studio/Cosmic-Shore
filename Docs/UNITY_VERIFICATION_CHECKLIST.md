@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Cannot See What Is Holding It Up**: Fly along the road with the cables closing over you on both sides, or go underneath, between the legs of the masts, where the cloud is.
+2. **Each One Has Its Own Temperature**: Follow the boards round, look for the hat, then go out over the rim and down among the orange fingers.
+3. **Nobody Has Managed It Yet**: Fly the ribbon over all six bridges, then down on to the river and under the seventh.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door". Never run in Unity. Toy Box, Cell Selector.

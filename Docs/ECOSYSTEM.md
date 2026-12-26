@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Cannot See What Is Holding It Up, Each One Has Its Own Temperature, Nobody Has Managed It Yet** (2026-12-25), three cells:
+
+- **You Cannot See What Is Holding It Up**: A road all the way round the world above a sea of cloud, hung from seven tall masts on fans of cable. Both sides of every fan match, because each one has to pull as hard as the other.
+- **Each One Has Its Own Temperature**: A hot spring as wide as a field, in rings of colour, each ring being whatever likes to live in water exactly that hot. The orange runs over the edge in fingers. There is a boardwalk, a herd standing in the warm, and a hat.
+- **Nobody Has Managed It Yet**: A town on a river with two islands and seven bridges. An orange ribbon shows the longest walk that there is over the bridges without using one twice, and it stops with the orange bridge still to go, because every bit of land here has an odd number of bridges.
+
 **There Is Not Much Behind It, It Goes Over Its Own Tail, Do Not Slam the Door** (2026-12-25), three cells:
 
 - **There Is Not Much Behind It**: Five palace fronts, two floors of columns with the roof broken in the middle on purpose, cut into one striped cliff that goes all the way round. Each has a door as high as a cathedral's and one small empty room behind it.
