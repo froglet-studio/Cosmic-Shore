@@ -14186,6 +14186,192 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Only Started on Tuesday, The Trees Were Here First, The Goals Are Three Miles Apart** (2026-12-25), three cells:
+
+- **She Only Started on Tuesday**: A small town with steep roofs and one long line of dancers going right through it, round and round and down to the other end of the world, because nobody is able to stop.
+- **The Trees Were Here First**: A palace of glass and iron with three whole elm trees inside it, two crystal fountains, a great many visitors, and some sparrows.
+- **The Goals Are Three Miles Apart**: A football match with a whole town playing in it, one enormous heap of people in the middle, and a mill stone on a wall for each goal.
+
+**Where Did You Think They Went, The Birds Won, He Asked for One More Row** (2026-12-25), three cells:
+
+- **Where Did You Think They Went**: A very long car factory with a banked race track on its roof, new cars going round it, and a ramp like a snail shell at each end that they came up by.
+- **The Birds Won**: Enormous running birds going in every direction over a wheat field, and three soldiers in a small lorry who were sent to do something about it.
+- **He Asked for One More Row**: A warship covered in carvings on its very first day, leaning right over in the harbour with water coming in at the lowest cannon doors, and the king watching.
+
+**There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down** (2026-12-25), three cells:
+
+- **There Is Still Room on the Top**: A train on a long low viaduct, full inside and full on the roof, going right round the world, with a family running after it carrying a mattress.
+- **Would Somebody Give Me a Hand**: Cable cars on a street as steep as a wall, with tall houses down both sides, and a wooden turntable at the bottom where a car is being pushed round by hand.
+- **He Has Not Taken the Mast Down**: A wooden bridge like a rainbow, made of beams that hold each other up, covered in market stalls, with a boat coming at it that has not taken its mast down.
+
+**If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are** (2026-12-25), three cells:
+
+- **If It Holds Them It Will Hold You**: A road hung on wires between two stone towers, high over a river, with twenty-one elephants walking across it to show everybody that it is safe.
+- **Everybody Is Moving, Including the Church**: A town that has been put on wheels and is going two miles down the road, church first, with the smoke still coming out of the chimneys.
+- **The Horse Knows Where They Are**: Shrimp fishers in yellow coats, each up on a great big horse, walking through the waves with a net behind.
+
+**They Are Waiting for It to Let Go, They Are Being Paid by the Mile, Somebody Has Got Theirs Upside Down** (2026-12-25), three cells:
+
+- **They Are Waiting for It to Let Go**: A ship which was only meant to be there for the summer, held fast by the ice until it feels like letting go. The crew are playing football with goals made out of oars. The penguins have come to see what the noise is, and the dogs have houses made of snow.
+- **They Are Being Paid by the Mile**: Two railways that were being built towards each other from both ends of a country, and have just gone past each other. Nobody had told them where they were meant to meet. They waved, and carried on, because they are paid by the mile.
+- **Somebody Has Got Theirs Upside Down**: A whole crowd in a great big dish, holding up a coloured card each. Together they make one enormous smiling face, and nobody in it can see what it is. One card is wrong, and she has seen it.
+
+**Nobody Was Allowed to Say Anything, You Have to Do That Forty Times, They Have Been Walking Since Breakfast** (2026-12-25), three cells:
+
+- **Nobody Was Allowed to Say Anything**: A stone needle being stood on its end in the middle of Rome in 1586, by nine hundred men and a hundred and forty horses. Anybody who made a noise was going to be in terrible trouble. Then the ropes began to smoke, and one sailor shouted to put water on them, and he was right.
+- **You Have to Do That Forty Times**: A line of people going up a mountain of snow in 1898, one behind another, to look for gold. Nobody was let over the top without a ton of food, so all of them had to carry it up in bits, one sack at a time. The way down for the next sack is by shovel.
+- **They Have Been Walking Since Breakfast**: A cathedral that has not got a top yet, with a crane on it which is worked by two men walking round and round inside a wheel. They have not got anywhere. The stone has, and it does not look happy about it.
+
+**The Elephant Got Off Before the Station, He Is Shouting at a Radio, It Is Quite Big Underneath** (2026-12-25), three cells:
+
+- **The Elephant Got Off Before the Station**: A railway that hangs upside down over a river, because there was nowhere left in the town to put it. In 1950 they gave a young elephant a ride on it to get in the newspapers. It did not like it, so it jumped out, landed in the river, and was quite all right.
+- **He Is Shouting at a Radio**: A camel race across a desert, where the riders are robots the size of a small boy. The owners drive along next to the track, leaning out of the window and shouting into a radio. The camels take no notice of either of them.
+- **It Is Quite Big Underneath**: A very large ship with the sea let out from under it, standing on nothing but wooden blocks, while seven people paint the bottom red. The door at the end has all of the sea on the other side, and it leaks. They have missed a bit, and there is somebody on the steps to tell them.
+
+**They Will Not Let Her on the Bus, He Is Winning, but He Has Not Got Anybody on Him, This One Still Goes** (2026-12-25), three cells:
+
+- **They Will Not Let Her on the Bus**: A carnival going all the way round a town in the middle of the night, with people in the middle of feather costumes as wide as the street. The steel drums are on the back of two lorries. There is a bus at the stop with its door open, and she has asked it twice.
+- **He Is Winning, but He Has Not Got Anybody on Him**: A horse race over nine hedges, with ten of the horses in the air at the same time. Five of the riders are sitting on the grass. The horse in front is a long way ahead, and has nobody on his back at all.
+- **This One Still Goes**: Fourteen things in a muddy ring, all driving into each other until only one of them is left. One is on its roof, some are steaming, and somebody has brought a caravan. The man on top of the pile has a flag and is trying to see who has won.
+
+**And the Wardrobe Is Coming on the Next One, He Has Taken It Up the Wrong Stairs, Which Way Is It Going to Go** (2026-12-25), three cells:
+
+- **And the Wardrobe Is Coming on the Next One**: A street with far too many scooters on it, and something enormous tied on the back of every one. There is a wardrobe, a pig, a bath, a tree in a pot and a family of four. Nobody has ever found out which wire belongs to which house.
+- **He Has Taken It Up the Wrong Stairs**: A hill covered in painted houses, one on top of another, with stairs where the streets ought to be. The postman has gone up four hundred steps with a parcel, and the tall blue house it is for is round the other side.
+- **Which Way Is It Going to Go**: A tree so big that nine people are standing in the bite they have cut out of the front of it. Two more are out on boards at the back, one on each end of a very long saw. Everybody else has pitched their tent where it will not fall, apart from one.
+
+**They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again** (2026-12-25), three cells:
+
+- **They Are Half an Inch Out**: A great steel arch over a harbour, built from both sides at once, on the day the two halves are meant to meet. A man on one half is holding his hand out to a man on the other. All the boats have stopped underneath to see.
+- **Sit Still, William, You Are on the Post Office**: A model village in somebody's garden, with a church and a railway and very small front doors, and people walking down the middle of it with their knees level with the roofs. The gardener is doing a tree with nail scissors. The cat has lain down in the high street.
+- **She Won the Big Hat Again**: Thirty-four cows walking down from the mountain for the winter in one long line, each with a crown of flowers on its head and an enormous bell. The one in front gave the most milk, so hers is twice as big. The whole valley has come out to look, and some of them are on the balconies.
+
+**He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose** (2026-12-25), three cells:
+
+- **He Has Got the Wrong Boots On**: A ski race down the one side of a mountain that is far too steep. There are five of them on the way down, leaning over as far as they can go at every gate. Everybody's grandmother is behind the nets with a bell.
+- **That Is Our Sofa**: A bonfire as tall as a church, made out of doors and chairs and pallets, before anybody has lit it. The whole village is still bringing things, and there are people on the ladders passing them up. Two men are carrying something that looks familiar, and the sofa is already at the top.
+- **That Was My Nose**: A swimming race over a bit of sea that is only four miles across, with no lanes at all. There are canoes down both sides to keep everybody together, and two ferries waiting for them to go past. One of them is going the other way and having a lovely time.
+
+**It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday** (2026-12-25), three cells:
+
+- **It Takes It Eleven Miles to Stop**: A ship as long as a street, with everybody's boxes on it, being turned round in a harbour that was built for fishing boats. Four very small tugs are pulling it with ropes and two are pushing with their noses. The pilot has got as far as the ladder.
+- **You Are Sitting on the Next One**: The tallest chimney in a town that used to have forty, coming down one brick at a time. Two men are sitting on the top of it with a hammer each, and the bricks go down the middle.
+- **There Was Not an Island Here on Monday**: A ship that swallows sand from the bottom of the sea and blows it out in a great arch, and where it lands there is an island in the shape of a tree. They have sold some of it already. Somebody has been there with a deck chair since about ten o'clock.
+
+**It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners** (2026-12-25), three cells:
+
+- **It Is Quicker Than Carrying It**: A wooden trough full of water that starts in the wood at the top of the mountain and comes down to the lake on tall legs, going nearly twice round the world. Whole trees are riding down it. Two of them have somebody on, standing up.
+- **Left a Bit, It Is Your Kitchen**: A neighbour said that he was thinking of moving, so everybody came and picked up his house. There are seventy-two people under the bamboo, and it is going down the road to the four rows of stones where it will live. His granny would not get out.
+- **It Will Not Go Round Corners**: The longest car in the world on the flattest lake in the world, with an engine down each side and a tail so that it stays that way round. It goes in at one gate and out at the other, and somebody at the side has a stopwatch.
+
+**Put the Furniture On, Which One Is Ours, Now We Go Backwards** (2026-12-25), three cells:
+
+- **Put the Furniture On**: Two paddle steamers racing down a wide brown river, one just in front of the other, with sparks coming out of all four chimneys. They have burned the coal and the deck chairs, and that is most of a piano. Everybody in the county has come down to the bank.
+- **Which One Is Ours**: A square where eleven tram lines all go through the middle, in every direction, with the wires over the top. In the only place where nothing goes there is a man on a box with a long iron stick. He has never got one wrong.
+- **Now We Go Backwards**: A mountain that was too steep to go round, so the railway goes up the front of it in zigzags. At each corner the train stops, somebody waves a flag, and it goes up the next bit backwards.
+
+**I Have Changed My Mind, Did Anybody Bring a Towel, He Only Came Out to See What the Noise Was** (2026-12-25), three cells:
+
+- **I Have Changed My Mind**: A gorge that goes all the way round, with one thin bridge over it and somebody on the end of a very long piece of elastic. Six more are waiting on the bridge, and they have gone quiet. There are goats on the ledges and three rafts on the river.
+- **Did Anybody Bring a Towel**: A ship that has just been let go sideways, because the river was not long enough to do it the other way. All the water that was where the ship is now is standing up on the other side, over the people who came to watch.
+- **He Only Came Out to See What the Noise Was**: A lighthouse with a wave behind it that is as high as it is, and it has come round both sides. The door is on the side where the wave is not. It is open, and he is standing there with a cup of tea.
+
+**The Top Does Not Know Yet, It Is Only a Pipe, Gerald, They Do Not Answer Back** (2026-12-25), three cells:
+
+- **The Top Does Not Know Yet**: Three blocks of flats that nobody was fond of, and somebody has just pressed the button. One has only heard about it, one is broken in the middle and leaning on itself, and one is a heap with its top floor lying on it in one piece.
+- **It Is Only a Pipe, Gerald**: A pipe that goes right round the world in zigzags, so that it can stretch, and it stands on legs so that the caribou can walk under it. Nearly all of them have. Gerald has stopped to look at it.
+- **They Do Not Answer Back**: A village in the hills where nearly everybody moved away, and somebody made a doll of each of them and put it where they used to be. There are some at the bus stop, some in the field and two at school. One of the people is real, and she is waving.
+
+**It Is Only Steam, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
+
+- **It Is Only Steam**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.
+- **He Has Gone Back for His Hat**: A wire between two towers, and one person on it with a long bending pole, who was nearly across. Everybody in the square has their face up. The hat is on the other tower.
+- **He Has Run Out of Flat**: A car with a jet engine in it, going for the record on a dried-up salt lake that goes right round the world. The bang is spreading out behind it, and so is a wall of dust that has got all the way round to the front.
+
+**One Breath Each, Every One of Them Has Got a Hat On, Pull** (2026-12-25), three cells:
+
+- **One Breath Each**: The bottom of the sea, with round pieces of the top of it overhead and a boat on each. Twenty women are going up and down between the two with a hook and a net and no air at all. An octopus is watching them do it.
+- **Every One of Them Has Got a Hat On**: A city of towers, and on every roof a wooden water tank on four legs with a pointed hat. There is washing between the roofs that are the same height, and the pigeons are going round once more before they go home.
+- **Pull**: A clay pigeon shoot. Two little houses throw orange plates at one another, and most of them burst in the middle. One has got clean through, and nobody is talking about it. The real pigeon is sitting on the roof.
+
+**Everybody Off the Ice Please, Somebody Let Go, He Has Got Some, Look, No He Has Not** (2026-12-25), three cells:
+
+- **Everybody Off the Ice Please**: A skating rink with a machine going round it in long laps, laying a wet shining stripe over all the scratches. Everybody is leaning on the boards waiting, except one who has not noticed and one who is lying down.
+- **Somebody Let Go**: A hundred people have jumped out of four aeroplanes and are holding hands in the shape of a flower, all falling together. One of them is late. The ones who left early are hanging under their parachutes.
+- **He Has Got Some, Look, No He Has Not**: A river full of people shaking pans, with wooden water channels coming down to it from the hills on legs, and tents all over the banks. One of them has got his arms in the air. The shovel shop is doing very well.
+
+**There Is Another One Round the Outside, It Has Been Low Tide Since Nineteen Seventy, Thirteen Times Round and Then the Ground** (2026-12-25), three cells:
+
+- **There Is Another One Round the Outside**: A fort in the shape of a star, with a moat round it in the shape of a bigger star. It has six points so that every wall has another wall to look along it. Nobody ever attacked it, except the sheep.
+- **It Has Been Low Tide Since Nineteen Seventy**: Nine fishing ships stand on their keels in the sand, a long way from what is left of their sea. The piers go out over nothing, the cranes have their hooks down, and the lines in the sand are the years it left in.
+- **Thirteen Times Round and Then the Ground**: A pole taller than the church, and four people coming down off the top of it by their feet, on ropes that unwind. It takes thirteen turns. The fifth one stays up there and plays the flute.
+
+**It Curls Up and Waits, Point It at the Red Bit, They Grew It to Stop the Salt** (2026-12-25), three cells:
+
+- **It Curls Up and Waits**: A canal goes round a town, and eight footbridges cross it. Each is eight pieces long and rolls itself up when a boat comes, and each has got a little further than the last, from lying flat to a shut wheel holding its own tail.
+- **Point It at the Red Bit**: A new hill is pouring lava down on a harbour town, and it has already had the baker's. Thirteen hoses run up from the sea, and the whole town is out there cooling the front of it down, one bit at a time.
+- **They Grew It to Stop the Salt**: A tax on salt, and a hedge of thorns grown right across a country so that nobody could carry any past it. It winds round every village because every village asked. Six gates have queues, and everywhere else the sacks go over the top.
+
+**It Is Dirty Again at the Top, They Drank the Lake Again, That Is a Long Way to Carry It** (2026-12-25), three cells:
+
+- **It Is Dirty Again at the Top**: A very tall building made entirely of windows, with six people hanging down the outside of it on ropes and cradles. It takes them a year to reach the bottom, and by then the top wants doing.
+- **They Drank the Lake Again**: A hill of forest is burning, and beside it lies a lake. Four aeroplanes come down one after another, skim the water with a hole open in the floor, and go up again to drop the lake on the fire.
+- **That Is a Long Way to Carry It**: A line of camels crosses the desert with slabs of salt tied to both sides, from the pans where people lever it out of the ground to a town that is waiting for it.
+
+**Squares, All the Way to the Sky, Could You Send Back the Dish, It All Goes Back in the River** (2026-12-25), three cells:
+
+- **Squares, All the Way to the Sky**: A desert on its way to a railway line, and thousands of little walls of straw poked into the sand in squares to hold it still. Beyond the last square the dunes are still loose, and forty people are kneeling there with spades.
+- **Could You Send Back the Dish**: A deep canyon that goes right round the core with a village cut into each side of it, purple on one side and orange on the other. There are ledges, doors and ladders, and ropes over the gap with a basket on each.
+- **It All Goes Back in the River**: A city made of blocks of ice for one month, with lights frozen inside them. A tower stands in the middle, a slide winds down from it past the wall and the five gates, and the river it was cut from is at the bottom.
+
+**Please Pass on the Outside, It Has Only Ever Been Shut Once, It Is Mostly Going to Be Bread** (2026-12-25), three cells:
+
+- **Please Pass on the Outside**: One great rock standing on its own, with a path of planks bolted to the outside of it that goes nearly twice round and up to a tea house on the top. There is a chain to hold, and a stretch that nobody finished, with holes for your toes.
+- **It Has Only Ever Been Shut Once**: A river mouth with a high sea on one side and a low town on the other, and two curved gates swinging shut between them. Each hangs on two long arms from an enormous ball on the bank.
+- **It Is Mostly Going to Be Bread**: A conveyor belt sixty miles long that carries a mountain, a bit at a time, over hills, two roads and three gardens to a ship. The wind takes the dust off it in one long white line.
+
+**Do Not Stand Under Dennis, It Throws It Over the Wood, Nobody Has Ever Seen Them Do It** (2026-12-25), three cells:
+
+- **Do Not Stand Under Dennis**: A hay barn with one side open, and a line of eleven people going up a stair of bales from the trailer to the roof, with a bale in the air between each of them and the next. The one in orange has just dropped his.
+- **It Throws It Over the Wood**: A snow plough train with one great wheel of blades on the front, biting into a drift and throwing it in a long arc over a wood. Behind it is a trench with straight walls, exactly as wide as a train.
+- **Nobody Has Ever Seen Them Do It**: A desert of grass with eighty-four bald round patches of red sand in it, all the same distance apart and each with a taller edge. In the largest, nine people are dancing round a fire.
+
+**They Have Each Got Their Own Hole, Somebody Said They Had Measured It, It Is Nine Miles Long and It Must Not Tear** (2026-12-25), three cells:
+
+- **They Have Each Got Their Own Hole**: a black volcano planted with vines, each at the bottom of its own pit behind its own small wall
+- **Somebody Said They Had Measured It**: a windmill blade as long as a street, stuck at a corner in a village
+- **It Is Nine Miles Long and It Must Not Tear**: a paper mill bent into a ring, where one sheet goes over and under every roller
+
+**Nobody Can Get Out, There Is Nothing Holding It Up, It Was Not Us** (2026-12-25), three cells:
+
+- **Nobody Can Get Out**: a market where the shops are boats and so are the customers, jammed in from bank to bank
+- **There Is Nothing Holding It Up**: a dry stone wall that goes round the world three times, up hill and down, with one gap in it
+- **It Was Not Us**: rings and rings of rings flattened into a wheat field, with somebody looking down at it from above
+
+**He Has Never Once Hit the Mat, One, Two, and Up She Goes, They Are All Still in There** (2026-12-25), three cells:
+
+- **He Has Never Once Hit the Mat**: a street that goes all the way round, with one boy on a bicycle, forty papers in the air and a dog at every gate
+- **One, Two, and Up She Goes**: a striped circus tent as big as the world, half way up, with everybody pulling on a rope
+- **They Are All Still in There**: a mountain of white steps, sawn into blocks, which is where the statues come from
+
+**If It Gets Warm We Sink, It Has Been Lit Since Grandfather, He Said It Would Be Fine** (2026-12-25), three cells:
+
+- **If It Gets Warm We Sink**: a town on concrete legs on frozen ground, with its hot water going round the streets in pipes
+- **It Has Been Lit Since Grandfather**: a brick kiln built as one ring round the core, with a fire that walks round it
+- **He Said It Would Be Fine**: a seven tier wedding cake going down a long flight of steps, carried by four people who cannot see their feet
+
+**They Were All Having Their Tea, We Do It Again Every Year, If You Can See It, It Has Broken** (2026-12-25), three cells:
+
+- **They Were All Having Their Tea**: a lifeboat going down its slip, out of a house on tall legs and into a bad sea
+- **We Do It Again Every Year**: a rope bridge being made of grass by two villages, over a deep gap with a river in it
+- **If You Can See It, It Has Broken**: a silk mill, with thousands of bobbins below and a tent of threads above them
+
+**Hit It Until It Stops Leaking, Do Not Lean on That, France Is That One** (2026-12-25), three cells:
+
+- **Hit It Until It Stops Leaking**: one enormous barrel round the core, being pulled into shape with a rope, with the fire lit inside it
+- **Do Not Lean on That**: Ten thousand pots, put out to dry in the sun on every step and every wall and every roof. The whole street is made of pots, all the way round. It has only ever gone wrong twice. Somebody has let the goat out.
+- **France Is That One**: It is thirty-three kilometres, and she has greased herself all over like a cake tin. There is somebody in the boat with some soup on the end of a pole. She will know it by the tower. She cannot see the tower yet.
+
 **You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down** (2026-12-25), three cells:
 
 - **You Would Not Know It Was a Bridge**: There are houses on both sides, all the way along, and shops underneath them with their signs out over the street. It is only when somebody opens a back window to throw something out that you hear the river. That one leans. They have asked it not to.
