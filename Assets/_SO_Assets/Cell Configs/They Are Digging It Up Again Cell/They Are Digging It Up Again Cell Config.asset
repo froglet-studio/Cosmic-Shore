@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Digging It Up Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Digging It Up Again
+  Description: This is what is under the road. The big one is the train, and there is somebody on it reading. The one made of bricks is the drain, and it is older than the town, and it is still the best thing here. That one is water, and that one is gas, and it is best not to mix them up. The flat one is all of the telephones. There were people who knew where each of them was, and they have retired. So when a tap stops working somewhere, three people come and dig a hole, and look in it, and one of them puts a small flag on the wrong pipe. Get into any of them and it will take you right round the core. They cross over and under each other and not one of them ever meets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4532e2d544cb6d6960504d496694a439, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36848a8034a368cd32c7558ab279f510, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 42969200
+    RestlessExitVolume: 42966000
+    FrenzyEnterVolume: 43016600
+    FrenzyExitVolume: 43007000

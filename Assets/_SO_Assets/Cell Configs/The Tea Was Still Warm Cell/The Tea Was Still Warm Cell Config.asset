@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Tea Was Still Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Tea Was Still Warm
+  Description: He was only going to go to Thursday. It was for the racing. He sat down, and he put his tea on the ledge, and he pulled the lever, and there was a noise like a big door. The core is the man with the goggles. He has been to see the pyramids, when they were still damp. He has been to see how it all ends, and it is quite nice, there is a sort of a park. He has had his hat eaten. And he is a careful person, and wherever he goes he does not touch anything, except that once, in the wood, he did move a frog. He has just gone past himself. He does that. That is him, there, with more hair. That is him with a beard. That one waved. That one shook his head very hard, and pointed at something, and it had gone by before he could see what. There are a great many clocks, and they are all of them right. He got home at ten past four. It was ten past four when he left. The tea was still warm. There were two cups.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9efce1dbfd665559aab7daf44f937fa6, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a031ab0156b66779ddd74e733819741b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95adcbd91a2c551d08f300e290979ea6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 32900
+    FrenzyExit: 32300
+    RestlessEnterVolume: 30631200
+    RestlessExitVolume: 30628000
+    FrenzyEnterVolume: 30707600
+    FrenzyExitVolume: 30698000

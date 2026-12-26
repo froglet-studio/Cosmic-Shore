@@ -3708,6 +3708,7 @@ namespace CosmicShore.Gameplay
 
             // sharedMesh on an instance only repoints THIS filter (doesn't mutate the prefab asset).
             mf.sharedMesh = _pendingNucleusMesh;
+            if (nucleus.TryGetComponent(out NucleusMotion motion)) motion.HideParts();
             // The mesh is already world-sized, so render at unit scale - overrides the prefab's base
             // scale and any world-radius request (which targeted the original sphere mesh's bounds).
             nucleus.transform.localScale = Vector3.one;

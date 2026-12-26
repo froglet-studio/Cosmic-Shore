@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming This Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming This Way
+  Description: There is a cactus in Mexico that has given up standing. It lies down. It is as thick as your leg and it is covered in white spikes, and it lies on the sand on its stomach with its head up. And you look at it, and it is a cactus. Fine. And you go back in ten years and it is somewhere else. Because it grows at the front, and it dies at the back, and it puts down roots as it goes, and that is walking. That is all walking is. It does two feet a year. They have got it on a map. And there are seven of them here, and they have all got their heads up, and they were not facing this way when I sat down. I am not worried. I have worked it out, it is quite all right, it will be some time in the spring of 2061. But I do think somebody ought to write it down. Fly in between the heads, round the light, along the back of one, and out over the tail. Do not stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d27353be47177467f57334d05f47ba9d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ce5d3365c444b28954cc7ae18b2822b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 67742200
+    RestlessExitVolume: 67739000
+    FrenzyEnterVolume: 67791600
+    FrenzyExitVolume: 67782000

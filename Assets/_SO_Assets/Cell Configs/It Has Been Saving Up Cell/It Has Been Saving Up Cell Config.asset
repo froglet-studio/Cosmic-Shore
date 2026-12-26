@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Saving Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Saving Up
+  Description: It has been in that pot since before the war. Nobody has ever seen it do anything. It just sits there, with its elbows out, and it is sharp, and you have to go round it with the shopping. Forty years. And then one Tuesday it puts up a pole. And it does not stop. It is doing six inches a day, and you can hear it, and it goes up past the kitchen and past the bathroom and past the roof, and there it opens, right at the top, about ten thousand flowers. On plates, like a tea at a hotel. And every bat for miles comes. And that is that, it has spent the lot. The whole plant goes flat and grey and falls over. And you think, what a shame. And I thought about it, and I do not know that it is. I should quite like to go like that. Fly in between the blades, round the light, up the pole, and stop at every plate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da249ee5213f11d938916e2e02b9aa02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c945eee7f64f4c8c6c3c4f1490209d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 45941200
+    RestlessExitVolume: 45938000
+    FrenzyEnterVolume: 45988600
+    FrenzyExitVolume: 45979000

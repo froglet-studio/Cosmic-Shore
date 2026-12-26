@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Cannot See What Is Holding It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Cannot See What Is Holding It Up
+  Description: You drive up out of the fog with the lights on, and suddenly it is a beautiful day. There is the road, going on ahead, and on both sides of it there is nothing, only cloud, quite flat, like a bed that somebody has made. The masts come up through it. They are taller than anything you have ever seen, and you can only see the top half. The road hangs from them on cables, dozens and dozens of cables, spread out like fans, and every one of them is pulling just as hard as the one on the other side. Somewhere below there is a valley, and a river, and a town where it is raining. They look up sometimes. They cannot see what it is holding up, either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8dec97b72428f6238c3c802919bbde00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da4a58e3a03edbb4920443fcdbfb5363, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 69637200
+    RestlessExitVolume: 69634000
+    FrenzyEnterVolume: 69683600
+    FrenzyExitVolume: 69674000

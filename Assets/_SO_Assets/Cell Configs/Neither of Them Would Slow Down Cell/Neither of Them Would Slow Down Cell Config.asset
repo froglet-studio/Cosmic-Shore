@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Neither of Them Would Slow Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Neither of Them Would Slow Down
+  Description: The warm wind was going one way and the cold wind was going the other, and they met along a perfectly flat line, and neither of them would slow down. So the line got a ripple in it. Each wind pushed at the ripple. Start where it is still nearly flat and follow it round, and it stands up, and leans over, and curls, and then it rolls itself up like a carpet, with a layer of warm and a layer of cold all the way in to the middle. It is the same thing seven times, only later each time. The geese are going with the top one. The balloon is going with the bottom one, and has just noticed the geese. Fly into the end of a roll and round and round until there is nowhere left to go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc1bf983a98675a982689deceb1d49f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9c928e94a7d907c87eedfad7e713cda, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 131845200
+    RestlessExitVolume: 131842000
+    FrenzyEnterVolume: 131892600
+    FrenzyExitVolume: 131883000

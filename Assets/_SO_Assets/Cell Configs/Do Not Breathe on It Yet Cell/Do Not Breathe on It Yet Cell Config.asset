@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Breathe on It Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Breathe on It Yet
+  Description: You put the drops on first. They float, and they push each other out of the way, and you get rings. Anybody can do rings. Then you take a comb, and you draw it through, one way and then the other, and every ring that there was goes into a row of points like the feathers on a hen. You have to do it slowly. You only get the one go. You lay the paper down, and lift it off, and there it is, and the next one will be different, and you could not do the same one twice if somebody was paying you. This one was going to be for the inside cover of a book. The person who did it stood back to have a look, and saw that it was the best that they had ever done, and has not been able to pick up the paper. That was some time ago. The core is a drop that has not landed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 12fb8fcd6add9b88aba7ef3d7fc703f4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d9375cfad37fb92a6aa64410961c1420, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 150052200
+    RestlessExitVolume: 150049000
+    FrenzyEnterVolume: 150124600
+    FrenzyExitVolume: 150115000

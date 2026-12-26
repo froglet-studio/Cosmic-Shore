@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Never Got That Letter Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Never Got That Letter
+  Description: It came on Monday, with a red bit at the top. The core is what it said. There are two rows of round knives, and they turn towards each other, each one in the gap between two of the others, so close that there is only room for the thickness of a page, and the page is going in. It is not cross about it. It goes in as one thing and it comes out as eighteen, and each of them has a bit of the date on it. They are lovely, the strips. They fall in long slow curls, like something at a party. Fly down in between two of them, spinning the way that they spin. Somebody very patient with a great deal of tape could put you back. Shake your head. No. Nothing here. Try the other office. We never got that letter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c20683a412aba36b6dd3a1bfe3c951f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb0e8999ca20691f453a75a49a07940d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 47359200
+    RestlessExitVolume: 47356000
+    FrenzyEnterVolume: 47407600
+    FrenzyExitVolume: 47398000

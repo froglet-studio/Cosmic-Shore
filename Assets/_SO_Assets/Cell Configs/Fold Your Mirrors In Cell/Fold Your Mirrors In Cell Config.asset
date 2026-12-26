@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Fold Your Mirrors In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Fold Your Mirrors In
+  Description: It had been there for two thousand four hundred years, and nobody had thought it wanted a hole in it. And then somebody had a car. And he said, you know what would be good. And they cut it out, all the way through, and they put up a sign, and it was a dollar. And everybody came. You had to queue. And dad wound the window down and folded the mirror in, and mum breathed in, she breathed in the whole way, as if that would help. And it was dark for a moment, and it was cool, and it smelled like the inside of a pencil. And I put my hand out, and I touched it, going by. All of it. It took ages. It was still going past. And then it was sunny, and dad said, well, there you are. And there is a photograph, and it is mostly tree. Fly in over the bonnet, round the light, through the dark, and out the other side. That one came down in a storm. I have still got the sticker.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aacaf0dbaa70ac2cb9291a44968f6e58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9debc489c410ce5bf1fa77deba5fce10, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 20646200
+    RestlessExitVolume: 20643000
+    FrenzyEnterVolume: 20694600
+    FrenzyExitVolume: 20685000

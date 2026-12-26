@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fish Is Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fish Is Off
+  Description: There is a hotel on the seafront, and it is out of season. And in the dining room, in the bay window, on a stand, there is a plant, and it is all over shrimps. They are pink. They are curled up, they have got their plates on, one over the other, right down to the tail, and there is a white thing hanging out at the end like a pair of feelers. There are about sixty of them, and they are very good ones. And there is a card on the table, and it says that the fish is off. It says it every day. It has said it since the summer. And the one old couple sit there by the window with the soup, and they look at the plant, and they look at the card, and then he looks at the waiter, and nobody says a word. Fly in at the tail, along under the plates, round the light in the middle of the curl, and out by the feelers. You could ask for it. They would only say that it was decoration.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 15de92c52d0e388c0d573b1aed3f8475, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3be4f78bd917f1687e772e13a043e728, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 43961200
+    RestlessExitVolume: 43958000
+    FrenzyEnterVolume: 44008600
+    FrenzyExitVolume: 43999000

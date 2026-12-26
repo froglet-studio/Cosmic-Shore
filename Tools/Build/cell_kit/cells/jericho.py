@@ -79,7 +79,7 @@ def build(w):
     w.part = "rain"                                             # the shower itself, a curtain in long strokes
     for j in range(230):
         a = j * W.GOLDEN
-        z = -0.10 + 0.30 * ((j * 0.618) % 1)
+        z = -0.10 + 0.30 * ((j * 0.7549) % 1)
         r = 760 + 360 * ((j * 0.7549) % 1)
         d = W.unit(RAIN * z + (E1 * math.cos(a) + E2 * math.sin(a)) * math.sqrt(1 - z * z))
         g = W.unit(d + RAIN * 0.22)

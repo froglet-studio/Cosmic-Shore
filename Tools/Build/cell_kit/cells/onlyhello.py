@@ -235,12 +235,12 @@ SHOTS = {
     "tea": eye(X * 60 + Z * 970 - UP * 250, -X * 130 + Z * 720 - UP * 510, UP, 88),
     "above": eye(UP * 900 + Z * 260, UP * 0, Z, 104),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Shattered", "membrane": "Mudflat", "cytoplasm": ("Ash", "even"), "sky": "Starfield"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
-    {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
-    {"species": "Earthstar", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "Morel", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
+    {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
+    {"species": "Cholla", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Lithops", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.55},
+    {"species": "AirPlant", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Olm", "Time"), ("Firefly", "Charge"), ("Silkmoth", "Space"), ("Isopod", "Mass"))]

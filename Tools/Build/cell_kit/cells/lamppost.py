@@ -146,7 +146,7 @@ def build(w):
     k = m = 0
     while m < 30 and k < 700:
         a = k * W.GOLDEN
-        r = 850 + 190 * ((k * 0.618) % 1)
+        r = 850 + 190 * ((k * 0.7549) % 1)
         k += 1
         s, g = r * math.cos(a), r * math.sin(a)
         p = P(s, 0, g)
@@ -164,7 +164,7 @@ def build(w):
             w.sow(p * 0.92 + U * lo, U, W.BED)
     w.part = "flake"
     for k, d in enumerate(T.spread(260, 33, jitter=0.6)):
-        p = d * (720 + 110 * ((k * 0.618) % 1))
+        p = d * (720 + 110 * ((k * 0.7549) % 1))
         if not clear(p, 190) or abs(p @ U) > 820 or np.linalg.norm(p - U * (p @ U)) < 690:
             continue
         n = W.unit(d + T.round_about(d, k) * 0.7)

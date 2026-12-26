@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just One More Jump Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just One More Jump
+  Description: This is the bottom. This is as far down as it goes, the core has come out of the sky and the whole of the mat has gone down with it, and all of the springs are pulled out long and thin and pointing at the same place, and for one very small moment nobody weighs anything, they weigh about nine times too much. Fly between the springs, underneath, where the lost things are. There is a ball. There is a shoe from last summer. The net is leaning in to look. Now it is going to give it all back. Up over the fence, up where you can see into next door, they have got a paddling pool. Tea has been on the table for ten minutes. Yes. Yes, coming. Just one more jump. That one did not count.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 723dbfe5e09c631bbe9e1fa067515578, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b15559e3af3b1d6520271af8566f877, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 37341200
+    RestlessExitVolume: 37338000
+    FrenzyEnterVolume: 37389600
+    FrenzyExitVolume: 37380000

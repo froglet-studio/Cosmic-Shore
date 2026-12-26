@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Get Ready, Here It Comes Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Get Ready, Here It Comes Again
+  Description: Nobody has scored for an hour. So somebody stood up and put their arms in the air and sat down again, and the people next to them did it, and the people next to them, and now it is going all the way round. Nobody in it goes anywhere. They only stand up and sit down, and yet something is running round the ground faster than any of the players. There are three of them now, one behind another. Fly along with one at the height of their hands. There is a person with a pie who is not getting up for anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d15dc1365cbfe2199af9aba2d68f6d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 155c3f45a1ac5e99f713d5103453f45a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 63959200
+    RestlessExitVolume: 63956000
+    FrenzyEnterVolume: 64005600
+    FrenzyExitVolume: 63996000

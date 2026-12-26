@@ -158,7 +158,7 @@ def build(w):
     k = m = 0
     while m < 30 and k < 700:
         a = k * W.GOLDEN
-        r = 830 + 210 * ((k * 0.618) % 1)
+        r = 830 + 210 * ((k * 0.7549) % 1)
         k += 1
         p = P(r * math.cos(a), 0, r * math.sin(a))
         if any(np.linalg.norm(p - q) < 165 for q in placed) or any(np.linalg.norm(p - np.array(s["pos"]) + U * (np.array(s["pos"]) @ U)) < 310 for s in SHOTS.values()) or p @ S > 330 and p @ G > 0 or p @ G > 700 or p @ G < -640 and abs(p @ S) < 560:

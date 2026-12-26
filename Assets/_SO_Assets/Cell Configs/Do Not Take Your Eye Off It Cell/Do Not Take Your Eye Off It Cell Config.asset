@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Take Your Eye Off It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Take Your Eye Off It
+  Description: Everybody thinks that you throw it and it comes back. It does not come back, it goes round. The core is only the place that it is going round. It left the hand standing straight up, like a plate on a shelf, and each time that it turns, the arm on top is going faster than the arm underneath, so it leans, and because it is spinning it does not fall over, it turns left. Fly along inside its loop, there it is, there, there, there, nine times. By now it is lying down flat and thinking of landing. It sounds like a big bird that is in no hurry. He has got both his hands out, one on top of the other, like a crocodile. And his cousin has just asked him something. Do not look round. Do not take your eye off it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2079fea50fdddcfcc7f910e3a96f6c6b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dfa63d72983a90ab470bddc5f1f95824, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 8734200
+    RestlessExitVolume: 8731000
+    FrenzyEnterVolume: 8781600
+    FrenzyExitVolume: 8772000

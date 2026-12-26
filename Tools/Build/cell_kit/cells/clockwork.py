@@ -168,7 +168,7 @@ SHOTS = {
     "axle": view((1, 0.42, 0.25), 560, (1, 0, 0), 700, 90),
     "spokes": view((0.25, 0.3, 1), 1040, (0.05, 0.1, 1), 640, 86),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Wicker", "cytoplasm": ("Ring", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Wicker", "cytoplasm": ("Ring", "rings"), "sky": "Starfield"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.9},
     {"species": "StarMoss", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},

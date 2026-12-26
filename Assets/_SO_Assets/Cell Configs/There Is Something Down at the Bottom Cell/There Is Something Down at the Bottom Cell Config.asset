@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Something Down at the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Something Down at the Bottom
+  Description: She put her feet in, and she took them out again. She has got the torch. She has asked who is there. There are two ways to get a thing out of the bottom of a sleeping bag, and one of them is to put your hand in, and nobody has ever done that. The core is a toad. He came in at about six, when they were having sausages, by the zip. He does not know what it is, but he has never been anywhere so nice. It is padded. Somebody has sewn it into little squares, by hand, so that the soft does not all go down to the one end. He has done a circle in it, and sat down. And then there were feet. They were quite small ones, in stripes. One of them touched him, and it was not clear which of the two of them screamed. He has stayed perfectly still. There is a light now, a long way up. He is thinking that it may go away if he shuts one eye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b80efb0064eacc6417f1f743ff515d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b53d3b62f4b2899e1bbb954619bf8e1c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 109212200
+    RestlessExitVolume: 109209000
+    FrenzyEnterVolume: 109262600
+    FrenzyExitVolume: 109253000

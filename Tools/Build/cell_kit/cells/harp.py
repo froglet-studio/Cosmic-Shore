@@ -139,7 +139,7 @@ def build(w):
     w.part = "bell"
     for k in range(46):
         a = k * W.GOLDEN + 0.6
-        r = 280 + 350 * ((k * 0.618) % 1)
+        r = 280 + 350 * ((k * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         if abs(g) < 180:
             continue

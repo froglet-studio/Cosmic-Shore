@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Right Round the Room Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Right Round the Room
+  Description: You take a strip of coloured paper and stick the ends together, and that is one. Then you put the next strip through it and stick that, and that is two. It was only going to go across the window. Now it goes right round the room and back, up to every hook and down again, and there are four of them, and every link is big enough to fly through. They have run out of glue twice. On the table there is still a pile of strips. Somebody small has made the last one round their own arm and is part of the chain until bedtime.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c0d73934406ff818c64f654187477ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47bfe1814c5c0d3e42a9bee366051583, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 32777200
+    RestlessExitVolume: 32774000
+    FrenzyEnterVolume: 32824600
+    FrenzyExitVolume: 32815000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Get You on the Lines Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Get You on the Lines
+  Description: They live in the lines. Everybody under the age of eight knows about it. You may tread on the squares, you may tread on any square you like, but if you put your foot on a line then that is that, they come up, and they get you. The core is a bear. He is the one for this street. He has been down here since the pavement was laid, and he has a napkin on. There are fifty of them, all along, looking up out of the cracks. And nobody has ever once trodden on a line. The big ones do, they do it all the time, but the big ones do not count, they do not taste of anything. Here she comes. You can hear her. One, two, and a jump, and a turn round, and three. She has drawn it out in chalk. She is so careful. He has got quite fond of the way that she does four. If she ever did put her foot on one, he has thought about it a good deal, and he is not sure that he would know what to say. He would probably move over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81e2400645f64e5a035655e73d8548db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8c87910843b3426bc0226e3a1665b18, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 260653200
+    RestlessExitVolume: 260650000
+    FrenzyEnterVolume: 260826600
+    FrenzyExitVolume: 260817000

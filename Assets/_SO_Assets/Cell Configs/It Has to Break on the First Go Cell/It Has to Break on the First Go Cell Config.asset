@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Break on the First Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Break on the First Go
+  Description: If the bottle does not break then it is bad luck for ever, and so they have scratched it a bit beforehand, and nobody is supposed to know. A lady in a hat says the name, and lets go of the string. For a moment nothing happens. That is the worst part. It has taken three years to build, and it weighs as much as a town, and it has never moved in its life. Then somebody at the back says, it is going. And it is. It goes quite slowly, and then it does not. They have put soft soap all the way down. The chains get up off the ground, one heap after another, and there is a great deal of rust. The river is not nearly wide enough. It has been worked out. Everybody has stopped breathing except for the band.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f476742406cf7bf7a8f01a273c4f22d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4aa4f9865c699ef01a91a20ece710e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 41688200
+    RestlessExitVolume: 41685000
+    FrenzyEnterVolume: 41735600
+    FrenzyExitVolume: 41726000

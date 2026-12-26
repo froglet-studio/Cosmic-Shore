@@ -125,7 +125,7 @@ def build(w):
     w.part = "reed"
     for k in range(120):
         a = k * W.GOLDEN
-        r = 640 + 330 * ((k * 0.618) % 1)
+        r = 640 + 330 * ((k * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         if abs(s) < 420:
             continue

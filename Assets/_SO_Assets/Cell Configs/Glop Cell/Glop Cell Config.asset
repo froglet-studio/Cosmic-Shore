@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Glop Cell Config
+  m_EditorClassIdentifier:
+  CellName: Glop
+  Description: Hot steam comes up here through a great deal of mud, and the mud cannot get out of the way fast enough, so it swells up into a dome, and the dome gets bigger and rounder and shinier, and then it goes glop and throws a crown of blobs up in the air. Then it settles, and the rings go out, and it starts again. There are ten pots, and no two of them are at the same moment. There is a wooden path round the middle for visitors, with a rail, and a sign that says to keep to the path. Somebody has left one boot. Fly in over the path and go through a crown while it is still up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 05e407b7a472d2376058aa432814513e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a598d8396d3b0aed8d3bc82f49525e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 27288200
+    RestlessExitVolume: 27285000
+    FrenzyEnterVolume: 27336600
+    FrenzyExitVolume: 27327000

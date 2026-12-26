@@ -416,9 +416,248 @@ def plumage():
     return piece, d * RADIUS, R, size, turn
 
 
+STILL = lambda n: (lambda phase: np.zeros((n, 3)))
+
+
+def girders():
+    """A dome of open girders, three-sided and cross-braced, with bays never closed in."""
+    v, t = M.icosphere(1)
+    e = sorted({(min(a, b), max(a, b)) for tri in t for a, b in zip(tri, np.roll(tri, -1))})
+    rng = np.random.default_rng(2)
+    at, along, size = [], [], []
+    for a, b in e:
+        if thicket(W.unit(v[a] + v[b])[None], 2)[0] + 0.3 * rng.normal() < -0.55:
+            continue
+        n = 7
+        line = W.unit(np.array([v[a] * (1 - s) + v[b] * s for s in np.linspace(0, 1, n + 1)])) * RADIUS
+        for p, q in zip(line, line[1:]):
+            at.append((p + q) / 2)
+            along.append(q - p)
+            size.append([1, np.linalg.norm(q - p) / 100, 1])
+    corner = [np.array([-26, 0, 16]), np.array([26, 0, 16]), np.array([0, 0, -30])]
+    y = np.array([0, 50, 0])
+    out = [M.strut(c - y, c + y, 9, up=(0, 0, 1), sides=4) for c in corner]
+    for i in range(3):
+        a, b = corner[i], corner[(i + 1) % 3]
+        out.append(M.strut(a - y * 0.96, b + y * 0.04, 5, up=(0, 0, 1), sides=3))
+        out.append(M.strut(b + y * 0.04, a + y * 0.96, 5, up=(0, 0, 1), sides=3))
+    at = np.array(at)
+    return M.join(*out), at, seated(at, np.array(along)), np.array(size), STILL(len(at))
+
+
+def constellation():
+    """Bright knots joined by hairlines, a few to a figure, and most of the wall left empty."""
+    p = M.relaxed(250, 71, rounds=4, jitter=1.0)
+    group = (p @ M.relaxed(26, 7, jitter=0.8).T).argmax(1)
+    rng = np.random.default_rng(71)
+    ends = []
+    for g in range(26):
+        i = np.flatnonzero(group == g)[:8]
+        done, left = list(i[:1]), list(i[1:])
+        while left:                                            # each figure is the shortest tree over its knots
+            d = np.linalg.norm(p[done][:, None] - p[left][None], axis=2)
+            a, b = np.unravel_index(d.argmin(), d.shape)
+            if d[a, b] < 0.21:                                 # too far to be one figure
+                ends.append((p[done[a]], p[left[b]]))
+            done.append(left.pop(b))
+    ends = np.array(ends) * RADIUS
+    gap = W.unit(ends[:, 1] - ends[:, 0]) * 24
+    ends[:, 0] += gap
+    ends[:, 1] -= gap
+    c, R, size = bars(ends, np.full(len(ends), 5.0), np.full(len(ends), 5.0))
+    F = spun(seated(p), rng.uniform(0, 6.28, len(p)))          # a knot is three bars crossed, each lying along its own axis
+    arms = np.concatenate([F[:, :, i] for i in ([0, 1, 2], [1, 2, 0], [2, 0, 1])])
+    long_ = np.tile(0.30 + 0.62 * rng.random(len(p)) ** 3, 3)
+    size = np.vstack([size, np.column_stack([11 + 9 * long_, long_, 11 + 9 * long_])])
+    at = np.vstack([c, np.tile(p, (3, 1)) * RADIUS])
+    return GEM, at, np.concatenate([R, arms]), size, STILL(len(at))
+
+
+def bunting():
+    """Strings of pennants from post to post all round, sagging every which way, each flag lifting as the wind goes by."""
+    v, t = M.icosphere(1)
+    e = sorted({(min(a, b), max(a, b)) for tri in t for a, b in zip(tri, np.roll(tri, -1))})
+    rng = np.random.default_rng(5)
+    at, along, size = [], [], []
+    for a, b in e:
+        if rng.random() < 0.34:
+            continue
+        x, y = (v[a], v[b]) if rng.random() < 0.5 else (v[b], v[a])
+        sag = np.cross(W.unit(x + y), y - x)
+        line = np.array([x * (1 - s) + y * s + sag * 0.34 * 4 * s * (1 - s) for s in np.linspace(0, 1, 40)])
+        line = W.resample(W.unit(line) * RADIUS, 58)
+        for p, q in zip(line, line[1:]):
+            at.append((p + q) / 2)
+            along.append(q - p)
+            size.append([1, np.linalg.norm(q - p) / 58, 1])
+    # x points away from the string on the side it sags to: the flag hangs there
+    flag = M.sheet(lambda s, q: [-(3 + 62 * s), q * 23 * (1 - 0.97 * s), 9 * math.sin(math.pi * s) * (1 - 0.3 * q)], (0, 0.5, 1), (-1, 0, 1), 2.4)
+    flag = flag if M.volume(flag) > 0 else flag[:, ::-1]
+    piece = M.join(M.strut((0, -29.5, 0), (0, 29.5, 0), 4.5, sides=3, up=(0, 0, 1)), flag)
+    at = np.array(at)
+    d, wind = W.unit(at), W.unit(np.array([0.55, 0.42, 0.72]))
+    own = rng.uniform(0, 0.9, len(at))
+
+    def turn(phase):
+        a = 2 * math.pi * phase - (d @ wind) * 8 + own
+        return np.column_stack([np.zeros(len(at)), -0.35 + 0.42 * np.sin(a) + 0.14 * np.sin(3 * a), np.zeros(len(at))])
+    return piece, at, seated(at, np.array(along)), np.array(size), turn
+
+
+def beads():
+    """Bead curtains: threads that fall along one current, big beads and small, swinging down their length."""
+    step = 74.0
+    rng = np.random.default_rng(43)
+    at, along, size, lag = [], [], [], []
+    for k, p in enumerate(M.relaxed(190, 43, rounds=8, jitter=0.8)):
+        if thicket(p[None], 43)[0] < -0.45:
+            continue
+        q = p
+        for j in range(int(rng.integers(7, 13))):
+            nxt = W.unit(q + W.unit(current(q[None], 43)[0]) * step / RADIUS)
+            at.append((q + nxt) / 2)
+            along.append(nxt - q)
+            big = (0.7, 1.25, 0.85)[j % 3]
+            size.append([big, 1, big])
+            lag.append(k * 1.3 - j * 0.5)
+            q = nxt
+    ball = M.icosphere(0)[0][M.icosphere(0)[1]]
+    small = M.skin([M.loop(5, r)[:, [0, 2, 1]][::-1] + np.array([0, y, 0]) for y, r in ((-36, 2.5), (-30, 7.5), (-21, 7.5), (-15, 2.5))])
+    piece = M.join(M.strut((0, -37, 0), (0, 37, 0), 3.0, sides=3, up=(0, 0, 1)), ball * np.array([13, 15, 13]) + np.array([0, 9, 0]),
+                   small if M.volume(small) > 0 else small[:, ::-1])
+    at, lag = np.array(at), np.array(lag)
+
+    def turn(phase):
+        a = 2 * math.pi * phase + lag
+        return np.column_stack([0.07 * np.sin(a), np.zeros(len(at)), 0.13 * np.sin(a + 1)])
+    return piece, W.unit(at) * RADIUS, seated(at, np.array(along)), np.array(size), turn
+
+
+FACES = [np.column_stack([np.roll([1, 0, 0], i), np.roll([0, s, 0], i), np.roll([0, 0, s], i)]) * np.array([1, 1, 1]) for i in range(3) for s in (1, -1)]
+
+
+def cube(face, u, v):
+    """A point of the ball by a cube's face and two angles, -1 to 1 each: a square grid that bends but hardly stretches."""
+    F = FACES[face]
+    s = 1 if face % 2 == 0 else -1
+    return W.unit(s * F[:, 0] + np.tan(u * math.pi / 4)[..., None] * F[:, 1] + np.tan(v * math.pi / 4)[..., None] * F[:, 2])
+
+
+def masonry():
+    """Old brickwork, six arches of it: courses in running bond, gone in places and ragged where it went."""
+    rng = np.random.default_rng(29)
+    rows, cols = 30, 13
+    at, along, size = [], [], []
+    for f in range(6):
+        for r in range(rows):
+            u = (np.arange(cols) + 0.5 * (r % 2) + 0.25) / cols * 2 - 1
+            w = np.full(cols, (r + 0.5) / rows * 2 - 1)
+            a, b = cube(f, u - 0.92 / cols, w), cube(f, u + 0.92 / cols, w)
+            up = cube(f, u, w + 0.9 / rows) - cube(f, u, w - 0.9 / rows)
+            for i in range(cols):
+                at.append(W.unit(a[i] + b[i]))
+                along.append(b[i] - a[i])
+                size.append([np.linalg.norm(up[i]) * RADIUS / 100, np.linalg.norm(b[i] - a[i]) * RADIUS / 100, 0.9 + 0.35 * rng.random()])
+    at, along, size = np.array(at), np.array(along), np.array(size)
+    keep = thicket(at, 29) + 0.11 * rng.normal(size=len(at)) > 0.30
+    ring = lambda k, z: np.array([[-50 * k, -50 * (1 - (1 - k) / 2.2), z], [50 * k, -50 * (1 - (1 - k) / 2.2), z],
+                                  [50 * k, 50 * (1 - (1 - k) / 2.2), z], [-50 * k, 50 * (1 - (1 - k) / 2.2), z]])
+    piece = M.skin([ring(0.82, -30), ring(1.0, -20), ring(1.0, 22)])
+    at, along, size = at[keep], along[keep], size[keep]
+    R = seated(at + 0.03 * rng.normal(size=at.shape), along)
+    return piece, at * (RADIUS + rng.uniform(-6, 6, (len(at), 1))), R, size, STILL(len(at))
+
+
+def circuit():
+    """Tracks on a board: they run straight, turn by half a right angle, keep off one another, and end in a pad."""
+    rng = np.random.default_rng(37)
+    n = 26
+    ends, pads = [], []
+    step = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+    for f in range(6):
+        used = np.zeros((n + 1, n + 1), bool)
+        for _ in range(170):
+            x, y = rng.integers(0, n + 1, 2)
+            if used[x, y]:
+                continue
+            way, line = int(rng.integers(0, 4)) * 2, [(x, y)]
+            used[x, y] = True
+            for _s in range(int(rng.integers(5, 20))):
+                if rng.random() < 0.26:
+                    way = (way + int(rng.choice([-1, 1]))) % 8
+                a, b = x + step[way][0], y + step[way][1]
+                if not (0 <= a <= n and 0 <= b <= n) or used[a, b]:
+                    break
+                x, y = a, b
+                used[x, y] = True
+                line.append((x, y))
+            if len(line) < 4:
+                continue
+            g = np.array(line, float) / n * 2 - 1
+            p = cube(f, g[:, 0], g[:, 1]) * RADIUS
+            ends += list(zip(p, p[1:]))
+            pads += [p[0], p[-1]]
+    ends, pads = np.array(ends), np.array(pads)
+    keep = thicket(W.unit(ends.mean(1)), 37) > -0.5
+    ends = ends[keep]
+    pads = pads[thicket(W.unit(pads), 37) > -0.5]
+    c, R, size = bars(ends, np.full(len(ends), 11.0), np.full(len(ends), 8.0))
+    size[:, 1] *= 1.06
+    R2 = seated(pads)
+    size2 = np.tile([26.0, 0.30, 16.0], (len(pads), 1))
+    return GEM, np.vstack([c, pads]), np.concatenate([R, R2]), np.vstack([size, size2]), STILL(len(c) + len(pads))
+
+
+def stitches():
+    """A quilter's running stitch: one thread, in and out, along lines that keep their distance."""
+    v, t, u = M.fingerprint(5, 6.2, 53, steps=460)
+    at, along, size = [], [], []
+    for line in M.contour(v, t, u, 0.0):
+        p = W.resample(line * RADIUS, 33)
+        for a, b in zip(p[::2], p[1::2]):
+            at.append((a + b) / 2)
+            along.append(b - a)
+            size.append([1, np.linalg.norm(b - a) / 33 * 1.25, 1])
+    piece = M.tube([(0, y, -9 * (1 - (y / 17) ** 2) + 3) for y in (-17, -11, 0, 11, 17)], 13, 9, up=(0, 0, 1), sides=5,
+                   taper=lambda s: 0.45 + 0.55 * math.sin(math.pi * s) ** 0.6)
+    at = np.array(at)
+    return piece, W.unit(at) * RADIUS, seated(at, np.array(along)), np.array(size), STILL(len(at))
+
+
+def webs():
+    """Orb webs hung in the gaps, no two the same size, every one trembling when the last is touched."""
+    rng = np.random.default_rng(83)
+    ends, wide, lag = [], [], []
+    for k, d in enumerate(M.relaxed(30, 83, rounds=16, jitter=0.7)):
+        x, y = W.tangent_pair(d)
+        spokes = int(rng.integers(11, 16))
+        a = (np.arange(spokes) + rng.uniform(-0.22, 0.22, spokes)) * 2 * math.pi / spokes
+        reach = rng.uniform(0.21, 0.33) * (1 + 0.16 * np.sin(a + rng.uniform(0, 6)))
+        spot = lambda i, s: W.unit(d + (x * math.cos(a[i % spokes]) + y * math.sin(a[i % spokes])) * math.tan(reach[i % spokes] * s)) * RADIUS
+        for i in range(spokes):
+            ends.append((d * RADIUS, spot(i, 1.18)))
+            wide.append(5.0)
+            lag.append(k)
+            for s in np.linspace(0.2, 1.0, 8):                 # the thread sags in toward the hub between two spokes
+                p, q = spot(i, s), spot(i + 1, s + 0.8 / 8 / spokes)
+                m = W.unit((p + q) / 2 - (p + q - 2 * d * RADIUS) / 2 * 0.06) * RADIUS
+                ends += [(p, m), (m, q)]
+                wide += [3.8, 3.8]
+                lag += [k, k]
+    c, R, size = bars(np.array(ends), np.array(wide), np.array(wide))
+    lag = np.array(lag) * 2.4
+
+    def turn(phase):
+        a = 0.012 * np.sin(2 * math.pi * 3 * phase + lag)
+        return np.column_stack([a, np.zeros(len(a)), np.zeros(len(a))])
+    return GEM, c, R, size, turn
+
+
 MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripples": ripples, "Canopy": canopy, "Fangs": fangs,
              "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots, "Columns": columns, "Strata": strata,
-             "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage}
+             "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage,
+             "Girders": girders, "Constellation": constellation, "Bunting": bunting, "Beads": beads, "Masonry": masonry,
+             "Circuit": circuit, "Stitches": stitches, "Webs": webs}
 
 
 def breath(n, d, phase, amount=0.10):

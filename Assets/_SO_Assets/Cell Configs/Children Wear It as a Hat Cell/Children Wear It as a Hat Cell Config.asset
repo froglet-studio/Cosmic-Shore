@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Children Wear It as a Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Children Wear It as a Hat
+  Description: There is a flower in the West Indies that is so big that children put it on their heads. It is on a vine, up a tree, and before it opens it looks like a pelican asleep, it has a beak and a neck, and everything. And then it opens, and it is about the size of a dustbin lid. It is all over veins, purple, like something in a jar at the medical school. It has got a hole in the middle, and it has a tail a yard long that hangs down for no reason. And it smells. On the first day. My word. And a fly comes along and thinks, that is what I like, and goes in the hole, and it cannot get out. It is dark, it is full of hairs. And it has to stay the night. And in the morning the hairs lie down, and there is a small window, and the fly goes home covered in pollen, and by lunchtime it is in another one. You cannot tell a fly. Fly in at the throat, round the light, down the pipe at the back, and out by the tail.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2399812993798edd6d70c6b42083f8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15ef2a52af1d8bf654ddb0fea7db1075, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 64383200
+    RestlessExitVolume: 64380000
+    FrenzyEnterVolume: 64431600
+    FrenzyExitVolume: 64422000

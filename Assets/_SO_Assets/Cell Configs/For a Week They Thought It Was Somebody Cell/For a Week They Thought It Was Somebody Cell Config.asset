@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: For a Week They Thought It Was Somebody Cell Config
+  m_EditorClassIdentifier:
+  CellName: For a Week They Thought It Was Somebody
+  Description: It went bleep, and one and a third seconds later it went bleep, and it went on doing that all night, and it had been doing it for longer than there have been people. The one who found it had four miles of chart paper to look through, by hand, and saw a bit of scruff that was half an inch wide and should not have been there. They wrote little green men in the margin, in pencil, and only partly for a joke. It is a star that has died and fallen in until it is no bigger than a town, and it is going round, with a light at each side like a lighthouse, and nobody is in. Go out along a beam. Then come back in by the spiral, which is where the beam was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02412d1a5d9be840b8a8b66f86059118, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9a709f3498f39277330e9211084b7a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 38667200
+    RestlessExitVolume: 38664000
+    FrenzyEnterVolume: 38714600
+    FrenzyExitVolume: 38705000

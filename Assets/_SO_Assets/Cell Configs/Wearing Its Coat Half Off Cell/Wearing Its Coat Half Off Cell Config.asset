@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wearing Its Coat Half Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wearing Its Coat Half Off
+  Description: You would not pick it up. It is red, and it is hard, and it is covered in small points, and it looks like the egg of something that would come and find you. And somebody at the table shows you. You put your thumb in, at the top, and you push. And it goes crack, and the coat comes off in one piece, and there is the most beautiful thing you have ever seen in your life, and it is white, and it is wet, and it shines. It was in there all the time with nothing on. It is like finding out that the man who does the bins plays the harp. And you do feel you ought to look away for a moment. The Emperor had them brought six hundred miles, by horse, day and night, for a friend. She laughed when she saw the dust. Fly in where the coat is off, round the light, down inside the shell, and out through the crack. Mind the stone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 731cca228b0053e44f349db0064798ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32bd4499ed0d4932df41dc2434792c7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 110506200
+    RestlessExitVolume: 110503000
+    FrenzyEnterVolume: 110554600
+    FrenzyExitVolume: 110545000

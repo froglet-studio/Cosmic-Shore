@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rest of It Is Grass Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rest of It Is Grass
+  Description: There is nobody here. It is long grass, with the light coming through it in stripes, and it is a nice day, and you could sit down. That is what he would like you to think. The core is his nose. He has been standing perfectly still since breakfast. He has the right sort of stripes for it, and he breathes in when the wind goes one way and he breathes out when it goes the other. He is extremely good. There is only one difficulty, and it is the eyes. He has tried shutting them, but then he does not know what is going on. So there is the grass, and the light, and the stripes, and two green lamps about a yard apart that do not blink. A mouse came by and said good morning to him. He did not answer. He was so pleased with how it was going that he had started, very quietly, to purr.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28e8f88833a1479627e29f6c08212115, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b84381cbd59310e2ea60852edd3a9fb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 108862200
+    RestlessExitVolume: 108859000
+    FrenzyEnterVolume: 108920600
+    FrenzyExitVolume: 108911000

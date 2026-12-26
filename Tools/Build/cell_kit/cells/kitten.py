@@ -16,7 +16,7 @@ KEY = "kitten"
 SEED = 161
 NAME = "Ball of Yarn"
 DESCRIPTION = "A great kitten lies across the core, which is its ball of yarn. Skim the windings, duck between its paws, and follow the loose end as it curls away below."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Stitches", "cytoplasm": ("Button", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a vine that winds itself into a ball to roll to better ground, and a young hunter that has caught it",
     "today": "creatures hunt to eat, and nothing ever plays",

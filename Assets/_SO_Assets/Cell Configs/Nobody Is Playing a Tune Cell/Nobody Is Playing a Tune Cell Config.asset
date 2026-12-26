@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Playing a Tune Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Playing a Tune
+  Description: There are six bells and six people, and each of them can do one thing, which is to pull a rope. You cannot play a tune like that, so they do something else. They ring all six, one after another, and then they ring them again in a different order, and nobody is allowed to move more than one place at a time, and no order may ever come up twice. Each ribbon here is one bell, all the way through, going over some and under others. It takes them about as long as it takes to boil an egg. Nobody has written it down, they simply know it. The village has asked whether they could do it on another day. Fly along one ribbon and see if it brings you back where you started. It will, but not as the same bell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb9469fd3a047c915c62c25e6a068bf2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9e9ea5ffec688eae9951cee6a5281eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ef3bda0a0ace234912154e56dd9775e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 33785200
+    RestlessExitVolume: 33782000
+    FrenzyEnterVolume: 33832600
+    FrenzyExitVolume: 33823000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Celery Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Celery
+  Description: People buy it by accident. They get it home and put it on the table and walk round it. It is white and it is fat and it is folded over itself left and right like somebody holding their coat shut in a wind, and out of the top come five drainpipes, and out of the drainpipes comes a great deal of green hair. Somebody bites a bit. Then there is a silence, and then somebody says, liquorice. It sits in the bottom of the fridge with its coat done up, next to the celery, and it does not say a word to it. Fly in where the coat has come open, round the core, up any one of the drainpipes, and out through the hair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d11492a4f66b569878b2b4ef4db364d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01095062583f892629ef48d0c38c2427, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 14700
+    FrenzyExit: 14100
+    RestlessEnterVolume: 71324200
+    RestlessExitVolume: 71321000
+    FrenzyEnterVolume: 71370600
+    FrenzyExitVolume: 71361000

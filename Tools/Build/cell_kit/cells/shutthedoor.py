@@ -311,11 +311,16 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.0},
-    {"species": "GlowThreads", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.1},
-    {"species": "LanternCap", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.9},
-    {"species": "Morel", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.9},
+    {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
+    {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
+    {"species": "ReindeerLichen", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "Saxifrage", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 1.35},
 ]
-FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Firefly", "Time"), ("Silkmoth", "Space"), ("Isopod", "Mass"), ("Copepod", "Charge"), ("Harvestman", "Mass"))]
+FAUNA = [
+    {"species": "Hare", "element": "Mass", "count": 4},
+    {"species": "Penguin", "element": "Time", "count": 3},
+    {"species": "Jerboa", "element": "Charge", "count": 4},
+    {"species": "Hopper", "element": "Space", "count": 4},
+    {"species": "Fox", "element": "Mass", "count": 3},
+]
 HIVES = []

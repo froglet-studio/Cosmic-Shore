@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Six Sides, and Nobody Drew Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Six Sides, and Nobody Drew Them
+  Description: At the top of Saturn there is a storm with six sides. They are straight, and every one of them is wider than the Earth. When the pictures first came back, people looked at them for quite a long time and did not say anything. It is only a wind, a fast one with a slower one on each side of it, and if you spin a bucket of water in the right way it will do the same thing. Nobody drew it. In the middle there is a round hole with a wall of cloud, and it goes all of the way down. There is an Earth beside it, so that you can see. Go round with the wind and take the corners, and see if you can get it to go round in a circle. It will not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d526e2049b9ff797e8c45e5524473368, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ebe93ff203eb0c8f3675b197db3c16c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 39565200
+    RestlessExitVolume: 39562000
+    FrenzyEnterVolume: 39612600
+    FrenzyExitVolume: 39603000

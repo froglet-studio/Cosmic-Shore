@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Put It Back
+  Description: It was asleep. It was nice and warm, it was the right way up, it had soil up to here. It had been down there for seven years and was thinking about nothing at all, and somebody took hold of it by the hair. Well, you would. It has two arms and two legs and a stomach, and no clothes on, and it is out in the air, in the light, in front of people, and it has opened its mouth. In the old days they used to tie it to a dog, and stand a long way off, and call the dog. It is not that it means you any harm. It is cold, that is all, and it is telling everybody. Fly in at the mouth, round the light, and out under one arm. And then put it back, and pat it down, and say sorry, and it will be asleep again before you have found your gloves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55fe8cd8a370ad0d3fa18a82fce56667, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c12f06c2228b515d50957f745ace1e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 66325200
+    RestlessExitVolume: 66322000
+    FrenzyEnterVolume: 66372600
+    FrenzyExitVolume: 66363000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Family Has Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Family Has Four
+  Description: There is one small warm spring at the top, and it is saltier than the sea, and nobody knows why, since the sea is nowhere near here. They let it run along a ditch, and out of the ditch into a pond about as big as a kitchen, and shut the hole with a stone, and wait. The sun does the rest. There are some hundreds of ponds, all the way round and all the way down, and every one is a colour of its own, because each of them was filled on a different day. Every family has four. Nobody has more than four. When somebody marries they are given one. Go in over the rim, and down the steps, with a pond on your left the whole way, to where the people are raking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01329958ca9aaf132fecb2b715e1cbd8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fa98fb6f97a7be7ffa4ffcd4b738ca4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 34190200
+    RestlessExitVolume: 34187000
+    FrenzyEnterVolume: 34236600
+    FrenzyExitVolume: 34227000

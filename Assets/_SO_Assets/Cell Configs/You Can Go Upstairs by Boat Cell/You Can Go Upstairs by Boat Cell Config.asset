@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Go Upstairs by Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Go Upstairs by Boat
+  Description: Water will not go uphill, but a boat will, if it goes one step at a time. Shut the gate behind you, let the water in from the step above, wait until you have floated up to the next gate, and open that. There are twenty-two steps here in one long staircase twice round the core, with a painted boat in most of them. It takes all day. There is a queue at the bottom, there is a teapot on every roof, and one person has left both gates open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 582c23f8984bb8e45ac6c653afeeb80d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f74728154f120682e57af0147269899, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 35343200
+    RestlessExitVolume: 35340000
+    FrenzyEnterVolume: 35390600
+    FrenzyExitVolume: 35381000

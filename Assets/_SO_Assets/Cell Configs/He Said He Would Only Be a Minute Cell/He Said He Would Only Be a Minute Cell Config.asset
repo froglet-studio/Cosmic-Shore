@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Would Only Be a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Would Only Be a Minute
+  Description: It is in a stony place in Mexico, sitting on the ground, and it looks exactly like a bishop's hat. It has five sides and it comes up to a point, and it is grey, with little white specks on, like old stone in a church. There are no prickles on it. It has no leaves. It does not do anything. And you do begin to think that it is not a hat that somebody has left, it is a hat with somebody in it. He went in to have a think. He said he would only be a minute. And that was some time ago, and there are smaller hats now, all round, in order, waiting for him to come out, and nobody likes to knock. But there is a light on in there, and once a year, at the very top, a flower. Fly in by the open side, round the light, up under the point, and out again between the ribs. You might just ask if he wants anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2cf439f15f3434ded202a9ad9fb0193, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b5147dd0eb47e66c203c0ec3fe647b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 47226200
+    RestlessExitVolume: 47223000
+    FrenzyEnterVolume: 47273600
+    FrenzyExitVolume: 47264000

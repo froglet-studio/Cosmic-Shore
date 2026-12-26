@@ -143,7 +143,7 @@ def build(w):
     for q in range(120):
         a = W.GOLDEN * q
         o = x * math.cos(a) + y * math.sin(a)
-        z = 0.46 * ((q * 0.618) % 1)
+        z = 0.46 * ((q * 0.7549) % 1)
         pts = [o * (455 + 20 * (q % 3)) - AXIS * 150, o * (500 + 14 * (q % 3)) + AXIS * (60 + 200 * z), o * (470 - 60 * z) + AXIS * (190 + 520 * z)]
         w.rod(list(W.resample(pts, 42)), 15, 14, 40, silk)
     w.part = "stalk"

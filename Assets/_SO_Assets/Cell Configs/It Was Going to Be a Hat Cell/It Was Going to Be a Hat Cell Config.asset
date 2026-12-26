@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Going to Be a Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Going to Be a Hat
+  Description: The pattern said to put in one extra stitch in every three, and it did not say when to stop. The first few rounds were a hat. After that there was a little more edge than there was hat to go round, and the edge had to go somewhere, so it went up and down. The next round had half as much again. It has not been flat since Thursday. A professor came and said that it was a perfect model of a kind of space that people had been trying to draw for two hundred years, and could she borrow it. Your grandmother said that she could have it when it was finished. Fly along one of the folds from the edge right in to the middle, and look how quickly it goes from a hem to a hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1eaae6be6dc4b2fd7c338dcfa7264b97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc99d16fdebaf99f659165b48d233cc8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 53027200
+    RestlessExitVolume: 53024000
+    FrenzyEnterVolume: 53073600
+    FrenzyExitVolume: 53064000

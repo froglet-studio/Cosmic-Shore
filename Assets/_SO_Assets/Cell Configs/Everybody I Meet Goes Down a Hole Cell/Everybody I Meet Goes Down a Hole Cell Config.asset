@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody I Meet Goes Down a Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody I Meet Goes Down a Hole
+  Description: There is a great deal of chalk. The core is the white one. It is the only one that ever gets hit with the stick. All of the others get hit by it, and they do seem to hold it against it. It has said sorry to every one of them, by now. It has said sorry to the brown one nine hundred times. It does not choose. It goes where it is sent, and it goes with a click, and then somebody that it knows quite well is gone. And at the end there is only the black, and the black never says a word. It just looks at the pocket. They all come out again in a minute, in a row, as if nothing had happened. That is what makes it so hard. The stick has come down. It is very straight. It has gone back a little, and it has come forward, and it has gone back. It would help if one of them would just say that it is all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3ab9eaca3625b299131de58a9d89408, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc0d90d9ee43d0ba66de3952ded3b3b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 21153e7c63c2586d0e2bd7a386bb77ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 163297200
+    RestlessExitVolume: 163294000
+    FrenzyEnterVolume: 163386600
+    FrenzyExitVolume: 163377000

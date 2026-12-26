@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Not to Look Straight at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Not to Look Straight at It
+  Description: You are not to look straight at it. Everybody has been told. There are glasses, made of card, and there were not enough. It has gone rather cold. The birds have gone to bed, and they are embarrassed about it. The core is a potato. It was in the colander, on the step, because somebody had been going to do the potatoes. Nobody has thought of it since ten o'clock. They are all out on the grass with their backs to it, and their mouths open. And it came in by the holes. There are three hundred holes in a colander, and through each one of them, on to the wall, and the step, and all over the potato, came the sun. It is the whole sun, every time. It is about as big as a button. And somebody has taken a bite out of it. There are three hundred suns in here with a bite out of every one. It is the only potato that has ever seen it. It does not think that they have noticed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b5deb958ef034e5cf5a13748be4c59a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 013c0083af308ab90cc22cff10eae541, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 99542200
+    RestlessExitVolume: 99539000
+    FrenzyEnterVolume: 99600600
+    FrenzyExitVolume: 99591000

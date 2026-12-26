@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Are You Looking At Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Are You Looking At
+  Description: It is a flower. It has got three petals and a stalk and everything. It lives a mile and a half up in a wet wood where there is never anybody about, and it smells of oranges, or mushrooms, depending. And it has got a face. It has got two little eyes set close together and a flat nose and a beard, and it is a monkey, there is no way round it, it is an actual monkey, and it is looking at you as if you have walked in on it. Nobody knows what it is for. There are no monkeys up there. The flies think it is a mushroom. Fly in under the brows, round the nose, and out past the whiskers, and do not stare. It does not like it any more than you do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0625926d0f969c928a7c3b2b14ff64f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07f0d21e61d8348c69a1eee915e5e6ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 65378200
+    RestlessExitVolume: 65375000
+    FrenzyEnterVolume: 65425600
+    FrenzyExitVolume: 65416000

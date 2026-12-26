@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Tie It On and You Go Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Tie It On and You Go Home
+  Description: You tear a bit off something you have had on. It has to be you that wore it. And you wet it in the spring, and you put it where it hurts, and you tie it on the tree, and you go home. And as it goes, it goes. That is all there is to it. It is not a wish. People think it is a wish. It is more like leaving your coat with somebody. And there is a bit of a school tie on there. There is a bit off a wedding. There is a very small sock. And some of them have been there so long that the tree has got them, it has grown over the knot, it has got the whole thing. And I had a look for mine. And I could not find it. And I stood there looking for quite some time before I thought, oh. And there were nine buses parked in the lay-by and nobody was speaking above a whisper. Fly in under the arms, round the light, up through the ribbons, and out over the spring. Do not take one off. It is still somebody's.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8de5d2792980b10d5e29e5cafde0e118, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc2e9a16d19644fbbda322132705a21e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 37984200
+    RestlessExitVolume: 37981000
+    FrenzyEnterVolume: 38030600
+    FrenzyExitVolume: 38021000

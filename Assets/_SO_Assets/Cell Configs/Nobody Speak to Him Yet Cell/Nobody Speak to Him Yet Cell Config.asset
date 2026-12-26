@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Speak to Him Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Speak to Him Yet
+  Description: Listen for it. There is water in the bottom and it has nowhere to go but up. The core is packed in the basket with the black sand all round it, not too tight, and the water is going to come through every bit of that at once, looking for a way out, and what comes out at the top is not water any more. There it goes. It bubbles over the little chimney, slowly, like something waking up in a pond, and then all in a rush, and then it coughs. That is when you take it off. Fly round in the upstairs, it is eight walls and a spout, and hold your breath or do not. He is standing there with one sock on. He has got the cup in his hand. He is not ready to be a person. In a minute. Nobody speak to him yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c6f550935694e269ae9c9c0ef99e90da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 397d33a60da30354c9f5ebb58ba22408, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 50580200
+    RestlessExitVolume: 50577000
+    FrenzyEnterVolume: 50627600
+    FrenzyExitVolume: 50618000

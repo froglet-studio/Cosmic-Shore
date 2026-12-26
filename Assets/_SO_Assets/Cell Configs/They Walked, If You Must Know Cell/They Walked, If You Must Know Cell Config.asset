@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Walked, If You Must Know Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Walked, If You Must Know
+  Description: Everybody wants to know how they moved them. They are as heavy as twenty elephants, and the hill where they were cut is right over there, and there was not a tree, or a wheel, or a cow. Rollers, said one professor. Sledges, said another. Somebody said something about space. So at last they asked, and an old lady on the island said that they had walked. She said it as if it was rather a silly question. And nobody wrote it down for years, until somebody tried it. You tie three ropes round its head. You pull on the left, and it leans, and it takes a step. Then you pull on the right. Along it comes, down the road, rocking a bit, like your uncle. Some of them fell over, and they are still there. They were all looking the wrong way for the sea on purpose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6358c6882f7d7be59027dfd309f22532, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03334b3448b3e6fec1502bbe009de697, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 51326200
+    RestlessExitVolume: 51323000
+    FrenzyEnterVolume: 51373600
+    FrenzyExitVolume: 51364000

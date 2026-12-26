@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not for Eating Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not for Eating
+  Description: That one is a penny bun and you can have that. And those are chanterelles, smell it, it smells of apricots. And that one is all right but it is boring. And that one is all right if you cook it, and that one is all right if you cook it and you have not had a glass of wine, and that one goes blue when you touch it and it is only showing off. And you turn them over. You always turn them over, you look underneath, and you look at the bottom of the leg. And you never, ever, guess. And I had got a lovely one. It was red, and it was all over white spots, it was like out of a book, it looked like somebody lived in it. And I put it right on the top. And he did not shout. He picked it out, and he looked at it with me for a bit, and he said, no, she is not for eating. She is for being looked at. And he put it back where I got it and he patted the moss down. Fly in under the handle, round the light, out through the weave, and round the red one. Then go and wash your hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc914afc40760e8569eeeb2cc04cc22e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ac16259b91f40139af020197ec28a2dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 17291200
+    RestlessExitVolume: 17288000
+    FrenzyEnterVolume: 17340600
+    FrenzyExitVolume: 17331000

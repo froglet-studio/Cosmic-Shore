@@ -142,9 +142,75 @@ def burr():
     return M.join(*out)
 
 
+def confetti():
+    """A pinch of cut paper, every piece curled its own way."""
+    out = []
+    for i, (x, y, z, a) in enumerate(((0, 0, 4.5, 0.3), (6, 3, -6, 1.7), (-5, 5, -1, 2.6), (2, -7, 1, 4.1))):
+        c, s = math.cos(a), math.sin(a)
+        f = lambda u, v: [1.5 * v * c - 0.7 * u * u * s, 1.5 * v * s + 0.7 * u * u * c, 2.6 * u]
+        out.append(M.place(outward(M.sheet(f, (-1, 0, 1), (-1, 1), 0.2)), None, (x, y, z)))
+    return M.join(*out)
+
+
+def dart():
+    """A paper plane."""
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * q * 3.3 * s, 0.75 * q * s, 6.2 - 11 * s], (0.03, 0.55, 1), (0, 1), 0.16))
+    keel = outward(M.sheet(lambda s, q: [0, -1.7 * q * s, 6.0 - 10.5 * s], (0.03, 1), (0, 1), 0.16))
+    return M.join(wing(1), wing(-1), keel)
+
+
+def star():
+    """A five-pointed star, thick in the middle, flying point first."""
+    t = math.pi / 2 + np.arange(10) * math.pi / 5
+    r = np.where(np.arange(10) % 2 == 0, 1.0, 0.42)
+    rim = np.column_stack([3.0 * r * np.cos(t), 0 * t, 5.4 * r * np.sin(t)])
+    out = []
+    for y, flip in ((0.95, True), (-0.95, False)):
+        f = np.stack([rim, np.roll(rim, -1, 0), np.broadcast_to([0, y, 0], rim.shape)], 1)
+        out.append(f[:, ::-1] if flip else f)
+    return outward(np.concatenate(out))
+
+
+def note():
+    """A quaver: the head leads, the stem and flag follow."""
+    head = M.icosphere(0)[0][M.icosphere(0)[1]] * np.array([1.45, 0.75, 1.15]) + np.array([-1.0, 0, 4.2])
+    flag = outward(M.sheet(lambda s, q: [0.3 + 2.7 * math.sin(1.9 * s), 0, -5.6 + 4.6 * s + q * 0.75 * (1 - s) + 0.1 * q], (0, 0.5, 1), (-1, 1), 0.3))
+    return M.join(head, M.strut((0.3, 0, 4.4), (0.3, 0, -6.2), 0.42, up=(0, 1, 0)), flag)
+
+
+def button():
+    """A coat button, rim and cross-thread."""
+    t = np.arange(10) * 2 * math.pi / 10
+    rim = M.tube(np.column_stack([2.5 * np.cos(t), 0 * t, 3.9 * np.sin(t)]), 0.8, 0.8, up=(0, 1, 0), sides=3, closed=True)
+    return M.join(rim, M.strut((-2.4, 0, 0), (2.4, 0, 0), 0.5, up=(0, 1, 0), sides=3), M.strut((0, 0, -3.8), (0, 0, 3.8), 0.4, up=(0, 1, 0), sides=3))
+
+
+def whelk():
+    """A turret shell, tip first: whorl upon whorl, each turned on from the last."""
+    whorl = ((-4.6, 0.5), (-3.4, 2.2), (-1.7, 1.5), (-1.0, 1.95), (0.7, 1.1), (1.3, 1.4), (2.9, 0.65), (6.4, 0.06))
+    return outward(M.skin([M.loop(5, r, r * 0.9, turn=0.42 * i) + np.array([0.12 * (-1) ** i, 0, z]) for i, (z, r) in enumerate(whorl)]))
+
+
+def bee():
+    """A bee, going home."""
+    body = outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-4.2, 0.1), (-2.2, 1.05), (0.4, 1.15), (1.0, 0.6), (2.6, 1.0), (4.2, 0.35))]))
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * (0.5 + 3.4 * s), 0.9 + 0.8 * s, 1.4 - 1.9 * s + q * 0.95 * math.sin(math.pi * (0.15 + 0.7 * s))], (0, 1), (-1, 1), 0.14))
+    return M.join(body, wing(1), wing(-1))
+
+
+def spark():
+    """A four-armed glint, drawn out along its way."""
+    ends = np.array([[2.6, 0, 0], [0, 2.6, 0], [-2.6, 0, 0], [0, -2.6, 0]], float)
+    waist = np.array([[0.42, 0.42, 0], [-0.42, 0.42, 0], [-0.42, -0.42, 0], [0.42, -0.42, 0]], float)
+    ring = np.stack([ends, waist], 1).reshape(-1, 3)
+    return outward(np.concatenate([np.stack([ring, np.roll(ring, -1, 0), np.broadcast_to([0, 0, 7.2], ring.shape)], 1),
+                                   np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
-          "Drop": drop, "Ash": ash, "Burr": burr}
+          "Drop": drop, "Ash": ash, "Burr": burr,
+          "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark}
 
 
 def mesh(name):
@@ -153,9 +219,15 @@ def mesh(name):
 
 # ── how they are strewn: the twin of CytoplasmLayout.Density in the game ──────────────────────
 
-LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3}
+LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
+FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
+KEEP_FIGURE = 0.025
 TRIES = 20
+TRIES_FIGURE = 48
+SIZE_FIGURE = 1.8                                    # and need larger motes, or the figure is lost at a cell's distances
+HOOPS = ((0.4319, 0.8639, 0.2592, 0.56), (-0.8536, 0.2988, 0.4268, 0.72), (0.2261, -0.3618, 0.9044, 0.88))
+AXIS, ACROSS_A, ACROSS_B = (0.379, 0.7581, 0.5307), (0.8945, -0.4472, 0.0), (0.2373, 0.4747, -0.8476)
 
 
 def density(layout, p):
@@ -172,16 +244,36 @@ def density(layout, p):
     elif layout == "clumps":
         c = np.sin(7.1 * x + 1.3 * np.sin(3 * y)) * np.sin(6.3 * y + 1.3 * np.sin(3 * z)) * np.sin(6.9 * z + 1.3 * np.sin(3 * x))
         d = np.clip((c - 0.35) / 0.35, 0, 1) ** 2
+    elif layout == "rings":                          # three great hoops, each leaning its own way
+        d = np.zeros(len(p))
+        for hx, hy, hz, r in HOOPS:
+            h = hx * x + hy * y + hz * z
+            off = np.sqrt(np.maximum((p * p).sum(1) - h * h, 0)) - r
+            d = np.maximum(d, np.exp(-(h * h * 420 + off * off * 260)))
+    elif layout == "rays":                           # beams from the core out to the wall
+        u, v, w = (p / (np.linalg.norm(p, axis=1, keepdims=True) + 1e-6)).T
+        c = np.sin(6.1 * u + 1.1 * np.sin(4 * v)) * np.sin(5.7 * v + 1.3 * np.sin(3.7 * w)) * np.sin(6.5 * w + 1.2 * np.sin(4.3 * u))
+        d = np.clip((np.abs(c) - 0.3) / 0.35, 0, 1) ** 2
+    elif layout in ("braid", "whorl"):
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r = np.hypot(a, b)
+        if layout == "braid":                        # one great ring plaited from three strands
+            tube = np.hypot(r - 0.62, h) - 0.24
+            strand = np.cos(3 * np.arctan2(h, r - 0.62) - 7 * np.arctan2(b, a))
+            d = np.clip((strand - 0.1) / 0.6, 0, 1) * np.exp(-tube ** 2 * 160)
+        else:                                        # two arms winding out, like a galaxy's
+            d = np.clip((np.cos(2 * np.arctan2(b, a) - 10 * r) - 0.2) / 0.6, 0, 1) ** 2 * np.exp(-h * h * 9)
     else:
         return np.ones(len(p))
-    return KEEP + (1 - KEEP) * d
+    keep = KEEP_FIGURE if layout in FIGURES else KEEP
+    return keep + (1 - keep) * d
 
 
 def field(layout, count, seed=1, radius=1200.0):
     rng = np.random.default_rng(seed)
     out = np.zeros((count, 3))
     open_ = np.arange(count)
-    for _ in range(TRIES):
+    for _ in range(TRIES_FIGURE if layout in FIGURES else TRIES):
         v = rng.normal(size=(len(open_), 3))
         q = v / np.linalg.norm(v, axis=1, keepdims=True) * rng.random((len(open_), 1)) ** (1 / 3)
         out[open_] = q
@@ -204,6 +296,6 @@ def laid(name, layout="even", crystal=(0, 0, 0), spacing=120, radius=1200.0):
     x /= np.linalg.norm(x, axis=1, keepdims=True)
     F = np.stack([x, np.cross(z, x), z], 2)
     xy = d * 10 / 3 + 0.25
-    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy - 0.0])
+    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy]) * (SIZE_FIGURE if layout in FIGURES else 1)
     s = mesh(name)
     return (np.einsum("nij,tcj,nj->ntci", F, s, size) + p[:, None, None]).reshape(-1, 3, 3)

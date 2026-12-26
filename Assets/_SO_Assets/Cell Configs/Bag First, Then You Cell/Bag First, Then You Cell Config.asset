@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bag First, Then You Cell Config
+  m_EditorClassIdentifier:
+  CellName: Bag First, Then You
+  Description: It only goes one way. The core is the hub, and it has three arms, and there is always one of them across you, about where you keep your lunch. Push. No, push. It thinks about it, and there is a tooth behind there that climbs up another tooth, slowly, and you can hear it wonder whether you have paid. Clunk. And now you are in, and there is another arm where that one was, and you could not go back if you had left the baby. Fly between the arms the way that they are turning. The wheel with the hooked teeth is behind, and the little catch that rides on it, up, up, and drop. It has counted everybody. It got four million, one hundred and six, and a dog that went underneath. Bag first, then you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44df7bf9e4fa38e063cbee8830be7a9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 887a5cc1bdde4b3dea9edc3ec78e1909, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 47958200
+    RestlessExitVolume: 47955000
+    FrenzyEnterVolume: 48005600
+    FrenzyExitVolume: 47996000

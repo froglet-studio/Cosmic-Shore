@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not Going to Stop Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not Going to Stop Now
+  Description: The record is held by a boy called Malcolm. It was the size of a football and it was in the paper. This one went past that a while ago. It went past a pumpkin, and it went past Malcolm. The core is the bubble. It is very pink and it is very nervous. She has got both eyes on it, which means that they have met in the middle. She started with one piece, and then her sister put another one in, and then everybody in the playground turned out their pockets. It has five flavours. It has gone quiet. A teacher has come out, and has thought better of it, and has gone to stand behind the shed. The bubble can see its own face in her eyes and it can see a bee. It would like somebody to say something to the bee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78ef343a397f96857d19599baea174ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 859cf89c684e441d203211154805e098, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15000
+    RestlessExit: 14800
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 74058200
+    RestlessExitVolume: 74055000
+    FrenzyEnterVolume: 74113600
+    FrenzyExitVolume: 74104000

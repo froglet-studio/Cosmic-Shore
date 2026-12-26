@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Coloured Them In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Coloured Them In
+  Description: It used to be the bottom of a lake, and then a forest, and then a lake again, and then ash, and each of them left a layer, and no two of them left the same colour. Then it was all pushed up and the rain got at it. That is what it says on the board. It does not look like that. It looks as if somebody small was left alone here for an afternoon with a very large box of crayons and has gone round every hill, keeping carefully inside the lines. Fly up a gully and see all the stripes go by. The crayons are still lying about, as a matter of fact, and one of them has had its paper picked off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 108c27ea679a8c6e27f521245ac2d3d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c99c0f151b64b1c92d7e5431557b36e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 50207200
+    RestlessExitVolume: 50204000
+    FrenzyEnterVolume: 50254600
+    FrenzyExitVolume: 50245000

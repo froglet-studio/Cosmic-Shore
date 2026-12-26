@@ -131,7 +131,7 @@ def dove(w, c, k, ax, skin_, white, gold, na=26, nt=30, thick=13, stamens=26):
         for q in range(stamens):
             a = W.GOLDEN * q
             o = x * math.cos(a) + y * math.sin(a)
-            z1 = 300 + 130 * ((q * 0.618) % 1)
+            z1 = 300 + 130 * ((q * 0.7549) % 1)
             pts = [c + (o * r + ax * z) * k for r, z in ((450, -40), (458, 120), (440, z1))]
             w.rod(pts, 15, 14, 36, white)
             w.plate(pts[-1] + ax * 26, o, ax, (30, 26, 44), gold)
@@ -160,7 +160,7 @@ def build(w):
     w.part = "leaves"                                           # in threes, and each of those in three
     for q in range(17):
         a = 2.39996 * q + 0.2
-        r = 380 + 430 * ((q * 0.618) % 1)
+        r = 380 + 430 * ((q * 0.7549) % 1)
         s, g = r * math.cos(a), r * math.sin(a)
         c = P(s, land(s, g) + 64, g)
         if not 660 < np.linalg.norm(c) < 1040 or not clear(c, 290):

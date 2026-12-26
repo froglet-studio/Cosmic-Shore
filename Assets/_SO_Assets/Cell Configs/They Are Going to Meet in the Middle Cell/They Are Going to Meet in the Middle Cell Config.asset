@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Going to Meet in the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Going to Meet in the Middle
+  Description: They began on opposite sides, seven years ago, and each of them has been digging towards where the other one said that they would be. The front of the machine is a wheel as big as a house, with teeth, and it goes round quite slowly and eats the chalk. Behind it they put up the wall in rings, one ring after another, thousands of them, so that when you look back it is like looking down a sleeve. Today there is only a yard left. Everybody has stopped. One of the men has put his ear against the wall, and he has his hand up, because he thinks that he can hear somebody on the other side with his ear against the wall. They were eleven inches out. After seven years. They have brought a flag each and one bottle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31da61c82fdfc9c3655ad642ab636330, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a1794a2c85ef76d7e2db52c13619836, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 78414200
+    RestlessExitVolume: 78411000
+    FrenzyEnterVolume: 78460600
+    FrenzyExitVolume: 78451000

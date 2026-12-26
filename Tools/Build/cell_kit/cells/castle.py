@@ -233,7 +233,7 @@ SHOTS = {
     "bridge": eye(1, 1.60, 1.15, 640, 1.30, 1.57, 560),
     "over": eye(-1, 1.0, 2.0, 1040, 0.25, 2.0, 640, 90),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Ash", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Masonry", "cytoplasm": ("Splinter", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.3},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 0.5},

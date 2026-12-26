@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Does It at Three in the Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Does It at Three in the Morning
+  Description: Chirp. There is no fire. There has never been a fire, there was some toast once, in the spring. It has been up here on the ceiling for nine years with its little red light, awake, so that you did not have to be, and all it wants is a battery. The core is the button in the middle that you are trying to reach with a broom. Fly in through the slots, where the smoke would go. There is a cage inside that smells the air, all day, a mouthful at a time. There is a brass dish that can wake a street. There is a gold box, a big one, with two studs on the top, and it is nearly empty, and it is spending the last of itself on telling you. It waits just long enough for you to get back into bed. Chirp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70baae096da2338f437d7cdf41a8fc50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4730b83d292c8d0e762285a116571bf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 40115200
+    RestlessExitVolume: 40112000
+    FrenzyEnterVolume: 40163600
+    FrenzyExitVolume: 40154000

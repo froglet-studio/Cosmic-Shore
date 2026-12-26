@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Quick, Take the Roof Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Quick, Take the Roof Off
+  Description: There is no cement in any of it. The walls are only stones on stones, and the roofs are only stones on stones as well, in rings, each ring a little smaller, and one round one at the top to finish. If you pull that one out you can have the whole roof off before lunch. That is the point. There is a tax on houses, and a house has a roof, everybody agrees about that. So when they see the man on the horse coming up the hill they all go up their ladders, and by the time that he has got his book out there are no houses here at all, only some walls, and some heaps, and forty people having a picnic. He knows. He always stays for the picnic. By the evening he has gone, and it is a village again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d39e943a570c2bc64f36aef7ec5f87fd, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bb4263fc22b31d36a9b578fd9072316b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3092f035a5a753e88794f31455e852c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 46818200
+    RestlessExitVolume: 46815000
+    FrenzyEnterVolume: 46865600
+    FrenzyExitVolume: 46856000

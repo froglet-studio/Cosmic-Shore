@@ -47,8 +47,8 @@ for k, a in enumerate(K.angles(N)):
     hind = K.pawed(f"Hind{k}", side, (0.62, 0.76), [(14.0, -19.0), (20.0, -27.0), (19.0, -36.0), (24.0, -42.0)], a, widths=(2.6, 1.0, 1.5), claws=4, step=2.6, reach=3.4, sway=HIND)
     limbs += fore + hind
     for j in range(7):          # the rings, every other one filled
-        z0, w0, w1 = 8.0 * j, (1.2, 2.4, 3.0, 3.4, 3.6, 3.4, 2.8)[j], (2.4, 3.0, 3.4, 3.6, 3.4, 2.8, 0.8)[j]
-        limbs.append(rib(f"Ring{k}_{j}", "Tail" if j else "Core", [[0, 0, -LONG - z0], P(w0, -LONG - z0 - 0.3), P(0.5 * (w0 + w1) + 0.5, -LONG - z0 - 4.0), P(w1, -LONG - z0 - 7.7), [0, 0, -LONG - z0 - 8.0]], (0.8, 0.8), 1.8, sway=SWING))
+        z0, w0, w1 = 8.0 * j, (1.0, 1.6, 2.0, 2.2, 2.3, 2.3, 2.1)[j], (1.6, 2.0, 2.2, 2.3, 2.3, 2.1, 0.7)[j]
+        limbs.append(rib(f"Ring{k}_{j}", "Tail" if j else "Core", [[0, 0, -LONG - z0], P(w0, -LONG - z0 - 0.1), P(0.5 * (w0 + w1) + 0.1, -LONG - z0 - 4.0), P(w1, -LONG - z0 - 7.9), [0, 0, -LONG - z0 - 8.0]], (0.8, 0.8), 1.8, sway=SWING))
     prisms += K.plates(side, (0.34, 0.54), (0.5, 1.5, 3.2)) + K.plates(fore[0], (0.22,), (0.5, 1.3, 2.8)) + K.plates(hind[0], (0.20,), (0.5, 1.5, 3.2)) + K.plates(K.find(limbs, f"Ring{k}_2"), (0.50,), (0.5, 1.4, 3.0)) + K.plates(K.find(limbs, f"Ring{k}_4"), (0.50,), (0.5, 1.4, 3.0))
 limbs.append(tip)
 membranes += [K.web(f"Ring0_{j}", f"Ring1_{j}", 5) for j in (0, 2, 4, 6)] + [K.web("Side0", "Side1", 4)]

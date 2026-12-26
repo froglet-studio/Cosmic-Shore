@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now Run Underneath It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now Run Underneath It
+  Description: Up. All the way up, over the roof of the bandstand, and everybody's chin goes with it. The core is in the narrow part, where the string was. It is two cups stuck together by the bottoms, and it can only stay up if it is going round, and the noise that it makes is like a wasp in a jam jar. He has got about two seconds. He could turn right round, or he could skip, or he could take his hat off to that lady, and he is going to try to do all three. The string is just hanging there, look, all loose. Fly round in the cup with the stripes. Out over the edge, and down, and in at the other. It has started to come back. It is not coming back where he is. Well then, do not stand there. Now run underneath it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc813d1a36590cbc24845b5899910eb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df0f0afd5ce386a19326c71a93b4cc3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 32673200
+    RestlessExitVolume: 32670000
+    FrenzyEnterVolume: 32720600
+    FrenzyExitVolume: 32711000

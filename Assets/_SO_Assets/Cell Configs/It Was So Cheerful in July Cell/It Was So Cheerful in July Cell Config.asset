@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was So Cheerful in July Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was So Cheerful in July
+  Description: It was a snapdragon. It was pink. Children came and squeezed its cheeks and it went ah and everybody laughed. And then the summer went off somewhere, and the petals dropped, and the pod dried out, and it got three holes in it for the seeds to come out of, and nobody had thought about where to put the holes. Two at the top and a big one underneath. There is a whole stalk of them by the back door now, little brown skulls, screaming, a dozen on a stem, and the milkman will not come up the path. It does not feel any different. It is only trying to tell you that there will be more next year. Fly in at the mouth, round the core, and look out of the eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8e9c5d15220c5482e07d8d3944852bf5, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fde7d7675431e0a3a708902eb140d99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ebb4a8b53602a404b29d279e4673c33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 51437200
+    RestlessExitVolume: 51434000
+    FrenzyEnterVolume: 51484600
+    FrenzyExitVolume: 51475000

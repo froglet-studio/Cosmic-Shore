@@ -125,7 +125,7 @@ def poppy(w, c, k, ax, silk, dark, leaf_, nu=25, nt=17, thick=9, stamens=60, see
         for q in range(stamens):
             a = W.GOLDEN * q
             o = x * math.cos(a) + y * math.sin(a)
-            r1 = 520 + 120 * ((q * 0.618) % 1)
+            r1 = 520 + 120 * ((q * 0.7549) % 1)
             z1 = 60 + 190 * ((q * 0.37) % 1)
             pts = [c + (o * r + ax * z) * k for r, z in ((330, -350), (460, -190), (r1, z1))]
             pts = [p for p in W.resample(pts, 38) if np.linalg.norm(p) > 440]

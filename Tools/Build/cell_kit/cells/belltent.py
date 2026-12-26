@@ -126,7 +126,7 @@ def build(w):
     placed = []
     while m < 44 and k < 900:
         a = k * W.GOLDEN
-        r = 930 + 130 * ((k * 0.618) % 1)
+        r = 930 + 130 * ((k * 0.7549) % 1)
         k += 1
         p = P(r * math.sin(a), 0, r * math.cos(a))
         if any(np.linalg.norm(p - q) < 138 for q in placed) or any(np.linalg.norm(p + U * 60 - np.array(s["pos"])) < 330 for s in SHOTS.values()) or p @ G > 650 and p @ S > -120 or p @ S > 500 and abs(p @ G) < 300:

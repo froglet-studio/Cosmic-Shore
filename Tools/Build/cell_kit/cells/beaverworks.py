@@ -116,7 +116,7 @@ def build(w):
     T.turned(w, c, d, lambda v: (R * math.cos(v * 1.30) ** 0.8, 8 + R * 0.86 * math.sin(v * 1.45)), 26, 9, mud, skip=skip, thick=12)
     for i in range(84):                                         # sticks thrown over it every way
         a = i * W.GOLDEN
-        v = 0.08 + 0.78 * ((i * 0.618) % 1)
+        v = 0.08 + 0.78 * ((i * 0.7549) % 1)
         o = x * math.cos(a) + y * math.sin(a)
         if v < 0.32 and (abs((a % math.tau) - 0.24) < 0.35 or abs((a % math.tau) - 3.35) < 0.35):
             continue

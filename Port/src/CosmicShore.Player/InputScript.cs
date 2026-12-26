@@ -208,6 +208,9 @@ namespace CosmicShore.Player
                         break;
                     }
                     case "timescale": Time.timeScale = float.Parse(arg.Trim(), CultureInfo.InvariantCulture); Console.WriteLine($"[input] timeScale {Time.timeScale}"); break;
+                    // sky _Name=1.5 _Direction=0.1,1,0 ...: other numbers in a copy of the sky now drawn, to judge a new one
+                    // without a rebuild (Tools/Build/cell_kit/sky.py). Alone: the game's own back.
+                    case "sky": SkyTrial.Apply(arg); break;
                     case "lookat": Inspector.LookAt(float.Parse(arg.Trim(), CultureInfo.InvariantCulture)); break;
                     case "vessels": Inspector.Vessels(); break;
                     case "autopilot": Inspector.Autopilot(arg.Trim()); break;

@@ -148,7 +148,7 @@ def build(w):
     bare = lambda i, j: math.sin(ma[i] * 5 + mg[j] / 95) + math.sin(mg[j] / 60 - ma[i] * 7) + 0.5 * math.sin(i * 2.3 + j * 1.7) < 0.55 or shell(ma[i], mg[j]) @ U < 60 or part_of(min(31, int((ma[i] + 0.25) / (math.pi + 0.5) * 32)), int(np.searchsorted(gs, mg[j])) - 1) != ""
     T.sheet(w, lambda a, g: shell(a, g, 30 + 7 * math.sin(9 * a + g / 40)), ma, mg, leafy, thick=17, skip=bare)
     for k in range(14):
-        a, g = 1.1 + 0.9 * ((k * 0.618) % 1), -480 + 55 * k
+        a, g = 1.1 + 0.9 * ((k * 0.7549) % 1), -480 + 55 * k
         w.sow(shell(a, g, 44), U, W.LEDGE)
     # the floor of the wood, trunks behind, and shoots
     w.part = "litter"
@@ -169,7 +169,7 @@ def build(w):
     w.part = "shoot"
     for k in range(46):
         a = k * W.GOLDEN + 0.4
-        r = 480 + 330 * ((k * 0.618) % 1)
+        r = 480 + 330 * ((k * 0.7549) % 1)
         foot = P(r * math.cos(a), -780, r * math.sin(a))
         H = 120 + 80 * math.sin(k * 1.9)
         if abs(foot @ S) < 640 and abs(foot @ G) < 1000 and H > 130:

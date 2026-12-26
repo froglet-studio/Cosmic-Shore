@@ -172,7 +172,7 @@ def build(w):
     for q in range(26):
         t = 0.60 + 0.42 * q / 26
         a = W.GOLDEN * q
-        p = LONG * (-1030 + 2060 * t) + (O1 * math.cos(a) + O2 * math.sin(a)) * (330 * ((q * 0.618) % 1) + 90)
+        p = LONG * (-1030 + 2060 * t) + (O1 * math.cos(a) + O2 * math.sin(a)) * (330 * ((q * 0.7549) % 1) + 90)
         if 480 < np.linalg.norm(p) < 1080 and clear(p, 190):
             d = T.round_about(LONG, 2.2 * q)
             T.leaf(w, p, d, W.unit(np.cross(d, LONG)), 84, 54, wall, fold=0.0, thick=14)

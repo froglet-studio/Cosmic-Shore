@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And the Pink One Is for You Cell Config
+  m_EditorClassIdentifier:
+  CellName: And the Pink One Is for You
+  Description: You have come to the right window. It is the one you were at first. The core is the knob on the handle, polished by thirty years of the same palm, and it has just come down and is on the way up again, and there underneath it is the star, in its ring, still wet, a little bit crooked. That is you done. That is all it needed. Fly in under the block while there is room, between the star that stamps and the star that is stamped, they are the wrong way round from one another, like you and a mirror. It does this four hundred times a day. It has never once been asked what it thinks. The white one is for them, the yellow one goes in a drawer, and the pink one is for you. Do not lose that. You will be asked for it at the other window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8334da395b4b5793d95e59ca78daed0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01aac0190ace6b8c78a43ecfacdbc564, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 55275200
+    RestlessExitVolume: 55272000
+    FrenzyEnterVolume: 55322600
+    FrenzyExitVolume: 55313000

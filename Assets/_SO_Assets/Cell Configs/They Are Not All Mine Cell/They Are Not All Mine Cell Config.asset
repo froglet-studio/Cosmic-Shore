@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not All Mine Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not All Mine
+  Description: She started with an apple, and there was nothing wrong with the apple. And then next door had a pear that was coming down, and she said, well, bring me a bit. A bit like a pencil. And you make a slanted cut on the one and a slanted cut on the other, and you put them cheek to cheek, and you wrap them round and round and you do not look at it till June. And it took. So then there was a plum that nobody wanted. And a cherry that had been in some trouble. And I said to her, will they not fight? And she said, they do not know. They think they are a tree. And she never told any of them. And it is all the one sap going up. And in August you cannot get round the back of it for people with bowls. She says, that is not mine, and that is not mine, and that is not mine, and you will stay for your tea. Fly in between the boughs, round the light in the fork, out along one, and in along another. They have all got their own labels. It does not make any difference.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3b5053efde4429a83309744efe832fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1842d27fe80aedfc32d9acaec1891dad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 17537200
+    RestlessExitVolume: 17534000
+    FrenzyEnterVolume: 17583600
+    FrenzyExitVolume: 17574000

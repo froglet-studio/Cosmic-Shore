@@ -34,11 +34,11 @@ tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 12.0], [0, 0, -LON
 limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    face = rib(f"Mask{k}", None, [P(0.3, -1.8), P(0.3, 10.6), P(3.6, 10.0), P(7.0, 7.0), P(8.6, 2.0), P(8.4, -3.0), P(5.6, -7.4)], (1.3, 1.1))
+    face = rib(f"Mask{k}", None, [P(0.3, -1.8), P(0.3, 10.6), P(3.6, 10.0), P(7.0, 7.0), P(8.6, 2.0), P(8.2, -3.6), P(6.4, -8.4)], (1.3, 1.1))
     jaw = rib(f"Jaw{k}", f"Mask{k}", [P(0.3, 8.8), P(3.2, 8.2), P(5.8, 5.6), P(7.2, 1.6), P(7.2, -1.8)], (1.0, 0.9), 1.8)
     lamp = rib(f"Lamp{k}", f"Jaw{k}", [P(5.6, 5.8)] + [P(*q) for q in loop(4.4, 5.4, 0.6, 0.7, 7)], (0.9, 0.9), 0.7)
     dot = rib(f"Nib{k}", f"Mask{k}", [P(1.6, 8.6), P(1.2, 8.0), P(1.6, 7.6), P(2.0, 8.0)], (0.8, 0.8), 0.6)
-    side = rib(f"Side{k}", "Core", [P(0.6, -6.4), P(5.4, -8.0), P(6.4, -13.0), P(6.8, -20.0), P(6.2, -28.0), P(4.6, -34.0), P(3.6, -42.0), P(2.6, -52.0), P(1.6, -62.0), P(0.7, -67.0)], (1.4, 0.6), 2.4)
+    side = rib(f"Side{k}", "Core", [P(0.6, -6.4), P(6.2, -8.2), P(6.6, -13.0), P(6.8, -20.0), P(6.2, -28.0), P(4.6, -34.0), P(3.6, -42.0), P(2.6, -52.0), P(1.6, -62.0), P(0.7, -67.0)], (1.4, 0.6), 2.4)
     frill = [K.along(side, 0.17)[0]]
     for j in range(7):                                                             # the loose fold, limb to limb
         z = -12.6 - 2.5 * j
@@ -57,7 +57,7 @@ for k, a in enumerate(K.angles(N)):
             end = K.lifted(r0 + 3.0 * m + 0.6, a, z0 + 2.4 * fwd * (1.0 - 0.35 * abs(m)), 0.1 * r0)
             limbs.append(K.grown(f"Toe{k}_{h}{j}", paw["name"], [at, end], girth=(1.0, 1.2), design="rib", section=2, step=1.5, sway=sw))
     prisms += K.plates(side, (0.22, 0.34), (0.6, 1.8, 3.6)) + K.plates(fore[0], (0.18,), (0.5, 1.4, 2.6)) + K.plates(hind[0], (0.18,), (0.5, 1.4, 2.6))
-membranes += [K.web("Side0", "Side1", 2), K.web("Fin0", "Fin1", 3)]
+membranes += [K.web("Mask0", "Mask1", 3), K.web("Side0", "Side1", 2), K.web("Fin0", "Fin1", 3)]
 tip = K.grown("TailTip", "Tail", [[0, 0, -LONG - 34.0], [0, 0, -LONG - 37.4]], girth=(0.3, 0.1), design="spar", step=1.6, sway=BEND)
 limbs.append(tip)
 prisms.append(K.sting(tip, -LONG - 37.0, 5.0))

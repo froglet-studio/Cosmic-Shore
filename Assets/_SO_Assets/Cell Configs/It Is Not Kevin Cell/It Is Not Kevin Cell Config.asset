@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Kevin Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Kevin
+  Description: She gets three days to guess, and three guesses a day. That is what he said, and he has been very fair about it. He has written them all up on the wall, so that there can be no argument afterwards. It is not Colin. It is not Dave. She came back on the second day with a list, and she had got most of them from the greengrocer. It is not Tim, or Brian, or Norman. The core is the little man. He is so happy. He has got the kettle on for when it is all over, and he has cleared out the box room, and he has bought a small hat. He is dancing round the fire on one leg, and he is singing a song that he made up himself, and it is a very good song, except that it has his name in it. It is in the last line. It is in all of the last lines. There is a tree by the window with a good broad branch, and somebody is sitting up there in the dark with a pencil. She has stopped him twice, to ask about the spelling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fcf438a6f6a7423116923fc28178e39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e5d5104b74a6cc69383d3a47135d93d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 172506200
+    RestlessExitVolume: 172503000
+    FrenzyEnterVolume: 172558600
+    FrenzyExitVolume: 172549000

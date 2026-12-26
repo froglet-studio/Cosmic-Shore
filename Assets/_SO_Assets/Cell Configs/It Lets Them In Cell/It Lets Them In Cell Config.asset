@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Lets Them In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Lets Them In
+  Description: When the tide is in you would not know that there was anything here. The fish come over the top, a whole crowd of them, looking at the bottom, and nobody is thinking about the time. Then the tide goes out, and there is a wall. So they swim along beside it, as anybody would, and it goes round a corner, and round another corner, and they are in a room. There is a door in it. The door leads to a smaller room. If you draw it from the top, it is two hearts, one inside the way to the other, and they built it seven hundred years ago without a drawing, passing the stones along by hand. A fish does not like to turn round. That is all there is to it. The way out is exactly the same as the way in, and it is open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 154381907151a808f8b62d592a66bb0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b8bd721a883c8ad8a730eb95181be0d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 46217200
+    RestlessExitVolume: 46214000
+    FrenzyEnterVolume: 46263600
+    FrenzyExitVolume: 46254000

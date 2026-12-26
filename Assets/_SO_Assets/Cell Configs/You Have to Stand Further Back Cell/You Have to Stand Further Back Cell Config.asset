@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Stand Further Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Stand Further Back
+  Description: Go right up to it. It is dots. This one is quite a big dot. That is a smaller one. They are in rows, and nobody could tell you anything about them, and you may start to wonder why you paid to come in. Now go back a bit. No, further. Go back until your heels are on the step. There. You see that it was looking at you. It has been looking at you the whole time, while you were in there with your nose against its left eye, saying that it was only dots. It was too polite to mention it. It is an owl, and it is a very fine likeness, and not one of the dots knows. You cannot tell them. You go up and say, you are part of an owl, and it says, well, I am a dot. The core is the beak. It has always suspected that it was something, but it could not think what.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19efab94559c3c44ff2a9e7e80b916d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b84bfc7e1d95b24a8a1c02db97d00a87, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 106790200
+    RestlessExitVolume: 106787000
+    FrenzyEnterVolume: 106843600
+    FrenzyExitVolume: 106834000

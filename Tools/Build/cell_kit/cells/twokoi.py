@@ -17,7 +17,7 @@ KEY = "twokoi"
 SEED = 101
 NAME = "Two Koi"
 DESCRIPTION = "Two giant koi circle the core for ever, nose to tail. Ride along a flank, pass through the veils of a tail, and climb the bending lily stems to the light."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Suds", "membrane": "Beads", "cytoplasm": ("Drop", "streams"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "two living fish that woke in the same cell and have each taken the other for its own reflection",
     "today": "creatures hunt, flee or flock; no two of them play",

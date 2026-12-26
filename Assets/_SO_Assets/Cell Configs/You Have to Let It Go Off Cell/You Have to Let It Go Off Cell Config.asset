@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Let It Go Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Let It Go Off
+  Description: Do not eat it. Not yet. It is quite ripe, it has come off the tree, and if you bite it now you will be sorry until Tuesday. You have to put it in some straw, in a cool place, the right way up, and go away. And it goes brown. And then it goes soft. And it wrinkles. And there comes a day when anybody with any sense would throw it out. And that is the day. That is the day you eat it, with a small spoon, and it tastes like apples that have been to university. There is not another fruit in the world that goes about it like that. And people looked at the end of it, for about six hundred years, and they gave it a name, and it was a very rude name. I shall not tell you. It has a crown on. Fly in past the crown, down into the eye, round the light, and out through the side where it has gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaef5dc545a81c2415a1fae38a3ec899, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1d54da59cd3605a91b5f5bc985dc451, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5fd2ed06d8f4928e5840b9c40fcf2d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 55836200
+    RestlessExitVolume: 55833000
+    FrenzyEnterVolume: 55883600
+    FrenzyExitVolume: 55874000

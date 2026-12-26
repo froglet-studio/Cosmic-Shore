@@ -180,7 +180,7 @@ def build(w):
     w.part = "fir"
     for k in range(34):
         a = k * W.GOLDEN
-        r = 800 + 130 * ((k * 0.618) % 1)
+        r = 800 + 130 * ((k * 0.7549) % 1)
         p = P(r * math.cos(a), 0, r * math.sin(a))
         if p @ G > 300 and abs(p @ S) < 620 or p @ G < -600 and abs(p @ S) < 260 or p @ S > 200 and p @ G > 0 or any(np.linalg.norm(p - U * 480 - np.array(s["pos"])) < 330 for s in SHOTS.values()):
             continue

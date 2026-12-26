@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone Quiet, Which Is Worse Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone Quiet, Which Is Worse
+  Description: There it goes. It is by the window. The core is somebody who has to be up at six. The light is off, and the light has been on, and off again. When the light is on there is nothing there. It is over the wardrobe. It is going down behind the bed, it is coming up, it is at the left ear, it is IN the left ear. No. It has gone past. You could draw it. It is one long line, and it goes all the way round the room and never touches a thing, and it has got a sort of a whine to it, going up when it is coming and going down when it is going. A slipper has been thrown. That was the lamp. There is a mark on the ceiling from last year, and they were both rather proud of that. And now it has stopped. Nobody is breathing. That is far worse. It has landed. It is on somebody. It is only a question of who.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 278fa75f815a1e33c529d5988ef5fef4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d62c5e6075208c30def6e1d9a0a80a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 176436200
+    RestlessExitVolume: 176433000
+    FrenzyEnterVolume: 176486600
+    FrenzyExitVolume: 176477000

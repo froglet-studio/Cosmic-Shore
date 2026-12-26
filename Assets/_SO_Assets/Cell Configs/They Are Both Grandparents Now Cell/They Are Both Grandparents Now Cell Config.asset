@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Both Grandparents Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Both Grandparents Now
+  Description: He did it with a penknife. It took all afternoon, and he cut his thumb, and she said that it was wicked to do that to a tree, and then she had a look, and she did not say anything else. And it was about that big. And they went off, and they had a house, and they had a Hillman, and there were some years that were not very good. And the tree went on. And when it goes on it does not take you up with it, people think that, but you stay exactly where you were. You only get wider. So it is still at the height of a boy of seventeen, and it is as wide as a door. You can hardly read it, close to. You have to stand back. And they come on a Sunday, sometimes, with a flask. And he says, that was a good knife. Fly in through the heart, round the light, and out round the back, where somebody else has written Kevin. Stand back a bit. There.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5db4bc3c6ad16baf7fe5fa1e99cb8528, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b168ca8a97731878a11a670077ef156, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 41868200
+    RestlessExitVolume: 41865000
+    FrenzyEnterVolume: 41915600
+    FrenzyExitVolume: 41906000

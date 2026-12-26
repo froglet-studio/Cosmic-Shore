@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Some of Them Go the Other Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: Some of Them Go the Other Way
+  Description: It lives on one mountain. It sits on the wet side of it, on black rock, in the mist, and it puts out a leaf, and it thinks about it, and then it puts out another one a bit further round. Five rows, all turning the same way, for forty years, and it has never put one wrong. Mathematicians climb up there to look at it and have to sit down. Half of them go clockwise. The other half do not. You cannot tell which it will be when it is little, and it cannot either, and one day it just leans, and that is it decided for life. Fly in along an arm, round and round, down to the core. If you come out dizzy you went in at the wrong one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20814c75bcf09cb4ac9197e8d8be0b7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24e7dda64c816da4409884c6d9ef080c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 30152200
+    RestlessExitVolume: 30149000
+    FrenzyEnterVolume: 30199600
+    FrenzyExitVolume: 30190000

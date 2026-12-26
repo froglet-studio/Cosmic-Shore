@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Whole Pigeon in There Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Whole Pigeon in There Somewhere
+  Description: It was a small one to begin with. Then somebody at court had one a little bigger, and that was that. It takes forty yards of linen and a bucket of starch and two people with hot irons, and when it is on she can not see her feet, or the floor, or her dinner. They pass her soup over the edge on a spoon with a handle as long as a boat hook. Things roll in. Fly out along any fold, they are as big as railway tunnels, and see what you find. She has been told that it suits her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 684a2f4f746bf5b6cd5e54cadd9b57a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93a9f9281711195dda6d5cfbe7c63d9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 46343200
+    RestlessExitVolume: 46340000
+    FrenzyEnterVolume: 46390600
+    FrenzyExitVolume: 46381000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Help It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Help It
+  Description: You only have to start it. You take the top off and put it down on the next stair, and then you must not help, and the whole of the rest of it stands up, and thinks, and goes over the top of itself after it, one ring at a time, with a noise like money. The core is under the arch. It has been told that it will miss. Fly in at one end and round through every ring, all the way over, and come out where it is landing. That is a gold ring and then a gold ring and then a gold ring. It does not want anything. It is only falling very politely. Eleven more stairs, and then the cat, and then somebody has to carry it back up, and by Sunday it will have one bend in it that will never come out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 881144ba74ea5466d7f352c91991b1df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63d7550252abce49ee7c6bd40bcfafed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 66345200
+    RestlessExitVolume: 66342000
+    FrenzyEnterVolume: 66393600
+    FrenzyExitVolume: 66384000

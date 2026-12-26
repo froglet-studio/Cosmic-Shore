@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Been Back for Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Been Back for Them
+  Description: It is April, in the woods, in Ohio, and somebody has hung out eleven pairs of trousers. They are white. They are very baggy, and they are tied at the ankle, no, at the waist, no, they are upside down, with the legs in the air, all along the line in order of size. There was a Dutchman. That is all that anyone can tell you. He came through here, and he did his washing, and he put it up to dry on a stalk, and he went off down the hill to see about something. A bumblebee has been round to look at them. She does not think that they would fit. Fly up the left leg, round the core, and down the right one, and then try walking about as if nothing had happened.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b9b1b07c40232a4e7f978a3799ca596, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 347eac76f8b9bd8591bf28ba7d7e5307, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 54370200
+    RestlessExitVolume: 54367000
+    FrenzyEnterVolume: 54416600
+    FrenzyExitVolume: 54407000

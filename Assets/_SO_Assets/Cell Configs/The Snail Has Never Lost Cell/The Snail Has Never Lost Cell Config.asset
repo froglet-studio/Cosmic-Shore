@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Snail Has Never Lost Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Snail Has Never Lost
+  Description: The middle of the page is for the holy part. It is in black, and it is very serious, and nobody is allowed to make a mistake in it. But there is a good inch all the way round, and it was a long winter. So there is a rabbit with a trumpet. There is a fish in a bishop's hat. And there is a knight, in full armour, on his knees, with his sword on the ground in front of him, and he is begging for his life, and what he is begging it from is a snail. It is in this book. It is in the next book. It is in hundreds of them, from all over, for sixty years, a knight and a snail, and the snail has never lost. Nobody knows why. Nobody wrote it down. The core is the letter O, and the holy part begins with it. It has a front seat. It has seen all of them. It could tell you exactly what the joke was. It starts to, every time, and then it remembers whose book this is, and it only sings.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4f029b285d8a1149d97231c8ea933d5e, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de2a11c407550bc2ffd755019246660b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d10c8aa6347cbb173c9ea6040ea772f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 175163200
+    RestlessExitVolume: 175160000
+    FrenzyEnterVolume: 175220600
+    FrenzyExitVolume: 175211000
