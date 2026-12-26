@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass** (2026-12-25), three cells:
+
+- **He Has Had That Pole Since His Father**: Thirty-three fishermen, each sitting on his own pole in the sea with the waves going by underneath. Now and then one of them has got something. There is one new pole with a ribbon on it and nobody up there. On the beach are the bicycles, the baskets and a cat who has been here since four.
+- **He Was Only Cooking His Supper**: Eleven hills with a tower on every one, and fires on the towers, each one lit by somebody who had just seen the one before. It is the fastest message there is. It started with a man and three sausages, and it stops at the last tower but one, because the next man is asleep in bed.
+- **It Is Only a Kind of Grass**: A tall new building in a cage of poles, all of it bamboo and every joint tied with string. Men are walking about on it nine floors up with no ropes, handing each other more. Two lorries are bringing some that is a good deal longer than they are, and round the back it is still growing.
+
 **It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow** (2026-12-25), three cells:
 
 - **It Does That When You Sit on It**: A very tall sand dune with three twisted arms. When anybody slides down it on a tray, the whole hill hums, and you can see the sound going out in rings. Four people have come with horns to play along, and one is lying down with his ear to the sand. The camels have gone round the other side.

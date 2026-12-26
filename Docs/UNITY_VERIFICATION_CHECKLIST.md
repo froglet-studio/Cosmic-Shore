@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Had That Pole Since His Father, He Was Only Cooking His Supper, It Is Only a Kind of Grass". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Had That Pole Since His Father**: Follow the line of poles round between the seats and the tops of the waves, under the rods, and then down to the beach at the bottom.
+2. **He Was Only Cooking His Supper**: Follow the arrows over the roofs from fire to fire, round each tower as you pass it, down to the man in bed at the bottom.
+3. **It Is Only a Kind of Grass**: Go up between the poles and the windows, along a floor of boards, out over the roof under the long pole, and down round the back through the grove.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Does That When You Sit on It, The Tomatoes Have Drifted, It Is Two Seconds Slow". Never run in Unity. Toy Box, Cell Selector.
