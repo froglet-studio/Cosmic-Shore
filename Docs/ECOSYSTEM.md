@@ -16501,6 +16501,21 @@ And ten more, the last five of them about animals that people have told stories 
 
 They ask for a creature that is paid for what it makes, one that can tell what you are thinking, one that calls and waits for an answer, and one that always finds its way home.
 
+And ten more, each a true story about one animal and the people that it knew:
+
+- **It Prefers It Like That**: a starling singing a tune back off the page, with one note wrong.
+- **He Will Be on the Next One**: a dog on a station platform at five to three, with the core in the bend of his body.
+- **There Was a Mussel in Both of Them**: an octopus over two glass boxes, with an arm in the one that it has chosen.
+- **It Was Down There the Whole Time**: looking straight down a stone well, with an old eel going round the core.
+- **They Have Been at the Cream Again**: a small bird with its head in the top of a milk bottle, and the core is the cream.
+- **What Is Different, It Said, Colour**: a grey parrot with a tray of coloured shapes.
+- **It Took Her Three Days to Get It Right**: a spider's web made where there isn't any down, with the core in the hub.
+- **Nobody Would Have Him on a Fourth One**: a ship's cat on a piece of a ship, in the middle of the sea.
+- **It Was the Boots They Followed**: seven goslings going round the core behind a pair of boots.
+- **It Left Her Half a Heart**: a crow on a bird table with a present in its beak, and the ones it brought before.
+
+They ask for a creature that learns from the one next to it, one that waits for one person, one that says thank you, and one that will follow whatever it saw first.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

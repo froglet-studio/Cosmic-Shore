@@ -3104,6 +3104,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Prefers It Like That, He Will Be on the Next One, There Was a Mussel in Both of Them, It Was Down There the Whole Time, They Have Been at the Cream Again, What Is Different, It Said, Colour, It Took Her Three Days to Get It Right, Nobody Would Have Him on a Fourth One, It Was the Boots They Followed and It Left Her Half a Heart (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Prefers It Like That**: can you find the wrong note, on the page and in the air?
+2. **He Will Be on the Next One**: do you see a dog, and can you read the clock?
+3. **There Was a Mussel in Both of Them**: is it plain which box it has chosen? Fly in between the arms.
+4. **It Was Down There the Whole Time**: fly down past the eel to the water. Does it feel like a well?
+5. **They Have Been at the Cream Again**: fly into the bottle through the front. Do you notice the bird from in there?
+6. **What Is Different, It Said, Colour**: can you tell the shapes on the tray apart?
+7. **It Took Her Three Days to Get It Right**: do you find the first web, behind the good one?
+8. **Nobody Would Have Him on a Fourth One**: does its face read as a cat's? Do you find the ship going down?
+9. **It Was the Boots They Followed**: do the seven read as goslings from above, and do you notice the boots?
+10. **It Left Her Half a Heart**: does what it's holding read as half a heart, and which presents can you name?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Not Got Anything Else, He Has Turned Himself Inside Out, It Stirs It First, She Took It Out of Her Own Coat, There Were Only Nine of Us, Who Does the Picture Belong To, He Is Watching Your Eyebrows, Nobody Has Sung Back Yet, That Was the Last One in the Basket and She Has Two Hundred Head (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
