@@ -15286,6 +15286,14 @@ And three about what a creature does with the core once it has got it:
 
 They ask for a creature that can work a shell open and leave the inside whole, for a sound that pushes, and for a creature that throws what it is made of and grows it again.
 
+And three about getting hold of the wrong idea:
+
+- **It Is Not Enjoying That**: a slow loris with both arms up and the core for its stomach. It looks delighted, and is reaching for the poison in its elbows.
+- **It Seems to Be Going Our Way**: eleven remoras stuck to the core by the tops of their heads, all streaming the same way, waiting for it to go somewhere.
+- **It Had Not Made Up Its Mind**: the first bird, teeth, claws, feathers and all, in a split slab of stone, with the core where its heart was.
+
+They ask for a creature with a warning that looks like a welcome, for one that travels by holding on to whatever is going past, and for a dead creature that leaves its print.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Not Enjoying That, It Seems to Be Going Our Way and It Had Not Made Up Its Mind (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Enjoying That**: fly in at the open front, round the core, and up under one arm. Does it look pleased to see you?
+2. **It Seems to Be Going Our Way**: fly down the stream between the fish from the heads to the tails. Is there room between them?
+3. **It Had Not Made Up Its Mind**: from the start, can you see a bird on the stone? Fly low along the wing over the feathers.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 I Will Have That Open in a Minute, They Can Hear Him in the Next Bay and Have the Lot (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
