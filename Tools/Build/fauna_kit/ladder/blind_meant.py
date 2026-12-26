@@ -266,6 +266,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "vipera": ("two snakes", "snakes", "caduceus", "adders", "vipers", "pair of snakes"),
  "helostoma": ("gourami", "kissing", "two fish", "pair of fish", "fish nose to nose", "helostoma"),
  "cygnus": ("swan", "cygnus"),
+ "japonensis": ("crane", "japonensis"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
