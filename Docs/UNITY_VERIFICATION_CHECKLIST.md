@@ -2972,6 +2972,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Holly, Poinsettia, Avocado (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Poinsettia and Avocado stand on the ground. Holly is a cut sprig, so it also suits a cell with no floor.
+
+1. **Holly**: about 510 prisms, 180 units across and 85 tall, three spiny leaves round six berries, two more down the twig. Can a vessel reach the crystal between the berries, and do the spines still sit on the leaf edge in the Mass form?
+2. **Poinsettia**: about 640 prisms, 165 units across, three tiers of pointed bracts with a ring of small cups on top. Does it read as a star from above in all four elements?
+3. **Avocado**: about 630 prisms, 185 units tall, a fruit cut open on a bent bough with the crystal in the hollow, and one whole fruit beside it. Can a vessel take the crystal from the open side without hitting the cut face?
+
 ## 🔴 Cashew, Nutmeg (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. Both stand on the ground.

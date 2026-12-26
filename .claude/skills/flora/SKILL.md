@@ -812,6 +812,11 @@ Each of these was wrong in the first picture and right after the change named.
   radish over three drawings, and dropped.
 * **Long staves do not join.** A trunk in steps over 12 units is out of its own reach. Resample a bent stem to steps of 8 or 9
   (`market_figures.bent`) before `lathe`.
+* **Let the crystal be a part of the plant.** An avocado cut open with the crystal where its stone was: both judges named it, and the
+  crystal explains the hollow. Look for the seed, the pearl or the eye before placing a crystal above a flower.
+* **A sprig is not a small tree.** Holly on a straight trunk with its berries held up on stalks was a coconut palm to one judge. On a thin
+  bent twig, with three leaves and the berries tucked down where they meet, both said holly. A scalloped edge is three rows a tooth, the
+  middle one full width and the others two thirds, with a short peg on the full one.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

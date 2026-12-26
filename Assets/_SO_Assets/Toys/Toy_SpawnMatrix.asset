@@ -3896,6 +3896,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d42e5a5780015f24a0e2b17fddbed842, type: 2}
     - {fileID: 11400000, guid: a1d6c4ad713eb710ffb2c1cc5657892d, type: 2}
     - {fileID: 11400000, guid: e62843a598c3b9af361379d48f7612a3, type: 2}
+  - Name: Holly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 827143aba8a82f61dee43ea59ceef5db, type: 2}
+    - {fileID: 11400000, guid: 5b1d906fa16daa7868266c37ec2cada5, type: 2}
+    - {fileID: 11400000, guid: 2f7b29a4f7fde97f779d5b888d79aa6d, type: 2}
+    - {fileID: 11400000, guid: 094707a88231bf11759c98b487bd2b38, type: 2}
+  - Name: Poinsettia
+    ElementConfigs:
+    - {fileID: 11400000, guid: c8893b8a4fa6db8a6c9531a1d46f04e9, type: 2}
+    - {fileID: 11400000, guid: 5330d5d8497785d9f497e8143e667f12, type: 2}
+    - {fileID: 11400000, guid: 78ca7dc87344ffc42d7db297e8c185bd, type: 2}
+    - {fileID: 11400000, guid: 3c0a49cdeb75b3dfec88fe81e3d6c140, type: 2}
+  - Name: Avocado
+    ElementConfigs:
+    - {fileID: 11400000, guid: 46e1de2378363063a9e045c33fa5f6e6, type: 2}
+    - {fileID: 11400000, guid: 34448fc4f33277d7a2870f9850e4bcb6, type: 2}
+    - {fileID: 11400000, guid: d34b3c2758e5c9d960178707da9ef06b, type: 2}
+    - {fileID: 11400000, guid: 939dbd6abad4695599ebc64b1029bf02, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -5227,6 +5245,12 @@ MonoBehaviour:
     Description: "The nut was there first. The apple is what the stalk did afterwards. Each element is its own plant."
   - Species: Nutmeg
     Description: "Two spices, one fruit. An island was once swapped for another over it. Each element is its own plant."
+  - Species: Holly
+    Description: "It arms the leaves a deer can reach, and leaves the high ones smooth. Each element is its own plant."
+  - Species: Poinsettia
+    Description: "The red part is leaves. The flowers are the crumbs in the middle. Each element is its own plant."
+  - Species: Avocado
+    Description: "The stone was meant for something with a throat like a ground sloth's. It is still waiting. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
