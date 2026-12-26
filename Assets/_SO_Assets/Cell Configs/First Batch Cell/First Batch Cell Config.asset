@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: First Batch Cell Config
+  m_EditorClassIdentifier:
+  CellName: First Batch
+  Description: The inside of a bread oven on the morning of a feast. A plaited loaf goes right round the core, pretzels hang from the bricks with three holes each to fly through, and below them are racks of croissants, baskets of long loaves, and a sliced loaf with a way down the middle. The peels are already in at the doors.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1bc17845996f06e6eacb5c7d05d599e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f3e2ce56ad00701a1eabfa57bec3dfa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16000
+    RestlessExit: 15800
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 211984200
+    RestlessExitVolume: 211981000
+    FrenzyEnterVolume: 212198600
+    FrenzyExitVolume: 212189000

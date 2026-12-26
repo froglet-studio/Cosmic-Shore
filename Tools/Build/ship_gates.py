@@ -31,6 +31,8 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
+# The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [
@@ -142,8 +144,9 @@ def tail(text, lines=3, width=220):
     return ' '.join(last)[:width]
 
 
-def run_one(script, args, root=ROOT, env=None, timeout=GATE_TIMEOUT_S):
+def run_one(script, args, root=ROOT, env=None, timeout=None):
     """(exit code, combined output). A missing script or a timeout is a failure, never a pass."""
+    timeout = timeout or SLOW_GATES_S.get(script, GATE_TIMEOUT_S)
     try:
         p = subprocess.run([sys.executable, script] + list(args), cwd=root, env=env, capture_output=True,
                            text=True, encoding='utf-8', errors='replace', timeout=timeout)

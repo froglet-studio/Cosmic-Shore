@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: More Wishes Is Not Allowed Cell Config
+  m_EditorClassIdentifier:
+  CellName: More Wishes Is Not Allowed
+  Description: The inside of a lamp. It is bigger than you would think, and it has been done up nicely, a bit at a time. The core is the genie. He was in the bath. There has been somebody rubbing at the outside since ten past four, and he knows exactly what it is going to be, because it is always a million pounds, and then something about an ex, and then it goes quiet, and then a clever voice says, what if I wished for more wishes. In three thousand years one person has asked him if there was anything he wanted. He said he would have to think about it. He has got as far as a window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7ae46bf6b7ad63f2b6d465c58631405, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85bd7390dd639c2b5d35a747f895fae9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 223410200
+    RestlessExitVolume: 223407000
+    FrenzyEnterVolume: 223464600
+    FrenzyExitVolume: 223455000
