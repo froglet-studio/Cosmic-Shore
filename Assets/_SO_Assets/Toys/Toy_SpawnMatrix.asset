@@ -2937,6 +2937,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b0bd6acaa98c60059896230b33c874e7, type: 2}
     - {fileID: 11400000, guid: b77bf2ef769e087129a2758857d7c7c0, type: 2}
     - {fileID: 11400000, guid: 28077cf252d5d4b00936574632654117, type: 2}
+  - Name: Helix
+    ElementConfigs:
+    - {fileID: 11400000, guid: cbb4faceafe2aff520790feebb52c500, type: 2}
+    - {fileID: 11400000, guid: 1d7b157c60291b5723c4d7be3fef1e00, type: 2}
+    - {fileID: 11400000, guid: d8ce06be16da088c39dbe260c5e62a4b, type: 2}
+    - {fileID: 11400000, guid: f6b6da8768019dcc26ddebc522b04fa5, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -5005,6 +5011,8 @@ MonoBehaviour:
     Description: "two black-necked swans greeting: bills touching, necks bowed out so that they close a shape between them, wings lifted like sails"
   - Species: Japonensis
     Description: "two red-crowned cranes dancing: bills touching, necks bent like hooks, wings thrown up, a drooping bustle and one leg lifted"
+  - Species: Helix
+    Description: "two Roman snails courting: horns touching, a coiled shell on each back, a long flat foot tapering out behind each"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
