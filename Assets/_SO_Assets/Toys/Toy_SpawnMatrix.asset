@@ -3014,6 +3014,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 517f9ac56abbec4f7449d3b475502e26, type: 2}
     - {fileID: 11400000, guid: c867cd2bcd393b10c391e558f591245a, type: 2}
     - {fileID: 11400000, guid: e13079bd4940ec9882a28b79b3f163f0, type: 2}
+  - Name: StarFruit
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3436ff87f05451e7bf20742c62da7dbd, type: 2}
+    - {fileID: 11400000, guid: b5a7a93776c8a18065924acab5906803, type: 2}
+    - {fileID: 11400000, guid: 870e309e9968f1abcd5ac30a5321da4c, type: 2}
+    - {fileID: 11400000, guid: c45737d2e992feaade2753253806640e, type: 2}
+  - Name: Durian
+    ElementConfigs:
+    - {fileID: 11400000, guid: dce76181ec3f37eff0c44247862c2ec2, type: 2}
+    - {fileID: 11400000, guid: 5777150e0e0215f7b192eceabb4ee224, type: 2}
+    - {fileID: 11400000, guid: a9bfd1184c56fc6006463496dff5faa5, type: 2}
+    - {fileID: 11400000, guid: 440c99462f7b56cdc1163eebfd3d0e17, type: 2}
+  - Name: Rambutan
+    ElementConfigs:
+    - {fileID: 11400000, guid: 39e0ea381d48adee4f0e3e46fe377441, type: 2}
+    - {fileID: 11400000, guid: 48a35181bb246a61c07e4d3efa50351a, type: 2}
+    - {fileID: 11400000, guid: c350afd4b3a8113278a2be3668b480fa, type: 2}
+    - {fileID: 11400000, guid: b4d2897cd72428914e0557c2fe12ebc7, type: 2}
+  - Name: Carrot
+    ElementConfigs:
+    - {fileID: 11400000, guid: 870f0ffe1b1f379b52e28c83556c2fbf, type: 2}
+    - {fileID: 11400000, guid: 5c9d1287ae002997aca5d719ddce617a, type: 2}
+    - {fileID: 11400000, guid: 4e61a75ce77fade6ccbaf693e9429f38, type: 2}
+    - {fileID: 11400000, guid: 7a99c8c94e64634255c8f684ccd597d5, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4051,6 +4075,14 @@ MonoBehaviour:
     Description: "Every stem does one loop. Nobody has asked it to stop. Each element is its own plant."
   - Species: SpindleBerry
     Description: "Pink outside, orange inside, and not at all sorry. Each element is its own plant."
+  - Species: StarFruit
+    Description: "Cut it anywhere and it is a star. It would rather you did not. Each element is its own plant."
+  - Species: Durian
+    Description: "Do not stand underneath. Do not stand downwind. Each element is its own plant."
+  - Species: Rambutan
+    Description: "Every one of them has just woken up. Each element is its own plant."
+  - Species: Carrot
+    Description: "Half pulled. Somebody was called away. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
