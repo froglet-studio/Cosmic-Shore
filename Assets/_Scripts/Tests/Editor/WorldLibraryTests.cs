@@ -92,6 +92,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void EveryWorldFindsItsSpawnProfile()
+        {
+            foreach (var world in Library.Worlds)
+            {
+                Assert.IsTrue(world.Config.HasSpawnProfile, world.Config.name);
+                Assert.IsTrue(world.Config.SpawnProfile, $"{world.Config.name} names a spawn profile that does not load");
+            }
+        }
+
+        [Test]
         public void AModeThatKeepsItsOwnLife_KeepsItsProfileAndItsCalm()
         {
             var own = ScriptableObject.CreateInstance<CellConfigDataSO>();

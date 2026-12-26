@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: e4936fc9e0dd4cc67de125abfe2e454c, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: rootruin
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 96e2c269b4002fa0d47a0154a833fbdb, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

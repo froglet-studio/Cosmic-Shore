@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 7934a478b15fabe7625c9d8959679d0e, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: onceround
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 859df9e0cb5faff3f489dea5f10f0561, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

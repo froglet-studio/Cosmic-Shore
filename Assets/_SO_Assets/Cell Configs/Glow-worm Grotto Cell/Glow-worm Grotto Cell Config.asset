@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: eeec0b366331b4346535abd4221a924d, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: glowworms
   EnvironmentPrefab: {fileID: 5270000000000103, guid: d6696bb55911ec3b47ccf92df292a81b, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

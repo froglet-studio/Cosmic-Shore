@@ -694,6 +694,7 @@ phase ladder out from the measured world and its grown cast. Never edit what it 
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
 A listed cell's layout is in `Assets/Resources/WorldLayouts` and is loaded only when the cell is entered: the menu references every listed
 cell, and it must never reference a layout. A waiting cell keeps its layout in its own folder. `cell.py` puts it in the right place.
+Its spawn profile goes the same way, to `Assets/Resources/WorldLife/<key>.asset`: look there, not in the cell's folder, for a listed cell's cast.
 
 When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and if the cell was listed on this branch, rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
 or its row stays in the list unused.

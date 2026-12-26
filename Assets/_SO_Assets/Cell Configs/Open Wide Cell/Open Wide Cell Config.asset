@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 5e49402b11e553a941dc9a39d85aa41a, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: chicks
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 200e7f7ad4645106cf28909ef069d322, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 5d081e01917018112f75ff765cea6ec5, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: penguin
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 28939c9b76431e5b2d01da6a86e2cb20, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

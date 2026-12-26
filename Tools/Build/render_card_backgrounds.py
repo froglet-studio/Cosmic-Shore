@@ -426,7 +426,8 @@ def cell_facts(cfg):
     membrane = ref(body, "MembranePrefab")
     nucleus = ref(body, "NucleusPrefab")
     env = ref(body, "EnvironmentPrefab")
-    profile = ref(body, "SpawnProfile")
+    named = re.search(r"(?m)^  spawnProfileKey: (\S+)", body)          # a listed kit cell names its profile (CellConfigDataSO)
+    profile = ROOT / f"Assets/Resources/WorldLife/{named.group(1)}.asset" if named else ref(body, "SpawnProfile")
     return {
         "membrane_radius": membrane_radius(membrane) if membrane else 0.0,
         # Node2.fbx half-extent x the prefab scale - the nucleus's world radius (CLAUDE.md).

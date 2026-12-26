@@ -26,7 +26,8 @@ and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); t
     SpawnableAuthored<NAME>.prefab  the environment, which names the layout
     <NAME> <species> <element> ...  a flora config per plant: the canonical species asset with only this cell's
                                     population, planting ground and plant size changed
-    <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
+    <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied. Once the
+                                    cell is listed it is Assets/Resources/WorldLife/<key>.asset, read when the cell is entered
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
 A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
@@ -69,6 +70,7 @@ import world as W  # noqa: E402
 REPO = L.REPO
 SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
 ON_DEMAND = "Assets/Resources/WorldLayouts"         # SpawnableAuthoredWorld.OnDemandFolder
+LIFE = "Assets/Resources/WorldLife"                 # CellConfigDataSO.OnDemandFolder
 PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
 COMPONENT = 5270000000000103
 SCENES = (SS.MENU_SCENE, "Assets/_Scenes/Voyage.unity")   # the Toy Box's Cell Selector and Arkway; the voyages' sea
@@ -279,6 +281,18 @@ def layout_path(m):
     return f"{folder(m)}/{m.KEY}.bytes" if unlisted(m) else f"{ON_DEMAND}/{m.KEY}.bytes"
 
 
+def profile_path(m):
+    """Where the cell's spawn profile is kept, by the rule of `layout_path`: a profile references every creature of the cell."""
+    return f"{folder(m)}/{m.NAME} Cell Spawn Profile.asset" if unlisted(m) else f"{LIFE}/{m.KEY}.asset"
+
+
+def profile_lines(m):
+    """How the cell's config holds its spawn profile."""
+    if unlisted(m):
+        return f"  SpawnProfile: {{fileID: 11400000, guid: {guid(m.KEY, f'{m.NAME} Cell Spawn Profile')}, type: 2}}\n"
+    return f"  SpawnProfile: {{fileID: 0}}\n  spawnProfileKey: {m.KEY}\n"
+
+
 def prefab(m):
     name = f"SpawnableAuthored{m.NAME.replace(' ', '')}"
     text = L.read(os.path.join(REPO, "Assets/_Prefabs/Spawnables/SpawnableGarland.prefab"))
@@ -325,7 +339,7 @@ def ref(g):
 def profile(m, floras):
     faunas = [L.guid_of(L.config(f["species"], "Fauna", f["element"])) for f in m.FAUNA]
     faunas += [L.guid_of(L.giant(c["colony"])["config"]) for c in giants(m)]
-    name = f"{m.NAME} Cell Spawn Profile"
+    name = os.path.basename(profile_path(m))[:-len(".asset")]          # Unity wants an asset's name to be its file's
     return name, arboretum.HEADER % (arboretum.SCRIPT["profile"], name) + (
         "  FloraExcludeLocalDomain: 0\n  FloraSpawnVolumeCeiling: 12000\n  FloraInitialDelaySeconds: 0\n"
         "  FloraSpawnIntervalSeconds: 0\n  FloraPopulationScale: 1\n  FloraPlantBudgetScale: 1\n"
@@ -350,7 +364,7 @@ def cell_config(m, Lad):
         f"  CytoplasmPrefab: {{fileID: {c[0]}, guid: {c[1]}, type: 3}}\n"
         + ("  Sky: {fileID: %d, guid: %s, type: 2}\n" % worn["sky"] if "sky" in worn else "") +
         f"  CellModifiers:\n  - {{fileID: {mod[0]}, guid: {mod[1]}, type: 3}}\n"
-        f"  SpawnProfile: {{fileID: 11400000, guid: {guid(m.KEY, f'{m.NAME} Cell Spawn Profile')}, type: 2}}\n"
+        + profile_lines(m) +
         f"  EnvironmentPrefab: {{fileID: {COMPONENT}, guid: {guid(m.KEY, 'prefab')}, type: 3}}\n"
         "  EnvironmentIntensity: 1\n  SenseRadiusOverride: 0\n  PhaseThresholds:\n" +
         "".join(f"    {k}: {Lad[k]}\n" for k in (
@@ -368,9 +382,11 @@ def emit(m, w, Lad):
     out[f"Assets/_Prefabs/Spawnables/{name}.prefab.meta"] = PREFAB_META % guid(m.KEY, "prefab")
     made = [flora_config(m, f) for f in m.FLORA]
     floras = [guid(m.KEY, n) for n, _t in made] + [L.guid_of(L.config(s, "Flora", e)) for s, e in m.HIVES]
-    for n, text in made + [profile(m, floras), cell_config(m, Lad)]:
+    for n, text in made + [cell_config(m, Lad)]:
         out[f"{d}/{n}.asset"] = text
         out[f"{d}/{n}.asset.meta"] = arboretum.META % guid(m.KEY, n)
+    out[profile_path(m)] = profile(m, floras)[1]
+    out[profile_path(m) + ".meta"] = arboretum.META % guid(m.KEY, f"{m.NAME} Cell Spawn Profile")
     return {k: v if isinstance(v, bytes) else v.encode() for k, v in out.items()}
 
 
@@ -457,10 +473,10 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
-    beside = f"{folder(m)}/{m.KEY}.bytes"
-    if beside not in files and os.path.exists(os.path.join(REPO, beside)):
-        for end in ("", ".meta"):
-            os.remove(os.path.join(REPO, beside + end))
+    for beside in (f"{folder(m)}/{m.KEY}.bytes", f"{folder(m)}/{m.NAME} Cell Spawn Profile.asset"):
+        if beside not in files and os.path.exists(os.path.join(REPO, beside)):
+            for end in ("", ".meta"):
+                os.remove(os.path.join(REPO, beside + end))
     for old in stale(m, files):
         os.remove(os.path.join(REPO, old))
         print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
@@ -497,6 +513,25 @@ def move_layout(m):
     name, text = prefab(m)
     with open(os.path.join(REPO, f"Assets/_Prefabs/Spawnables/{name}.prefab"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
+    return True
+
+
+def move_life(m):
+    """The same for its spawn profile: the file moves with its guid, and the config names it. True if it was not there yet."""
+    old, new = f"{folder(m)}/{m.NAME} Cell Spawn Profile.asset", profile_path(m)
+    if old == new or not os.path.exists(os.path.join(REPO, old)):
+        return False
+    os.makedirs(os.path.join(REPO, LIFE), exist_ok=True)
+    os.replace(os.path.join(REPO, old + ".meta"), os.path.join(REPO, new + ".meta"))
+    os.replace(os.path.join(REPO, old), os.path.join(REPO, new))
+    for path, was, now in ((new, r"(?m)^  m_Name: .*$", f"  m_Name: {m.KEY}"),
+                           (f"{folder(m)}/{m.NAME} Cell Config.asset", r"(?m)^  SpawnProfile: .*\n(?:  spawnProfileKey: .*\n)?", profile_lines(m))):
+        text = L.read(os.path.join(REPO, path))
+        text, n = re.subn(was, lambda _m: now, text)
+        if n != 1:
+            raise SystemExit(f"{path}: {n} lines to change where one was expected")
+        with open(os.path.join(REPO, path), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
     return True
 
 
@@ -651,19 +686,27 @@ def names(words=()):
     return 0
 
 
+def settle_listed(waiting_keys):
+    """Move the layouts and spawn profiles of cells that a branch from before ON_DEMAND or LIFE listed."""
+    done = [m for m in cells() if m.KEY not in waiting_keys]
+    for what, move, where in (("layout", move_layout, ON_DEMAND), ("spawn profile", move_life, LIFE)):
+        moved = sum(move(m) for m in done)
+        if moved:
+            print(f"{moved} listed cells had their {what} beside their config: moved to {where}")
+
+
 def list_waiting():
     """Write every waiting cell and species into the shared lists, and take its marker away."""
     import arenas
     keys, species = list(waiting.folders()), list(waiting.species())
-    moved = sum(move_layout(m) for m in cells() if m.KEY not in keys)        # listed by a branch from before ON_DEMAND
-    if moved:
-        print(f"{moved} listed cells had their layout beside their config: moved to {ON_DEMAND}")
+    settle_listed(keys)
     if not keys and not species:
         print("no cell or species is waiting to be listed")
         return 0
     for m in cells(keys) if keys else ():
         enlist(m)
         move_layout(m)
+        move_life(m)
         waiting.remove(m.KEY)
     if keys and not arenas.write(keys):
         return 1

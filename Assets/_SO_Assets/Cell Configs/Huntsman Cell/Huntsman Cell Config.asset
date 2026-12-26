@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: a5ff9007a8c7294aa33b2553059495a7, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: huntsman
   EnvironmentPrefab: {fileID: 5270000000000103, guid: b09643d1d7b560065e96f0184981399b, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

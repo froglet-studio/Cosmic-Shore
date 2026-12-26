@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 97a0faeb608dde4fc36fc01dd26b63ec, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: hermits
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f06727cced324f3bd8bf74cd0e25fe0, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

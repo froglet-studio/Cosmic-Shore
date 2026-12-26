@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: f3c8b1dcfcef9a7601b9ad0bfbc14eac, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: bismuth
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e6a55dcddc6b892c23cb61ab48310ba, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

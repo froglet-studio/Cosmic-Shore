@@ -14005,6 +14005,11 @@ referenced by its prefab until the cell is listed). The process is the `/cell-ma
   351 MB for all 1,298. A listed cell's prefab now names its layout (`layoutKey`); the file is in `Resources/WorldLayouts`, is loaded
   when the world is built and unloaded once decoded, as `PrismLayoutBake` does for the generated worlds. `cell.py list` moves it there;
   a waiting cell keeps it beside its config, out of the player build. The files are still 42 bytes a prism in the build.
+- **So are its plants and creatures** (2026-12-26). A cell config referenced its spawn profile, and a profile references every species of
+  the cell with its meshes, so the menu held the life of all 572 listed cells. A listed kit cell's config now names its profile
+  (`spawnProfileKey`); the profile is in `Resources/WorldLife` and `CellConfigDataSO.SpawnProfile` loads it the first time it is asked
+  for, then keeps it. Ask only for a cell that is about to be built. In a loop over cells ask `HasSpawnProfile`, which loads nothing.
+  Hand-made cells still reference theirs.
 - **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
   yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
   416 to 1176 units. The clip test finds nothing in the shipped Garland and Hesperides bakes and finds a planted clash.

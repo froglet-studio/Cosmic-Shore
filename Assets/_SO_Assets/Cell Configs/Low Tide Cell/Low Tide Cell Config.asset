@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: e6cceefc99e3e26580de21ca6a9c0abd, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: crab
   EnvironmentPrefab: {fileID: 5270000000000103, guid: f65166c3d806ebb4e73208a6dbcf7e2c, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

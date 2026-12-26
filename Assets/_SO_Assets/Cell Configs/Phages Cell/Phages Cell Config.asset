@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: aefbd6c69a54adf5862a27e10f3517a9, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: phages
   EnvironmentPrefab: {fileID: 5270000000000103, guid: a956bab520ab3e3ed414fa8f4d7183a0, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

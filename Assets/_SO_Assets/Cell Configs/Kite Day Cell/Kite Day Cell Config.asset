@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: ed72f1cd2bb816f4417d00c5ff4eacf4, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: kites
   EnvironmentPrefab: {fileID: 5270000000000103, guid: e932588783d30289fcd9783d644ea4aa, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

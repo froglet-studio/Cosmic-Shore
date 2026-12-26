@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: e15de0bfc779566ec21c67acfe974de0, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: urchins
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ee2ed093a7c46a40430525f457bba60, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 7f42240b21f10203d8ca672ef34bb98b, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: pelican
   EnvironmentPrefab: {fileID: 5270000000000103, guid: c5736ee515a72f7e7c6c2e5bad44497e, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

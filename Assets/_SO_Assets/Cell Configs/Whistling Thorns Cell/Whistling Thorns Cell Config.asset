@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 23a32c94e3cc7d998fec715b0fd375b3, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: thorns
   EnvironmentPrefab: {fileID: 5270000000000103, guid: bb8fb7825717bc0b26c759fec7580f3e, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

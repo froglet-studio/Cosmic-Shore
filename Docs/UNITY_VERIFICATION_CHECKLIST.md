@@ -40419,3 +40419,13 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 2. Toy Box, Cell Selector: go into Is This On, then Medusae, then back. Each must stand complete. Watch for a hitch as a cell loads.
 3. Memory Profiler at the main menu, before and after this change: the TextAsset total should fall by about 172 MB.
 4. Start a voyage and an arcade match in a picked world. Both must build it.
+
+## 🔴 A listed cell's plants and creatures loaded when it is entered (2026-12-26, `claude/cell-life-on-demand`, NOT RUN IN EDITOR)
+
+`CellConfigDataSO.SpawnProfile` loads a listed kit cell's profile from `Resources/WorldLife`. Two cells flown in Amoebius, both with all they grow.
+
+1. Run the edit-mode tests `ListedWorldMemoryTests` (needs Unity, never run) and `WorldLibraryTests`.
+2. Open Medusae Cell Config in the Inspector: Spawn Profile is empty and Spawn Profile Key says medusae. Open Barren or Garland: the profile is still set there.
+3. Toy Box, Cell Selector: go into Medusae, then Hollow Redwoods, then back. Plants grow and creatures arrive. Watch for a hitch on the way in.
+4. Memory Profiler at the main menu, before and after: mesh memory should fall. All of the gain shows only together with PR 3772.
+5. Start a voyage and an arcade match in a picked world, and a two-player one: the guest sees the same plants and creatures.

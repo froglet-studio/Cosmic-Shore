@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: e654e8295f9c0f55ea348993a4a490ef, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: seadragon
   EnvironmentPrefab: {fileID: 5270000000000103, guid: d9cbc03d11708fa36ff43d2d60f9c5d5, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

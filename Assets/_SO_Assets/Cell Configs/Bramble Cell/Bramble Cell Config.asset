@@ -23,7 +23,8 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 030219a4a1cdfa9806276897c2a21b05, type: 2}
+  SpawnProfile: {fileID: 0}
+  spawnProfileKey: bramble
   EnvironmentPrefab: {fileID: 5270000000000103, guid: 33375a504af263e85716baf6699bb1d0, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0

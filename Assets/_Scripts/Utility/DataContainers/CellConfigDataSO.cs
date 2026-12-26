@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 namespace CosmicShore.Utility
@@ -32,7 +33,51 @@ namespace CosmicShore.Utility
         public List<CellModifier> CellModifiers = new();
 
         [Header("Spawn Profiles")]
-        public SpawnProfileSO SpawnProfile;
+        [Tooltip("The plants and creatures of this cell. Empty on a listed world made by Tools/Build/cell_kit, which " +
+                 "names its profile below.")]
+        [FormerlySerializedAs("SpawnProfile")]
+        [SerializeField] SpawnProfileSO spawnProfile;
+
+        [Tooltip("The name of this cell's spawn profile in Resources/WorldLife, written by cell.py when the world is " +
+                 "listed. It is loaded the first time the profile is asked for, so a menu that lists the cell does not " +
+                 "hold its creatures. Read only when no profile is referenced above.")]
+        [SerializeField] string spawnProfileKey;
+
+        /// <summary>The Resources folder a listed world's spawn profile is loaded from.</summary>
+        public const string OnDemandFolder = "WorldLife";
+
+        [System.NonSerialized] SpawnProfileSO _loadedProfile;
+        [System.NonSerialized] bool _profileMissing;       // said once: HUDs ask every frame
+
+        /// <summary>
+        /// The plants and creatures of this cell, or null when it has none. A named profile is read from Resources the
+        /// first time it is asked for and kept. That loads every creature in it, so ask only for a cell that is about to be
+        /// built, never in a loop over a list of cells: use <see cref="HasSpawnProfile"/> there.
+        /// </summary>
+        public SpawnProfileSO SpawnProfile
+        {
+            get
+            {
+                if (spawnProfile) return spawnProfile;
+                if (_loadedProfile || _profileMissing || string.IsNullOrEmpty(spawnProfileKey)) return _loadedProfile;
+                _loadedProfile = Resources.Load<SpawnProfileSO>($"{OnDemandFolder}/{spawnProfileKey}");
+                _profileMissing = !_loadedProfile;
+                if (_profileMissing)
+                    CSDebug.LogError($"[{nameof(CellConfigDataSO)}] {name}: no spawn profile Resources/{OnDemandFolder}/{spawnProfileKey}. " +
+                                     "Write the cell again with python3 Tools/Build/cell_kit/cell.py", this);
+                return _loadedProfile;
+            }
+            set
+            {
+                spawnProfile = value;
+                spawnProfileKey = null;
+                _loadedProfile = null;
+                _profileMissing = false;
+            }
+        }
+
+        /// <summary>True when the cell has a spawn profile. Loads nothing.</summary>
+        public bool HasSpawnProfile => spawnProfile || !string.IsNullOrEmpty(spawnProfileKey);
 
         [Header("Boot")]
         [Tooltip("This is the world a freestyle scene BOOTS into (CellTypeChoiceOptions.EnvironmentFree). " +

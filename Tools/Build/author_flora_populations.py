@@ -50,6 +50,7 @@ Usage:
     python3 Tools/Build/author_flora_populations.py --check    # verify, exit 1 on drift
 """
 
+import itertools
 import os
 import re
 import sys
@@ -307,7 +308,8 @@ def collect_targets(guids, defaults):
     flora_guid = script_guid("Assets/_Scripts/Utility/DataContainers/FloraConfigurationSO.cs")
 
     referenced = []
-    for root, _, files in os.walk(SO):
+    profiles = (os.walk(SO), os.walk(os.path.join(REPO, "Assets", "Resources", "WorldLife")))        # a listed cell's is in WorldLife
+    for root, _, files in itertools.chain(*profiles):
         for name in sorted(files):
             if not name.endswith(".asset"):
                 continue
