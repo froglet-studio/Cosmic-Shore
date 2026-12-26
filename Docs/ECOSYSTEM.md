@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down** (2026-12-25), three cells:
+
+- **There Is Still Room on the Top**: A train on a long low viaduct, full inside and full on the roof, going right round the world, with a family running after it carrying a mattress.
+- **Would Somebody Give Me a Hand**: Cable cars on a street as steep as a wall, with tall houses down both sides, and a wooden turntable at the bottom where a car is being pushed round by hand.
+- **He Has Not Taken the Mast Down**: A wooden bridge like a rainbow, made of beams that hold each other up, covered in market stalls, with a boat coming at it that has not taken its mast down.
+
 **If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are** (2026-12-25), three cells:
 
 - **If It Holds Them It Will Hold You**: A road hung on wires between two stone towers, high over a river, with twenty-one elephants walking across it to show everybody that it is safe.

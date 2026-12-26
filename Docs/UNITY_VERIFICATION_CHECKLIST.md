@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Still Room on the Top, Would Somebody Give Me a Hand, He Has Not Taken the Mast Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Still Room on the Top**: Fly down the roof of the train from behind, over all of the hats, and out past the engine, then come back underneath through the arches.
+2. **Would Somebody Give Me a Hand**: Start at the turntable and climb the street between the houses, with a cable car on your left, then go over the top and all the way down the other side.
+3. **He Has Not Taken the Mast Down**: Fly along the bridge between the two rows of stalls, then turn back and go under it, past the mast and everybody who is shouting.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "If It Holds Them It Will Hold You, Everybody Is Moving, Including the Church, The Horse Knows Where They Are". Never run in Unity. Toy Box, Cell Selector.
