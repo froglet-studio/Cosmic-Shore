@@ -221,6 +221,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "henodus": ("henodus", "placodont", "cyamodus", "psephoderma"),
  "edestus": ("edestus", "scissor-tooth", "scissor tooth", "helicoprion", "eugeneodont"),
  "gerrothorax": ("gerrothorax", "plagiosaur", "temnospondyl"),
+ "cotylorhiza": ("fried egg", "fried-egg", "egg-yolk", "egg yolk", "cotylorhiza"),
+ "cyanea": ("lion's mane", "lions mane", "cyanea"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
