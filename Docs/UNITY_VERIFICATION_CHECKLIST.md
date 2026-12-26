@@ -3104,6 +3104,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Last Inch Opens by Itself, You Look as If You Have Not Eaten, She Weighs the Same as a Twopence, There Is Nothing the Matter With Her Wing, It Has Got Two, You Are Standing in the Wrong Place, It Did Not Care for the Ground, The Water Goes Up First, It Has Got You Down for a New Coat, Everybody Else Has Gone In and You Left It at the Bottom of the Mountain (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Last Inch Opens by Itself**: follow the bill down from the head to the worm. Is it a curlew at first sight?
+2. **You Look as If You Have Not Eaten**: do you see who is giving what to whom?
+3. **She Weighs the Same as a Twopence**: fly in at the door of the nest and out past the young ones. Is there room?
+4. **There Is Nothing the Matter With Her Wing**: do you see the fox or the bird first, and do you find the eggs?
+5. **It Has Got Two, You Are Standing in the Wrong Place**: fly to the exact side of it. Do the two horns become one?
+6. **It Did Not Care for the Ground**: fly round the back, down the tail. Can you find who is in the pouch?
+7. **The Water Goes Up First**: fly low over its back through the drops. Are they too thick?
+8. **It Has Got You Down for a New Coat**: fly under the arch. Then find the one that is pretending to be a twig.
+9. **Everybody Else Has Gone In**: fly between the legs, just over the wave. Does it look like weather?
+10. **You Left It at the Bottom of the Mountain**: do you see a car, and does the core read as its headlamp?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Went the Other Way, There Is One Under Your Left Foot, It Was Going So Well, He Has Brought It on His Front, She Does My Ears on Thursdays, It Gets in the Way of Dinner, He Is Only Showing Them That He Could, It Is Not a Cold, One Round Bite, That Was Not a Rock, Please Do Not Stroke It, It Makes Its Own Bed Every Night, Everybody In, Quickly, It Has About Nine Seconds Left, He Came as Soon as He Heard, Twenty Thousand, and Then Bed, It Has Somebody Else's Legs On, Is Anybody Sitting Here and He Will Know When It Is Time (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

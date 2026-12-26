@@ -16456,6 +16456,21 @@ And nineteen more, about dinner, about not being dinner, and about looking after
 
 They ask for creatures that eat a little of something large and leave it well, that give away a part of themselves to get out of being eaten, and that carry something home for somebody else.
 
+And ten more, most of them true stories:
+
+- **The Last Inch Opens by Itself**: a curlew on the mud with its bill let down round the core, and a worm at the other end.
+- **You Look as If You Have Not Eaten**: the leopard seal who kept bringing penguins to a photographer, coming round the core with one.
+- **She Weighs the Same as a Twopence**: a harvest mouse with a foot on each of two stalks, over her nest, and the core in the nest.
+- **There Is Nothing the Matter With Her Wing**: a plover pretending to be hurt, to lead a fox away from her eggs. The core is an egg.
+- **It Has Got Two, You Are Standing in the Wrong Place**: an oryx on a dune, seen from the side, which may be where unicorns come from.
+- **It Did Not Care for the Ground**: a tree kangaroo sitting round the core on a branch, with somebody looking out of its pouch.
+- **The Water Goes Up First**: an alligator bellowing, bent up at both ends, with the water dancing on its back.
+- **It Has Got You Down for a New Coat**: an inchworm in the middle of a step, measuring the core.
+- **Everybody Else Has Gone In**: a storm petrel walking on the sea in a gale.
+- **You Left It at the Bottom of the Mountain**: a kea taking the wipers off a car, and the core is the headlamp.
+
+They ask for creatures that do something for somebody else that makes no sense until you know the story: feeding a stranger, limping for a fox, or shouting at a pond until it stands up.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
