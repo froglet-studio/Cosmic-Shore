@@ -151,12 +151,13 @@ def edge(w):
         for j in range(9):
             q = math.tau * j / 10 + k
             o = a * math.cos(q) + b * math.sin(q)
-            w.plate(u * (POND + 13) + o * r * 0.55, u, o, (math.tau * r * 0.62 / 10, 7, r), C if k % 3 else B)
+            w.plate(u * (POND + 17) + o * r * 0.80, u, o, (0.35 * r, 8, r * 0.46), C)
+        w.plate(u * (POND + 17), u, a, (0.72 * r, 8, 0.72 * r), B if k % 3 else C)
         if k % 3 == 0:
             for j in range(7):
                 q = math.tau * j / 7
                 o = a * math.cos(q) + b * math.sin(q)
-                w.plate(u * (POND + 34) + o * 13, o - u * 0.4, u + o * 0.7, (13, 5, 36), A)
+                w.plate(u * (POND + 44) + o * 22, o - u * 0.4, u + o * 0.7, (13, 5, 32), A)
     w.part = "reed"
     for k in range(46):
         q = 2.39996 * k
@@ -166,7 +167,7 @@ def edge(w):
         tall = 350 + 60 * ((k * 0.618) % 1)
         lean = W.unit(d + s * 0.10 * math.sin(k) + f * 0.10 * math.cos(2 * k))
         for g in range(6):
-            w.plate(d * (G0 + 4) + lean * tall * (g + 0.5) / 6, s, lean, (11 - g, 7, tall / 6 * 0.96), W.BLUE if g < 3 else C)
+            w.plate(d * (G0 + 4) + lean * tall * (g + 0.5) / 6, s, lean, (11 - g, 7, tall / 6 * 0.96), W.BLUE if g < 2 else C)
         if k % 3 == 0:
             w.plate(d * (G0 + 4) + lean * (tall + 34), s, lean, (21, 21, 62), B)
 
@@ -185,7 +186,7 @@ def below(w):
         for g in range(5):
             r = (8, 15, 18, 14, 7)[g]
             for z in (-1, 1):
-                w.plate(c + f * (2 - g) * 19 + x * z * r * 0.5, x * z + f * 0.1, f, (r * 2, 6, 18), A if g % 2 else W.BLUE)
+                w.plate(c + f * (2 - g) * 19 + x * z * r * 0.5, x * z + f * 0.1, f, (r * 2, 6, 18), (C if k % 2 else A) if g % 2 else W.BLUE)
         for z in (-1, 1):
             w.plate(c - f * 62 + u * 11 * z, x, -f + u * 0.8 * z, (12, 5, 27), A)
 
