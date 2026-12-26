@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Slid In Again, It Is Uphill, and the Barrels Know It, It Is Only a Stick at the Moment** (2026-12-25), three cells:
+
+- **It Has Slid In Again**: A great ditch cut round the whole world with seven shelves on each side, orange and purple and plain, and steam shovels and little trains at work on all of them. In one place the hill has come down over everything and four trains are sticking out of it
+- **It Is Uphill, and the Barrels Know It**: A hill town with one orange street that winds round and round it to a tower at the top, and eight pairs of people pushing enormous barrels up it. Every part of town has its own colour out of the windows, and one barrel is on its way back down
+- **It Is Only a Stick at the Moment**: A belt of small new trees right round the world, each in its own half moon of earth, with great dunes coming at it from one side and grass and big trees on the other. In the middle stands an enormous goat with one of the trees in its mouth, and the boy whose job it is has hold of a rope
+
 **She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here** (2026-12-25), three cells:
 
 - **She Does Not Care for the Yellow**: An enormous elephant half painted, with ladders against her and six people round her with pots, and seventeen more who are finished walking right round the world in a row with lamps on their backs. There are flowers on their sides and rings on their toes, and a town with domes and arches on both sides of the street

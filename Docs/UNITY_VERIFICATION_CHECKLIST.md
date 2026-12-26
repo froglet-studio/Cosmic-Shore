@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Slid In Again, It Is Uphill, and the Barrels Know It, It Is Only a Stick at the Moment (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Slid In Again, It Is Uphill, and the Barrels Know It, It Is Only a Stick at the Moment". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Slid In Again**: Fly along the bottom of the ditch under the steam shovels, climb over the slide past the buried trains, and find the man in charge at the top
+2. **It Is Uphill, and the Barrels Know It**: Follow the street up from the bottom behind the barrels, round the bends between the houses, and finish at the painted cloth on the tower
+3. **It Is Only a Stick at the Moment**: Go along between the rows of half moons with the dunes beside you, and then come back and get the goat to let go
+4. Frame rate in each with the plants grown.
+
 ## 🔴 She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here". Never run in Unity. Toy Box, Cell Selector.
