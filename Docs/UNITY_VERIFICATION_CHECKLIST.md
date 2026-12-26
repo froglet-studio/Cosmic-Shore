@@ -4549,7 +4549,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: And Then There Was No Hill and 18 more small worlds (waiting to be listed)
+## 🔴 Cell kit: And Then There Was No Hill and 26 more small worlds (waiting to be listed)
 
 Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cells are listed.
 
@@ -4572,6 +4572,14 @@ Not opened in Unity. They come into Toy Box, Cell Selector when the waiting cell
 17. **Give It a Push**: Look along the side for the daylight under a puck, then go round the track twice. Are you back the right way up?
 18. **Four Minutes Left**: Fly out along one spiral from a star to the edge. Do the ripples look as if they are moving?
 19. **One Word Wrong**: Go into the open clam and find the two cuts. Is it clear what is being cut?
+20. **Nobody Can Go and Fix It**: Fly in between the sheets, then up to the mirror. Can you find the screwdriver?
+21. **Up the Middle and Down the Sides**: Go up with the gold, over the top and down with the teal. Does it bring you back to where you started?
+22. **It Has Been Very Quiet Lately**: Follow the sea floor down past the core and come up through a volcano. Can you see the house on the edge?
+23. **Now, Now, Now**: Follow the gold from the lump, over the bridge and down both sides. Does it read as one message on its way?
+24. **It Was Brighter Than All the Others**: Fly in between the fingers and out along a jet. Does it feel as if it is still going outwards?
+25. **Take Your Coat Off First**: Go in from above and out below, past the hands. Can you tell that they are holding the core?
+26. **It Fits, It Clicks, It Locks**: Go in through the front, look at the lid from below, and find the lock that is undone. Can you see that the walls are woven?
+27. **It Is Not for Nothing**: Fly along the tube from the stone to the closed end. Is it clear who is hiding in there?
 
 ## 🔴 Cell kit: Do Not Take Your Eye Off It and 19 more small worlds (waiting to be listed)
 

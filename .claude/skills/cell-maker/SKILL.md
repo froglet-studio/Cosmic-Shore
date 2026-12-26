@@ -601,6 +601,10 @@ Lessons from the pictures so far:
 - **A lattice round the core does not read.** The inside of ice was drawn three times, with 250 small balls, 70 big ones and bold bars: the core breaks the pattern in the middle and what is near swells over what is far. Take one ring, one sheet or one knot out of the pattern instead.
 - **A thing that floats needs daylight under it in the first picture.** The pucks on their track (`goesroundallnight`) looked parked until the opening camera went low, the gap went from 118 to 196 and the fog over it was cut by half.
 - **Open something and look in.** The gene cutter (`onewordwrong`) from above was a purple lump; from in front, between its two shells, it was the best picture of its batch. Put the opening camera where the mouth is.
+- **Cut a slice through a big thing.** One plate of the world going under another (`quietsofar`) is clear at once as a slice with the core in the bend; the same story as a whole ocean floor needs six pictures. Give the slice one small thing to love, big enough to see: the house went from 50 to 95 wide before anybody could find it.
+- **Let the core be the one it is happening to.** The gate in a nerve (`coatoff`) did not read with the core below and a small ball in the hands. With the core in the hands it did.
+- **Draw all four pictures, then give the first place to the strongest.** The view that was planned as the opening was the weaker one in four cells out of eight.
+- **A box, a shell or a wall that shares one material takes one team to a side.** The folded box (`foldedabox`) was one teal mass with all the weight in one team; teal walls, gold ends and a purple lid show the folding and balance by themselves.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
