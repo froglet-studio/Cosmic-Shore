@@ -2631,6 +2631,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 74246dbaf5080541ba11611aea8a28c3, type: 2}
     - {fileID: 11400000, guid: 0ce41025fb54d4394d10bfa7963ce666, type: 2}
     - {fileID: 11400000, guid: 16953aafe2e78bd2956617a7b6ead084, type: 2}
+  - Name: Synthetoceras
+    ElementConfigs:
+    - {fileID: 11400000, guid: fb07e45407dcb0a2517a505ac19ec2a8, type: 2}
+    - {fileID: 11400000, guid: 562754b0c8db3a2653344a6d45b53c44, type: 2}
+    - {fileID: 11400000, guid: b719813365560d709f3ca062358a07d7, type: 2}
+    - {fileID: 11400000, guid: cb4f954c15b189a0ece2cadde3a69ec7, type: 2}
+  - Name: Gnathonemus
+    ElementConfigs:
+    - {fileID: 11400000, guid: c34cd2d7ad172ee604bb1875b1858b8d, type: 2}
+    - {fileID: 11400000, guid: 7c822fedeae6d48aaeb2fcbd49affbbe, type: 2}
+    - {fileID: 11400000, guid: 8d9870554d784ccb6bc32dfea393deb7, type: 2}
+    - {fileID: 11400000, guid: 6e715c2cc48d5ebeff5230b978bd286a, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4597,6 +4609,10 @@ MonoBehaviour:
     Description: "A Deinocheirus: for forty years it was a pair of arms, and everybody was right to worry."
   - Species: Centrocercus
     Description: "A sage grouse: a fan of needles behind, two bare round sacs in front, and a noise like a cork."
+  - Species: Synthetoceras
+    Description: "A Synthetoceras: a slingshot with a deer behind it."
+  - Species: Gnathonemus
+    Description: "An elephantnose fish: it hums, and feels what bends the hum with one long finger."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
