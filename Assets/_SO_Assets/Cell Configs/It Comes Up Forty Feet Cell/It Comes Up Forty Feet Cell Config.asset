@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Comes Up Forty Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Comes Up Forty Feet
+  Description: It does it every year. It starts at the bottom, and it is only wet feet, and everybody says it will not come any higher. And then it is up to the knees. And then somebody's front door is a hole in a tree with a fish looking out of it. And the monkeys go upstairs, and the ants all hold hands and make a raft, and the river just comes in and has a look round. And there are dolphins. There are pink ones. And they have got no business in a wood at all, and they are having a lovely time. They go in and out, they are playing it, whoever touches a tree is out. And there is a fish as big as a man, and he only eats figs. He is waiting. He is looking up. And there is a plop. And that up there, that long thing, that is the bottom of a boat, and there is a man in it, and he is picking the flowers off the top of a tree. Fly in under the boat, round the light, in and out of the trees, and up through the roof. You will not need to hold your breath. It is only until June.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 593664afbce5ac465fe07c26afd59934, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: daf759fc04616c10df61642c0441c274, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 29963200
+    RestlessExitVolume: 29960000
+    FrenzyEnterVolume: 30011600
+    FrenzyExitVolume: 30002000

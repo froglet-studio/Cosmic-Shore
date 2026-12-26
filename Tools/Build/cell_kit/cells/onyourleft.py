@@ -146,7 +146,7 @@ SHOTS = {
     "hammer": eye(at(4.9, 560, -430), at(4.40, 830, 160), 104),
     "outside": eye(np.array([120, 520, 1020]), [0, 160, 0], 110),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Barometer"}
 FLORA = [
     {"species": "Daffodil", "element": "Time", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Hops", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

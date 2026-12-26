@@ -11,6 +11,7 @@ import math
 import os
 import re
 import subprocess
+import time
 
 HERE = "Tools/Build/cell_kit/cells"
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -25,6 +26,17 @@ def out(*args):
     if r.returncode:
         raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
     return r.stdout
+
+
+def fetch(*what):
+    """Two of these run side by side want the same refs, and git lets only one write each: the loser tries again."""
+    for wait in (1, 2, 4, 8, 0):
+        ran = subprocess.run(["git", "fetch", "-q", "origin", *what], capture_output=True, text=True, cwd=REPO)
+        if not ran.returncode:
+            return
+        if "cannot lock ref" not in ran.stderr or not wait:
+            raise SystemExit(f"git fetch: {ran.stderr.strip()[:200]}")
+        time.sleep(wait)
 
 
 def texts(ref, paths):
@@ -45,7 +57,7 @@ def cells():
     def listed(ref):
         return [p for p in out("git", "ls-tree", "--name-only", ref, HERE + "/").split("\n") if p.endswith(".py")]
 
-    out("git", "fetch", "-q", "origin", "bleeding-edge")
+    fetch("bleeding-edge")
     trunk = listed("origin/bleeding-edge")
     yield f"bleeding-edge, {len(trunk)} cells", texts("origin/bleeding-edge", trunk)
     repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
@@ -58,7 +70,7 @@ def cells():
         page += 1
     yield f"and {len(pulls)} open pull requests", []
     if pulls:
-        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
+        fetch("--no-tags", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
     told_of = set(trunk)                                                     # one pull request is often built on another: a cell is told once, under the first that has it
     for number, title in sorted(pulls, key=lambda pull: int(pull[0])):
         ref = f"refs/cells/pr{number}"
@@ -68,12 +80,24 @@ def cells():
             yield f"#{number} {title}", texts(ref, new)
 
 
+def older():
+    """{key: textbook words} for the science cells made before there were SUBJECT lines."""
+    with open(os.path.join(REPO, os.path.dirname(HERE), "subjects.txt"), encoding="utf-8") as f:
+        return dict(line.strip().split(": ", 1) for line in f if ": " in line and not line.startswith("#"))
+
+
 def says(path, text):
     """(name, what it is, description) as a cell file states them."""
     name = re.search(r'(?m)^NAME = (["\'])(.+?)\1', text)
     about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
     told = re.search(r'(?m)^DESCRIPTION = (["\'])(.+?)\1$', text)
-    return name.group(2) if name else path, " ".join(about.group(1).split()) if about else "", told.group(2) if told else ""
+    return name.group(2) if name else path, " ".join(filter(None, (" ".join(about.group(1).split()) if about else "", plainly(text)))), told.group(2) if told else ""
+
+
+def plainly(text):
+    """What a cell is in textbook words, from its SUBJECT line. A story told round its subject never names it, so no other story finds it."""
+    plain = re.search(r'(?m)^SUBJECT = (["\'])(.+?)\1$', text)
+    return plain.group(2) if plain else ""
 
 
 def stems(text):
@@ -111,12 +135,35 @@ def nearest(mine, others, count=3):
     return sorted(found, reverse=True)[:count]
 
 
+def alike(plain, others, count=6):
+    """[(weight, key, name, about, the words they share)]: the cells whose first line or SUBJECT holds the most, and the rarest, of these textbook words.
+
+    Not a score between 0 and 1 like `nearest`: a story of a hundred words round one telling word hides it there. "The inside of a phone's battery" came
+    nowhere near "Inside a lithium battery" (0.13), and a second battery was drawn.
+    """
+    said = {key: set(stems(about)) for key, (_name, about, _told) in others.items()}
+    common = collections.Counter(w for words in said.values() for w in words)
+    mine, found = set(stems(plain)), []
+    for key, words in said.items():
+        shared = sorted(mine & words, key=lambda w: common[w])
+        if shared:
+            found.append((sum(math.log(len(others) / common[w]) ** 2 for w in shared) / 10, key, others[key][0], others[key][1], shared))    # squared: one rare word beats three common ones
+    return sorted(found, reverse=True)[:count]
+
+
+def tell(found):
+    for score, _key, name, about, shared in found:
+        print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
+
+
 def near(files):
     """For each cell file, finished or only its first line, NAME and DESCRIPTION, the three cells most like it, and whether its key or its name is gone already."""
-    known = {}
+    known, words = {}, older()
     for _where, told in cells():
         for path, text in told:
-            known[os.path.basename(path)[:-3]] = says(path, text)
+            key = os.path.basename(path)[:-3]
+            name, about, story = says(path, text)
+            known[key] = name, f"{about} {words[key]}" if key in words else about, story
     seen = collections.Counter(w for name, about, told in known.values() for w in set(stems(" ".join((name, about, told)))))
     print(f"read {len(known)} cells. {READ_IT} or more: very likely the same subject. {FREE:.2f} or more: read that cell first. Under that: nearly always free.")
     for file in files:
@@ -137,6 +184,13 @@ def near(files):
             word = [w for w in set(stems(name)) if w in said and seen[w] <= RARE]
             if k != key and word:
                 print(f"  READ  named after a rare word of yours, {' '.join(word)}: {name}: {about[:110]}")
-        for score, _key, name, about, shared in nearest(mine, {k: v for k, v in known.items() if k != key}):
-            print(f"  {'SAME?' if score >= READ_IT else 'READ ' if score >= FREE else '     '} {score:.2f} {name}: {about[:110]} [{' '.join(shared)}]")
+        others = {k: v for k, v in known.items() if k != key}
+        tell(nearest(mine, others))
+        plain = plainly(text)
+        if plain:
+            print(f"  in plain words: {plain[:120]}\n  read each of these, whatever its place: they say most of those words themselves")
+            for weight, _key, name, about, shared in alike(plain, others):
+                print(f"        {weight:4.1f} {name}: {about[:130]} [{' '.join(shared[:5])}]")
+        else:
+            print('  Give it a line SUBJECT = "..." that says in textbook words what it is, and run this again: a story hides its subject.')
     return 0

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Two Minutes and Then Leave It to Stand Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Two Minutes and Then Leave It to Stand
+  Description: It is a tin box, and there are waves in it, and they cannot get out by the holes in the door because the holes are too small. They go across, and they come back, and where they meet going both ways they stand still. In some places it is all shaking and in others there is nothing doing at all. All the water in the pie has a front and a back and is trying to face the right way, and the right way changes five thousand million times in a second. So that is hot. But the middle of the pie is sitting where there is nothing doing. That is why it goes round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 19f5e133403cbc8c4eb6a4ae521c6ab1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0792444366767d17bef92ef4de78ad4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 28548200
+    RestlessExitVolume: 28545000
+    FrenzyEnterVolume: 28594600
+    FrenzyExitVolume: 28585000

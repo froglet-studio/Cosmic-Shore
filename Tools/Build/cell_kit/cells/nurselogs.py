@@ -129,7 +129,7 @@ SHOTS = {
     "inside": look(1, -520, 540, 10, 300, 522, 88),
     "arches": look(2, -560, 560, 14, 200, 520, 88),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Foam", "cytoplasm": ("Spore", "layers"), "sky": "Shafts"}
+PARTS = {"nucleus": "Cone", "membrane": "Toadstools", "cytoplasm": ("Needles", "layers"), "sky": "Shafts"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
     {"species": "Fiddlehead", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},

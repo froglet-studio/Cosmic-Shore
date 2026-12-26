@@ -14282,9 +14282,9 @@ ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the sma
 - **It Is Only a Pipe, Gerald**: A pipe that goes right round the world in zigzags, so that it can stretch, and it stands on legs so that the caribou can walk under it. Nearly all of them have. Gerald has stopped to look at it.
 - **They Do Not Answer Back**: A village in the hills where nearly everybody moved away, and somebody made a doll of each of them and put it where they used to be. There are some at the bus stop, some in the field and two at school. One of the people is real, and she is waving.
 
-**It Makes Its Own Weather, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
+**It Is Only Steam, He Has Gone Back for His Hat, He Has Run Out of Flat** (2026-12-25), three cells:
 
-- **It Makes Its Own Weather**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.
+- **It Is Only Steam**: Six cooling towers with nothing inside them but rain, and their clouds going off downwind together. One has a piece missing at the bottom, so you can go in. On the far side there are people fishing, because the water is warm.
 - **He Has Gone Back for His Hat**: A wire between two towers, and one person on it with a long bending pole, who was nearly across. Everybody in the square has their face up. The hat is on the other tower.
 - **He Has Run Out of Flat**: A car with a jet engine in it, going for the record on a dried-up salt lake that goes right round the world. The bang is spreading out behind it, and so is a wall of dust that has got all the way round to the front.
 

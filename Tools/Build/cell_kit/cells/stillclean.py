@@ -206,7 +206,7 @@ SHOTS = {
     "shots": look(W.unit(SPOTS[6] + SPOTS[9]) * 880, SPOTS[9] * 620, 98, SPOTS[6]),
     "low": by(7, 420, -200, 130, 150, 98),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Cilia", "cytoplasm": ("Bubbles", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Iris", "membrane": "Cilia", "cytoplasm": ("Bubbles", "clumps"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

@@ -24,6 +24,23 @@ namespace CosmicShore.Gameplay
     }
 
     /// <summary>
+    /// Which shards of a field are its second kind (<see cref="SnowChanger"/>'s companion): every
+    /// <c>every</c>-th one. Below 2 there is no second kind. Each kind's shards are numbered without gaps, however many
+    /// the field holds, so a growing field never moves one.
+    /// </summary>
+    public static class CytoplasmKinds
+    {
+        /// <summary>Is shard <paramref name="i"/> the second kind?</summary>
+        public static bool IsCompanion(int i, int every) => every > 1 && i % every == every - 1;
+
+        /// <summary>How many of the first <paramref name="count"/> shards are the second kind.</summary>
+        public static int Companions(int count, int every) => every > 1 ? count / every : 0;
+
+        /// <summary>Shard <paramref name="i"/>'s number among the shards of its own kind.</summary>
+        public static int Slot(int i, int every) => IsCompanion(i, every) ? i / every : i - Companions(i, every);
+    }
+
+    /// <summary>
     /// Where the shards of a cytoplasm gather. A place is drawn evenly in the cell, then kept with the chance
     /// <see cref="Density"/> gives it, so the shard COUNT never changes with the layout and no part of the cell is ever
     /// empty: the shards are how a pilot finds the crystal. No layout has an up. Twin of

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Half of Them Will Have Gone and Nobody Can Say Which Cell Config
+  m_EditorClassIdentifier:
+  CellName: Half of Them Will Have Gone and Nobody Can Say Which
+  Description: It is a small clear crystal out of some very old sand, and when it was made it shut a few heavy atoms up inside it. They are not going to last. Now and then one goes off, all by itself, for no reason that there is, and it is something else, and it will be something else again, down fourteen stairs, and it stops at lead. You can't say which will go next. You can say when half will have gone. So somebody counts the ones that are left and the ones that are lead. This one says four thousand million years and four hundred million more, and that is before there was a proper floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c0e7d3139493f9eb90b78dc5b52e0c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb9f5066976a1f972db794ae32d9dafb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 34223200
+    RestlessExitVolume: 34220000
+    FrenzyEnterVolume: 34269600
+    FrenzyExitVolume: 34260000

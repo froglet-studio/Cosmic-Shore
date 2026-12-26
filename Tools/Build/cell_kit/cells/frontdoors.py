@@ -308,7 +308,7 @@ SHOTS = {
     "farm": look(W.unit(SITES[0] + SITES[3]) * 600, SITES[0] * 650, 104, SITES[0]),
     "three": look(W.unit(SITES[4] + SITES[5]) * 980, W.unit(SITES[4] + SITES[5]) * 480, 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

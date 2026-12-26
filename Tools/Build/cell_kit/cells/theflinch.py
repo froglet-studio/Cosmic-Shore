@@ -115,7 +115,7 @@ SHOTS = {
     "shut": {"pos": (TOUCH * 1090 + W.tangent_pair(TOUCH)[0] * 260).tolist(), "target": (TOUCH * 760).tolist(), "fov": 92},
     "open": {"pos": (-TOUCH * 1100 + W.tangent_pair(TOUCH)[1] * 240).tolist(), "target": (-TOUCH * 760).tolist(), "fov": 92},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Spore", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Spore", "clumps"), "sky": "Veil"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 10, "cap": 15, "sites": W.BED, "scale": 1.0},
     {"species": "Fiddlehead", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},

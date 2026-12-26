@@ -229,7 +229,7 @@ SHOTS = {
     "blob": by(2, 330, 60, 150),
     "kite": look(KITE * 760 + np.cross(KITE, Z) * 430, KITE * 780, 94, KITE),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Cilia", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Cilia", "cytoplasm": ("Leaf", "streams"), "sky": "Barometer"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Barley", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

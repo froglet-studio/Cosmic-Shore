@@ -16,7 +16,7 @@ KEY = "giraffes"
 SEED = 191
 NAME = "Two Long Necks"
 DESCRIPTION = "Two giraffes have wound their necks round the core and each other. Ride one neck up in a spiral, cross to the other on the way, and come out between the two heads."
-PARTS = {"nucleus": "Druse", "membrane": "Tussock", "cytoplasm": ("Feather", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Antlers", "membrane": "Tussock", "cytoplasm": ("Feather", "even"), "sky": "Neighbour"}
 ORIGIN = {
     "maker": "two living giraffes that reached for the core from opposite sides and met",
     "today": "creatures pass through one another's paths and never touch",

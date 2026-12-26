@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Nearly Caught It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Nearly Caught It
+  Description: He is the fastest man in the world, and he gave the tortoise a start, because it was only fair. By the time that he has got to where the tortoise was, it has gone on a bit. So he runs that bit. And by the time he has done that, it has gone on again. It is a smaller bit, but it is a bit. You can see where this is going, and it isn't. There is always one more bit to do. A man in a hot country said so, two and a half thousand years ago, and nobody could tell him what was wrong with it. They could all go outside and run past a tortoise. That was not the point. The tortoise knows that he is there. It is not hurrying. It has got a piece of lettuce in its mouth, and it has read the book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a1e99afb6e9d3c7518dd090fa4dcbd6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2034cc81db058a493968be2cab509e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 13200200
+    RestlessExitVolume: 13197000
+    FrenzyEnterVolume: 13247600
+    FrenzyExitVolume: 13238000

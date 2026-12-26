@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Looked at It for Three Months First Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Looked at It for Three Months First
+  Description: It looked like a bit of an old bottle. It had been down there for a thousand million years, and then it was in a box on his table, and he looked at it for three months. If you hit it in the right place it comes in two as clean as anything. If you hit it in the wrong place it comes in a hundred. They say that he fainted. After that it is only rubbing, with a wheel and its own dust, because nothing else will touch it. There are fifty-seven sides. They are not for looking pretty. The light comes in at the top, and it hits the bottom at a slant and it can't get through, so it goes across and hits the other side, and it comes back out of the top with its colours undone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6574b9abb59d8140cc0749975ba8f7d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e1d6a4433eb97a49744db4b5f5e8e77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 40960200
+    RestlessExitVolume: 40957000
+    FrenzyEnterVolume: 41006600
+    FrenzyExitVolume: 40997000

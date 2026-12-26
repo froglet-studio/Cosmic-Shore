@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Rich Until Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Rich Until Lunch
+  Description: They found it at about nine o'clock. It was sticking out of the wall, and it was gold, and there was a lot of it. So they all threw their hats up. One of them has been dancing. One of them has bought a horse, or he has at least told a man that he is going to. One of them has written a letter to his wife and it says, dear Ann, sell the pig. Only it is a bit square, for gold. Every bit of it has got corners. You could play a game with it. It has got very thin lines on it, all going one way on this side and all going the other way on the next side, as if somebody had been round with a comb. There is an old man sitting at the back who has seen some before. He has not said anything yet. He is going to let them have their dinner first. The core is the big one. It did not tell them that it was gold. Nobody asked. It is iron, mostly, and it is very proud of its corners.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a81e6e9c4461f319d7a5363d660a22ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 648479f4f5a8b43515226d7162c74781, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 265580200
+    RestlessExitVolume: 265577000
+    FrenzyEnterVolume: 265716600
+    FrenzyExitVolume: 265707000

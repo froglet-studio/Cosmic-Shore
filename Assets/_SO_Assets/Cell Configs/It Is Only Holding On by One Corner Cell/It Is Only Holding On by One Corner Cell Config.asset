@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Holding On by One Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Holding On by One Corner
+  Description: You can move it with your tongue. You can move it right over flat, and it makes a noise, and your brother has gone out of the room. It used to have a long root like all the others. Somebody has been eating it from underneath. There is a big one down there, that was made before you could walk, and it has been waiting for the room, and it is coming up whether anybody has gone or not. It is not even cross. It just dissolves whatever is in the way. Dad has tied one end of a thread round it, and he has tied the other end to the door. He says that he will count to three. He is going to do it on two, he always does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: deb296fa0a9efa0ae1046804664f521a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6145131f429cc3079c0695b65b0ad28d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 16873200
+    RestlessExitVolume: 16870000
+    FrenzyEnterVolume: 16919600
+    FrenzyExitVolume: 16910000

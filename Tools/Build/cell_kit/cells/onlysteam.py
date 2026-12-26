@@ -10,7 +10,7 @@ import world as W
 
 KEY = "onlysteam"
 SEED = 4074
-NAME = "It Makes Its Own Weather"
+NAME = "It Is Only Steam"
 DESCRIPTION = "It is only steam. People come from miles around to say that it is not."
 ORIGIN = {
     "maker": "everybody putting the lights on at the same time",

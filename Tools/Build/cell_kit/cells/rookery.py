@@ -135,7 +135,7 @@ SHOTS = {
     "up": {"pos": (D0 * 560 + X0 * 200).tolist(), "target": (D0 * 960).tolist(), "fov": 98},
     "wheel": {"pos": (W.unit(np.array([0.55, 0.25, 0.8])) * 900).tolist(), "target": (W.unit(np.array([-0.35, 0.35, 0.9])) * 760).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Antlers", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "CottonGrass", "element": "Time", "count": 9, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Thistledown", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
