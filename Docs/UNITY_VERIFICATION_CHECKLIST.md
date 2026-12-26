@@ -3183,6 +3183,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **All In Together, Never Mind the Weather**: Fly in after a rope has gone by, go round the core among the other jumpers, and get out before the next one.
+2. **Whatever You Do, Do Not Take It Out**: Fly low over the fields to the boy, over the bank to the ships, and down under the sea to the shoals.
+3. **He Did Not Know the Cat Was on It**: Fly along the inside of the wave, past the cat, to the uncle who is holding the end of it.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It". Never run in Unity. Toy Box, Cell Selector.

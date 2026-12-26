@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**All In Together, Never Mind the Weather, Whatever You Do, Do Not Take It Out, He Did Not Know the Cat Was on It** (2026-12-25), three cells:
+
+- **All In Together, Never Mind the Weather**: The core is skipping, with its plaits in the air, between two long ropes that turn opposite ways. Each rope is drawn everywhere it has just been, so the two together make a cage.
+- **Whatever You Do, Do Not Take It Out**: A round country lower than the sea, with fields of tulips, a church and a high bank all round it. Ships sail past above the roofs, and one boy has his finger in a hole in the bank.
+- **He Did Not Know the Cat Was on It**: The trick with the tablecloth, half way through. Everything on the core is still standing, and the cloth has gone right round the room in one long checked wave.
+
 **It Is Quite Warm Underneath, It Goes Right Round the Room, You Climb Up and Then You Sit on It** (2026-12-25), three cells:
 
 - **It Is Quite Warm Underneath**: A small moon of ice with four cracks at the bottom, and the sea coming out of them as curtains of spray that go up for miles. It falls again as snow and makes a ring. Somebody has parked a flying saucer to look.
