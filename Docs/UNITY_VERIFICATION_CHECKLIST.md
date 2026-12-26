@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Does Not Care for the Yellow**: Go up the ladder and over her back, then fly down the street over the lamps to the end of the row
+2. **Do Not Wear Your Good Shirt**: Go up a street through the throwing, burst through one of the clouds, and keep away from the grandmother
+3. **You Have to Have Been Born Here**: Stand in the road in front of the biggest barrel, get out of the way, and then follow the fire round the bends
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune". Never run in Unity. Toy Box, Cell Selector.

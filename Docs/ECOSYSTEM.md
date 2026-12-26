@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Does Not Care for the Yellow, Do Not Wear Your Good Shirt, You Have to Have Been Born Here** (2026-12-25), three cells:
+
+- **She Does Not Care for the Yellow**: An enormous elephant half painted, with ladders against her and six people round her with pots, and seventeen more who are finished walking right round the world in a row with lamps on their backs. There are flowers on their sides and rings on their toes, and a town with domes and arches on both sides of the street
+- **Do Not Wear Your Good Shirt**: Three streets that cross each other round a whole world, full of people throwing coloured powder, with great round clouds of it going off over their heads. There are people on the roofs tipping buckets, coloured cows, splashes on all of the houses and somebody's grandmother with a very big water pump
+- **You Have to Have Been Born Here**: A village road at night that winds right round the world, with fourteen people running down it carrying burning barrels on their backs and a long tail of fire behind each one. The crowd stands on both sides, and there are thatched cottages, bare trees and a bonfire on each of the hills
+
 **It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune** (2026-12-25), three cells:
 
 - **It Has Sunk on Purpose**: An enormous orange ship lying in a hole in the sea with only its front and its four corners showing, and a whole oil platform with a tower and a crane being floated over the top of it by five small tugs. More ships go round the rest of the world with other people's boats and cranes on their backs
