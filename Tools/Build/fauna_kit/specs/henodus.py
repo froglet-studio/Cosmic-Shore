@@ -94,3 +94,4 @@ SPEC = {
     "forms": FORMS,
     "possession": {"top_speed": 11.0, "mouth_reach": 22.0, "attack": "whip", "turn_rate": 3.0, "speed_ease": 1.4, "feel": "Scrape. Strain. Scrape."},
 }
+K.solid(SPEC)          # drawn flat, then given its thickness
