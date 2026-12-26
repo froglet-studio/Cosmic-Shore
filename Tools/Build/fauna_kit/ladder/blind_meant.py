@@ -173,6 +173,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "megaptera": ("a humpback whale", ["humpback"], ["whale", "dolphin", "shark"]),
  "dimetrodon": ("a Dimetrodon", ["dimetrodon", "edaphosaurus"], ["spinosaurus", "sail-back", "pelycosaur", "sailfin", "basilisk"]),
  "stethacanthus": ("a Stethacanthus", ["stethacanthus"], ["shark", "akmonistion"]),
+ "upupa": ("a hoopoe", ["hoopoe"], ["cockatoo", "royal flycatcher", "jay", "kingfisher", "hummingbird"]),
+ "nyctosaurus": ("a Nyctosaurus", ["nyctosaurus"], ["pteranodon", "pterosaur", "pterodactyl", "tupandactylus", "thalassodromeus"]),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),
