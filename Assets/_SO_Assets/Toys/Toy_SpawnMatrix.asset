@@ -2715,6 +2715,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ff802be94e3844cd60aa6173bfae60a8, type: 2}
     - {fileID: 11400000, guid: ef8036e5a326e61defef80e3216c015d, type: 2}
     - {fileID: 11400000, guid: e9ad977d0c68bd8590f081bdcd437bfd, type: 2}
+  - Name: Dytiscus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 564abf660b2b6e5bf825559f96dc979d, type: 2}
+    - {fileID: 11400000, guid: bcbe3f2eb481bc88279cbdaeea3a0031, type: 2}
+    - {fileID: 11400000, guid: 1d15b239e91a76346dc5166dfaea78c4, type: 2}
+    - {fileID: 11400000, guid: 622fe4621695cd1602a5aa576a4b56a2, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4709,6 +4715,8 @@ MonoBehaviour:
     Description: "a blue-ringed octopus: a small round body and eight short curled arms, with rings on all of it"
   - Species: Amphiprion
     Description: "a clownfish: a stout body crossed by three broad bars, with round fins that wobble it along"
+  - Species: Dytiscus
+    Description: "a great diving beetle: a smooth oval with a line round its edge, sucker feet in front and two fringed oars"
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
