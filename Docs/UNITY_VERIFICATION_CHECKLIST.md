@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody". Never run in Unity. Toy Box, Cell Selector.
+
+1. **She Comes Back on the Same Day**: Follow the road from one loop to the next. There are five, and then it is the first one again.
+2. **Now It Has Gone Past**: Come in from behind, where the rings are wide apart, and fly through them as they get closer and closer until you are in front.
+3. **For a Week They Thought It Was Somebody**: Go out along a beam, then come back in along the inside of the spiral until you reach the chart.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going". Never run in Unity. Toy Box, Cell Selector.

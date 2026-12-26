@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**She Comes Back on the Same Day, Now It Has Gone Past, For a Week They Thought It Was Somebody** (2026-12-25), three cells:
+
+- **She Comes Back on the Same Day**: The way Venus goes as we see her, for eight years, drawn as one road round the core that never lifts. It comes in close five times and makes a small loop each time, and ends where it began.
+- **Now It Has Gone Past**: An ambulance on a road right round the core, and the sound of its siren as great rings, each one round the place where it was made. They are squeezed together in front and spread out behind.
+- **For a Week They Thought It Was Somebody**: A dead star with a beam out of each side. It turns, so the light that has already left lies in two great spirals, and round the middle runs the strip of chart paper that it was found on.
+
 **Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going** (2026-12-25), three cells:
 
 - **Three Suns and Eleven Dogs**: A sledge and eleven dogs on hard snow under a sky with two rings round a low sun, a line of light right round the world, a smile above it, and a false sun on each side.
