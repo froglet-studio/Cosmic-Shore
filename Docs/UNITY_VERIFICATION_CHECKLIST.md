@@ -36014,6 +36014,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, We Need One More to The Hill Turned Over (2026-12-26, `claude/forest-cells-101`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{treehug,christmastree,zipwire,dogstick,underthelog,tinder,chickenhut,longplait,bearscratch,dowsing,treesteps,hillgiant}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] We Need One More: in at the gap, round the core, up the inside, and out over the hats.
+- [ ] It Looked Smaller Outside: in through the branches, round the core, past the cat, and up to the top and along.
+- [ ] You Have to Actually Let Go: in off the platform, down along the wire, round the core, and into the net.
+- [ ] It Went In All Right the Other Way: in between the trees, round the core, along the branch, and out past the tail.
+- [ ] Put It Back How You Found It: in under the roof, round the core, along with the woodlice, and out by the newt.
+- [ ] Not Like a Birthday Cake: in over the thumbs, round the core, out through the straw, and up with the smoke.
+- [ ] It Has Been Broody All Week: in between the knees, round the core, up under the floor, and past the window.
+- [ ] There Is No Need to Shout: in at the window, round the core, out along the plait, twice round, and down.
+- [ ] Left a Bit: in past the elbow, round the core, down the back, and up.
+- [ ] I Am Not Doing That: in between the fists, round the core, down with the point, and round with the water.
+- [ ] They Only Do It When You Blink: in between the arms, round the core, under a foot, and out past the wobbly one.
+- [ ] The Hill Turned Over: in under the chin, round the core, over the hip through the trees, and round by the feet.
+
 ## 🔴 Thirty-three forests, Everybody Pull to He Did Not Want Those Bits (2026-12-26, `claude/forest-cells-99`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{weaverants,treebike,leafminer,leafcutterbee,beanjar,broadbean,initials,daisychain,stickytape,pressedflower,likebutter,fatball,
