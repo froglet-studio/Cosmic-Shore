@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Sunk on Purpose**: Go down into the water beside the deck, fly along it under the platform between the legs, and come up over the front
+2. **He Has Got a Swallow's Nest in His Ear**: Fly along in front of the noses from one to the next, look in the second one's ear, and then go over their hair and down the back
+3. **The Horses Know the Tune**: Join the ring and go round with one row through the other, then turn in with the wheel and stop over the band
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday". Never run in Unity. Toy Box, Cell Selector.

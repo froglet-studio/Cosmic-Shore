@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Sunk on Purpose, He Has Got a Swallow's Nest in His Ear, The Horses Know the Tune** (2026-12-25), three cells:
+
+- **It Has Sunk on Purpose**: An enormous orange ship lying in a hole in the sea with only its front and its four corners showing, and a whole oil platform with a tower and a crane being floated over the top of it by five small tugs. More ships go round the rest of the world with other people's boats and cranes on their backs
+- **He Has Got a Swallow's Nest in His Ear**: Four enormous stone faces on a cliff, with people hanging in front of them on ropes with brushes and buckets. One has a moustache, one has a beard, and one has a nest in his ear with swallows going in and out. The pieces that came off are lying about at the bottom with the huts
+- **The Horses Know the Tune**: A field in the middle of a round stand with fifty horses on it, all ridden by somebody with a flag on a long stick. Twelve make a turning wheel, and two rows of twenty go round it in opposite directions, in and out through each other, with the paths drawn on the grass. There is a band
+
 **Eighty Miles, and They Have All Got Boots On, An Hour Up and a Minute Down, He Has Knitted a Sock Since Tuesday** (2026-12-25), three cells:
 
 - **Eighty Miles, and They Have All Got Boots On**: A road that goes right round the world full of white geese, with more than a hundred and fifty of them walking to market in little purple boots. There are trays of tar and sand that they go through first, drovers with sticks, inns, and trees with turkeys sitting in them. The one at the front is as big as a house
