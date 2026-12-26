@@ -10,6 +10,7 @@ import numpy as np
 from scipy.spatial import SphericalVoronoi
 
 import land
+import detail
 import world as W
 
 KEY = "ropebridges"
@@ -46,7 +47,7 @@ def girth(k, h):
 def spires(w):
     for k, d in enumerate(SPIRES):
         u, v = W.tangent_pair(d)
-        own, other = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+        own, other = W.TEAMS[k % 2], W.TEAMS[(k + 1) % 2]
         for j, h in enumerate(np.arange(462, TOPS[k], 27)):
             hard = int((h + 31 * k) / 26) % 4 == 0
             w.part = "ledge" if hard else "spire"
@@ -179,6 +180,8 @@ def build(w):
     spires(w)
     bridges(w)
     fields(w)
+    # the spires share two teams, and everything you run along is the third, so a bridge shows from across the cell
+    detail.paint(w, ledge=W.TEAMS[2], top=W.TEAMS[2], plank=W.TEAMS[2], rope=W.TEAMS[2], pennant=W.TEAMS[2], furrow=W.TEAMS[0])
 
 
 def deck(n, t, up, t2, up2, out=0.0, fov=88):

@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "coaster"
@@ -238,6 +239,8 @@ def build(w):
     trestles(w)
     tents(w)
     ground(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, rail=W.TEAMS[2], car=W.TEAMS[2], wheel=W.TEAMS[2], tent=W.TEAMS[1], arch=W.TEAMS[1], leg=W.TEAMS[0], spine=W.TEAMS[0], paving=W.TEAMS[0])
 
 
 def ride(f, back=0, up=16, side=0, ahead=14, fov=88):
@@ -261,7 +264,7 @@ SHOTS = {
     "wheel": wheel_shot(),
     "fair": {"pos": (pitches()[3] * 690 + W.tangent_pair(pitches()[3])[0] * 60).tolist(), "target": (W.unit(pitches()[4] + pitches()[6]) * 520).tolist(), "fov": 90, "up": pitches()[3].tolist()},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Girders", "cytoplasm": ("Confetti", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.8},

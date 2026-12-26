@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "resonance"
@@ -134,6 +135,8 @@ def build(w):
         w.sow(d * skin(d) + n * 10, n, (W.LEDGE, W.CLIMB, W.WATER)[i % 3])
         if i % 2:
             w.sow(d * 450, d, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, skin=W.TEAMS[0], column=W.TEAMS[2], core=W.TEAMS[1], grain=W.TEAMS[1])
 
 
 def over(d, up):

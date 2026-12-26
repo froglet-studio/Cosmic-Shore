@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "musicbox"
@@ -185,10 +186,22 @@ def ground(w):
             w.plate(c * 455, c, W.unit(north + east * lean * 0.55), (24, 6, 58), W.BLUE if q % 2 else W.TEAMS[(q // 2) % 3])
 
 
+def strips(w):
+    """The tunes themselves: long strips of card with the holes punched in them, unrolling through the air."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 340)
+    axis = W.unit(np.array([0.22, 0.90, 0.38]))
+    way = lambda p: np.cross(axis, p) + 330 * axis * math.sin(p[0] / 240 + p[2] / 300)
+    for k, L in enumerate(e.lines(17, way, 980, 118, 310)):
+        w.part = "tune"
+        up = lambda p, k=k: W.unit(W.unit(p) + axis * 0.9 * math.sin(p[1] / 170 + k))
+        setting.punched(w, L, up, 118, W.TEAMS[k % 3], W.BLUE, k)
+
+
 def build(w):
     for k in range(3):
         drum(w, k)
         dancer(w, k)
+    strips(w)
     ground(w)
 
 
@@ -205,7 +218,7 @@ SHOTS = {
     "pins": shot(2, 240, 0.2, 190, -120, 0.9, 120, 92),
     "dancer": {"pos": (F[:, 1] * 760 + F[:, 0] * 470 + F[:, 2] * 120).tolist(), "target": (F[:, 1] * 740).tolist(), "fov": 72, "up": F[:, 1].tolist()},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Gears", "membrane": "Stitches", "cytoplasm": ("Note", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.5},

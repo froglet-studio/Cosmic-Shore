@@ -121,19 +121,19 @@ def lawn(w, rng):
     for k, d in enumerate(D.scatter(rng, 460, 0.078, tries=12000)):
         size, tall = 17 + 13 * rng.random(), 14 + 26 * rng.random() ** 1.6
         if room.free(d * (430 + tall), size * 0.55, 20):
-            clover(w, d, k * 1.3, size, tall, W.TEAMS[int(3 * (0.5 + 0.499 * patch(d)[2]))], k % 9 == 4)
+            clover(w, d, k * 1.3, size, tall, W.TEAMS[0], k % 9 == 4)
     room.see()
     n = 0
     for d in D.scatter(rng, 40, 0.5, ok=lambda d: max(d @ a for a in AXES) < 0.86):
         if n < 15:
-            midges(w, room, d, rng, W.TEAMS[n % 3])
+            midges(w, room, d, rng, W.TEAMS[2])
             n += 1
 
 
 def build(w):
     for i, d in enumerate(AXES):
         u, v = W.tangent_pair(d)
-        web(w, d, u, v, W.TEAMS[i % 3], i * 0.5)
+        web(w, d, u, v, W.TEAMS[1], i * 0.5)
         w.sow(d * (FLOOR + 2), d, W.BASKET)
         for k in range(COUNT):
             at = on(d, u, v, RING + 0.02, i * 0.5 + k * math.tau / COUNT)
@@ -145,7 +145,7 @@ def build(w):
     for i in range(6):
         for j in range(i + 1, 6):
             if abs(np.dot(AXES[i], AXES[j])) < 0.1:
-                rope(w, AXES[i], AXES[j], W.TEAMS[k % 3], k)
+                rope(w, AXES[i], AXES[j], W.TEAMS[2], k)
                 k += 1
     lawn(w, np.random.default_rng(SEED))
 
@@ -156,7 +156,7 @@ SHOTS = {
     "tower": {"pos": [470, 215, 120], "target": [560, -60, -60], "fov": 88},
     "lap": {"pos": [170, 505, 190], "target": [-120, 520, 60], "fov": 88},
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Pagoda", "element": "Time", "count": 6, "cap": 6, "sites": W.BASKET, "scale": TOWER},
     {"species": "LanternCap", "element": "Time", "count": 30, "cap": 30, "sites": W.WATER, "scale": 2.2},

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Have to Let It Go Off Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 73c898d296ca1c5f51983c5f97adbedb, type: 2}
+  - {fileID: 11400000, guid: aefab73537a6737006fb097c47ddbcef, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 798ec3a92fe309adf48daacfa8d38c53, type: 2}
+  - {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}
+  - {fileID: 11400000, guid: e52df9c3c8556bd7829caa7637737db5, type: 2}
+  - {fileID: 11400000, guid: 28ed5329d97460509c27589c9e55114d, type: 2}
+  - {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+  - {fileID: 11400000, guid: 74eaece734e4514844d93ce1d93992c4, type: 2}

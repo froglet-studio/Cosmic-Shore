@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-25-five-nuclei-have-parts-that-turn-gears-a-e1691f",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-25T20:32:45+00:00",
+  "area": "Cells and ecology",
+  "summary": "Five nuclei have parts that turn (Gears, Armillary, Turbine, PuzzleBall, Peel) through a new NucleusMotion component, so every cell wearing one now has a moving core. The control zone, its size and its colour are unchanged, and Cell.cs hides the parts when a mode swaps the nucleus mesh.",
+  "why": "Cores were the only part of a cell that never moved.",
+  "branch": "claude/cell-parts-5",
+  "commit": "e51b9e5f9"
+}

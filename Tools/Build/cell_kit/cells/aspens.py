@@ -31,12 +31,12 @@ def stem_at(d, k):
 
 
 def tree(w, d, k, dom, rng):
-    wood = W.TEAMS[(k + 1) % 3]                                      # the trunk is never the colour of its own leaves
+    wood = W.BLUE                                                    # white bark, with dark eyes where a branch has gone
     p = stem_at(d, k)
     path = [p(t) for t in np.linspace(0, 1, 26)]
     eye = lambda row, i: (row * 5 + i * 3 + k) % 13 == 0
     w.part = "trunk"
-    T.stem(w, path, lambda t: 17 * (1 - 0.66 * t) + 16 * math.exp(-t / 0.05), 6, 37, lambda row, i: W.BLUE if eye(row, i) else wood, thick=4.5, twist=0.3, stagger=0.0, fill=0.92, long=0.95)
+    T.stem(w, path, lambda t: 17 * (1 - 0.66 * t) + 16 * math.exp(-t / 0.05), 6, 37, lambda row, i: W.TEAMS[0] if eye(row, i) else wood, thick=4.5, twist=0.3, stagger=0.0, fill=0.92, long=0.95)
     w.part = "twig"
     n = 22
     for j in range(n):
@@ -94,7 +94,7 @@ def root(w):
         s = W.unit(np.cross(a, b))
         g = math.acos(float(np.dot(a, b)))
         p = lambda t: W.unit((a * math.sin(g * (1 - t)) + b * math.sin(g * t)) / math.sin(g) + s * 0.055 * math.sin(math.pi * t) * math.sin(5 * t + k)) * (RIM + 3 - 7 * math.sin(3 * math.pi * t) ** 2)
-        w.rod([p(t) for t in np.linspace(0.07, 0.93, 26)], 12, 7, 33, lambda q, n, i=i, j=j: W.TEAMS[(i if q < n / 2 else j) % 3], normal=W.unit, taper=lambda t: 0.75 + 0.75 * abs(2 * t - 1) ** 2)
+        w.rod([p(t) for t in np.linspace(0.07, 0.93, 26)], 12, 7, 35, W.TEAMS[0], normal=W.unit, taper=lambda t: 0.75 + 0.75 * abs(2 * t - 1) ** 2)
         for m in range(4):
             t = 0.2 + 0.2 * m
             q, side = p(t), s * (1 if m % 2 else -1)
@@ -106,10 +106,10 @@ def root(w):
 
 def build(w):
     for k, d in enumerate(TREES):
-        tree(w, d, k, W.TEAMS[k % 3], w.rng)
+        tree(w, d, k, W.TEAMS[2], w.rng)
     root(w)
     for k, d in enumerate(TREES):
-        fall(w, d, k, W.TEAMS[k % 3], w.rng)
+        fall(w, d, k, W.TEAMS[1], w.rng)
 
 
 A, B = TREES[7], TREES[int(np.argsort(-(TREES @ TREES[7]))[1])]
@@ -119,7 +119,7 @@ SHOTS = {
     "column": {"pos": (A * 640 + T.round_about(A, 1) * 190).tolist(), "target": (A * 600).tolist(), "fov": 88},
     "drift": {"pos": (W.unit(A + B) * 500).tolist(), "target": (W.unit(A * 2 - B) * 520).tolist(), "fov": 88},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 20, "cap": 30, "sites": W.BED, "scale": 1.5},
     {"species": "Fiddlehead", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.3},

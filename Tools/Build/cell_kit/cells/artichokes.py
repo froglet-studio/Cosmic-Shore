@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -25,7 +26,7 @@ N = 13
 def head(w, c, up, R, opened, dom, fire, k):
     """`opened` 0 to 1. Scales from the stalk upward, each a spoon two cells wide."""
     x, y = W.tangent_pair(up)
-    n = 46
+    n = 34
     w.part = "scale"
     for i in range(n - 1, -1, -1):
         t = i / (n - 1)                                         # 0 the outermost and lowest
@@ -105,6 +106,7 @@ def build(w):
         for j in range(3):
             b = T.ground(d, T.round_about(d, i * 0.7 + 0.63 + j * math.tau * 0.4), 150, 2)
             w.sow(b, b, W.BED)
+    land.first(w, "fire")
 
 
 D0 = T.spread(N, 787, jitter=0.3)[1]

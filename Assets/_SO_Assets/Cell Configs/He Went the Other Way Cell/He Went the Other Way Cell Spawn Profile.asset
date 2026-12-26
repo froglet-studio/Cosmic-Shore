@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Went the Other Way Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7bd497949c6bd81b9c9a0eba43538e63, type: 2}
+  - {fileID: 11400000, guid: 09363819bae038acb6b7d4c4c3d62134, type: 2}
+  - {fileID: 11400000, guid: 5bb6079942be80ea601e8fe2665165f5, type: 2}
+  - {fileID: 11400000, guid: 8681c01986f677b3d218f5551a8a7c68, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8d51809af2194e46c2266e5220ecb28a, type: 2}
+  - {fileID: 11400000, guid: 1b4a2554b78ac2831c8c382e863ce2e8, type: 2}
+  - {fileID: 11400000, guid: e90f47d6fb742ea4dfc490cd0ede8f77, type: 2}
+  - {fileID: 11400000, guid: cab27979c16a528dfe00020da31f8c32, type: 2}
+  - {fileID: 11400000, guid: ae33a082dd50197efcd5ead3fccf5fef, type: 2}

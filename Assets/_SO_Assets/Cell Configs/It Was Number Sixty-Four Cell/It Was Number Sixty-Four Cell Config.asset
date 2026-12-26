@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Number Sixty-Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Number Sixty-Four
+  Description: The inside of a tall thin house, a moment after the wrecking ball came in. Nobody was expecting it. There is a gentleman in the bath on the second floor, who is still holding the duck. There is a cat, who was already leaving. Outside the hole stands the foreman with a piece of paper, and the paper says to knock down number forty-six, and he has just turned it the other way up, and then back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f804b153f631ffaee8f2812a49ba0d48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d23758f222dda24c0c3300f00517300, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 127157200
+    RestlessExitVolume: 127154000
+    FrenzyEnterVolume: 127216600
+    FrenzyExitVolume: 127207000

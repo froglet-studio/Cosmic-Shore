@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -124,6 +125,8 @@ def build(w):
                 g = T.round_about(d, z * math.pi + i + 0.7)
                 w.rod([T.ground(d, g, 26 + 96 * s, 12 + 12 * math.sin(3 * s)) for s in np.linspace(0, 1, 7)], 13, 11, 28, pole, normal=W.unit, taper=lambda s: 1.2 - 0.6 * s)
         w.sow(axis(0.5) - o * 48, -o, W.LEDGE)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, blade=W.TEAMS[0], pole=W.TEAMS[1], vine=W.TEAMS[2], stalk=W.TEAMS[2], root=W.TEAMS[2], rope=W.TEAMS[2], cob=W.TEAMS[2])
 
 
 D0 = T.spread(N, 601, jitter=0.35)[2]

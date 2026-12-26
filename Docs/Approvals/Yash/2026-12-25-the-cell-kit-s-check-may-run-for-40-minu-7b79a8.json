@@ -3,12 +3,14 @@
   "to": "Yash",
   "by": "Garrett",
   "date": "2026-12-25T21:25:32+00:00",
-  "area": "the ship gates",
-  "summary": "The cell kit's check may run for 40 minutes instead of 10 before ship_gates.py stops it, and it now remembers, outside the repo, the cells that already passed. Every other gate keeps its 600 s.",
-  "why": "With 466 cells one full run took over 9 minutes and timed out once when two ran side by side",
+  "area": "the cell check",
+  "summary": "cell.py --check now remembers, outside the repo, the cells that already passed, so a second run builds only what changed. ship_gates.py is as the trunk has it (its cell gate may run 30 minutes since another PR). Checking or writing named cells no longer reads and measures all the others.",
+  "why": "With over 1,100 cells a full run is long, and most of it builds cells that have not changed",
   "branch": "claude/cell-check-memory",
   "commit": "49f03fb55",
   "paths": [
-    "Tools/Build/ship_gates.py"
+    "Tools/Build/cell_kit/cell.py",
+    "Tools/Build/cell_kit/memory.py",
+    "Tools/Build/cell_kit/arenas.py"
   ]
 }

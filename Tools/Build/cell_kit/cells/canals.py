@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "canals"
@@ -221,6 +222,15 @@ def ground(w):
                 n += 1
 
 
+def around(w):
+    """It has just struck noon, in every tower at once and nearly together."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(30, 135, 290)):
+        up = W.unit(p)
+        swing = W.tangent_pair(up)[0] * math.cos(k) + W.tangent_pair(up)[1] * math.sin(k)
+        setting.bell(w, p, up, swing * (0.7 + 0.5 * math.sin(2.3 * k)), 120 + 34 * ((k * 0.618) % 1), W.TEAMS[2], W.TEAMS[k % 2])
+
+
 def build(w):
     water(w)
     rows(w)
@@ -240,6 +250,7 @@ def build(w):
                 continue
             boat(w, k, t, 24 if i % 2 else -24, i + k)
     ground(w)
+    around(w)
 
 
 def shot(k, t, s, z, ahead, z2, fov=92):

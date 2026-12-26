@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Will Be the One in the Scarf Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Will Be the One in the Scarf
+  Description: Do come in. Mind the cat. You will have to take his word for the cat. The core is a gentleman whom nobody can see. He was going to do it for an afternoon. That was in the spring, and he has not found the other half of the recipe. He has put on the bandages, and the dark glasses, and the good hat, so that you know which way to face. It is a nice room. There is a cup of tea going up and down by itself. There is a book, and somebody turns the pages. The slippers have just come in from the kitchen, one after the other, with a plate of toast. He is not lonely, he says. People drop in. It is only that they do tend to sit on him. He would just like, once, to come round a corner and have somebody say, oh, it is you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cfc87d520d4765953c458ceba770a5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc2c0d27a64182fdaa296f63fe176129, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 310846200
+    RestlessExitVolume: 310843000
+    FrenzyEnterVolume: 310916600
+    FrenzyExitVolume: 310907000

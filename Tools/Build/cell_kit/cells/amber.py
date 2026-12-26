@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -51,7 +52,7 @@ def catch(w, c, up, S, kind, dom, k):
             for v in range(3):
                 h = W.unit(g + f * 0.30 * (v - 1))
                 for u in range(2):
-                    w.plate(c + f * S * 0.08 + up * S * 0.17 + s * q * S * 0.08 + h * S * (0.26 + 0.38 * u), W.unit(up - s * q * 0.4), h, (S * (0.10 + 0.05 * u), 3, S * 0.36), W.BLUE if u and v == 1 else dom)
+                    w.plate(c + f * S * 0.08 + up * S * 0.17 + s * q * S * 0.08 + h * S * (0.38 + 0.38 * u), W.unit(up - s * q * 0.4), h, (S * (0.10 + 0.05 * u), 3, S * 0.36), W.BLUE if u and v == 1 else dom)
     if kind == "ant":
         w.part = "leg"
         for q in (-1, 1):
@@ -146,6 +147,8 @@ def build(w):
         for z in range(3):
             b = T.ground(d, T.round_about(d, z * math.tau / 3 + i * 1.1 + 3), 206, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, bark=W.TEAMS[1], drop=W.TEAMS[2], run=W.TEAMS[2], pool=W.TEAMS[2], bough=W.TEAMS[0], needle=W.TEAMS[0], body=W.TEAMS[0], leg=W.TEAMS[0], wing=W.TEAMS[0])
 
 
 D0 = T.spread(N, 659, jitter=0.35)[4]

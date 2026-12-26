@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "geysers"
@@ -141,6 +142,8 @@ def build(w):
     for k, d in enumerate(POOLS):
         pool(w, k, d)
     crust(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, jet=W.TEAMS[0], pool=W.TEAMS[1], drop=W.TEAMS[1], rim=W.TEAMS[2], crust=W.TEAMS[2], steam=W.TEAMS[2])
     land.first(w, "jet", "rim", "pool")
 
 

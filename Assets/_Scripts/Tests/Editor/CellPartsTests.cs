@@ -37,7 +37,27 @@ namespace CosmicShore.Tests
                 Assert.IsNull(prefab.GetComponentInChildren<Collider>(), prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
+        }
+
+        [Test]
+        public void ANucleusWithWorkingPartsKeepsThemInsideHoweverTheyTurn()
+        {
+            int seen = 0;
+            foreach (var prefab in Prefabs("Nucleus"))
+            {
+                if (!prefab.TryGetComponent(out NucleusMotion _)) continue;
+                foreach (var filter in prefab.GetComponentsInChildren<MeshFilter>())
+                {
+                    if (filter.transform == prefab.transform) continue;
+                    Assert.AreEqual(Vector3.zero, filter.transform.localPosition, $"{prefab.name}: a part turns about the centre");
+                    Assert.AreEqual(Vector3.one, filter.transform.localScale, prefab.name);
+                    foreach (Vector3 v in filter.sharedMesh.vertices)
+                        Assert.LessOrEqual(v.magnitude, 1.001f, $"{prefab.name}: {filter.name} would leave the control zone as it turns");
+                }
+                seen++;
+            }
+            Assert.GreaterOrEqual(seen, 5);
         }
 
         [Test]
@@ -55,7 +75,7 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(preset.FrameCount * preset.CapsuleCount, preset.Rotations.Length, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -70,7 +90,7 @@ namespace CosmicShore.Tests
                 Assert.IsNotNull(prefab.GetComponent<MeshFilter>().sharedMesh, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -88,7 +108,7 @@ namespace CosmicShore.Tests
                         Vector3 p = CytoplasmLayouts.Place(layout, 1200f);
                         Assert.LessOrEqual(p.magnitude, 1200.1f, layout.ToString());
                         float d = CytoplasmLayouts.Density(layout, p / 1200f);
-                        Assert.IsTrue(d >= CytoplasmLayouts.Keep && d <= 1f, $"{layout}: density {d}");
+                        Assert.IsTrue(d >= CytoplasmLayouts.KeepOf(layout) && d <= 1f, $"{layout}: density {d}");
                         octants[(p.x > 0 ? 1 : 0) | (p.y > 0 ? 2 : 0) | (p.z > 0 ? 4 : 0)]++;
                     }
                     foreach (int n in octants) Assert.Greater(n, 80, $"{layout}: an eighth of the cell is nearly bare");
@@ -118,7 +138,7 @@ namespace CosmicShore.Tests
                 }
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 9);
+            Assert.GreaterOrEqual(seen, 18);
         }
 
         [Test]

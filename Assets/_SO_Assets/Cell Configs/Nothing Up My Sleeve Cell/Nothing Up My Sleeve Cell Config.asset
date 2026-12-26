@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nothing Up My Sleeve Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nothing Up My Sleeve
+  Description: The inside of a magician's hat, during the act. It is much bigger in here, which is the trick, and always was. There is an armchair and a standard lamp, and a rabbit who has read the evening paper and is not coming out. The glove is feeling about for some ears. It has already been given a dove, a watch that belongs to a man in the third row, and nine of clubs after nine of clubs after nine of clubs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59e3d066979f38e321b1496c585ede2b, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1206808aeeb31a460c072a57a0939f6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 425bea77e5354128897bdfdceefe562f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 88288200
+    RestlessExitVolume: 88285000
+    FrenzyEnterVolume: 88354600
+    FrenzyExitVolume: 88345000

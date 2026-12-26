@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Drawn Them Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Drawn Them Yet
+  Description: Water ran down the slope of the roof, and always by the same way, and it left a line of stone. The line got deeper. It hung down, and began to wave about, as a line does when nobody is holding the other end. That was a hundred thousand years ago. Now they are twelve curtains, as thin as a plate, in long soft folds, striped like bacon where the water was red that year. If you put a light behind one it glows. If you tap one it rings, and they ask you not to. The core is behind them. It has waited a very long time to come on. It has practised a bow. Fly up between any two, and along under the roof, and it is just like being late at the theatre.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 383a2ab5b3f41e78e056e2df7e919cbe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28dc5aa807239b13e9377e10fd440c5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 338892200
+    RestlessExitVolume: 338889000
+    FrenzyEnterVolume: 338989600
+    FrenzyExitVolume: 338980000

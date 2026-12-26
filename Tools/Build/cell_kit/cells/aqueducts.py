@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "aqueducts"
@@ -196,6 +197,8 @@ def build(w):
     for n in range(3):
         line(w, n)
     fields(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, pier=W.TEAMS[1], wall=W.TEAMS[1], field=W.TEAMS[1], arch=W.TEAMS[2], course=W.TEAMS[2], channel=W.TEAMS[0], stone=W.TEAMS[0], fall=W.TEAMS[0])
     land.first(w, "stone")
 
 

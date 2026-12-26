@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Joke on the Stick Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Joke on the Stick
+  Description: You can only see the first half of it. It says why did the. The rest is still in the ice, and the only way to get to it is the way that everybody has always done it. The core is a strawberry, a real one, and it went in whole. Fly in where the bite is. That was one bite, with the front teeth, by a person who does not feel pain. The ice grew inwards from the mould, all at the same time, in long thin needles, and pushed the colour along in front of it, and that is why the middle is the best bit. It is a hot day. It has started to go down one side. There is a drip on the way to the elbow, and there is a wasp, and there are perhaps four minutes left. Why did the what.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e1e10f10af64d1849d6acd8ccda8bce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3b44e9185b3ebc3416334e51d4c6e09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 37655200
+    RestlessExitVolume: 37652000
+    FrenzyEnterVolume: 37702600
+    FrenzyExitVolume: 37693000

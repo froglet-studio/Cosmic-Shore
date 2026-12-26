@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Only Just Settled Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Only Just Settled
+  Description: The core is the snowman. It had been a lovely quiet three weeks. The snow had come down, and every flake of it had gone to where it likes to be, and there was a good deep bit by the fir trees. Then the floor went up, and round, and there was a roaring noise, and a very large eye. Now they are all in the air again. The people in the house have come to the window. They say, oh look, it is snowing. They say so every time. They are very nice people and they have never been anywhere. He stands with his arms out, for balance, and he waits. It takes four minutes. Outside, in the room, it is raining, and it is Tuesday, and there is nothing to do. He can hear somebody dragging a chair to the shelf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 049a62a343776c786bc66790203edeac, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 902a92fb284d474d423cafeb348b2ef6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbbde383cbac8dfbabbe5b9113373d2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 106561200
+    RestlessExitVolume: 106558000
+    FrenzyEnterVolume: 106620600
+    FrenzyExitVolume: 106611000

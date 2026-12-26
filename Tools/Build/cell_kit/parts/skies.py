@@ -12,8 +12,8 @@ SKIES = {
     # nearly nothing out there: the world is alone
     "Abyss": {**NO_NET, "_NebulaStrength": 0.10, "_GalacticBrightness": 0.10, "_CoreBrightness": 0.2, "_AndromedaBrightness": 0.0,
               "_AtmosphereStrength": 0.0, "_StarBaseProb": 0.012, "_StarBrightness": 0.5, "_AmbientStrength": 0.05},
-    # clouds as big as the sky, close enough to fly into
-    "Nursery": {"_CellOverlayStrength": 0.0, "_NebulaStrength": 1.35, "_NebulaScale": 1.15, "_GalacticBrightness": 0.12,
+    # clouds as big as the sky, kept under half strength: any brighter and they are the prisms' own cyan and purple, and hide them
+    "Nursery": {"_CellOverlayStrength": 0.0, "_NebulaStrength": 0.45, "_NebulaScale": 1.15, "_GalacticBrightness": 0.12,
                 "_CoreBrightness": 0.5, "_StarBaseProb": 0.01},
     # many small stars and nothing else
     "Starfield": {**NO_NET, "_NebulaStrength": 0.12, "_StarBaseProb": 0.07, "_StarDensity": 46.0, "_StarBrightness": 1.1,
@@ -38,6 +38,34 @@ SKIES = {
     "Murk": {**NO_NET, "_AtmosphereStrength": 0.055, "_AtmosphereHeight": -0.55, "_AtmosphereFalloff": 1.5, "_NebulaStrength": 0.65,
              "_NebulaScale": 3.6, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.1,
              "_AmbientStrength": 0.35},
+    # one level line of light all round, as from a ship far out
+    "Horizon": {**NO_NET, "_AtmosphereStrength": 0.085, "_AtmosphereHeight": 0.0, "_AtmosphereFalloff": 7.0, "_NebulaStrength": 0.10,
+                "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.025, "_StarBrightness": 0.7},
+    # light coming from one end of the sky and gone before the other
+    "Dawn": {**NO_NET, "_AtmosphereStrength": 0.16, "_AtmosphereHeight": 1.0, "_AtmosphereFalloff": 1.6, "_NebulaStrength": 0.3, "_NebulaScale": 1.6,
+             "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.5},
+    # wisps, small and many, with dark between them
+    "Smoke": {**NO_NET, "_NebulaStrength": 0.42, "_NebulaScale": 5.2, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0,
+              "_AndromedaBrightness": 0.0, "_StarBrightness": 0.1},
+    # one far light with a wide ring of haze round it, and nothing else
+    "Beacon": {**NO_NET, "_CoreBrightness": 1.6, "_CoreSize": 0.012, "_CoreHaloSize": 0.22, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.03,
+               "_NebulaStrength": 0.08, "_AndromedaBrightness": 0.0, "_GalacticNormal": (0.2, 0.9, 0.4), "_CoreDirection": (-0.75, 0.31, -0.32)},
+    # a galaxy edge on: one thin bright line, right round
+    "Edge": {**NO_NET, "_GalacticWidth": 0.022, "_GalacticBrightness": 0.7, "_GalacticNoiseStrength": 0.35, "_CoreBrightness": 0.35,
+             "_NebulaStrength": 0.10, "_AndromedaBrightness": 0.0, "_StarBaseProb": 0.02, "_StarBrightness": 0.6, "_GalacticNormal": (0.55, 0.62, 0.56),
+             "_CoreDirection": (0.6, 0.1, -0.7)},
+    # few stars, and near ones: each a lamp with its own arms
+    "Lanterns": {**NO_NET, "_StarDensity": 20.0, "_StarBaseProb": 0.05, "_StarBrightness": 1.6, "_StarGalacticBoost": 0.0, "_NebulaStrength": 0.12,
+                 "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0},
+    # looking up through shallow water: the net gone soft, like light on a pool's floor
+    "Shallows": {"_CellOverlayStrength": 0.075, "_CellOverlayScale": 5.0, "_CellEdgeSharpness": 3.0, "_NebulaStrength": 0.20, "_GalacticBrightness": 0.0,
+                 "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.0, "_AtmosphereStrength": 0.03, "_AtmosphereFalloff": 1.5},
+    # a pane of leaded glass: the net fine, hard and even
+    "Leadlight": {"_CellOverlayStrength": 0.24, "_CellOverlayScale": 11.0, "_CellEdgeSharpness": 20.0, "_NebulaStrength": 0.75, "_NebulaScale": 1.0,
+                  "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0, "_StarBrightness": 0.0},
+    # one slow swell of colour over the whole sky, and no feature in it at all
+    "Hush": {**NO_NET, "_NebulaStrength": 0.7, "_NebulaScale": 0.55, "_GalacticBrightness": 0.0, "_CoreBrightness": 0.0, "_AndromedaBrightness": 0.0,
+             "_StarBrightness": 0.0},
 }
 
 
