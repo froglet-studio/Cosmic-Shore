@@ -35452,6 +35452,20 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Six forests, Arriving Since July to It Is Probably Jam (2026-12-26, `claude/forest-cells-95`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{egretorchid,cypressknees,nasturtium,aubergine,moonflower,bleedingtooth}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the six builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Arriving Since July: in under one wing, round the core, through the feathers, and away over the head.
+- [ ] They Have Come to Hear It: low between the rows, up round the core, and out through the big trees.
+- [ ] Nobody Gets Past the Greenhouse: in at the gap in front, round the core, along behind the shields, and out over the helmets.
+- [ ] It Is Just How He Grew: round the nose, once round behind the smile, and out past the ear.
+- [ ] People Bring Chairs: in on the turn, round with the folds, round the core, and out as it opens.
+- [ ] It Is Probably Jam: over the top between the beads, round the core, off the edge, and home through the teeth.
+
 ## 🔴 Six forests, He Is Only Stretching to It Began So Well (2026-12-26, `claude/forest-cells-94`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{deadmansfingers,cordycepsant,barrelcactus,mandrake,doveorchid,shaggyinkcap}.py`.

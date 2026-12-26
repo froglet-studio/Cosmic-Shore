@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Just How He Grew Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Just How He Grew
+  Description: One in every few thousand of them does it. All the others in the crate are perfectly smooth, they are very elegant, they go to a restaurant. And then there is one with a nose. It is a big nose. It is right in the middle. He has got a little green hat on that he cannot take off, and he has been held up in every kitchen he was ever in, and somebody has said, oh look at him, and somebody has gone to get the camera. He does not mind it. He used to mind it. But he has noticed that they put the others in the oven quite early on, and that he has been on the windowsill since a week last Thursday. And lately the nose has started to glow. Fly round it. Go in at one nostril of the thing, so to speak, once round behind the smile, and out past the ear. He has a lovely smile. People never mention it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d2d1ea69969a58dd7d101a1faeb2714, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 961f3db0842de6cf08942f08a0db673b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 60655200
+    RestlessExitVolume: 60652000
+    FrenzyEnterVolume: 60703600
+    FrenzyExitVolume: 60694000
