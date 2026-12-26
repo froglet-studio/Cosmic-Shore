@@ -2252,6 +2252,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 108. **Latimeria, Parasaurolophus**: ride each in all four elements. Do the coelacanth's paddles trot, one with the opposite one, and does its body look round where the two planes cross? Does the Parasaurolophus's crest stay clear of its own neck and back as it dips, and do its hind legs stride or paddle like a frog's?
 109. **Gallus, Zeus**: ride each in all four elements. Do the cockerel's sickle plumes shake from root to tip without passing through each other, and does its comb read as a comb from the side? Do the John Dory's long threads trail behind it in a turn, and does it nearly vanish when seen from the front?
 110. **Basilisk, Cacatua**: ride each in all four elements. Do the basilisk's back legs run turn about without cutting through the tail sail, and do its three sails read as three? Does the cockatoo's crest stand clear of its beating wings, and does it look like feathers rather than legs from the side?
+111. **Helicoprion, Longisquama**: ride each in all four elements. Do the teeth of the Helicoprion's whorl show at the distance you meet it, and does its jaw stay clear of the snout? Do the Longisquama's blades tilt one after another without passing through each other?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

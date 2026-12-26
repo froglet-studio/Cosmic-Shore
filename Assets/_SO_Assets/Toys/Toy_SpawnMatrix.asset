@@ -2427,6 +2427,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1f4070d16300316ea22abcf8ffd178c3, type: 2}
     - {fileID: 11400000, guid: cdba3a426b16c934184e86a99941ea63, type: 2}
     - {fileID: 11400000, guid: 695d497eb3385621cd62cd316f83afec, type: 2}
+  - Name: Helicoprion
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5f83f53cd26d0812accea242521c7aa6, type: 2}
+    - {fileID: 11400000, guid: d77c07548119e7a45e5649ed0c4c57da, type: 2}
+    - {fileID: 11400000, guid: 0c669bdd6e2078ffb5721bb14060a919, type: 2}
+    - {fileID: 11400000, guid: 2bc5761fc1fe505d40dfafb589ab16dd, type: 2}
+  - Name: Longisquama
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6b2e9ea05da904ce84816f3565884b1d, type: 2}
+    - {fileID: 11400000, guid: fcc0d0885482e54f23172072893295db, type: 2}
+    - {fileID: 11400000, guid: 732dac587128522af0cef02594a85813, type: 2}
+    - {fileID: 11400000, guid: 6da1b8adfabdc16cff84479f92e3ca53, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4325,6 +4337,10 @@ MonoBehaviour:
     Description: "A lizard with three sails, one behind another, that runs across water. Nobody told it not to."
   - Species: Cacatua
     Description: "A cockatoo: broad round wings, a hooked bill, and a crest that goes up when it has an opinion. It screams at sunset. It will not say why."
+  - Species: Helicoprion
+    Description: "A shark that kept every tooth it ever had, in a spiral saw in its jaw. Mind the oldest ones."
+  - Species: Longisquama
+    Description: "A small lizard with a row of tall paddles standing on its back. They have been called wings, feathers and a fern. It has not said."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
