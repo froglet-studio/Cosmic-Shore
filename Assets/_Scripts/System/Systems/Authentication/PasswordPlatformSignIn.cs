@@ -31,7 +31,8 @@ namespace CosmicShore.Core
         readonly AuthenticationServiceFacade _auth;
         readonly Func<Task> _flush;
         Action _changed;
-        bool _infoAsked;
+        /// <summary>The player whose info was asked for, so it is asked once per player and not once per launch.</summary>
+        string _infoAskedFor;
 
         public PasswordPlatformSignIn(IPlatformSignIn inner, PasswordSignInConfigSO words, AuthenticationServiceFacade auth,
                                       Func<Task> flush = null)
@@ -120,10 +121,30 @@ namespace CosmicShore.Core
             await MainThreadDispatcher.SwitchToMainThreadAsync();
             var done = new UniTaskCompletionSource<bool>();
             var window = PasswordSignInWindow.Open(mode,
-                async (action, username, password) => await UgsPasswordAccount.RunAsync(action, username, password, _words),
+                async (action, username, password) => await EnsureServicesAsync()
+                    ? await UgsPasswordAccount.RunAsync(action, username, password, _words)
+                    : _words.OfflineLine,
                 ok => done.TrySetResult(ok));
             using (ct.Register(() => { if (window) window.Cancel(); }))
                 return await done.Task;
+        }
+
+        /// <summary>Unity Services may not have started (the game was launched without a connection). Try again here, or
+        /// the window answered "No connection" for the rest of the launch, however good the connection had become.</summary>
+        async UniTask<bool> EnsureServicesAsync()
+        {
+            if (_auth == null) return true;
+            try
+            {
+                await _auth.EnsureInitializedAsync().AsMainThread();
+                return true;
+            }
+            catch (Exception e)
+            {
+                await MainThreadDispatcher.SwitchToMainThreadAsync();
+                CSDebug.LogWarning($"[PasswordSignIn] Unity Services did not start: {e.Message}");
+                return false;
+            }
         }
 
         /// <summary>The signed-in account's username, or null. The first ask after a cached sign-in fetches the player's
@@ -135,9 +156,9 @@ namespace CosmicShore.Core
             catch (Exception) { return null; }
             if (svc == null || !svc.IsSignedIn) return null;
             var name = svc.PlayerInfo?.Username;
-            if (string.IsNullOrEmpty(name) && !_infoAsked)
+            if (string.IsNullOrEmpty(name) && _infoAskedFor != svc.PlayerId)
             {
-                _infoAsked = true;
+                _infoAskedFor = svc.PlayerId;
                 FetchPlayerInfoAsync(svc).Forget();
             }
             return name;
@@ -152,6 +173,7 @@ namespace CosmicShore.Core
             }
             catch (Exception e)
             {
+                _infoAskedFor = null;   // ask again the next time the Account tab draws; a saved pilot must not read as a guest
                 CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PasswordSignIn] Player info not fetched: {e.Message}");
             }
         }

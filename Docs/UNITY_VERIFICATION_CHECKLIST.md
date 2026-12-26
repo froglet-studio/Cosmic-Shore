@@ -33627,6 +33627,27 @@ negative control. Needs Username/Password turned on as an identity provider in t
 - [ ] Sign in on that PC as a DIFFERENT pilot than the one it held: none of the old pilot's crystals, unlocks, galaxy or painting counters show (the local Cloud Save snapshots, the galaxy and the painting counters are dropped first).
 - [ ] Phone build: Settings > Account has no Sign out for a guest (signing out closes the game, which a phone app does not do).
 
+## The sign-in at launch (2026-12-22, claude/project-thread-ijtgvl)
+
+The boot made a guest account before the sign-in window could show, so the entries above that expect the window ("Fresh
+install", "Relaunch: the chooser shows") could not pass. Now the boot signs in by itself only with a saved session, a
+platform sign-in or an automatic run (`AuthenticationServiceFacade.BootSignsIn`). Checked by the reference compile and
+`SignInFlowTests` (written, not run in the editor). None of this has run in Unity.
+- [ ] Fresh install, online: after the privacy questions the sign-in window shows and stays. No player is created in the UGS dashboard until a button is pressed. Play as guest continues to the name step and the menu.
+- [ ] Sign out in Settings > Account and open the game again: the sign-in window shows; signing in with a username loads that pilot.
+- [ ] Relaunch with a saved session: straight to the menu, no sign-in window.
+- [ ] No network, fresh install, and again with a saved session: the offline notice, then a playable menu; never stuck on the sign-in window.
+- [ ] Offline start, then the network comes back and the online lamp is pressed: with no account the sign-in window shows; signing in to an EXISTING username loads that pilot's own name, crystals and unlocks, with nothing from the offline session.
+- [ ] The same, on a slow connection: "Loading profile" holds and no name step shows for the existing pilot. With a NEW username the name step does show.
+- [ ] Delete the account while a save is failing and sign in with another username within 15 s: nothing of the old pilot is in the new one.
+- [ ] Delete the account in Settings: the sign-in window shows. Sign in with another username: none of the deleted pilot's data shows or is saved to it.
+- [ ] Slow profile load (throttle to 3G), new account: the name step still shows. It was skipped after 10 s.
+- [ ] A pilot named "Pilot Jane" is not asked for a name again on the next launch.
+- [ ] Username window by keyboard: Tab to Create account and press Enter: only the create screen opens, with no error on it. Enter in a field presses the main button once.
+- [ ] Username window by gamepad: the stick never reaches Play as guest behind it.
+- [ ] Launch with no network, connect, sign in with a username: it works without a restart.
+- [ ] Settings > Account: Save, then Cancel: the row goes back to "Not saved to a username", not "Did not link".
+
 ## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
 
 Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the
