@@ -12,6 +12,7 @@ KEY = "holdstillplease"
 SEED = 2695
 NAME = "Twenty Minutes, and Do Not Scratch Your Nose"
 DESCRIPTION = "They have given you sugar with a tiny lamp in it, and the sugar has gone where the work is being done. Every so often in there a speck of the opposite of matter meets a speck of you, and both of them are gone, and two flashes fly out in exactly opposite ways. Round your head there is a ring of little windows. When two of them light at the same moment somebody rules a line between the two, and does it again a million times, and where the lines cross most, that is where you were thinking about lunch."
+SUBJECT = "A PET scan, positrons from radioactive sugar meeting electrons in a brain and giving two flashes in a ring of detectors."
 ORIGIN = {
     "maker": "a ring of little windows, and a speck of the opposite of matter",
     "today": "minute eleven, and your nose itches",
