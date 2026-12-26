@@ -140,10 +140,10 @@ def starts(layout):
     return out
 
 
-def layouts():
-    """[(module, layout)] of every kit cell as shipped."""
+def layouts(skip=()):
+    """[(module, layout)] of every kit cell as shipped, but for the keys to skip."""
     out = []
-    for m in cell.cells():
+    for m in cell.cells(skip=skip):
         path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
         if os.path.exists(path):
             with open(path, "rb") as fh:
@@ -232,24 +232,25 @@ def check(keys=None):
     """The shipped library against the shipped layouts: every number re-measured exactly, nothing searched again.
 
     A cell that waits to be listed has no starts to re-measure, so those are searched for, which is slow. With `keys` only the
-    waiting cells among them are, so a check split into parts does not search for all of them in every part."""
+    cells among them are searched for or re-measured, so a check split into parts does not do all of them in every part; the
+    library's own text is still held to every listed layout."""
     text = read_library()
     if text is None:
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
     rows, later = [], []
-    for m, layout in layouts():
+    for m, layout in layouts(set(cell.waiting.folders()) - set(keys) if keys else ()):
         ring = shipped_starts(text, m)
         if not ring and m.KEY in cell.waiting.folders():
-            if not keys or m.KEY in keys:
-                later.append((m, layout))
+            later.append((m, layout))
             continue
         if not ring or len(ring) != PILOTS:
             bad.append(f"{m.NAME}: not in {LIBRARY} with starts for 1 to {PILOTS} pilots (cell.py write {m.KEY})")
             continue
         rows.append((m, layout, ring))
-    with cell.workers(len(rows)) as each:
-        for (m, _layout, _ring), spare in zip(rows, each(room_at, [(layout, ring) for _m, layout, ring in rows])):
+    measure = [row for row in rows if not keys or row[0].KEY in keys]
+    with cell.workers(max(1, len(measure))) as each:
+        for (m, _layout, _ring), spare in zip(measure, each(room_at, [(layout, ring) for _m, layout, ring in measure])):
             bad += [f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism" for n, least in enumerate(spare, 1) if least < CLEAR]
     if later:                       # not in the library yet, but it must be able to join it
         with cell.workers(len(later)) as each:
@@ -266,9 +267,7 @@ def write(keys=None):
     old = read_library()
     waits = set(cell.waiting.folders()) - set(keys) if keys is not None else ()
     rows, found = [], {}
-    for m, layout in layouts():
-        if m.KEY in waits:
-            continue
+    for m, layout in layouts(waits):
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
         found[m.KEY] = ring if ring and len(ring) == PILOTS else None
         rows.append((m, layout))
