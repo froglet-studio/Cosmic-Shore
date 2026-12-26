@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Would Not Know It Was a Bridge**: Go along the street between the houses, under the three gates, until you come to a gap. Then go over the side and come back underneath, through the arches, where the boats are in rather a hurry.
+2. **It Brings Its Own Lake**: Meet it from the front, where the buckets are digging, go over the top to the long arm that throws out the stones, then follow the trail that it has left all the way round to the one house in its way
+3. **One of Them Is Upside Down**: Get in line behind the bottles at the top and go round with them, through the washing, past the filling and the lids, to the person on the stool, and down to the crates at the bottom.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast". Never run in Unity. Toy Box, Cell Selector.

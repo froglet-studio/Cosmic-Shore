@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Would Not Know It Was a Bridge, It Brings Its Own Lake, One of Them Is Upside Down** (2026-12-25), three cells:
+
+- **You Would Not Know It Was a Bridge**: There are houses on both sides, all the way along, and shops underneath them with their signs out over the street. It is only when somebody opens a back window to throw something out that you hear the river. That one leans. They have asked it not to.
+- **It Brings Its Own Lake**: a gold dredge four floors high, floating in a pond that it takes with it across dry land
+- **One of Them Is Upside Down**: They go along in single file, forty thousand an hour, jingling. They are washed, and filled, and somebody puts a lid on. Then they go past a person on a stool, who looks at every single one of them, and has just stood up.
+
 **It Was Too Hot Indoors, Do Not Kink It, There Was No Barn at Breakfast** (2026-12-25), three cells:
 
 - **It Was Too Hot Indoors**: There is no air at all. So everybody has pulled the mattress out of the window and on to the fire escape, all the way up both sides of the street, and somebody with a very big spanner has opened the hydrant. It is a quarter to four.
