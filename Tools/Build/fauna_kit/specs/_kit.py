@@ -195,12 +195,12 @@ def hoop(name, host, a, z, fat, girth=(1.0, 1.0), step=2.2, **own):
     p = min((along(host, i / 90)[0] for i in range(91)), key=lambda q: abs(q[2] - z))
     r = math.hypot(p[0], p[1])
     arc = [(r * math.cos(math.pi * j / 8), fat * r * math.sin(math.pi * j / 8)) for j in range(1, 9)]
-    return grown(name, host["name"], [p] + [polar(math.hypot(x, y), a + math.atan2(y, x), p[2]) for x, y in arc], girth=girth, design="rib", section=2, step=step, **own)
+    return grown(name, host["name"], [p] + [polar(math.hypot(x, y), a + math.atan2(y, x), p[2]) for x, y in arc], girth=girth, design="rib", section=2, step=step, shell=True, **own)
 
 
 def ridge(name, hoops, z0, z1, girth=(1.1, 0.8), step=2.2, **own):
     """The line of the back: from the middle at z0, over the top of every hoop in turn, to the middle again at z1."""
-    return grown(name, "Core", [[0, 0, z0]] + [along(h, 0.5)[0] for h in hoops] + [[0, 0, z1]], girth=girth, design="rib", section=2, step=step, **own)
+    return grown(name, "Core", [[0, 0, z0]] + [along(h, 0.5)[0] for h in hoops] + [[0, 0, z1]], girth=girth, design="rib", section=2, step=step, shell=True, **own)
 
 
 THIN = ("Leaf", "Fluke", "Fan", "Fin", "Sail", "Hem", "Tail", "Scissor", "Vane", "Net", "Quill", "Plume")          # sheets that are meant to be sheets
@@ -213,7 +213,7 @@ def solid(spec, hoops=6, lift=0.55, thin=THIN, z0=None, z1=None, line=True):
     and `z1` limit it to a stretch of the body, and `thin` names the sheets to leave alone."""
     limbs = spec["spindles"]
     by = {s["name"]: s for s in limbs}
-    hosts = [by[w["a"]] for w in spec["membranes"] if w["a"].endswith("0") and w["b"] == w["a"][:-1] + "1" and not w["a"].startswith(tuple(thin))]
+    hosts = [by[w["a"]] for w in spec["membranes"] if w["a"].endswith("0") and "_" not in w["a"] and w["b"] == w["a"][:-1] + "1" and not w["a"].startswith(tuple(thin))]
     walk = [(p[2], math.hypot(p[0], p[1]), h) for h in hosts for p in (along(h, i / 60)[0] for i in range(61))]
     top, end = max(p[0] for p in walk) if z0 is None else z0, min(p[0] for p in walk) if z1 is None else z1
     made = []
@@ -239,7 +239,7 @@ def solid(spec, hoops=6, lift=0.55, thin=THIN, z0=None, z1=None, line=True):
             own = {"sway": limb["sway"]} if "sway" in limb else {}
             at = min((along(limb, i / 60)[0] for i in range(61) if abs(math.hypot(*along(limb, i / 60)[0][:2]) - r) < 2.5), key=lambda q: abs(q[2] - z))
             arc = [(r * math.cos(math.pi * i / 8), high * math.sin(math.pi * i / 8)) for i in range(1, 9)]
-            mine.append(grown(f"Round{k}_{j}", limb["name"], [at] + [polar(math.hypot(x, y), a + math.atan2(y, x), at[2]) for x, y in arc], girth=(1.0, 1.0), design="rib", section=2, step=2.4, **own))
+            mine.append(grown(f"Round{k}_{j}", limb["name"], [at] + [polar(math.hypot(x, y), a + math.atan2(y, x), at[2]) for x, y in arc], girth=(1.0, 1.0), design="rib", section=2, step=2.4, shell=True, **own))
         new += mine
         if line and len(mine) > 1 and all("sway" not in h or h["sway"]["amp"] < 1.6 for h in mine):
             tops = [q for q in (along(h, 0.5)[0] for h in mine) if q[2] < -2.0]
@@ -247,7 +247,7 @@ def solid(spec, hoops=6, lift=0.55, thin=THIN, z0=None, z1=None, line=True):
             if len(tops) > 1 and tops[0][2] > deep:
                 last = tops[-1]
                 close = [0, 0, last[2] - 5.0] if last[2] - 5.0 > deep else [last[0] * 0.5, last[1] * 0.5, last[2] - 3.0]
-                new.append(grown(f"Spine{k}", "Core", [[0, 0, min(-1.8, tops[0][2] + 2.5)]] + tops + [close], girth=(1.1, 0.8), design="rib", section=2, step=2.4))
+                new.append(grown(f"Spine{k}", "Core", [[0, 0, min(-1.8, tops[0][2] + 2.5)]] + tops + [close], girth=(1.1, 0.8), design="rib", section=2, step=2.4, shell=True))
     limbs += new
     change = spec["forms"]["Charge"].setdefault("change", {})
     for s in new:
