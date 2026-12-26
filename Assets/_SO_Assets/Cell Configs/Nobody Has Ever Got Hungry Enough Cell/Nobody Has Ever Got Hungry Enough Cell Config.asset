@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Got Hungry Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Got Hungry Enough
+  Description: It is sixty below in here and it is never any warmer. The tunnel is for the water pipes. But when somebody goes home they are allowed to leave one thing, in a hole in the wall, and it stays as it is for ever. There is a very big fish that was meant for a dinner. There is a pig made of soap. There are some roses that somebody grew in a bucket, and they are still red, and if you touched one it would go off like a light bulb. There is a string of popcorn. There is a sign that says keep the door shut. The core is the last of the strawberry ice cream. The machine broke in the year that they built it, and there was one scoop left, and nobody would have it, and nobody would let anybody else have it. So it got a shelf. It has not melted at all. It has seen forty winters, which down there is about forty nights. It is really very proud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ee895e7accdb7ae081210f80064c339, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b14785b52b94b1afdadc0056ef349be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 222773200
+    RestlessExitVolume: 222770000
+    FrenzyEnterVolume: 222832600
+    FrenzyExitVolume: 222823000
