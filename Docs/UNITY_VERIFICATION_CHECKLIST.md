@@ -2350,6 +2350,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 206. **Himantopus, Allosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess. The stilt took three drawings (stork, stork, stilt; sure 2). The Allosaurus took a second one (a tall brow horn had made it Carnotaurus and Ceratosaurus); both judges were sure of a big theropod and only 1 of 3 sure of the genus.
 207. **Capra**: ride each in all four elements. Two of two fresh judges named an Alpine ibex at the first guess (sure 3 and 2). It had been drawn as a billy goat, and its text was corrected to the ibex; the shape did not change.
 208. **Pulex**: ride each in all four elements. Two of two fresh judges named a flea at the first guess in the first drawing, both sure 3.
+209. **Argyropelecus, Gammarus**: ride each in all four elements. Two of two fresh judges named both to the genus at the first guess in the first drawing (hatchetfish sure 3 and 3, amphipod sure 2 and 2).
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
