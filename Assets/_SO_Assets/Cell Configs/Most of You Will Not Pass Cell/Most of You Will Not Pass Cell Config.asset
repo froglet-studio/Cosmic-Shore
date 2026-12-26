@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Most of You Will Not Pass Cell Config
+  m_EditorClassIdentifier:
+  CellName: Most of You Will Not Pass
+  Description: This is a school. It is behind your breastbone and it was at its busiest when you were about eleven. Everybody starts at the outside and works in. The tall ones with all the arms are the teachers, and each of them is holding up a card with a small piece of you on it, a bit of eye, a bit of kidney, a bit of toe, and all they ever say is, who is this? If you cannot tell, you fail. If you know, but you want to fight it, you fail faster. Fly in and out of the arms with the class. Nineteen out of twenty do not pass, and they do not make a fuss, they come apart in tidy pieces and somebody sweeps up. The one that passes goes out by the door at the bottom and spends forty years walking round you, leaving you alone. That is the whole exam. Leaving you alone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e75be905bd6ff3f4e6a91b5890fffd46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77486687d8bf94ddf6b758716149aa5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 24395200
+    RestlessExitVolume: 24392000
+    FrenzyEnterVolume: 24443600
+    FrenzyExitVolume: 24434000
