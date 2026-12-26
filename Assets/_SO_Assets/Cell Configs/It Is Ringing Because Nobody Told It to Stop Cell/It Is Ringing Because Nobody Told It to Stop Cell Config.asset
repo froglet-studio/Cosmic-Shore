@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Ringing Because Nobody Told It to Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Ringing Because Nobody Told It to Stop
+  Description: In your watch there is a fork. It is the size of an eyelash, and it is made of the same stuff as sand, and it is shaking. It cannot help it. If you squeeze it, it gives a little spark, and if you give it a little spark, it squeezes, so once somebody has started it there is no end to it. It shakes thirty two thousand seven hundred and sixty eight times. Then something says one. That number is only two, and two, and two, fifteen times over, so anybody could halve it down. One. And a cog goes round by a tooth, and a hand goes round by a hair, and you are late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79b99235b24ba2138f4cdc261070f385, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32a683fa6279eb4a5423cba277708721, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 17698200
+    RestlessExitVolume: 17695000
+    FrenzyEnterVolume: 17745600
+    FrenzyExitVolume: 17736000

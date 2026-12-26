@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: We Need One More Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 84ff6a6f3f811d43e54b5a8e3a3e6310, type: 2}
+  - {fileID: 11400000, guid: f13851e4c04d0203d09c45119c5a5242, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 0607cb406e6402028cc1eb13649f5668, type: 2}
+  - {fileID: 11400000, guid: a7cd6b631e8954d78a41ccef0fef5312, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+  - {fileID: 11400000, guid: bb17269dfb7b3c22b72cc75ee42fbf57, type: 2}
+  - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}
+  - {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}

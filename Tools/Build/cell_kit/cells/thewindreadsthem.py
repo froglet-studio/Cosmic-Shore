@@ -219,7 +219,7 @@ SHOTS = {
     "valley": look(W.unit(PASSES[3] + PASSES[4] * 0.8) * 640, near(3, 900), 106, PASSES[3]),
     "top": look(near(6, 1080, 0.4, 170), near(6, 700), 104, X),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Snowflake", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Gives Everything Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Gives Everything Back
+  Description: It snowed, and then it snowed on that. The snow at the bottom could not breathe, and it turned into something else, and it began to go down the hill, about as fast as your fingernails. It is blue in here because the other colours got tired. The wind did the scoops. Now, a lady dropped a mitten down a crack in the ice, sixty years ago, on her honeymoon. The guide had looked down after it, and then he did a sum on his hand. He said, it will come out by the car park. He told her the year. She thought that he was being funny. There is a ski in the wall, and a teapot, and one good boot, and they are all going along very quietly in the right order. The core is a snowball that somebody threw. She has come back, with a stick, and a flask, and she is sitting outside on a stone with the other mitten on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d528932550d088178927a56ac7f77d70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9044e5a12e3b4d92b12489725cd0c297, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 163938200
+    RestlessExitVolume: 163935000
+    FrenzyEnterVolume: 163997600
+    FrenzyExitVolume: 163988000

@@ -159,7 +159,7 @@ SHOTS = {
     "cluster": near(4, -330, 120, 60, 0),
     "ground": near(6, 120, 260, -190, -330, 90),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Columns", "cytoplasm": ("Splinter", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Columns", "cytoplasm": ("Splinter", "even"), "sky": "Marbling"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.9},
     {"species": "Spire", "element": "Charge", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.5},

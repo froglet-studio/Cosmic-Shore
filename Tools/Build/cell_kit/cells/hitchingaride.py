@@ -155,7 +155,7 @@ SHOTS = {
     "between": eye(_D * 610 + _T * 120 + _N * 75, _D * 540 - _T * 260 - _N * 40, 100, _D),
     "seeds": eye(W.unit(SPLIT + _X * 0.62) * 900, SPLIT * 520, 88, SPLIT),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Cilia", "cytoplasm": ("Barb", "even"), "sky": "River"}
+PARTS = {"nucleus": "Pollen", "membrane": "Knitting", "cytoplasm": ("Barb", "even"), "sky": "River"}
 FLORA = [
     {"species": "Thistle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Teasel", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

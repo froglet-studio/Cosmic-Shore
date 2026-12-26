@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Putting In a Bench Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Putting In a Bench
+  Description: The butter women wanted a bench, so that they could sit down. A man dug a hole for the leg, and there was a millstone. He got the millstone up, and there was a hole. Nobody would go down it. They tied a rope round a boy, and gave him a candle, and he went. It was full of mud, and they took out two hundred cartloads, because they thought that there would be treasure at the bottom, and there was not. There were people. They are cut in the wall, all the way round, holding things. There is a king, and a lady with a wheel, and a man with a very big sword, and a row of thirteen who are not looking. Nobody knows who did it, or when, or how he got in. There is no door. The core is the boy. He has still got the candle. He says that there is nobody down here, and that they have all just stopped talking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae05394d31c33bab354e48be86d8de3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe90cd23f5c1b0fcb66d0996796070ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 244617200
+    RestlessExitVolume: 244614000
+    FrenzyEnterVolume: 244754600
+    FrenzyExitVolume: 244745000

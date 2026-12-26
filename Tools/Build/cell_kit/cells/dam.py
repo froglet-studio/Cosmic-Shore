@@ -304,7 +304,7 @@ SHOTS = {
     "spillway": look(2, (-40, -40, 330), (HOLE[0], HOLE[1], 170), 80),
     "road": look(3, (-270, 230, 330), (90, 90, 220), 88),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Basalt", "membrane": "Rigging", "cytoplasm": ("Drop", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

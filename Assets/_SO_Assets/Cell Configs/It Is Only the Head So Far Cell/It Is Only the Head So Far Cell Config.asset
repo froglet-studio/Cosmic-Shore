@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the Head So Far Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the Head So Far
+  Description: They had run out of money. It was going to be a present for America, and it was going to be the tallest lady in the world, and so far there was the head. So they put the head in a park, on the grass, with a wooden stair up the inside of the neck, and charged for it. You went up in the dark, and it rang like a saucepan if you hit it, and somebody always did. At the top there was a row of windows, in the crown, and you could look out, and wave at your aunt. She was brown then. She was the colour of a new penny, and nobody had told her about the green. The hand had gone to Philadelphia by itself, with the torch in it, and people were eating their sandwiches on that. The rest was in a yard by some houses, going up a bit at a time over the roofs, so that a man in the third floor front opened his shutters one day and there was a knee. When she was done they took her all to pieces again, and put her in two hundred and fourteen boxes, and they had to write on each one what it was. People say that it is his mother's face. He never said so. The core is the head. She is trying to look at the horizon, and there are nine people in her hair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3efd19053cb81440d3154e780bfa989d, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5b069c9144838cc2cb09546973e6cb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d7e567c619cd302660d34b919f31fd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 99405200
+    RestlessExitVolume: 99402000
+    FrenzyEnterVolume: 99469600
+    FrenzyExitVolume: 99460000

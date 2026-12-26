@@ -181,7 +181,7 @@ SHOTS = {
     "threads": look(W.unit(W.tangent_pair(A)[0] + A * 0.2) * 700, W.unit(W.tangent_pair(A)[0] * 0.8 + W.tangent_pair(A)[1] * 0.5 + A * 0.7) * 960, 98),
     "low": front(9, 300, 60, -120, 96),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Orbits", "cytoplasm": ("Ring", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Blowball", "element": "Time", "count": 4, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Tendril", "element": "Charge", "count": 4, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

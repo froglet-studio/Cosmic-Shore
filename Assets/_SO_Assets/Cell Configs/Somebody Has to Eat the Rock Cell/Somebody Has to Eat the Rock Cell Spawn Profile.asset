@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Somebody Has to Eat the Rock Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 18b097055609aedd03bd35ff9c23e7b2, type: 2}
+  - {fileID: 11400000, guid: 3dea95d7da8583750d21ba0223f50041, type: 2}
+  - {fileID: 11400000, guid: 9f76a340304055317b555e9df2ff2f61, type: 2}
+  - {fileID: 11400000, guid: 499a914db4416143728b6611740e47d8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e8ad0a277302b11a79fc6ccf72dfd0cc, type: 2}
+  - {fileID: 11400000, guid: 75876a80838d1c1e2d81c9a1a154fc7d, type: 2}
+  - {fileID: 11400000, guid: 135c28565d034815adaadd2e66233711, type: 2}
+  - {fileID: 11400000, guid: 48e2b7e904f80a394a822b4662625186, type: 2}

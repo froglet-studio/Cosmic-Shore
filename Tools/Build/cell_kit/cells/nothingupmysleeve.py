@@ -352,7 +352,7 @@ SHOTS = {
     "watch": eye(_x * 330 + _y * -330 + AXIS * 330, _x * 520 + _y * -500 + AXIS * 300, AXIS, 96),
     "wand": eye(_x * -330 + _y * 640 + AXIS * 130, _x * -540 + _y * 400 + AXIS * -190, AXIS, 96),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Petal", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Coin", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

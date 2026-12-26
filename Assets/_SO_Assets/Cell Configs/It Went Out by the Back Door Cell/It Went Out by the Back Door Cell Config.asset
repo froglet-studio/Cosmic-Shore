@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Out by the Back Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Out by the Back Door
+  Description: It was a river once, and it was on fire. The top of it got a skin, the way that custard does, and the skin got thick, and the rest of it went on running underneath and did not notice that it was indoors. It went a long way like that. Then up at the top of the hill somebody turned it off. The last of it ran out at the bottom end, and it did not shut the door. So this is just the hole where it was. You can see how high it came. There are lines all along the wall, one for every time that it thought about stopping. It dripped off the ceiling, and the drips set. It is very quiet. There is a place where the roof fell in, and the sun comes down in a lump, and there is a wood in there. It is quite a small wood. It has a fence of dark all round it. There are some birds in it who think that that is all there is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e76bd3c1f685018fe4de7d54ba3b184e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed21d9819ecd37281a980e44de2c6358, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 136235200
+    RestlessExitVolume: 136232000
+    FrenzyEnterVolume: 136338600
+    FrenzyExitVolume: 136329000

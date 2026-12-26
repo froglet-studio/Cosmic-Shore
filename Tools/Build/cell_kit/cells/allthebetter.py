@@ -233,7 +233,7 @@ SHOTS = {
     "cap": eye(-Z * 800 + X * 330 + UP * 500, UP * 360 - Z * 200, UP, 100),
     "behind": eye(Z * 620 + UP * 760, Z * 60 - UP * 40, UP, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Petal", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Petal", "clumps"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

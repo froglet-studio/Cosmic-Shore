@@ -26,11 +26,17 @@ Several people make cells at once, and four were made twice in one day by lookin
 Run it again each time, just before the first line of a new cell: never read a saved copy. A black hole was drawn twice within half an hour from a copy
 an hour old. The later one is dropped, unless the two can be made plainly different (a gramophone became a record player: same core, no shared shape).
 
-**Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. A search by
+**Then write only the opening line, NAME and DESCRIPTION, and run `python3 Tools/Build/cell_kit/cell.py near <that file>`** (half a minute) before you draw. It takes several files at once: give it the whole batch in one run, because runs side by side slow each other down. A search by
 word misses a double whose text never names its subject. `near` compares what each cell says of itself, rare words counting for more: at 0.28 or over it is very likely the same
 subject, from 0.20 read that cell and look at its picture, and under that the subject is nearly always free. It found ten doubles that word searches had passed in one thread, and a brass orrery here that was drawn, flown and thrown away
 (Give or Take a Moon already is one). Run it once more on the finished file, before `write`: a strange attractor passed on its opening line and was found on its full text, where the words weather and butterfly were (They Set Off Together, 0.33). It also says `TAKEN` when the key or the name is gone already, and names any cell called after a rare word of yours, however low the score. Its score is about words, not looks: a planet covered in small
 paper windmills (0.22) and one great windmill with the core for its pin are two places, and both stay.
+
+**Say in textbook words what it is, too.** A line `SUBJECT = "..."` after DESCRIPTION ("A protein folding: a long chain of amino acids, coils called helices, flat arrows in a sheet"). Our stories go round their subject and never
+name it, so two stories about one thing share no words: a string that folds into a key scored 0.18 against The Fold and was drawn, flown and written; its textbook line scored 0.39. Two hundred oars scored 0.16 against The Pull, and 0.57 in plain
+words. `near` lists under "in plain words" the six cells whose own first line or SUBJECT shares the most, and the rarest, of its words. **Read all six, whatever their place**:
+"Inside a lithium battery" scored 0.13 against "The inside of a phone's battery" and a second battery was drawn. Put every name the thing goes by in the line (water bear, tardigrade; hay fever, pollen allergy): later stories are held against it. Nobody plays it: it is for the next session. The science cells from before these lines have theirs in `Tools/Build/cell_kit/subjects.txt`: a search for kinesin scored 0.12 against The Haul until
+its textbook words were there (0.46 now). When `near` misses a cell you find by hand, add its words there.
 
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
@@ -45,6 +51,15 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
 A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`), but form, colour blocks and cast must carry the difference.
+
+**Dress it to be seen** (what the cell-parts thread learned dressing 630 cells):
+
+- **Ask how much of the core shows** before choosing one: `cell_parts.py covered <key>`. Under 40% covered, take a rare core that fits the subject. Over 65%, a new core is wasted; think about the wall, the sky and the motes.
+- **Walls.** Made things take the thin dark ones (Rails, Telegraph, PaperChains, Rigging, Score, Tracery, Trellis), wild things take Fronds, Brambles or Geese. A wall drawn in lines needs lines 6 to 10 wide. A wall of small solid shapes needs a black sky.
+- **Never put a sky made of lines (Currents, Marbling) behind a wall made of lines** (Strata, Contours, Swirl, Filings, Labyrinths, Orbits, Score, Ripples). The two tangle.
+- **Skies.** One feature, at under half strength. A sky with a thing in it (Elder, Colony) needs a thin wall you can see through: Colony suits microbes, Elder one great creature. A closed-in cell shows no sky, so spend nothing there.
+- **Motes** read best when they are a known thing (Key, Spoon, Note, Boat, Snowflake).
+- `write` warns when more than twelve cells share a wall and a sky. Take the warning.
 
 ## 2. Write the world: `cells/<key>.py`
 
@@ -513,6 +528,7 @@ Lessons from the pictures so far:
 - **Give a cut its walls.** The slits of Exactly Half of It were gaps in two thin faces and looked like a drawing on a plate. Lined from the front face to the back they became lanes, and the deepest, with a colour to each side, is the best flight in the cell.
 - **Seams close up at a distance; stripes do not.** Three Generations was a fine tiled skin in the offline picture and one flat blue slab in the game, because far prisms swell until the gaps shut. A pale row every third course, not every fifth, gave her back her roundness. Any big smooth body needs its form drawn in colour, not in gaps.
 - **Look at a cell of plants after they have grown.** `fly.py` without `--grow` shows the first seconds only. Gill Hall, Fiddleheads, Lantern Cages and Frogspawn all looked empty that way, and two were rebuilt with laid mushrooms and ferns in place of living ones, against Garrett's own choice, before `--grow 100` showed what they were. They were put back. Read ORIGIN first: where it says a living plant, the plants stay, and the world's part is colour, sky and what they stand on.
+- **A small plant may never grow.** The game keeps 1.5 units clear round every prism of a plant, and that does not shrink with `scale`, so a plant whose step falls below it stops at a prism or two for good: GiantKelp at 0.4 stood at 2 where 0.5 gives 20. 129 cells had one (found 2026-12-26 by the landscapes thread). `cell.py write` refuses it and names a scale that works; `--check` only notes it. One case it does not foresee: Fiddlehead Mass at 0.4 also stopped in the game, so still fly plants with `--grow`.
 - **Judge old cells in the running game, not by a number.** Of ten the measures called suspect, six were fine when flown. And a flight after a failed `write` shows the OLD cell: read for "OK" first.
 - **Fill one half and leave the other open.** Signed, Sealed puts four nested shelves behind the core and only roads in front of it. The full half gives the picture its shape and close places to fly, the empty half gives somewhere to see it from and somewhere to go, and it scored among the best on the first draft. Leave at least 110 units between two shelves, or nobody can fly there.
 - **Let a rule draw it, then thin it.** The ferns of Something in My Eye grow by one rule (every arm sends out arms square to itself and stops near another), and the first draft was a basket: too many, too even. What made ferns of it was fewer seeds, a pale trunk in every crystal, and half as much room again between two crystals as inside one. In the game small gaps close with distance, so anything finer than about 80 units between arms fills in.
@@ -610,6 +626,30 @@ Lessons from the pictures so far:
 - **A living plant can be the story.** The gutter (`fourthfloor`) is a rim, a water top and three dead leaves; the drifting plants that need no ground do the rest, and every visit has them somewhere else. Leave them room: 46 water sites, the made things kept to the edges.
 - **Show a thing that cannot be seen by what it does to a crowd.** Sound, wind, a magnet and a wave are all drawn as many small pieces in rows, with the one place where the rows are not even as the subject: `itheardlater`, `standaside`, `badlittlemagnets`, `leftmirrorleft`. Work out the real sum (how water goes round a ball, how two waves add): the even parts then look right without being placed by hand.
 - **A roll or a spiral drawn as a full-height wall is a drum.** Cut it into ribbons with gaps as tall as the ribbons, and put a camera above it.
+- **A bent board is read from the outside of the bend.** The gel of `letthemgoby` was curved round the core with its stripes inward, and from any one place you saw a third of it. Turned round, with the core behind it, all its lanes are in the first picture.
+- **Something that hangs in a crowd needs an outline.** The frozen smoke (`madeofholes`) is two thousand loose bits; twelve pale edge rods made them a block. The same for a bottle (ten lines and five hoops) and a jar (two hoops). Without the outline it is dust.
+- **When a cell will not read, quiet the wall and the motes before touching the form.** `justbeforeitrains` and `allthewaythrough` were both a jumble with a loud wall and motes in rays, and both came clear with Constellation, Dust in layers and one far light, before anything else was moved.
+- **Skins are made of plates that nearly touch.** On a ball of radius r with n plates from `W.fibonacci(n)`, neighbours stand about 3.5 r / sqrt(n) apart: make each plate four fifths of that or more. Smaller, and a surface turns into a cloud of squares.
+- **Put the one small true thing beside the big strange one.** A cow under the particle shower, a chair in front of the pitch, a gate for the meteorite, a cat in the window that the light took a hundred thousand years to reach. It gives the size, it is what people remember, and it is where the last picture should go.
+- **Pipes side by side in one colour are a wall.** Leave a gap as wide as a pipe between them, wind them a little, and make what stands behind them pale.
+- **`P(s, y, g)` in a helper gives a place in the world, not a size.** Do sums on plain `np.array` and turn them into places last, or the thing comes out skewed.
+- **A NAME has at most 58 characters.** The Toy Box looks up none over 60; `cell.py` refuses a longer one, and `fly.py` now says when the game did not take a cell instead of filming the one before it.
+- **Open the thing on the side the pilot comes from.** A cut face turned away, or a picture on a wall behind the core, is not seen at all. The upside-down house in `inthroughthehole` was found only when the first picture was taken from above the core, looking at the wall.
+- **A tiling must be drawn large.** The one-tile floor (`neverrepeats`) had 230 hats and looked like gravel in flight. With 106, half as big again, each with a pale raised edge pulled in from its border, the shape can be made out. Work a floor like this out once, offline, and keep the list of places in the cell's file.
+- **Do not mirror a list of places by flipping one flag.** Turning every hat over without moving it broke the floor and left holes. Mirror the places too, or look for another answer.
+- **Say the idea with people.** A crowd leaning at a gap, a row of chairs with one empty, two bodies holding out a hand: a switch, a solar cell and antimatter read at once, where a true diagram of each did not.
+- **Put `EYES`, the places the pictures are taken from, in the cell and keep 200 to 380 clear round each.** One satellite in front of the camera spoils the first look at a cell.
+- **A crowd in all directions reads as gravel; put it in a frame.** What glass is like inside was first 22,000 prisms of loose balls all round the core, and nothing could be made out. The same crowd one layer deep inside a magnifying glass, with a neat piece of rock in a second glass beside it, says it at once with a tenth of the prisms (`neverquitesolid`).
+- **A picture that must be read goes below the core, tipped at the pilot.** A picture lying flat in a tray could not be made out. With its normal at about 0.6 up and 0.8 forward and its top edge just under the core, it looks at you.
+- **A line that wanders needs few turns and a wide road.** Seventy thin steps of a random walk were a haze. Fewer than forty steps, 66 wide, with a ball at each corner, can be followed with a finger (`drunkardswalk`).
+- **Give the crowd something that people have.** Coffee with a newspaper, a lion with his eyes shut: small plain things on a round body make a true diagram into somebody.
+- **Hang a big thing from something.** The pan, its three chains and the funnel make one outline round the core (`onemoregrain`); the heap on its own was a cone in the dark.
+- **Mathematics and computing make good cells, and hardly anybody had looked there.** Each has a rule that can be worked out in the file and not drawn by hand: a real four-colouring, three real orbits, a real count of needles over the gaps. The rule gives the form, and a joke gives the people. The three teams and the pale neutral are four colours, which is all a map needs (`neverneedafifth`).
+- **Work the claim out, and `assert` it.** `droppedthelot` stops if the needles do not come out near two over pi, and `mineaswell` stops if there are not 253 strings. A cell that says a true thing has to go on being true when somebody moves a number.
+- **Three things that stand up need not stand the same way up.** On one floor the core hid the third door. Standing on the outside of one short drum, with their feet to the core, all three face the way in, and the drum is a stage (`twogoatsandacar`).
+- **Runners on a road go round the inside of it.** On the outside of a winding track they were specks at the top of the picture. On the inside of one big ring, seen from the end, everybody is in profile and as large as the ring allows (`halfofwhatsleft`).
+- **A web of many strings is one pale colour, broken into dashes,** and the one string that matters is thick, solid and in a team of its own (`mineaswell`). In three colours it was a thicket.
+- **Two motes can share one field**: `"cytoplasm": ("Orchard", "streams")`, in `Docs/CELL_PARTS.md`, "Two motes in one field". The first is the weather, the second the thing to look for in it.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.

@@ -278,7 +278,7 @@ SHOTS = {
     "back": eye(X * 600 - Z * 200 + UP * 100, -Z * 900 - UP * 60, UP, 112),
     "thunder": eye(at(0.10, 1.9) * 720, at(0.02, 2.62) * 880, UP, 96),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Columns", "cytoplasm": ("Feather", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Knot", "membrane": "Columns", "cytoplasm": ("Feather", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

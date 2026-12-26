@@ -227,7 +227,7 @@ SHOTS = {
     "dish": side(4, 330, 330, 300, 230),
     "fire": look(MOUTHS[0] * (G0 + 280) + W.tangent_pair(MOUTHS[0])[0] * 190, MOUTHS[0] * G0, 84),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Ash", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Calla", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.45},
     {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},

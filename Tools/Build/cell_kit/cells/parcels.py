@@ -199,7 +199,7 @@ SHOTS = {
     "floor": look(CHUTES[3] * 540 + W.tangent_pair(CHUTES[3])[1] * 420, CHUTES[3] * 620, 94),
     "cross": look(W.unit(np.cross(BELTS[1][0], BELTS[3][0])) * 1010 + BELTS[1][0] * 210, W.unit(np.cross(BELTS[1][0], BELTS[3][0])) * 740, 86),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Rails", "cytoplasm": ("Splinter", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Lake Was Here Yesterday Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f2b496c1400d78ebc9161d825217bf92, type: 2}
+  - {fileID: 11400000, guid: c331b7da751bbbb6a44d8c588f667ec0, type: 2}
+  - {fileID: 11400000, guid: 34389f067a4a80f31770505143556cf8, type: 2}
+  - {fileID: 11400000, guid: 5ce7158654be7a24daa5b646c673aaee, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: dca1080697c04e899178c390aa5bc22d, type: 2}
+  - {fileID: 11400000, guid: 790dcee38f153a64b9a04eae883fb5a0, type: 2}
+  - {fileID: 11400000, guid: 359bb4aa4092fd5a98270269c22f5993, type: 2}
+  - {fileID: 11400000, guid: 3583a230d39602a05e7befbd1f3196d1, type: 2}
+  - {fileID: 11400000, guid: 2ba2ffd540245f159395a454d810e9ba, type: 2}

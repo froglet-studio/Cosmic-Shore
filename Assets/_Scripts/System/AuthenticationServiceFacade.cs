@@ -173,8 +173,14 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
-        /// Kicks off initialization + anonymous sign-in.
+        /// Kicks off initialization, and the sign-in when there is one to do on its own: a saved session, the platform's
+        /// own sign-in, or a run with nobody at the keyboard (<see cref="BootSignsIn"/>).
         /// Safe to call from AppManager.Start() as fire-and-forget.
+        ///
+        /// <para>With none of those it stops after initializing. It used to create a guest here, before the
+        /// Authentication scene had loaded, so the sign-in window (username and password, Play as guest) never showed:
+        /// a new player could not choose, and a player who signed out to use a username came back as yet another
+        /// guest.</para>
         /// </summary>
         public async void StartAuthentication()
         {
@@ -186,11 +192,34 @@ namespace CosmicShore.Core
             try
             {
                 await EnsureInitializedAsync();
+                if (!BootSignsIn(SessionTokenExists, PlatformSignIn.IsEnabled, IsUnattendedRun))
+                {
+                    Log("No saved session - the sign-in window asks the player.");
+                    return;
+                }
                 await EnsureSignedInAnonymouslyAsync();
             }
             catch (Exception e)
             {
                 OnSignInFailed(e);
+            }
+        }
+
+        /// <summary>Whether the boot signs in without asking. False leaves it to the sign-in window.</summary>
+        internal static bool BootSignsIn(bool savedSession, bool platformSignIn, bool unattended) =>
+            savedSession || platformSignIn || unattended;
+
+        /// <summary>An automatic multiplayer run (-csMpAutoHost / -csMpAutoJoin): nobody is there to press Play as guest.</summary>
+        static bool IsUnattendedRun
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                var autoArgs = CosmicShore.Gameplay.MultiplayerAutoPilot.Args;
+                return autoArgs != null && autoArgs.IsActive;
+#else
+                return false;
+#endif
             }
         }
 
@@ -360,6 +389,10 @@ namespace CosmicShore.Core
                 PlatformSignIn.LinkInBackground(svc);
         }
 
+        /// <summary>How many times in a row this launch could not restore the saved session. UGS drops the saved token
+        /// only when the token itself is invalid; every other refusal keeps it and can repeat for good.</summary>
+        public int SessionRestoreFailures { get; private set; }
+
         /// <summary>
         /// Attempts to restore a cached session without showing UI.
         /// Returns true if the user is now signed in.
@@ -399,7 +432,9 @@ namespace CosmicShore.Core
             // throws - so there is no second AuthState.Failed to stamp here.
             await SharedSignInAsync();
 
-            return TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
+            bool signedIn = TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
+            SessionRestoreFailures = signedIn ? 0 : SessionRestoreFailures + 1;
+            return signedIn;
         }
 
         public void SignOut(bool clearSessionToken = false)

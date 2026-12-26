@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Flat Ten Minutes Ago Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Flat Ten Minutes Ago
+  Description: She came in a bag. They tipped her out on the wet grass and she was as flat as a pancake and as long as a street, and somebody walked all the way up the inside in their socks to look for holes. Then they put a big fan by the mouth, and she took a breath. She did not get up. She lay on her side and wobbled. You can stand in there when she is like that. It is all colours, and the sun comes in through the walls, and there is a shadow of a dog going along the outside. Then a man says stand back, and there is a roar, like a dragon clearing its throat, and there is fire in the door as long as a horse. Everybody jumps. They always say that they are not going to. The core is the hot bit. It does not know very much, but it knows which way is up. It is telling all of the rest of the air. There. Did you feel that? One of the ropes has just gone tight.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8eaaf9a2a13f8347ab2773bf093f4e05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a08439ed597f901c4a19cd197ab7d91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 154324200
+    RestlessExitVolume: 154321000
+    FrenzyEnterVolume: 154383600
+    FrenzyExitVolume: 154374000

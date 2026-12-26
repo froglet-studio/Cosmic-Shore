@@ -158,7 +158,7 @@ SHOTS = {
     "scissors": look(SD * 820 + W.tangent_pair(SD)[1] * 520, SD * 690, 92, SD),
     "flake": look(H[:, 1] * 900 + H[:, 0] * 160, H[:, 1] * 440, 84, H[:, 2]),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Stitches", "cytoplasm": ("Snowflake", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

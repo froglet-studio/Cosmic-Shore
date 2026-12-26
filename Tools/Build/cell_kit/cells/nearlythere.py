@@ -388,7 +388,7 @@ SHOTS = {
     "chain": eye(at(0.62, G0 - 1.15) * 760 + AXIS * 60, at(0.62, G0 - 0.4) * 640, AXIS, 98),
     "under": eye(at(-0.75, G0 + 2.6) * 930, at(-0.1, G0 + 2.2) * 420, AXIS, 104),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Stairwell", "cytoplasm": ("Dust", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

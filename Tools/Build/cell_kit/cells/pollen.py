@@ -215,7 +215,7 @@ SHOTS = {
     "inside": eye(W.unit(DOORS[2] + 0.35 * AIR) * 535, W.unit(DOORS[2] + 1.6 * np.cross(DOORS[2], AIR)) * 540, 108, DOORS[2]),
     "hairs": eye(W.unit(-LENS + 0.7 * U) * 1040, W.unit(-LENS - 0.5 * U) * 740, 98),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Pinwheels", "cytoplasm": ("Spore", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},

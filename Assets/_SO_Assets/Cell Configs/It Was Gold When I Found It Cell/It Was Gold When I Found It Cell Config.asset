@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Gold When I Found It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Gold When I Found It
+  Description: You look in at the hole, and it is gold. It is all gold, right to the back, and it is looking at you. So you go in, and fill up a sack, and you run all the way home and tip it out on the kitchen table, and it is mud. It is always mud. There is a man here on his ninth sack. It is a moss. It lives where there is hardly any light at all, so it has made itself into ten thousand little glass beads, and each one catches the one bit of light that there is and has a look at it, and sends it straight back to where it came from. So it only shines at whoever is standing in the door. The core is the goblin. He gets the blame. There have been letters. He has explained about the beads to every one of them, with a diagram, and they say yes, yes, and hold open the sack.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e839d88a7e343280fc80127ae2c54144, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b0cce6775898743853f4c42ac33b78a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 286153200
+    RestlessExitVolume: 286150000
+    FrenzyEnterVolume: 286249600
+    FrenzyExitVolume: 286240000

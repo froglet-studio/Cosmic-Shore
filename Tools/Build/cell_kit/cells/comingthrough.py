@@ -158,7 +158,7 @@ SHOTS = {
     "inside": eye(S * 640 - V * 900 + A * 260, V * 60, 104),
     "along": eye(-A * 1000 + S * 420 + V * 260, V * 120, 104),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Honeycomb", "cytoplasm": ("Drop", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Meander", "membrane": "Honeycomb", "cytoplasm": ("Gull", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Poppy", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},

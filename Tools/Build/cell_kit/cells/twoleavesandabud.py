@@ -222,7 +222,7 @@ SHOTS = {
     "shed": look(up(3, 860, 210, 170), up(3, 720), 96, PEAKS[3][0]),
     "valley": look(up(5, 640, 330, -200), up(5, 610, -100, 200), 108, PEAKS[5][0]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Leaf", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

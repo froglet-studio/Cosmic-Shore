@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Then They Hired a Band Cell Config
+  m_EditorClassIdentifier:
+  CellName: Then They Hired a Band
+  Description: It began with one woman. She came out of her house and she started to dance, in the street, with no music, and she did not look as if she was enjoying it. Her husband asked her to stop. She danced all that day, and she fell asleep, and the next morning she got up and did it again. By the end of the week there were thirty-four of them. So the town had a meeting. They asked the doctors, and the doctors said that it was not a curse and it was not the stars, it was hot blood, and there was only one thing for hot blood, and that was to dance it out. They should dance more. They should do it all day and all night. So the town cleared out the corn market, and they had a stage built, a big one, and they hired a band. They hired strong men, to hold people up. It was very well organised. By the end of August there were four hundred. Then somebody said, has anybody thought of not having a band. So they sent the band home, and took the stage down, and they made a rule about drums, and gave everybody some red shoes and a sit down. It stopped in September. Nobody knows why it did, and nobody knows why it began. The core is the drum. It would like to say that it was only doing as it was told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eccd6e2f675388a8222f8b2c1fe7bec2, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8495673eb9d4bf48a982ababf36c563f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: efd92d8303c1b4dcf3a685f814e69d32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 121615200
+    RestlessExitVolume: 121612000
+    FrenzyEnterVolume: 121674600
+    FrenzyExitVolume: 121665000

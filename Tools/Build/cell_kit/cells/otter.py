@@ -16,7 +16,7 @@ KEY = "otter"
 SEED = 151
 NAME = "The Raft"
 DESCRIPTION = "A great otter floats on its back with the core held on its belly. Slide along its side between fur and light, round the paws, and out among the pairs that float holding hands."
-PARTS = {"nucleus": "Druse", "membrane": "Kelp", "cytoplasm": ("Whelk", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Nautilus", "membrane": "Bulrushes", "cytoplasm": ("Whelk", "layers"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a raft of living otters, rolled in the kelp so that none drifts off while it sleeps",
     "today": "creatures of a kind keep near each other, but nothing ties one to another",

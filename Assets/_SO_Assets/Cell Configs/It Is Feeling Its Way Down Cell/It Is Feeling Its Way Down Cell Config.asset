@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Feeling Its Way Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Feeling Its Way Down
+  Description: You think that it comes down all in one go. It does not. It comes down in steps, about as long as a street, and it stops at the end of every one and has a think, and it sends out a bit this way and a bit that way, and you can hardly see it, because it is not bright yet. It is only looking. And everything underneath can feel it looking, and starts to reach up. The church puts up a hand. The tree puts up a hand. So does a man on a hill with a golf club, and he does not know that he has got it up. There is a gap still, and somebody is going to get there first. Then it all goes back up the way that it came, and that is the part that you see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 464868951b841e0411499fa41b9cdd8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fccbb7bf143a1c3630c3b1ae4e406f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 34404200
+    RestlessExitVolume: 34401000
+    FrenzyEnterVolume: 34451600
+    FrenzyExitVolume: 34442000

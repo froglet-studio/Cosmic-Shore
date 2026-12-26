@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Rest Is Exaggeration Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 96a3aad9269e232db8a77135bb68aa26, type: 2}
+  - {fileID: 11400000, guid: afecc191990bb771962be4ecb1fcfc2a, type: 2}
+  - {fileID: 11400000, guid: 0330f7440252581a3f6ecdd60a6370c5, type: 2}
+  - {fileID: 11400000, guid: d664d27053429b730492210d15ef469f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b344c5432c451e2ed45f56ab9d6c6c91, type: 2}
+  - {fileID: 11400000, guid: 093867d02dafe497e33bb2d494a482d3, type: 2}
+  - {fileID: 11400000, guid: 97927517be81216b81ac18945da47330, type: 2}
+  - {fileID: 11400000, guid: d92c41d8aa57f01afbc8260a7a124780, type: 2}

@@ -214,7 +214,7 @@ SHOTS = {
     "net": look(FELL[0] * 780 + Y * 260, FELL[0] * 440, 84, FELL[0]),
     "platform": look(at(math.tau * 0.20 / 4 - 0.35, 930, 560)[0], at(math.tau * 0.25 / 4, 830, 250)[0], 88, at(math.tau * 0.25 / 4, 1)[1]),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Dust", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Windings", "membrane": "Lampions", "cytoplasm": ("Dust", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Tendril", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},

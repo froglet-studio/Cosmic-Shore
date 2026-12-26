@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Did You Get Down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Did You Get Down There
+  Description: She was on the grass at the top, with all of the others, and there was a nice bit of green just over the edge. That was on Tuesday. There is a ledge half way down, about as big as a tablecloth, and there she is. So the farmer rang the cavers up, and the cavers rang some more cavers. There are nine of them on the rope. There is a man hanging next to her in a harness, who is trying to put her in a bag. The dog has come to have a look, and the dog is embarrassed. All the other sheep have come as well, and they are standing round the edge in a ring, looking down, and chewing. The core is her. She has got no idea what all the fuss is about. She has had a lovely few days, and she has eaten the whole of the ledge. When they get her up she is going to walk straight back and look over again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03ab82eef18903cb6fc3c08cff0fb795, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dfff0c0d80b4be92748ee094a9d65963, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 248917200
+    RestlessExitVolume: 248914000
+    FrenzyEnterVolume: 248981600
+    FrenzyExitVolume: 248972000

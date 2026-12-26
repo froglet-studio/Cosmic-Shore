@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using CosmicShore.Engine;
 
 namespace CosmicShore.Player
@@ -21,7 +20,6 @@ namespace CosmicShore.Player
     /// </summary>
     internal static class UnattendedBoot
     {
-        const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         static bool _skippedName;
 
         /// <summary>Call once per frame while the run has not reached the menu.</summary>
@@ -37,10 +35,10 @@ namespace CosmicShore.Player
             if (_skippedName) return;
             var auth = CosmicShore.Engine.Object.FindAnyObjectByType<CosmicShore.Core.AuthenticationSceneController>();
             if (!auth) return;
-            if (auth.GetType().GetField("_awaitingPlayerInput", Any)?.GetValue(auth) is not true) return;
+            // Parked on the sign-in window it presses Play as guest and answers false; true once the username step is skipped.
+            if (!auth.SkipUsernameStepUnattended()) return;
             _skippedName = true;
             Console.WriteLine("[unattended] skipping the username step (no name claimed)");
-            auth.GetType().GetMethod("NavigateToMainMenu", Any, null, Type.EmptyTypes, null)?.Invoke(auth, null);
         }
     }
 }

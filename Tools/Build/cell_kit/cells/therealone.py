@@ -314,7 +314,7 @@ SHOTS = {
     "hem": eye(at(-0.3, FRONT + 2.2) * 620, at(-0.95, FRONT + 3.2) * 900, AXIS, 100),
     "sweets": eye(at(0.2, FRONT + 3.3) * 640, at(-0.2, FRONT + 4.2) * 660, AXIS, 92),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "Stormfront"}
 FLORA = [
     {"species": "Orchid", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Iris", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

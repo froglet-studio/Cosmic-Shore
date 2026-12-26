@@ -192,7 +192,7 @@ SHOTS = {
     "above": look(on(3.0, 700, 560), on(3.5, 720, 0), 86),
     "through": look(on(5.2, 900, 60), on(6.1, 800, -10), 90),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Shattered", "membrane": "Orbits", "cytoplasm": ("Dust", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Blowball", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

@@ -211,7 +211,7 @@ SHOTS = {
     "pile": by(5, 2.6, 330, 520, 400),
     "under": by(4, 4.0, 130, 330, 420, 100),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Storm", "membrane": "Lightning", "cytoplasm": ("Pappus", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Charge", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

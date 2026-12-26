@@ -119,9 +119,15 @@ def catalogue():
                         "scene": _field(text, "SceneName"), "intensity": i, "players": seats, "element": el,
                         "list": in_lists[0], "seed": int(d.get("seed", 7)), "checks": checks})
     for x in cfg.get("extra", []) or []:
-        out.append({"id": x["id"], "name": x.get("name", x["id"]), "mode": x.get("mode", ""), "game": None, "card": None,
-                    "scene": x.get("scene", "Menu_Main"), "intensity": 0, "players": 0, "element": None, "list": None,
-                    "seed": int(d.get("seed", 7)), "checks": list(x.get("checks", []))})
+        # an extra may play a card's mode for one Atlas circle (`node`, e.g. an ability `A:<Vessel>/<Element>` whose
+        # vessel has no game of that element): the circle plays this scene instead of its vessel's games
+        el = x.get("element")
+        checks = (list(d.get("checks", [])) + list((cfg.get("element_checks", {}) or {}).get(el, [])) +
+                  list((cfg.get("mode_checks", {}) or {}).get(x.get("mode"), []))) if x.get("node") else []
+        out.append({"id": x["id"], "name": x.get("name", x["id"]), "mode": x.get("mode", ""), "game": x.get("game"),
+                    "card": None, "scene": x.get("scene", "Menu_Main"), "intensity": int(x.get("intensity", 0)),
+                    "players": int(x.get("players", 0)), "element": el, "list": None, "node": x.get("node"),
+                    "seed": int(d.get("seed", 7)), "checks": checks + list(x.get("checks", []))})
     for s in out:
         s["link"] = link(s)
     return out
@@ -181,13 +187,14 @@ def atlas_index(out_dir=ATLAS_SCENES):
 
 
 def atlas_scenes(cat, missing, cap):
-    """The scenes the Atlas plays: each card's gentlest intensity (playables.py scene_for); with `missing`, only
-    those whose clip is not in the Atlas's index yet."""
+    """The scenes the Atlas plays: each card's gentlest intensity (playables.py scene_for) and every scene made for
+    one circle (`node`); with `missing`, only those whose clip is not in the Atlas's index yet."""
     have, seen, out = atlas_index(), set(), []
     for s in cat:
-        if not s.get("mode") or s["mode"] in seen:
+        key = s.get("node") or s.get("mode")
+        if not key or key in seen:
             continue
-        seen.add(s["mode"])
+        seen.add(key)
         if missing and (have.get(s["id"]) or {}).get("clip"):
             continue
         out.append(s)

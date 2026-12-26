@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Nearly Got It Then Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Nearly Got It Then
+  Description: The ship goes on Saturday and it is Friday. There is an acre and a half of canvas in here, and it has all got to be joined to the rest of itself, eight stitches to the width of your hand. It comes down off the beams in hills. If you lose your sandwich in it then that is that. There are five of them sewing, and they sit on the thing that they are making, and push the needle with a bit of iron strapped to the palm. They sing, slowly, because you sew in time with it. There are brass rings going in along the edge, and rope, and a boy with a bucket of wax. The mast is outside of the window, going up and down a bit, with nothing on. It looks cold. The core is Mr Penhaligon, who is the best there has ever been. He is threading the needle. He has been threading it since twenty past nine. He has licked the end. He has shut one eye. He has tried shutting the other one. The singing has got quieter. Everybody in the room is holding their breath, and looking very hard at something else.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e72521d6e35a62383adc801562d134bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df6105a777269186b8186e7bc69a075c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 122650200
+    RestlessExitVolume: 122647000
+    FrenzyEnterVolume: 122709600
+    FrenzyExitVolume: 122700000

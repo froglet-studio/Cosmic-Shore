@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Do Not Breathe on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Do Not Breathe on It
+  Description: There is a lump of metal in a cellar near Paris, and it is a kilogram. It is not about a kilogram. It is the kilogram. It lives under three glass bells, like a cheese that somebody is frightened of, and it takes three people with three keys to go and look at it. They got it out in 1989 to give it a wipe. They weighed it. It was a tiny bit wrong. But it cannot be wrong, because it is the kilogram, so everything else in the world had to be. You were a little bit heavier that day. It was not the biscuits. They said that this would not do. So some other people grew a crystal, and they gave it to a man called Achim, and he polished it with his hands for months. A machine cannot do it. He went by the feel. It is so round that if it was as big as the world then the highest mountain would come up to your chest. The core is that ball. You can see the whole of the room in it, and the window, and yourself, with a very big nose. They have counted what is in it. It is a two, and a one, and a five, and then twenty-three more. When you put it down it goes on turning for ages. Everybody has to hold their breath. It has got one mark on it. It is Achim's thumb. He has not said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dc8acc9f4b6a393d83898d20799eb69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2165baaf33c4ef9fdf947ff7c0c4642, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 137274200
+    RestlessExitVolume: 137271000
+    FrenzyEnterVolume: 137340600
+    FrenzyExitVolume: 137331000

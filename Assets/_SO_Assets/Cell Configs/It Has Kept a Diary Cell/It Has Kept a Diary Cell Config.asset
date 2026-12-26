@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Kept a Diary Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Kept a Diary
+  Description: It is not a lake and it is not a rock. It is something like porridge. It has been down here for forty thousand years and it goes up a bit and it goes down a bit. Crystals grow in it. They grow the way that you do, a little at a time and all over, and whatever is going on that year goes in. If it got hot then there is a dark stripe. If some new stuff came in from underneath, then there is a pale one, and it was very exciting. Then they get too heavy, and they sink, and there is a floor made of nothing but old ones. Bubbles go the other way. The roof has got some cracks in it. The bubbles have found them. The core is the biggest crystal. It started off as big as a full stop. It has written it all down, one stripe inside another, and not one person has read it. The last three stripes are rather close together. It thinks that it had better write faster.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1b90fc096fb761e8d88b7e038411a2d7, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d158afe7b8a512f0bc3f52ca99f7c783, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db501e3830af032d4a81d9068f755391, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 155615200
+    RestlessExitVolume: 155612000
+    FrenzyEnterVolume: 155685600
+    FrenzyExitVolume: 155676000

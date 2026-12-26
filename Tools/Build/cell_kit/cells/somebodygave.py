@@ -193,7 +193,7 @@ SHOTS = {
     "high": look(walk(2, 0.20), walk(2, 0.23), 104, road(2, 0.21)),
     "foxes": look(at(0.15, 640, -0.85), at(0.5, 490, -0.55), 96, at(0.5, 1, -0.5)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

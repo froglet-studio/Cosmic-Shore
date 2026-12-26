@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-22-the-boot-no-longer-makes-a-guest-account-ab9c8f",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-22T15:16:29+00:00",
+  "area": "unattended boots (real play, smoke test, look sheet, soaks, Amoebius) and the boot sign-in",
+  "summary": "The boot no longer makes a guest account by itself; with no saved session the sign-in window asks. Your unattended runs now all call AuthenticationSceneController.SkipUsernameStepUnattended, which presses Play as guest first.",
+  "why": "New players never saw the sign-in window, and signing out to use a username made another guest.",
+  "branch": "claude/project-thread-ijtgvl",
+  "commit": "45d806531"
+}

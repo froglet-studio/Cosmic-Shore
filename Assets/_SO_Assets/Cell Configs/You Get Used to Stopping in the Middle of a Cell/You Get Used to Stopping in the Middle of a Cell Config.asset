@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Get Used to Stopping in the Middle of a Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Get Used to Stopping in the Middle of a
+  Description: It goes every ninety seconds. You can feel it coming, there is a sort of breath first, and all of the cups turn round on their hooks. So you stop. You could be in the middle of a. Then it goes. It goes through the wall, and through your dinner, and out across eleven miles of sea, and somebody in a small boat says oh, there it is. Then it is finished and you go on with what you were saying. Sentence, says Arthur. They have been here for three weeks. They have got so used to it that Arthur stops for the horn when he is at home. He stops in the bank. He stopped at his own wedding, after I. The sheep outside have been given ear muffs, and it was kindly meant. The gulls get up, all of them, every time, and are furious, and sit down again. The core is the horn. It only knows the one word. It does not know what it means. But it has noticed that when it says it, everybody comes home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3bf888af1b584844b196dea2916ee12d, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92d26bddc8f4738787a9da5009e4118a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6946cf7d1e749d36d88f21aae4cd4e97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 154561200
+    RestlessExitVolume: 154558000
+    FrenzyEnterVolume: 154620600
+    FrenzyExitVolume: 154611000

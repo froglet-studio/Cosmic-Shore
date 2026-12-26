@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-claude-commits-now-end-with-a-co-authore-f08464",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-24T11:11:43+00:00",
+  "area": "the Claude skills (/ship) and session rules",
+  "summary": "Claude commits now end with a Co-authored-by line for the person the session works with, and /ship 5.7 adds the PR author's line when merging another person's PR.",
+  "why": "Yash: when one of us merges beautifulb628's pull request, the work should still show that name (#3083)",
+  "branch": "claude/name-the-person",
+  "commit": "1e9d0b007",
+  "paths": [
+    ".claude/skills/ship/SKILL.md",
+    "CLAUDE.md",
+    "GIT_RULES.md"
+  ]
+}

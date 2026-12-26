@@ -217,7 +217,7 @@ SHOTS = {
     "in": look(H @ np.array([0.2, 1.05, 0.3]) * 900, H @ np.array([0.5, 0.2, -0.3]) * 500, 92),
     "along": look(H @ np.array([0.8, 0.3, 0.5]) * 780, H @ np.array([-0.2, 0.9, 0.5]) * 800, 96),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Clockwork", "cytoplasm": ("Dust", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Blowball", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

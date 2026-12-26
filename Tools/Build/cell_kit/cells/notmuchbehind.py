@@ -239,7 +239,7 @@ SHOTS = {
     "door": look(front(2)[0] + front(2)[1] * 190 - Y * 290, front(2)[0] - Y * 300, 104, Y),
     "cliff": look(eye(2.9, 560, 220), eye(3.5, 830, 60), 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

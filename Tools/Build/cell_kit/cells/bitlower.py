@@ -221,7 +221,7 @@ SHOTS = {
     "drawn": eye(X * 640 + Z * 40 + UP * 60, X * 200 - Z * 950 + UP * 60, UP, 112),
     "toes": eye(Z * 900 - UP * 260, -UP * 760 + Z * 100, UP, 104),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Wicker", "cytoplasm": ("Ash", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Shattered", "membrane": "Labyrinths", "cytoplasm": ("Ash", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

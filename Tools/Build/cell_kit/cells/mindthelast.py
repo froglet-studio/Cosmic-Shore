@@ -182,7 +182,7 @@ SHOTS = {
     "pavilion": look(eye(0.5, 1010, 700), eye(0.0, 820, 540), 98, Y),
     "under": look(eye(3.9, 760, -760), Y * -100, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Masonry", "cytoplasm": ("Grain", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

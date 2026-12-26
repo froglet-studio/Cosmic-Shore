@@ -39,6 +39,7 @@ for k, a in enumerate(K.angles(N)):
     for j, (z, w, bow) in enumerate(((-4.4, 8.6, 1.2), (-11.6, 12.0, 1.0), (-14.0, 12.0, 1.0), (-22.0, 9.2, 0.4))):          # the upright stripes
         limbs.append(K.grown(f"Stripe{k}_{j}", "Core", [[0, 0, z + bow], P(w * 0.5, z + bow * 0.8), P(w * 0.96, z)], girth=(0.9, 0.8), design="rib", section=2, step=1.8))
     membranes.append(K.web(f"Stripe{k}_1", f"Stripe{k}_2", 2))
+    limbs += [K.hoop(f"Vault{k}_{j}", rim, a, z, 0.45, (0.9, 0.8), 2.4) for j, z in enumerate((-6.0, -13.0, -20.0, -26.0))]          # so it is a fish from the front too
     frill = K.grown(f"Wisp{k}", "Core", [P(0.6, -9.0), P(3.6, -15.0), P(4.8, -21.6), P(3.4, -24.0), P(1.6, -19.0)], girth=(0.6, 0.3), design="rib", section=2, step=1.6)
     limbs.append(frill)
     prisms += K.plates(sail, (0.34, 0.64), (0.5, 1.6, 3.4)) + K.plates(rim, (0.70,), (0.5, 1.6, 3.2))

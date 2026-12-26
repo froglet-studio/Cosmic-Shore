@@ -205,7 +205,7 @@ SHOTS = {
     "rim": by(6, 210, 130, 90, 0, 84),
     "court": by(9, 560, -180, 160, -40, 90),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Ring", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Orrery", "membrane": "Pinwheels", "cytoplasm": ("Ring", "streams"), "sky": "Elder"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Trumpet", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

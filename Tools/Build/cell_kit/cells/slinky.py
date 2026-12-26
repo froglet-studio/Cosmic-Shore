@@ -162,7 +162,7 @@ SHOTS = {
     "below": by(2, 210, 330, 60, 0, 0, 120, 86),
     "above": by(3, -120, -300, 420, 0, 60, 60, 86),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Ring", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Knot", "membrane": "Rails", "cytoplasm": ("Ring", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Allium", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Being Born and It Is Not Getting Married Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Being Born and It Is Not Getting Married
+  Description: A little ball of cells, all alike, all on the outside. Then in one place they begin to push in. The dent gets deeper and turns into a pocket, and the pocket into a tube that goes right through, and now there is an inside and an outside and something in between, a front end and a back end, and a mouth to be. You did this when you were a fortnight old and smaller than a full stop. A man who studied it all his life said that this, and not your wedding, is the most important time you will ever have.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3cd8ad7eefd0ce47e6937f889fbf37e, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 877ee810ad8427dd1a638cf76ab573fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e061b3ed8160ed58d3a84dfaea8aaa16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 47495200
+    RestlessExitVolume: 47492000
+    FrenzyEnterVolume: 47541600
+    FrenzyExitVolume: 47532000

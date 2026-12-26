@@ -221,7 +221,7 @@ SHOTS = {
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "deer": eye(X * 260 + Z * 880, X * 750 + Z * 340 - UP * 40, UP, 84),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Snowflake", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

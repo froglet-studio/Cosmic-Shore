@@ -252,7 +252,7 @@ SHOTS = {
     "gates": eye(at(600, 3.5, middle(600, 3.5) + 40), at(760, 4.1, middle(760, 4.1) - 95), 96),
     "below": eye(at(60, 0.4, -980), at(120, 2.0, -500), 98, F[:, 0]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Filings", "cytoplasm": ("Spore", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.3},

@@ -272,7 +272,7 @@ SHOTS = {
     "child": look(W.unit(SPOTS[3] + SPOTS[KIDS]) * 700 + np.cross(SPOTS[3], SPOTS[KIDS]) * 330, W.unit(SPOTS[3] + SPOTS[KIDS] * 0.72) * 570, 92, W.unit(SPOTS[3] + SPOTS[KIDS])),
     "inside": into(4, 0.7, 112, 40, 150, 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Gull", "layers"), "sky": "Abyss"}
 FLORA = [
     {"species": "Bladderwrack", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},
     {"species": "SeaHolly", "element": "Space", "count": 3, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

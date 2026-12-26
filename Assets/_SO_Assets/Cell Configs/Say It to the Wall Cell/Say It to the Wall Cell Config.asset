@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Say It to the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: Say It to the Wall
+  Description: You sit on this side, on the stone bench. Your sister goes round and sits on that side, and she is so far off that you cannot see if she is cross. Then you put your cheek against the wall and you say it, not to her, you say it to the wall. You say it ever so quietly. It does not go across. It would get lost. It goes along. It runs round the wall with its hand on it, like somebody going down stairs in the dark, all the way, and it gets to her ear, and she jumps. She said something back. It was quite rude. A lady in a hat was in the middle of the way, and she had put her head against the wall because she was tired. They have been told a great many things, those stones. People have asked people to marry them. One man asked, and there was a long wait, and then somebody that he had never met said yes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cda09230949fbf8eb1cf11034d12bf47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4108ee58b9b14affc99049fbb18b258, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 153651200
+    RestlessExitVolume: 153648000
+    FrenzyEnterVolume: 153716600
+    FrenzyExitVolume: 153707000

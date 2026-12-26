@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Knows the Middles of Words Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Knows the Middles of Words
+  Description: He got in through the cover. It was a bit dry. Then it was page one, and he liked page one, and he went on. He has been going for nineteen years, in more or less a straight line, and he has eaten the same hole in every page, so that is all that he has read, which is the bit in the middle. He knows that somebody was ERWAR. He knows that there was a OSTLE, on a hill, and that nobody was to go in the ELLA. He cried on page two hundred and ten, and he could not tell you why. He has no idea who did it. He thinks that it is the best book that he has ever had. The core is a full stop. It is not the last one. It is only the end of a sentence, and there is another sentence straight after it. But he has gone right round it, very carefully, on every side, and he has not touched it. He wants to save it for later.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ece4c83882ca01b43144a8ec08a1fd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed0c2df9552b02f2642920dc3efec7d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16500
+    RestlessExit: 16300
+    FrenzyEnter: 31100
+    FrenzyExit: 30500
+    RestlessEnterVolume: 434547200
+    RestlessExitVolume: 434544000
+    FrenzyEnterVolume: 434600600
+    FrenzyExitVolume: 434591000

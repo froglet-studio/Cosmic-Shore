@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Mammoth Breathed That Last Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Mammoth Breathed That Last
+  Description: It is not for food. It says so on the door. It is minus thirty-six, and you may stay for twenty minutes, and you must sign the book. They went to the bottom of the world and drilled straight down for two miles, and they brought all of it up in sticks, and here it is. Each stick is as long as a bath. If you hold one up to the light then there are lines on it, dark, pale, dark, pale. That is summer and that is winter. There is a grey line where a mountain blew up. And in between there are bubbles. The snow shut the door on them. That is real air. The core is the oldest bubble there is. It has been holding its breath for eight hundred thousand years. The last one to use it was a mammoth, and it was only a sigh. It would like to be let out, but it does not want to be any trouble.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d31d29912780c737de6399bb4b988611, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa5abb2706fcceac224081f7b8df3431, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 278575200
+    RestlessExitVolume: 278572000
+    FrenzyEnterVolume: 278634600
+    FrenzyExitVolume: 278625000

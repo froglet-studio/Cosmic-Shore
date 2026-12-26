@@ -219,7 +219,7 @@ SHOTS = {
     "under": look(at(2.2, 1050, -330)[0], at(2.9, 800, -20)[0], 94, -Y),
     "handle": look(at(3.9, 800, 560)[0], Y * 520, 90, Y),
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Tussock", "cytoplasm": ("Snowflake", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Lupin", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},

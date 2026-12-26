@@ -319,7 +319,7 @@ SHOTS = {
     "steam": eye(LONG * -520 + _y * -420 + AXIS * 330, AXIS * 520, AXIS, 100),
     "door": eye(LONG * 560 + AXIS * -500 + _y * 120, LONG * -300 + AXIS * 130, AXIS, 104),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Splash", "cytoplasm": ("Snowflake", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
     {"species": "FrostFlower", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},

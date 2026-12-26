@@ -265,7 +265,7 @@ SHOTS = {
     "slide": tower_shot(2, 330, 800, 720),
     "tower": tower_shot(0, 460, 900, 760, 72),
 }
-PARTS = {"nucleus": "Scaffold", "membrane": "Bunting", "cytoplasm": ("Confetti", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Swings", "membrane": "Bunting", "cytoplasm": ("Parade", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Only One That Gets Bigger Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Only One That Gets Bigger
+  Description: Everything else gets smaller when it is cold. It is only good manners. But when this goes hard they all have to stand at arm's length, with one hand each to four others, and it takes up more room than when they were jostling. So it floats, and the pond has a lid, and the fish are all right. And it is why there are fields. It got into a crack in a rock in October, and it shoved. It is as strong as a hundred cars. It got into the pipe in the loft as well, and nobody will know about that until it is warmer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 712c244392e72f43a902e02a26860f43, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6da1cfd177af522f41865b7c1723449, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 43922200
+    RestlessExitVolume: 43919000
+    FrenzyEnterVolume: 43968600
+    FrenzyExitVolume: 43959000

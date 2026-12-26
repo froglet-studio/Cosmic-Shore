@@ -205,7 +205,7 @@ SHOTS = {
     "cat": eye(-X * 200 + Z * 1010 + UP * 240, np.array([-560.0, 330.0, 520.0]), UP, 84),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Bats", "cytoplasm": ("Ring", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

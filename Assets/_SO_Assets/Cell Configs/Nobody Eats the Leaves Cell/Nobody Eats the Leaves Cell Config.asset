@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Eats the Leaves Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Eats the Leaves
+  Description: Everybody thinks that they eat the leaves. They do not. They cannot stand leaves. They cut them up and carry them home, a mile, over their heads, like people with sails, and they chew them into a paste, and they spread it out, and on the paste they grow a sort of a cauliflower. That is what they eat. It is the same cauliflower that their mothers had, and it has been going for fifty million years. There are rooms and rooms of it down here, all round, each with one door. There are some who only weed. There are very small ones who ride home on top of the leaf, to look out for flies. There is a rubbish heap, and the old ones work there, and nobody asks them about it. The core is the garden. An ant has just come in with a bit that is not a leaf. It is a rose petal. She knows. She only thought that it would look nice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f6fdb8590fae428402d3622690a51e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c357d97ea4efee0be30520c99b812fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15700
+    RestlessExit: 15500
+    FrenzyEnter: 26000
+    FrenzyExit: 25400
+    RestlessEnterVolume: 243204200
+    RestlessExitVolume: 243201000
+    FrenzyEnterVolume: 243280600
+    FrenzyExitVolume: 243271000

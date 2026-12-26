@@ -246,7 +246,7 @@ SHOTS = {
     "up": look(TOWER * 610, TOWER * 1010, 112, W.tangent_pair(TOWER)[0]),
     "tails": look(eye(5.0, 900, -200), eye(5.7, 990, 60), 104, eye(5.3, 1, 0)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Drop", "layers"), "sky": "Dawn"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

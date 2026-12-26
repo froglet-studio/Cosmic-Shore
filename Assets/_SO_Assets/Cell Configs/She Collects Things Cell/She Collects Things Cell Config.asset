@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Collects Things Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Collects Things
+  Description: Everybody else brings home bones. Her mother brings bones, and her aunts bring bones, and there are a great many bones. She likes bones. But there is a camp on the other side of the river, and there are some people in it who go to bed early, and leave their things about. She has got eleven boots. None of them match. She has got half a tent, and a road sign, and the front wheel of a bicycle, and a trombone. She does not know what the trombone is for. She blew down the wrong end of it once, and the whole family got up and moved to another den, and came back in the morning. The core is her. She is ever so pleased to see you. She has got a boot in her mouth, and she is going to put it down in a minute and laugh, and then you will see that the other one is on your foot. She has been looking at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87e23deb3f71f903def8d6f26fa2a34e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5808e9291f9af97759e618483834bcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 27900
+    FrenzyExit: 27300
+    RestlessEnterVolume: 233508200
+    RestlessExitVolume: 233505000
+    FrenzyEnterVolume: 233561600
+    FrenzyExitVolume: 233552000

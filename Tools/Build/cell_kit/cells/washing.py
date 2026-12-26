@@ -246,7 +246,7 @@ SHOTS = {
     "basket": look(H[:, 0] * 640 + H[:, 1] * 260 + H[:, 2] * 60, H[:, 0] * 500, 84),
     "street": look(mid(8, 0.5, 700) - side(8) * 380, mid(8, 0.5, 690), 88),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Bunting", "cytoplasm": ("Feather", "streams"), "sky": "Well"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Foxglove", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

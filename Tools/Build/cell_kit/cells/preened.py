@@ -169,7 +169,7 @@ SHOTS = {
     "above": eye(at(0.40, 130, 1030), at(0.47, 0, 800), 90, _F[int(0.40 * _N)][0]),
     "down": eye(W.unit(at(0.25, 420, 800)) * 860, W.unit(at(0.25, 700, 700)) * 520, 90, _F[int(0.25 * _N)][0]),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Plumage", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Plumage", "cytoplasm": ("Pappus", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Peacock", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.35},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.35},

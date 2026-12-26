@@ -218,7 +218,7 @@ SHOTS = {
     "tape": eye(X * 780 + Z * 200 + UP * 60, X * 600 - Z * 700 - UP * 20, UP, 108),
     "round": eye(-X * 620 - Z * 60 + UP * 60, -X * 200 - Z * 960, UP, 112),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Honeycomb", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Turbine", "membrane": "Honeycomb", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

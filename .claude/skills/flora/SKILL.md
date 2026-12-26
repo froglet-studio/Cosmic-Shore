@@ -793,6 +793,37 @@ Each of these was wrong in the first picture and right after the change named.
   Nothing else was needed to make it the scale tree.
 * **A petal needs an unbroken edge more than it needs a fold.** Gloriosa's petals with every plate folded the other way were chopped spikes. A smooth ripple (a sine
   along the edge) and one continuous rim of thin bars, and they were fire.
+* **Fewer knots make a clearer net.** The pollen grain with 84 knots was a burr; with 52, thinner strands and one spike a knot, the net, the spikes and the windows all read. Widen the ball before adding detail.
+* **One turn for everything.** Every tail on the clematis ball bends the same way round the stalk; from above that is a whirl, and a ball of random tails is only fluff.
+* **Split every stretch at ten units.** A prism grows from a neighbour within twelve units, measured from centre to
+  centre. Let the stalk helper cut its own line into pieces of ten or less, and "out of reach" never comes back.
+* **A spring needs five turns.** Three and a half turns of a wound stalk read as a wavy root; five or more of the same
+  width read as a spring, and the bell on it as something that could be gone in an instant.
+* **Look for the plant's secret at the foot (2026-12-26).** Mandrake, peanut and veiled lady were each known at once by a
+  part that is usually out of sight: a root with legs, pods on pegs, a net skirt round the stalk. A plant that is only
+  leaves and a flower on top competes with two hundred others. Lift it out of the ground if the ground hides it.
+* **A gap between two leaf rows says feather.** The mandrake's first leaves were rows of plates laid across the vein, and
+  one judge in two said ginseng, "leaves like a fern". The same leaf in strips laid ALONG the vein, an inner strip and an
+  outer one turned up in a wave, touching end to end, is a broad leaf, and two of two then said mandrake.
+* **A net is diamonds on a widening ring.** Two bars down from every knot to the two knots below it, sixteen knots a row,
+  the rows further apart as the skirt widens, and a hem that sags between knots. It holds in all four elements.
+* **Pick the plant with one impossible fact, and hang the drawing on it** (`Cashew`: the nut outside its apple; `Nutmeg`: a seed in
+  lace; both named by two of two, sure). A ball with leaves has no such fact: `kohlrabi` was read as a cycad, a kelp, a beet and a
+  radish over three drawings, and dropped.
+* **Long staves do not join.** A trunk in steps over 12 units is out of its own reach. Resample a bent stem to steps of 8 or 9
+  (`market_figures.bent`) before `lathe`.
+* **Let the crystal be a part of the plant.** An avocado cut open with the crystal where its stone was: both judges named it, and the
+  crystal explains the hollow. Look for the seed, the pearl or the eye before placing a crystal above a flower.
+* **A sprig is not a small tree.** Holly on a straight trunk with its berries held up on stalks was a coconut palm to one judge. On a thin
+  bent twig, with three leaves and the berries tucked down where they meet, both said holly. A scalloped edge is three rows a tooth, the
+  middle one full width and the others two thirds, with a short peg on the full one.
+* **Few wide leaves in a ring are petals.** A snake plant of seven broad leaves flaring from a neck was a tulip to both judges. Nine leaves half as
+  wide, of very different heights, nearly straight up from a wider foot, and both said snake plant. Solid narrow leaves also beat banded open ones.
+* **A cut fruit reads by its gaps.** The lemon's wedges showed once each was one plate wide with a clear line of skin between; three thin drops a wedge
+  was a wheel. End a fruit's nipple in a point: a tube with a flat end is a pomegranate's crown.
+* **A shell that is not round needs even staves.** Step along the LENGTH of the outline, not its angle, or the neck of a fig stretches past the 12-unit reach.
+* **A great flower with no gaps is a dish.** The hollyhock's first saucer was a satellite dish; five petals parted by a clear line, each with a round end, made it a
+  flower. Leave a flower's width of bare stem between flowers up a spire.
 * **A big leaf from many veins falls apart.** Rhubarb leaves drawn as seven veins with loose panels were rubble. A broad leaf wants one rib and rows that touch (`blade()`), or a few very large plates, as on the Banyan's roof.
 * **Fat bodies stand back and hold hands.** Sea squirts too wide to stand near the crystal sit 24 to 29 units out, each joined to the middle by a low runner. No prism may be further than 12 units from its parent, so build long cores in steps of about 5.6.
 * **Two or three big fruit beat six small ones.** Rambutan and durian were tangles at six and three fruit to a bough; at three and two, each half as big again, they read at once.

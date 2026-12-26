@@ -264,7 +264,7 @@ SHOTS = {
     "cutter": look(field(0.80, 230, 210), field(1.06, 60, 70), 100, -frame(1.0)[0]),
     "bales": look(field(2.6, 0, 210), field(3.3, 60, 20), 106, -frame(2.9)[0]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Grain", "layers"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

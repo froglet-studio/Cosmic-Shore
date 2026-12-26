@@ -269,7 +269,7 @@ SHOTS = {
     "again": read(0, 1),
     "over": look(H @ np.array([-520.0, -300.0, 930.0]), H @ np.array([80.0, 60.0, 560.0]), 90, H[:, 2]),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Clockwork", "cytoplasm": ("Dust", "streams"), "sky": "Edge"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Be Glass by the Time It Stops Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Be Glass by the Time It Stops
+  Description: You drip hot glass into a bucket. That is all. The outside goes hard at once, and then the inside wants to go smaller, and it cannot, because the outside will not let it. So there it is, a tear with a tail, and it is holding on to itself with everything it has got. You can hit it with a hammer. You can hit it as hard as you like. The hammer comes off worse. But it has got a tail as thin as a hair, and if you nip that, just the end, just between your nails, the whole thing goes, from the tail to the nose, faster than a bullet, and all you have is sugar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04613ca7ebc31c659dd7d90a4c76a0f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7788208f21c9e219ce6269062c11d77a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 13368200
+    RestlessExitVolume: 13365000
+    FrenzyEnterVolume: 13415600
+    FrenzyExitVolume: 13406000

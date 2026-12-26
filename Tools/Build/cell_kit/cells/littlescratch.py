@@ -145,7 +145,7 @@ SHOTS = {
     "wall": eye(A * 330 + V * 330 + U * 330, A * -700, 108),
     "far": eye(A * -500 - V * 960 + U * 300, A * 60, 108),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Shattered", "membrane": "Steam", "cytoplasm": ("Rain", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "Banksia", "element": "Time", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

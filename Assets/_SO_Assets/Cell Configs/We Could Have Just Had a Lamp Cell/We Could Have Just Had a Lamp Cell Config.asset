@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Could Have Just Had a Lamp Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Could Have Just Had a Lamp
+  Description: The vicar had written a little book, and it said that on the eighth of May four of the planets and the moon were going to line up, and that it would pull the world out of its place, and that everybody would be burned up. So everybody was very worried. There was a man in the town who combed wool, and he knew about planets, and he knew that this was silly. He thought that if people could see how it worked then they would not be so frightened. So he went home and built it, all of it, on the ceiling. It took him seven years, in the evenings, after the wool. The Sun is over the table. The world goes round it once in a year, on a string, and it takes a real year. He made the wheels out of oak and hammered in ten thousand nails for the teeth. It is all driven by one clock over the bed, and it would have kept better time with a longer pendulum, but that would have come down through the bed, and his wife said no. There was a very big bill for the nails. The world did not end. The planets are still going round now, and the front room is still there, and Saturn has been round about eight times. You have got to mind your head on Jupiter. The core is the Sun, and he painted that himself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4758b16fbd2f71e976d09d4b645b00dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d0f62a9f9123887d7b60fe70c34a96a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 130667200
+    RestlessExitVolume: 130664000
+    FrenzyEnterVolume: 130733600
+    FrenzyExitVolume: 130724000

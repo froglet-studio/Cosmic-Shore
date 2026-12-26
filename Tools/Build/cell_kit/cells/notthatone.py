@@ -213,7 +213,7 @@ SHOTS = {
     "child": look(on(at(16) + 0.30, 180, -60), on(at(16), 90, 0), 86, bed(at(16))[1]),
     "along": look(on(4.0, 110, 0), on(4.6, 30, 0), 100, bed(4.0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Clockwork", "cytoplasm": ("Dust", "layers"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Ivy", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Tendril", "element": "Time", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},

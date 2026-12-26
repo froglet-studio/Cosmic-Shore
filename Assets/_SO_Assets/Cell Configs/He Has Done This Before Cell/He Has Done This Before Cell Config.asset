@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Done This Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Done This Before
+  Description: Nobody move. He has asked for complete silence. He has shown everybody the saw. A lady from the front row came up and had a feel of the teeth, and she said yes, and she has gone and sat down again. And then he did it. It took ages. It went all over the carpet. And he has pulled the two halves apart, and look. There is nothing up his sleeve. The top end is having a lovely time. The top end waved. The bottom end is wiggling all its toes, and there is a light in the middle, and he was not expecting that, you can tell by the way that he has got his smile on. There is a page in the book for putting it back. He has left the book on the bus. Fly in between the boxes, round the light, in at the sawn end and out through the leaves, up over the saw, and down the cape. Then clap. Go on, clap. He needs the time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36ed301f70cc1e7810101f6505e2a7d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10ff0fee76d3a114e21fcbab8b85c414, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 15772200
+    RestlessExitVolume: 15769000
+    FrenzyEnterVolume: 15819600
+    FrenzyExitVolume: 15810000

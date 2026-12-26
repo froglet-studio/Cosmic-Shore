@@ -140,7 +140,7 @@ SHOTS = {
     "row": eye(OUT * 640 + Z * 800 + UP * 330, OUT * 420, 104),
     "back": eye(-Z * 1000 - X * 420 + UP * 340, X * 120, 104),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Samara", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Ladder", "membrane": "Shoal", "cytoplasm": ("Samara", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "Honesty", "element": "Time", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
     {"species": "PaperLantern", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
