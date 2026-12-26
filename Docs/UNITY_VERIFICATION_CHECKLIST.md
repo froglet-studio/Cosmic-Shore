@@ -39140,12 +39140,12 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] First One to Ring the Bell: in between them, straight up past the light, ring one, ring the other, and then down.
 - [ ] On. Off. On.: in with the boat, low, round the light between the two lots of trees, and out up the middle.
 
-## 🔴 Sixteen forests, You Have to Stand in Exactly the Right Place to They Have Tied It Up for the Snow (2026-12-26, `claude/forest-cells-111`, NOT RUN IN EDITOR)
+## 🔴 Fifteen forests, You Have to Stand in Exactly the Right Place to They Have Tied It Up for the Snow (2026-12-26, `claude/forest-cells-111`, NOT RUN IN EDITOR)
 
-Data only, no new C#: `Tools/Build/cell_kit/cells/{heartstump,guitarwood,rustship,smilewood,moonseeds,walltree,raintree,seastump,canopyraft,ownsitself,goattree,corkoak,shadowwood,cabertoss,chapeloak,snowropes}.py`.
+Data only, no new C#: `Tools/Build/cell_kit/cells/{heartstump,guitarwood,rustship,smilewood,moonseeds,walltree,raintree,seastump,canopyraft,ownsitself,goattree,shadowwood,cabertoss,chapeloak,snowropes}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
-- [ ] Toy Box, Cell Selector: each of the sixteen builds with its own sky, core, wall and motes, and nothing stands inside the core
+- [ ] Toy Box, Cell Selector: each of the fifteen builds with its own sky, core, wall and motes, and nothing stands inside the core
       or outside the membrane.
 - [ ] You Have to Stand in Exactly the Right Place: in through the split at the bottom, once round the light, and go straight up.
 - [ ] He Does Not Like Aeroplanes: in low across the plain, once round the light, along the neck, and then go up.
@@ -39158,13 +39158,12 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] They Have Put a Boat on the Trees: in over the leaves, up a rope, right round under the airship, and drop through the hole in the net.
 - [ ] It Has Got It in Writing: in under the arm, along what it says, round the seal, and up the feather.
 - [ ] There Are Goats in It: in over the boy, up through the middle, from goat to goat, and do not make a sudden noise.
-- [ ] It Will Have Them Back in Nine Years: in between the slabs while they are still leaning, round the red part, up into the leaves, and out by the donkey.
 - [ ] They Are All Going to Be Something: in past the lamp, close, and look at your own one on the wall.
 - [ ] It Is Not About How Far: in over his head, up along the trunk, over the top with it, and come down at twelve o'clock.
 - [ ] There Is a Chapel Upstairs: in at the bottom step, twice round with the stair, in at the top door, once past the light, and out by the bell.
 - [ ] They Have Tied It Up for the Snow: in between two of them, any two, go round under the pole, and come up along a line to the very top.
 
-## 🔴 Sixteen forests, Everybody Who Can Whistle, Sit at the Front to She Could Walk Home, Then (2026-12-26, `claude/forest-cells-110`, NOT RUN IN EDITOR)
+## 🔴 Fifteen forests, Everybody Who Can Whistle, Sit at the Front to She Could Walk Home, Then (2026-12-26, `claude/forest-cells-110`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{logphoto,bambooday,treevillage,firsttogo,abbeywood,flatswood,hangingtree,basketwood,elbowoak,fellover,unbuttoned,uprightlog,lakewood,deadpan,arrestedtree,shoetree}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
