@@ -2241,6 +2241,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 97. **Wiwaxia, Hymenocera, Cheirotonus**: ride each in all four elements. Do Wiwaxia's blades read as flat swords, and do they clear one another when they nod? Do the shrimp's two plates look joined to its body by their thin stalks? Do the chafer's arms swing without the hooks meeting?
 98. **Cinder** (reshaped): it was a frigatebird, the same animal as the Fregata, and is now a magpie with the same 13 prisms. Ride it in all four elements. Do the long wing feathers stay on the wing through a beat? Does any cell that casts Cinder now look wrong with a magpie in it?
 99. **Styracosaurus, Panorpa**: ride each in all four elements. Does the dinosaur's spiked frill hide the way ahead from the ride camera? Do its spears clear the front limbs? Do the scorpionfly's dark bands stay across the wing through a beat, and does the sting come out of the middle of the bulb?
+100. **Tyrannosaurus, Alopias, Argusianus**: ride each in all four elements. Does the Tyrannosaurus's toothed head block the ride camera? Do the thresher shark's tail blades arrive visibly after its body when it turns, and stay clear of the sting between them? Do the argus's two fans stay legible at a distance, with the eyes still seen as eyes?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

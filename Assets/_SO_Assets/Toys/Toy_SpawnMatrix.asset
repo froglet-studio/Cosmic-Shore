@@ -2265,6 +2265,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 10cb8cf6d9dcf99c957a79809b87a5db, type: 2}
     - {fileID: 11400000, guid: 84b1ce7ab5a7192ab36b03ac13a7a35e, type: 2}
     - {fileID: 11400000, guid: 8c52c7f65d7e3509cb4fcf3a547f0fac, type: 2}
+  - Name: Tyrannosaurus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4208aab1308ae91e10692712cd8e0acf, type: 2}
+    - {fileID: 11400000, guid: 0cc19ad0fc1a7e24479e93b1596257fb, type: 2}
+    - {fileID: 11400000, guid: 57be8d06fd090f8e6a8f58e4058c966d, type: 2}
+    - {fileID: 11400000, guid: 2164e1d2378e0cd8f6850d2889d42c3f, type: 2}
+  - Name: Alopias
+    ElementConfigs:
+    - {fileID: 11400000, guid: e5cb4df8ccf47d7f48690d9c5cb273ce, type: 2}
+    - {fileID: 11400000, guid: 4621358ce01e1affbc13b02eaf3d4cbf, type: 2}
+    - {fileID: 11400000, guid: 4e5df1965b316956d18433556bc1b9de, type: 2}
+    - {fileID: 11400000, guid: 9252bf58f705446056cc936b84360fdc, type: 2}
+  - Name: Argusianus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 54a1a982c2175db718d56bece5455913, type: 2}
+    - {fileID: 11400000, guid: 741999e399fed20cee5b223482795e4f, type: 2}
+    - {fileID: 11400000, guid: 3db1d42bf2e2fc7bf98a88bdeeac5eb9, type: 2}
+    - {fileID: 11400000, guid: 9272497ba3ac0f5bf152edc7d0677437, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4109,6 +4127,12 @@ MonoBehaviour:
     Description: "A horned dinosaur with one long horn on its nose and a round frill edged with great spears, swept back like rays."
   - Species: Panorpa
     Description: "The scorpionfly: a long beak of a face, four narrow banded wings, and a jointed tail that swells to a bulb. This one stings."
+  - Species: Tyrannosaurus
+    Description: "The great theropod seen from above: a wide toothed head, tiny two-fingered arms, thighs as broad as its body, three-toed feet."
+  - Species: Alopias
+    Description: "The thresher shark: two notched tail blades, each longer than the rest of it. It stops, and the tail arrives."
+  - Species: Argusianus
+    Description: "The great argus: a plain bird that opens two fans of eye-spotted feathers and trails two long plumes."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
