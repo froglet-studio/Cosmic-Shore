@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Three Suns and Eleven Dogs**: Take off over the dogs, fly through the inner ring to the real sun, then follow the line all the way round.
+2. **About as Fast as Your Fingernails Grow**: Go down through the crack, fly along below the floor beside the curtain of fire, and come up behind the slab as it goes under.
+3. **That Is Not Rain, Look Which Way It Is Going**: Go in at the bottom where the sea lifts, up the inside, and out through the cloud.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It". Never run in Unity. Toy Box, Cell Selector.

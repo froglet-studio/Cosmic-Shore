@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Three Suns and Eleven Dogs, About as Fast as Your Fingernails Grow, That Is Not Rain, Look Which Way It Is Going** (2026-12-25), three cells:
+
+- **Three Suns and Eleven Dogs**: A sledge and eleven dogs on hard snow under a sky with two rings round a low sun, a line of light right round the world, a smile above it, and a false sun on each side.
+- **About as Fast as Your Fingernails Grow**: The floor of an ocean in one great shell round the core. It is made along a glowing crack, carries the same stripes away on both sides, and dives under a country with volcanoes at each end.
+- **That Is Not Rain, Look Which Way It Is Going**: Six tall hollow pipes of water standing between the sea and the cloud, sea, pipe and cloud all one sheet, with fishing boats getting out of the way and one that was not quick enough.
+
 **It Was Going to Be a Hat, It Thinks It Is Going Down, They Live on Either Side of It** (2026-12-25), three cells:
 
 - **It Was Going to Be a Hat**: Crochet with one stitch too many in every three. It starts as a striped hat on the core and opens out into a great ruffled sheet, with more edge than there is room for.
