@@ -1,6 +1,6 @@
-"""A row of paper trees, folded and cut out and pulled open, standing all the way round the core and holding hands, with the scissors still in the last one.
+"""A squirrel asleep in the fork of a winter tree, in a ball of twigs and dead leaves as big as a hill, curled right round the core with its own tail over the top for a blanket.
 
-There are bits all over the carpet.
+It is snowing. He does not know that it is snowing.
 """
 import math
 
@@ -12,14 +12,14 @@ from cells.cuckoo import bird
 import room
 from land import first
 
-KEY = "papertrees"
-SEED = 4483
-NAME = "You Only Have to Cut Out One"
-DESCRIPTION = "You fold it, and you fold it, and you fold it again, and you draw half of a tree. It has got to be half. And then you cut that out, just the one, and you must not cut the ends of the branches, whatever you do, because that is their hands. And she did it. She had her tongue out. And she got hold of the two ends and she pulled. And it was a wood. It went right across the carpet and it went round the lamp and it was still coming. She had only cut out one. She has looked in the envelope to see where the others were. Fly in at the gap, round the light, through the holes, and mind the scissors. They are the good scissors. They are the ones that nobody is allowed to have. And do not breathe out. Nobody open a door."
+KEY = "drey"
+SEED = 4513
+NAME = "Wake Me When There Are Nuts"
+DESCRIPTION = "He has put them somewhere safe. He did it all through October, he was up and down that lawn like a man looking for his glasses, and he put every single one of them somewhere very, very safe, and patted it. And then he made the bed. It took him a day. It looks like something that has blown down out of a tree and it is the other way about, it is the only thing up there that will not come down. And he got in, he turned round three times, he pulled his tail up over his ears. And he thought, now. Where did I put them. And he has gone to sleep on it. Fly in at the top, round the light, along under the tail where it is warm, and out through the twigs without making them click. There are eleven oak trees coming up in that lawn. That is where they are."
 ORIGIN = {
-    "maker": "a girl with her tongue out",
-    "today": "a flora has been told to hold hands and is not letting go",
-    "needs": "a flora is hiding in the bits",
+    "maker": "one squirrel, with his mouth full of twigs",
+    "today": "a flora has come up in the lawn",
+    "needs": "a flora is being used as a pillow",
 }
 U = W.unit(np.array([-0.05, 0.99, -0.02]))
 G = W.unit(np.array([0.7, 0.05, 0.71]) - U * (np.array([0.7, 0.05, 0.71]) @ U))
@@ -141,41 +141,51 @@ def build(w):
         for s, (kn, ft) in zip((-1, 1), legs):
             rod_([at((30 * s, -4, 0)), at(kn), at(ft)], 34 * Q, 31 * Q, trous, tag + " legs", 42); d = W.unit(at(ft) - at(kn)); w.part = tag + " boots"; w.plate(at(ft) + d * 16 + f * 22 * Q, d, f, (34 * Q, 30, 66 * Q), hat)
         return at
-    X = -S; at = lambda a: X * math.cos(a) + G * math.sin(a); N = 9
-    def wd(y):                                                  # half of a tree; it has got to be half
-        if y < 0.10:
-            return 0.15
-        if y < 0.175:
-            return 1.0                                          # that is their hands
-        for lo, hi, a, b in ((0.175, 0.44, 0.86, 0.36), (0.44, 0.72, 0.76, 0.24), (0.72, 1.001, 0.52, 0.03)):
-            if y < hi:
-                return a + (b - a) * (y - lo) / (hi - lo)
-        return 0.03
-    ys = np.array([0, 0.05, 0.099, 0.101, 0.135, 0.17, 0.215, 0.26, 0.305, 0.35, 0.395, 0.439, 0.441, 0.48, 0.52, 0.56, 0.60, 0.64, 0.68, 0.719, 0.721, 0.76, 0.80, 0.84, 0.88, 0.92, 0.96, 0.99])
-    us = np.linspace(-1, 1, 11); half = math.pi / N
-    for t in range(1, N):                                       # and it was still coming
-        a0 = math.pi / 2 + math.tau * t / N; lean = 26 * math.sin(2.1 * t)
-        def f(u, v, a0=a0, lean=lean):
-            w_ = wd(v) * u; return at(a0 + half * w_ * 0.985) * (735 - 105 * abs(w_) + lean * v) + U * (-470 + 1010 * v)
-        def hole(i, j):                                         # through the holes
-            u = (us[i] + us[i + 1]) / 2; y = (ys[j] + ys[j + 1]) / 2; k = abs(u) * wd(y)
-            return (abs(y - 0.24) / 0.10 + abs(k - 0.42) / 0.20 < 1) or (abs(y - 0.55) / 0.085 + k / 0.17 < 1) or (abs(y - 0.31) / 0.05 + k / 0.11 < 1)
-        w.part = "great paper trees"; T.sheet(w, f, us, ys, leaf_ if t % 2 else second, skip=hole, thick=9)
-    p = at(math.pi / 2 - 0.47) * 830 + U * -190; o = at(math.pi / 2 - 0.47); r = W.unit(np.cross(U, o)); r = r if r @ X > 0 else -r; ax = W.unit(U * 0.62 + r * 0.78); cr = W.unit(np.cross(o, ax)); pt = lambda x, y, z=0: p + ax * x + cr * y + o * z
-    for s in (-1, 1):                                           # the good scissors
-        q = 0.21 * s; ca, sa = math.cos(q), math.sin(q); z = 17 * s
-        for k in range(10):
-            x = 24 + 37 * k; h = 74 * (1 - (k / 10.5) ** 1.6) + 12; w.part = "great scissors"; w.plate(pt(x * ca, x * sa + s * h * 0.30, z), o, ax * ca + cr * sa, (h, 14, 36), subject)
-        rod_([pt(-x * ca, -x * sa, z) for x in (18, 90, 160)], 44, 20, subject, "great scissors", 36)
-        c = pt(-262, -s * 98, z); rod_([c + (ax * math.cos(v) * 96 + cr * math.sin(v) * 70) for v in np.linspace(0, math.tau, 27)], 33, 27, subject, "great scissors", 36)
-    w.part = "great scissors"; w.plate(pt(0, 0, 44), o, ax, (42, 16, 42), second)
-    for i in range(230):                                        # there are bits all over the carpet
-        a = i * W.GOLDEN; r_ = 1000 * math.sqrt((i + 6) / 236); y = -560 - 34 * ((i * 0.7549) % 1); n = W.unit(U + 0.55 * at(2.3 * i)); w.part = "great bits"
-        if r_ < 1010:
-            w.plate(at(a) * r_ + U * y, n, W.unit(np.cross(n, at(1.7 * i))), (30 + 14 * math.sin(3 * i), 8, 44 + 16 * math.sin(5 * i)), subject)
+    X = -S; F = W.unit(G + 0.42 * U); A = W.unit(np.cross(U, F)); A = A if A @ X > 0 else -A; B = np.cross(F, A); B = B if B @ U > 0 else -B; at = lambda a: A * math.cos(a) + B * math.sin(a); tg = lambda a: -A * math.sin(a) + B * math.cos(a)
+    R = 612; dg = math.radians                                  # he turned round three times
+    arc = lambda a: at(dg(a)) * R + F * 0
+    w.part = "great squirrel"; T.stem(w, W.resample([arc(a) for a in np.linspace(-30, -157, 26)], 30), lambda s: 60 + 92 * math.sin(math.pi * min(1.0, 0.16 + 0.80 * (1 - s) ** 1.15)), 18, 31, subject, thick=12)
+    z = dg(-181); h = at(z) * 640 + F * 60; hu = W.unit(at(z) + 0.42 * F); hf = -tg(z); hf = W.unit(hf - hu * (hf @ hu)); hs = np.cross(hf, hu); hs = hs if hs @ F > 0 else -hs      # his nose is under the end of his tail
+    pt = lambda e, k=0: h + (hs * e[0] * 112 + hu * e[1] * (112 - 34 * max(0.0, e[2])) + hf * e[2] * 178) + W.unit(hs * e[0] + hu * e[1] + hf * e[2]) * k
+    solid(h, (hs, hu, hf), (112, 106, 178), 200, (32, 13, 32), lambda e: subject, "great squirrel")
+    for s in (-1, 1):
+        ear = h + hu * 92 + hs * s * 58 - hf * (68 + 46 * s)
+        for k in range(4):
+            q = k / 3; w.part = "great squirrel"; w.plate(ear + hu * (22 + 34 * k) - hf * 7 * k, hs, hu, (84 - 19 * k, 20, 32), subject)
+        for k in (-1, 0, 1):
+            w.part = "great tufts"; w.plate(ear + hu * 176 - hf * (24 - 20 * k), hs, W.unit(hu - hf * 0.2 + hf * 0.3 * k), (14, 14, 66), second)
+        for q in (-1, -0.34, 0.34, 1):                         # both of his eyes shut
+            e = np.array(W.unit(P(0, 0, 0) + np.array([s * 0.93, 0.36 - 0.26 * (1 - q * q), 0.22 + 0.36 * q]))); w.part = "great lids"; w.plate(pt(e, 26), hs * s, W.unit(hf + hu * 0.75 * q), (24, 18, 40), second)
+        for k in range(3):                                      # and his whiskers
+            b = h + hf * 150 + hs * s * 70 + hu * (-20 + 14 * k); d = W.unit(hs * s * 0.8 + hf * 0.5 + hu * (0.35 * k - 0.45)); w.part = "great lids"; w.plate(b + d * 78, hu, d, (13, 13, 96), second)
+    solid(h + hf * 172 - hu * 22, (hs, hu, hf), (62, 54, 62), 46, (26, 13, 26), lambda e: second, "great muzzle", keep=lambda e: e[2] > -0.35)
+    w.part = "great lids"; w.plate(h + hf * 252 - hu * 4, hf, hs, (34, 22, 44), subject)
+    def tail(q, v):                                             # pulled up over his ears
+        a = dg(-22 + 150 * v); r = (40 + 122 * math.sin(math.pi * min(1.0, 0.10 + 0.82 * v)) ** 0.8) * (1 + 0.10 * math.cos(7 * q) + 0.05 * math.sin(26 * v + 2 * q)); return at(a) * (R + 40 + r * math.cos(q)) + F * (r * 0.92 * math.sin(q) + 70 * v)
+    w.part = "great tail"; T.sheet(w, tail, np.linspace(0, math.tau, 29), np.linspace(0, 1, 40), subject, skip=lambda i, j: (i * 5 + j * 3) % 7 == 0, thick=11)
+    for k in range(96):                                         # the long hairs down the outside of it
+        v = 0.05 + 0.92 * k / 95; q = (-0.85, 0.0, 0.85)[k % 3]; p = tail(q, v); o = W.unit(at(dg(-22 + 166 * v)) * math.cos(q) + F * math.sin(q)); w.part = "great hairs"; w.plate(p + o * 44, F, W.unit(o + 0.9 * tg(dg(-22 + 166 * v))), (18, 14, 66), second)
+    m = W.unit(G * 0.80 + U * 0.72)                             # the only thing up there that will not come down
+    for i in range(150):
+        e = np.asarray(W.fibonacci(150)[i]); d = W.unit(e[0] * X + e[1] * U + e[2] * G); z = W.unit(np.cross(d, at(2.4 * i) + 0.4 * F)); r0 = 872 + 26 * (i % 4); L = 0.30 + 0.16 * math.sin(3.1 * i)
+        pts = [W.unit(d * math.cos(u) + z * math.sin(u)) * (r0 + 10 * math.sin(9 * u + i)) for u in np.linspace(-L, L, 9)]
+        pts = [p for p in pts if W.unit(p) @ m < 0.30 + 0.05 * math.sin(5 * i)]
+        if len(pts) >= 3:
+            rod_(pts, 21, 18, second, "great twigs", 46)
+    for i in range(330):                                        # dead leaves, for the draught
+        e = np.asarray(W.fibonacci(330)[i]); d = W.unit(e[0] * X + e[1] * U + e[2] * G)
+        if d @ m > 0.30:
+            continue
+        n = W.unit(d + 0.5 * W.unit(np.cross(d, at(1.9 * i)))); y = W.unit(np.cross(n, at(2.7 * i) + 0.3 * U)); c = d * 826; w.part = "great leaves"; z = np.cross(n, y)
+        w.plate(c, n, y, (40, 9, 92), leaf_)
+        for s in (-1, 1):
+            w.plate(c + z * s * 34 + y * 12, n, W.unit(y + z * s * 0.8), (22, 9, 40), leaf_)
+    for k, (a, b, c_) in enumerate(((-0.95, -0.55, 0.0), (0.95, -0.45, -0.2), (0.15, -0.50, -1.0))):      # in the fork of a winter tree
+        d = W.unit(X * a + U * b + G * c_); lo = -U * 1130 + d * 60; pts = [lo, -U * 1040 + d * 190, d * 1010 - U * 170, d * 1060 + U * 120, W.unit(d + 0.5 * U) * 1130]
+        w.part = "great boughs"; T.stem(w, W.resample(pts, 40), lambda s: 62 - 34 * s, 9, 40, leaf_, thick=13)
     for i in range(26):
-        e = np.asarray(W.fibonacci(26)[i]); d = W.unit(e[0] * X + e[1] * U + e[2] * G); w.sow(d * 850, d, W.BED)
-    first(w, "great scissors")
+        e = np.asarray(W.fibonacci(26)[i]); d = W.unit(e[0] * X + e[1] * U + e[2] * G); w.sow(d * 940, d, W.BED)
+    first(w, "great lids", "great tufts")
     for d in T.spread(14, 367, jitter=0.4):
         w.sow(d * (T.FLOOR + 2), d, W.WATER)
 
@@ -184,15 +194,15 @@ def build(w):
 
 SHOTS = {
     "whole": {"pos": P(-40, 20, 1096).tolist(), "target": P(0, 20, 0).tolist(), "fov": 122},
-    "side": {"pos": P(-760, 240, 760).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
-    "above": {"pos": P(300, 960, 460).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
+    "side": {"pos": P(-760, 500, 700).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
+    "above": {"pos": P(300, 960, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -120, 930).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Parasols", "membrane": "Stitches", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Bud", "membrane": "Stitches", "cytoplasm": ("Snowflake", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Siskin", "Time"), ("Moth", "Space"), ("Beetle", "Mass"), ("Midge", "Charge"), ("Butterfly", "Space"), ("Wisp", "Time"))]
+    ("Siskin", "Time"), ("Moth", "Space"), ("Beetle", "Mass"), ("Midge", "Charge"), ("Siskin", "Space"), ("Weta", "Time"))]
 HIVES = []

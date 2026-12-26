@@ -36744,7 +36744,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
 
 ## 🔴 Seventeen forests, Quick, Be a Tree to They Were Out of Flowers (2026-12-26, `claude/forest-cells-106`, NOT RUN IN EDITOR)
 
-Data only, no new C#: `Tools/Build/cell_kit/cells/{birdtree,housetree,treemove,cubewood,stavewood,twotrees,plugwood,fanwood,dustpan,doorwreath,icecreamwood,broccoli,weighwood,charmwood,kebabwood,papertrees,bunchwood}.py`.
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birdtree,housetree,treemove,cubewood,stavewood,twotrees,plugwood,fanwood,dustpan,doorwreath,icecreamwood,broccoli,weighwood,charmwood,kebabwood,drey,bunchwood}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
 - [ ] Toy Box, Cell Selector: each of the seventeen builds with its own sky, core, wall and motes, and nothing stands inside the core
@@ -36764,7 +36764,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] The Robin Has Not Moved: in under the beam, round the light, down over the tops of the pines, and across to see the bird.
 - [ ] He Gives Her Another One Every Birthday: in through the links, round the light, out along the key, and see if you can find the door that it goes to.
 - [ ] Turn It Before It Catches: in over the smoke, round the light, along the skewer, and down between the bars.
-- [ ] You Only Have to Cut Out One: in at the gap, round the light, through the holes, and mind the scissors.
+- [ ] Wake Me When There Are Nuts: in at the top, round the light, along under the tail where it is warm, and out through the twigs without making them click.
 - [ ] They Were Out of Flowers: in over the top, round the light, down between the trunks, and out through the bow.
 
 ## 🔴 Seventeen forests, Mind the Cottage to They Have Been Talking About You (2026-12-26, `claude/forest-cells-105`, NOT RUN IN EDITOR)
