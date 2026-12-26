@@ -213,13 +213,18 @@ SHOTS = {
     "claws": eye(-X * 520 + Z * 60 + UP * 260, -X * 420 - Z * 960 + UP * 40, UP, 112),
     "back": eye(-Z * 860 - X * 60 + UP * 160, UP * 0, UP, 118),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Starfield"}
+PARTS = {"nucleus": "Rootball", "membrane": "Fangs", "cytoplasm": ("Burr", "clumps"), "sky": "Starfield"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
-    {"species": "Clover", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
-    {"species": "Earthstar", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "Morel", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.6},
+    {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
+    {"species": "Trumpet", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.2},
+    {"species": "GhostBells", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 1.2},
+    {"species": "Thistledown", "element": "Space", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.7},
 ]
-FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Harvestman", "Time"), ("Firefly", "Charge"), ("Isopod", "Mass"), ("Silkmoth", "Space"))]
+FAUNA = [
+    {"species": "Wolf", "element": "Mass", "count": 4},
+    {"species": "Leopard", "element": "Time", "count": 4},
+    {"species": "Manis", "element": "Charge", "count": 2},
+    {"species": "Weaver", "element": "Space", "count": 4},
+    {"species": "Owl", "element": "Mass", "count": 3},
+]
 HIVES = []
