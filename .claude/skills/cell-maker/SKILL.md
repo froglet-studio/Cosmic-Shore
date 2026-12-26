@@ -480,7 +480,7 @@ Lessons from the pictures so far:
 - **A tree reads as a tree when each fork sends one bough in and one out.** Forks spread evenly at one distance from the core made a birdcage and crushed half the twigs;
   letting one child keep to the core and the other stray into the room gave depth, and nothing was lost (A Fair Trade).
 - **One great shape with an outline of its own, on a dark sky behind a thin wall, needs very few prisms.** Someone Stirred the Sea has under 5,000 and reads from every side.
-  A busy wall (Ripples) nearly lost it; Veins with the Abyss sky gave it back.
+  A busy wall (Ripples) nearly lost it; an open wall with a dark sky gave it back.
 - **Fur reads when it bends in waves.** Every oar leans by one sine of where it stands, so the coat shows bands from far off (Ten Thousand Oars). Oars all at one angle look like spines.
 - **A rope shows its strands only while it is loose.** Ten threads wound tight are a log. Begin wide and let them close along the way (Pulled, Not Pushed), and never run it across the view of the core.
 - **A curved skin is laid in rows, never on scattered points.** Plates on scattered points leave ragged holes and read as a
@@ -605,6 +605,11 @@ Lessons from the pictures so far:
 - **Let the core be the one it is happening to.** The gate in a nerve (`coatoff`) did not read with the core below and a small ball in the hands. With the core in the hands it did.
 - **Draw all four pictures, then give the first place to the strongest.** The view that was planned as the opening was the weaker one in four cells out of eight.
 - **A box, a shell or a wall that shares one material takes one team to a side.** The folded box (`foldedabox`) was one teal mass with all the weight in one team; teal walls, gold ends and a purple lid show the folding and balance by themselves.
+- **Look at a batch side by side before you ship it.** Forty-two of forty-three small worlds had the same wall and the same sky, one at a time each looked fine, and together they were one cell with forty-three toys in it. Put the opening pictures in one grid (four across) and ask what the wall and the sky say about THIS subject: girders for a football of atoms, tracks on a board for a machine, bunting for a roller coaster, a far galaxy for a telescope, a warm sky for a hot pan.
+- **Quiet is a kind, not one answer.** A thin wall with gaps (Constellation, Beads, Webs, Stitches, Girders, Circuit) and a dark sky (Smoke, Beacon, Edge, Lanterns, Horizon) do what Veins and Abyss do. Hush has large bright swells: good behind a dark bold form, too strong behind a pale one.
+- **A living plant can be the story.** The gutter (`fourthfloor`) is a rim, a water top and three dead leaves; the drifting plants that need no ground do the rest, and every visit has them somewhere else. Leave them room: 46 water sites, the made things kept to the edges.
+- **Show a thing that cannot be seen by what it does to a crowd.** Sound, wind, a magnet and a wave are all drawn as many small pieces in rows, with the one place where the rows are not even as the subject: `itheardlater`, `standaside`, `badlittlemagnets`, `leftmirrorleft`. Work out the real sum (how water goes round a ball, how two waves add): the even parts then look right without being placed by hand.
+- **A roll or a spiral drawn as a full-height wall is a drum.** Cut it into ribbons with gaps as tall as the ribbons, and put a camera above it.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
@@ -632,7 +637,7 @@ Lessons from the pictures so far:
   Fewer, larger scrolls won: nine were too tight to enter, six are not.
 - **Pale plates sprinkled over a team read as damage.** Put them in one line, or at one edge, or leave them out.
 - **Where a creature holds or bites part of itself, give the two parts that meet different teams** (lineup thread, Hold That Thought): in one colour the join cannot be seen.
-- **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with sky Abyss and a wall of Veins or Foam.
+- **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with a quiet wall and sky (not always the same two: see `cell_parts.py list`).
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.
