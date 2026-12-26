@@ -210,6 +210,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "alectis": ("a pennant fish", ["pennant fish", "pennantfish", "threadfish", "threadfin", "alectis", "african pompano", "diamond trevally"], ["lookdown", "trevally", "angelfish", "moonfish", "roosterfish"]),
  "lophius": ("goosefish", "monkfish", "anglerfish", "sea devil"),
  "lepas": ("barnacle",),
+ "kentrosaurus": ("kentrosaurus", "stegosaur"),
+ "cucumaria": ("sea cucumber", "sea apple", "holothurian"),
  "aphrodita": ("a sea mouse", ["sea mouse", "scale worm", "bristle worm", "polychaete"], ["isopod", "trilobite", "hedgehog", "woodlouse"]),
  "pagurus": ("a hermit crab", ["hermit crab"], ["crab", "horseshoe crab"]),
  "caddis": ("a caddisfly larva in its case", ["caddis", "caddisfly larva", "caddis fly"], ["insect larva", "grub", "beetle larva", "bagworm"]),

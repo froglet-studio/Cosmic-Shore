@@ -2595,6 +2595,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3afa92ad0be978cb95f147b9f17f8110, type: 2}
     - {fileID: 11400000, guid: eac95affa8e200f8a1a2c428217b5fb8, type: 2}
     - {fileID: 11400000, guid: 6ce01f5394a5a86fc6b0d7b3e33b9d49, type: 2}
+  - Name: Lepas
+    ElementConfigs:
+    - {fileID: 11400000, guid: ba4eed96f52468822a5ce9eff54b60c8, type: 2}
+    - {fileID: 11400000, guid: c4c734a87d6333a997710cce1448e078, type: 2}
+    - {fileID: 11400000, guid: 68f97690eeb61680aa357d3ab7971046, type: 2}
+    - {fileID: 11400000, guid: 4ad5e8cc16d4c647168b71a24ebef963, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -4549,6 +4555,8 @@ MonoBehaviour:
     Description: "A pennant fish: a mirror the shape of a kite that turns edge on and is not there. Its streamers still are."
   - Species: Lophius
     Description: "A goosefish: a mouth, with enough fish behind it to move it about, and a flag on a rod to bring you closer."
+  - Species: Lepas
+    Description: "A goose barnacle: a shrimp standing on its head in a china box, kicking food into its mouth. It has let go."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
