@@ -2397,6 +2397,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 253. **Kallima**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 2 and 2). Weak spot: the thin body in front of the leaf is a forked line.
 254. **Acromyrmex**: ride each in all four elements. Two of two fresh judges named it at the first guess (leafcutter ant carrying a leaf, sure 3 and 3). Weak spot: the leaf hangs on a thin stalk and could pass for a wing.
 255. **Xiphias**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2), at the second drawing: tail to tail, the tails tangled at the join and two others read a long-snouted ichthyosaur. Weak spot: the sword is as thick as a neck where the two meet.
+256. **Holstein, Dalmatian**: ride each in all four elements. Two of two fresh judges named both at the first guess, to the breed: Holstein (sure 3 and 2) and Dalmatian (2 and 2). Both said the dog's four equal spots in a row hung like leaves on stalks, so there are now seven, of three sizes, from the back and the belly; that last drawing was not judged again.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
