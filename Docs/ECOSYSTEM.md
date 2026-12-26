@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again** (2026-12-25), three cells:
+
+- **They Are Half an Inch Out**: A great steel arch over a harbour, built from both sides at once, on the day the two halves are meant to meet. A man on one half is holding his hand out to a man on the other. All the boats have stopped underneath to see.
+- **Sit Still, William, You Are on the Post Office**: A model village in somebody's garden, with a church and a railway and very small front doors, and people walking down the middle of it with their knees level with the roofs. The gardener is doing a tree with nail scissors. The cat has lain down in the high street.
+- **She Won the Big Hat Again**: Thirty-four cows walking down from the mountain for the winter in one long line, each with a crown of flowers on its head and an enormous bell. The one in front gave the most milk, so hers is twice as big. The whole valley has come out to look, and some of them are on the balconies.
+
 **He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose** (2026-12-25), three cells:
 
 - **He Has Got the Wrong Boots On**: A ski race down the one side of a mountain that is far too steep. There are five of them on the way down, leaning over as far as they can go at every gate. Everybody's grandmother is behind the nets with a bell.

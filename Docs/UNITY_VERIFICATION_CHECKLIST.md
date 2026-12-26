@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Half an Inch Out, Sit Still, William, You Are on the Post Office, She Won the Big Hat Again". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Half an Inch Out**: Go in at the foot of one half and climb up the inside of it, all the way to the gap. Go through the gap, over their hats, and slide down the inside of the other half.
+2. **Sit Still, William, You Are on the Post Office**: Stay down in the street, between the houses, and go in and out of the big shoes. Follow the little train round, and mind the cat.
+3. **She Won the Big Hat Again**: Start at the hut at the top and follow the road down, round every bend, just above their hats. Then turn round at the bottom and meet them coming.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Got the Wrong Boots On, That Is Our Sofa, That Was My Nose". Never run in Unity. Toy Box, Cell Selector.
