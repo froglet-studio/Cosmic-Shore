@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday** (2026-12-25), three cells:
+
+- **It Takes It Eleven Miles to Stop**: A ship as long as a street, with everybody's boxes on it, being turned round in a harbour that was built for fishing boats. Four very small tugs are pulling it with ropes and two are pushing with their noses. The pilot has got as far as the ladder.
+- **You Are Sitting on the Next One**: The tallest chimney in a town that used to have forty, coming down one brick at a time. Two men are sitting on the top of it with a hammer each, and the bricks go down the middle.
+- **There Was Not an Island Here on Monday**: A ship that swallows sand from the bottom of the sea and blows it out in a great arch, and where it lands there is an island in the shape of a tree. They have sold some of it already. Somebody has been there with a deck chair since about ten o'clock.
+
 **It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners** (2026-12-25), three cells:
 
 - **It Is Quicker Than Carrying It**: A wooden trough full of water that starts in the wood at the top of the mountain and comes down to the lake on tall legs, going nearly twice round the world. Whole trees are riding down it. Two of them have somebody on, standing up.

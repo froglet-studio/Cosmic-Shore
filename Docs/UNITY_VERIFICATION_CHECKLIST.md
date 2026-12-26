@@ -4534,6 +4534,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Takes It Eleven Miles to Stop, You Are Sitting on the Next One, There Was Not an Island Here on Monday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Takes It Eleven Miles to Stop**: Come in low past the tugs at the front, under the ropes, and fly along the side of it by the boxes. Then go over the top by the house, between the cranes, and see if it is going to fit.
+2. **You Are Sitting on the Next One**: Go in at the bottom through the gap and straight up the inside, past the bricks coming down. Come out between the two of them, and follow the ladder back to the street.
+3. **There Was Not an Island Here on Monday**: Start at the ship and go over with the sand, under the arch or along the top of it. Then go right up, until you can see what shape it is.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Quicker Than Carrying It, Left a Bit, It Is Your Kitchen, It Will Not Go Round Corners". Never run in Unity. Toy Box, Cell Selector.
