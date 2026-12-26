@@ -3116,6 +3116,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 385b72dda5e463363a39af8a7dbbc9e4, type: 2}
     - {fileID: 11400000, guid: 73b51cb0b6eed1f4ffb833a45f32c3af, type: 2}
     - {fileID: 11400000, guid: d421c9225b6ec6350a0b84caebda6364, type: 2}
+  - Name: Bramble
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8a6a43810ba6fbf6f082eee51449766d, type: 2}
+    - {fileID: 11400000, guid: 6870648128ed960da1f711d5fdcb77be, type: 2}
+    - {fileID: 11400000, guid: c30885cf9cfcb60a456867ecef06d9a9, type: 2}
+    - {fileID: 11400000, guid: e912c233dcda937528f767d3dfaec3aa, type: 2}
+  - Name: QuakingGrass
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8b61b14af386a43cc087896e15fb2d35, type: 2}
+    - {fileID: 11400000, guid: 07fe5ca273df3e3eddd7928d77124f96, type: 2}
+    - {fileID: 11400000, guid: 178dcca9366d2b8fab9b724682555388, type: 2}
+    - {fileID: 11400000, guid: fd8ddc7e553d84d508b194cc1e44c44e, type: 2}
+  - Name: Silversword
+    ElementConfigs:
+    - {fileID: 11400000, guid: 919ddd03dd4d23351a285bea6d4f959a, type: 2}
+    - {fileID: 11400000, guid: 17688e8142ef6b136966d4fc4ea753e1, type: 2}
+    - {fileID: 11400000, guid: cfec034cdc7022c3ac1dbf690f1db0b7, type: 2}
+    - {fileID: 11400000, guid: 3705ab24184b4cc6c1673647d5461c66, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -4187,6 +4205,12 @@ MonoBehaviour:
     Description: "Every flower is a small explosion that has been asked to wait. Each element is its own plant."
   - Species: Stromatolite
     Description: "The oldest thing alive here. It has been building the same step for three billion years. Each element is its own plant."
+  - Species: Bramble
+    Description: "It walks. One arch a year, and it has never once asked whose garden this is. Each element is its own plant."
+  - Species: QuakingGrass
+    Description: "Nothing is wrong. It always shakes like that. Each element is its own plant."
+  - Species: Silversword
+    Description: "It waits fifty years, flowers once, and does not do it quietly. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

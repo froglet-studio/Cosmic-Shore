@@ -2809,6 +2809,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Tangles and spires: Bramble, QuakingGrass, Silversword (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Bramble**: about 1,100 prisms and 150 units wide. Do the canes meet the ground where the plant is sown, or do their rooted tips hang in the air? Can a vessel fly under an arch?
+2. **QuakingGrass**: about 1,300 prisms, most of them small scales. Do the lockets still read from 300 units? Does a stand of six hold its frame rate?
+3. **Silversword**: does the crystal show inside the ball of blades from the side, or only from below?
+
 ## 🔴 Old forms: WireCoral, PowderPuff, Stromatolite (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
