@@ -2434,6 +2434,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Left Itself Behind, You Have Something on Your Antlers and That Is All There Is of It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Left Itself Behind**: fly into the empty skin, round the core and out. Do you see that there are two spiders, and which is the live one?
+2. **You Have Something on Your Antlers**: fly up between the antlers and under the weed. Does the face read as a moose from where the round starts?
+3. **That Is All There Is of It**: fly out along the tall fin and down past the face. Does it look finished?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Not Enjoying That, It Seems to Be Going Our Way and It Had Not Made Up Its Mind (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

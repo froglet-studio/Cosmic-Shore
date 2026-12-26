@@ -15294,6 +15294,14 @@ And three about getting hold of the wrong idea:
 
 They ask for a creature with a warning that looks like a welcome, for one that travels by holding on to whatever is going past, and for a dead creature that leaves its print.
 
+And three about having too much, or not enough, of oneself:
+
+- **It Has Left Itself Behind**: a tarantula's old skin with its legs in the air and the core inside, the lid off, and the new tarantula underneath.
+- **You Have Something on Your Antlers**: a moose just up from under a lake, wearing most of it, with the core between its antlers and a frog.
+- **That Is All There Is of It**: an ocean sunfish on its side, all face and fins and no tail, with the core in its middle and five small fish going over it for lice.
+
+They ask for a creature that leaves its old body standing for something smaller to move into, for one that carries things off by accident, and for one that comes to be looked after.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
