@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Take Requests Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Take Requests
+  Description: There were four of them, to begin with. There was an ash on the squeezebox, and a birch who sang, and they had a poster. And the birch met somebody. And the ash went in for furniture. So he does it all now. You bang that with your elbow. That one is a bit of string that goes round the back and down to his knee, and when he stamps it goes tish. He has got something for his nose to do. He does the slow one, and people think that is the end and they clap, and he does it again but fast. There is a badger who comes every night. There is a badger who has got his coat on. He has put a button in. Fly in through the front of the drum, round the light, and out between the strings, over the cymbals just after they have gone, not before, up past his face, and into the horn and round. He is taking a breath. Oh, he is doing the fast one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc01521727f69039bd314bfdc516f86a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 67421056621dafc9aed7981bb07765b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 27535200
+    RestlessExitVolume: 27532000
+    FrenzyEnterVolume: 27581600
+    FrenzyExitVolume: 27572000

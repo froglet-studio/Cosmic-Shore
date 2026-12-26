@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Salt, Vinegar, Mustard, Pepper Cell Config
+  m_EditorClassIdentifier:
+  CellName: Salt, Vinegar, Mustard, Pepper
+  Description: They only come out for this. They have been across from each other for ninety years, and they used to wave, and then a boat came by and threw out some old rope. The one on the left does it properly. The one on the right does it fast, for a joke. And it has to be somebody in the middle, that is the whole of it, and they asked the core, and it had never been asked before, not to a game. It has got shoes. It is very good. It has not got any legs, and they did not like to bring that up. There are pines waiting to go in, and there is one who has been waiting to go in since about Tuesday, going now, no, now, no, now. You can only go in when the rope is at the top. Fly in under the rope, and go round with it, over the light and under the light and over, four times, and then out past the one on the right, who will do pepper if you look at it. Four hundred and thirteen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4821709fea99242975251855b39f36dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 71a8292bd188c35c8651270c7dfd9aac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 15340200
+    RestlessExitVolume: 15337000
+    FrenzyEnterVolume: 15386600
+    FrenzyExitVolume: 15377000
