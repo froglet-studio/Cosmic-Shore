@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Rained Once This Year**: Follow a stripe of bushes round the world with the bare ground on each side, go through the rain, and pass between the legs of the well.
+2. **We Counted Them Twice**: Weave between the hills low over the water, never the same way twice, then climb the steps round the tall one to the top.
+3. **It Might Come in Useful**: Come along the queue to the armchair, go under the piano and through the crane's long arm, and round the heaps in order.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There". Never run in Unity. Toy Box, Cell Selector.

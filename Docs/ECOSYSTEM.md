@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Rained Once This Year, We Counted Them Twice, It Might Come in Useful** (2026-12-25), three cells:
+
+- **It Has Rained Once This Year**: A dry world where all the bushes have ended up in stripes, like a tiger, because each one lives on the water that the last one dropped. There is one cloud and everybody has gone to stand under it with their arms up. The goats have the rest, and there is a long queue at the well.
+- **We Counted Them Twice**: More than forty round hills, all exactly alike, standing in shallow water with rice in it. People are counting them and putting a flag on each one. One has a door, two windows and smoke coming out of it, and one is twice as tall as the rest and was not there yesterday.
+- **It Might Come in Useful**: A rubbish tip in very good order, with a heap of chairs, a heap of bicycle wheels, a heap of fridges, a heap of pianos and a heap of lamps. A crane has got hold of one more piano. The man in charge sits in an armchair on a carpet, and the people in the queue are taking things home again.
+
 **The Other Half Must Be Somewhere, He Wanted Somewhere Quiet, It Is a Bit Breezy Out There** (2026-12-25), three cells:
 
 - **The Other Half Must Be Somewhere**: A round mountain that has been cut straight down the middle, with a flat side as high as a town. There are three tents hanging on it by a rope with people going to bed in them. Its skin is coming off in layers at the back. The other half is lying round the far side of the world, where nobody has looked.
