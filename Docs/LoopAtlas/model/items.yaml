@@ -503,3 +503,19 @@ items:
       stays in the home arena. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Kit worlds in voyages, arena and arcade", 7 and 8.'
   src:
   - 'Docs/WORLDS_IN_MODES.md; PR #3079; Yash, 2026-12-26'
+- id: qa.offline-galaxy-sign-in
+  name: 'Offline play before the first sign-in: the pilot''s own galaxy, paintings and favourites stay'
+  area: qa
+  is: Sign in to an existing account on a device that was only played offline, and check that nothing of the account is replaced.
+  in: x
+  prop:
+    s: add
+    note: 'Not run in Unity; the tests (OfflineFirstMeetingTests) pass on Amoebius. Needs an account with a galaxy, a finished
+      painting and a favourite. 1) Fresh install, no network: finish a voyage, paint a few strokes, favourite a game. Connect,
+      press the online lamp, sign in to that account: its own galaxy shows, its paintings keep their counts beside the new
+      strokes, both favourites show. 2) The same, but quit after the voyage and sign in on the next launch: same result.
+      3) The same with a NEW username: the offline voyage is kept. 4) A device already signed in: go offline, fly a voyage,
+      come back online: the new voyage is kept. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Offline play before the first
+      sign-in".'
+  src:
+  - 'Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/OFFLINE_MODE.md; Yash, 2026-12-26'
