@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Supposed to Have Fish in It**: Fly along the sharp top of a dune, tip over the steep side, and skim the water.
+2. **It Has Come Out in Spots**: Go down the paths between the rims, dip into a pool, then go up high enough to see all of them.
+3. **Has Anybody Seen the Dog**: Follow the tunnel that the dog made, and burst out through the top after him.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty". Never run in Unity. Toy Box, Cell Selector.

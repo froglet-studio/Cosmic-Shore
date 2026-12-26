@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Not Supposed to Have Fish in It, It Has Come Out in Spots, Has Anybody Seen the Dog** (2026-12-25), three cells:
+
+- **It Is Not Supposed to Have Fish in It**: White dunes with a lake in every dip of them, left by the rain. There are hammocks on poles in the water, fish, a turtle and a line of people walking up the edge.
+- **It Has Come Out in Spots**: A lake that has dried in the summer into round pools, each one another colour, with hard white paths between them and people sitting in the ones that are good for them.
+- **Has Anybody Seen the Dog**: A street full of sea foam as deep as a house. A dog has made a tunnel through it, twice round the bus stop, and children are jumping about on the top.
+
 **Hold On Till It Comes Back, They Have Put the Chain Across, The Walls Are Empty** (2026-12-25), three cells:
 
 - **Hold On Till It Comes Back**: a swing hung from a tree house on the very edge of a cliff, with somebody out over the clouds on it and a smoking mountain opposite
