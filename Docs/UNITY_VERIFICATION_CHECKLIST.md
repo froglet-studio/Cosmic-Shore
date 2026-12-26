@@ -4744,6 +4744,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If One of You Sneezes**: Come in low along the side, just over the oars, go round the eye and the bronze nose, then back down the middle of the deck under the sail
+2. **Did You Get Cheese Again**: Fly along the beam past all eleven faces, drop off it with the crust, go in through the open floors, and look back up from the street
+3. **He Only Scratched His Ear**: Fly under the arches and along a row of fish to the man on the box, find the one with the bicycle, then go out over the crates to the boats
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way". Never run in Unity. Toy Box, Cell Selector.

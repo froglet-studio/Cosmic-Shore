@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**If One of You Sneezes, Did You Get Cheese Again, He Only Scratched His Ear** (2026-12-25), three cells:
+
+- **If One of You Sneezes**: A long wooden warship seen from above, with three rows of oars down each side all in the water together, a painted eye at the front, a striped sail and a man playing a flute. There are five smaller ships and four rocky islands with temples round the rest of the sea
+- **Did You Get Cheese Again**: Eleven people sitting in a row on an orange beam, very high up, eating lunch with their feet hanging over a city. Behind them are the open floors of the building they are putting up, a crane, and streets full of towers going right round the world
+- **He Only Scratched His Ear**: A fish market at five in the morning, with rows of tuna as long as cars on a wet floor, people crouching beside them with torches, a man on a box holding up his fingers, and the buyers in a ring. There are arches with lamps over the top, and a harbour with boats and ice all round the back
+
 **The Corner Is Where You Lose the Wheel, It Is Best Out of Three, They Have the Right of Way** (2026-12-25), three cells:
 
 - **The Corner Is Where You Lose the Wheel**: A long sandy race track with seven chariots on it, four horses to each, going round a stone wall with a tall needle and seven dolphins that count the rounds. One chariot has just lost a wheel on the corner. There are five rows of people all the way round, arches behind them, gates at one end, and a town with temples on the far side
