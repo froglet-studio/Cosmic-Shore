@@ -68,10 +68,11 @@ def shorten(text):
 def offer(cell, keys):
     """A WAITING cell is in no list, so the Toy Box cannot find it: list it in a short Menu_Main until the game has read
     the scene. Returns what puts the files back as they were."""
+    wanted = cell.cells(keys)                                                # stops here on a key that is no cell, before a list is touched
     was = {ROOT / p: (ROOT / p).read_bytes() for p in LISTS}
     for p, b in was.items():
         p.write_text(shorten(b.decode()), newline="")
-    for m in cell.cells(keys):
+    for m in wanted:
         cell.enlist(m, (cell.SS.MENU_SCENE,))
     ours = {p: p.read_bytes() for p in was}
 
