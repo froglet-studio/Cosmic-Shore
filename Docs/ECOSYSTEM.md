@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes** (2026-12-25), three cells:
+
+- **Keep Left, Keep Left**: It opens its mouth, and they drive in, one behind the other, and somebody in a yellow coat waves both arms. Then it opens the other end, and they all drive out again, and it is another country. The roofs are different. The lorries go round and come back.
+- **It Works If Nobody Stops**: There are no lights. There are buses and bicycles, and a cow, and two people carrying a mirror, and they all go across at once, from every side. There is a policeman on a box, who has put his whistle away. It works, as long as nobody stops.
+- **Mind Your Tomatoes**: The market is on the railway line. Eight times a day somebody rings a bell, and they all pull their awnings in, and the train goes over the vegetables. Then they put them all out again. There is always one who is late.
+
 **The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went** (2026-12-25), three cells:
 
 - **The Desert Is Leaking**: At the edge of the desert there is a cliff, and the sand goes over it, all day and all night, in long yellow falls that do not make a sound. It has been at it since before there was anybody to look. Somebody has come out with a broom.

@@ -3488,6 +3488,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Keep Left, Keep Left, It Works If Nobody Stops, Mind Your Tomatoes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Keep Left, Keep Left**: Fly in at the mouth, over the tops of the lorries, all the way down the deck and out at the other end, and then follow the road round the world until you come to the ship again.
+2. **It Works If Nobody Stops**: Come down one of the six streets, under the washing, and go straight over the middle without slowing down. That is the whole trick of it. There is another one just like it on the other side.
+3. **Mind Your Tomatoes**: Go along the line under the awnings, with the stalls on both sides, until you meet the train coming the other way. Then go up. Follow it, and you can see them all putting their awnings out again.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Desert Is Leaking, Everybody Is Looking the Wrong Way, So That Is Where It Went". Never run in Unity. Toy Box, Cell Selector.
