@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**One Push, and Then Leave It Alone, It Has Been Doing That Since Lunch, Nearly Done on This Side** (2026-12-25), three cells:
+
+- **One Push, and Then Leave It Alone**: Four drawings made by a pen on a pendulum, each a little smaller at every swing, so that they are ribbons winding in to a small hole. One is a shell, one a knot, one the inside of a rose, and one has a kink in it because of the cat.
+- **It Has Been Doing That Since Lunch**: Three giant desk toys stand round the core, each a row of five balls on strings, with one or two swung up and the marks of the swing left in the air.
+- **Nearly Done on This Side**: The core is a lake of melted rock with a broken black skin and crooked bright cracks. Five fountains go up and over, people look down from a cliff that runs all the way round, and one has a sausage on a very long stick.
+
 **Everybody Get Low, That Is Just His Hat, I Can Do a Bigger One** (2026-12-25), three cells:
 
 - **Everybody Get Low**: One wave goes twice round the core, no higher than a sofa where it starts and a hundred metres round where it ends, and it curls right over so there is a long room inside it. Eleven surfers are in there, and the last few have fallen off.
