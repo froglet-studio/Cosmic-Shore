@@ -537,6 +537,9 @@ named in at least one round):
 - **Only prisms count for the sting being last.** Wire may trail behind the sting (the jacana's toes, the drongo's rackets); a health prism there fails L5.
 - **Jaws or arms? It depends where they are hinged (2026-12-26).** The bobbit worm's jaws started from the side of its head and two judges saw a mantis shrimp's arms. Hinged at the very front, close to the axis, and curving back in until the tips nearly meet, the same jaws were named as jaws by two fresh judges.
 - **A winding horn is a real helix.** Drawn as a wave in one plane it was a snake; wound round a slanting line with `K.lifted(r + g*sin(w), a, z, g*cos(w))` and a fixed `normal`, it read as a kudu's at once, because the ribbon turns as it goes.
+- **Thin lines from the hem are legs, whatever you call them.** Wiwaxia's seven spines a side were legs to both judges.
+  Five flat blades with two edges and a web between them, narrow at the root, were blades. Give a spine, a fin or a
+  leaf its two edges.
 - **A thick club is a box, not a fat braid.** A `rib` with a wide girth crosses its own strands and reads as a petal.
   `K.grown(..., design="shell", strands=4, section=2, ties=1, step=4.6)` gives four straight edges and a rung at every
   step: the slate pencil urchin went from a flower to a name both judges were sure of.
