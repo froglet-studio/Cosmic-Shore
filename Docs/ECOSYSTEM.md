@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter** (2026-12-25), three cells:
+
+- **Nobody Told Them Where to Go**: Three tall boards of pins round the core, with slots underneath. Every ball that falls goes left or right by chance ten times, and all of them together always make the same hill.
+- **The Wave Is Not Going Anywhere**: A river that runs right round the core, with three waves in it that stand still while the water goes through them, a rider on each and a queue on the bank.
+- **Nobody Has Made Any Batter**: A sea that is starting to freeze. Hundreds of round plates of ice with turned-up edges ride up and down on the swell, with three long gaps between them.
+
 **There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping** (2026-12-25), three cells:
 
 - **There Is Only the One Rope**: Three steep hills with a railway up each. Two cars hang on the two ends of one rope that goes round a wheel at the top, so they always pass each other in the middle.

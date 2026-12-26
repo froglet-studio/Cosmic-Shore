@@ -3330,6 +3330,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Told Them Where to Go, The Wave Is Not Going Anywhere, Nobody Has Made Any Batter". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Told Them Where to Go**: Drop down through the pins from a funnel at the top, follow one of the roads a ball has taken, and come out over the hill.
+2. **The Wave Is Not Going Anywhere**: Go down the river, drop into the hole before a wave and ride up the face of it, then go under the bridge to the next one.
+3. **Nobody Has Made Any Batter**: Fly low over the plates, go down through one of the long gaps, and look up at them from underneath.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Only the One Rope, Mind the Anchor, Do Not Look Now, but the Ladder Is Slipping". Never run in Unity. Toy Box, Cell Selector.
