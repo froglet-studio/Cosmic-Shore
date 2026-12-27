@@ -203,7 +203,7 @@ def build(w):
         for r, row in enumerate(G[ch]):
             for c, v in enumerate(row):
                 if not v: continue
-                x = -360 + 240 * n + 56 * (c - 1); y = 740 - 56 * r; p = P(x, y, -330 + 0.00030 * x * x); [fill(w, p - Z * 30 * e, -Z * e, UP, (52, 26, 52), TAXI if e > 0 else W.BLUE, "it was one seven two nine", 446, 1130) for e in (1, -1) if np.linalg.norm(p) < 1110]
+                x = -360 + 240 * n + 56 * (c - 1); y = 690 - 54 * r; p = P(x, y, 480 - 0.00030 * (x * x + y * y)); [fill(w, p - Z * 16 * e, -Z * e, UP, (52, 26, 52), TAXI if e > 0 else W.BLUE, "it was one seven two nine", 446, 1130) for e in (1, -1) if np.linalg.norm(p) < 1110]
     # it is two cubes, and you can do it two ways: twelve and one on this side, ten and nine on that side
     def cube(c, S, k, D_, part):
         for (nn, u, v) in ((-Z, X, UP), (X, Z, UP), (-X, Z, UP), (UP, X, Z), (Z, X, UP), (-UP, X, Z)):
