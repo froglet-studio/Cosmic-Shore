@@ -173,6 +173,27 @@ after any retune:
 5. Regression: in Scarab Scramble, a dash through the cleanup crew now kills them through their
    hearts as well as their bodies — expected; nothing scores for it there.
 
+## AI (step 3), 2026-12-27
+
+Plan step `charge-arcade`. A hand search of the five AI numbers in `UndertowSettings.asset` (`aiRetargetSeconds`,
+`aiInterceptLeadSeconds`, `aiDashRange`, `aiWildlifeDashRange`, `aiDashSampleSeconds`; `aiHumanFocus` is never
+searched), flown in the real game headless (Amoebius, `Tools/Compute/evaluators/charge_ai_search.py`). Nothing here
+was flown in Unity.
+
+- **The match:** four Scarabs, 2v2 (Jade against Ruby), every seat the mode's own AI at Legendary, 300 s or the
+  game's own 12-point team target, on I1 to I4, three seeds a candidate (1, 2, 3).
+- **The score:** points a seat a minute, pooled over a rung's seeds (points summed over minutes summed, so a match
+  that ends early on the target counts for the minutes it lasted). Composite = mean of I1-I4 + half the worst rung.
+  Petals taken a seat a minute are logged beside it.
+- **What it measures:** both teams fly the same numbers, so the score is how much combat the AI produces, not who
+  wins.
+- **The bar:** the shipped numbers' composite on each single seed; the largest minus the smallest is the swing. A
+  candidate below shipped after its first seed is flown no further.
+
+<!-- ai-step3-table:start -->
+No match scored yet.
+<!-- ai-step3-table:end -->
+
 ## Known limitations / follow-ups
 
 - **The per-player HUD card shows bends only** (see Scoring). If it reads wrong in play, the
