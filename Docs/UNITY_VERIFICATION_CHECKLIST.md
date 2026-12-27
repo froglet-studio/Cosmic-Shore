@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Have Never Seen It from This Side, As Tall as Whoever Is Under It, He Always Stops Just There, The Last One Went Through the Floor, The Fire Is Behind You, Whoever Is Still Dry (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have Never Seen It from This Side, As Tall as Whoever Is Under It, He Always Stops Just There, The Last One Went Through the Floor, The Fire Is Behind You, Whoever Is Still Dry". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have Never Seen It from This Side**: Come in by the door at one end of the bridge and fly along it over the visitors, then drop off the side and go right round the inside of the world, past Africa and Asia.
+2. **As Tall as Whoever Is Under It**: Fly between the two rows, under the paper flowers that hang over the street. Near the top somebody is kneeling down at the side to do up a shoe.
+3. **He Always Stops Just There**: Go from ring to ring over people's heads, and stop at the storyteller's locked door.
+4. **The Last One Went Through the Floor**: Somebody has already had a slice. Fly in where it was, round the ducks and potatoes, and out by one of the holes in the crust with the steam, past the four men with spades.
+5. **The Fire Is Behind You**: Start in front of the dog and fly back over the horses and along the pole to the boiler, then follow the sparks behind it to see what they have set light to.
+6. **Whoever Is Still Dry**: Fly between the two boats and under both of the poles, then turn and look from behind one shield at the other. The town is watching from both sides, under strings of flags.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back". Never run in Unity. Toy Box, Cell Selector.

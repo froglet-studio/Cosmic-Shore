@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Have Never Seen It from This Side, As Tall as Whoever Is Under It, He Always Stops Just There, The Last One Went Through the Floor, The Fire Is Behind You, Whoever Is Still Dry** (2026-12-25), six cells:
+
+- **You Have Never Seen It from This Side**: You are inside a glass ball with all of the countries of the world painted on it, with lamps behind them, and a glass bridge goes through from one side to the other.
+- **As Tall as Whoever Is Under It**: Two rows of girls walk round the world through a town, each with a tower of bread and paper flowers on her head as tall as she is, and a boy beside her to catch it.
+- **He Always Stops Just There**: A big square at sunset, with rings of people round a storyteller, a tower of acrobats, a snake and a man with fire, and smoke going straight up from the food stalls.
+- **The Last One Went Through the Floor**: A pie as big as a house is going through a village on a cart with ten wheels, pulled on three ropes by everybody who is not in the band.
+- **The Fire Is Behind You**: Three white horses are pulling a steam fire engine through the streets at full gallop, with its chimney throwing sparks and a spotted dog running in front.
+- **Whoever Is Still Dry**: Two rowing boats are passing each other on a canal, each with a ladder at the back and somebody at the top of it with a shield and a long pole.
+
 **This One Is Due Back When the Camel Is, Everybody Said That It Would Look Silly, Dear Sir, With Reference to Yours of the Fourth, It Is Four Miles, or Seven Hundred, It Is Past the Boot and Under the Fish, There Is Only One Tune and It Is Coming Back** (2026-12-25), six cells:
 
 - **This One Is Due Back When the Camel Is**: Nine camels bringing a library across a desert to children who have no road, with the shelves on their backs and the first camel eating a detective story.
