@@ -917,6 +917,18 @@ Each of these was wrong in the first picture and right after the change named.
 * **Stripes in a cut-out are strips left standing**: give the body as separate holes, one per dark band (`room_of_one` in at_home_figures.py).
 * **Close every outline** you pass to `face`: the first point again at the end, or the rim runs off as a stray bar.
 * **The animal names its frame.** A plain slope is a sail or a shark's fin until a camel is cut out of it; then both judges say dune. Put a vague frame round a plain animal, never two vague things together.
+* **Cut a vegetable the way the book does.** A beetroot is its rings: leave dark sky between them and put nothing behind.
+* **A plant has one colour, so nothing may lie on top of its own background.** Start the next part outside the last one, with sky between.
+* **One flower, face on, with its stem and one pair of leaves** is the surest plant there is: dog rose, honeysuckle and bee orchid were each named by both judges. The crystal sits in its throat. The leaves decide between near relations (leaves in fives made it a rose, not a cinquefoil).
+* **A round body needs a skin under its fur.** The bee orchid's lip was a hollow pouch until solid tiles stood under the hairs.
+* **A plain five-petalled flower is nobody's flower.** The frangipani was named flax, cranesbill and wild rose. Choose a plant with one odd part (gum nuts, upright larch cones, a bowed ear) and draw a sprig that shows two such parts at once.
+* **One ear, not a sheaf.** A whole hill of rice reads as a fountain or a willow; three stems, each with its ear against dark sky, was rice to both judges.
+* **Two telling parts in one sprig.** Needles in a comb AND open cups, feathers AND puffs, a rough trunk AND hanging bunches: six right first guesses out of six. Give each part its own dark sky.
+* **Whole and cut, side by side**, names a fruit: okra and lychee were each settled by the slice. The cut needs dark sky behind it, so leave the back of the shell open.
+* **The stalk names the fruit too.** Lychees on long bent stalks were cherries; bunched tight on short ones they were lychees.
+* **Draw what is dark as sky.** Gooseberries made only of their stripes were sure 5 to both judges, where solid balls would have been cherries.
+* **A flower needs its odd part in the outline.** The vanilla's lip hidden in the middle made it a star flower; hung below as a frilled trumpet it was an orchid.
+* **Search the common name AND the trade name, then list the files.** Five plants were drawn before the index showed the game had them (Cocoa, Bramble, CenturyPlant, PassionFlower, BellPepper). Run figure_index.py with every name the plant goes by, and `ls Tools/Build/*_figures.py` before you name a module: copying one in overwrites without a word.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

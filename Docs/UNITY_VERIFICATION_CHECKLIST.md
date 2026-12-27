@@ -5516,6 +5516,43 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 Beetroot, Gladiolus, RedHotPoker, DogRose, Redcurrant, Honeysuckle, BeeOrchid, Cornflower (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Beetroot** is half a beetroot with its rings, **Gladiolus** a spike of flowers and **RedHotPoker** three torches over grass. Do the dark rings of the beetroot stay open when it is full grown?
+2. **DogRose** is one wide open flower, **Redcurrant** three strings of berries on a twig, **Honeysuckle** a wheel of split trumpets, **BeeOrchid** three wings behind a furry ball and **Cornflower** a toothed ruff on a scaled cup. Do the threads of the Honeysuckle show from 200 units?
+
+## 🔴 Rowan, Rice, Larch, GumSprig (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Rowan** hangs a loose bunch of berries under feathered leaves, **Rice** bows three heavy ears, **Larch** carries tufts and upright cones along a bare twig and **GumSprig** hangs sickle leaves round its blossom and nuts. Do the Rice's grains and the Larch's needles show from 200 units?
+
+## 🔴 Yew, Wattle, DatePalm (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Yew** is a twig with comb needles and open cups, **Wattle** a spray of puffs over twice-cut feathers, **DatePalm** a whole palm with five bunches of dates. Do the Wattle's fine leaves show from 200 units, and can you see the seed in the Yew's cups?
+
+## 🔴 Lychee, PeachHalf, Okra (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Lychee** is a tight bunch of knobbly fruit, one opened to its stone, **PeachHalf** a cut half with a hollow stone round the crystal, and **Okra** two pods with one five-sided slice between them. Does the opened lychee read, with sky behind its stone?
+
+## 🔴 Gooseberry, Violet, Vanilla (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Gooseberry** hangs three striped globes under a thorny twig, **Violet** is one flower over heart-shaped leaves and **Vanilla** a zigzag vine with one orchid and a bunch of pods. Do the Gooseberry's open globes read as fruit from 200 units?
+
+## 🔴 Conker, Jackfruit (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Conker** is a nut in its split husk under one seven-fingered leaf and **Jackfruit** a whole tree with fruit on its trunk. Is the Jackfruit's crown full enough from below?
+
 ## 🔴 DressedForIt, HomeWithIt, NoHurryNoWater (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
