@@ -197,7 +197,7 @@ SHOTS = {
     "film": eye([-300, -60, 1172], [30, 0, 300], 108),
     "edge": eye([980, 330, -560], [-60, 40, 60], 104),
 }
-PARTS = {"nucleus": "Zoetrope", "membrane": "Clockwork", "cytoplasm": ("Trio", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Tramcar", "membrane": "Clockwork", "cytoplasm": ("Trio", "even"), "sky": "Sundown"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

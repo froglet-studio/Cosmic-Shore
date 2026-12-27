@@ -17,7 +17,7 @@ SEED = 1626
 NAME = "They Come Down in the Lift at Eleven"
 DESCRIPTION = "It was a joke. He'd been shooting, the manager, it was 1933, and he and his friend had had some whisky, and they put some ducks in the fountain. In the hotel. It's a big marble one, it's in the middle of where you have your drinks. And everybody was so pleased. So then there was a bellman who'd used to be in the circus, and he said, I can teach them to do that. And he did it for fifty years. So at eleven o'clock the lift comes down and it goes ping, and there's a red carpet, and there's a march on, and out they come. There's five. They've got their heads up. They know. They go all the way along with everybody sat on the floor on both sides, and up three little steps, and in, plop, plop. And they do a day's work, they go round. And at five o'clock he taps with his stick, and they get out, and they go home. They've got a palace up there. And they never have duck, in the restaurant, they never have."
 SUBJECT = "Living mallard ducks swimming in a hotel lobby fountain, the Peabody ducks, with a red carpet."
-PARTS = {"nucleus": "Splash", "membrane": "Grandhotel", "cytoplasm": ("Drop", "even"), "sky": "Cygnets"}
+PARTS = {"nucleus": "Tramcar", "membrane": "Grandhotel", "cytoplasm": ("Drop", "even"), "sky": "Cygnets"}
 ORIGIN = {
     "maker": "living ducks, and some whisky",
     "today": "a bellman who'd been in the circus",

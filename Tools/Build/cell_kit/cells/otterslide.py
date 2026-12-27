@@ -17,7 +17,7 @@ SEED = 1591
 NAME = "They Could Have Walked"
 DESCRIPTION = "You find the marks first. You're coming along the river in the snow, and there's feet, feet, feet, and then there's a long smooth line like somebody's been past with a tray. Feet, feet, feet, and a line. And people who know about it say it's the best way to get along, it saves the legs. Well, maybe. But there's a bank by the bridge, and there's a line down that, and it's gone to ice, it's been polished. And there's feet going up the side. There's a lot of feet going up the side. They've been at it since it got light. They run three steps and they put their arms back and down they go, on their tummies, with their chins up, and there's one goes over at the bend every time and does the last bit backwards. Straight in the water. And you'd think, well, that's them off fishing. And there's a head, and it looks at the bank. It gets out. It has a shake, and it joins the back of the queue."
 SUBJECT = "Otters sliding down a snowy or muddy bank on their bellies into the water for fun."
-PARTS = {"nucleus": "Splash", "membrane": "Waterpark", "cytoplasm": ("Freshpowder", "even"), "sky": "Anglers"}
+PARTS = {"nucleus": "Mammoth", "membrane": "Waterpark", "cytoplasm": ("Freshpowder", "even"), "sky": "Anglers"}
 ORIGIN = {
     "maker": "living otters, and a bank by a bridge",
     "today": "somebody who joined the back of the queue",

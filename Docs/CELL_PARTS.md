@@ -363,6 +363,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Grandpiano | a grand piano, its player and her pages | concerts, music, keys, ballrooms |
 | Racingcar | a racing car and the crowd round the track | speed, engines, roads, winning |
 | Stagecoach | a stagecoach, its horses and everybody aboard | horses, deserts, journeys, inns |
+| Crocbird | a crocodile with her mouth open, and the bird that does her teeth | rivers, teeth, reeds, scales, dentists |
+| Winchman | a helicopter coming down for one person on a ladder | rescues, mountains, air, seeds that spin |
+| Phonebox | a telephone box that is ringing, and the queue | messages, cities, waiting, voices |
+| Bumblebee | a bumblebee over a ring of flowers and hives | flowers, honey, summer, fur |
+| Tramcar | a tram with people upstairs, going to the end and back | cities, rails, streets, journeys |
+| Fourposter | a four-poster bed with three asleep in it, and the sheep | night, dreams, curtains, palaces |
+| Mammoth | a mammoth in his winter coat, with the hunters keeping back | ice, tusks, hair, the old north |
+| Paintedwagon | a painted caravan with the kettle on | roads, fairs, woods, going away |
+| Trebuchet | a trebuchet, just letting go | castles, sieges, throwing, weights |
+| Triceratops | a horned dinosaur among her ferns | ferns, horns, shields, very long ago |
+| Chameleon | a chameleon on a branch, with one fly to go | colour, forests, eyes, spirals |
+| Barberschair | somebody half way through a haircut | hair, scissors, mirrors, hedges |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
