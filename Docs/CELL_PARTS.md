@@ -532,6 +532,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Domes | an old city of onion domes | markets, carpets, chess, palaces |
 | Listeners | great dishes, all listening | space, signals, sound |
 | Balloons | lit balloons before dawn | flight, kites, parties |
+| Moai | great stone heads on a bare plain | statues, small islands, things nobody can explain |
+| Pagodas | five roofs each, some alight | gardens, paper, bamboo, lanterns |
+| Steeples | a church to every village | weddings, bells, harvests, country towns |
+| Lighthouses | lights on rocks at sea | storms, cliffs, sea birds, rescues |
+| Launchpads | rockets on their pads at night | space, waiting for the off |
+| Tipis | tents with a fire in each | camps, herds, horses, long walks |
+| Kelpbeds | weed as tall as a wood | octopuses, slugs, anything that lives in weed |
+| Fairyring | toadstools as tall as trees | ants, beetles, moss: a small thing on the ground |
+| Snowfirs | fir trees on snow | winter, sledges, northern animals |
+| Pumpjacks | oil pumps nodding on a plain | lorries, traffic, pipes |
+| Longnecks | great beasts with very long necks, far off | fossils, ferns, anything very old |
+| Volcanoes | volcanoes, all awake | lava, hot springs, kilns |
+| Blackboard | sums and drawings in chalk | puzzles, physics, chance |
+| Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
+| Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
+| Starchart | the stars and the lines between them | navigation, astronomers, long journeys |
+| Tiles | a tiled wall, a few with a pattern on | kitchens, baths, laundries, shops |
+| Patchwork | a quilt, and the stitches that hold it | sewing, clothes, games in the house |
+| Letter | a long letter in one hand | posted things, crosswords, passports, genes |
+| Controlroom | dials, lamps, screens and sliders | experiments, reactors, launches |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -556,10 +576,14 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
   knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
   stood upright it is a well, 2026-12-27.
-- **A row along the horizon names the country.** Twelve outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Twenty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to `standShape` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27.
+- **A sky need not be a place.** A thing about sums or sewing or posting a letter has no country, so its sky is a surface (`_Page...`, `_PageKind` picks one of
+  eight), one sheet all the way round. It is a net of thin lines, so give it a wall of a few solid things (Owls, Keys, Puzzle, Planets, Slices) and never a second
+  copy of itself: Script before a Letter, Circuit before a Circuitboard and Constellation before a Starchart are each a tangle. Pale lines on a dark sheet; at full
+  strength the Patchwork outshone the prisms and stands at 0.55, 2026-12-27.
 - **A generic sky is a sky nobody chose.** 535 open cells shared seventeen soft skies (Dawn alone was on 130). Listing each beside its first line of
   story and asking "where is this?" gave most of them a better one in one sitting. `list` counts wearers: past 60, stop reaching for it, 2026-12-27.
 - **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
