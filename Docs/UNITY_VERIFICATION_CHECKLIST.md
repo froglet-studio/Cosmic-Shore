@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **From the Top, With the Shingle**: Come in under the beam, along the second row, and get out of the way of the big one.
+2. **You Will Have to Put Something On**: Fly over the scale, through what came out of the bag, and round the world on the belt.
+3. **Do Not Pull That**: Go along the bottom of one fold between the houses, and over the top into the next.
+4. **It Moved**: Go in under the skirts at the front, once round the egg, and out over the knitting.
+5. **Round the Tree and Down the Hole**: Fly up the bottom of the gorge with the river crossing over you, and go through the loop.
+6. **This Might Sting**: Come in under the arm of the sea, and go between the knee and the chin.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse". Never run in Unity. Toy Box, Cell Selector.

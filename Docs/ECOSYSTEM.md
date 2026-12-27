@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting** (2026-12-25), six cells:
+
+- **From the Top, With the Shingle**: The lighthouse has put its beam down on the rail for quiet. The waves are all in rows. From the top, it says, and this time with the shingle. The big one at the back has come in early.
+- **You Will Have to Put Something On**: The winter is going away and its bag is too heavy. It has got everything out on the floor. You will have to put something on, says the desk. It is wearing four blizzards already.
+- **Do Not Pull That**: Somebody has pulled the end of the road. All of the hills have bunched up at one side, and the villages have gone very close together. Everybody is being polite about it.
+- **It Moved**: The mountain has been sitting on it since the ice went. It is not sure what it is. The valley has knitted something. It moved, the mountain says, and nobody is to breathe.
+- **Round the Tree and Down the Hole**: The gorge has come undone again. The river is doing it up, over and under, all the way to the top. It says the words to itself. It has gone round the tree. It can not find the hole.
+- **This Might Sting**: The cliff has fallen over on the gravel. The sea is going to have to put something on it. This might sting. The cliff would like to hold on to somebody, and it has got hold of the nearest hill.
+
 **In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse** (2026-12-25), six cells:
 
 - **In, Out, Mind the Whale**: Twenty hills are rowing a mountain. The little one at the back has the megaphone. In, out, mind the whale. They have been going round in a circle since the second one lost its oar.
