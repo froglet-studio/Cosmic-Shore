@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Made without hands: a wild honeycomb under a bough, an arch the sea cut and a mermaid's purse caught in the weed (FigureFlora).
+"""Made without hands: a wild honeycomb under a bough and an arch the sea cut (FigureFlora).
 
     python3 Tools/Build/shoreline_figures.py [Species ...] [--elements]    # draw them
 """
@@ -111,68 +111,11 @@ def sea_arch():
     return f.finish(13.0, heart=ROOM)
 
 
-def mermaids_purse():
-    """A mermaid's purse: a skate's egg case, a plump square pillow with a long curling horn at each corner, split open down the middle, caught by its horns on two stems of weed."""
-    f = Figure()
-    X, Y, Z = 52.0, 66.0, 34.0
-    n, m = 14, 17
-
-    def at(s, t, e):          # a pillow: fat in the middle, pinched at the rim, waisted along the sides
-        x = s * X * (1.0 - 0.13 * (1.0 - t * t))
-        y = t * Y * (1.0 - 0.10 * (1.0 - s * s))
-        z = e * Z * ((1.0 - s ** 4) * (1.0 - t ** 4)) ** 0.62
-        return A * x + UP * y + B * z
-    for e in (-1, 1):
-        for i in range(n):
-            for j in range(m):
-                s, t = -1 + 2 * (i + 0.5) / n, -1 + 2 * (j + 0.5) / m
-                if (s * 1.75 - 0.20 * math.sin(t * 7.0)) ** 2 + (t * 1.15) ** 2 < (0.66 if e > 0 else 0.40):
-                    continue          # the split it left by
-                c = at(s, t, e)
-                u, v = at(s + 0.02, t, e) - at(s - 0.02, t, e), at(s, t + 0.02, e) - at(s, t - 0.02, e)
-                g = W.unit(np.cross(u, v)) * 1.0
-                if float(g @ B) * e < 0:
-                    g = -g
-                lu, lv = float(np.linalg.norm(at(s + 1 / n, t, e) - at(s - 1 / n, t, e))), float(np.linalg.norm(at(s, t + 1 / m, e) - at(s, t - 1 / m, e)))
-                f.plate(c, g, W.unit(v), (min(lu, 11.5) * 0.93, 2.8, min(lv, 11.5) * 0.93), "case", root=(e < 0 and i == 0 and j == 0))
-    for q in range(56):          # a hard keel round the rim
-        a = (q + 0.5) * TAU / 56
-        ca, sa = math.cos(a), math.sin(a)
-        k = max(abs(ca), abs(sa))
-        s, t = ca / k, sa / k
-        a2 = (q + 1.5) * TAU / 56
-        k2 = max(abs(math.cos(a2)), abs(math.sin(a2)))
-        bar(f, at(s, t, 0) * 1.03, at(math.cos(a2) / k2, math.sin(a2) / k2, 0) * 1.03, B, 7.0, 5.0, "rim")
-    for sx in (-1, 1):          # the four horns
-        for sy in (-1, 1):
-            c = A * sx * X + UP * sy * Y
-            if sy > 0:
-                run = [c, c + UP * 24.0 + A * sx * 2.0, c + UP * 52.0 - A * sx * 6.0, c + UP * 68.0 - A * sx * 24.0, c + UP * 58.0 - A * sx * 38.0]
-            else:
-                run = [c, c - UP * 22.0 + A * sx * 6.0, c - UP * 44.0 + A * sx * 20.0, c - UP * 50.0 + A * sx * 42.0, c - UP * 34.0 + A * sx * 52.0, c - UP * 20.0 + A * sx * 42.0]
-            P, R = bent(run, [9.0] + [6.8, 5.4, 4.2, 3.0, 2.6][:len(run) - 1], 7.6)
-            lathe(f, P, [r * 0.8 for r in R], 5, 2.6, "horn")
-    for i in range(12):          # inside: the egg's yolk is gone, a little weed has moved in
-        s = turned(i) * 14.0
-        f.plate(-UP * 44.0 + s - B * 4.0 + UP * 3.0 * (i % 3), W.unit(turned(i + 3)), UP, (4.6, 1.8, 16.0), "weed")
-    for e in (-1, 1):          # two stems of weed that hold it
-        b = A * e * 100.0 - UP * 132.0 - B * 10.0
-        line = string(f, [b, b + UP * 62.0 + A * e * 6.0, b + UP * 130.0 - A * e * 4.0, b + UP * 206.0 + A * e * 10.0], [7.0, 7.0, 6.0, 3.6], 0.5, "weed", step=8.8)
-        for s in range(2, len(line), 2):
-            for g in (-1, 1):
-                o = W.unit(A * g + UP * 0.8 + B * 0.4 * math.sin(s))
-                f.plate(line[s] + o * 10.0, B, o, (7.4, 1.8, 15.0), "weed")
-                f.plate(line[s] + o * 21.0, B, o, (4.6, 1.8, 8.0), "weed")
-    return f.finish(13.0, heart=ROOM)
-
-
 SPECIES = {
     "WildComb": (wild_comb, "three deep tongues of honeycomb hanging side by side under a leafy bough, some cells capped, a way through between them",
         "Nobody measured. It came out even. Each element is its own plant."),
     "SeaArch": (sea_arch, "an arch of layered rock, one leg thick and one thin, grass on top, kelp hanging in the way through and anemones round the feet",
         "The sea has been knocking for a long time, and someone let it in. Each element is its own plant."),
-    "MermaidsPurse": (mermaids_purse, "a skate's egg case, a plump square pillow with a curling horn at each corner, split open down the middle and caught between two stems of weed",
-        "Four strings, one door, already spent. Each element is its own plant."),
 }
 
 if __name__ == "__main__":

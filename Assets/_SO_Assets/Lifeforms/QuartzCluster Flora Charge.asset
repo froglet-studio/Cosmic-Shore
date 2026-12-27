@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: MermaidsPurse Flora Charge
+  m_Name: QuartzCluster Flora Charge
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: b8dfdec25cd2b6cf9611948cce94a754, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 05f7d84fef0cfe69152af814a74f6d9a, type: 3}
   SpawnProbability: 1
   InitialSpawnCount: 1
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 1
   MaxLivePopulation: 3
-  GrowthPerOffspring: 304
+  GrowthPerOffspring: 476
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 355
+  OffspringSpread: 285
   PreferredSites: 1
   Element: 1
   Variant:
@@ -32,7 +32,7 @@ MonoBehaviour:
     LeafSize: {x: 0, y: 0, z: 0}
     GrowPeriod: 5
     ShieldPeriod: 0
-    MaxTotalSpawnedObjects: 855
+    MaxTotalSpawnedObjects: 1340
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []
