@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Very Nice to Meet You**: Go over the bridge and under the hands, or jump across with the fish.
+2. **Would You Mind Taking It Off**: Come down over the back row, go round the mountain, and fly straight at the sunset.
+3. **It Does Not Like to Move**: Go quietly up between the two heads, and down the arm between the pins.
+4. **It Is a Hill, Isn't It**: Go in where the paper is torn, and come out through one of the loops of the bow.
+5. **Try Not to Move Your Face**: Go round the curtain, past the stool, and follow the strip of pictures out round the world.
+6. **You Said Eight**: Fly over the taps and between the chimneys, and out past the night by the door.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting". Never run in Unity. Toy Box, Cell Selector.

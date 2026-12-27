@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight** (2026-12-25), six cells:
+
+- **It Has Been Very Nice to Meet You**: The two rivers have been introduced. They are shaking hands on the bridge, up and down, and there are fish going both ways. Neither of them wants to be the one to let go first.
+- **Would You Mind Taking It Off**: The hills have saved up for the sunset since May. A mountain has come and sat down in front with its hat on. Would you mind, says the one behind. It is not a hat. It is the rest of him.
+- **It Does Not Like to Move**: The island has dropped off with its head on the sea's shoulder. The sea has got pins and needles right up to Norway. It does not like to move. It has missed two tides.
+- **It Is a Hill, Isn't It**: They have wrapped it up with a bow on, and a label. You can tell what it is from the shape. It is a hill, says everybody, and it has had to look surprised for an hour.
+- **Try Not to Move Your Face**: The sea needs a new one. It has got to sit on the stool with nothing on its head. Try not to move your face, says the machine. It has done four, and it has got a boat in all of them.
+- **You Said Eight**: The night has come and it is only ten to. The town is not dressed. The street lamps have still got a towel on. You said eight, says the night, on the step, with a bottle and some stars.
+
 **From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting** (2026-12-25), six cells:
 
 - **From the Top, With the Shingle**: The lighthouse has put its beam down on the rail for quiet. The waves are all in rows. From the top, it says, and this time with the shingle. The big one at the back has come in early.
