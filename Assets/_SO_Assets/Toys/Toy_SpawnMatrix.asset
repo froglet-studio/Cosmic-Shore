@@ -6062,6 +6062,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4d72bc1a2459b2b0382f952480b27c91, type: 2}
     - {fileID: 11400000, guid: 5bfb51ff9da716aad5b53cc23b700598, type: 2}
     - {fileID: 11400000, guid: 9acd0b0b6f3c5f5dee1192af226022e7, type: 2}
+  - Name: RibCage
+    ElementConfigs:
+    - {fileID: 11400000, guid: c2ffc49c17f77cdb36a049ad3165cb1a, type: 2}
+    - {fileID: 11400000, guid: 314f98511e2f80e3e824840b253d6d83, type: 2}
+    - {fileID: 11400000, guid: b227c03e8ad7323ae131dbc67a5f2e14, type: 2}
+    - {fileID: 11400000, guid: 4b239f65f9d39ba91e4f625b1bcb8aa4, type: 2}
+  - Name: HandBones
+    ElementConfigs:
+    - {fileID: 11400000, guid: fe5b3c7581400e55ac35193a66eb787b, type: 2}
+    - {fileID: 11400000, guid: b8f403f86e12c415f232d3a2d95dade3, type: 2}
+    - {fileID: 11400000, guid: c88dc7d099b1ccb6f21f78c92c79f6a3, type: 2}
+    - {fileID: 11400000, guid: 5f74b70536c0ed3f253edd2290699515, type: 2}
+  - Name: Bacterium
+    ElementConfigs:
+    - {fileID: 11400000, guid: 04a648afb8049e2fd459b1992983079d, type: 2}
+    - {fileID: 11400000, guid: fa3ca185cf82a81e80267e8630fe400e, type: 2}
+    - {fileID: 11400000, guid: c1df4e1ebffd38b3c4ced74fef6d3e9c, type: 2}
+    - {fileID: 11400000, guid: 67578f0737ff54a8c0d0f2c4a13873ea, type: 2}
+  - Name: WideAwake
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6ed527669cd9de11173fb727e555b7b4, type: 2}
+    - {fileID: 11400000, guid: 11864da2461bbcef8d0de40d923f0420, type: 2}
+    - {fileID: 11400000, guid: 3b5ab6fb8dd9cf8d27544d39169f9a7f, type: 2}
+    - {fileID: 11400000, guid: 234ed74bbe147e6def05ddeecf9f0280, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8115,6 +8139,14 @@ MonoBehaviour:
     Description: "Stand up straight. Each element is its own plant."
   - Species: DivingPlate
     Description: "An inch a year, and it wins every time. Each element is its own plant."
+  - Species: RibCage
+    Description: "This is where one was always kept. Each element is its own plant."
+  - Species: HandBones
+    Description: "Twenty-seven pieces, and it can still thread a needle. Each element is its own plant."
+  - Species: Bacterium
+    Description: "It was here before anyone, and it is not planning to leave. Each element is its own plant."
+  - Species: WideAwake
+    Description: "Found in a bean, and responsible for most of this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

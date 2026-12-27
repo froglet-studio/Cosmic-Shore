@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 RibCage, HandBones, Bacterium, WideAwake (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. RibCage: fly in between two ribs, or up from below, to the crystal where the heart was
+2. HandBones: the crystal floats just in front of the palm; fly between the fingers
+3. Bacterium: the near side is cut away; the thread and the thin far hoops should not look like one tangle
+4. WideAwake: a molecule of caffeine; check that the balls read as balls from close up
+
 ## 🔴 CutEye, BackBone, RiverLoops, DivingPlate (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

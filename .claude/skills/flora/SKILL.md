@@ -887,6 +887,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **Pick subjects with one famous picture.** A fault, a nanotube, salt and the inner ear were all named at sure 3 of 3 by both judges, first drawing or second. If a schoolbook has one agreed picture of a thing, draw that picture.
 * **Tip flat land toward the viewer.** Seen from beneath it reads as a machine part. Stand a few trees on it: if they hang down in the side view, you are looking at the underside.
 * **Give a pattern on the ground a size.** A river across bare squares was named interlocking teeth; a dozen pines beside it made it a river.
+* **Clear what stands behind the detail.** A thread inside a tiled shell vanished against the tiles. Keep the cut edge solid, make the far side a few thin hoops, and the inside can be seen.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
