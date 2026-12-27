@@ -91,6 +91,39 @@ uniform float _RockCount;
 uniform float _RockOpen;
 uniform float _RockSeed;
 uniform vec4 _RockDirection;
+uniform float _TownStrength;
+uniform float _TownCount;
+uniform float _TownRise;
+uniform float _TownHeight;
+uniform float _TownRoof;
+uniform float _TownLit;
+uniform float _TownSeed;
+uniform float _CanvasStrength;
+uniform float _CanvasCount;
+uniform float _CanvasReach;
+uniform float _DrapeStrength;
+uniform float _DrapeCount;
+uniform float _DrapeOpen;
+uniform vec4 _CanvasDirection;
+uniform vec4 _DrapeDirection;
+uniform float _ShelfStrength;
+uniform float _ShelfCount;
+uniform float _ShelfRise;
+uniform float _ShelfTop;
+uniform float _ShelfJars;
+uniform float _ShelfSeed;
+uniform float _ArchStrength;
+uniform float _ArchCount;
+uniform float _ArchRise;
+uniform float _ArchTiers;
+uniform float _ArchHeight;
+uniform float _ArchMirror;
+uniform float _SeaStrength;
+uniform float _SeaHeight;
+uniform float _SeaRise;
+uniform float _SeaScale;
+uniform float _SeaGlint;
+uniform vec4 _SeaDirection;
 uniform float _DriftSpeed;
     float hash31(vec3 p)
     {
@@ -898,6 +931,283 @@ uniform float _DriftSpeed;
     }
 
     // ================================================================
+    // ROOFTOPS
+    // Three streets of houses one behind another right round, gabled or flat, with chimneys and some of the windows lit.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeTown(vec3 dir)
+    {
+        if (_TownStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level - _TownHeight;
+        // No roof is higher than this, so most of the sky stops here
+        if (slope > _TownRise * 1.4 + 6.0 / _TownCount) return vec4(0.0, 0.0, 0.0, 1.0);
+        float around = atan(dir.z, dir.x) / 6.2831853 + 0.5;
+        vec3 light = vec3(0.0, 0.0, 0.0);
+        float show = 1.0;
+        // The nearest street first
+        for (float k = 0.0; k < 3.0; k += 1.0)
+        {
+            float away = k / 2.0;
+            float many = floor(_TownCount * (1.0 + 0.6 * k) + 0.5);
+            float lot = 6.2831853 / many;
+            float p = around * many;
+            float id = floor(p);
+            float x = p - id - 0.5;
+            float house = id - many * floor(id / many) + 0.5;
+            float row = k * 3.0 + _TownSeed;
+            float tall = hash31(vec3(house, row, 5.0));
+            float broad = 0.43 + 0.07 * hash31(vec3(house, row, 9.0));
+            float kind = hash31(vec3(house, row, 13.0));
+            float wall = _TownRise * (0.25 + 0.75 * tall) * (0.65 + 0.70 * away);
+            float roof = _TownRoof * lot * (kind < 0.2 ? 0.0 : 0.45 + 0.35 * kind);
+            float top = wall + roof * max(1.0 - abs(x) / broad, 0.0);
+            float softX = 0.0004 * many / level;
+            float softY = 0.0008;
+            float cover = (1.0 - smoothstep(broad - softX, broad + softX, abs(x))) * (1.0 - smoothstep(top - softY, top + softY, slope));
+            float stack = abs(x - (kind - 0.5) * 0.7);
+            float pot = wall + (roof + 0.10 * lot) * min(_TownRoof, 1.0);
+            cover = max(cover, (1.0 - smoothstep(0.05 - softX, 0.05 + softX, stack)) * (1.0 - smoothstep(pot - softY, pot + softY, slope)) * (_TownRoof > 0.01 ? 1.0 : 0.0));
+            // Windows, in floors counted down from the eaves
+            float across = floor(2.0 + 2.99 * hash31(vec3(house, row, 17.0)));
+            float u = (x / broad * 0.5 + 0.5) * across;
+            float v = (wall - slope) / (2.0 * broad * lot / across * 1.25);
+            float lamp = hash31(vec3(house + 31.0 * floor(u), row, floor(v) + 21.0));
+            float softU = softX * across;
+            float pane = (1.0 - smoothstep(0.22 - softU, 0.22 + softU, abs(u - floor(u) - 0.5))) * (1.0 - smoothstep(0.26 - softU, 0.26 + softU, abs(v - floor(v) - 0.5)));
+            float glow = v > 0.0 && lamp < _TownLit ? pane * (0.35 + 0.65 * lamp / _TownLit) * smoothstep(-2.0 * _TownRise - 0.02, -0.4 * _TownRise, slope) * (1.0 - 0.45 * away) : 0.0;
+            float rim = exp(-max(top - slope, 0.0) / (0.05 * lot));
+            float fall = exp(min(slope, 0.0) * 2.5);
+            vec3 body = _CellOverlayColor.rgb * (0.02 + 0.10 * away * away + rim * (0.16 + 0.26 * away)) * fall + _CoreColor.rgb * glow * 0.17;
+            light += body * cover * show;
+            show *= 1.0 - cover;
+        }
+        return vec4(light * _TownStrength, mix(1.0, show, sat(_TownStrength)));
+    }
+
+    // ================================================================
+    // A TENT ROOF
+    // Striped canvas from a hub to a scalloped hem, the sky going on beyond the hem.
+    // rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeCanvas(vec3 dir)
+    {
+        if (_CanvasStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 hub = normalize(_CanvasDirection.xyz);
+        float far = acos(max(-1.0, min(1.0, dot(dir, hub))));
+        if (far > _CanvasReach + 0.06) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 side = normalize(cross(hub, abs(hub.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        vec3 other = cross(hub, side);
+        float many = 2.0 * floor(_CanvasCount * 0.5 + 0.5);
+        float p = (atan(dot(dir, other), dot(dir, side)) / 6.2831853 + 0.5) * many;
+        float id = floor(p);
+        float f = p - id;
+        float pale = id - 2.0 * floor(id * 0.5);
+        float swell = 4.0 * f * (1.0 - f);
+        float hem = _CanvasReach - 0.05 + 0.10 * sqrt(max(swell, 0.0)) * 0.5;
+        float cover = 1.0 - smoothstep(hem - 0.002, hem + 0.002, far);
+        float seam = exp(-min(f, 1.0 - f) * 6.2831853 / many * sin(min(far, 1.5707)) * 160.0);
+        float border = exp(-abs(far - _CanvasReach + 0.15) * 220.0) + exp(-max(hem - far, 0.0) * 220.0);
+        float lit = 0.30 + 0.70 * exp(-far * 1.4);
+        float cloth = (0.03 + 0.20 * pale) * (0.55 + 0.45 * swell) * lit + (0.16 * seam + 0.30 * border) * lit;
+        cloth *= smoothstep(0.02, 0.05, far);
+        return vec4(_CellOverlayColor.rgb * cloth * cover * _CanvasStrength, 1.0 - cover * sat(_CanvasStrength));
+    }
+
+    // ================================================================
+    // STAGE CURTAINS
+    // Two heavy drapes tied back from one opening, a fringed pelmet over it, and the sky on the stage between them.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeDrapes(vec3 dir)
+    {
+        if (_DrapeStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 way = vec3(_DrapeDirection.x, 0.0, _DrapeDirection.z) / max(length(vec3(_DrapeDirection.x, 0.0, _DrapeDirection.z)), 1e-4);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float aside = atan(dir.z * way.x - dir.x * way.z, dir.x * way.x + dir.z * way.z);
+        float slope = dir.y / level;
+        float gap = _DrapeOpen * (slope > -0.25 ? 1.0 - 0.80 * smoothstep(-0.25, 0.95, slope) : 1.0 - 0.22 * smoothstep(0.25, 0.6, -slope));
+        float inside = abs(aside) - gap;
+        float cover = smoothstep(-0.002, 0.002, inside);
+        float q = (abs(aside) - gap * 0.7 * exp(-max(inside, 0.0) * 1.3)) * _DrapeCount + (valueNoise(dir * 2.2 + 7.0) - 0.5) * 1.6;
+        float fold = 0.5 + 0.5 * sin(q * 6.2831853);
+        float cloth = 0.02 + 0.24 * fold * fold * fold + 0.45 * exp(-max(inside, 0.0) * 90.0);
+        // The tie that holds each one back
+        cloth += 0.45 * exp(-abs(slope + 0.25 + 0.5 * max(inside, 0.0)) * 70.0) * (1.0 - smoothstep(0.22, 0.30, inside));
+        cloth *= 0.25 + 0.75 * exp(-max(inside, 0.0) * 1.1);
+        float hem = 0.66 - 0.05 * abs(sin(aside * 9.0));
+        float over = smoothstep(hem - 0.002, hem + 0.002, slope);
+        float swag = 0.5 + 0.5 * sin(aside * 90.0);
+        float pelmet = (0.03 + 0.10 * swag * swag + 0.45 * exp(-max(slope - hem, 0.0) * 60.0)) * exp(-max(slope - hem, 0.0) * 1.2) * (0.30 + 0.70 * exp(-abs(aside) * 0.8));
+        cloth = mix(cloth, pelmet, over);
+        cover = max(cover, over);
+        // The boards of the stage
+        float boards = smoothstep(0.90, 0.904, -slope);
+        cloth = mix(cloth, 0.010 + 0.14 * exp(min(slope + 0.90, 0.0) * 40.0) * exp(-abs(aside)), boards);
+        cover = max(cover, boards);
+        return vec4(_CellOverlayColor.rgb * cloth * cover * _DrapeStrength, 1.0 - cover * sat(_DrapeStrength));
+    }
+
+    // ================================================================
+    // THE OPEN SEA
+    // Water to the skyline with a road of light on it, and, with a rise, great swells one before another.
+    // rgb is its light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeSea(vec3 dir)
+    {
+        if (_SeaStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float u = _SeaHeight - dir.y / level;
+        if (u < -0.002 - _SeaRise) return vec4(0.0, 0.0, 0.0, 1.0);
+        vec3 flatly = vec3(dir.x, 0.0, dir.z) / level;
+        vec3 way = vec3(_SeaDirection.x, 0.0, _SeaDirection.z) / max(length(vec3(_SeaDirection.x, 0.0, _SeaDirection.z)), 1e-4);
+        float down = max(u, 0.0);
+        float away = 1.0 / (down + 0.02);
+        vec3 p = flatly * (away * _SeaScale);
+        float aside = (p.x * way.z - p.z * way.x) * 0.45;
+        float ahead = p.x * way.x + p.z * way.z;
+        // Three sizes of wave, each left out where it would be finer than the eye
+        float wave = 0.0;
+        for (float i = 0.0; i < 3.0; i += 1.0)
+        {
+            float s = i < 0.5 ? 1.0 : (i < 1.5 ? 2.7 : 6.9);
+            float n = 1.0 - abs(2.0 * valueNoise(vec3(aside * s, 1.0 + 4.0 * i, ahead * s)) - 1.0);
+            float keep = 1.0 - smoothstep(6.0, 30.0, away * _SeaScale * s);
+            wave += (i < 0.5 ? 0.55 : (i < 1.5 ? 0.30 : 0.15)) * (n * keep + 0.45 * (1.0 - keep));
+        }
+        float crest = wave * wave * wave * wave;
+        float facing = dot(flatly, way);
+        float path = exp(-(1.0 - facing) * (14.0 + 60.0 * exp(-down * 6.0)));
+        float fade = exp(-down * 0.9);
+        float cool = 0.012 + (0.60 * crest + 0.04 * exp(-down * 14.0)) * fade + 0.22 * exp(-down / 0.003);
+        float warm = _SeaGlint * path * (smoothstep(0.42, 0.72, wave) * 0.55 + 0.05) * fade;
+        float cover = smoothstep(-0.0008, 0.0008, u);
+        vec3 light = (_CellOverlayColor.rgb * cool + _CoreColor.rgb * warm) * cover;
+        float show = 1.0 - cover;
+        if (_SeaRise > 0.001)
+        {
+            // The furthest swell first
+            for (float k = 0.0; k < 4.0; k += 1.0)
+            {
+                float hump = 1.0 - abs(2.0 * valueNoise(flatly * (6.5 - 1.2 * k) + 3.0 + 7.0 * k) - 1.0);
+                hump = 0.75 * hump * hump + 0.25 * valueNoise(flatly * (17.0 - 3.0 * k) + 11.0 * k);
+                float deep = _SeaRise * (hump * (0.55 + 0.25 * k) - 0.225 * k * k) + u;
+                float over = smoothstep(-0.0008, 0.0008, deep);
+                deep = max(deep, 0.0);
+                float torn = 1.0 - abs(2.0 * valueNoise(vec3(flatly.x * 16.0, deep * 34.0 - hump * 9.0, flatly.z * 16.0) + 5.0 * k) - 1.0);
+                float spray = torn * torn * torn;
+                spray *= spray;
+                float foam = 0.012 + 0.03 * k * exp(-deep * 6.0) + 0.34 * exp(-deep / 0.004) + 0.26 * spray * exp(-deep * 7.0) + 0.18 * hump * exp(-deep * 26.0);
+                float gold = _SeaGlint * exp(-(1.0 - facing) * 5.0) * (0.45 * exp(-deep / 0.004) + 0.22 * spray * exp(-deep * 9.0));
+                light = light * (1.0 - over) + (_CellOverlayColor.rgb * foam + _CoreColor.rgb * gold) * over;
+                show *= 1.0 - over;
+            }
+        }
+        return vec4(light * _SeaStrength, mix(1.0, show, sat(_SeaStrength)));
+    }
+
+    // ================================================================
+    // ARCHES
+    // Three arcades one behind another right round, in as many storeys as asked, on a floor or in still water.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeArches(vec3 dir)
+    {
+        if (_ArchStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level - _ArchHeight;
+        float deep = slope < 0.0 ? 1.0 - 0.55 * _ArchMirror : 1.0;
+        slope = _ArchMirror > 0.01 ? abs(slope) : slope;
+        float around = atan(dir.z, dir.x) / 6.2831853 + 0.5;
+        float light = 0.0;
+        float show = 1.0;
+        // The nearest arcade first
+        for (float k = 0.0; k < 3.0; k += 1.0)
+        {
+            float far = k / 2.0;
+            float many = floor(_ArchCount * (1.0 + 0.6 * k) + 0.5);
+            float lot = 6.2831853 / many;
+            float rise = _ArchRise * (1.0 - 0.30 * far);
+            float p = around * many + 0.5 * k;
+            float x = (p - floor(p) - 0.5) * lot;
+            float row = floor(slope / rise);
+            float y = slope - row * rise;
+            float wide = 0.36 * lot;
+            float up = max(y - max(rise - wide - 0.16 * lot, 0.1 * rise), 0.0);
+            // How far outside the opening of its arch
+            float outside = sqrt(x * x + up * up) - wide;
+            float wall = smoothstep(-0.0008, 0.0008, outside) * (1.0 - smoothstep(_ArchTiers * rise - 0.0008, _ArchTiers * rise + 0.0008, slope)) * (row < 0.0 ? 0.0 : 1.0);
+            float rim = exp(-max(outside, 0.0) / (0.012 * lot + 0.0015));
+            float band = exp(-abs(outside - 0.085 * lot) / (0.006 * lot + 0.001));
+            float stone = atan(up, x + 1e-6) * 4.7746483;
+            float joint = up > 0.0 && outside < 0.085 * lot ? exp(-abs(stone - floor(stone + 0.5)) * 0.2 * wide / 0.0015) : 0.0;
+            float ledge = exp(-min(y, abs(rise - y)) / 0.0035);
+            float body = 0.012 + 0.07 * far * far + rim * (0.42 + 0.10 * far) + (0.20 * band + 0.14 * joint + 0.26 * ledge) * (1.0 - 0.4 * far);
+            light += body * wall * show * exp(-abs(slope) * 0.8);
+            show *= 1.0 - wall;
+        }
+        // The floor, where there is no water to see it all again in
+        float ground = 1.0 - smoothstep(-0.0008, 0.0008, slope);
+        float down = max(-slope, 0.0);
+        light += ground * show * (0.010 + 0.30 * exp(-down * 160.0) + 0.05 * exp(-down * 5.0));
+        show *= 1.0 - ground;
+        return vec4(_CellOverlayColor.rgb * light * deep * _ArchStrength, mix(1.0, show * deep, sat(_ArchStrength)));
+    }
+
+    // ================================================================
+    // SHELVES
+    // Cases of shelves right round and up to a top, full of books or of jars, the sky going on over them.
+    // rgb is their light, a is how much of the sky behind still shows.
+    // ================================================================
+
+    vec4 computeShelves(vec3 dir)
+    {
+        if (_ShelfStrength < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+        float level = max(length(vec3(dir.x, 0.0, dir.z)), 0.02);
+        float slope = dir.y / level;
+        if (slope > _ShelfTop + 0.05) return vec4(0.0, 0.0, 0.0, 1.0);
+        float many = 12.0 * floor(_ShelfCount / 12.0 + 0.5);
+        float lot = 6.2831853 / many;
+        float p = (atan(dir.z, dir.x) / 6.2831853 + 0.5) * many;
+        float q = (_ShelfTop - slope) / _ShelfRise;
+        float spot = floor(p);
+        float row = floor(q);
+        float x = p - spot - 0.5;
+        float y = 1.0 - (q - row);
+        float stall = floor(spot / 12.0);
+        float softX = 0.0004 / lot / level;
+        float softY = 0.0008 / _ShelfRise;
+        // What stands on the shelf: a book, or a jar with its lid
+        float tall = (0.52 + 0.33 * hash31(vec3(spot + 0.5, row + _ShelfSeed, 3.0))) * (1.0 - 0.20 * _ShelfJars);
+        float broad = 0.36 + 0.13 * hash31(vec3(spot + 0.5, row + _ShelfSeed, 7.0)) - 0.05 * _ShelfJars;
+        float neck = max(broad * (1.0 - _ShelfJars * (0.34 * smoothstep(tall - 0.20, tall - 0.12, y) - 0.12 * smoothstep(tall - 0.10, tall - 0.09, y))), 0.05);
+        float some = hash31(vec3(spot + 0.5, row + _ShelfSeed, 11.0)) < 0.90 - 0.18 * _ShelfJars ? 1.0 : 0.0;
+        float thing = some * (1.0 - smoothstep(neck - softX, neck + softX, abs(x))) * (1.0 - smoothstep(tall - softY, tall + softY, y));
+        float edge = exp(-max(neck - abs(x), 0.0) * lot * level / 0.0022) + exp(-max(tall - y, 0.0) * _ShelfRise / 0.0022);
+        float band = exp(-abs(y - tall * (0.22 + 0.5 * hash31(vec3(spot + 0.5, row + _ShelfSeed, 17.0)))) * _ShelfRise / 0.0020);
+        // The wood: a board under each row and an upright at each end of a case
+        float board = exp(-min(y, 1.0 - y) * _ShelfRise / 0.006);
+        float post = exp(-max(min(p - 12.0 * stall, 12.0 * stall + 12.0 - p) - 0.10, 0.0) * lot * level / 0.003);
+        float fall = exp(-abs(slope) * 0.9) * (0.45 + 0.55 * hash31(vec3(stall + 0.5, row + _ShelfSeed, 23.0)));
+        float pale = hash31(vec3(spot + 0.5, row + _ShelfSeed, 29.0));
+        float gilt = hash31(vec3(spot + 0.5, row + _ShelfSeed, 31.0));
+        float ink = thing * (0.03 + 0.26 * pale * pale + 0.28 * edge + 0.24 * band * (1.0 - _ShelfJars)) + 0.30 * max(board, post);
+        float wide = x / 0.30;
+        float high = (y - 0.30) / 0.22;
+        float jar = gilt < 0.22 ? exp(-(wide * wide + high * high) * 1.6) * 0.26 : 0.0;
+        float book = gilt < 0.14 ? 0.035 + 0.10 * band : 0.0;
+        float warm = thing * mix(book, jar, _ShelfJars);
+        float cover = 1.0 - smoothstep(_ShelfTop - 0.001, _ShelfTop + 0.001, slope);
+        vec3 body = _CellOverlayColor.rgb * (0.006 + ink * fall) + _CoreColor.rgb * (warm * fall);
+        return vec4(body * cover * _ShelfStrength, 1.0 - cover * sat(_ShelfStrength));
+    }
+
+    // ================================================================
     // SHARED FRAGMENT
     // ================================================================
 
@@ -948,10 +1258,22 @@ uniform float _DriftSpeed;
         color += computeHalos(dir);
         vec4 ridges = computeRidges(dir);
         color = color * ridges.w + ridges.rgb;
+        vec4 sea = computeSea(dir);
+        color = color * sea.w + sea.rgb;
+        vec4 town = computeTown(dir);
+        color = color * town.w + town.rgb;
         vec4 trunks = computeTrunks(dir);
         color = color * trunks.w + trunks.rgb;
         vec4 rock = computeRock(dir);
         color = color * rock.w + rock.rgb;
+        vec4 arches = computeArches(dir);
+        color = color * arches.w + arches.rgb;
+        vec4 shelves = computeShelves(dir);
+        color = color * shelves.w + shelves.rgb;
+        vec4 canvas = computeCanvas(dir);
+        color = color * canvas.w + canvas.rgb;
+        vec4 drapes = computeDrapes(dir);
+        color = color * drapes.w + drapes.rgb;
 
         return vec4(color, 1.0);
     }

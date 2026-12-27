@@ -334,7 +334,7 @@ SHOTS = {
     "under": eye(at(0.0, 4.4) * 640 + AXIS * -700, AXIS * -760 + _y * 100, AXIS, 96),
     "cat": eye(_x * -330 + _y * -560 + AXIS * 900, _x * 220 + _y * -590 + AXIS * 800, AXIS, 88),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Pomegranate", "cytoplasm": ("Feather", "even"), "sky": "Starfield"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
