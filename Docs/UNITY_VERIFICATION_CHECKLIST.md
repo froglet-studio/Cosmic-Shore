@@ -43419,3 +43419,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **It Is Better if You Shave in the Morning**: can you see that he is head down?
 31. **Nobody Is Allowed to Go to Sleep**: does the core read as the middle of the gong?
 32. **Everybody Knows You Do Not Need Them**: can you see where the toes were?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and one train robbery (2026-12-27, `claude/small-worlds-51`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Does Not Hurt if You Are Real**: can you tell he is a toy?
+2. **They Did Ask Her to Come With Them**: can you see the broom?
+3. **If That Is the Baby I Am Not Stopping**: can you see that the baby is a grown man?
+4. **It Would Not Go Under His Coat**: can you see the dent?
+5. **He Folded It at the Feet and He Put It in His Pocket**: does the shadow read as rolled up?
+6. **He Asked for Four Parachutes and Some Lunch**: can you find the parachute?
+7. **He Only Asked His Friend to Stay for a Bit**: can you follow the crack?
+8. **There Was Only One Who Looked**: can you find the man who looked?
+9. **You Would Think That They Would Get a Bucket**: does the water read as running out?
+10. **They Played a Game With the Real Money**: can you see the glove?
+11. **It Says Hello to Her Every Morning**: does the head over the gate read as a horse?
+12. **He Said You Can Have Anything You Like but That**: can you see who is asleep?
+13. **It Was in the Wash for Six Weeks**: does it read as a pocket?
+14. **Nobody Has Cut It Yet**: can you read the time on the clock?
+15. **He Put His Chair Right on Top of It**: can you see the hearts from the first view?
+16. **It Stops the Band Every Single Hour**: can you see that there is nobody in the hood?
+17. **It Said That It Did Not Know Him**: does the nose read as a nose?
+18. **It Is a Very Good Idea to Read All of It First**: does it read as a hand?
+19. **It Is Rude Not to Shake Hands When Somebody Has Come**: can you find the man under the table?
+20. **He Is Very Good at Pretending**: can you find the angel?
+21. **He Jumped Out of the Window onto the Carnations**: can you find both of them?
+22. **The First Act Did Not Last Very Long**: can you find the key?
+23. **She Should Have Said Something at the Time**: does the core read as the big stone?
+24. **It Was Not Her Real Mum That He Meant**: can you see where a stone turns into somebody?
+25. **He Had Paid for Somebody Else to Be in the Bag**: does it read as a jester?
+26. **You Would Not Want to Be in Her Jumper**: does it read as knitting?
+27. **It Was Her Ball of String as Well**: can you find the ball of string?
+28. **He Had to Be in Two Places Before the Shops Shut**: does the horse read as jumping?
+29. **He Thought That It Was His Money and It Was Soft**: can you find the child?
+30. **He Asked Them if He Could Tip a Bit Out First**: can you find the chicken?
+31. **Nobody Would Go Near Him Until the Bird Did**: can you see the raven?
+32. **He Said That She Could Ask Him Anything but That**: does the swan read as pulling the boat?
