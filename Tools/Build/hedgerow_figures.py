@@ -35,7 +35,7 @@ def leaflet(f, b, d, face, long, wide, rows=4):
 def dog_rose():
     """A dog rose, one wide open flower: five broad petals each notched like a heart, a ring of stamens round the crystal, five thin sepals showing between, on a thorned stem with leaves in fives."""
     f = Figure()
-    rows = ((23.0, 12.0, 1, 0.0), (34.0, 31.0, 2, 0.0), (45.5, 50.0, 3, 0.0), (57.0, 67.0, 4, 0.0), (68.5, 79.0, 5, 0.0), (79.5, 79.0, 4, 0.0), (89.5, 68.0, 4, 9.0))
+    rows = ((23.0, 10.0, 1, 0.0), (34.0, 24.0, 2, 0.0), (45.5, 38.0, 3, 0.0), (57.0, 51.0, 4, 0.0), (68.5, 61.0, 5, 0.0), (79.5, 65.0, 4, 1.0), (89.5, 57.0, 4, 12.0))
     for k in range(5):
         d = around(TAU * k / 5 + math.pi / 2)
         s = np.cross(NEAR, d)
@@ -46,7 +46,7 @@ def dog_rose():
                     x, w = 0.0, wide
                 elif many % 2:
                     w = wide / many
-                    x = (j - 1) * w
+                    x = (j - half) * w
                 else:
                     w = (wide - gap) / many
                     x = (gap / 2 + w * (j - half + 0.5)) if j >= half else -(gap / 2 + w * (half - j - 0.5))
