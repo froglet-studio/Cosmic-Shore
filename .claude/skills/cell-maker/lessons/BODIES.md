@@ -52,3 +52,6 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   Stand the ears in front of the skull's skin, not on top of it: a skull 200 thick swallows everything within 200 of its middle line. Give the eye a team of its own with a pale ring round it; a pale eye with a dark middle vanishes.
 - **One long body as an arch over the core, head hanging at one end** (`thenyouhadbetterbethebridge`), shows a whole giant in the first view: feet at the left, hands at the right, small people walking along the back, water under the core.
 - **Ladies in a row read by one thing each** (`sheaskedthemtothewedding`): one foot, one lip, one thumb, each as big as a person, and no bodies at all.
+- **The core as a face under a load** (`itwasalittlebitmoreeachday`, a man with a bull on his shoulders). Pale eyes 450 in front of the middle, a beard below, a wreath above,
+  then shoulders under the core and the load as an arch over it, its legs hanging down where the hands hold them. All of it is in the first view.
+- **A round person is a hollow ball with jointed arms** (`hisworkshadrundown`, `ithadhadhalfoftheladder`). One arm up and one down says who it is before the face does; the head may be small, a hat brim makes up for it.

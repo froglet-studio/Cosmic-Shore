@@ -92,3 +92,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A window that is nowhere to be seen is at the back.** A hollow laid in rows along X has its third axis along -Z, so the front is the plus side of it. Look from behind before moving anything else.
 - **Big furniture makes a frame that is not a ring** (`theyallsaidhowillhelooked`, `shecoughedandhestillstayedthere`, `hewasverypoliteaboutit`): a four-poster, a tablecloth lifted like a curtain, a window embrasure, an envelope. The core stands where the person would be.
 - **A jaw is a harp, a mouth is a country** (`theyhadrunintoafish`, `helivedinthereforsixmonths`). Lips in one team, teeth pale, the tongue running out towards the camera as the ground that everybody stands on.
+- **A box wants a low front, high sides and its lid standing behind** (`hehadsaidthatmolewastheworst`). Let the sides step up from front to back; the front lip stays under y -300.
+- **A fall of three hundred loose things needs a frame** (`hehadlettheceilingdownonthem`, rose petals). Two tall columns at the sides, open panels above, a deep drift below,
+  and nothing at all within 330 of the line to the core. One team and a pale tip for every petal, or it is confetti.
+- **A broken window reads by its leading** (`hehadonlywantedthenoisetostop`). Lay the diamonds, leave them out near the core with a ragged edge, point the splinters inwards, and bring one arm through the hole.

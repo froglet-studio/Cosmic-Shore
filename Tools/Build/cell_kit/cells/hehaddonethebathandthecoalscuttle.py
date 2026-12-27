@@ -11,7 +11,7 @@ import world as W
 
 KEY = "hehaddonethebathandthecoalscuttle"
 SEED = 3466
-NAME = "The Tin Said That It Would Go on Anything So He Did the Bath"
+NAME = "The Tin Said It Would Go on Anything So He Did the Bath"
 DESCRIPTION = "He got two tins of it. It was red, and it was enamel, and he had heard that it was very good. So he did the flower pots. And they looked lovely. So he did the washstand, in the servant's bedroom, and the towel rail, and the chest of drawers. And she did not say thank you. She said that they had been all right as they were. And he did the coal scuttle. And he did the backs of the Shakespeare, because they were getting a bit worn. And then he had got some left over, so he did the bath. And his wife did not like it, and he said that it was going to look like marble. And then it was Sunday and he had got a bit of a cold coming on. So he had it as hot as he could stand it. And he lay there, and it was very nice. And he had his hand out of the water. And he looked at his hand. And it was all red, it was running down his arm, and he thought that he had burst something. And he shot out, and he was red all over, like somebody in a play. And he thought, I had better ring the bell, and then he thought, no. And it was the paint. And she laughed so much that she had to sit down."
 SUBJECT = "The Diary of a Nobody by George and Weedon Grossmith, 1892: Charles Pooter of The Laurels, Brickfield Terrace, Holloway, paints everything with Pinkford's red enamel, including the bath, which comes off in hot water like Marat."
 ORIGIN = {

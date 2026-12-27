@@ -11,7 +11,7 @@ import world as W
 
 KEY = "heonlywantedtogiveitacuddle"
 SEED = 3464
-NAME = "He Leaned Out of the Boat to Get the Moon and He Nearly Had It"
+NAME = "He Leaned Out to Get the Moon and He Nearly Had It"
 DESCRIPTION = "He wrote poems, and he was the best one that there has ever been. And he did it better when he had had a drink. And the emperor sent for him, and he could not come, he was asleep in the wine shop. And they got him there in the end, and they put some water on his face, and he did it in one go. And he made the most important man in the palace take his boots off for him. So he did not last very long there. And he went off, and he went up and down the rivers. And he had this one about how he was drinking by himself, so he asked the moon to have one, and there was him and the moon and his shadow, and that made three. And one night he was out in a little boat. And it was very still, and he had had a few. And he looked over the side and there it was. And it was right there in the water, and it was huge. And it looked cold. So he leaned out, and he put his arms round it. And that is all anybody knows about it. And some people say that he went off on a whale. And the moon was still up there when they looked, and it was in the river as well."
 SUBJECT = "Li Bai, Tang dynasty poet, who is said to have drowned reaching from his boat to embrace the reflection of the moon in the Yangtze at Caishiji: Drinking Alone by Moonlight, Gao Lishi's boots."
 ORIGIN = {
