@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell** (2026-12-25), six cells:
+
+- **It Used to Be a Mountain**: An enormous hole where a copper mine has taken a whole mountain away. One road goes round and round down into it past every step, with lorries as big as houses going up full and down empty, and one of the steps is being blown up
+- **Do Not Roll Over in the Night**: A cliff half a mile high at night, with four little tents hanging on it from nails, lit from inside. People are asleep in them with their boots tied on, one has a flute, and somebody above is still climbing with a light on their head
+- **He Is Only Holding It for a Minute**: A thin gold bridge that bends round high above a forest, held up very gently by two enormous stone hands that come up out of the trees, with moss on their knuckles
+- **Everybody Breathe In, Please**: A canal cut straight through solid rock, exactly one ship wide, with a liner in it. A little tug is pulling it on a rope, somebody at the back is holding a mattress over the side, and people on the bridges and along the edge are dropping flowers on it
+- **We Came In by One of These**: An enormous hall full of pillars, no two quite alike, with striped arches standing on top of striped arches whichever way you look. People have been trying to find the door, and outside there is a yard of orange trees and a bell tower
+- **Two Hundred and Forty-One, and Then You Ring the Bell**: A chapel on top of a rock in the sea, and a stone staircase that zigzags down from the hill, over a bridge and up to it. People are sitting down on the steps, and somebody at the top is ringing the bell
+
 **Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May** (2026-12-25), six cells:
 
 - **Nobody Has Hit Anybody Yet**: A harbour full of junks with red sails like fans, all trying to get out on the same tide. They have high backs, an eye painted on each side of the front, and people, dumplings, pigs and washing on board. A boy in a tub is selling oranges in the middle of it all

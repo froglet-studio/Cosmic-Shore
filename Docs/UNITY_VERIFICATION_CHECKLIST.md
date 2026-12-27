@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Used to Be a Mountain, Do Not Roll Over in the Night, He Is Only Holding It for a Minute, Everybody Breathe In, Please, We Came In by One of These, Two Hundred and Forty-One, and Then You Ring the Bell". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Used to Be a Mountain**: Fly down the road round and round behind a lorry, across the lake at the very bottom, and straight up past all the steps to the top
+2. **Do Not Roll Over in the Night**: Fly up the rope from one bed to the next, round the corner of the rock to the climber, and straight down to the river
+3. **He Is Only Holding It for a Minute**: Fly along the bridge between the railings, down through the fingers, and out over the trees to look back at him
+4. **Everybody Breathe In, Please**: Fly down between the rock and the side of the ship, over the little tug in front, and up to the bridge where everybody is looking over
+5. **We Came In by One of These**: Fly straight down one of the long rows between the pillars, turn left anywhere you like, and look for the door
+6. **Two Hundred and Forty-One, and Then You Ring the Bell**: Fly up over the steps, in and out of the bends past everybody having a sit down, round the bell, and down to where the sea comes in
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Has Hit Anybody Yet, Nobody Told Him It Would Not Fit, Everybody Wanted One of His Own, Please Do Not Sneeze in the Yard, My Cousin Also Sells Carpets, It Will Be Ready in May". Never run in Unity. Toy Box, Cell Selector.
