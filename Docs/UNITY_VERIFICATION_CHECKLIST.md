@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Have All Put Them Up and It Is Not Raining to The Elephant Says He Is Fine (2026-12-27, `claude/forest-cells-119`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{stonepines,foiltree,partridge,kudzu,sherwood,futurelibrary,snowstop,stagewood,laburnum,jabuticaba,dawnredwood,marula}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Have All Put Them Up and It Is Not Raining: in under the lids and between the trunks, and once round the light, and out over the top.
+- [ ] They Have Tucked Them In: in between the big silver feet and up past the top of the foil, and round the light.
+- [ ] It Was Only Going to Be a Partridge: in and round the light and mind the pears, and then right down the queue.
+- [ ] The Mower Is Under There Somewhere: low, over the top of everything, and round the light, and keep going.
+- [ ] There Is Nobody Up Here: in along with the arrows, they go right round the light.
+- [ ] You Can Read It When You Are Dead: up the line from the little ones to the big ones, and round the light.
+- [ ] The Horse Would Like to Know Why: in between the trees, slowly, and round the light, and out along the tracks.
+- [ ] Do Not Lean on the Forest: on from the left.
+- [ ] You Will Have to Take the Hat Off: in at the end with no queue, and go all the way round under the yellow, and keep your head down.
+- [ ] It Has Come Out in Fruit: in between the spotty branches, round the light, and do not swallow the skins.
+- [ ] They Had Been Looking in the Wrong Drawer: up through the feathers, round and round, and have a look at the stone, and then at the tree, and then at the stone.
+- [ ] The Elephant Says He Is Fine: round underneath, past everybody, round the light, and be a bit quiet in the morning.
+
 ## 🔴 Twelve forests, It Is a Herb, and You Can Sleep in It to He Could See It From the Bed (2026-12-27, `claude/forest-cells-118`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{ombu,jacaranda,calabashtree,woodscycad,rowanwitches,palmsbelow,bunya,frangipani,movedtheroad,wollemi,breadfruit,starrynight}.py`.
