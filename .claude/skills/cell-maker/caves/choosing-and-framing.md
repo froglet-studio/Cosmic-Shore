@@ -313,3 +313,14 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **One warm plain disc with one violet mark reads best in flight**, from the furthest away.
 - **The word search does not know that a glove and a boot are the same joke.** Look for the object's relations by hand as well: glove, mitten, boot, sock.
 - **A story ends better on what somebody does than on what somebody says about it.**
+
+## Fifty more caves (2026-12-27, batches 630 to 654)
+
+- **Walls that close in all round the core beat ledges.** You are inside a nose, a cello, a loaf, a telephone. Bring the wall right up to the way in, leave only the front open, and give the place one resident and one small joke.
+- **Keep the wall's radius inside the shell at every height**: `min(R, sqrt(1080**2 - (abs(y) + 60)**2) - 30)`, so a tower or a tube never pokes out at the top.
+- **Line a wall in a regular lattice, not a scatter.** Quilting, bales, knitting and tiles read at once. A scatter is only for what is lumpy: dough, crystals, a walnut.
+- **Keep every mark on the core within six tenths of its middle.** Eyes and rays further out land on the rim and are lost in flight.
+- **A number of one or two figures reads on the core. A word does not.**
+- **Things that point in, squeeze or wind round the core** (crystals aimed at a cake, roots that hold a house, tubes that meet) are fresher than things that stand about it.
+- **When a mark on the core has a piece missing, a start place has taken it.** `room.open_starts` clears the prisms nearest to where the vessels start, and a thick mark that stands out from the core is the nearest. Lay marks thin and close, about 18 thick at 498 from the middle, and they stay whole.
+- **Read the last line of `cell.py write`.** A cell whose teams differ too much, or whose name is taken, is left out, and nothing else says so.

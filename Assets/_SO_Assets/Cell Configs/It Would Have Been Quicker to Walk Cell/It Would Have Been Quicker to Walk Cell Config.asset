@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Have Been Quicker to Walk Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Have Been Quicker to Walk
+  Description: The core is where the tubes meet. There are three hundred and ten miles of them, and they are all brass, and they go to every office in the city. You put your letter in a little case, and you shut the flap, and there is a puff, and it is on the other side of the river before you have sat down. That is how it works. There is one letter that has been in it since a Tuesday in 1931. It has got somebody's name on it, but he had his gloves on when he wrote it. It goes to the bank, and the bank sends it to the hospital, and the hospital has a good look and puts it back in. It has been to the opera four hundred times. The men who work down here know the sound of it. It has a sort of a rattle. They all look up. It is from a young man in Pear Street, and it is to a young lady in Pear Street, at the house next door. It says, are you doing anything on Saturday. She has got one just like it. She sent it on the Monday. They have gone past each other twice this morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bf04289f06ee58b34912531010d5c7, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c6af04453a214e86db4f97259a5c30a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83c6abb4f62dfdaf418e6341c79986c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 74814200
+    RestlessExitVolume: 74811000
+    FrenzyEnterVolume: 74869600
+    FrenzyExitVolume: 74860000

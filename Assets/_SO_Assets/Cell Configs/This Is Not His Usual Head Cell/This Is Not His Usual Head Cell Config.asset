@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Is Not His Usual Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Is Not His Usual Head
+  Description: The core is the top of a head. Mr Trimble has the little office up here. He does the thinking. He has got it all in drawers, and he has had the same gentleman for twenty two years, he could do him with his eyes shut. It is trains, mostly, and what was that man's name. And tonight they went to a party, and he was put on a peg, and he had forty winks. And somebody put him on. He knew at once. It is warmer. There is a good deal more hair. He has pulled the lever for trains, and nothing went. And then something came up on its own, through the floor. It was a duck. It was a duck in a small hat. He has never had one of those. He did not know which drawer. And there was another one behind it, it was how nice the rain is on a window when you are inside. They have been coming up ever since, he has got them all round the walls. He has taken his jacket off. He has got one on his knee. He knows that they will find out, they will ring up, in the morning, and it will all be put right. So he has gone round the edge, very quietly, with a pot of glue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5ff4a35a624c83ba611b2165854056fd, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1f7008ff6d7f8887627bf3472d541de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27be9cb8c857e84c954d352c953d0bd5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 253607200
+    RestlessExitVolume: 253604000
+    FrenzyEnterVolume: 253662600
+    FrenzyExitVolume: 253653000

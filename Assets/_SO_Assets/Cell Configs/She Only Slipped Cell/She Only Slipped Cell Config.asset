@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Slipped Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Slipped
+  Description: The core is a cabbage. It was here when she got here. Doreen only slipped. She was right at the edge, reaching for a bit of clover, and she went down two hundred feet with her eyes shut, and she landed on something soft. And she lay there, and she thought, well, that is that. Then she opened one eye. It never gets windy. There is a waterfall. There is a sort of a grass down here that nobody has ever trodden on, and there are ferns, and the sun comes in at about noon and it goes all the way round the wall like a lamp. There is not a dog. And she could hear the farmer up at the top, he was ever so upset, he was calling her name. So she thought that she ought to say something. She called up that it was terrible. She said to stay back. He put a fence up. That was in the spring. And ever since then there has been one that slips, about every other Thursday. They have all got a suitcase. There is one coming down now, with an umbrella. She has told them all that if anybody looks over the edge they have got to lie on their backs and look sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c79db1449a17008c66b83d7c8c5bda79, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76cdd0ae17078805c7174f9450279734, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81847b630ddb27ee09829c1be29a1ebc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 234349200
+    RestlessExitVolume: 234346000
+    FrenzyEnterVolume: 234404600
+    FrenzyExitVolume: 234395000
