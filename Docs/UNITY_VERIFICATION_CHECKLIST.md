@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got Its Arms Folded**: Fly round the windmill on the back of the wind, and past the bun.
+2. **Lights Out, We Said Half an Hour Ago**: Fly in under the blankets at the front, over the book, and once round the tower.
+3. **Whatever You Do, Do Not Rock It**: Fly under the hammock from one mountain to the other, and back along the hill over the roofs.
+4. **It Knows What It Did**: Fly round behind it, between its face and the corner, and out past the goat.
+5. **Going Up, One Night, Mind the Edges**: Fly up the lift shaft to the third floor, out over the window box, and under what is up already.
+6. **Would You Mind Not Dripping**: Fly from the desk up its knees, and out again under its nose.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing". Never run in Unity. Toy Box, Cell Selector.

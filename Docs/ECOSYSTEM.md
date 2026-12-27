@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping** (2026-12-25), six cells:
+
+- **It Has Got Its Arms Folded**: The windmill has got its arms folded. It has turned its back on the wind and it will not say what the matter is. The wind has been round to the front twice and it turned round again. There is no flour. The miller has been up the ladder with a bun. It was something the wind said about its hat.
+- **Lights Out, We Said Half an Hour Ago**: The lighthouse has been sent to bed. You can see the light going round under the blankets. It says it is asleep. It is on chapter nine and somebody is in a cave. The ships have all come in close to hear what happens. Lights out, we said, half an hour ago. Just to the end of the page, it says.
+- **Whatever You Do, Do Not Rock It**: The hill has got itself a hammock. It is slung between two mountains and it is having ten minutes. There is a village on it, and they have been told to walk in the middle. Whatever you do, do not rock it. Mrs Bell has gone to the edge to see. The soup has gone down one end.
+- **It Knows What It Did**: The mountain has been put in the corner. It has got its face to the wall and it knows what it did. There was a road there and now there is not. It has been told until four o'clock. The village has knitted it something for its neck, and one of the goats has gone round to see if it is crying.
+- **Going Up, One Night, Mind the Edges**: The night is kept in the basement. At six it comes up in the goods lift. It is folded, and there is a man on each corner. Going up, one night, mind the edges. It has caught on the third floor, on somebody's window box. That is why it is still light in the kitchen and dark in the hall.
+- **Would You Mind Not Dripping**: The sea has come about its back. It has been given a chair, and it has had to have all the other chairs as well. The magazines are floating. Would you mind not dripping, says the lady at the desk. A crab has got a ticket with forty-one on it. It is only on nine. It goes in and out.
+
 **Hold Still, It Is Only Your Vest, After You, No, I Was Early, Mine Is Nearly Full, Mind Your Head on the Red, Rather Wider, If You Can, You Can See All Our Washing** (2026-12-25), six cells:
 
 - **Hold Still, It Is Only Your Vest**: A cloud has caught itself on the steeple. It was not looking. It is hanging there by its vest, going round, and it has begun to let go a little bit on the wedding. The fire brigade has come with the long ladder. Hold still, they say. The verger has got it by the ankles.
