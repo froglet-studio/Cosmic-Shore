@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Only Hurts When I Rumble, There Is Somebody in There, Do Not Look Down, It Said, It Is the Room, Not Me, That One Is Not Ours, Third Floor, Hail (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Only Hurts When I Rumble, There Is Somebody in There, Do Not Look Down, It Said, It Is the Room, Not Me, That One Is Not Ours, Third Floor, Hail". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Only Hurts When I Rumble**: Fly in along the row of chairs, round behind the storm, and through the gap to the other room under the drill.
+2. **There Is Somebody in There**: Fly up to the keyhole and look, then go round by the crack, over the slippers, and behind the armchair.
+3. **Do Not Look Down, It Said**: Fly in over the trampoline, up the face past the shut eyes, over the hands on the grass, and straight back down.
+4. **It Is the Room, Not Me**: Fly in at the mouth and round with it as far as it goes, out past the boats on the sand, and by the finger.
+5. **That One Is Not Ours**: Fly down the middle of the street looking in on both sides, up past the ladder, and back over the roofs.
+6. **Third Floor, Hail**: Fly up the middle past every floor, or in at the side of one and round, and come out at the top by the chair.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It". Never run in Unity. Toy Box, Cell Selector.

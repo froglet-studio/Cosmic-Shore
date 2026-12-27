@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Only Hurts When I Rumble, There Is Somebody in There, Do Not Look Down, It Said, It Is the Room, Not Me, That One Is Not Ours, Third Floor, Hail** (2026-12-25), six cells:
+
+- **It Only Hurts When I Rumble**: A thunderstorm has toothache and is in the waiting room with a scarf tied round it. A volcano is next, and a small earthquake is under a chair. In the other room the chair goes up and down and the drill is one for wells. There is a tank with a sea in it, to keep everybody calm.
+- **There Is Somebody in There**: The moon is only a keyhole, and there is a room behind it with the light on. Tonight the door is open a crack. The people from the hill have come up on ladders to look. Inside there is a mat, and slippers a mile long, and somebody in an armchair who has not got to the end of the page.
+- **Do Not Look Down, It Said**: A cliff is afraid of heights and has shut its eyes. It is holding on to the grass at the top with both hands. The sea at the bottom has brought a trampoline and is holding it steady. The gulls keep telling it that it is only four hundred feet, and it has asked them not to say feet.
+- **It Is the Room, Not Me**: A whirlpool has gone round once too often and has had to lie down on the beach with a flannel on it. The boats that were in it are still going round, on the sand. Somebody is holding up a finger for it to look at. The next one along is warming up.
+- **That One Is Not Ours**: The windows in this street have been put back in the wrong houses. One has the sea in it, right up to the sill, and one has a night, and there is a mountain in the bathroom. A man is on a ladder with a railway station under one arm, saying it will have to be next Tuesday.
+- **Third Floor, Hail**: The lift has eleven floors and every one is a kind of weather. The doors are open at snow, and somebody has got in with a sledge. You can see down past the hail to a fog that nobody ever gets out at. At the top there is a sunny afternoon and a chair.
+
 **Nobody Is Looking, You Hang Up First, Not on My Clean Floor, It Will Come to Me in a Minute, Off the Low One First, Tell It I Am Not Speaking to It** (2026-12-25), six cells:
 
 - **Nobody Is Looking**: A hill is getting changed on a beach, under a very small towel. It has one end of the towel in its teeth, a wood has come down round its ankles, and it is hopping. Eleven sheep have been asked to hold the corner. The other hills have all turned round to look at the pier.
