@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything Came in Fours and There Was Only One Berry Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything Came in Fours and There Was Only One Berry
+  Description: There are four of everything. It is very neat. It has got four leaves, and they go north and south, and the other two. And there are four long points on top of that, and they go in between. And there are four thin ones like hairs. And there are eight pins, and that is two fours. And everybody was very pleased. And they got to the middle. And there was one berry. And it was black, and it was shining, and it was sat there like an eye. And they all looked at it. And north said, well, we could cut it. And south said, you can not, it is poison. And there was a silence. And the pins said that they had not come for the berry. And east thought there might be another one underneath. And they had a look. And it has been like that ever since. They have got it in the middle and they are all holding it up, very politely, and nobody has had it. And a mouse said, I would not mind. And all four of them said, no. And they looked at each other. It was the first thing that they had ever agreed. Fly in along the north leaf, up between the points, round the pins, all eight, and round the berry, and out by one of the other three, and do not have it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00803fb83fed62fe0f678866d0826961, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ed91b463696bc20fe6dc960c2bf8381, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 4331200
+    RestlessExitVolume: 4328000
+    FrenzyEnterVolume: 4379600
+    FrenzyExitVolume: 4370000

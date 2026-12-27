@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think It Is a Bud and She Has Not Put Them Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think It Is a Bud and She Has Not Put Them Right
+  Description: She has been out since the first of June. And everybody that goes by says the same. They say, ooh, she is nearly there. They say, any day now. And there is a bee who comes on a Monday, and he goes all the way round her and he taps, and he says, I will come back. And she is as round as anything. She is yellow, she is a great big yellow ball on a stalk, she is done up all the way, one over another like a cabbage. And she says, thank you, I am in no hurry. And there is a door. It is in the top. You would not see it, it is about as big as you, if you were a very small fly. And they go in there of an evening. They go in one at a time and they look round first. And it is lovely in there. It is gold, all the way round, it is like being inside a lamp. It is warm. And there is a hum. They have had a christening in there. And it was raining cats and dogs outside, and there was a sheep standing with its back to it, and the bee was under a dock. And he looked over. And she was all lit up. And he thought, any day now. Fly up the stalk, right round the ball and over the top, and look about you, and slip in, and go round and round the light in the gold, and come out quietly, and say nothing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99582e7d34bb1ace1692d01e6d3ba915, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4152dc2b6eb02bc93011b9f61be111df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 17014200
+    RestlessExitVolume: 17011000
+    FrenzyEnterVolume: 17061600
+    FrenzyExitVolume: 17052000

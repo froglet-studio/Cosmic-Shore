@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Can See Me From There, It Said, So Wave to They Think It Is a Bud and She Has Not Put Them Right (2026-12-27, `claude/forest-cells-146`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{waratahwood,agapanthuswood,birdsnestfernwood,cornmazewood,bromeliadwood,butterwortwood,mulleinwood,woodsorrelwood,herbpariswood,quakinggrasswood,toadflaxwallwood,globeflowerwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Can See Me From There, It Said, So Wave: in over the grey trees, straight at it, up over the ruff and round and round the curls to the top, down on the light, and wave when you get to the bridge.
+- [ ] It Is a Firework for People Who Do Not Like the Bang: in along a stick to where it all starts, and out along another, and right round the outside from blue to blue, and say ooh, quietly.
+- [ ] Whatever Falls Out of the Tree, It Has Got It Safe: in under the boughs and up between the long leaves, over the wavy edge, and drop in, and go round and round, and be got.
+- [ ] He Can See Everybody From up There and Must Not Tell: in at the gap and round, and in at the gap and round the other way, over the top if nobody is looking, and into the middle, and do not say how.
+- [ ] It Is Only a Cup of Water but It Has Got a Sea View: along the bough from cup to cup, over the rim and round the water, up past the red flag, down with the drips to the next, and right round the light, and wipe your feet.
+- [ ] The Flower Would Rather Not Know How the Rent Is Paid: in round the violet and down the long neck, right round the light and out low over the yellow leaves, and do not put a foot down, and up again, and say what a nice day it was.
+- [ ] It Is Thirty Degrees and They Have Come in Blankets: along the bank, in and out of the tall ones, up the side of one from flower to flower, over the top and round the light, and mind the train.
+- [ ] They Put Themselves Down When It Comes On to Rain: in under the leaves, round the thin stalks, up through the gap between two hearts, over the top and round the light and in again, and get wet.
+- [ ] Everything Came in Fours and There Was Only One Berry: in along the north leaf, up between the points, round the pins, all eight, and round the berry, and out by one of the other three, and do not have it.
+- [ ] It Is Not Scared, It Is Only Very Good at Listening: in as softly as you can, round the stems and under the threads, in and out of the hearts, over the light and back, and if they all shake, well, that was you, they heard you.
+- [ ] It Turns Round and Puts the Baby in the Wall Itself: down the strings from face to face, close along the stones, in and out of the holes, and right round the light, and look in every crack, and say good night.
+- [ ] They Think It Is a Bud and She Has Not Put Them Right: up the stalk, right round the ball and over the top, and look about you, and slip in, and go round and round the light in the gold, and come out quietly, and say nothing.
+
 ## 🔴 Twelve forests, They Used to Tell It to Stand up Straight to There Is No Stall, It Is the Tree That Smells of Toffee (2026-12-27, `claude/forest-cells-145`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{solomonsealwood,acanthuswood,hostawood,amarylliswood,spiderplantwood,hartstonguewood,redhotpokerwood,prayerplantwood,highropeswood,watercrowfootwood,clubmosswood,katsurawood}.py`.

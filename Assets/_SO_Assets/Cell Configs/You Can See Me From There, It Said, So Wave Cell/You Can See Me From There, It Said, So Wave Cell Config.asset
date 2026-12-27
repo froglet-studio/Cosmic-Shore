@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can See Me From There, It Said, So Wave Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can See Me From There, It Said, So Wave
+  Description: It is a long way to anywhere from here. It is just grey trees, and more of them, and a road. And you come over a hill and there is a red thing. And you think, that is a bus. And you think, that is somebody in trouble. And it is about four miles off. And you go down, and you come up again, and it is still there and it is still red. And it is a flower. It is just the one, on a stick, with a ruff on. And it says, I saw you when you were at the bridge. It says, you stopped and had a sandwich. And you did. And it has got about two hundred fingers and they are all curled up in a fist, and it is letting them go, one row at a time, from the bottom. It is counting. And there is a very small animal hanging on to the front of it by its tail with its face right in. And it does not look up. And you say, are you not lonely. And it says, I have got you, and there is a lorry due at four. And you are going, and you look back at the top of the hill. And it is still there. And it is still red. Fly in over the grey trees, straight at it, up over the ruff and round and round the curls to the top, down on the light, and wave when you get to the bridge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8283eacad0c3821977386c378cc03ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad8bd67a93da1150423f28b4b076c9ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 9985200
+    RestlessExitVolume: 9982000
+    FrenzyEnterVolume: 10033600
+    FrenzyExitVolume: 10024000
