@@ -521,6 +521,18 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Dragonhoard | a dragon asleep on everything it has | still | lizards, dragons, gold |
 | Toyshop | a toyshop's window on the last night | still | toys, dolls, presents |
 | Churchorgan | a church organ with everything out | still | pipes, churches, tunes |
+| Pondwater | a drop of pond water, and everybody in it | still | ponds, one-celled things, water |
+| Workbasket | a workbasket with the sock still on the needles, and a cat | still | sewing, knitting, wool |
+| Marshdawn | geese going up out of a marsh at first light | still | geese, herons, reeds |
+| Streetparty | a street party, with the band on the roof | still | streets, towns, cakes, bands |
+| Buildingsite | a tower going up, and lunch on the girder | still | steel, towers, bridges |
+| Headoffice | a head from the side, with the staff at work in it | still | nerves, eyes, teeth, thinking |
+| Deeptime | the ground all the way down, from the picnic to the ammonites | still | rocks, burrows, fossils |
+| Galleon | a galleon with her side off, and what lives under her | still | ships, chains, the sea |
+| Windmill | a windmill with its side off, corn at the bottom | still | corn, wind, farms |
+| Theatre | a theatre from the side: the stage, the flies, the pit and the stalls | still | stages, curtains, show flowers |
+| Allthewayup | the sky from the chimneys to the Moon | still | clouds, kites, balloons, the Moon |
+| Fourseasons | one tree in each of the four seasons | still | trees, blossom, snow |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement, Controlroom, Blueprint, Letter, Library, Starchart) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -960,7 +972,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
   each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
   is the same all along, so only the figures seem to move.
-- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py` and `parts/cutaways.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
+- **A wall can be one tall picture, floor to roof**, as in `parts/murals.py`, `parts/storeys.py`, `parts/cutaways.py` and `parts/crosssections.py`: `tall` lays a drawing 2,000 units high on the ball itself, four to six times round. A
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out
