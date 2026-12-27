@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Grey One**: Fly over the counter, along between the rails, and out past the hills that are waiting.
+2. **Everybody Has Sat on the Same Side**: Fly round with the oars, underneath the island, and over to see the cousin yourself.
+3. **Mind the Village**: Fly up the side with the village on it, over the top, and down among the roots.
+4. **I Make It Ten To**: Fly round inside the ring and ask each of them, and do not believe the one with the bird.
+5. **No Lumps, Please**: Fly in underneath with the rain, look up through the wire, and go round over the top.
+6. **Do the Back Ones as Well**: Fly round the lake past all of their faces, and down the stream with the foam.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One". Never run in Unity. Toy Box, Cell Selector.

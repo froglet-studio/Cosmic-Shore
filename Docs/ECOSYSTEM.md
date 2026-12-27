@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well** (2026-12-25), six cells:
+
+- **It Was a Grey One**: The clouds are all behind the counter with a number on. It was a grey one, says the hill. They are all grey ones. There is a nice pink one that nobody has come for since the summer, and the lady tries it on when it is quiet.
+- **Everybody Has Sat on the Same Side**: They have put oars on the island to go and see its cousin. Everybody has sat on the same side, because that is where the sun is. So they have been round four hundred times. The cousin waves each time.
+- **Mind the Village**: You have got to turn the land over twice a year, or it goes flat where the town is. Somebody takes that end, and somebody takes this end. Mind the village. It is all roots and moles and one old boot under there, and it smells of March.
+- **I Make It Ten To**: They have all come to the square to settle it. I make it ten to, says the church. The station says that it is never ten to at the station. The sundial wants to wait until it is brighter. They have been here since about four.
+- **No Lumps, Please**: It has to go through the sieve first. No lumps, please. What is left is hail, and they put it in a bucket for the spring. Somebody small is under it with his tongue out, seeing if it is ready.
+- **Do the Back Ones as Well**: It is nearly dark and all of the hills are in their pyjamas at the lake. Do the back ones as well. The small one is only wetting the brush. There is foam all the way down to the bridge.
+
 **It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One** (2026-12-25), six cells:
 
 - **It Has Hidden Its Trees**: The hills are having their dinner. One of them has hidden its trees under its fork. No lake until you have finished, it is told. The little one has got snow all round its mouth.
