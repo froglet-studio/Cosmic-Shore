@@ -155,8 +155,8 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
 glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
 600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it. The same slip was made
-with `places.py`: cells about streets and railways close a ball round the middle, animals and plants leave it open. Run `covered` with no key (it takes under a minute
-for every cell) before drawing a set, and draw for the open cells.
+with `places.py`: cells about streets and railways close a ball round the middle, animals and plants leave it open. Run `covered` with no key (several minutes
+for every cell; give it a hundred names at a time, a few at once) before drawing a set, and draw for the open cells.
 The second number `covered` prints is how much of the wall and the sky a pilot's own view loses to the prisms. Under 50% the sky is the place and
 is worth the rarest one that fits; over 80% (rooms, caves, insides) nobody will see it, so leave it alone. Of the 199 cells first given windows and
 pipes by subject, 45 hid them, 2026-12-27. Run it over every cell first and spend new skies where the number is low.
@@ -520,6 +520,18 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Rifling | grooves turning as they go | cannon, corkscrews, taps, trumpets |
 | Wellshaft | a brick shaft, the night at the top | wells, silos, mines, anything at the bottom |
 | Hollowtree | the inside of an old tree | hollow logs, woodpiles, nests in trunks |
+| Savanna | flat-topped trees on a plain | big animals, dry grass, the hunt |
+| Oasis | palms along a desert's edge | camels, caravans, small islands, mirages |
+| Saguaro | cactuses with their arms up | the American desert, ghost towns, long roads |
+| Pylons | one line of pylons, all the way round | power, telephones, roads, trains, magnets |
+| Windmills | mills on flat land, some with a lamp lit | farms, barley, barns, anything the wind does |
+| Dockside | the cranes of a port at night | shipbuilding, cargo, heavy lifting |
+| Bigwheel | big wheels, all lit | fairs, piers, rides, toys |
+| Trilithons | old stones on a plain | ruins, burials, sums, calendars |
+| Tallships | a fleet under sail by moonlight | voyages, navigation, whales, lost at sea |
+| Domes | an old city of onion domes | markets, carpets, chess, palaces |
+| Listeners | great dishes, all listening | space, signals, sound |
+| Balloons | lit balloons before dawn | flight, kites, parties |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -544,6 +556,12 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
   knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
   stood upright it is a well, 2026-12-27.
+- **A row along the horizon names the country.** Twelve outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+  a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
+  value of anything in the sky so far. To draw another, add its shape to `standShape` as distances to a few lines and ovals: ten lines, no new number,
+  2026-12-27.
+- **A generic sky is a sky nobody chose.** 535 open cells shared seventeen soft skies (Dawn alone was on 130). Listing each beside its first line of
+  story and asking "where is this?" gave most of them a better one in one sitting. `list` counts wearers: past 60, stop reaching for it, 2026-12-27.
 - **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
   below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
 - **A generic wall is a wall nobody chose.** Ask what would hang on the walls of this place (washing, ladders, fiddles, horseshoes) and draw that
