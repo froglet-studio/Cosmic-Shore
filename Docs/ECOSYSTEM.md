@@ -18191,6 +18191,21 @@ And ten more, from a gull that fell in a curry to a bee drinking from a teaspoon
 
 They ask for a factory yard, a sea bed with weed, a lake, a drive with a car on it, a butcher's shop, a road at night, a band hut, a coffee farm, a table at the vet's, and the step of a bus.
 
+And ten more, from a pine marten asleep on a car engine to a hare sitting out the snow:
+
+- **It Has Had the One That Does the Windows**: looking down on a marten right round the core with its tail over its nose, a bit of cable in its mouth, and the engine underneath.
+- **It Will Just Feel a Bit Numb Down the One Side**: a horse's head from the side with the core in its open mouth, teeth above and below, and a dentist with a file as long as her arm.
+- **They Will Get Off When It Is Uphill**: a very hairy bear over the core with two cubs on her back, a termites' nest in front of her, and a man with a bicycle.
+- **It Is Not Getting In That, It Looks Wet**: a koala behind a round road sign that is the core, with both arms round it, water all over the road, and two men in a boat.
+- **Nobody Has Liked to Ask It for Its Pass**: a lynx sitting on a ski lift with the bar down in front of it, the core on its knee, and very big feet hanging over the edge.
+- **One of Them Is Good at Digging**: looking down a pipe with a coyote on one side of the core and a badger on the other.
+- **It Changes at the Next One for the Buns**: a pigeon standing on the core in an underground train, with poles, straps and people looking at their feet.
+- **It Says It Is for the People Before**: a stoat out of a letterbox and all the way round the doorknob, which is the core, with a card in its mouth.
+- **It Has Put on Nine Grams and It Is Furious**: a round fluffy kiwi chick with the core for its tummy, a long beak at the top, two feet at the bottom, and a dial over it.
+- **It Will Go When It Is Finished**: a hare sitting behind the core with its paws in front, and snow curling over the top of it like a wave.
+
+They ask for the inside of a car bonnet, a stable yard, a road in India, a road under water, a ski slope, a pipe under a motorway, an underground train, a farm's front door, a wood at night, and a hill in the snow.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

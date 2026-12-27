@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had the One That Does the Windows, It Will Just Feel a Bit Numb Down the One Side, They Will Get Off When It Is Uphill, It Is Not Getting In That, It Looks Wet, Nobody Has Liked to Ask It for Its Pass, One of Them Is Good at Digging, It Changes at the Next One for the Buns, It Says It Is for the People Before, It Has Put on Nine Grams and It Is Furious, It Will Go When It Is Finished (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had the One That Does the Windows**: does it read as a marten, and do you see that it is in a car?
+2. **It Will Just Feel a Bit Numb Down the One Side**: does it read as a horse, and do you see that its mouth is open?
+3. **They Will Get Off When It Is Uphill**: does it read as a bear, and do you see the two on her back?
+4. **It Is Not Getting In That, It Looks Wet**: does it read as a koala, and do you see that it is holding a road sign?
+5. **Nobody Has Liked to Ask It for Its Pass**: does it read as a lynx, and do you see that it is on a ski lift?
+6. **One of Them Is Good at Digging**: do they read as a coyote and a badger, and do you see that they are in a pipe?
+7. **It Changes at the Next One for the Buns**: does it read as a pigeon, and do you see that it is on a train?
+8. **It Says It Is for the People Before**: does it read as a stoat, and do you see the letterbox?
+9. **It Has Put on Nine Grams and It Is Furious**: does it read as a kiwi chick, and do you see that it is being weighed?
+10. **It Will Go When It Is Finished**: does it read as a hare, and do you see the snow curling over it?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had to Have Washing-Up Liquid, It Has Got Him by the Flipper Again, The Tall Ones Are Not to Lean, The Other One Started It, It Has Done Forty-One to Sixty in One Go, It Has Been Put on the Rota, It Is Only the One Note but It Is in Tune, It Has Been Told Not to Wag, It Is Still Warm From the Inside, This Bus Is Being Held to Even Out the Bees (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
