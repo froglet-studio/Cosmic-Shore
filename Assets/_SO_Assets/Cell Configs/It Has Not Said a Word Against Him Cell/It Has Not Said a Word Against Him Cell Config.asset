@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Said a Word Against Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Said a Word Against Him
+  Description: There's a feller with a pond, and he's got koi carp in it, they're four hundred pound each. And there's a heron been coming. So he's got one of them plastic ones. Because they don't like each other, herons, if one sees another one there it'll go somewhere else. It said so on the box. So he's stood it by the pond. And the heron's come. And it's had a look at it. And it's thought, he's keeping still, he must be on to something. And it's gone and stood next to him. And it's stood there three days. And it's getting to like him. He doesn't talk with his mouth full. And it's had two of the koi, and it's left him one. It's put it by his foot. And the feller's come out in his dressing gown, and he can't tell which is which. And he's gone and told the wrong one off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 16c09f19c233d86d2a361f7c23251be4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 007ed00107c4a7cfd9b26f520689eed2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c83b5006f73c702ba31aff709a90bd23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 33526200
+    RestlessExitVolume: 33523000
+    FrenzyEnterVolume: 33575600
+    FrenzyExitVolume: 33566000
