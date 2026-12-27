@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Knot at a Time**: Fly under the net over the boats, up through the porpoise's hole, and along the top past the grandmother
+2. **You Are Not Allowed to Use Your Hands**: Fly along the line under the fruit, across the wet sand, and up the steps through the split gate
+3. **Wait Until It Comes Up Again**: Fly down the road into the water, along the sunk bridge under the keel of the ship, and up the other side past the queue
+4. **The Rest of the Year They Put Out Fires**: Fly down the street between the ladders, up the tallest one to the person on top, and through the arches of water
+5. **That Should Have Woken It Up**: Fly down the street between the two lines at bell height, over the hats, and out along the green side
+6. **It Is Only White Where They Aimed It**: Fly up over the cows beside the lift, along the row of cannons through the spray, and then down the middle of the white
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**One Knot at a Time, You Are Not Allowed to Use Your Hands, Wait Until It Comes Up Again, The Rest of the Year They Put Out Fires, That Should Have Woken It Up, It Is Only White Where They Aimed It** (2026-12-25), six cells:
+
+- **One Knot at a Time**: An orange fishing net as big as a harbour, hung up over the masts, the chimneys and the church to be mended. The whole village sits on it with needles and balls of string, cats walk about on top, and there is one great hole that a porpoise made
+- **You Are Not Allowed to Use Your Hands**: A long line of people going down through terraced rice fields, along a beach and over wet sand to a temple on a rock in the sea. Each of them has a tower of apples, oranges and rice cakes on their head, some with a duck on it
+- **Wait Until It Comes Up Again**: A bridge that has sunk to the bottom of a canal, road, railings and all, so that a ship can go over the top. Fish have come to look at the white line, and cars and a bus are queueing at the gates on both sides
+- **The Rest of the Year They Put Out Fires**: Firemen in a cold street, balancing on the tops of tall cyan bamboo ladders that other firemen hold up with hooks. One is upside down, one is out flat like a flag, and old fire engines send arches of water right over the street
+- **That Should Have Woken It Up**: Two long lines of people in shaggy white sheepskins with great orange bells on their backs and hats like haystacks, hopping down a village street to wake up the spring. In front of them everything is under snow, and behind them it is green with crocuses
+- **It Is Only White Where They Aimed It**: One white stripe of snow down a green mountain, made by a row of orange cannons that spray all night. Skiers of every colour are on it, three of them have gone off into the grass and met a cow, and there is a chairlift, a lake at the top and hotels at the bottom
+
 **Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past** (2026-12-25), six cells:
 
 - **Nobody Can Find Where the Paint Starts**: A round room with a battle painted on the wall all the way round, with castles, hills and soldiers. In front of it there is real mud, a real cart with a wheel off, real cannons, and a fence that turns into paint halfway along
