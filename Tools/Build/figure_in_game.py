@@ -48,13 +48,17 @@ class Plant:
     def prisms(self):
         return [int(row[0]) for row in self.ask("FigureFlora HealthBlockCount")]
 
-    def grow(self, rounds=14):
-        """Waits until it stops growing. Returns its prisms, 0 when it died."""
-        last = -1
+    def grow(self, rounds=40, quiet=3):
+        """Waits until it has stopped growing for `quiet` spells: a slow plant pauses between two rings, and a half-grown
+        figure looks like something else (a bee with no head yet is a skull). Returns its prisms, 0 when it died."""
+        last = still = 0
         for _ in range(rounds):
             self.player.wait(300)
             most = max(self.prisms(), default=0)
-            if most and most <= last + 2:
+            if last and not most:
+                return 0
+            still = still + 1 if most and most <= last + 2 else 0
+            if still == quiet:
                 return most
             last = most
         return last
