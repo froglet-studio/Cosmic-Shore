@@ -172,7 +172,7 @@ SHOTS = {
     "road": eye([-420, -560, -960], [40, -560, -200], 92),
     "ring": eye([-900, 520, -520], [0, 0, 100], 108),
 }
-PARTS = {"nucleus": "Snailrace", "membrane": "Ammonites", "cytoplasm": ("Ash", "streams"), "sky": "Nearmoon"}
+PARTS = {"nucleus": "Snailrace", "membrane": "Ammonites", "cytoplasm": ("Highfive", "streams"), "sky": "Nearmoon"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

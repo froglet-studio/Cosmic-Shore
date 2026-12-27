@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Joined On to Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Joined On to Anything
+  Description: He put it in the garden. He got it second hand, and he painted it, and he put a telephone in it, and he did not have it connected. His cousin had died. He wanted to say something to him, and it was not the sort of a thing that you can say to a wall. So he picked it up and he dialled the old number. It goes round, it is one of those, it takes a long time to come back from a nine. And he said it. And the wind had it. And after that there was the wave, and then everybody in the town had somebody. And they came up the hill. There was not a notice. There is a path now. There is a boy who comes to tell his grandad what he got for maths. There is a lady, she never says anything, she just holds it. They wait outside for each other, and they look at the sea and do not listen. And nobody has ever said, but it is not plugged in. The pines have all got it, they do it all day long, that noise, you would think that there was somebody just about to pick up. Fly along the wire, right round the light, up the hill, and go in if you want to, you do not have to know what you are going to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c61668b6317c29817b2446b61d4eb492, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 60763ef8273a763954e5f8cc40ccdc48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 12798200
+    RestlessExitVolume: 12795000
+    FrenzyEnterVolume: 12845600
+    FrenzyExitVolume: 12836000

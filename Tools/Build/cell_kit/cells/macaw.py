@@ -16,7 +16,7 @@ KEY = "macaw"
 SEED = 1070
 NAME = "I Will Have That Open in a Minute"
 DESCRIPTION = "A macaw can open a nut that a person would need a hammer for. It turns the thing over, finds the place, and leans on it. It has now got hold of the core, and has its wings up so as not to fall over. Fly out along a wing over the three bands of colour, between the long feathers at the end, and back in past that beak."
-PARTS = {"nucleus": "Pomegranate", "membrane": "Canopy", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Seacliff", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living macaw and the palm that it had the last nut from",
     "today": "a creature takes a crystal by touching it",

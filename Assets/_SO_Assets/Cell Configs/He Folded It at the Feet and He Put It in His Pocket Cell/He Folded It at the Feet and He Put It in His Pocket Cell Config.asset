@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Folded It at the Feet and He Put It in His Pocket Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Folded It at the Feet and He Put It in His Pocket
+  Description: There was a party, and there was a thin man in a grey coat, and whatever anybody wanted, it was in his pocket. Somebody wanted a plaster. Somebody wanted a telescope. And then he got out a carpet, and it was twenty feet long. And then he got out a tent. And then he got out three horses. And nobody thought that was funny. And he came up, and he was ever so shy, and he said, excuse me, I could not help noticing your lovely shadow. Would you sell it. And he had a purse, and whenever you put your hand in it there were ten gold coins. And he said, done. And the man knelt down and he got it off the grass, starting at the head, and he rolled it up. And it was sunny. And an old lady said, young man, you have dropped your shadow. And then all of the children saw. And he could only go out when it was cloudy, and he had to have a servant with a big wide one to stand in front of him. And there was a girl. And her dad said, you have got three days to find one. And the man in grey came back, and he said, you can have it. I only want one more thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 010289aec11144930fc78931a39a0fca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3d4ae021ad16958e9e34fb3d9c3957be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4854fa592221415933631e1a1d45e8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 101532200
+    RestlessExitVolume: 101529000
+    FrenzyEnterVolume: 101578600
+    FrenzyExitVolume: 101569000

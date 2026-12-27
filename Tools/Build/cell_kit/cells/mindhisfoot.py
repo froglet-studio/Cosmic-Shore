@@ -361,7 +361,7 @@ SHOTS = {
     "stair": look(P(280, 455, 330), P(80, 330, 420), 104, UP),
     "far": look(F * 640 - S * 820 + UP * 300, UP * (LEV + 180), 104, UP),
 }
-PARTS = {"nucleus": "Boots", "membrane": "Cataract", "cytoplasm": ("Tracks", "clumps"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Boots", "membrane": "Cataract", "cytoplasm": ("Highfive", "clumps"), "sky": "Redwoods"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

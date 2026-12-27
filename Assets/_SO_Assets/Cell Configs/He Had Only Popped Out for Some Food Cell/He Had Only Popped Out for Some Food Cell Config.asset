@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Popped Out for Some Food Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Popped Out for Some Food
+  Description: There were a hundred and seventeen of them, and they had come over on a boat to live there, and nobody ever had before, not from where they were from. And there was a baby. She was the very first one. And they were running out of things. So her grandad said, I will go and get some more, and I will be back in three months. And they said, if we go anywhere, we will write it on a tree. And if it is bad we will put a cross on top. And he got home and there was a war on, and they took his boat off him. So it was three years. And it was her birthday when he got back. She would have been three. And they blew a trumpet from the boat, and they sang some songs, so that everybody would know it was them. And nobody came. And all of the houses were gone. Not knocked down. Taken down. And there was a big fence, and on one of the posts somebody had cut a word, and it was ever so neat. And on a tree there were just three letters. And there was not a cross. And then there was a storm, and he could not go and look. And that was that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 775fc0f10ba7c610fa7e8cfe003b2f69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc44c9aa44e8f5201037e78c46895c6c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a5a1effb25a5859320113d9b7cd8f84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 76484200
+    RestlessExitVolume: 76481000
+    FrenzyEnterVolume: 76530600
+    FrenzyExitVolume: 76521000

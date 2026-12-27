@@ -17,7 +17,7 @@ SEED = 1524
 NAME = "He Is With the Council"
 DESCRIPTION = "There were monkeys in the ministry. They were the small red ones, they'd been in the files, they'd had the wires down, and one of them had taken somebody's lunch out of a drawer with a lock on it. So the city of Delhi took on some staff. He came to work on the back of a bicycle. He's grey, with a black face and a tail as long as a bus queue, and he didn't do anything. He sat on the wall. And every small red monkey in the street stopped what it was doing and remembered it had to be somewhere. That was the job. He got it done by nine, and then he had bananas. It was a proper post, he was paid by the month. And then there was a rule brought in that you couldn't employ a langur. So now there's forty men who do the noise. They're very good. One or two of the monkeys have been to listen."
 SUBJECT = "A langur monkey employed to frighten macaques away from government offices in Delhi."
-PARTS = {"nucleus": "Agate", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Mountaintop", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living langurs and macaques, and a ministry",
     "today": "somebody with a regular job",

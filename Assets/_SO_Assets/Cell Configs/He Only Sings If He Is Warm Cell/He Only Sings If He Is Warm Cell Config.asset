@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Sings If He Is Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Sings If He Is Warm
+  Description: There's a lady in a palace, she's got four hundred rooms and she's not allowed out of it. And there's a cricket. It's in a gold cage about like that. She has it under her pillow. And it starts up when the lamps go out, it does it with its elbows, or it looks like its elbows, it's his wings, he's got a file on the one and a scraper on the other. And there's another lady through the wall and she's got one. So there's two. And then there's all of them down the corridor, there's three thousand ladies in there and they can't sleep, and they're lying there listening to who's got the best one. He sings faster if it's hot. You can count him and add forty and that's the temperature. So they'd keep him in their coat all winter, down the front, he'd go off in the middle of something. He gets a bit of apple. He gets a chestnut, chewed. And he'd go in the spring. And they had a very small box for him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a8f1a330cfd2cecb4422b9a4a2a2474, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04ff5240748474b1084a944337455968, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 59932200
+    RestlessExitVolume: 59929000
+    FrenzyEnterVolume: 59981600
+    FrenzyExitVolume: 59972000

@@ -196,7 +196,7 @@ SHOTS = {
     "baby": eye([-160, 120, -1130], [-480, 20, -470], 88),
     "oven": eye([300, 420, 1040], [0, 60, 0], 104),
 }
-PARTS = {"nucleus": "Cakes", "membrane": "Bunting", "cytoplasm": ("Mitten", "even"), "sky": "Pantry"}
+PARTS = {"nucleus": "Cakes", "membrane": "School", "cytoplasm": ("Mitten", "even"), "sky": "Pantry"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

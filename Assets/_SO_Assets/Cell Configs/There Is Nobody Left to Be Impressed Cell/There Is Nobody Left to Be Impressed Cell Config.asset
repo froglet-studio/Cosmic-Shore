@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nobody Left to Be Impressed Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nobody Left to Be Impressed
+  Description: Somebody went a long way and he came back and he told somebody else, and that one wrote it down. He said, there are two legs, in the desert. They are stone and they are enormous and there is no rest of him on the top. And there is a face, and it has come off, and it is half gone in the sand. And you can still see that he was not nice. He has got a frown, and his lip goes up on one side. The man who carved it had noticed. And there is writing on the bottom bit, and it says who he is, and he is the king of all of the kings, and it says look at everything that I have made and be miserable. And you look. And there is not anything. There is only sand, and it is flat, and it goes on for ever in every direction. And there were two of them who wrote a poem about it, for a competition, and nobody remembers the other one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfc9178a185c8f1029715452b3652ee2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 589fcf43a64b5a61c157e6226ffa5b8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 42942200
+    RestlessExitVolume: 42939000
+    FrenzyEnterVolume: 42988600
+    FrenzyExitVolume: 42979000

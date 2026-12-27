@@ -17,7 +17,7 @@ KEY = "roller"
 SEED = 112
 NAME = "The Roller"
 DESCRIPTION = "A giant scarab is rolling the core home by starlight. Slip under its belly between six toothed legs, skim the wound straw of the ball, and follow the river of stars."
-PARTS = {"nucleus": "Beetleball", "membrane": "Glyphs", "cytoplasm": ("Star", "even"), "sky": "Pyramids"}
+PARTS = {"nucleus": "Beetleball", "membrane": "Glyphs", "cytoplasm": ("Tether", "even"), "sky": "Pyramids"}
 ORIGIN = {
     "maker": "a living beetle that takes the brightest thing in any cell for its own and starts for home with it",
     "today": "the core stays where it is, whatever happens round it",

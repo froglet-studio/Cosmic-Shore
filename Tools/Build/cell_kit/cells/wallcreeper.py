@@ -17,7 +17,7 @@ SEED = 1478
 NAME = "You Would Not Have Known"
 DESCRIPTION = "You've been looking at a cliff for two days. You've brought sandwiches. There's a mile of it and it's grey, and what you've come for is grey, and as big as a sparrow, and it might be in France. Somebody next to you says there. You say where. And then a bit of the rock opens its wings, and they're crimson, with white spots, they're much too big for it, like something out of a theatre. And it shuts them. It's a cliff again. It does that every few seconds, it can't help it, it's a sort of twitch. It goes up the wall in hops with a beak like a bent pin, getting spiders out of the cracks. There's a man who's come from Japan. He was changing his film."
 SUBJECT = "A wallcreeper bird on a cliff opening its crimson wings."
-PARTS = {"nucleus": "Druse", "membrane": "Climbers", "cytoplasm": ("Cavern", "even"), "sky": "Sierra"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Climbers", "cytoplasm": ("Cavern", "even"), "sky": "Sierra"}
 ORIGIN = {
     "maker": "living wallcreepers, and a cliff that's big enough",
     "today": "a grey thing with a secret",

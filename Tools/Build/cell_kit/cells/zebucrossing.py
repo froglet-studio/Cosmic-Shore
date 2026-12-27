@@ -17,7 +17,7 @@ SEED = 1536
 NAME = "She Is Not Broken Down"
 DESCRIPTION = "She's having a sit. It's warm there and there's a bit of a breeze off the buses. She came along the fast lane at about eleven and she looked round it, and she folded up in the usual order, front, back, sigh, and that's the traffic arrangements until four o'clock. Nobody minds. There's a hundred thousand of them go round her every hour, there's lorries, there's a man with a wardrobe on a bicycle, there's a family of five on the one scooter, and every one of them hoots, and it isn't at her. It's only to say here I am. She's chewing. She's got a hump and a lot of loose skin under her chin, and one ear goes. There's a policeman on a box, and he's got white gloves, and he's holding up his hand, and it's her that they've stopped for."
 SUBJECT = "A zebu cow lying in the road with traffic going round it."
-PARTS = {"nucleus": "Linked", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Linked", "membrane": "Cilia", "cytoplasm": ("Milking", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living zebu, and somewhere warm to sit",
     "today": "somebody who's never been late",

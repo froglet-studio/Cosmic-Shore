@@ -17,7 +17,7 @@ SEED = 1428
 NAME = "You Would Think It Would Be Lower"
 DESCRIPTION = "He weighs as much as a piano and he's got a tree on his head and he's up to his knees in mud that he made himself, and he opens his mouth, and out comes a noise like a small girl who's seen a spider. Then it goes up. Then he coughs. It carries for four miles. It's supposed to say come here to some people and go away to some others, and it does, it's just that nobody was ready for it. He's had his antlers since April and they come off in March, and he's grown the whole thing in between, an inch a day, and it itched. He hasn't eaten for a fortnight. Across the valley there's another one doing it back. That one's a bit higher. He's going to have to go over there."
 SUBJECT = "A bull elk (wapiti) bugling with its antlers laid back."
-PARTS = {"nucleus": "Saucers", "membrane": "Stags", "cytoplasm": ("Oakfall", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Drumkit", "membrane": "Stags", "cytoplasm": ("Oakfall", "even"), "sky": "Foothills"}
 ORIGIN = {
     "maker": "living elk, and a valley with another one on the other side",
     "today": "a very big animal with a very small voice",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Like to Pay by Post Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Like to Pay by Post
+  Description: There's a man and it's his job. He watches the motorway, all night, there's forty screens. And it's four in the morning, and there's a lorry, and there's a lorry. And then number twelve's gone funny. And he's looked, and it's a face. It's a great big white face like a plate, and it's got two black eyes, and it's upside down. Well, he's had his flask over. And it goes away. And then it comes back from the other side. It's an owl. It's landed on the camera for a sit down, and it's thought, there's something in here. And it's had its beak on the glass. It's tapping. And the camera's an automatic one, so it's took its picture. It's took its picture eleven times. It's got its wings out in one of them. And they've sent it a letter, for a joke, at the office. It says you were observed at the junction with the A14, at nought miles an hour, without a seat belt. It's still up on the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00b606b009e134fcb457fd042306f711, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b31fab00010cd2b9f2c09e0d80fb6b23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 15600
+    FrenzyExit: 15000
+    RestlessEnterVolume: 78349200
+    RestlessExitVolume: 78346000
+    FrenzyEnterVolume: 78397600
+    FrenzyExitVolume: 78388000

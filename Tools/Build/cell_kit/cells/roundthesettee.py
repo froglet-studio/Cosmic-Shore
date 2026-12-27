@@ -239,7 +239,7 @@ SHOTS = {
     "station": eye([880, -260, -700], [420, -440, -560], 92),
     "over": eye([420, 760, -800], [-60, -160, 0], 104),
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Rails", "cytoplasm": ("Button", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Orrery", "membrane": "Rails", "cytoplasm": ("Button", "even"), "sky": "Tallclocks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

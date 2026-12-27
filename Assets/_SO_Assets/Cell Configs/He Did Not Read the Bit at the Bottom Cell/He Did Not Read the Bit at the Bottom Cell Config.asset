@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Read the Bit at the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Read the Bit at the Bottom
+  Description: He had read everything. He had done law and he had done medicine and he had done all of the others, and he still did not know anything, and he was ever so old. And he went out for a walk, and there was a black poodle, and it went round him in circles, and the circles got smaller. And it came home with him. And it lay down behind the stove, and it growled at the good bits in the book. And then it got bigger. And it was as big as a hippopotamus, and it had eyes like fire, and there was a lot of smoke, and out came a man in a red coat with a feather in his hat. And he had got a funny foot. And he said, I will do anything that you like, up here. And you can do the same for me, down there. And you have to sign it. Just a drop of blood will do. And the only thing is, if you ever say to a moment, stay a bit, you are so lovely, then I win. And he said, that will never happen. And they shook hands. And they went out of the window on a cloak.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a5de24d42ad40e63e6e664ac332b089, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50e79242f42947cbdb37156ce76c5c1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5293bf8ba066e0273b5cfac5e301a49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 84275200
+    RestlessExitVolume: 84272000
+    FrenzyEnterVolume: 84321600
+    FrenzyExitVolume: 84312000

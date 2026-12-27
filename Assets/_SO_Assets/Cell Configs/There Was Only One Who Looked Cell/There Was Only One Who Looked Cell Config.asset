@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only One Who Looked Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only One Who Looked
+  Description: He was her husband and he was in charge of the whole town, and he put the tax up, and then he put it up again. And they could not pay it. And she asked him, and she asked him, and she did not stop. And in the end he said, I will stop it when you ride a horse through the market with nothing on. Because he thought that would be the end of that. And she said, have I got your permission. And he said, yes. So she sent somebody round to every house, and they said, on Thursday, please can everybody go indoors, and shut the shutters, and do not look until you hear the bell. And everybody did. And she let her hair down. She had ever such a lot of hair. It went right down to the horse's knees and there was only her feet and her face. And she went all the way along the high street, and it was dead quiet, and there was just the horse. And there was one man, he was a tailor, and he had made a little hole. And that is the only one that anybody remembers. And the tax was gone by teatime. There was only the one on horses left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcb4a3916158c90b57964f6c7d078b43, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06956849cd6daa7b815841d270acdad7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be2cb3480c6249ac11c136fb6e440887, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 120110200
+    RestlessExitVolume: 120107000
+    FrenzyEnterVolume: 120157600
+    FrenzyExitVolume: 120148000
