@@ -17,7 +17,7 @@ SEED = 1484
 NAME = "It Will Not Remember"
 DESCRIPTION = "It can't swim. It's the shape of a hippo, it goes down like one. So it walks along the bottom, on its toes, it looks as if it's on the moon, and when it's had enough of that it lies down there and goes to sleep. It's still got to breathe. Every five minutes it goes up. It goes up like a lift with its eyes shut, and its nose comes out, and it goes pfff, and the ears go round, and down it comes and it settles in the mud and it's never woken up. It doesn't know. If you told it, it'd be annoyed, and you don't want that. There's fish on it, little ones, they do its feet and its teeth, there's one who does nothing but the tail. It isn't sweating, that pink. It makes its own sun cream."
 SUBJECT = "A hippopotamus asleep under water on the river bed."
-PARTS = {"nucleus": "Waterlilies", "membrane": "Lilypads", "cytoplasm": ("Reef", "even"), "sky": "Marbling"}
+PARTS = {"nucleus": "Rhino", "membrane": "Lilypads", "cytoplasm": ("Reef", "even"), "sky": "Marbling"}
 ORIGIN = {
     "maker": "living hippos, and small fish who do feet",
     "today": "a very heavy sleeper",

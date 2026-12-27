@@ -389,7 +389,7 @@ SHOTS = {
     "ideas": look(run(2.0, -90, 260), run(2.7, -110, 40), 104, W.unit(run(2.0))),
     "far": look(-F * 780 - S * 640 + UP * 420, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Pennyfarthings", "membrane": "Bicycles", "cytoplasm": ("Birdsong", "streams"), "sky": "Seaside"}
+PARTS = {"nucleus": "Pennyfarthings", "membrane": "Bicycles", "cytoplasm": ("Onewheel", "streams"), "sky": "Seaside"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -509,7 +509,7 @@ SHOTS = {
     "corn": look(W.unit(UP * 0.02 + F * 0.9 + S * 0.16) * (R + 124), W.unit(UP * 0.42 + F * 0.8 + S * 0.05) * (R + 84), 104, F),
     "far": look(-F * 860 - S * 700 + UP * 620, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Grain", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Sunkencity", "cytoplasm": ("Threewishes", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

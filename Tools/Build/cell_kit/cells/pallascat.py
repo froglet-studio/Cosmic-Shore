@@ -17,7 +17,7 @@ SEED = 1418
 NAME = "It Has Brought Its Own Mat"
 DESCRIPTION = "It's standing on its tail. The ground's forty below, and it's got a tail like a rolled up blanket, so it's put that down first and it's got its front feet on it. Nobody else has thought of that. It's looking at you. That's how it looks at everybody. It's got round pupils, which is wrong for a cat, and its ears are on the sides of its head, which is wrong for anything, and it's all fur, nine thousand hairs in a patch the size of a stamp, and inside there's a small thin person who's cross. It can't run very fast. When something comes it sits down and hopes to be a rock. It's had three little ones and they're over there being pebbles. It would like you to go away now, so that it can get on with waiting."
 SUBJECT = "A Pallas cat (manul) sitting with its paws on its own tail to keep warm."
-PARTS = {"nucleus": "Goldfishbowl", "membrane": "Witches", "cytoplasm": ("Catflap", "even"), "sky": "Sierra"}
+PARTS = {"nucleus": "Fireengine", "membrane": "Witches", "cytoplasm": ("Catflap", "even"), "sky": "Sierra"}
 ORIGIN = {
     "maker": "living cats of the cold sort, and stones for them to be",
     "today": "an animal that carries its own floor",

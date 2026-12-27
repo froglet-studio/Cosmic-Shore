@@ -17,7 +17,7 @@ SEED = 1656
 NAME = "She Is Only Having a Rest"
 DESCRIPTION = "They're all on. They've done the belts, they've done the exits. And he's come on, he says, ladies and gentlemen, there'll be a short delay, there's some bees on the wing. And there's a laugh. And then everybody that side looks out, and there isn't any wing. It's brown. It's about eleven thousand of them, they've come over the fence in a big ball and she got tired, the queen, she's not used to it, she'd sat down on the first flat thing. So they've all sat down on her. The fire engine's come and he's had a look at the hose. And somebody's said, well, no. They've rung a man. He's on a tractor, he's got to change. And he comes across the tarmac in the hat, he's got a box. He doesn't hurry. He's put it underneath and he gives it a bit of a knock, and they go plop. And there's three hundred people with their faces against the windows, going aah. It was two hours. Nobody minded. The pilot had a pot of honey sent him."
 SUBJECT = "A living swarm of honeybees settled on the wing of an airliner, delaying the flight."
-PARTS = {"nucleus": "Pollen", "membrane": "Foam", "cytoplasm": ("Bee", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Pollen", "membrane": "Airport", "cytoplasm": ("Bee", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living swarm of honeybees, and something flat",
     "today": "a man with a box",

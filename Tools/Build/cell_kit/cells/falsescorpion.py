@@ -17,7 +17,7 @@ SEED = 1336
 NAME = "It Is Only Going As Far As the Next Tree"
 DESCRIPTION = "It's about as big as a full stop, it has a scorpion's claws and nothing whatever at the back, and it lives in rotten logs. The trouble with a rotten log is that sooner or later there's no log. It can't fly, and the next one is a quarter of a mile away. So it waits for a beetle. When one comes by it takes hold with one claw, and gets in under the wings, and off they go. There may be six of them in there, all strangers, all not speaking. The beetle gets out at the next dead tree because that is what it wanted anyway. They get off. Nobody says thank you."
 SUBJECT = "A pseudoscorpion hitching a ride on a harlequin beetle, phoresy."
-PARTS = {"nucleus": "Grindstone", "membrane": "Beetles", "cytoplasm": ("Understorey", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Armour", "membrane": "Beetles", "cytoplasm": ("Understorey", "even"), "sky": "Hollowtree"}
 ORIGIN = {
     "maker": "living false scorpions and a beetle that is going somewhere",
     "today": "a creature that travels by holding on to another one",

@@ -17,7 +17,7 @@ SEED = 1587
 NAME = "They Are on the Wrong Side of the Wall"
 DESCRIPTION = "It goes all the way round. It's thirteen miles, it's as high as your chest, there's no cement in it, it's only stones. And you'd look at that and you'd think, that's to keep the sheep in. It's to keep them out. They wanted the grass for the cows, so two hundred years ago they put the sheep on the beach and built a wall and went in for their tea. And there's nothing on a beach. Well, there's seaweed. So they had some of that. It turns out it's all right. They have it when the tide's out, and when it comes in they stand up by the wall and wait, so they've got their own clock, they sleep when it's high and they get up when it's low, middle of the night, it doesn't matter. They've been doing it so long they can't eat grass now, not much, it's bad for them. One of them's got up on the wall and had a look over. It's very green. It didn't know what it was looking at."
 SUBJECT = "North Ronaldsay sheep eating seaweed on the shore outside the sheep dyke, a dry stone wall round the island, Orkney."
-PARTS = {"nucleus": "Pumice", "membrane": "Geese", "cytoplasm": ("Drop", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Fourposter", "membrane": "Viaduct", "cytoplasm": ("Drop", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "living sheep, and a very long wall",
     "today": "somebody who went in for their tea",

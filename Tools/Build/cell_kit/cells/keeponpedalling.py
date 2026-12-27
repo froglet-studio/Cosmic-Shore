@@ -167,7 +167,7 @@ SHOTS = {
     "wing": eye([-640, 900, -560], [100, 600, -100], 104),
     "france": eye([420, -260, 1010], [60, -560, 640], 96),
 }
-PARTS = {"nucleus": "Longship", "membrane": "Shoal", "cytoplasm": ("Gull", "streams"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Longship", "membrane": "Oceanliner", "cytoplasm": ("Gull", "streams"), "sky": "Moonroad"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

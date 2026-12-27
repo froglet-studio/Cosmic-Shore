@@ -264,7 +264,7 @@ SHOTS = {
     "flue": look(2, 0.0, 6, 40, 500, 96),
     "flange": look(5, 2.0, 230, 120, 190, 84),
 }
-PARTS = {"nucleus": "Pterosaurs", "membrane": "Fathoms", "cytoplasm": ("Ash", "streams"), "sky": "Volcanoes"}
+PARTS = {"nucleus": "Pterosaurs", "membrane": "Fathoms", "cytoplasm": ("Cretaceous", "streams"), "sky": "Volcanoes"}
 FLORA = [
     {"species": "TubeWorm", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Anemone", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.3},
