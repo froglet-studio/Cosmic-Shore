@@ -6296,6 +6296,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e7472e8a17cdb01200a71fbb925f38e8, type: 2}
     - {fileID: 11400000, guid: 2caa37c564e24bda4f35656f5aac82f5, type: 2}
     - {fileID: 11400000, guid: bd6165e0679f06cebbf0ed3010f3e65b, type: 2}
+  - Name: LeftRight
+    ElementConfigs:
+    - {fileID: 11400000, guid: da09f23651b044decdb63ba728313a5a, type: 2}
+    - {fileID: 11400000, guid: 3b484d8105b121765eff170694cb49a7, type: 2}
+    - {fileID: 11400000, guid: 2b2d5980666e880b20d5bac9feaaabf5, type: 2}
+    - {fileID: 11400000, guid: 47145da42135176997809dc6c77c4fb5, type: 2}
+  - Name: OneString
+    ElementConfigs:
+    - {fileID: 11400000, guid: 56580aa63b848dc8ff464bb1e67831e2, type: 2}
+    - {fileID: 11400000, guid: 989772f4c249fd7b7f77f67246e49080, type: 2}
+    - {fileID: 11400000, guid: 261023fc36171234c5290355eca91144, type: 2}
+    - {fileID: 11400000, guid: d9bf4bb9d2323a273141d3e52afb8296, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -8427,6 +8439,10 @@ MonoBehaviour:
     Description: "It was never quite there, and everything depends on it. Each element is its own plant."
   - Species: MostlyMiddle
     Description: "Left or right, left or right. And then this, every time. Each element is its own plant."
+  - Species: LeftRight
+    Description: "Every flag you ever saw was doing this. Each element is its own plant."
+  - Species: OneString
+    Description: "One string, and every note it has. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
