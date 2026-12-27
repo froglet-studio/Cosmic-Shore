@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones** (2026-12-25), six cells:
+
+- **It Went Out This Way**: A mountain stuck half way through a doorway, with its trees still on, and nine people pushing and somebody on the top saying to me.
+- **They Started It**: Two orchestras on the tops of two mountains, with the sound of each of them going over the valley in big rings.
+- **Mind Your Heads, Evening Coming In**: The hills being changed for the evening ones, all of them flat and on ropes, with two men holding the sun behind a cloud.
+- **It Has Got Another One Underneath**: A green hill having its winter coat of snow undone at the front and pulled off by the sleeves.
+- **Mrs. Pike Is Still in There Somewhere**: A fog that has set hard, being cut out in blocks, with streets in it and half of a bus and most of a wedding.
+- **No Diving off the Tall Ones**: A swimming baths under a glass roof where clouds sit in the water to be filled up, thin and white at one end and black at the other.
+
 **This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me** (2026-12-25), six cells:
 
 - **This Side Has Got Our Lighthouse**: Two countries that stuck together by mistake, being pulled apart with crowbars, with strings of toffee between them and half of every house on each side.

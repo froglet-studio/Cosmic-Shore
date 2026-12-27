@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Went Out This Way, They Started It, Mind Your Heads, Evening Coming In, It Has Got Another One Underneath, Mrs. Pike Is Still in There Somewhere, No Diving off the Tall Ones". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Went Out This Way**: Fly up the side of it, through the gap at the top of the door, and down past the peak to the kettle.
+2. **They Started It**: Fly from the violins to the bells straight through the middle of all of the rings, then down to the shepherd on the stone.
+3. **Mind Your Heads, Evening Coming In**: Fly up between two of the hills, over the beams, and down the side past the people on the ropes.
+4. **It Has Got Another One Underneath**: Fly in under the coat where it has come off the shoulder, round behind the hill, and down the front past the buttons.
+5. **Mrs. Pike Is Still in There Somewhere**: Fly along the street that they have cut to the bus, then straight up through the hole where the church was.
+6. **No Diving off the Tall Ones**: Fly along the water between the clouds from the showers to the deep end, and up the inside of the slide.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me". Never run in Unity. Toy Box, Cell Selector.
