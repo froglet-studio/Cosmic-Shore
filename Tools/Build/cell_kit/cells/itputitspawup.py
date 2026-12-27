@@ -277,7 +277,7 @@ SHOTS = {
     "lion": eye([-760, 60, -1040], [-640, -160, -300], 86),
     "above": eye([500, 920, -620], [0, 0, -60], 104),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Pawprints", "cytoplasm": ("Burr", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Honeybear", "membrane": "Pawprints", "cytoplasm": ("Burr", "even"), "sky": "Beacon"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

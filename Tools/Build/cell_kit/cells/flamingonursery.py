@@ -17,7 +17,7 @@ SEED = 1445
 NAME = "Grey, and With Their Knees On"
 DESCRIPTION = "They aren't pink. You get pink from what you eat, and all they've had is what comes out of their parents, which is red, and nobody's told them about that either. They're grey, like the inside of a vacuum cleaner, and they've got enormous knees, except that it's the ankle, and they've gone for a walk. It's twenty miles to the water. There are thirty thousand of them, and there's about one grown-up to every three hundred, who hasn't got a whistle. They all look the same. At four o'clock everybody's mother comes back and stands at the edge and shouts, and one of them puts its head up. She'd know him anywhere. He sounds just like he did when he was an egg."
 SUBJECT = "A flamingo creche of grey chicks with adults."
-PARTS = {"nucleus": "DesertRose", "membrane": "Flamingos", "cytoplasm": ("Pappus", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Rockinghorse", "membrane": "Flamingos", "cytoplasm": ("Saltlake", "even"), "sky": "Stillwater"}
 ORIGIN = {
     "maker": "living flamingos whose chicks all walk together",
     "today": "a school trip of thirty thousand",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Look Straight at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Look Straight at It
+  Description: The core is the dark. It is good thick dark, and it has to go on first, and they use a very wide brush. Then they put in the bits. The green ones that go down slowly are done by the big team on the left. There is a man who only does rings. If you have looked at a window then they have to do you a window, and they have got about a second. The worst is when somebody rubs. A bell goes, and it is all hands, and it is the black and white squares, right to the edges, and they have to be moving. Old Albert has got a stool by himself. He does the one little speck that always slides off when you try to look at it. He has done it for sixty years. Nobody has ever had a proper look at it. He says that it is very nice. He says that it has got a boat on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e410b9217d1bdaca86f5dc05fdbc0779, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74c79a2e3233ce09baa947a69da5bec0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 78524200
+    RestlessExitVolume: 78521000
+    FrenzyEnterVolume: 78587600
+    FrenzyExitVolume: 78578000

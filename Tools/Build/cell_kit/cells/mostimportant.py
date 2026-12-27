@@ -128,7 +128,7 @@ SHOTS = {
     "lip": eye([720, 420, -760], [0, 0, 60], 106),
     "above": eye([-200, 1060, -360], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Kelp", "cytoplasm": ("Phage", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Hospital", "cytoplasm": ("Phage", "streams"), "sky": "Shallows"}
 FLORA = [
     {"species": "Pumpkin", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "BleedingHeart", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

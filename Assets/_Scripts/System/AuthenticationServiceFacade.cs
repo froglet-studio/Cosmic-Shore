@@ -61,10 +61,21 @@ namespace CosmicShore.Core
         }
 
         public bool IsSignedIn =>
-            TryGetAuthService(out var svc) && svc.IsSignedIn;
+            TryGetAuthService(out var svc) && HasLiveSession(svc);
+
+        /// <summary>
+        /// True when the SDK holds a session it can still use. The SDK's own <c>IsSignedIn</c> stays TRUE after its
+        /// session expires (com.unity.services.authentication 3.7.3: Authorized, Refreshing or Expired), with the
+        /// access token already cleared, and the SDK never refreshes an expired session by itself. Every "already
+        /// signed in" fast path in this file asked <c>IsSignedIn</c>, so a sign-in asked for after an expiry was
+        /// answered "already signed in" and announced without one request sent. Bug hunt 2026-12-27.
+        /// </summary>
+        internal static bool HasLiveSession(bool sdkSignedIn, bool sdkExpired) => sdkSignedIn && !sdkExpired;
+
+        static bool HasLiveSession(IAuthenticationService svc) => HasLiveSession(svc.IsSignedIn, svc.IsExpired);
 
         public string PlayerId =>
-            TryGetAuthService(out var svc) && svc.IsSignedIn ? svc.PlayerId : string.Empty;
+            TryGetAuthService(out var svc) && HasLiveSession(svc) ? svc.PlayerId : string.Empty;
 
         public bool SessionTokenExists =>
             TryGetAuthService(out var svc) && svc.SessionTokenExists;
@@ -309,7 +320,7 @@ namespace CosmicShore.Core
                 return;
             }
 
-            if (svc.IsSignedIn)
+            if (HasLiveSession(svc))
             {
                 Log($"Already signed in. PlayerId={svc.PlayerId}");
                 OnSignInSuccess();
@@ -345,7 +356,7 @@ namespace CosmicShore.Core
                 return;
             }
 
-            if (svc.IsSignedIn)
+            if (HasLiveSession(svc))
             {
                 OnSignInSuccess();
                 return;
@@ -409,12 +420,34 @@ namespace CosmicShore.Core
         /// </summary>
         public async Task<bool> TrySignInCachedAsync()
         {
+            bool? signedIn = await RestoreSavedSessionAsync();
+            if (signedIn == null)
+                return false;
+
+            SessionRestoreFailures = signedIn.Value ? 0 : SessionRestoreFailures + 1;
+            return signedIn.Value;
+        }
+
+        /// <summary>
+        /// Signs in again with the saved session after the SDK's session expired, without UI. True when the player
+        /// is signed in afterwards, false when the try failed, null when there was nothing to try: with no saved
+        /// session it does nothing, a new guest is never made here.
+        ///
+        /// <para>It is <see cref="TrySignInCachedAsync"/> without the launch's restore-failure count, which belongs
+        /// to the sign-in window's decisions at boot. <see cref="ExpiredSessionSignIn"/> decides WHEN this runs: a
+        /// sign-in raises <c>OnSignedIn</c> again, and in a game scene that re-runs the multiplayer setup.</para>
+        /// </summary>
+        public Task<bool?> SignInAgainAfterExpiryAsync() => RestoreSavedSessionAsync();
+
+        /// <summary>Null when there was nothing to try (no service, no saved session and no sign-in in flight).</summary>
+        async Task<bool?> RestoreSavedSessionAsync()
+        {
             await EnsureInitializedAsync();
 
             if (!TryGetAuthService(out var svc))
-                return false;
+                return null;
 
-            if (svc.IsSignedIn)
+            if (HasLiveSession(svc))
             {
                 OnSignInSuccess();
                 return true;
@@ -422,7 +455,7 @@ namespace CosmicShore.Core
 
             bool signInInFlight = SignInInFlight;
             if (!signInInFlight && !svc.SessionTokenExists)
-                return false;
+                return null;
 
             Log(signInInFlight
                 ? "A sign-in is already in flight - joining it instead of starting a second one."
@@ -432,9 +465,7 @@ namespace CosmicShore.Core
             // throws - so there is no second AuthState.Failed to stamp here.
             await SharedSignInAsync();
 
-            bool signedIn = TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
-            SessionRestoreFailures = signedIn ? 0 : SessionRestoreFailures + 1;
-            return signedIn;
+            return TryGetAuthService(out var afterSignIn) && HasLiveSession(afterSignIn);
         }
 
         public void SignOut(bool clearSessionToken = false)
@@ -594,7 +625,7 @@ namespace CosmicShore.Core
 
         void HandleSdkSignedOut() => OnMainThread(() => OnSignedOut("Auth event: SignedOut"));
 
-        void HandleSdkExpired() => OnMainThread(() => OnSignedOut("Auth event: Session Expired"));
+        void HandleSdkExpired() => OnMainThread(() => OnSignedOut("Auth event: Session Expired", expired: true));
 
         /// <summary>Mirror image of <see cref="WireAuthEventsOnce"/>. See <see cref="_liveInstance"/>.</summary>
         void Unsubscribe()
@@ -676,7 +707,14 @@ namespace CosmicShore.Core
             authenticationData.OnSignInFailed?.Raise();
         }
 
-        void OnSignedOut(string reason)
+        /// <summary>
+        /// Raised on the main thread after the mirror says signed out and <c>OnSignedOut</c> has been raised. True
+        /// when the SDK's session EXPIRED (the player did not sign out, and the saved session can sign in again);
+        /// false for a sign-out. <see cref="ExpiredSessionSignIn"/> is the listener.
+        /// </summary>
+        public event Action<bool> SessionEnded;
+
+        void OnSignedOut(string reason, bool expired = false)
         {
             _successNotified = false;
 
@@ -686,6 +724,7 @@ namespace CosmicShore.Core
 
             Log(reason);
             authenticationData.OnSignedOut?.Raise();
+            SessionEnded?.Invoke(expired);
         }
 
         void Log(string msg)

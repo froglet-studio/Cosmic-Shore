@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got as Far as the Skirting Board Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got as Far as the Skirting Board
+  Description: There's some people at a university, and they've had a think, and they've built a car for a fish. It's a tank, it's on four wheels, there's a camera on a stick looking down, and if he swims to the front it goes forwards. If he goes to the side, it goes that way. And they've put him in it. And he's gone along, and he's gone, hello. And the wall's moved. They'd put a pink card on the far wall, and if he bumped it he got a pellet. It took him about ten goes. And there was one of them, he was called Mr Darcy, he was very good. He could do it from anywhere. They'd put him in the corner, they'd put other coloured ones up to be mean. He's there. He'd had to back up. He's a fish, he's never seen a wall from this side. And he's doing about as fast as you'd push a trolley. And the cleaner's come in, and it's half past six, and it's gone past her down the corridor with its indicator on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a1e15d3ab8ed10188acd68b1beba4e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd54b8dd401c5fed1a8b7706be302e34, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 78059200
+    RestlessExitVolume: 78056000
+    FrenzyEnterVolume: 78107600
+    FrenzyExitVolume: 78098000

@@ -27,5 +27,44 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   a guitar or a fiddle needs its face to the camera for the same reason.
 - **Strands wound right round the core make a closed bud.** Leave a third of the turn open on the camera's side (pulled sugar).
 - **Keep heads out of the corners.** A horse's and a cow's head were cut off by the outer limit of 1,176: shrink or move the whole animal in, never the head alone.
+- **The first camera looks level at the core, so a wide skirt, brim or tray above it is seen from below and hides whoever wears it.** The Red Shoes' dancer
+  vanished behind her own dress. Make it a steep bell no wider than the core and lift the person above its edge.
+- **Fan out from behind the core.** The Hydra's nine necks rise behind it and open like a hand, so all nine heads read at once. The same necks in front fused
+  into one mass (Scylla).
+- **Give the core a job in the face.** Odin's core is his one eye, with two rings of eyelid round it, and it is the clearest face of all: one eye, a nose
+  to one side, and a hat that hides the rest. The Canterville Ghost's core is his open mouth. Build the socket first and the head round it.
+- **Roll it up, and look in at the end.** A carpet, a scroll or a leaf rolled along the line of the camera shows its whole spiral round the core.
+- **Nothing pale in front of the core.** King Alfred's smoke hid the fire until only two of eleven cakes smoked, one on each side.
+- **A post never stands at the front.** With six posts in a ring, start the ring at 0 degrees, so that the camera looks between two of them (Guy Fawkes).
+- **Anything flat that floats must lean** (from the cell parts, PR 3953). Each floating piece turns to face the crystal with its top up, so flat petals,
+  coins and stars hung level and a pilot flying level saw only a dash. Lean the drawing 30 to 50 degrees. To check any small thing cheaply, crop a fifth of
+  a picture from the game and enlarge it.
+- **A thing with wings is never drawn head on.** Amelia Earhart's aeroplane was a dot with a line through it until the whole of it was banked and turned
+  a third of the way round. The same goes for a bow, a sword and a fan.
+- **Cut the front out of a pit.** Dante's nine circles read from the first camera because a third of every ring is missing on that side; from above the
+  same rings are whole. A funnel, a theatre and a well want the same cut. Let each ring's own colour run down on to the wall under it, or the wall wins.
+- **Two people in one are split down the middle, a team to each side.** Mulan is half soldier and half daughter, and the seam runs through the core.
+- **A big person's head goes above 480 only if what matters is lower down.** The Mountain King's face is cut off by the first camera, and it is his nose, his
+  arms and his feet that say who he is.
+- **A face over a rim leans out over it.** Krampus was hidden by his own basket until his head came forward past the edge; Davy Jones's was a dot behind his
+  chest until it moved in front of the lid.
+- **A word is written on a flat board, one letter's width apart.** Round a curved fence CROATOAN lost its first and last letters. Letters of nineteen by
+  twenty, five wide and seven high, on a board of another team read from the first camera.
+- **A cloak or a wing is a fan with even angles.** Step the angle evenly, and let each plate's width be its own radius times that step. Dracula's first cloak
+  bunched its ribs together and lost 230 of its 301 plates to each other.
+- **A beard, a mane or a fringe needs something solid behind it.** Blackbeard's plaits were crumbs until there were nine, set wide, in front of one panel.
+- **A skull or a mask goes in profile, with the core for its eye** (the Mari Lwyd). A floating island is a wide flat plate with the core on top (Laputa).
 - **For a shot inside a street or a hall, stand on its middle line and look a long way down it**, a little above the heads. Try fifty places near the one that you want by sum before drawing,
   and keep the one whose nearest prism is 30 or more away. A camera moved by eye usually lands in somebody's hat.
+- **Anything that has to be seen stands under 600 above the middle.** The angel on Tosca's castle, at 760 to 1,050, was cut off by the first camera. When a
+  tall thing cannot come down, put the second half of the story on the rim beside it (Tosca on the wall) and give one shot from the rim's own height.
+- **A cup, a cradle or a boat holds the core only if its near side is low.** Socrates' cup hid the core until its rim came down to 20 under the middle; the
+  cradle of Finn McCool has its front cut away; Lohengrin's boat shows because it rises only at its two ends.
+- **An arc over the core tells a thing in order.** Deucalion's stones leave the hand round, go soft at the top and come down as people. Two arcs, one to each
+  side and at different depths, never cross.
+- **A sound is an outline said three times.** The Tell-Tale Heart beats as three hearts, each larger and further from the core, in front of it and behind it.
+  An outline in front of the core needs to clear it in depth only, so it may be as small as you like.
+- **Lay threads along the line of the camera.** The warp of Silas Marner's loom runs from back to front above and below the core: thin lines that all point at
+  it, and it is never covered.
+- **A solid thing is a stack of rows, not two leaning sticks.** The points of Ariadne's crown were scaffolding until each was four plates, then three, two, one.
+- **Turn a rolled thing's axis toward the camera** (Peter Schlemihl's shadow). A house in water is the same house upside down, a third darker (Usher).

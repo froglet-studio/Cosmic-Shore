@@ -16,7 +16,7 @@ KEY = "weta"
 SEED = 1236
 NAME = "Back in the Spring"
 DESCRIPTION = "It is a cricket about the size of a mouse, and it lives under a stone near the top of a mountain where the nights are ten below. It does not hibernate, and it does not go anywhere warm. It just freezes. Its blood goes to ice and its heart stops, and it stands there with one foot up like something in a museum. Then the sun gets round to the stone, and it puts the foot down. Come in between the feelers, over its back, down past the big spiny knees, and in under it where the core is keeping one small part of it warm."
-PARTS = {"nucleus": "Igloo", "membrane": "Foam", "cytoplasm": ("Thaw", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Toaster", "membrane": "Foam", "cytoplasm": ("Thaw", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living weta under a stone on a mountain",
     "today": "a creature that freezes has died",

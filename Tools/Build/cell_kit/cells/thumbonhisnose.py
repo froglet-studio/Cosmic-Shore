@@ -372,7 +372,7 @@ SHOTS = {
     "neck": look(spot(2.50, 0.78) * 620, spot(2.95, 0.94) * 590, 104, spot(2.8, 0.9)),
     "far": look(F * -700 + S * -720 + UP * 560, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Tortoises", "membrane": "Dinosaurs", "cytoplasm": ("Fossils", "layers"), "sky": "Longnecks"}
+PARTS = {"nucleus": "Tortoises", "membrane": "Dinosaurs", "cytoplasm": ("Longago", "layers"), "sky": "Longnecks"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

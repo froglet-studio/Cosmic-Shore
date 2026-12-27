@@ -16,7 +16,7 @@ KEY = "hoodedseal"
 SEED = 1205
 NAME = "Please Do Not Pop It"
 DESCRIPTION = "He can blow the top of his head up like a cushion, and that would be enough for most people, but he can also shut one nostril and blow the inside of his nose out of the other one, until it is a red balloon as big as his head. Then he shakes it, and it pings. She is over there, on the ice, looking at something else. Go in between the seams of the balloon, round the core, out along the neck to his nose, over the top of his head, and across the ice to see what she thinks."
-PARTS = {"nucleus": "Biplanes", "membrane": "Icebergtall", "cytoplasm": ("Snowflake", "even"), "sky": "Icecave"}
+PARTS = {"nucleus": "Biplanes", "membrane": "Icebergtall", "cytoplasm": ("Coastguard", "even"), "sky": "Icecave"}
 ORIGIN = {
     "maker": "two living hooded seals on the pack ice",
     "today": "a display is something you wear",

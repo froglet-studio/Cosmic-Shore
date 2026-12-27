@@ -185,7 +185,7 @@ SHOTS = {
     "ground": by(2, -120, 260, -210, 300, 96),
     "above": by(3, 200, -330, 230, 0),
 }
-PARTS = {"nucleus": "Moire", "membrane": "Buildingsite", "cytoplasm": ("Filings", "streams"), "sky": "Pylons"}
+PARTS = {"nucleus": "Magnet", "membrane": "Buildingsite", "cytoplasm": ("Filings", "streams"), "sky": "Pylons"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "SeaPen", "element": "Mass", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},

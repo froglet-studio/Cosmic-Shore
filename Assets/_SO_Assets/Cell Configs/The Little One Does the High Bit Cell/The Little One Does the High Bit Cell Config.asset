@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Little One Does the High Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Little One Does the High Bit
+  Description: There's a zoo, it was wet, there was nobody in. And the lady that does the otters, she's had an idea, she's got a keyboard off her nephew. It's got a drum on it, it's got a samba. And she's put it down and she's thought, they'll chew it. And they've had a look at it. And the big one's put a hand on it, and it goes bong. They've got proper hands, they're like little gloves. And he's looked at his hand. And then he's gone bong again. Well, that's it, they're all on it. They're stood up at it, there's three of them, going like that, like typists. The old one does the low end, he just does the one note, he's happy with that. Mum does the middle. And the little one does the high bit. She's no idea when to stop. They've had people from the television. And there was a proper musician came and he listened to the whole of it, and he said, well, it's not in any key. And the old one looked at him, and went, bong.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f2a777761834e5fddee28b9ff8bc7fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3dba25accdf932a3d6a60379ff501632, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 53933200
+    RestlessExitVolume: 53930000
+    FrenzyEnterVolume: 53980600
+    FrenzyExitVolume: 53971000

@@ -206,7 +206,7 @@ SHOTS = {
     "keys": eye([260, -200, -1130], [0, -330, -300], 98),
     "paper": eye([160, 930, -640], [0, 640, 200], 100),
 }
-PARTS = {"nucleus": "Reels", "membrane": "Telegraph", "cytoplasm": ("Spark", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Puzzlecube", "membrane": "Telegraph", "cytoplasm": ("Spark", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

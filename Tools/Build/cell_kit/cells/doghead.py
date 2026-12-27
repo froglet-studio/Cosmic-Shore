@@ -17,7 +17,7 @@ SEED = 1533
 NAME = "You Said a Word It Knows"
 DESCRIPTION = "You were only talking. You were on the telephone, and you were saying it had been a long week, and you said you might go for a walk. And there's a face. It wasn't there before. It's got its head over on one side as far as it'll go, one ear's up and one's fallen over, and it's looking at your mouth. It heard one. It was in the middle, there, it went past very quickly. So it puts its head over on the other side in case it comes out of that ear. You've said no. You've said not now, you've said later, and it's got later, it's been told that one before. And now you're spelling it. You've spelt it out loud to somebody, one letter at a time, and it's gone to get the lead."
 SUBJECT = "A dog tilting its head on one side at the word walk, a whole face."
-PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Paw", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Bellowscamera", "membrane": "Veins", "cytoplasm": ("Paw", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "living dogs, and somebody on the telephone",
     "today": "somebody who's nearly got it",

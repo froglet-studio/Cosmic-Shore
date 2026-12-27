@@ -16,7 +16,7 @@ KEY = "saiga"
 SEED = 1224
 NAME = "The Nose Is for the Weather"
 DESCRIPTION = "In summer the steppe is mostly dust, and there are a hundred thousand of them running in it, and the nose takes the dust out. In winter it is forty below, and the nose is full of small warm corridors, and by the time the air has gone all the way round it is fit to breathe. So it is an antelope, with everything an antelope has, and on the front there is this. Come in with the dust, round the core, up one nostril as far as you like, out and over the bridge between the eyes, and up a horn, which has rings to count."
-PARTS = {"nucleus": "Cattle", "membrane": "Pawprints", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Accordion", "membrane": "Pawprints", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "living saiga on a cold steppe",
     "today": "a creature breathes whatever air it is given",

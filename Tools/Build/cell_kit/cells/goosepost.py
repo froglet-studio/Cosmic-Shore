@@ -17,7 +17,7 @@ SEED = 1499
 NAME = "He Has Got One for Number Twelve"
 DESCRIPTION = "He doesn't mind dogs. He's got biscuits for dogs. He's been doing this for twenty-two years and he's been bitten by a horse, and he's standing at the end of the path at number twelve with his hand on the gate, looking. It's quiet. He can see the door. It's about nine yards. So he goes, quickly, on the grass so that it doesn't crunch, and he's got it half way in the letterbox, and there's a noise behind him like somebody letting a tyre down. It's got both of its arms out. It's got its neck flat along the ground and its tongue's got teeth on it, all the way down the sides, he didn't know that. It isn't even theirs. It came for the summer. There's letters all over the garden. He goes round by the back now and gives them to the lady at fourteen."
 SUBJECT = "A goose chasing a postman out of a garden."
-PARTS = {"nucleus": "Bud", "membrane": "Marshdawn", "cytoplasm": ("Mailroom", "even"), "sky": "Steeples"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Marshdawn", "cytoplasm": ("Mailroom", "even"), "sky": "Steeples"}
 ORIGIN = {
     "maker": "living geese, and somebody with a letter",
     "today": "somebody who lives here now",

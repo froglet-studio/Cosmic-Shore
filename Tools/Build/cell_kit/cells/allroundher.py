@@ -171,7 +171,7 @@ SHOTS = {
     "him": eye([880, -420, -790], [-120, -160, -40], 104),
     "edge": eye([1080, 260, -480], [0, 60, 60], 100),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Bunting", "cytoplasm": ("Dart", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Golfgreen", "membrane": "Bunting", "cytoplasm": ("Dart", "even"), "sky": "Sundown"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},

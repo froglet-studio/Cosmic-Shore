@@ -17,7 +17,7 @@ SEED = 1388
 NAME = "It Is Only Until the Eagle Goes"
 DESCRIPTION = "It's a deer the size of a rabbit, near enough, and it has got teeth like a very small vampire. It isn't a deer really, or a mouse, or a pig, though it's been called all three to its face. An eagle came over. It walked straight into the river and it kept on walking, and now it's strolling along the bottom, treading on the stones, letting out one bubble at a time. It can do that for four minutes. Upstairs there's a round shiny ceiling with an eagle in it going round and round. Whales began like this. Somebody about this big went in to get away from somebody, and it was quiet, and nobody was there, and they thought they'd just stay for a bit."
 SUBJECT = "A water chevrotain, a mouse deer, walking along the river bed underwater to hide from an eagle."
-PARTS = {"nucleus": "Waterlilies", "membrane": "Kelp", "cytoplasm": ("Pond", "streams"), "sky": "Gullet"}
+PARTS = {"nucleus": "Waterlilies", "membrane": "Riverbank", "cytoplasm": ("Pond", "streams"), "sky": "Gullet"}
 ORIGIN = {
     "maker": "living chevrotains, and a river deep enough to walk under",
     "today": "a small animal hiding where it can't breathe",

@@ -16,7 +16,7 @@ KEY = "selfie"
 SEED = 1292
 NAME = "Who Does the Picture Belong To"
 DESCRIPTION = "A man went to the jungle to photograph some monkeys and they wouldn't look at him. So he put the camera on its legs and stood back, and somebody else came and had a go. It liked the noise. It liked the face in the glass even better, and it gave it a big smile, and pressed, and pressed. Most of them were of the ground. One of them was the best photograph that anybody has ever taken of a monkey. Then the lawyers came, and they were at it for years."
-PARTS = {"nucleus": "Iris", "membrane": "Monkeys", "cytoplasm": ("Tropics", "even"), "sky": "Downtown"}
+PARTS = {"nucleus": "Safarijeep", "membrane": "Monkeys", "cytoplasm": ("Tropics", "even"), "sky": "Downtown"}
 ORIGIN = {
     "maker": "a living macaque with something that isn't its own",
     "today": "a creature that is interested in itself",

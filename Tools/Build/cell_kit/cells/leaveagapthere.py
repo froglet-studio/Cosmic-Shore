@@ -156,7 +156,7 @@ SHOTS = {
     "gaps": eye([-420, 240, -420], [900, -40, 500], 100),
     "side": eye([-760, 420, -880], [0, -60, 0], 112),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Bottles", "cytoplasm": ("Confetti", "even"), "sky": "Letter"}
+PARTS = {"nucleus": "Weighingscales", "membrane": "Bottles", "cytoplasm": ("Confetti", "even"), "sky": "Letter"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

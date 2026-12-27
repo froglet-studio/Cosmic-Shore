@@ -201,7 +201,7 @@ SHOTS = {
     "log": eye([260, -260, -1060], [0, -420, 0], 96),
     "behind": eye([420, 420, 1000], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Flock", "membrane": "Contours", "cytoplasm": ("Drop", "streams"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Flock", "membrane": "Shipyard", "cytoplasm": ("Drop", "streams"), "sky": "Moonroad"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

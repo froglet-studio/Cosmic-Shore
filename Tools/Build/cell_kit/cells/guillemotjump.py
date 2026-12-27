@@ -17,7 +17,7 @@ SEED = 1507
 NAME = "Your Father Is Down There Somewhere"
 DESCRIPTION = "It's three weeks old and it's about as big as an orange and it's lived all its life on a shelf. It's got no wings to speak of. It gets to about nine at night and there's a noise from the sea, it's four hundred feet down, and it's dark, and it's its father. He's shouting. There's a thousand fathers down there and they're all shouting. And it knows which one. It goes to the edge and has a look, and it goes back in. Then it goes to the edge. And then it's stepped off, it's got its feet out and its little arms out and it's coming down like something you'd drop. It bounces, sometimes. It gets up. And he's there, he comes over the water to it as fast as he can go, and they touch noses, and they turn round and swim to Norway. Its mother stays and tidies up."
 SUBJECT = "Guillemot chicks jumping off a sea cliff to their fathers."
-PARTS = {"nucleus": "Splash", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Splash", "membrane": "Seacliff", "cytoplasm": ("Feather", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "living guillemots, and a long way down",
     "today": "somebody very small who's heard his father",

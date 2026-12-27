@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Monday Is Made from What Is Left Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: Monday Is Made from What Is Left Over
+  Description: The core is Friday. It is having its last polish. They take a lot of trouble over a Friday, and you can tell. Saturday and Sunday are on the line behind it, and they have come out rather small, as they always do, and nobody has ever found out why, because the moulds are the same size. Wednesday has got a flat bit. Tuesday is perfectly all right, and nobody has ever asked for one. Then they sweep the floor. They sweep up all of the ends, and the bits of string, and the cold tea, and whatever is under the bench, and they press it all together very hard, and that is Monday. It comes out heavy. They have to send it down on its own. Somebody did put a biscuit in one, once, and there were letters.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78f3716b082f7ae17fa8605fc4c6497e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db2c69ee86902caeca4a077786f49224, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 140112200
+    RestlessExitVolume: 140109000
+    FrenzyEnterVolume: 140173600
+    FrenzyExitVolume: 140164000

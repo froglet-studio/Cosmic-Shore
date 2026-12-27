@@ -165,8 +165,10 @@
 - **By hand, 2026-12-27 (662 branches): 344 open, 29 being checked after a fix** (373 issues; 363 and 10 before the
   marks). The hunt ran on `Ys-work`, where Yash now works and tests (fixes land there; he promotes to
   `bleeding-edge`). It began with the merge of `bleeding-edge` into `Ys-work` (`5fe14386b6`): Amoebius's build of the
-  game's scripts and Unity's own compiler run outside the editor both give 0 errors. No Unity editor opened the
-  branch during the hunt, so the import of the merge's 87,000 files and every edit-mode test are still to run.
+  game's scripts and Unity's own compiler run outside the editor both give 0 errors. Yash opened the
+  Unity editor on the merge commit at the end of the hunt (20:25): its first script compile built all seven project
+  assemblies with 0 errors (142 warnings). That compile is of the merge only; the hunt's own fixes have been compiled
+  outside the editor only, and every edit-mode test is still to run.
   Bidipta's fifteen open errors (one play run on 2026-12-24, 09:32 to 10:47 UTC) come down to one event: the editor
   froze for 31 minutes in Skim Race (`stall 1848.9s`, window not focused), the sign-in expired, and the Relay
   connection, the lobby socket and the Friends service all went with it. One of those is a fault in game code and is
@@ -375,7 +377,7 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
-### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; not opened in Unity, no Unity tests run)
+### 2026-12-27 (by hand, on `Ys-work`; Amoebius build 0 errors, Unity's compiler outside the editor 0 errors; the Unity editor compiled the merge `5fe14386b6` with 0 errors, not the fixes; no Unity tests run)
 
 - **E-cbee731a01, E-d8dcb12dd5** "Unable to call FriendsService.ForceRelationshipsRefreshAsync / SetPresenceAsync:
   Friends Service is not initialized" every refresh after a sign-in expires (Bidipta, after a 31 minute editor
@@ -391,6 +393,18 @@ games the daily challenge should offer is its owner's call.
   second sign-in in one session runs every `OnSignedIn` listener again, `MultiplayerSetup.OnAuthenticationSignedIn`
   among them (it starts the host and, in a game scene, raises SessionStarted), so signing in again by itself in the
   middle of a match is a decision for the multiplayer owner and a test, not a blind fix: section 4.
+  **Added the same day, on Yash's yes ("Add it"):** the game now signs in again by itself after an expiry.
+  `ExpiredSessionSignIn` (new, built by `AppManager`) hears the expiry from the facade
+  (`AuthenticationServiceFacade.SessionEnded`, true for an expiry, false for a sign-out) and calls
+  `SignInAgainAfterExpiryAsync`, which uses the saved session and never makes a new guest. It runs only when the app
+  state is MainMenu and `GameDataSO.IsMultiplayerMode` is false; otherwise it is held and tried at the next return to
+  the main menu (a match ending, the app coming back from the background, the network coming back). A failed try is
+  tried again there; a sign-out is never undone. Reading the package for this found a second cause: Unity
+  Authentication 3.7.3 keeps answering `IsSignedIn == true` after its session expired (its token already cleared), and
+  every "already signed in" fast path in the facade asked exactly that, so a sign-in asked for after an expiry was
+  announced without one request sent. The facade now asks `HasLiveSession` (signed in and not expired).
+  `ExpiredSessionSignInTests` (11 tests) hold the decisions; the SDK's expiry itself cannot be planted in an
+  edit-mode test. Compiled outside the editor and by Amoebius (0 errors); not run in Unity.
   `HostConnectionService.HandleSignedOutEvent` has no caller either; wiring it changes what a party does when the
   sign-in expires, so it went to the multiplayer session as a note and was not changed.
 - **E-b1bfa8968e** IndexOutOfRangeException in `Fauna.RearmourBody` (Garrett, twice): the coroutine kept its place
@@ -656,10 +670,13 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
 - **Left on 2026-12-27:**
   - Yash: open Unity on `Ys-work` once (the first import after the merge is long), then run the edit-mode tests;
     the checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27".
-  - Yash (multiplayer owner), a decision: after the UGS sign-in expires (a long freeze, or a phone left in the
-    background past the token's life with no network) the game stays signed out until it is restarted. The remedy is
-    one sign-in again on `Expired` through the shared sign-in path, held back while a match is running; it needs a
-    forced expiry in the editor to test.
+  - Yash, a test only a real expiry gives: the game now signs in again after the UGS sign-in expires (decided and
+    built on 2026-12-27, section 3). It has not run in Unity. A real expiry takes a long freeze or about an hour
+    without network; the checklist has the steps.
+  - Multiplayer: `GameDataSO.IsMultiplayerMode` stays set after a plain return to the menu from a multiplayer match
+    (only `ResetAllData` or the next launch clears it). Any `OnSignedIn` raised in the menu in that state makes
+    `MultiplayerSetup.OnAuthenticationSignedIn` run the game-scene setup from the menu. The new sign-in holds back
+    in that state; the Reconnect path does not check it. Not changed.
   - Multiplayer: `HostConnectionService.HandleSignedOutEvent` has no caller; the vessel pick dropped twice within a
     millisecond at Start in Yash's hub run of 2026-12-26 ("[ArcadeConfigModal] Vessel selection DROPPED - no owned
     local Player resolved", `ArcadeGameConfigureModal.cs`, t=9731 s); the Relay drop group stays open on purpose
