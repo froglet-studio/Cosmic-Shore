@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got Twenty Two Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got Twenty Two Feet
+  Description: The core is the trifle. It is what started it. There was a page called Tom, he was nine, and he had tripped, and a good half of it had gone down the Duke. He ran. He went in under the first thing that there was. It is six yards round and it is all hoops, it is like a cathedral with a frill on, and there was somebody in there already. It was a footman. He put his finger up to his lips and he moved along. There was a man in there who owed the Duke forty pounds. There were two aunts. There was a cello player with a sandwich. And by ten o'clock there were ten of them, and somebody had got the cards out. And she knew. She is not silly, she could hear them bidding. She had been to eleven balls and she had never been asked, she always stands by the plant. And the band struck up. And one of the aunts said, well, come on. They all took hold of a hoop. They went one two three, one two three, all in step, and out she came. She went right down the middle and round by the doors. She went like a ship. Nobody had ever seen anything like it. The Duke stood there with custard on his ear. He went over and he bowed, right down to the floor. And he stayed there. He said, good evening, Tom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6153e584888956f2eae8311990a527d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1de6a7372884e6f4360fec6cf2549c99, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 141998200
+    RestlessExitVolume: 141995000
+    FrenzyEnterVolume: 142060600
+    FrenzyExitVolume: 142051000

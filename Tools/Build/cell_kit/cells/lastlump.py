@@ -6,7 +6,7 @@ import numpy as np
 import quilt as Q
 import room
 import world as W
-from things import arc, Big, ball, box, eye, floor, limb, loose, near_line, picture, seen, stare, turned, angle, choose, hull, line, Big, near_line
+from things import ball, eye, floor, limb, loose, line
 
 KEY = "lastlump"
 SEED = 6209
@@ -271,7 +271,7 @@ def coal(w):
     V = [(0.0, 0.62), (0.52, 0.40), (0.66, -0.12), (0.30, -0.62), (-0.34, -0.58), (-0.68, -0.06), (-0.46, 0.44)]; C = [(0.18, 0.12), (-0.20, 0.02), (0.02, -0.26)]
     w.part = "edge of a face of the coal"
     def seg(a, b, t):
-        L = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(2, int(L / 0.105)); h = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2; [on(w, a[0] + (b[0] - a[0]) * (i + 0.5) / n, a[1] + (b[1] - a[1]) * (i + 0.5) / n, h, (20, 16, L / n * 500 * 0.92), t, 497) for i in range(n)]
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(2, int(L / 0.105)); h = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2; [on(w, a[0] + (b[0] - a[0]) * (i + 0.5) / n, a[1] + (b[1] - a[1]) * (i + 0.5) / n, h - math.pi / 2, (22, 16, L / n * 500 * 0.92), t, 497) for i in range(n)]
     [seg(V[i], V[(i + 1) % 7], GOLD) for i in range(7)]; [seg(C[i], C[(i + 1) % 3], JADE) for i in range(3)]; [seg(C[a], V[b], GOLD) for a, b in ((0, 1), (0, 2), (1, 5), (1, 6), (2, 3), (2, 4))]
     w.part = "side of the coal"; shell(w, lambda d: RUBY, 27, 474.0, 56)
 
