@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FrilledLizard, PorcupineQuills, PlatypusDive, PangolinPup, LemurSun, ScorpionBrood, MammothSnow, AxolotlDrift, HornbillFig (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MammothSnow**: over two thousand tiles, the heaviest here. Watch the frame time with several in view, and see that the coat hides the tops of the legs.
+2. **PangolinPup**: does the pup read as a second animal, or as the mother's own tail?
+3. **ScorpionBrood**: are the young seen as young from above?
+4. **PlatypusDive, AxolotlDrift**: the animal is seen from above and its river bed from the side. Does that hold when you fly round them?
+5. **FrilledLizard**: is the frill one sheet, or spokes?
+6. **PorcupineQuills, HornbillFig, LemurSun**: thin quills, a thin horn, a thin-ringed tail. Do they hold beyond 250 units?
+
 ## 🔴 CraneDance, LeopardBough, BeetleLift, CheetahMound, KiwiEgg, VultureRibs, MacawPair, LadybirdAphids (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

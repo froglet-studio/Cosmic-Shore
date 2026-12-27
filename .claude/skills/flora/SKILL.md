@@ -976,6 +976,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Set the animal beside the one thing only it has.** A round bird with a long bill could be five birds. With an egg a third its size it is a kiwi, certain at first sight.
 * **Ribs that hang straight are legs.** Both judges first saw a caterpillar under the vulture. A rib bows back, then hooks forward, and stops short of the ground.
 * **An animal upside down hides its face behind its arms**: the skunk on its hands failed three times and was dropped.
+* **One part nobody else has.** Frill, quills, bill and paddle, ringed tail, casque, tusks, scales: nine animals chosen for that part alone, all named, most at certainty 5. Ask first what only this animal has, and draw that largest.
+* **A flat animal is drawn from above, over ground seen from the side.** The axolotl face on was a boulder among ferns. From above, with its plumes and finned tail in clear sky, it was itself.
+* **Do not lend an animal another's prop.** The pangolin at a termite hill was an anteater to both judges. Without the hill it was a pangolin.
+* **Look in the scene list first.** A moose in a pond and a pelican with a fish were drawn a second time before anybody looked. `figure_index.py` reads every scene.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
