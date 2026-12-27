@@ -190,21 +190,21 @@ def build(w):
             if t < 0.74 and m not in (0, 9) and (i % 2 if m % 2 == 0 else True) and math.sin(a) < 0.55:
                 continue
             if 465 < np.linalg.norm(q) < 1112:
-                fill(w, q, P(math.cos(a), 0.1 if t < 0.8 else 1.4, math.sin(a)), UP if t < 0.8 else P(-math.sin(a), 0, math.cos(a)), (76, 9, 56) if t < 0.8 else (54, 20, 74), W.BLUE if m in (0, 9) and i % 2 else COT, "the cot was upside down", 446, 1130)
+                fill(w, q, P(math.cos(a), 0.1 if t < 0.8 else 1.4, math.sin(a)), UP if t < 0.8 else P(-math.sin(a), 0, math.cos(a)), (76, 9, 56) if t < 0.8 else (54, 16, 74), W.BLUE if m in (0, 9) and i % 2 else COT, "the cot was upside down", 446, 1130)
     for i in range(22):                                                      # it had got bars
         a = math.tau * i / 22
         if math.sin(a) < 0.6:
             for m in range(11):
                 rx = 575 * (1 - 0.18 * m / 14)
                 q = P(math.cos(a) * rx, -300 + 58 * m, math.sin(a) * rx * 0.9)
-                fill(w, q, P(math.cos(a), 0, math.sin(a)), UP, (30, 13, 55), W.BLUE if m % 5 == 2 else COT, "it had got bars", 446, 1130)
+                fill(w, q, P(math.cos(a), 0, math.sin(a)), UP, (30, 13, 55), W.BLUE if m % 3 == 2 else COT, "it had got bars", 446, 1130)
     for e in (-1, 1):                                                        # and its rockers were in the air
         for i in range(19):
             a = 0.10 + (math.pi - 0.20) * i / 18
             q = P(360 * e, 330 + 520 * math.sin(a) * 0.95, 560 * math.cos(a) * 0.9)
             q = P(360 * e, 1000 - 420 * (1 - math.sin(a)), 470 * math.cos(a))
             if np.linalg.norm(q) < 1112:
-                fill(w, q, P(0, math.sin(a), math.cos(a)), P(0, math.cos(a), -math.sin(a)), (62, 11, 78), W.BLUE if i % 4 == 0 else COT, "its rockers were in the air", 446, 1130)
+                fill(w, q, P(0, math.sin(a), math.cos(a)), P(0, math.cos(a), -math.sin(a)), (62, 11, 78), W.BLUE if i % 2 == 0 else COT, "its rockers were in the air", 446, 1130)
         for z in (-260, 260):
             rod(P(330 * e, 560, z), P(350 * e, 860, z), 36, COT, "its rockers were in the air", 46)
     c = P(560, -830, -330); f = W.unit(P(-0.62, 0.0, -0.78)); s = np.cross(UP, f)  # he was the best dog that he had
@@ -267,7 +267,7 @@ def build(w):
         for k in range(-13, 14):
             q = P(66 * i, -965, 66 * k)
             if np.linalg.norm(q) < 1112:
-                fill(w, q, UP, X, (62, 7.5, 62), W.BLUE if (i + k) % 3 else COT, "he made him a big grave", 446, 1130)
+                fill(w, q, UP, X, (62, 7.5, 62), W.BLUE if (i + k) % 5 else COT, "he made him a big grave", 446, 1130)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "he was only hungry", "he did not stop", "limb", "he was so pleased to see him", "there was a wolf and it was dead", "it had got bars", "the blankets were everywhere", "its rockers were in the air", "the cot was upside down", "he made him a big grave")
