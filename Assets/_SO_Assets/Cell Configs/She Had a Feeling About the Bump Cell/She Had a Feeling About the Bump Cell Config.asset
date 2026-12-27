@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Feeling About the Bump Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Feeling About the Bump
+  Description: There was a lady and she had some bumps in her garden, great big ones, by the river. And her friend saw some soldiers walking about on them at night, and they were not there. So she got a man on a bicycle from the museum, and he talked like the people round there, and he had never been to a proper school for it. And he dug it with a coal shovel and a pastry brush. And he found a bit of iron, and he knew what it was. It was a rivet. And then there was another one. And they went all along in rows, and it was a boat. And there was no wood at all. It had all gone. But it had pressed itself into the sand, so there was every plank, only it was made of nothing. And somebody had pulled it up from the river, the whole thing, and put it in a hole and put a hill on it, for a king. And in the middle there was a room. And there was a helmet in a hundred bits, and it has got a face, and its eyebrows and its nose and its moustache are a bird. And there was a gold buckle, and a purse with no purse left. And there was not a king. They looked for him everywhere. And she said, they can have it all, for the museum. And then there was a war on, so it went down in a tube station. And somebody drove tanks over the boat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9142c2a05d74d773ade06e6b10a2d272, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a778c53c2a15b524e91129430bcd80a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d6fb0c8f75d2b9080cce80b4dcdaf9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 22932200
+    RestlessExitVolume: 22929000
+    FrenzyEnterVolume: 22978600
+    FrenzyExitVolume: 22969000
