@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Going Up, Mind the Whale**: Fly straight up the inside of the shaft past all of the doors, and get off at the top where it is dark again.
+2. **They Have Asked It to Wait Until Four**: Fly down the middle from one beach to the other, past the wrecks and the place where the wall has a bulge in it.
+3. **It Will Have Shrunk a Bit**: Fly along under the lines between the front doors, round the church that has been wrung out, and down to the tubs at the river.
+4. **Do Not Shake the One from Scotland**: Fly down the middle between the shelves, into the jar with its lid off, and back up inside the wind.
+5. **It Gets into the Corners**: Fly along in front of the point of it, between the mountains that are left, then back over the smooth part where it has been.
+6. **Children Must Be Held**: Fly out over the railing, drop down beside the water, and come back between the legs of the elephants.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back". Never run in Unity. Toy Box, Cell Selector.

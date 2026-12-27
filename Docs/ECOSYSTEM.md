@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Going Up, Mind the Whale, They Have Asked It to Wait Until Four, It Will Have Shrunk a Bit, Do Not Shake the One from Scotland, It Gets into the Corners, Children Must Be Held** (2026-12-25), six cells:
+
+- **Going Up, Mind the Whale**: A lift that goes from the mud at the bottom of the sea up through the fish, the waves, the gulls and the clouds to the stars, with a door on every floor.
+- **They Have Asked It to Wait Until Four**: The sea standing up on both sides like two walls as high as a church, while a village goes along the bottom picking up shells.
+- **It Will Have Shrunk a Bit**: A whole town washed and pegged out by its roofs on three lines between two mountains, with the people still in it.
+- **Do Not Shake the One from Scotland**: A cellar where storms are kept in jars, with a gale out of the biggest jar going round and round along the roof.
+- **It Gets into the Corners**: A flat iron as big as a ferry, with eleven people on the handle, going over a range of mountains to make them flat.
+- **Children Must Be Held**: The edge of the world, with all of the sea going over it, a railing, a telescope and a shop, and the four elephants underneath.
+
 **It Has to Be Level All the Way Round, It Is Always Teatime at Number Nineteen, Mind the Fish at That End, It Has Got About a Week Left in It, It Is Rather Strong on the Dark Side, That One Always Hangs About at the Back** (2026-12-25), six cells:
 
 - **It Has to Be Level All the Way Round**: Nine painters on ladders in small boats, painting in the line where the sea stops and the sky starts, all the way round the world.
