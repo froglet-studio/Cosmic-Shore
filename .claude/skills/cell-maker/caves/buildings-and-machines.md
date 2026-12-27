@@ -233,3 +233,10 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A clock with two halves of a colour** and one pair of hands over the join is the cheapest way to say that a clock has two sides to it, a kitchen side and a dining room side, a day side and a night side.
 - **A bridge in mid air** is a single row of planks across the whole view with a little sag, two thin ropes, a ledge at each end where the queue stands, cliffs both sides and nothing at all between them and the river far below.
 - **A dodgem car** is an oval of bumper plates, two body ovals, two lamps, a wheel and a pole up to a net overhead with sparks where the pole touches it; seven of them round a ring, each driver in a different hat, is the whole ride.
+
+## Workshops, taps and streets (2026-12-27, batches 396 to 407)
+
+- **A wind you can see**: a ball of thirty odd bands of string, eleven wide ribbons that leave it at a slant and end in a curl, and hats caught in it. Ribbons that hug the ball cannot be seen; they must stand 300 out from it.
+- **A rose window** is the front of the ball: twelve spokes and twelve small rings on the ball itself in gold, glass between them in three colours, and a dark back so that the lamp does not wash it out.
+- **A tap**: a brass ball, a cross handle on a stem, a spout of five rings that comes forward and turns down, and water in rings to the floor. Write COLD on it.
+- **A square of houses** behind the core belongs on a circle of 850, starting at y -500. At 925 and -520 the first floor is already outside the cell and the whole street goes missing without a word.

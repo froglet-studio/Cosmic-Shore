@@ -205,3 +205,14 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A fox** is a round gold head with tall ears, white cheeks swept back and down, and a long nose of four rings that turn pale half way; the white tip on the tail finishes it. **A sheep** is a dark face with ears out level, in a heap of pale plates each turned its own way.
 - **A fish tail held in a beak or a hand** must hang DOWN and stay smaller than the animal's own eyes, or the eye reads it as part of the face.
 - **Penguins, or any birds in a uniform**, stand SIDE BY SIDE, never one behind another, or the queue reads as one animal.
+
+## Faces as big as the core, and the pair in front (2026-12-27, batches 396 to 407)
+
+- **An octopus**: a cyan ball with glasses (two rings joined by three plates), a smile, pale spots on top, and eight arms of rings that go down, out and up, each narrower to the end, with a row of small rings for the suckers. Each hand holds a thing that tells the story.
+- **A walrus**: two gold cushions of five rings, a round violet nose, seven pale whiskers a side, two tusks down to the floor, and a cap with a peak.
+- **A sleeping cat**: a gold ball, two ears of plates that get narrower, three stripes, shut eyes with lashes, a nose of three plates, a mouth of two hooks and three whiskers a side in four long plates.
+- **A chick**: a beak of seven rows, wide in the middle, with one pale row for the line between the halves. A flat pair of bars reads as a mouth and not as a beak.
+- **A crescent moon** is rows of plates between two circles; the eye goes in the thick part, not on the inside edge.
+- **A pigeon as tall as a man** needs a round head, two bands of colour at the neck and a breast of twelve rings. The small bird made bigger came out as a box.
+- **People made of dust**: a soft middle and about a hundred thin plates standing out every way, with round gold eyes. One of the best new makes of person, and it costs little.
+- **A goldfish, a pilot fish or any fish that stands up** in front: thirteen rings, pale at the front, eyes turned a little to the sides, a round mouth, and clothes.

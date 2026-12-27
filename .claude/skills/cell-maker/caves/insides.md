@@ -238,3 +238,9 @@ every seam (They Had to Use What There Was).
 - **A fish bowl** is thin ribs and three thick rings, open between, never a skin of plates. Put the FISH on the core, as big as the ball, and the big tank behind him on the far wall: a fish drawn small inside a bowl could not be found at all.
 - **The inside of a coat pocket** is known by the things in it, not by its cloth. A plain striped ball of cloth said nothing; a huge mint with its wrapper twisted at both ends, stuck with fluff and a ticket, and four fingers coming in at the top, said it at once.
 - **Paper behind which an animal is caught** is the pattern of the wallpaper itself, pushed forward in the animal's outline, in one flat colour: a smooth bulge that keeps the wallpaper's own pattern across it cannot be seen.
+
+## Inside a whale, and inside a tortoise's sea (2026-12-27, batches 396 to 407)
+
+- **Ribs of a whale**: ten hoops of pale plates along the way in, 140 apart, plates between them in two colours with one in three left out, a gold backbone, two long benches and straps. The hoops running away behind the core are the picture.
+- **The top of the sea seen from below**: four rings of plates at y 318, from 560 out, with a gentle wave in them, the bottoms of boats let in, and a gap at the front so that it does not hide the core.
+- **A suit of armour**: leave an opening in the front of the helmet with a gold line round it and let the bare core shine in it, and stand somebody small on the edge.

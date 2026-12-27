@@ -175,3 +175,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Ask who the cell is about, and make THEM the core.** Six of these were first drawn with the scene on the core (a stage, a bowl, a coat, a punch bowl, a hill) and the hero as a small figure in front, and all six were dull. Drawn again with the doll, the fish, the mint and the snowman AS the core, and the clock and the phone box standing right round it, they were among the best of the batch.
 - **A frame round the core** (a phone box, a window) can leave the core bare: it becomes the lamp inside. Bars and corners in two colours, or the bars vanish.
 - **Whoever does not belong** in a room full of people wants to be made of the same stuff as the core (stone, snow, wax) standing beside somebody who plainly is not.
+
+## The hero as the core, twenty-four times (2026-12-27, batches 396 to 407)
+
+- **The core is somebody's head, body or belly**, and the story follows: a conductor who is the biggest raindrop, an octopus, a walrus, a cat, the sun, a heron's belly with a clock in it, a chick in an egg. All of these could be named at a glance from the way in, which is the test.
+- **The silhouette is what goes on the outside of the ball**: two ears, a point at the top, a hat, a ring of rays, a cross handle and a spout. A ball with only a face on it is a ball. One big thing that breaks the circle is worth more than ten small ones on it.
+- **What the camera can see at the way in**: with the eye at z 1060, a thing is hidden behind the core when its distance from the middle line is under about 0.6 of its distance from the eye, and it is out of the top of the picture past about 0.85. A fireplace 575 to the side and 535 back could not be seen; at 770 and 170 it frames the cat.
+- **A mouth wide open round the core** (the dragon) turns the core into what is in the throat: lips as a line on a ball of 566, teeth pointing in, a tongue that hangs out to the floor, a shell of 548 behind.
+- **Left and right are turned round**: plus x is on the LEFT of the picture. A clock drawn with plus x on the right tells the wrong time.

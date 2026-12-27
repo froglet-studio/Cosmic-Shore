@@ -123,3 +123,9 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Two people who mirror each other** left and right, in the two bright colours, with the one thing they share lying on a cushion or a stool between them, need no words at all to explain what they have in common.
 - **Two in front, and everybody else small and far back** is the picture that works most often: heads at y -150 to -220, x 350 to either side, z 640, about 1.3 times the usual size, with a hat or a hair that tells you who they are from its outline alone.
 - **Somebody who is puppet to something bigger** wants the sleeve drawn all the way: out from behind the core, round the side, and up under the back of the jacket, in a stripe that nothing else in the cell has.
+
+## Things that people hold in front (2026-12-27, batches 396 to 407)
+
+- **A sheet, a map or a slate** held in front of somebody's face hides who they are. Put it 130 to the outside of the head, or down at the belt and turned up to the camera.
+- **A stone statue** is one pale colour, with only the hair on its face, the hat and the braid in colours.
+- **An arm held out to the side** of the picture has room for a row of small birds, but at 0.8 of the usual size or less, and no closer than 60 apart, or half of them vanish where they touch.

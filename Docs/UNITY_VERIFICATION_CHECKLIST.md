@@ -65,6 +65,35 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-four more caves, from Not Known at This Address to He Does the Snoring for the Whole Street (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Not Known at This Address**: what is purring?
+2. **The Cat Comes on Fridays**: what are they dancing on?
+3. **That Is Not One of Ours**: whose egg is it?
+4. **They Have the Night Off**: who is cheating?
+5. **They Come On When You Clap**: what is hanging from the arms of the chandelier?
+6. **Second Violins, That Was a Leaf**: what is the drum made of?
+7. **It Is His First Day as a Mountain**: can you see his father?
+8. **He Gives Them Until Ten Past**: what is being taken off the moon?
+9. **It Is Mostly String Now**: what is caught in the wind?
+10. **The Bells Will Be Along on Thursday**: who is the groom?
+11. **Never Mind, It Is Rather Nice**: what is on her forehead?
+12. **From the Top, and Lighter on the Roofs**: what is the conductor?
+13. **Move Right Down Inside, Please**: where are you?
+14. **They Are Expecting a Dog**: who lives on top of the cat?
+15. **It Is Always the Pilot Light**: what are you looking into?
+16. **He Has Never Once Put It Down**: what is on his arm?
+17. **They Share a Peg**: who is on the right?
+18. **Nobody Is to Hoover Behind the Piano**: what are the two in front made of?
+19. **It Was Only Supposed to Be the One Pond**: what has been left on?
+20. **Grandfather Has the Helmet, Because of the View**: who is in the helmet?
+21. **It Goes Off at Ten to Seven**: what time is it, and can you see the head of the heron?
+22. **They Think That It Is the Weather That Changes**: what is on her back?
+23. **If He Hatches Now It Does Not Count**: who is in the egg?
+24. **He Does the Snoring for the Whole Street**: what is on the quilt?
+
 ### 🔴 Twenty-four more caves, from They Would Like to See It in Water to It Only Rings When Nobody Is Near (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
