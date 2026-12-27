@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Got Two Letters Left Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 28c631ee726d783440dc10ac1b264177, type: 2}
+  - {fileID: 11400000, guid: 7a6c2a501f91cb562d6807d1d1126ecf, type: 2}
+  - {fileID: 11400000, guid: 20d15ee07110d98495d3b17aea7cd4a9, type: 2}
+  - {fileID: 11400000, guid: 51415e7f18f1d9fd37891cb4fa976f26, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5f4721ef33d2ee135a43661391495c07, type: 2}
+  - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - {fileID: 11400000, guid: 3835f7fe16bd8628035f8ac5c3d97633, type: 2}
+  - {fileID: 11400000, guid: a35a14b377fc43242503288d46f87edf, type: 2}

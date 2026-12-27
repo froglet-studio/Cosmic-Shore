@@ -109,3 +109,11 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A pirate** is a wide hat that is higher in the middle, a patch, a beard of seven tapered rods and a hook. **A Viking** is a beard of three plaits, wide horns, wide shoulders and a cup that is far too small.
 - **Somebody who waves**: one arm out and up with an open glove, the other hand holding the thing, close to the body.
 - A hat or hair that starts at the edge of the head is eaten by the head: start it at 1.25 times the head's radius.
+
+## Snowmen, suits and collars (2026-12-27, batches 372 to 383)
+
+- **Snowman**: two balls of rings with the coal, carrot and buttons laid FIRST and half as large again as looks right, in a chair of one plain colour.
+- **A man in an animal suit** needs a pale face in a round hole and a pale zip, or it is only another animal.
+- **Hair and curls** sit at 1.7 times the radius of the head. A cardigan, ruff or scarf goes outside the body, inner edge 20 beyond it, and before the body in the file.
+- **Eyes shut and both arms up** in front of everybody is a conductor.
+- **People up in the air**, each tilted another way with arms and legs out, explain a bouncy castle; a row of boots in pairs along the bottom does the rest.

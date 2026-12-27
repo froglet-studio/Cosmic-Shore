@@ -222,3 +222,12 @@ every seam (They Had to Use What There Was).
 - **Wall of clocks**: a square plate for each dial, a ring for the case, two hands; four sorts of case.
 - **Stage**: two bundles of upright curtain strips at x 690 and out, a curve of footlights at z 690, boards that run away.
 - **Looking out of a cabin**: a frame with round corners at z 610 (735 by 440), a rail, and woolly hats from behind along the bottom.
+
+## Houses, halls and ships (2026-12-27, batches 372 to 383)
+
+- **A house with its front open**: boards at y -560, -255, 50 and 355 on both sides of the core (x 490 to 850), the front row of each floor in a strong colour, striped paper behind at z 130, one small scene to a room, and one tall animal that goes through them all.
+- **A room**: walls at x 872, a ceiling at y 732 with a border, a wardrobe and a piano against the walls at z 330 to 350.
+- **A ship's ribs** from inside are five pairs of gold hoops with some planks missing. **A palm house** is five iron hoops with every second pane of glass.
+- **Under the water**: the top of the water is a sheet of plates at y 470 with every fifth left out; swimmers hang 120 to 170 BELOW it, or the sheet eats them.
+- **Book shelves** are gold boards with books 16 to 30 wide and 78 to 126 high in four colours: they run away better than bricks.
+- **A flood** is broad plates that tilt with a wave, every fifth pale; things that float stand in it at the waist.

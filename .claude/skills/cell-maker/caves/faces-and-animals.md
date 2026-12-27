@@ -186,3 +186,10 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Moth, standing**: big eyes, feathery feelers, wings folded down the sides in four plates that get wider. Nine of them with one bag each made the warmest crowd of the batch.
 - **A long beast round the room** is rings along a line of about fifteen points that starts beside you, goes round behind the core and shows its tail on the other side. The head looks ACROSS the view, never at the way in, or its snout fills the picture. Feet stand 112 out from the middle of the body, or the body hides them.
 - **A bird from the side** must bank, or its wings are two lines.
+
+## Sheep, sharks, ducks and dragons (2026-12-27, batches 372 to 383)
+
+- **Sheep**: a dark long face of three plates, ears out to the sides, a cap of three pale plates, a body of FOUR rings of seven large plates. Wool drawn as many small curls is noise.
+- **Shark**: a profile. The snout goes across the view, a cone of nine rings, two rows of pale teeth, one eye and a fin behind; from the front it is a ball.
+- **Duck**: a round head, a bill of three plates that get wider, a body of four rows of twelve plates, three wing plates a side; body, head and bill each in a colour of their own.
+- **A beast curled round the core** goes BEHIND it: from the head in front on one side, round the back, to a thin tail in front on the other. Across the front it hides everybody. The head is half turned to the side, so that snout, horn and ear are outline, at 1.36 times life.

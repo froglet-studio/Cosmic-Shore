@@ -151,3 +151,16 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **One thing in its own colour**, near, from the top of the screen to the bottom (a rope), is found at once and can carry the title.
 - **Footprints** up the middle of a carpet lead the eye from you to the thing.
 - **Flat things one behind another** on ropes (clouds, a sun, waves) give more depth than any wall.
+
+## Giants, crowds and things nobody can see (2026-12-27, batches 372 to 383)
+
+- **The core as the head of somebody as big as the cell** was the strongest cell of these: round eyes with gold rings, a nose of rock, trees for hair, two arms of rings that come forwards, two knees like hills at the bottom of the screen and small people on one knee.
+- **Two very big hands** that come in from both sides and hold one tiny thing say giant with no face at all.
+- **Somebody who cannot be seen** is drawn by what is near them: a big empty collar that faces you, a lead that is taut, paw prints twice life size, and every other animal looking at the same empty place.
+- **Sound** is drawn by what it moves: candles that all lean one way, dust, open rings round the bell.
+- **Frames on the side walls** with somebody who leans out of each and looks at ONE point join a whole room in one look. The leaners stand 200 nearer than the wall, at 1.35 times life.
+- **Somebody seen from behind** at x 95, z 690 stands where the player stands, and everybody else looks at him.
+- **Two people who pull one thing** between them across the front are a whole story for a hundred prisms, and leave the core free.
+- **A race that comes at you**: six side by side like a school photograph, each hopping to its own height.
+- **Statues** are pale from head to foot with only the thing in their hands coloured. A bright chequered floor or dome hides everything in front of it: use pale and cyan, or wide stripes.
+- **Who stands low in front is seen from above**: turn the whole head up (face along f + 0.52 up) and put the cap BEHIND the top of the head.
