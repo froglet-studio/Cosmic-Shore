@@ -186,7 +186,7 @@ SHOTS = {
     "needles": eye([-720, 620, -640], [80, 330, 0], 100),
     "behind": eye([500, 160, 1050], [-40, -60, 0], 106),
 }
-PARTS = {"nucleus": "Sewingmachine", "membrane": "Workbasket", "cytoplasm": ("Mitten", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Sewingmachine", "membrane": "Workbasket", "cytoplasm": ("Mitten", "even"), "sky": "Phonographs"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

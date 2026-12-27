@@ -442,6 +442,19 @@ SKIES.update({
     "Tuskers": {**OUT, "_StandKind": 59.0, "_StandCount": 7.0, "_StandTall": 0.56, "_StandWarm": 0.9, "_StandLamps": 0.7, "_StandFull": 0.9},
     "Tulips": {**OUT, "_StandKind": 60.0, "_StandCount": 15.0, "_StandTall": 0.58, "_StandWarm": 0.7, "_StandLamps": 0.8, "_StandFull": 1.0},
     "Stalagmites": {**OUT, "_StandKind": 61.0, "_StandCount": 10.0, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 0.9, "_StandFull": 1.0, "_StarBrightness": 0.05},
+    "Stagline": {**OUT, "_StandKind": 62.0, "_StandCount": 11.0, "_StandTall": 0.62, "_StandWarm": 0.7, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Longears": {**OUT, "_StandKind": 63.0, "_StandCount": 12.0, "_StandTall": 0.50, "_StandWarm": 0.8, "_StandLamps": 0.9, "_StandFull": 0.9},
+    "Owlposts": {**OUT, "_StandKind": 64.0, "_StandCount": 12.0, "_StandTall": 0.58, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Tyrants": {**OUT, "_StandKind": 65.0, "_StandCount": 6.0, "_StandTall": 0.70, "_StandWarm": 1.0, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Bears": {**OUT, "_StandKind": 66.0, "_StandCount": 9.0, "_StandTall": 0.62, "_StandWarm": 0.7, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Croakers": {**OUT, "_StandKind": 67.0, "_StandCount": 10.0, "_StandTall": 0.46, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Slowcoaches": {**OUT, "_StandKind": 68.0, "_StandCount": 8.0, "_StandTall": 0.50, "_StandWarm": 0.7, "_StandLamps": 0.9, "_StandFull": 0.9},
+    "Bookpiles": {**OUT, "_StandKind": 69.0, "_StandCount": 11.0, "_StandTall": 0.72, "_StandWarm": 0.9, "_StandLamps": 0.9, "_StandFull": 1.0},
+    "Phonographs": {**OUT, "_StandKind": 70.0, "_StandCount": 8.0, "_StandTall": 0.56, "_StandWarm": 0.9, "_StandLamps": 0.9, "_StandFull": 1.0},
+    "Eggtimers": {**OUT, "_StandKind": 71.0, "_StandCount": 10.0, "_StandTall": 0.66, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Robots": {**OUT, "_StandKind": 72.0, "_StandCount": 11.0, "_StandTall": 0.62, "_StandWarm": 0.2, "_StandLamps": 1.1, "_StandFull": 0.9},
+    "Curlytails": {**OUT, "_StandKind": 73.0, "_StandCount": 10.0, "_StandTall": 0.62, "_StandWarm": 0.3, "_StandLamps": 0.9, "_StandFull": 0.9, "_StarBrightness": 0.3},
 })
 
 

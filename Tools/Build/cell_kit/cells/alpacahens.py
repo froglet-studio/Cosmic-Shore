@@ -17,7 +17,7 @@ SEED = 1560
 NAME = "It Thinks They Are Its Sisters"
 DESCRIPTION = "There was a fox getting the hens, every week, there was one gone. So somebody lent them an alpaca. It was on its own, it'd fallen out with somebody. And it stood in the yard and looked at the hens, and the hens looked at it, and by teatime it had counted them. It goes in with them at night. It doesn't sleep, it sits by the door. It's got a face like somebody's aunt on a coach trip and it hums. And if there's anything comes under that fence, it goes up on its toes and makes a noise like a car alarm, and it runs straight at it and stamps. There's not been one gone since March. They sit on it when it's wet. It's very soft, they've noticed that. It can't lay an egg, but it does sit down with them in the morning, and it's got a look on its face as if it's trying."
 SUBJECT = "alpaca guarding a flock of hens from a fox, livestock guardian camelid on a poultry farm"
-PARTS = {"nucleus": "Nest", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Nest", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Longears"}
 ORIGIN = {
     "maker": "living alpacas, and somebody else's hens",
     "today": "somebody on nights",

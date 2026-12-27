@@ -220,7 +220,7 @@ SHOTS = {
     "above": {"pos": P(260, 1040, 360).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -380, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Streetparty", "cytoplasm": ("Leaf", "rings"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Windings", "membrane": "Streetparty", "cytoplasm": ("Leaf", "rings"), "sky": "Bears"}
 FLORA = [
     {"species": "OakSprig", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Muguet", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
