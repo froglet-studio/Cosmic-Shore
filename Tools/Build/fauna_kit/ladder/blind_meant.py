@@ -476,6 +476,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "pygoscelis": ("Adelie penguins with a pebble", ["adelie"], ["penguin", "gentoo", "chinstrap"]),
  "gymnothorax": ("moray eels in a rock", ["moray"], ["eel", "sea serpent", "snake"]),
  "sapajus": ("capuchin monkeys with a nut", ["capuchin"], ["monkey", "macaque", "vervet"]),
+ "oryctolagus": ("rabbits with a flower", ["rabbit"], ["hare", "jackrabbit", "bilby"]),
+ "hyla": ("tree frogs calling", ["frog"], ["toad"]),
  "zoea": ("a zoea, a crab larva", ["zoea", "crab larva", "megalopa"], ["shrimp", "daphnia", "larva", "nauplius"]),
  "trochophore": ("a trochophore larva", ["trochophore"], ["larva", "veliger", "rotifer", "ciliate", "actinotroch"]),
  "didinium": ("Didinium", ["didinium"], ["ciliate", "mesodinium", "paramecium", "trochophore"]),
