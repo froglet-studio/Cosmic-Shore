@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Takes Them Three Minutes and Nobody Talks, They Have Not Spoken Since the Wedding, The Storm Is Not Usually This Good, He Had Said Something with a View of the Waterfall, It Has to Be Gone by Wednesday Lunchtime, It Is Bach If You Let It Go Gently** (2026-12-25), six cells:
+
+- **It Takes Them Three Minutes and Nobody Talks**: A white courtyard that goes round the world, planted with hundreds of great umbrellas on pillars that open edge to edge as the sunrise comes round to them, and stand folded up like lilies where it has not.
+- **They Have Not Spoken Since the Wedding**: A small walled town with seventy two towers in it, every one built to be higher than next door's, with washing hung between them and somebody on the top of most of them shouting at somebody else.
+- **The Storm Is Not Usually This Good**: A theatre cut into a cliff above the sea, with rows of people sitting in the rain under plastic sheets, a ship being wrecked on the stage and real lightning behind it.
+- **He Had Said Something with a View of the Waterfall**: A house built on top of a waterfall, with its floors sticking out over the stream like drawers and a stair that goes down to the water and stops.
+- **It Has to Be Gone by Wednesday Lunchtime**: A city square filled with things made of snow for one week: a palace, a lion, a train and a slide with people on it, and a digger waiting.
+- **It Is Bach If You Let It Go Gently**: A wooden track four times round a wooded hill, every step cut to its own length, with one big ball rolling down it and playing a tune.
+
 **Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats** (2026-12-25), six cells:
 
 - **Somebody Is Sitting on the Bottom One**: A street with one house missing, and the gap filled up to the roofs on both sides with hundreds of wooden chairs thrown in anyhow but quite flat at the front, with people looking and a cart that has brought some more.

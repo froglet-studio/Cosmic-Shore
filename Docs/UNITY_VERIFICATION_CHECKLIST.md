@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Takes Them Three Minutes and Nobody Talks, They Have Not Spoken Since the Wedding, The Storm Is Not Usually This Good, He Had Said Something with a View of the Waterfall, It Has to Be Gone by Wednesday Lunchtime, It Is Bach If You Let It Go Gently (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Takes Them Three Minutes and Nobody Talks, They Have Not Spoken Since the Wedding, The Storm Is Not Usually This Good, He Had Said Something with a View of the Waterfall, It Has to Be Gone by Wednesday Lunchtime, It Is Bach If You Let It Go Gently". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Takes Them Three Minutes and Nobody Talks**: Fly along underneath between the pillars, from the open ones to the shut ones.
+2. **They Have Not Spoken Since the Wedding**: Fly between the towers at the height of the washing, or up the inside of one.
+3. **The Storm Is Not Usually This Good**: Fly down over the seats, across the stage and out between the pillars to the sea.
+4. **He Had Said Something with a View of the Waterfall**: Follow the stream up under the house, and come out between the balconies.
+5. **It Has to Be Gone by Wednesday Lunchtime**: Go in at the palace door, out over the square and down the slide.
+6. **It Is Bach If You Let It Go Gently**: Get in behind the ball at the top and follow it down to the bottom.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Is Sitting on the Bottom One, There Is a Signal at Red and Nobody Minds, Yours Is the One Next to That One, You Are Going Up Because He Is Going Down, You Are the One Waving, The Rest of the Village Is Under the Boats". Never run in Unity. Toy Box, Cell Selector.
