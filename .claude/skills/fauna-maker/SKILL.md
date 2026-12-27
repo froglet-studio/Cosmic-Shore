@@ -954,7 +954,7 @@ from the `--in-game` picture, in two drafts at most):
   hourglass cut out of its mane, an aye-aye's one long finger down on the wood, a howler's round open mouth. When a judge
   wavers between two species, make that part larger, not the whole drawing finer. Check the pose for a rude gesture: a long
   middle finger points down. A tail hangs straight down or is wrapped along the feet, never to one side (law L6).
-  By the end of the day 36 of 40 were named by both judges. The four that failed were lost by the MIRROR (a snow leopard's own
+  By the end of the day about six in seven were named by both judges. Most of the first failures were lost by the MIRROR (a snow leopard's own
   tail in its mouth became two arms) or by a double (a bloodhound is the basset the game has; a bongo's stripes were a yak's coat).
 - **Leave a dark gap round the odd part, and hollow the body to make room for it** (2026-12-27). A bag, a balloon or a bib laid
   over a solid body vanishes: both are one bright sheet. Draw the body's inner edge as a second line 2 to 3 units outside the
@@ -1022,3 +1022,24 @@ from the `--in-game` picture, in two drafts at most):
 - **A row of necks out of one base is a hydra.** Tall and short by turns, heads no wider than the neck, and a lip round each hole made them eels.
 - **What is carried must be held.** The bone floated behind the vulture and one judge saw a fish; two legs with the feet closed round it, and both were sure.
 - **Long front teeth are rabbit ears** until they are short, touch each other and stand in front of a clear lip. Two, not four.
+- **When both judges agree on another animal and the game lacks it, make it that one** (2026-12-27: it saved ten drawings of about
+  fifty). A fox terrier was a border collie, a muntjac a pronghorn, a cotton-top a golden lion tamarin, a ferret a meerkat, a king
+  penguin a Magellanic. Then change the marks that did not fit (a second chest band, throat bands, dark low ears) and judge it again.
+- **A solid pale body from in front: web the outer edge to an inner line that runs straight down the middle** (r 0.8, eight points
+  or so from the neck to the belly). It is one even sheet, and any dark mark is a dent in that inner line: an eye is a small notch
+  reached by a corridor one unit wide, a nose a short wide notch. A corridor wider than two units joins the eyes into a mask.
+- **Horned animals are told apart by the horns' curve and one white mark**: a blaze pinched between the eyes (bontebok), a bib
+  (waterbuck), two throat bands and a prong (pronghorn), four spikes (chousingha). Horns that spread sideways are cattle. Let them
+  rise, and state a `lead` up to a quarter of the body's length for them.
+- **Torn patches on a coat fail from in front.** Patches on the middle are a second face; patches on the edge cut the outline up.
+- **Traps in the code**: a variable of your own called `tail`, or a limb called `Tail{k}`, takes over the sting's, and the port
+  then says "Tail1 is in two moving parts": call it `plume` or `Fan{k}`. Claws, whiskers and tassels are teeth on a web's outer
+  line, not shapes of their own.
+- **Look the name up in the game before drawing it, not after** (2026-12-27). A Sphynx and a spectacled owl were drawn over specs
+  the game already had, because both judges had named them and the change of name skipped the check. Every change of name is a new
+  name: `ls specs/<name>.py` and `twins.py` again. A drawing script should refuse a name that has a spec.
+- **A duck on the water from in front is an owl on a branch** (2026-12-27: a spectacled eider read as a spectacled owl, a smew as a
+  barn owl). Round face, round eyes, one flat line underneath. Draw a duck side on, or pick another bird.
+- **White marks on a dark face do the whole job for an antelope** (nyala, nilgai, both named at once): a chevron or stacked cheek spots,
+  a pale lip, a bib, bands on the legs. Root each mark on the head limb at its outer edge; a mark rooted on the core is pulled to
+  the middle line and becomes a rib cage.
