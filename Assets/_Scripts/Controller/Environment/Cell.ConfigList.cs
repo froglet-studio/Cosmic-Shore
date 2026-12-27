@@ -49,6 +49,24 @@ namespace CosmicShore.Gameplay
             return CellConfigs != null ? CellConfigs.IndexOf(config) : -1;
         }
 
+        /// <summary>A random place in this cell's list. In a catalog, only among the slots that still name a config: a
+        /// retired slot (its asset was deleted) keeps its index and can never be drawn.</summary>
+        int RandomListedIndex()
+        {
+            int count = ConfigCount;
+            if (!ListsByCatalog) return Random.Range(0, count);
+
+            int listed = 0;
+            for (int i = 0; i < count; i++)
+                if (cellCatalog.Lists(i)) listed++;
+            if (listed == 0) return 0;
+
+            int pick = Random.Range(0, listed);
+            for (int i = 0; i < count; i++)
+                if (cellCatalog.Lists(i) && pick-- == 0) return i;
+            return 0;
+        }
+
         /// <summary>True when the list names <paramref name="config"/> exactly once. (A catalog never names one twice.)</summary>
         bool ListsOnce(CellConfigDataSO config, out int index)
         {
