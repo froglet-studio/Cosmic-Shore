@@ -65,6 +65,49 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Thirty-eight more caves, from It Is Only the One Line of It to There Are Eleven on the Bed (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is Only the One Line of It**: what is on the drum, and how much of the song do they have?
+2. **That Is Not the Colour on the Tin**: what is the core, and how many little squares have they tried?
+3. **Nobody Wants the End**: what is the core, and why is it still there?
+4. **It Is Only for the Weekend**: what is coming out of the core?
+5. **It Has Been There Since Geography**: what mark is in the core, and which way up is the room?
+6. **You Have to Wave at It**: what is he doing with his hands?
+7. **You Can Not Get Past Them**: what is the core, and who would like to get past?
+8. **Whose Turn Is It to Get Up**: what is the core, and is anybody getting up?
+9. **They Were Not Like This in the Shop**: which part of the foot is the core?
+10. **Chin Up**: what is the core, and has it gone right?
+11. **I Said It First**: what goes across the core?
+12. **She Is Not Even Tired**: what is the core, and is anybody asleep?
+13. **He Has Got to Do It in One**: what number is on the cake?
+14. **It Has Got Two Weathers**: what do the two dots mean, and which one has he got?
+15. **He Is Very Good in the Bath**: what is the core, and who is listening?
+16. **It Was Only Going to Be a Tidy**: what has happened to the hair?
+17. **There Is One Over at the Top**: what is wrong with the buttons?
+18. **It Did Not Look Like Very Much Dry**: what is the core, and where has it got to?
+19. **I Wonder Where They Can Be**: who is behind the core?
+20. **He Has Said Yes to Something**: what mark is on the core?
+21. **Neither of Them Has Ever Mentioned It**: how much is it, and who is thinking about it?
+22. **I Think I Have Got the Seven**: what number is she looking for?
+23. **He Has Agreed to All of It**: what is on the core, and how long is the paper?
+24. **He Did Not Wait**: what is the core, and has it cooled down?
+25. **Oh, You Should Not Have**: what is the core, and what has she already got?
+26. **It Has to Have a Number in It**: what is the core, and what does it want?
+27. **He Knew It Was Going to Do That**: what is about to happen to his finger?
+28. **He Is Waving at Nobody**: what is the core, and what is he really doing?
+29. **He Has Grown Since Lunch**: what is the core, and has he grown?
+30. **It Is Coming, It Is Coming**: what is in the core, and is it coming?
+31. **Somebody Has Got to Go Out to the Bin**: what is the core, and where was he going?
+32. **It Waits Until He Bends Down**: what is the core, and what does it do when he bends down?
+33. **He Will Grow into It**: how big is the coat, and how big is the boy?
+34. **It Has Got Hold of a Bit of the Lining**: how far up has it got?
+35. **It Has Got Something to Say to His Neck**: what is the core, and what is it doing to his neck?
+36. **You Are Nearest**: what is still on, and who is nearest?
+37. **He Is in the Way of the Door**: what has happened to his glasses?
+38. **There Are Eleven on the Bed**: how many are there, and where do they go at night?
+
 ### 🔴 Twenty-five more caves, from He Has Gone Back In with the Same One to It Wants a Pound and He Has Got a Note (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

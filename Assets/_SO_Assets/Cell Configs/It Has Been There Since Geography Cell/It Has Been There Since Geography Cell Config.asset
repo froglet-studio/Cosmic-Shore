@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been There Since Geography Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been There Since Geography
+  Description: The core is the biggest piece. It went on in Geography, in the spring term, in a hurry, and the boy who did it is a judge now. It has still got his thumb in it. They have come one at a time for sixty years, and nobody has ever taken one down. If you lie on your back it is all of the stars. There is the Great Pink One, and there are the Seven Spearmints, and that long one is where somebody had to get it off a cardigan. There are people under here who can find their way home by it. They say that the oldest one has still got a bit of flavour left, if you are patient. A new one is coming in tonight. It is on the end of a finger, and it is green, and it does not know anybody. Shuffle up. You can go next to the judge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25188616f614dc569359fd4cd12a7c73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2537655b7c37d42e47fdcec598f0704, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 149556200
+    RestlessExitVolume: 149553000
+    FrenzyEnterVolume: 149608600
+    FrenzyExitVolume: 149599000

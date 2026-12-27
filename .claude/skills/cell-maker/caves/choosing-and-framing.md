@@ -270,3 +270,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A word or a number on the core tells the joke fastest** when it is the wrong one (Pam's cup says HAM). Three letters is the most that reads.
 - **A small thing that touches a person is crushed**: a towel round a neck, a purse in a hand, a hat brim under an arm, an iron held out. Give the front pair one big object that stands clear beside them.
 - **When the three teams are out of balance, move a big quiet surface** (the floor, the curtains, the inside of a wall), never the core or its mark.
+
+## Thirty-eight more small habits (2026-12-27, batches 524 to 542)
+
+- **Search for the thing as well as for the story.** The story search passed a smoke alarm and an orange peeled in one piece, because each told the same joke in other words. One look through the list of cells for the plain word (alarm, orange, picnic) found both, but only after they were drawn. Do it before.
+- **"TAKEN" beside your key means that somebody has made that very subject.** Open that cell and read it before you pick another key.
+- **One big digit or one sign fills a core better than a drawing** (a seven, a seventy, a tick, a question mark, a per cent sign). Two digits one over the other do not fit: the lower one runs under the ball.
+- **Let the thing that will not stop go right round the room**: the list that he agreed to, the spaghetti, a scarf, a queue. A ribbon that leaves a gap at the way in shows its whole length at one look.
+- **Look for a face you did not mean.** Two round marks over a third one is a face, whatever they are meant to be.
