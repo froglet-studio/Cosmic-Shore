@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Can Find Where the Paint Starts**: Come up the stair onto the hill in the middle, go round over the mud, and then get right up close to the wall and look along it
+2. **You Must Not Look, She Is Coming Out**: Fly along the shore between the huts and the horses, out over the hats, and back under the pier
+3. **When the Tide Turns, They Turn Round**: Fly with the tide between the blades, down past the legs to the crabs, and then up to the ferry
+4. **You Can Hear It Coming Two Bends Away**: Fly down the river with it, in over the heads at the back, and across the stage behind the scenery
+5. **Go On, It Is Only Stones**: Fly low up the river between the two rows, round the biggest turtle, and through under the bridge
+6. **The Goat Is Down for the Quarter Past**: Fly along the wire from tower to tower beside the goat, down into the valley under it, and past the huts where the baskets change over
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride". Never run in Unity. Toy Box, Cell Selector.

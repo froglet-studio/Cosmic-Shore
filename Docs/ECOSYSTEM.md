@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Can Find Where the Paint Starts, You Must Not Look, She Is Coming Out, When the Tide Turns, They Turn Round, You Can Hear It Coming Two Bends Away, Go On, It Is Only Stones, The Goat Is Down for the Quarter Past** (2026-12-25), six cells:
+
+- **Nobody Can Find Where the Paint Starts**: A round room with a battle painted on the wall all the way round, with castles, hills and soldiers. In front of it there is real mud, a real cart with a wheel off, real cannons, and a fence that turns into paint halfway along
+- **You Must Not Look, She Is Coming Out**: Little striped huts on wheels, pulled into the sea by horses so that nobody sees the bathing costumes. The bathers are in up to their necks with their hats on, and there is a long pier with a gentleman and a telescope
+- **When the Tide Turns, They Turn Round**: Great orange propellers on legs on the bottom of a narrow sea, with the tide drawn as cyan ribbons that go through straight and come out twisted. Seals ride through, crabs and weed cover the bottom, and a ferry goes over on top
+- **You Can Hear It Coming Two Bends Away**: A theatre on a raft, three floors of white railings with a stage at one end, a curtain and a full house. A row of steam whistles is being played on the roof, a little steamer with a great orange wheel pushes from behind, and the towns on both banks have come out to look
+- **Go On, It Is Only Stones**: Two rows of stepping stones across a fast cyan river, and every other one is a carved turtle swimming upstream. People are jumping from one to the next, a man with a cake box has stopped to think, herons stand where nobody goes, and a dog is showing everybody how it is done
+- **The Goat Is Down for the Quarter Past**: A wire on orange iron towers from hill to hill right round the world, with baskets hanging from it full of bread, milk, letters, bricks and somebody's wardrobe. The biggest basket has a goat standing up in it, looking at everything
+
 **Put a Wet Scarf Over Your Mouth, It Is Only Chalk, Everybody Out, Everybody In Again, There Is Nobody Up There, It Is Only Balloons, Sit Down Wherever There Is a Space, The Grapes Get to Ride** (2026-12-25), six cells:
 
 - **Put a Wet Scarf Over Your Mouth**: The inside of a volcano at night, with cyan flames standing all the way round a hot lake and smoke going up. People carry orange lumps of sulphur up a path of steps, in two baskets on a stick, over the rim and down the other side
