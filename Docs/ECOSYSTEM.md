@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me** (2026-12-25), six cells:
+
+- **This Side Has Got Our Lighthouse**: Two countries that stuck together by mistake, being pulled apart with crowbars, with strings of toffee between them and half of every house on each side.
+- **Could the Tall Ones Go to the Back**: Eleven mountains in three rows having their photograph taken, by a man under a cloth with an enormous camera.
+- **It Has Not Been Wet Yet**: A whole wooden ship being pulled down a beach on logs by hundreds of people on nine ropes, to a sea that has come up to have a look.
+- **Pick Them Before They Get a Second Floor**: A field where houses are grown in rows, from sheds the size of a brick at one end to a cathedral that has gone to seed at the other.
+- **Do Not Water the Red Ones**: A greenhouse where fireworks are grown in pots until they are ready to go off, with one old rocket that has gone up through the roof.
+- **From the Top, and Watch Me**: Nine lighthouses on their rocks in a half circle with their mouths open, being taught to sing by a man standing up in a rowing boat.
+
 **Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet** (2026-12-25), six cells:
 
 - **Do the Corners Properly**: Forty people on each side of a giant's bed, putting on a sheet as big as a field while a crane brings the pillows.

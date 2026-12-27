@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "This Side Has Got Our Lighthouse, Could the Tall Ones Go to the Back, It Has Not Been Wet Yet, Pick Them Before They Get a Second Floor, Do Not Water the Red Ones, From the Top, and Watch Me". Never run in Unity. Toy Box, Cell Selector.
+
+1. **This Side Has Got Our Lighthouse**: Fly down into the crack and all the way along it under the strings, past the goat that is standing on both of them.
+2. **Could the Tall Ones Go to the Back**: Fly between the rows from one end to the other, then straight at the lens and in under the cloth.
+3. **It Has Not Been Wet Yet**: Fly along the side of the ship under the props, out over the lady on the front, and down a rope to the waves.
+4. **Pick Them Before They Get a Second Floor**: Fly along a furrow while the houses get bigger on both sides, then in at the door of the cathedral and up the inside of it.
+5. **Do Not Water the Red Ones**: Fly down the middle between the benches, round the rocket, and out through the hole in the glass.
+6. **From the Top, and Watch Me**: Fly along in front of them from the little red one to the bass, then up one of the beams and down over the man in the boat.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do the Corners Properly, Most of Them Say Please Help, It Was Bent When We Got Here, Nobody Mentions It on Sundays, You Cannot Get to March from Here, Yours Always Has Wet Feet". Never run in Unity. Toy Box, Cell Selector.
