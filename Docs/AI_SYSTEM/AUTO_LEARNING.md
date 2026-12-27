@@ -32,11 +32,12 @@ hold lifts, a vessel gains a learner), and one whose learner failed is tried aga
 
 ## 2. What the sweep does (the scheduled task's whole instruction)
 
-The scheduled task "AI learning sweep (daily, fresh session)" (`trig_01LvRJ9n1v7KsWBSQHxN4w9J`, once a day at 03:47
-IST (22:17 UTC)) starts a NEW session for every run (Yash, 2026-11-16: "use new sessions for token efficiency"); the
+The scheduled task "AI learning sweep on Ys-work (daily, fresh session)" (`trig_01VpKhJhFKU2ne4tVuCcbUeq`, once a day at
+03:47 IST (22:17 UTC)) starts a NEW session for every run (Yash, 2026-11-16: "use new sessions for token efficiency"); the
 state one run leaves for the next is this repo: `Docs/Reports/AI_LEARNING.md` ("What the sweep judged", "Waiting on")
-and `ai_learning_seen.json`. It replaced `trig_01VieYjD52nneXYEXHM8nUKY` (2026-10-25 to 2026-11-16, paused), which
-woke one long session (`session_01WGSY8UTqMrqdcy2tWPMkBD`) every time. Change what the
+and `ai_learning_seen.json`. On 2026-12-27 it replaced `trig_01LvRJ9n1v7KsWBSQHxN4w9J` (the same steps on
+`Ys-bleeding-edge`, paused that day), which had replaced `trig_01VieYjD52nneXYEXHM8nUKY` (2026-10-25 to 2026-11-16,
+paused), which woke one long session (`session_01WGSY8UTqMrqdcy2tWPMkBD`) every time. Change what the
 sweep does HERE, not in the task: the task says only "do section 2 of AUTO_LEARNING.md".
 
 
