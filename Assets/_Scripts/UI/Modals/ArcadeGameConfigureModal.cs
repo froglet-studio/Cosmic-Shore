@@ -326,6 +326,7 @@ namespace CosmicShore.UI
             TickVesselSelection();
             TickPendingDomainPick();
             TickCrewPicks();
+            KeepThePartyOnTheChallengeDomain();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -434,6 +435,10 @@ namespace CosmicShore.UI
             _weeklyChallengeObjective = challenge.ObjectiveText;
 
             OpenFor(selectedGame);
+
+            // Spent here even when nothing was opened. A party guest's tap returns from OpenFor before
+            // SetSelectedGame, and an arm left standing pinned the next ordinary card this machine hosted.
+            _pendingWeeklyChallenge = false;
         }
 
         /// <summary>
@@ -766,7 +771,8 @@ namespace CosmicShore.UI
         int MinSeats => MinSeatsFor(_selectedGame);
 
         int MinSeatsFor(SO_ArcadeGame game) => game
-            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats,
+                        CurrentPartyHumanCount + ChallengeRivalSeats(game))
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -1421,7 +1427,7 @@ namespace CosmicShore.UI
             // The weekly challenge seats the card's MINIMUM - it is a personal objective, and every
             // extra seat is one more pilot competing for the same crystals. The party's humans
             // still win the clamp below (a fact on the ground beats a preference).
-            config.PlayerCount = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            config.PlayerCount = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount + ChallengeRivalSeats(game));
 
             // Quest-graph funnel (FTUE first orientation): pin the intensity and default the
             // player count — for the TUTORIAL mode only, never a newly unlocked one.
@@ -1956,7 +1962,8 @@ namespace CosmicShore.UI
         {
             // Jade is the ordinary default AND what MenuServerPlayerVesselInitializer resets every
             // player to on spawn, so it is the one value that is already true without asking.
-            var domain = _weeklyChallengeLocked ? _weeklyChallengeDomain : Domains.Jade;
+            var domain = _weeklyChallengeLocked ? _weeklyChallengeDomain
+                : DomainSetByChallenge ? _hostChallengeDomain : Domains.Jade;
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -2000,7 +2007,7 @@ namespace CosmicShore.UI
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
             // dimmed tile, a stray inspector onClick). Nor is a team the mode cannot seat ever picked or placed on.
-            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
+            if (DomainSetByChallenge || !CardSeatsTeam(domain)) return;
 
             // Armed Add AI mode captures the tap: the tile names WHERE the bot goes, not where
             // the local player goes. Host-only by construction (_addAiArmed can only arm on the
@@ -2678,7 +2685,7 @@ namespace CosmicShore.UI
                 // The ONE exception is a weekly challenge, where the domain is part of the fixed
                 // ask like the intensity - and there the tiles are dimmed precisely BECAUSE the
                 // choice has already been made, which is the honest reading.
-                item.SetInteractable(!_weeklyChallengeLocked);
+                item.SetInteractable(!DomainSetByChallenge);
                 item.SetSelected(item.Domain == selected);
             }
         }
@@ -2720,7 +2727,8 @@ namespace CosmicShore.UI
                     _selectedGame.MaxSeats,
                     CurrentPartyHumanCount,
                     config.DomainCount,
-                    (int)config.AIDifficulty);
+                    (int)config.AIDifficulty,
+                    _weeklyChallengeLocked ? (int)_weeklyChallengeDomain : 0);
             }
 
             // Local: spawn chips (after the server reset to Jade) and refresh the tiles the panel
@@ -2750,6 +2758,7 @@ namespace CosmicShore.UI
                 arcadeConfigSyncManager.NotifyConfigClosed();
 
             _isClientMode = false;
+            _weeklyChallengeLocked = false;   // the challenge's terms end with its card
 
             // Clear stale state so the modal never reopens showing a
             // previously-selected game (e.g. after returning from a game scene).
@@ -3007,7 +3016,7 @@ namespace CosmicShore.UI
             // override applied for a challenge has to be handed back when the next ordinary card
             // opens, or Add AI is gone from every card after it.
             _activePanel.SetAddAIAvailable(!weekly);
-            _activePanel.SetLeaderboardAvailable(weekly);
+            _activePanel.SetLeaderboardAvailable(DomainSetByChallenge);   // and the header's eyebrow: a guest reads it too
 
             RefreshStartAvailability();
 
@@ -3188,6 +3197,9 @@ namespace CosmicShore.UI
 
             _isClientMode = true;
             _launching = false;
+            _weeklyChallengeLocked = false;   // this machine's own challenge, never the host's: a guest only mirrors
+            _hostChallengeDomain = arcadeConfigSyncManager
+                ? (Domains)arcadeConfigSyncManager.CurrentLobby.ChallengeDomain : default;
             // A generation this guest has never drawn is a NEW lobby: the one moment its own
             // remembered domain should be re-picked. A re-draw of the same lobby (the guest
             // tapping the card to get back in) must not override a pick made since.
@@ -3228,6 +3240,7 @@ namespace CosmicShore.UI
 
             BuildAvailableShips(game);
             InitializeGameMetaView(game);
+            ApplyWeeklyChallengePresentation();   // undresses a panel this guest last opened as a challenge
             ApplyAIDifficultyPresentation();
             InitializeConfigControls(game);
             RefreshSwitchbackSeedPicker();

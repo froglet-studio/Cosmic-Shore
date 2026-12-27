@@ -228,6 +228,25 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void RightStickHasAGlyphOnBothDevicesButNoInput()
+        {
+            // The Scarab's shove rides a dash polled off the right stick (ScarabJukeController), so no
+            // map input may resolve to it; ScarabHUDController names it on the Charge card.
+            Assert.IsEmpty(InputHintBindingMap.InputEventsFor(HintBinding.PadRightStick));
+            Assert.IsEmpty(InputHintBindingMap.InputEventsFor(HintBinding.KeyRightStick));
+            Assert.AreEqual(HintBinding.PadRightStick,
+                InputHintBindingMap.Canonical(HintBinding.KeyRightStick));
+
+            var set = LoadSet();
+            var glyph = set.For(HintBinding.PadRightStick);
+            Assert.IsNotNull(glyph, "The right stick has no glyph entry.");
+            Assert.AreSame(glyph, set.For(HintBinding.KeyRightStick),
+                "The right stick resolves to two different glyph entries.");
+            Assert.IsNotEmpty(glyph.padLabel, "The right stick has no pad name.");
+            Assert.IsNotEmpty(glyph.keyboardLabel, "The right stick has no keyboard label.");
+        }
+
+        [Test]
         public void PassiveAbilityDrawsNothing()
         {
             // FullSpeedStraightAction is the "(open design slot)" sentinel AND a real passive
