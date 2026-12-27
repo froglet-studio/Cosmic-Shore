@@ -5936,6 +5936,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f134d89cee1e199a56f66614b80efc4e, type: 2}
     - {fileID: 11400000, guid: 2be065e7292a85ee5abffb322a2d3130, type: 2}
     - {fileID: 11400000, guid: cf0147163395b8b44dd877dab6b9ea7e, type: 2}
+  - Name: GoldenSpiral
+    ElementConfigs:
+    - {fileID: 11400000, guid: 509a47ee86b2f911cb7bb40fa606a9f3, type: 2}
+    - {fileID: 11400000, guid: 813e3c278d074a4033f08629fe358d96, type: 2}
+    - {fileID: 11400000, guid: 08943bc44feab1fa510e556bb332b80b, type: 2}
+    - {fileID: 11400000, guid: cc680c6d6b76843e918dada58a1ca2d8, type: 2}
+  - Name: StarOfTwo
+    ElementConfigs:
+    - {fileID: 11400000, guid: e6f163e12cad2d1ec238f31eb6cf0b2e, type: 2}
+    - {fileID: 11400000, guid: 3fef45f8675f761a7e55eba0ee7f3991, type: 2}
+    - {fileID: 11400000, guid: 74e32086bebb52d73dfde34181efd502, type: 2}
+    - {fileID: 11400000, guid: 2f94444e7ed6a7b249575da114985b3d, type: 2}
+  - Name: Saddle
+    ElementConfigs:
+    - {fileID: 11400000, guid: 871dc7ec18c35d4124010d810511f86a, type: 2}
+    - {fileID: 11400000, guid: ecab45a4a1da93e16cc604710c9656f3, type: 2}
+    - {fileID: 11400000, guid: 9a9655805b89c110ebb85fd4549a9493, type: 2}
+    - {fileID: 11400000, guid: b0766168b3f331efda09fbc7bd3796cb, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7947,6 +7965,12 @@ MonoBehaviour:
     Description: "There was a mountain in the middle once. Each element is its own plant."
   - Species: BubbleRaft
     Description: "Nobody breathe. Each element is its own plant."
+  - Species: GoldenSpiral
+    Description: "It never arrives. It is very beautiful about it. Each element is its own plant."
+  - Species: StarOfTwo
+    Description: "Neither of them will move first. Each element is its own plant."
+  - Species: Saddle
+    Description: "Whichever way you leave, it is the wrong slope. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

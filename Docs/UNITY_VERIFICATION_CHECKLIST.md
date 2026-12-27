@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 GoldenSpiral, StarOfTwo, Saddle (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. GoldenSpiral: one flat drawing, 142 prisms; from edge on it is a line, so see how it stands in a cell
+2. StarOfTwo: fly in through the bare pyramid's sides; the other one's points are hatched across
+3. Saddle: the crystal sits just above the middle and the round edge is one smooth line
+
 ## 🔴 SquareTree, NerveCell, Atoll, BubbleRaft (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
