@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Keeping It for Best Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Keeping It for Best
+  Description: It is the top layer. They cut the other two at the wedding, and they put this one away for later, and later has not come up. The core is the cake. It has got lattice round the side, and silver balls, and roses, and it is as hard as a bath. The little bride and the little groom are still on the top. They were told to smile and look at the camera. Nobody has said that they can stop. In the third year she said that he had been standing on her dress. In the fifth year he said sorry. A mouse has come in where the lid does not fit. He has tried the cake, and he has bent a tooth, and he has gone on with it out of politeness. There is a card in there with a horseshoe on it. There is a crack of light round the lid. It gets wider about once a year, and somebody says that they really must do something about that, and then it is dark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2bab572140e872309135f55ff2061e0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f1a409b13134d266c648ac7ea4f7e5e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 026981268f3bffb7ad51e64e5dd3a844, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 72655200
+    RestlessExitVolume: 72652000
+    FrenzyEnterVolume: 72731600
+    FrenzyExitVolume: 72722000

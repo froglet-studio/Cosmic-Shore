@@ -153,3 +153,15 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A face in a round window** (example, This Was for Accounts): face, rim, ring of screws, one outside the other, and nothing behind the face.
 - **Ears, wings and horns lie in front of the core or clear above it** (example, She Only Wore It Once). The bird on the hat was not there until it came 210
   nearer.
+
+## More faces and animals (2026-12-27, later)
+
+- **Eyes on a near ball go at 0.3 of its width, not at half.** The camera is so close that eyes at half the width land on the edge of the face.
+- **Worry is two eyebrows that rise towards the middle and two pink cheeks** (There Is No Rule About It). An animal in water is never the colour of the water.
+- **Round spectacles read from anywhere**: two pale rings under a dark hat brim, with a moustache below (He Is Nearly at the Top).
+- **A dog is its folds**: a dark nose in steps high up, two thick curves that fall from it to the lip, brows that go up in the middle, ears folded over.
+- **A bird as the core needs a head a third as large as its body**, in front of it and turned to the side; without it a body of feathers is a striped ball.
+- **A long neck** is rings along a curve nearer the camera than the body, with the head turned to the side.
+- **A secret is one eye wide open and one shut.** What is missing tells a story too: a bear in ice cream with one ear.
+- **A small animal beside the core needs its head clear of its body**, about one head away and in another colour, or it is a heap (the goat, It Only Wants the Dandelion).
+- **Mouse and small bird eyes are one plate each.** Rings that small lose their pieces to each other.

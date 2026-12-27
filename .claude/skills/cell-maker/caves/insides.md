@@ -166,3 +166,36 @@ y 665, z 470; at z 700 it is cut in two (It Will Not Hurt At All).
 **What crushes itself.** A quilt whose panels tilt towards each other, hair laid closer than its own length, the edges of a spire laid after its slates,
 a net whose ropes run into their knots (knots first, then ropes that stop short), and a small ring laid after the crust that it sits in. `cell.py write`
 refuses a part that has lost three quarters of its prisms, so read the CRUSHED line before the picture.
+
+## Thirty more insides (2026-12-27, later)
+
+**Tunnels, from strong to weaker.** Brass rings that open towards the player with rooms on shelves (The Neighbours Have Been Very Good About It); rings
+of planks with iron bands (There Is Nothing in the Leg); three flights of moving stairs (He Is Nearly at the Top); crossed wire with a rim (Everything He
+Nearly Said); school books, each spine with two bands and a title (There Was a Banana).
+
+**The same thing in rows is a wall.** Doughnuts three rows deep on each side, tilted to face the player; barriers with a small lamp; toy soldiers, seven
+plates each; bundles of money; coats on two rails; a bed, a face and a lamp on every floor. It costs little and it runs away.
+
+**A crowd on a path.** One small figure (head, coat, feet, then a hat, a bag or an umbrella in turn) every hundred units along a curve that winds once
+and a half round the core. Lay the people before the path, and keep the path no higher than the player can see.
+
+**What hides what.** The camera is level with the core, so the front edge of a table or a cake hides whatever stands in its middle: put the figure at the
+front edge and make it larger. What lies on the floor goes out to the sides, z 640 to 740 and y above -560, or the bottom of the picture cuts it off.
+
+**Things that work as the core.**
+- *A stack* (He Has Never Dropped One Yet): thirteen pale rings with coloured rims, each a little tilted and a little to one side, with a gap or two for the light.
+- *A long thing curled round* (There Was a Banana): a tube with a thin line along each ridge and tapered ends, round a plain ball.
+- *A cut stone*: a table, triangles, a girdle, and a pale line on every edge; the lines do the work.
+- *A bell*: a list of heights and widths, plated along its slope, with bands that let the light out.
+- *Crumpled paper or foil*: plates turned off the ball at random by about a third.
+- *A heart in small squares*: two circles and a long point; the well-known formula gives a fat square.
+- *Icing*: wide rods of different lengths, each ending in a round drop. A wavy edge on a coarse ball comes out as a straight line.
+- *Hair*: one long coil wound over the ball in three strands. *Fur*: nine hundred thin plates of three lengths over a plain coat.
+- *An orange*: the cut end, nine wedges with pale lines between, and the peel in a curl.
+
+**Patchwork.** A dome of large flat pieces in three colours, each with spots, stripes or a cross on the side the player sees, and a zigzag stitch along
+every seam (They Had to Use What There Was).
+
+**Wind and noise.** Washing and curtains that stand out flat, all pointing one way, are wind. One word on each side, leaning outwards, is a noise.
+
+**Balance.** A colour that is only in small things fails the check on the three teams. Give it one band or one ring of the big thing.
