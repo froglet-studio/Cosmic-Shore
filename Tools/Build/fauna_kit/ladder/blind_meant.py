@@ -580,6 +580,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "otocyon": ("a bat-eared fox", ["bat-eared"], ["fennec", "fox", "wild dog"]),
  "cavalier": ("a Cavalier King Charles spaniel", ["cavalier", "spaniel"], ["beagle"]),
  "vultur": ("an Andean condor", ["condor"], ["vulture"]),
+ "rottweiler": ("a Rottweiler", ["rottweiler"], ["dobermann", "dog"]),
  "nyctea": ("a snowy owl", ["nyctea"], ["owl"]),
  "shiba": ("a Shiba", ["shiba"], ["husky", "spitz", "dog"]),
  "hereford": ("a Hereford bull", ["hereford"], ["bull", "cow", "cattle"]),
