@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young** (2026-12-25), six cells:
+
+- **It Has Been in Everybody Else's Bath First**: A hundred and sixty baths going down a hill in a curl, with the water running over from each one into the next, and one hot tap at the top.
+- **That One Was Only a Practice**: A round works where they make thunder, with a chute of iron balls going round the inside, a sheet of tin at the bottom and a very big drum on the roof.
+- **It Has Brought Its Own Legs**: A ship standing on six legs above the sea, with its crane holding the last blade of a windmill for four people to catch.
+- **It Has to Be Lit by Twenty to Six**: The sun at four in the morning, with iron doors round it and people shovelling in coal from two little railways, and only one side of it alight.
+- **Every Seventh One He Leans On It**: The machine under the beach that makes the waves: one long bent shaft going round the world, with rods that push up the sea from below.
+- **The Cottage at the Back Is Only Young**: Twenty seven houses flying south in the shape of an arrow, flapping their roofs, over a land with square holes where they used to be.
+
 **The One Rule Is That Nobody Brakes, Mind Out, It Is Nearly Quarter Past, Somebody Has Dropped Every Plate in Town, It Has to Be Back Up by Seven, Do Not Untie the Black One, They Have Run Out of Stars on This Side** (2026-12-25), six cells:
 
 - **The One Rule Is That Nobody Brakes**: A circus tent with a steel net ball as high as a church in the ring, and seven motorbikes going round inside it, each leaving a streak of colour, with a lady standing still in the middle.

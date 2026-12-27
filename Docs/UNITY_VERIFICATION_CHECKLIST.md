@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been in Everybody Else's Bath First**: Fly up beside the water from the last bath to the tap.
+2. **That One Was Only a Practice**: Go in at the big door, up the middle, and come back down the chute with the balls behind you.
+3. **It Has Brought Its Own Legs**: Fly under the ship between the legs, then up the tower to the hub.
+4. **It Has to Be Lit by Twenty to Six**: Go round along the railway from the dark side to the light side, looking in at the doors.
+5. **Every Seventh One He Leans On It**: Fly under the water between the rods, then up the steps by the ice cream hut and out over the waves.
+6. **The Cottage at the Back Is Only Young**: Fly up through the middle of the arrow from the back, and mind the garden paths hanging down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The One Rule Is That Nobody Brakes, Mind Out, It Is Nearly Quarter Past, Somebody Has Dropped Every Plate in Town, It Has to Be Back Up by Seven, Do Not Untie the Black One, They Have Run Out of Stars on This Side (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The One Rule Is That Nobody Brakes, Mind Out, It Is Nearly Quarter Past, Somebody Has Dropped Every Plate in Town, It Has to Be Back Up by Seven, Do Not Untie the Black One, They Have Run Out of Stars on This Side". Never run in Unity. Toy Box, Cell Selector.
