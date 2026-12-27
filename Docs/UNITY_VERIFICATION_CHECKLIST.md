@@ -375,6 +375,27 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Dolphin: Switchback I3 rung, The Bends AI reads silence, Drift Charge text (`claude/ys-dolphin-1227-98674d`, 2026-12-27, Yash)
+
+Checked outside Unity: `switchback_sim_harness/run.sh tests` 157 passed; the offline simulator before and after on the
+same 12 courses (I1, I2, I4 identical; I3 126.1 s against 116.5 Medium, 109.8 against 99.8 Legendary);
+`author_bends_assets.py --check` OK; `element_ability_table.py Dolphin` 4/4 abilities, 4/4 scaling, 4/4 level 5 gates.
+Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), the EditMode tests in Unity.
+
+1. EditMode tests: `SwitchbackBlastRunTests`, `SwitchbackCourseTests`, `SwitchbackBlastPlannerTests`,
+   `SwitchbackSpeedOverBreakingTests` pass.
+2. Arcade > Switchback, Dolphin, I3, default AI, seed RANDOM: every second corner is a hairpin you drift through (as at
+   I2), the leg fields are denser than I2's with a narrower clear line through them, and the frame rate is near I2's.
+   I3 lays up to 3,800 prisms (3,000 before) and keeps up to 460 colliders near a pilot (370 before): if I3 is not
+   playable on this PC, say so and it comes back out.
+3. Switchback I1, I2 and I4: unchanged.
+4. Arcade > Scarab Rally, I3: unchanged (it keeps the I3 field of before).
+5. Arcade > The Bends, Dolphin, I2, with AI rivals. Bend an AI (its element flowers drop): for about 5 s that AI does
+   not swing its nose at pilots when it drifts onto a crystal. And an AI near two rivals aims at the one just bent.
+   Select MinigameBends' controller: Ai Aim Silenced Focus reads 2.
+6. Hangar or Configure, Dolphin, Time: the Drift Charge text says a full bank takes 2.6 s at rest and 1.3 s at level 10.
+   In flight at Time 0, hold the drift from an empty boost meter: it fills in about 2.6 s.
+
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
