@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Gameplay;
 using TMPro;
 using Unity.Profiling;
 using UnityEngine;
@@ -16,11 +17,16 @@ namespace CosmicShore.UI
     /// grid, the Profile quest cards and every off-screen hub screen paid that pass on every frame:
     /// 3-4 ms in the 10-25/26 captures, against 0.3 ms before the style-B menu.</para>
     ///
-    /// <para>This mask sleeps in two cases, both of which leave nothing visible under it:</para>
+    /// <para>This mask sleeps in three cases, all of which leave nothing visible under it:</para>
     /// <list type="bullet">
     /// <item>a CanvasGroup above it has the effective alpha at zero (a closed window, freestyle);</item>
     /// <item>its rect (with any negative padding) lies wholly outside the root canvas (a screen slid
-    /// off the strip, a card scrolled far out of a viewport that is itself off-screen).</item>
+    /// off the strip, a card scrolled far out of a viewport that is itself off-screen);</item>
+    /// <item>another open window's solid backing is drawn over all of it (<see cref="HiddenWorldCrop.IsBehindCover"/>):
+    /// the Arcade under a game's configure window, whose cards cost 8 ms a frame of clipping behind the panel that hid
+    /// them (the 12-27 row). The window underneath stays at alpha 1, because its dim still shows behind the top bar, so
+    /// the mask zeroes a CanvasGroup of its own instead. The masks below it then sleep by the first case, and anything
+    /// switched on under it meanwhile stays invisible.</item>
     /// </list>
     /// <para>On falling asleep it runs ONE full pass, so a mask that went off-screen culls everything
     /// under it before it stops. Waking is the same frame the window opens or the rect re-enters the
@@ -54,6 +60,15 @@ namespace CosmicShore.UI
         bool _groupsDirty = true;
         RectTransform _root;
 
+        // The nearest Canvas picks its own sorting order (an open dropdown list), so hierarchy order does not say what is
+        // drawn over this mask.
+        bool _sortsItself;
+
+        // This mask's own group, made the first time a solid window covers it: alpha 0 while covered, 1 otherwise. Never in
+        // _groups, or the mask would keep itself asleep.
+        CanvasGroup _coverGroup;
+        bool _covered;
+
         // A full pass has run since it last fell asleep.
         bool _asleep;
 
@@ -70,6 +85,9 @@ namespace CosmicShore.UI
 
         /// <summary>True while the mask is skipping its clipping pass (nothing under it can be seen).</summary>
         public bool Asleep => _asleep;
+
+        /// <summary>True while another open window's solid backing hides everything under this mask.</summary>
+        public bool Covered => _covered;
 
         /// <summary>How many texts this mask is holding static while it sleeps.</summary>
         public int ParkedTextCount => _parked.Count;
@@ -99,7 +117,8 @@ namespace CosmicShore.UI
 
         protected override void OnDisable()
         {
-            // A disabled mask no longer decides anything about the texts under it.
+            // A disabled mask no longer decides anything about what is under it.
+            SetCovered(false);
             Wake();
             base.OnDisable();
         }
@@ -192,7 +211,35 @@ namespace CosmicShore.UI
         bool CannotBeSeen()
         {
             if (_groupsDirty) RebuildGroups();
-            return HiddenByGroups() || OutsideRootCanvas();
+            if (HiddenByGroups()) return true;
+            if (!_root) return false;
+
+            Rect area = AreaInRoot();
+            if (!area.Overlaps(_root.rect, true)) return true;
+
+            SetCovered(BehindASolidWindow(area));
+            return _covered;
+        }
+
+        bool BehindASolidWindow(Rect area)
+        {
+            if (_sortsItself) return false;
+            Vector2 min = _root.TransformPoint(area.min), max = _root.TransformPoint(area.max);
+            return HiddenWorldCrop.IsBehindCover(transform, Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+        }
+
+        void SetCovered(bool covered)
+        {
+            if (_covered == covered) return;
+            if (!_coverGroup)
+            {
+                // A group authored on this object belongs to whoever animates it: such a mask stays awake.
+                if (!covered || TryGetComponent<CanvasGroup>(out _)) { _covered = false; return; }
+                _coverGroup = gameObject.AddComponent<CanvasGroup>();
+                _groupsDirty = true;
+            }
+            _covered = covered;
+            _coverGroup.alpha = covered ? 0f : 1f;
         }
 
         bool HiddenByGroups()
@@ -214,10 +261,9 @@ namespace CosmicShore.UI
             return false;
         }
 
-        bool OutsideRootCanvas()
+        // What the mask can draw in, in the root canvas's space.
+        Rect AreaInRoot()
         {
-            if (!_root) return false;
-
             rectTransform.GetWorldCorners(Corners);
             Matrix4x4 toRoot = _root.worldToLocalMatrix;
             Vector2 min = new(float.MaxValue, float.MaxValue), max = new(float.MinValue, float.MinValue);
@@ -232,8 +278,7 @@ namespace CosmicShore.UI
             Vector4 pad = padding;
             min -= new Vector2(Mathf.Max(0f, -pad.x), Mathf.Max(0f, -pad.y));
             max += new Vector2(Mathf.Max(0f, -pad.z), Mathf.Max(0f, -pad.w));
-
-            return !Rect.MinMaxRect(min.x, min.y, max.x, max.y).Overlaps(_root.rect, true);
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
 
         void RebuildGroups()
@@ -247,6 +292,7 @@ namespace CosmicShore.UI
                 bool stop = false;
                 foreach (var group in Scratch)
                 {
+                    if (group == _coverGroup) continue;
                     _groups.Add(group);
                     stop |= group.ignoreParentGroups;
                 }
@@ -257,6 +303,7 @@ namespace CosmicShore.UI
             var canvas = GetComponentInParent<Canvas>();
             var rootCanvas = canvas ? canvas.rootCanvas : null;
             _root = rootCanvas ? rootCanvas.transform as RectTransform : null;
+            _sortsItself = canvas && canvas != rootCanvas && canvas.overrideSorting;
         }
     }
 }

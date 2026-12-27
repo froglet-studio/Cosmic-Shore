@@ -67,9 +67,23 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
-Hand checks only, no code. They sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day.
-One mouse flies only the Stoat and the Scarab (`InputController.UseSingleStickMouse` needs `IsSingleStickControls`), with left
-mouse as RT and right mouse as LT. The Squirrel, Dolphin and Manta fly by keyboard: Left Shift is LT, Right Shift is RT.
+These checks sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day. Fly them on a controller first (Yash,
+2026-12-27: "we're gonna use controller mostly"). The game reads a pad that Unity lists as a Gamepad in Window > Analysis > Input
+Debugger; a stick listed only as a Joystick is ignored.
+
+Without a pad, Left Shift is LT, Right Shift is RT and Space is A. One mouse flies only the Stoat and the Scarab
+(`InputController.UseSingleStickMouse` needs `IsSingleStickControls`), with left mouse as RT and right mouse as LT.
+
+One small change came with the controller pass (its C# has no error in `unity_refcompile`; not compiled in Unity, not seen on a HUD): the Manta's Time card named LT
+alone, though either trigger turns it and both Soar. It now names the pair, and the two-trigger control has a pad name
+(`ControlGlyphSet.asset`: LT+RT), because its placeholder art reads L1+R1. The Jacks and Swordfish cards that use that control
+show the same name. The card still lights only while LT is held alone.
+
+- [ ] Controller, Toy Box, Manta: the Time card reads LT+RT on a pad and L+R SHIFT on a keyboard, and the text fits its keycap.
+- [ ] Controller, Toy Box: every move answers on the pad. Squirrel LT drift, RT Boost Ring. Dolphin LT drift, RT Echo Sight.
+      Manta LT or RT turn, both Soar at Time 5. Stoat left stick flies, right stick moves the reticle, RT hole, LT bite, A holds
+      still. Scarab left stick steers, RT throttle, LT drift, right stick to its rim dashes and Shoves, A places the Switch ring.
+- [ ] Controller: move the mouse or press a key, then the pad again. The hints and the flight both follow the device in use.
 
 - [ ] Toy Box, Vessel Changer, each of Squirrel, Dolphin, Manta, Stoat, Scarab: four ability cards lower right in the order
       Charge, Mass, Space, Time; each hint names the device in use; the petal flowers grow on a crystal.
@@ -81,7 +95,7 @@ mouse as RT and right mouse as LT. The Squirrel, Dolphin and Manta fly by keyboa
 - [ ] Squirrel, Joust I1, one AI: it lays a Boost Ring on a straight chase and lands a joust.
 - [ ] Dolphin, Rampage I1 to I4 with AI: each match starts, the AI breaks prisms, the match ends.
 - [ ] Manta, Corona I2 and Bloomrush I2 with AI: each match starts, the AI plays, the match ends.
-- [ ] Stoat, Toy Box: right mouse with a creature or rival in the ring lunges and bites, and the Charge card shows the cooldown.
+- [ ] Stoat, Toy Box: LT with a creature or rival in the ring lunges and bites, and the Charge card shows the cooldown.
 - [ ] Stoat, Slingshot I1 to I4 and Shockfront I1 to I4 with AI: each match starts, the AI finishes or bites, the match ends.
 - [ ] Scarab, Scarab Rally I1 to I4, Undertow I2, Tollway I2 and Wrecking Ball I2 with AI: each match starts, the AI plays, the
       match ends.
@@ -610,12 +624,14 @@ references are older than ours: it does not know `AssetDatabase.DesiredWorkerCou
 8. Console `sky once`: the sky stops moving and otherwise looks the same. Then `sky auto`.
 9. Test Runner, EditMode: `SkyCubeBakeTests`, `SettingsAutoDetectorTests`, `QuietImportsInPlayTests`, `QualityPresetCutsTests`.
 
-## 🔴 Bug hunt 2026-12-27 (`claude/ys-bughunt-1227-1b9607`, in `Ys-work`, Yash) — COMPILED WITH UNITY'S COMPILER OUTSIDE THE EDITOR AND BY AMOEBIUS (0 ERRORS); THE UNITY EDITOR COMPILED THE MERGE `5fe14386b6` (0 ERRORS, 2026-12-27 20:27), NOT THESE FIXES; EDIT-MODE TESTS NOT RUN
+## 🔴 Bug hunt 2026-12-27 (`claude/ys-bughunt-1227-1b9607`, in `Ys-work`, Yash) — THE UNITY EDITOR (6000.3.17f1) COMPILED `Ys-work` `9a91d22963` WITH THE FIXES IN (0 ERRORS, 2026-12-27 22:40); `ExpiredSessionSignInTests` 11 OF 11 AND THE `PartyInvite` TESTS 112 OF 112 PASS IN THE EDITOR; THE WHOLE EDIT-MODE SUITE WAS STOPPED UNFINISHED; NOT PLAYED
 
-- [ ] Pull `Ys-work` into the open project: the Console shows no red compile error with the two fixes in (the editor's first compile of the merge `5fe14386b6` itself gave 0 errors, read from its log; the import of about 87,000 changed files was still running then).
-- [ ] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`).
+- [x] Pull `Ys-work` into the open project: no red compile error with the fixes in. Done 2026-12-27 on Yash's yes: his folder fast-forwarded to `9a91d22963` at 22:25 (his 12 uncommitted files untouched), the import of 14,663 new files took 550 s, and the script compile built with 0 errors (71 warnings), read from `Editor.log`.
+- [ ] The whole edit-mode suite (14,550 tests) once, with nobody needing the editor: started in Yash's editor on 2026-12-27 at 22:43, it held the editor's window frozen for 64 minutes, and Yash closed the editor on purpose at 23:47 to test by hand. No result was written (Unity writes them only at the end) and the editor's log holds no failure line. The log shows the run had reached `GameObjectExtensionTests` (about test 3,370, 23%) by 23:19:42, the first 1,920 taking 30 minutes, and has no line in the 27 minutes after that, with one editor thread at full load, no disk reads and flat memory. Only 19 of the roughly 150 classes run by then had logged anything, so the quiet alone does not prove a stuck test; the folder was pulled at 22:50 and 23:14 while the run was on (five scripts changed in the second pull). Whether one test was stuck or the suite is only slow is not known. Until that is known, run test classes by name, not the whole suite, in an editor someone is using.
+- [x] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`). Run in Yash's editor 2026-12-27 22:43 on `9a91d22963`: 97 of 97, and `PartyInviteControllerTests` 8 of 8, `PartyInviteDataTests` 7 of 7.
 - [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the errors do not repeat; the list itself comes back at the next sign-in, which the game now does by itself in the main menu (next item).
-- [ ] Sign-in again after an expiry (`ExpiredSessionSignIn`): Test Runner, EditMode, `ExpiredSessionSignInTests`: all 11 pass. Then a normal session: boot, menu, one solo match, back to the menu, one party match, back to the menu. Nothing new in the Console and no second "Sign-in complete" line (the service stays silent until an expiry). A real expiry needs about an hour without network, or a long editor freeze: with the verbose Boot log on, the Console then shows "The sign-in expired: signing in again with the saved session." in the main menu (or "held until the main menu" during a match, and the first line once back in the menu), then "Sign-in complete", and the friends list fills again without a restart. The player id is the same as before the expiry.
+- [x] Sign-in again after an expiry (`ExpiredSessionSignIn`): Test Runner, EditMode, `ExpiredSessionSignInTests`: all 11 pass. Run in Yash's editor 2026-12-27 22:42 on `9a91d22963`: 11 of 11.
+- [ ] Sign-in again after an expiry, played. A normal session: boot, menu, one solo match, back to the menu, one party match, back to the menu. Nothing new in the Console and no second "Sign-in complete" line (the service stays silent until an expiry). A real expiry needs about an hour without network, or a long editor freeze: with the verbose Boot log on, the Console then shows "The sign-in expired: signing in again with the saved session." in the main menu (or "held until the main menu" during a match, and the first line once back in the menu), then "Sign-in complete", and the friends list fills again without a restart. The player id is the same as before the expiry.
 - [ ] Ecology (`71dade76a1`): fly any cell with creatures for a few minutes and kill some limbs. No "Index was outside the bounds of the array" from `Fauna.RearmourBody`, no "Quaternion To Matrix conversion failed" from `SnowChanger`; a dying limb leaves its shard, and the shards look as they did.
 
 ## 🔴 Dolphin: Switchback I3 rung, The Bends AI reads silence, Drift Charge text (`claude/ys-dolphin-1227-98674d`, 2026-12-27, Yash)
@@ -42001,6 +42017,25 @@ No "after" number exists yet. Verified outside Unity only.
       from the first frame of the close; no black or frozen area.
 - [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
 - [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
+
+## 🔴 The Arcade rests behind a game's open window (2026-12-27, `Ys-work`, NOT RUN IN EDITOR)
+
+Before (Yash's PC, Menu_Main, a game's window open, `bugledger/yskha` 2026-12-24 15:13, Release): 41 fps, `KitRectMask2D.Clip`
+4.4 ms over 18 calls and `ClipperRegistry.Cull` 3.7 ms a frame. Now a card list that another window's solid panel hides stops
+clipping (`KitRectMask2D`, `HiddenWorldCrop.IsBehindCover`). Nothing should look different. About 8 minutes; Code
+Optimization = Release, and pick **Performance** when Play asks what the test is for.
+- [ ] Test Runner, Edit Mode: `KitRectMask2DTests` and `HiddenWorldCropTests` pass.
+- [ ] Speed: Arcade > Skim Race, leave its window open until the S2-1min capture is done (about 1:30), then stop Play. **Pass:**
+      `KitRectMask2D.Clip` is called about 2 or 3 times a frame, not 18, and `Clip` plus `Cull` is under 1.5 ms. Write both
+      numbers and the fps in `Docs/PERFORMANCE_OPTIMIZATION.md`, the 12-27 row.
+- [ ] Look: scroll the Arcade down a row or two, open a game, press Back. **Pass:** every card is there from the first frame of
+      the close, at the same scroll position, with no blink and no card missing its picture or name. Repeat with B on a pad.
+- [ ] With the game's window open, mark the game as a favourite. **Pass:** nothing appears over the top bar, and after Back the
+      card list shows the new order.
+- [ ] The strip behind the top bar looks the same with the game's window open as it did before this change.
+- [ ] Open a game, press Back, open another, five times quickly. **Pass:** the Arcade never comes back empty.
+- [ ] Repeat the look test in the Arena, and with the Maelstrom's window. Start a match from the window, return to the menu and
+      open the Arcade: the cards are all there.
 
 ## 🔴 The first six forest cells (2026-12-24, `claude/forest-cells-1`, NOT RUN IN EDITOR)
 
