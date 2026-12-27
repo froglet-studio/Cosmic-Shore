@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Needs a Four**: Out of a window and in at the next one, and be on the other side when they all come over.
+2. **The Sky Has Got Feet On It**: Along under the roof between the feet, and go round the big one from behind.
+3. **It Is Mostly Vests**: Up past the fire and once round the washing, and see if you can find the hole where the button was.
+4. **She Carried It All the Way Home**: Down the side past the minnows, and up under the moon, and mind the boats.
+5. **That Is Tuesday's Wind**: Along a pipe until somebody opens a tap, and then you are a hat.
+6. **Do Not Let the Weather In**: In at one door and out at another, and pull it shut after you.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews". Never run in Unity. Toy Box, Cell Selector.

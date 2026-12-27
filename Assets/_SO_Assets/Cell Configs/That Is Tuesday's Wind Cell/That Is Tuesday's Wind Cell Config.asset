@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Tuesday's Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Tuesday's Wind
+  Description: It comes in a big pipe on a Monday. You turn on a tap, and that is enough for a kite. The mill has got its own. Somebody has left one on, up the top, and nobody can find his hat, or her hat, or the vicar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23d79d0501ff08ccdfbf1a653ca53527, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7988c32e714acfd6a622a2551f130d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 118012200
+    RestlessExitVolume: 118009000
+    FrenzyEnterVolume: 118058600
+    FrenzyExitVolume: 118049000

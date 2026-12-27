@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Needs a Four, The Sky Has Got Feet On It, It Is Mostly Vests, She Carried It All the Way Home, That Is Tuesday's Wind, Do Not Let the Weather In** (2026-12-25), six cells:
+
+- **He Needs a Four**: There are twenty one round windows and they are not shared out fairly. Everybody has run to one side. Now they have all run to the other side. It has gone up on a corner. Nobody breathe.
+- **The Sky Has Got Feet On It**: It is a bright round ceiling and it bends when they stand on it. There is a frog up there like a lamp. Someone is dropping bits of bread through the roof, and the big one, at the bottom, has opened an eye.
+- **It Is Mostly Vests**: They had not got any silk. They have all given something. There is a stripy one that is somebody's dad's, and it is him that is doing the fire. There is a small hole where a button was.
+- **She Carried It All the Way Home**: It was in the well, so she has got it out. She has walked a mile very slowly with it. It has gone wobbly at the edges, and there are some boats that came with it. She has not thought about where to put it.
+- **That Is Tuesday's Wind**: It comes in a big pipe on a Monday. You turn on a tap, and that is enough for a kite. The mill has got its own. Somebody has left one on, up the top, and nobody can find his hat, or her hat, or the vicar.
+- **Do Not Let the Weather In**: There is a door for rain and there is one for geese. There is a man with the keys. He has got to have them all shut by teatime, and he is on his own, and there is a paw round the edge of that one.
+
 **It Was Last Seen Off Cromer, That Is My Good Rubber, It Has Got the Stamp On, It Is Only Sugar and Air, Is That You, It All Moves Over the Pews** (2026-12-25), six cells:
 
 - **It Was Last Seen Off Cromer**: There are six stripes, there is a street on each of them, and there is a little valve where the postman comes in. They were on the sand at dinner. It has gone a bit bouncy, and now there are fish underneath.
