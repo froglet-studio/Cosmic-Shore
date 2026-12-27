@@ -17,7 +17,7 @@ SEED = 1464
 NAME = "Do You Mind"
 DESCRIPTION = "It was in the middle of something. It'd got one leg up, right up, like somebody playing a cello, and it was doing the far end of itself, and then you came in. So it's stopped. It hasn't put the leg down. It's looking at you with its tongue still out, about a quarter of an inch, it's forgotten about that. This could go on for some time. They spend half of the day on it, when they're awake, and it isn't about being clean all the time. If it falls off something, it washes. If it's been made to look silly then it sits down there and then and does a shoulder. The tongue's got hooks on it, tiny ones, like a brush. You go out again. You wait. You can hear it start."
 SUBJECT = "A cat washing itself with one leg in the air."
-PARTS = {"nucleus": "Swings", "membrane": "Alleycats", "cytoplasm": ("Pockets", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Goldfishbowl", "membrane": "Longdog", "cytoplasm": ("Pockets", "even"), "sky": "Bedroom"}
 ORIGIN = {
     "maker": "living cats with somewhere warm to do it",
     "today": "a private moment, eleven hundred yards high",

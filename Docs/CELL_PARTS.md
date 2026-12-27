@@ -397,6 +397,22 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Gables | tall thin canal houses | still | streets, towns |
 | Trams | trams under their wires | shiver | cities, going to work |
 | Elephantwalk | elephants walking in line | step | elephants, circuses |
+| Nightmail | the night mail going round, smoke and all | travels | railways, letters, night |
+| Caravan | camels nose to tail, and one who knows the way | travels | deserts, trade, long journeys |
+| Twobytwo | everybody, two by two | travels | animals, floods, zoos |
+| Seaserpent | a sea serpent in hoops, and a small boat | travels | seas, monsters, maps |
+| Longdog | a dog that goes all the way round | travels | dogs, cats, long things, jokes |
+| Paperdragon | the new year's dragon on its poles | travels | dragons, festivals, streets |
+| Tapestry | an invasion, sewn | still | history, ships, cloth |
+| Chariots | four horses and a chariot, round a jar | travels | the ancient world, races, pots |
+| Jousting | knights, all of them late | travels | knights, castles, armour |
+| Conga | everybody at the party, holding on | travels | parties, dancing, queues |
+| Longships | longships in line, oars down | travels | the north, seas, wood |
+| Ducklings | a duck and eleven more | travels | ponds, families, rivers |
+| Scrollwork | a vine carved along the top of a wall, birds in it | still | temples, gardens, wine |
+| Bigdipper | a big dipper with no way off | still | fairgrounds, girders, being high up |
+| Rooftops | the tops of houses, with cats | still | towns, night, chimneys |
+| Glyphs | a wall covered in writing that is all birds and eyes | still | tombs, writing, deserts |
 
 Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
@@ -800,6 +816,10 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
 
+- **A wall can be one long picture that goes round**, as in `parts/friezes.py`. The piece is drawn at the wall's radius instead of about its own middle, and its
+  place is on the pole, so turning it carries it along the wall: a train, a caravan, a sea serpent. Six or eight copies close the band, five bands fill the wall,
+  each smaller as it stands higher. `LOOPS` gives the seconds of one round; between 120 and 360 reads as walking pace. Draw what travels with a ground line that
+  is the same all along, so only the figures seem to move.
 - **A wall's piece turns but cannot travel**: its place is fixed and its turn is baked at 24 keys in a 12 second loop. So a moving wall is made of
   things that swing, tip, slew, spin or look, at most six swings in a loop. One cause for the whole wall (one wind, one sun, one thing to watch) reads better than
   a cause for each piece. Pieces of 100 to 250 units read from the core; at half that they were specks. A piece that swings out of the wall must stay inside

@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, outings as OU  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS, wayside as WY, friezes as FZ, outings as OU  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES, **WY.WAYSIDE, **OU.OUTINGS, **FZ.FRIEZES})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -516,6 +516,22 @@ ABOUT = {
     "Gables": "tall thin canal houses, no two gables alike",
     "Trams": "trams under their wires",
     "Elephantwalk": "elephants walking in line",
+    "Nightmail": "the night mail going round, smoke and all",
+    "Caravan": "camels nose to tail, and one who knows the way",
+    "Twobytwo": "everybody, two by two",
+    "Seaserpent": "a sea serpent in hoops, and a small boat",
+    "Longdog": "a dog that goes all the way round",
+    "Paperdragon": "the new year's dragon on its poles",
+    "Tapestry": "an invasion, sewn",
+    "Chariots": "four horses and a chariot, round a jar",
+    "Jousting": "knights, all of them late",
+    "Conga": "everybody at the party, holding on",
+    "Longships": "longships in line, oars down",
+    "Ducklings": "a duck and eleven more",
+    "Scrollwork": "a vine carved along the top of a wall, birds in it",
+    "Bigdipper": "a big dipper with no way off",
+    "Rooftops": "the tops of houses, with cats",
+    "Glyphs": "a wall covered in writing that is all birds and eyes",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -1014,16 +1030,17 @@ def membrane_files(name):
     piece, at, _R, size, turn = parts
     still = turn is not None and not np.abs(turn(0.3)).any()
     frames = 2 if still else FRAMES
+    loop, hz = FZ.LOOPS.get(name, LOOP), 60 if name in FZ.LOOPS else 20    # a wall that travels is slow, and must not be seen to step
     q = np.stack([W.quaternion(MB.posed(parts, f / frames)) for f in range(frames)])
     for f in range(1, frames):                                 # neighbours on one side, so the blend takes the short way
         q[f] *= np.where((q[f] * q[f - 1]).sum(1, keepdims=True) < 0, -1, 1)
     vec = lambda a: "".join("  - {x: %.7g, y: %.7g, z: %.7g}\n" % tuple(v) for v in a)
-    sig = "".join(f"    {k}: {v}\n" for k, v in SIGNATURE)
+    sig = "".join(f"    {k}: {v}\n" for k, v in {**dict(SIGNATURE), "loopDuration": loop}.items())
     motion = ("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n"
               "  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n"
               "  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n"
               f"  m_Script: {{fileID: 11500000, guid: {SCRIPTS['motion']}, type: 3}}\n  m_Name: Membrane {name} Motion\n"
-              f"  m_EditorClassIdentifier: \n  capsuleCount: {len(at)}\n  frameCount: {frames}\n  loopDuration: {LOOP}\n"
+              f"  m_EditorClassIdentifier: \n  capsuleCount: {len(at)}\n  frameCount: {frames}\n  loopDuration: {loop}\n"
               f"  signature:\n{sig}  capsuleOffsets:\n{vec(at)}  pieceScales:\n{vec(size)}"
               f"  rotationData: {base64.b64encode(q.astype('<f4').tobytes()).decode()}\n")
     t = template("Assets/_Prefabs/Environment/CapsuleMembrane.prefab")
@@ -1036,8 +1053,8 @@ def membrane_files(name):
         f"  capsuleMesh: {{fileID: 4300000, guid: {guid(f'Membrane {name} Piece')}, type: 2}}\n  capsuleScale: {{x: 1, y: 1, z: 1}}\n"
         f"  placementJitter: 0\n  radialJitter: 0\n  seed: 0\n  noiseFrequency: 0\n  noiseAmplitude: 0\n  pulseSpeed: 0\n"
         f"  membraneMaterial: {{fileID: 2100000, guid: {guid('CellPartMembrane')}, type: 2}}\n  renderingLayerMask: 1\n"
-        f"  matrixUpdateHz: 20\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
-        f"  loopDuration: {LOOP}\n  bakeFps: {s['bakeFps']}\n")
+        f"  matrixUpdateHz: {hz}\n  animationPreset: {{fileID: 11400000, guid: {guid(f'Membrane {name} Motion')}, type: 2}}\n"
+        f"  loopDuration: {loop}\n  bakeFps: {s['bakeFps']}\n")
     return mesh_asset(f"Membrane {name} Piece", piece), motion, prefab
 
 
@@ -1230,7 +1247,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, *WY.WAYSIDE, *OU.OUTINGS, *FZ.FRIEZES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 
