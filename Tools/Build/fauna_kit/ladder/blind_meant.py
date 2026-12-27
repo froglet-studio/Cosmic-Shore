@@ -461,7 +461,6 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "lystrosaurus": ("a Lystrosaurus", ["lystrosaurus", "dicynodont"], ["placerias", "hippopotamus", "walrus"]),
  "saddleback": ("a British Saddleback pig", ["saddleback pig", "british saddleback", "saddleback", "hampshire pig", "belted pig", "wessex"], ["pig", "sow", "tapir", "boar"]),
  "giardia": ("Giardia", ["giardia"], ["trichomonas", "flagellate", "protozoan"]),
- "stentor": ("a Stentor", ["stentor", "trumpet animalcule"], ["vorticella", "ciliate", "rotifer", "trumpet"]),
  "cyclops": ("a Cyclops, the pond copepod", ["cyclops", "copepod"], ["crustacean", "daphnia", "nauplius"]),
  "euglena": ("a Euglena", ["euglena"], ["paramecium", "flagellate", "phacus"]),
  "nauplius": ("a nauplius larva", ["nauplius", "barnacle larva", "crustacean larva"], ["mite", "crab", "copepod", "horseshoe crab"]),
