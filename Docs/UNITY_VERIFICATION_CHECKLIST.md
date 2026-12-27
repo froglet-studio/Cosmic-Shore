@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Move Along a Bit**: Along the street with your wheels on the outside, past where the bus stop was, and do not touch the sides.
+2. **It Comes Out in the Wash, That Is Morning**: In and out of the folds from noon round to midnight, and keep off the wet.
+3. **It Has Never Been This High**: Upside down along the top with the fishing boats, and give the crab a wave, he has been there a while.
+4. **Stand Anywhere You Like, It Will Find You**: Under the branches all the way round, with a hat on, and listen for the click of a stalk.
+5. **He Is Mowing Again**: Along under the lawn between the feet, and out by a skylight if he has stopped for his tea.
+6. **You Are Not On Until Half Past**: Behind one sky and in front of the next, all the way round to Tuesday, and do not touch a rope.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit". Never run in Unity. Toy Box, Cell Selector.

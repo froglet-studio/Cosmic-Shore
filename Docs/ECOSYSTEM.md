@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody Move Along a Bit, It Comes Out in the Wash, That Is Morning, It Has Never Been This High, Stand Anywhere You Like, It Will Find You, He Is Mowing Again, You Are Not On Until Half Past** (2026-12-25), six cells:
+
+- **Everybody Move Along a Bit**: The street gets a bit longer each time he breathes. The houses are on the inside of the skin. They have moved the bus stop twice. Nobody is allowed a cactus.
+- **It Comes Out in the Wash, That Is Morning**: The sky comes in on a roller, pale blue, and goes down through the vats. They hang it up to drip. The drips are stars. The man at the end has got one arm that is midnight up to the elbow.
+- **It Has Never Been This High**: The sea came in, and kept coming in, up the wall and over the top. Now the boats are sailing on the ceiling, and the harbour master is reading the tide table again with his glasses on. There is a crab holding on.
+- **Stand Anywhere You Like, It Will Find You**: All the trees are planted round the outside with their heads together. When an apple drops it drops to the middle, and that is where the town is. They have all got very good hats.
+- **He Is Mowing Again**: All the daisies have their feet in our kitchen. He is mowing again, says the lady upstairs, which is to say down, and holds the lamp still.
+- **You Are Not On Until Half Past**: All the skies are hung up on battens, one behind another, and each has a rope. There is one for a nice evening and one for a funeral. The moon is on a trolley. A stagehand is eating a sandwich on a cloud.
+
 **There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit** (2026-12-25), six cells:
 
 - **There Is Still a Bit of Tiger on This One**: They hang up all the way over and they drip. There is still a bit of tiger on this one, says the lady with the pegs.
