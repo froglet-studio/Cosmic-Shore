@@ -385,8 +385,14 @@ games the daily challenge should offer is its owner's call.
   `FriendsInitializer` now listens for sign-out from Start to OnDestroy and resets the facade, which starts again at
   the next sign-in; `FriendsServiceFacade` tracks its own event wiring, so the reset cannot throw on a service that
   is already gone (`629dfe2893`). Two new tests in `PartyInviteSystemTests`, not yet run. Validating on
-  `bugledger/bidipta`. `HostConnectionService.HandleSignedOutEvent` has no caller either; wiring it changes what a
-  party does when the sign-in expires, so it went to the multiplayer session as a note and was not changed.
+  `bugledger/bidipta`. **The fix stops the errors; it does not bring the friends list back by itself.** Nothing
+  signs the player in again after an expiry (only the boot and the sign-in screen call
+  `EnsureSignedInAnonymouslyAsync`), so friends, cloud saves and the party stay off until a restart, as before. A
+  second sign-in in one session runs every `OnSignedIn` listener again, `MultiplayerSetup.OnAuthenticationSignedIn`
+  among them (it starts the host and, in a game scene, raises SessionStarted), so signing in again by itself in the
+  middle of a match is a decision for the multiplayer owner and a test, not a blind fix: section 4.
+  `HostConnectionService.HandleSignedOutEvent` has no caller either; wiring it changes what a party does when the
+  sign-in expires, so it went to the multiplayer session as a note and was not changed.
 - **E-b1bfa8968e** IndexOutOfRangeException in `Fauna.RearmourBody` (Garrett, twice): the coroutine kept its place
   in the body across a `CacheBodyPrisms` that had swapped in a shorter body. A player would see that creature stop
   growing its armour back for the rest of the match. The place now wraps when it is past the new body's end
@@ -650,6 +656,10 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
 - **Left on 2026-12-27:**
   - Yash: open Unity on `Ys-work` once (the first import after the merge is long), then run the edit-mode tests;
     the checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` § "Bug hunt 2026-12-27".
+  - Yash (multiplayer owner), a decision: after the UGS sign-in expires (a long freeze, or a phone left in the
+    background past the token's life with no network) the game stays signed out until it is restarted. The remedy is
+    one sign-in again on `Expired` through the shared sign-in path, held back while a match is running; it needs a
+    forced expiry in the editor to test.
   - Multiplayer: `HostConnectionService.HandleSignedOutEvent` has no caller; the vessel pick dropped twice within a
     millisecond at Start in Yash's hub run of 2026-12-26 ("[ArcadeConfigModal] Vessel selection DROPPED - no owned
     local Player resolved", `ArcadeGameConfigureModal.cs`, t=9731 s); the Relay drop group stays open on purpose
