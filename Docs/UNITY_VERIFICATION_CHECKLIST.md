@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Does It Come in a Forty**: Look in the mirror first, then go behind the curtain. The big one will not mind.
+2. **You Said Thursday**: Follow the barrows over the top from the quarry to the hill. Try not to catch its eye.
+3. **One of Them Is a Soup**: Go under the tray and then round over the top of it, but do not touch anything.
+4. **You Can Have It Back on Tuesday**: Come in along the boards, and stay on them. The boots are round the outside.
+5. **It Must Have Shrunk**: Follow the buttons up the front of it. They are all right until you get to the last one.
+6. **There Is Something in the Way**: Go along the strait while there still is one. It is narrowest on the far side.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side". Never run in Unity. Toy Box, Cell Selector.

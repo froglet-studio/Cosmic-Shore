@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way** (2026-12-25), six cells:
+
+- **Does It Come in a Forty**: There is one cliff left and all three of the waterfalls want it. It is a bit tight round the top. Does it come in a forty, says the big one.
+- **You Said Thursday**: The quarry only borrowed the hill. It is bringing it back now, a barrow at a time, and some of it is the wrong way up. You said Thursday, says the hill.
+- **One of Them Is a Soup**: The big island has got all of the little ones on a tray and it has a long way to go. Mind your backs, it says, and it keeps its elbow in.
+- **You Can Have It Back on Tuesday**: The marsh does not mean to. It has got forty boots now and it has lined them all up. You can have it back on Tuesday, it says.
+- **It Must Have Shrunk**: The mountain has got a wedding to go to and the snow will not meet round the neck. It must have shrunk, says the mountain. Two men are pulling.
+- **There Is Something in the Way**: The two coasts want it shut before the winter. There is something in the way at the back. It is Jersey, says somebody with a torch.
+
 **Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side** (2026-12-25), six cells:
 
 - **Oh, a Duck**: All of the chimneys have been told the joke and they are bent right over. There is one that is still thinking. Oh, it says, a duck.
