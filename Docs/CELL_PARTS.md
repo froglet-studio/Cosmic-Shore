@@ -376,7 +376,7 @@ Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
-Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, Icicle, Iceskate, Bauble, Handbell, Welly, Bucket, Anchor, Lilypad, Lifebelt, Bowler, Saturn, Crown, Bugle, Screw, Spanner, Mallet, Match, Ammonite, Trilobite, Barley, Toast, Apple, Banana, Heart, Thunderbolt, Specs, Bottle, Sandglass, Fork, Comet, and `Dust` for the shared one.
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, Icicle, Iceskate, Bauble, Handbell, Welly, Bucket, Anchor, Lilypad, Lifebelt, Bowler, Saturn, Crown, Bugle, Screw, Spanner, Mallet, Match, Ammonite, Trilobite, Barley, Toast, Apple, Banana, Heart, Thunderbolt, Specs, Bottle, Sandglass, Fork, Comet, Book, Suitcase, Locomotive, Crab, Doughnut, Cheese, Icecream, Strawberry, Pinecone, Snail, Spider, Caterpillar, Chair, Scissors, Reel, Sword, Shield, Scroll, Flask, Magnet, Telescope, Nest, Cactus, Ladder, and `Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and eight that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
@@ -505,6 +505,30 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Waiting | sand and hourglasses | Grain, one in 4 a Sandglass |
 | Supper | salt and forks | Salt, one in 3 a Fork |
 | Meteors | sparks and comets | Spark, one in 4 a Comet |
+| Bookshop | feathers, and books fallen open | Feather, one in 4 a Book |
+| Departures | paper scraps and suitcases | Confetti, one in 4 a Suitcase |
+| Trainset | ash and small steam engines | Ash, one in 4 a Locomotive |
+| Rockpool | drops and crabs | Drop, one in 4 a Crab |
+| Elevenses | sugar and doughnuts | Salt, one in 4 a Doughnut |
+| Larder | crumbs and wedges of cheese | Grain, one in 4 a Cheese |
+| Promenade | drops and dropped ice creams | Drop, one in 5 a Icecream |
+| Strawberries | leaves and strawberries | Leaf, one in 4 a Strawberry |
+| Firwood | snow and pine cones | Snowflake, one in 4 a Pinecone |
+| Afterrain | rain, and the snails that come out in it | Rain, one in 4 a Snail |
+| Webbing | silk, and what made it | Pappus, one in 4 a Spider |
+| Nibbling | leaves, and what is eating them | Leaf, one in 4 a Caterpillar |
+| Movingday | splinters and chairs | Splinter, one in 5 a Chair |
+| Haircut | feathery snips and scissors | Feather, one in 4 a Scissors |
+| Haberdashery | buttons and reels of thread | Button, one in 3 a Reel |
+| Duelling | sparks and swords | Spark, one in 4 a Sword |
+| Heraldry | petals and shields | Petal, one in 4 a Shield |
+| Decrees | ash and scrolls | Ash, one in 4 a Scroll |
+| Laboratory | bubbles and flasks | Bubbles, one in 4 a Flask |
+| Filings | iron filings and magnets | Splinter, one in 4 a Magnet |
+| Stargazing | stars, and telescopes to see them with | Star, one in 4 a Telescope |
+| Nesting | feathers and nests | Feather, one in 5 a Nest |
+| Mirage | sand and cactuses | Grain, one in 5 a Cactus |
+| Scrumping | leaves, and ladders to reach them | Leaf, one in 5 a Ladder |
 
 | Sky | What it is | Good for |
 |---|---|---|
