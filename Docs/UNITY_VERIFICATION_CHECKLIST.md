@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FrogOnPad, SalmonRun, FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, PenguinChick, OtterKelp, SwanCygnets, PandaBamboo, ElephantShower (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FrogOnPad**: does the frog's dark mouth show, and does the pad look round and solid from above?
+2. **SalmonRun**: fly over the falls between the bear and the fish. Is there room, and does the falling water read as water?
+3. **PenguinChick**: does the chick's face show from 250 units, and do the two bowed heads stay clear of the crystal?
+4. **OtterKelp**: does it read as an otter on its back, or as a cat on a table?
+5. **FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, SwanCygnets**: does each still read at once in the Mass form, where the prisms are smallest?
+6. **ElephantShower, PandaBamboo**: does the spray read as water, and do the panda's dark eyes show from 250 units?
+
 ## 🔴 Soursop, Sequoia, GrassTree, GhostPipe, NurseLog, Puffball, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, StillWater, TermiteMound, OwlHollow, EatenLeaf, MonkeyOrchid, DoveOrchid, SquirtingCucumber, Warren, SproutingAcorn, Bower, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
