@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again** (2026-12-25), six cells:
+
+- **He Did Ask the Council First**: An island that one man tied together out of bottles that other people had thrown away, with a house of three floors, a beach, mangroves and a washing machine that is worked by the waves.
+- **The Front Door Was Here This Morning**: A white villa of two long wings and a tower that stands on wheels on round rails and turns once a day after the sun, with a visitor on the garden path who came when the door was there.
+- **Has Anybody Got a Smaller Pair**: The opening of a new bridge that goes all the way round the world, with a red ribbon as wide as a sail, a crowd, a band, and a pair of scissors as long as a bus that will not cut it.
+- **It Joined In Towards the End**: A man on a raft in a freezing bay, playing a black grand piano to the front of a glacier, and a piece of the ice coming down almost in time.
+- **Second Gear, and Do Not Look at the Flowers**: One short road folded eight times down a hill that was too steep for it, with banks of flowers in every fold, tall houses up both sides and eleven cars creeping down.
+- **Pull It Again**: The unveiling of a very large statue in a town square. The sheet has come up on one side and caught on his ear, the band is on its third time through and eight people are pulling one rope.
+
 **It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again** (2026-12-25), six cells:
 
 - **It Was Only Meant to Be a Short Stop**: The steepest street in town just after the back of a lorry came open at the top of it, with a wave of oranges going down the steps to the harbour and people catching them.

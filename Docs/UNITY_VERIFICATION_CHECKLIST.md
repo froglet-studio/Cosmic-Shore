@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Did Ask the Council First, The Front Door Was Here This Morning, Has Anybody Got a Smaller Pair, It Joined In Towards the End, Second Gear, and Do Not Look at the Flowers, Pull It Again". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Did Ask the Council First**: Dive under the island and look up at the bottles in their nets, then come up round the beach.
+2. **The Front Door Was Here This Morning**: Go up the garden path, in at the foot of the tower and up the middle of the winding stairs.
+3. **Has Anybody Got a Smaller Pair**: Go between the blades, over the ribbon, and away along the empty bridge under the cables.
+4. **It Joined In Towards the End**: Go round the raft and the open piano, then close along the ice to where the last piece fell.
+5. **Second Gear, and Do Not Look at the Flowers**: Fly down it bend by bend behind the cars, or go straight down over the flowers.
+6. **Pull It Again**: Fly up under the sheet to see who it is, then out over the band and the crowd.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was Only Meant to Be a Short Stop, The Sign Did Say, Ghosts Cannot Do Corners, He Had to Be Sent in Two Halves, They Would Only Catch Cold, Somebody Has Wished for a Pony Again". Never run in Unity. Toy Box, Cell Selector.
