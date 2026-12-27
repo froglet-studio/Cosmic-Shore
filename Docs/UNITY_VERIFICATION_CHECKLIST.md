@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Is All Spoons and He Cannot Find the Soup Anywhere to She Saw Who Did It but Her Mouth Is Full of Seeds (2026-12-27, `claude/forest-cells-156`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pakchoiwood,liatriswood,nectarinewood,gerberawood,freesiawood,deodarwood,celeriacwood,cannawood,cliviawood,iceplantwood,kahikateawood,guavawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Is All Spoons and He Cannot Find the Soup Anywhere: in over the rim, down between the spoons, and there is the core at the bottom of the bowl.
+- [ ] It Was Lit at the Wrong End and It Is Going Down Nicely: up beside it, round and round, and start at the top.
+- [ ] It Is a Peach That Has Had a Shave and His Mother Is Upset: in along the cut, round the stone, and mind out on the side with the fluff.
+- [ ] She Drew It on the Wall and In the Morning It Had Come Up: round it, row behind row, and go behind, and see where it is joined on.
+- [ ] They Are All Lined Up on a Shelf and She Has Got a Cold: along the row, from the big end to the little end, and take a breath.
+- [ ] It Is Holding Its Sleeves Out and It Has Just Come In Wet: up through the shelves, one after another, and mind out for the flump.
+- [ ] It Is Not Much to Look At and the Mirror Has Been Kind: round to the front, and in at the smile, and be civil.
+- [ ] They Came for the Paddles and They Are Not for Hire: in between the paddles, they are all upright, and round the back there is one with a ticket on.
+- [ ] It Lives Under the Stairs and They All Think It Is a Lamp: in between the leaves, under the stairs, and pull the door to.
+- [ ] It Looks Like Ice and He Has Been Sitting on It Since One: in at noon, through the shine, and say brrr.
+- [ ] They Were Told Not Above the Knee and They Have Been Good: in at the knees, in and out, and then go up, and up, and tell her.
+- [ ] She Saw Who Did It but Her Mouth Is Full of Seeds: in through the pink, round between the seeds, and do not swallow.
+
 ## 🔴 Twelve forests, It Has Waited Four Hundred Bars to Come In and It Sneezed to They Are Not on the List and She Is Standing in the Way (2026-12-27, `claude/forest-cells-155`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{petuniawood,chrysanthwood,hyacinthglasswood,kohlrabiwood,cornflowerwood,carnationwood,echinaceawood,corncobwood,raggedrobinwood,parsnipwood,salviawood,marigoldwood}.py`.

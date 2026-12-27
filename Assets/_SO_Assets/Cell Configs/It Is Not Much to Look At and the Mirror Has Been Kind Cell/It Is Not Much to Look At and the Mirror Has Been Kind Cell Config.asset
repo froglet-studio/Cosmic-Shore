@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Much to Look At and the Mirror Has Been Kind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Much to Look At and the Mirror Has Been Kind
+  Description: There was a mirror in the shop, at the back, for people to try hats. And the celeriac was next to it. It had been next to it since the Monday. And nobody had picked it up. They had picked up the tomatoes, and they said, look at that. And they had picked up the celeriac once and they said, what is it. And on the Friday night it had a look. It turned round. It took it a long while, it had to use its roots. And it looked in the mirror. And there was somebody there. It was a big knobbly person with a lot of chin. And the celeriac thought, oh, I like the look of you. And it said, are you on your own. And the person was saying something too, at just the same time. And they both stopped. And they both laughed. And they have not stopped talking since. They have got everything in common. And a lady tried a hat on, and she said to the man, does this suit me. And he looked at the celeriac. And he said, madam, you have only got to like the look of it. Fly round to the front, and in at the smile, and be civil.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09e29015d06129ff86cad0fbbe93bd3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f2618f2a0637db0bf770341057d54303, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 44606200
+    RestlessExitVolume: 44603000
+    FrenzyEnterVolume: 44653600
+    FrenzyExitVolume: 44644000

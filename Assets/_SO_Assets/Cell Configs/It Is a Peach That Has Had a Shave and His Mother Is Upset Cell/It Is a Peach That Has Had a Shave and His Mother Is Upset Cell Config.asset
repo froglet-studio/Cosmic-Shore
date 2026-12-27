@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Peach That Has Had a Shave and His Mother Is Upset Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Peach That Has Had a Shave and His Mother Is Upset
+  Description: It was for an interview. He had been a peach all of his life. They are all peaches, his father was, there is a picture of his grandfather and you can hardly see him. And he went in and he sat down. And the barber put the sheet round, and he said, just a trim. And they got talking. It was about fishing. And the barber went up the one side, and he had got to the bit about the net. And he looked. And there was a very long quiet. And he said, sir, it is a lovely chin. And you cannot do half. And so he did the other half. And he went home, and he knocked on the door. And his mother opened it. And she said, we do not want any. And he said, it is me. And she put her hand on his face. And she said, oh, you are cold. And he got the job. And his grandfather came to see him, and he looked at him for a while. And he said, does it take long. Fly in along the cut, round the stone, and mind out on the side with the fluff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4af2f7277186168b10afa30ab137cb5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cae3db2afb930664693efb462f25538c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 43522200
+    RestlessExitVolume: 43519000
+    FrenzyEnterVolume: 43569600
+    FrenzyExitVolume: 43560000
