@@ -245,7 +245,7 @@ SHOTS = {
     "target": look(DIR((-0.35, 0.10, 0.95)) * 760 + W.tangent_pair(DIR((-0.35, 0.10, 0.95)))[0] * 260, DIR((-0.35, 0.10, 0.95)) * 550, 84),
     "tree": look(DIR((0.95, -0.12, -0.32)) * 700 + W.tangent_pair(DIR((0.95, -0.12, -0.32)))[1] * 330, DIR((0.95, -0.12, -0.32)) * 640, 84),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "Contours", "cytoplasm": ("Pappus", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Balloons", "membrane": "Contours", "cytoplasm": ("Pappus", "streams"), "sky": "Balloons"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Lupin", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

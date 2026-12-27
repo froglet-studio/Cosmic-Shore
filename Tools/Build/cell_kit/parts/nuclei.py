@@ -11,7 +11,7 @@ import numpy as np
 
 import world as W
 from . import mesh as M
-from . import belongings, household, places, plainview, toybox, wild, working
+from . import belongings, creatures, household, places, plainview, toybox, wild, working
 from .membranes import thicket, tree
 
 
@@ -1110,4 +1110,4 @@ NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "W
           "Bismuth": bismuth, "Pumice": pumice, "Agate": agate, "Nautilus": nautilus, "Husk": husk, "Croziers": croziers, "Pollen": pollen,
           "Linked": linked, "Antlers": antlers, "Shields": shields,
           **{name: functools.partial(rest, make) for name, make in (working.WORKING | places.WORKING_PLACES | wild.WORKING_WILD
-                                                                         | household.WORKING_HOUSEHOLD | toybox.WORKING_TOYBOX).items()}, **places.PLACES, **wild.WILD, **household.HOUSEHOLD, **toybox.TOYBOX, **belongings.BELONGINGS, **plainview.PLAINVIEW}
+                                                                         | household.WORKING_HOUSEHOLD | toybox.WORKING_TOYBOX).items()}, **places.PLACES, **wild.WILD, **household.HOUSEHOLD, **toybox.TOYBOX, **belongings.BELONGINGS, **plainview.PLAINVIEW, **creatures.CREATURES}

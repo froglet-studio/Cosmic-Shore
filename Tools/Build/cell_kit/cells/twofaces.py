@@ -17,7 +17,7 @@ SEED = 1427
 NAME = "Keep Him on Your Left"
 DESCRIPTION = "On this side he's a boy. He's got his best stripes on, they're moving, and he's telling her about himself. On that side he's a girl. There's a much bigger one over there, who'd bite him, and all that one can see is two ladies having a chat. He's doing it straight down the middle. He's done it so well that the big one's thinking of coming over to introduce himself. If she goes round him he'll have to swap sides while she's doing it, and he can, he can change the whole of himself in less time than it takes to blink. He can't see colours. Nobody's told him. He only does it when there's one boy watching. If there are two, one on each side, he doesn't bother, somebody would be bound to notice."
 SUBJECT = "A male mourning cuttlefish showing courtship stripes on one side and female camouflage on the other."
-PARTS = {"nucleus": "Koi", "membrane": "Fronds", "cytoplasm": ("Minnow", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Seahorses", "membrane": "Suits", "cytoplasm": ("Sweethearts", "streams"), "sky": "Curtainup"}
 ORIGIN = {
     "maker": "living cuttlefish, and somebody for one of them to be two people at",
     "today": "an animal that tells two stories at once",

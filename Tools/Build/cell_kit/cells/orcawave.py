@@ -17,7 +17,7 @@ SEED = 1425
 NAME = "On Three"
 DESCRIPTION = "The seal's perfectly safe. It's on the ice. They've had a look, two of them put their heads up and had a proper look at what sort of seal it was, and it's the right sort. Now they've gone off a little way and they're talking. They'll come in side by side, very fast, just under the top, and dive at the last moment, and all the water that was on top of them will keep going. It'll go straight over the ice like somebody clearing a table. It works about three times out of four. They might put this one back on afterwards. They do that, it's for the young one, she's still learning and she went on two. The oldest is somebody's grandmother and it's her plan. It was her mother's. The seal has noticed that there's nobody there."
 SUBJECT = "Killer whales (orcas) wave washing a seal off an ice floe."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Pod", "membrane": "Whales", "cytoplasm": ("Thaw", "even"), "sky": "Fjord"}
 ORIGIN = {
     "maker": "living orcas, a family of them, and ice in pieces",
     "today": "a wave that somebody makes on purpose",

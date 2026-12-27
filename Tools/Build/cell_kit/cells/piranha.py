@@ -17,7 +17,7 @@ SEED = 1344
 NAME = "They Had Kept Them Hungry Specially"
 DESCRIPTION = "An important visitor was coming up the river, and somebody wanted it to go well. So they put a net across, on both sides, and filled the middle up with piranhas for weeks, and didn't give them a thing. Then on the day they took him down to the bank and pushed a cow in. It went about how you would think. He wrote it all down in a book and it was a very good book, and since then everybody has known about piranhas. Mostly they eat fruit. Mostly they eat bits of each other's fins, and seeds that fall in, and they go about in a crowd because they are frightened of nearly everything."
 SUBJECT = "Red-bellied piranhas, starved behind a net to show Theodore Roosevelt a feeding frenzy on the Amazon in 1913."
-PARTS = {"nucleus": "Ribcage", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Ribcage", "membrane": "Fishbones", "cytoplasm": ("Feeding", "even"), "sky": "Overgrown"}
 ORIGIN = {
     "maker": "living piranhas, and fruit that falls in the river",
     "today": "a crowd of creatures that are braver the hungrier they are",

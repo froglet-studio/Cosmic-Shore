@@ -345,7 +345,7 @@ SHOTS = {
     "flume": look(spot(math.tau * 5 / 13 - 0.20, 0.52)[0] * 665, spot(math.tau * 5 / 13 + 0.12, 0.30)[0] * 575, 104, spot(math.tau * 5 / 13, 0.4)[0]),
     "far": look(-UP * 640 - S2 * 930, UP * 0, 104, S1),
 }
-PARTS = {"nucleus": "Hats", "membrane": "Zellige", "cytoplasm": ("Burr", "even"), "sky": "Bigtop"}
+PARTS = {"nucleus": "Hats", "membrane": "Zellige", "cytoplasm": ("Burr", "even"), "sky": "Tipis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

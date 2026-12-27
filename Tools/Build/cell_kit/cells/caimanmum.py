@@ -17,7 +17,7 @@ SEED = 1386
 NAME = "Some of Them Are Next Door's"
 DESCRIPTION = "She's fifteen feet long and there isn't anything in the lake that would argue. She heard them inside the eggs. They were saying something like yup. She dug it open with her hands and she took them down to the water in her mouth, ten or so at a time, very carefully, behind teeth that go through a turtle. They're as long as a pencil. They've got yellow stripes on. Now they ride. They sit on her head and along her neck and on the warm bit between her eyes, and there are some there that aren't hers, she's got next door's as well. She sinks a little and they all shuffle up. A heron's come down at the edge to have a look. She has opened one eye, and it has remembered that it was only passing."
 SUBJECT = "A black caiman mother carrying her hatchlings on her head and back."
-PARTS = {"nucleus": "Parasols", "membrane": "Cilia", "cytoplasm": ("Minnow", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Parasols", "membrane": "Crocodiles", "cytoplasm": ("Lilypond", "even"), "sky": "Heavysea"}
 ORIGIN = {
     "maker": "living caimans, and still water with lilies on it",
     "today": "a frightening creature being used as a boat",

@@ -17,7 +17,7 @@ SEED = 1364
 NAME = "He Does the Looking"
 DESCRIPTION = "The shrimp can dig and it can't see. The fish can see and it can't dig. So they've got one house. All day long the shrimp comes up with a load of sand in its arms, like a small bulldozer, and pushes it out of the door, and goes back for some more, because it keeps falling in. And the fish sits on the step. The whole time that it's outside the shrimp keeps one feeler on his tail. If he sees something he gives it a flick, just one, and if it's very bad he goes in head first. They go to bed at the same time. The shrimp shuts the door. They've never had a conversation. I don't know how you would put it to somebody."
 SUBJECT = "A watchman goby and its partner shrimp sharing a burrow in the sand."
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Minnow", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Druse", "membrane": "Mudflat", "cytoplasm": ("Seabed", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "living gobies and the shrimps they lodge with",
     "today": "two creatures that share a house and each do half",

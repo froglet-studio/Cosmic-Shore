@@ -17,7 +17,7 @@ SEED = 1367
 NAME = "It Was Very Shy Before"
 DESCRIPTION = "It is a grasshopper. It's green, and it lives by itself, and if it sees another one it goes the other way. It's shy. Then there is a dry year and they all end up on the same bit of grass, and somebody bumps into the back of its leg, and says sorry. And again. When that's happened about every ten seconds for a couple of hours it stops minding. It starts to like it. It turns yellow and black and its brain gets bigger, and it goes and finds some more, and now there are forty thousand million of them and they're over Kenya. It's the same grasshopper. It would tell you that it has always been very sociable."
 SUBJECT = "Desert locusts changing from the solitary to the gregarious phase and forming a swarm."
-PARTS = {"nucleus": "Rootball", "membrane": "Geese", "cytoplasm": ("Leaf", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Mills", "membrane": "Wheat", "cytoplasm": ("Threshing", "streams"), "sky": "Windmills"}
 ORIGIN = {
     "maker": "living locusts, and a dry year",
     "today": "a creature that turns into somebody else in a crowd",

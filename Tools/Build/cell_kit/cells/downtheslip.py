@@ -401,7 +401,7 @@ SHOTS = {
     "rocket": look(spot(1.15, 130, 640), spot(1.55, -30, 600), 104, spot(1.4, 0, 1.0)),
     "far": look(-S1 * 820 + UP * 240 - S2 * 640, UP * 160, 106, UP),
 }
-PARTS = {"nucleus": "Chairs", "membrane": "Whales", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Chairs", "membrane": "Whales", "cytoplasm": ("Overboard", "streams"), "sky": "Lighthouses"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -16,7 +16,7 @@ KEY = "seacucumber"
 SEED = 1072
 NAME = "Have the Lot"
 DESCRIPTION = "A sea cucumber has no teeth, no claws, no shell and no hurry. When something comes for it, it turns round and throws its insides at it. They are very sticky. It then walks off and grows new ones, which takes about a month. The core went with them. Fly along the sticky threads from one end of the matter to the other. Mind the crab."
-PARTS = {"nucleus": "Crabs", "membrane": "Ammonites", "cytoplasm": ("Seabed", "layers"), "sky": "Trench"}
+PARTS = {"nucleus": "Crabs", "membrane": "Ammonites", "cytoplasm": ("Seabed", "layers"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "a living sea cucumber and one crab that will know better",
     "today": "what is inside a creature stays there until something takes it",

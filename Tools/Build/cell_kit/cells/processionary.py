@@ -17,7 +17,7 @@ SEED = 1438
 NAME = "It Was Seven Days"
 DESCRIPTION = "They follow the one in front. It's a good rule, the one in front puts a silk thread down and you walk on it and everybody gets to supper. A man in France who liked insects waited until they were going round the edge of a flowerpot and then he joined up the ends. That's all he did. So everybody was following somebody, and nobody was in front. They went round for seven days. It was quite cold at night. They did three hundred and thirty-five times round, he counted, and he put their supper just there, nine inches off, and they could smell it. On the eighth day one of them got so tired that it fell off the wrong side, and looked up, and it was the leader."
 SUBJECT = "Pine processionary caterpillars walking nose to tail in a circle round a flowerpot (Fabre's experiment)."
-PARTS = {"nucleus": "Croziers", "membrane": "Roots", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Snailrace", "membrane": "Rungs", "cytoplasm": ("Foragers", "even"), "sky": "Glasshouse"}
 ORIGIN = {
     "maker": "living caterpillars that walk on each other's thread",
     "today": "nine animals, all of them following",

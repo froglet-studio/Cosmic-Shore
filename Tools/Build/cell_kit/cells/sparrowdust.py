@@ -17,7 +17,7 @@ SEED = 1488
 NAME = "That One Is Taken, Actually"
 DESCRIPTION = "There's a dry place at the edge of the path where nothing grows. It's covered in little bowls. A sparrow gets in one, it fits, it's made it with its front, and it puts its head down and kicks and throws dust over its own back and goes round in it, and shuts its eyes, and shakes, and it all comes off in a cloud. It's for the fleas. Then it lies there on its side with one leg out as if it's been shot. Next to it there's another one doing it, and there's nine, and there's always one who hasn't got a bowl. It stands on the edge and shouts. There's a hundred yards of path. It doesn't want any of that. It wants the one with somebody in it. And they have a proper bath after that, in the puddle, all of them, in the same order."
 SUBJECT = "House sparrows having a dust bath."
-PARTS = {"nucleus": "Pumice", "membrane": "Roots", "cytoplasm": ("Feather", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Pinwheels", "cytoplasm": ("Feather", "even"), "sky": "Downtown"}
 ORIGIN = {
     "maker": "living sparrows, and a dry place to lie down in",
     "today": "a lot of small people who all want the same one",

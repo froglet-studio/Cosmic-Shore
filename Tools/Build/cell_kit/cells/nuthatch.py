@@ -16,7 +16,7 @@ KEY = "nuthatch"
 SEED = 1210
 NAME = "It Came Down the Stairs Like That"
 DESCRIPTION = "A woodpecker goes up a tree and has to fly back down to the bottom. A treecreeper goes up a tree and has to fly back down to the bottom. This one walks up, turns round, and walks down again head first, and it finds everything the other two missed. It has pushed the core into a crack in the bark so that it will stay still, and now it is going to hit it. Come in under the beak, go round the core, up along its orange belly between the feet, round the back of the tree, and out past its tail."
-PARTS = {"nucleus": "SeedHead", "membrane": "Fronds", "cytoplasm": ("Samara", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Squirrels", "cytoplasm": ("Samara", "even"), "sky": "Hollowtree"}
 ORIGIN = {
     "maker": "a living nuthatch on an old oak",
     "today": "a creature climbs up",

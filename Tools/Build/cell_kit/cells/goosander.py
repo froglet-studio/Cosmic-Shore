@@ -17,7 +17,7 @@ SEED = 1429
 NAME = "Seventy-Six, I Counted Twice"
 DESCRIPTION = "She had about nine. Then there were some on the other side of the reeds with nobody in front of them, so they got behind hers. Then somebody else's mother had gone off to change her feathers, and hers looked as if they knew where they were going. Then it got to be the thing to do. There was a man in a boat in Minnesota, taking photographs, and he thought it was a wave. She doesn't look round. She's never once looked round. If she stops they all run into each other, from the front to the back, and it takes about a minute, like a goods train. She can't possibly know their names. In the evening she gets out on a rock and they all get out on the rock, and it isn't a big rock."
 SUBJECT = "A goosander (common merganser) with seventy-six ducklings following in a line."
-PARTS = {"nucleus": "Auger", "membrane": "Fronds", "cytoplasm": ("Duckling", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Waterlilies", "membrane": "Lilypads", "cytoplasm": ("Bathtime", "even"), "sky": "Parting"}
 ORIGIN = {
     "maker": "living ducks, and a great many ducklings who'll follow anybody",
     "today": "a line that gets longer because it's a line",
