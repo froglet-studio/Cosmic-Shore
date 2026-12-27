@@ -316,6 +316,19 @@ def init_rooted(P, seed):
     return ctrl[TRUNK], u, off
 
 
+def nearest(A, B, tree=None):
+    """For every point of A its nearest point of B: (distance, index), the distance with a gradient to both. The same
+    numbers and gradients as `torch.cdist(A, B).min(1)` (only the nearest pair ever has one), found with a k-d tree, so a
+    step does not measure every pair. `tree`: B's own, when B does not move."""
+    import torch
+    from scipy.spatial import cKDTree
+    a = A.detach().numpy()
+    if not np.isfinite(a).all() or (tree is None and not np.isfinite(B.detach().numpy()).all()):          # a start that degenerates: as before
+        return torch.cdist(A, B).min(1)
+    ix = torch.as_tensor((tree or cKDTree(B.detach().numpy())).query(a)[1], dtype=torch.long)
+    return ((A - B[ix]) ** 2).sum(-1).clamp_min(1e-16).sqrt(), ix
+
+
 def fit(v, t, seed=0, iters=700, n=3000, log=False, furn=None):
     """Fit the template to a mesh. Returns (genome dict, errors dict). `furn` (furniture.py) is the body's prisms and
     crystal: skin is kept out of them, as out of open water, and the body's own skin inside them is not a target."""
@@ -347,20 +360,20 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False, furn=None):
     wraw = torch.full((NS, NC), -2.0, requires_grad=True)          # width = WMAX * sigmoid(wraw): starts ~0.005 of the body
     roll = torch.zeros((NS, NC), requires_grad=True)
     opt = torch.optim.Adam([{"params": [trunk, off], "lr": 4e-3}, {"params": [ulog], "lr": 1e-2}, {"params": [wraw, roll], "lr": 2e-2}])
+    from scipy.spatial import cKDTree
+    on_body = cKDTree(P.astype(np.float32))                             # the body does not move: one tree for the whole fit
     for it in range(iters):
         w = WMAX * torch.sigmoid(wraw)
         ctrl = absolute(trunk, torch.sigmoid(ulog), off, tm.B)
         V = tm.mesh(ctrl, w, roll)
         Fc, Fn, Fa = tm.face_geo(V)
-        d_vp = torch.cdist(V, Pt)                                  # template vertex -> body surface
-        dv = d_vp.min(1).values * bw
+        dv = nearest(V, Pt, on_body)[0] * bw                       # template vertex -> body surface
         e1 = dv.sum() / bw.sum() + 0.5 * dv.topk(NVERT // 20).values.mean()      # and the worst 5%: no stray spikes
-        d_pf = torch.cdist(Pt, Fc)                                 # body surface -> template faces
-        mn, ix = d_pf.min(1)
+        mn, ix = nearest(Pt, Fc)                                   # body surface -> template faces
         e2 = mn.mean()
-        e3 = torch.cdist(Vt, V).min(1).values.mean()               # body VERTICES -> template vertices
+        e3 = nearest(Vt, V)[0].mean()                                # body VERTICES -> template vertices
         nrm = 1 - (Fn[ix] * Ntt).sum(-1).abs().mean()              # face normals, two-sided
-        df = torch.cdist(Fc, Pt).min(1).values * fw                    # NEGATIVE SPACE: every face (not just its corners) on the body,
+        df = nearest(Fc, Pt, on_body)[0] * fw                          # NEGATIVE SPACE: every face (not just its corners) on the body,
         e4 = (df * Fa).sum() / ((Fa * fw).sum() + 1e-9) + 0.5 * df.topk(len(df) // 20).values.mean()   # so a ribbon cannot span a hole
         P_ = tm.B @ ctrl
         seg = snorm(P_[:, 1:] - P_[:, :-1])[..., 0]
