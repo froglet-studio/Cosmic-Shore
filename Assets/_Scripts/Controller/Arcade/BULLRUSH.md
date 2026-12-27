@@ -109,13 +109,14 @@ then a confirm on seeds 101-103 with shipped as the control. Nothing below is a 
 | Candidate | seeds | I1 | I2 | I3 | I4 | composite, per seed | composite, mean |
 |---|---|---|---|---|---|---|---|
 | shipped | 1, 2, 3 | 0.03 (0.00) | 0.03 (0.00) | 0.00 (0.02) | 0.03 (0.00) | 0.00 / 0.04 / 0.04 | 0.03 |
+| aiRunOutDistance 0 | 1 | 0.10 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.10 (0.00) | 0.05 | 0.05 |
 | aiChargeSeconds 12 | 1, 2, 3 | 0.07 (0.00) | 0.05 (0.00) | 0.00 (0.00) | 0.03 (0.00) | 0.04 / 0.04 / 0.04 | 0.04 |
 | aiRunOutDistance 500 | 1 | 0.00 (0.00) | 0.00 (0.00) | 0.10 (0.00) | 0.00 (0.00) | 0.03 | 0.03 |
 | aiRunOutDistance 900, aiRunOutSeconds 14 | 1 | 0.10 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.00 (0.00) | 0.03 | 0.03 |
 
 Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate flown on one seed only was not above shipped's mean on that seed and was dropped.
 
-32 matches scored; 0 reached the gore target.
+37 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
