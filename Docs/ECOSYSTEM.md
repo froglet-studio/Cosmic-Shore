@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter** (2026-12-25), six cells:
+
+- **It Will Go in One More Time**: Two giants are wringing out a cloud, one at each end. It has been twisted up like a towel and all of the rain is coming out of the middle at once onto one man who had just come out. There is a heap of dry ones, folded. There is one that has shrunk.
+- **I Was in All the Papers**: An old volcano is telling the young ones about the time it went off. It is doing it with its hands. The young ones have all heard it. They are sitting round in a ring with their knees drawn up, and one is asleep, and one has started to smoke and been told not to.
+- **It Went Down There**: Something has gone down a hole in the road and all the lamp posts have bent over to look. So has the crane. There is a clock with its hands on its knees. Nobody has said what it was. It is still falling, and now and then you can hear it hit something and say sorry.
+- **It Says It Has Booked**: Nine waves are standing behind a rope, waiting to be let onto the beach one at a time. The beach has a man with a whistle. The next one is up on its toes. The big one at the back says it has booked. One that has been is coming back round to go again.
+- **It Tickles at the Knee**: There is a railway that goes up over somebody who is asleep. It goes in a tunnel under the elbow and stops at the shoulder for milk. It is not allowed to whistle until it is past the ear. The whole line is moved a yard to the left whenever anybody turns over.
+- **They Have Been There Since Easter**: Two clouds have met at the only gap in the mountains, and each of them says after you. They have been saying it since Easter. Behind each of them there are forty more, and thunder is sounding its horn. A small one has just gone under.
+
 **Do Not Pull It, You Have to Be This Small, Up to Here and No Further, It Was All Under There, Left a Bit, Oh, That Is It, It Falls Every Night, You Know** (2026-12-25), six cells:
 
 - **Do Not Pull It**: A river went back for something and has got itself into a knot. Two towns have a hold of the ends and are both pulling. A heron has been brought in who is good at shoelaces. There is a barge in the very middle that has been under the same bridge nine times.

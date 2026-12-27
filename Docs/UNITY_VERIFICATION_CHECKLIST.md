@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Will Go in One More Time, I Was in All the Papers, It Went Down There, It Says It Has Booked, It Tickles at the Knee, They Have Been There Since Easter". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Will Go in One More Time**: Fly along the twist from one giant to the other, down through the rain, and out past the folded ones and the basket.
+2. **I Was in All the Papers**: Fly round inside the ring past every one of them, then up between the hands of the old one and over the top.
+3. **It Went Down There**: Fly in under the lamp posts, down the hole to the bottom, and straight back up with everybody looking at you.
+4. **It Says It Has Booked**: Fly along between the ropes over the top of every wave to the big one, and back round by the ones that have been.
+5. **It Tickles at the Knee**: Follow the line up at the foot, over the knee, through under the elbow, and past the ear to the pillow.
+6. **They Have Been There Since Easter**: Fly in low through the gap with the small one, up between the two clouds, and back along everybody who is waiting.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Pull It, You Have to Be This Small, Up to Here and No Further, It Was All Under There, Left a Bit, Oh, That Is It, It Falls Every Night, You Know (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Pull It, You Have to Be This Small, Up to Here and No Further, It Was All Under There, Left a Bit, Oh, That Is It, It Falls Every Night, You Know". Never run in Unity. Toy Box, Cell Selector.
