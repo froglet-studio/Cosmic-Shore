@@ -286,3 +286,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Do not end three neighbours in the same way.** One more person than there should be, and it is a bear, is a good joke once. Read the last lines of a whole batch one after the other.
 - **Keep a drawing of small squares within about 0.55 of the core's middle.** Past that the squares run round the side of the ball and the outline is lost.
 - **Keep what hangs down out of the way between the way in and the core.** A cord, a drip or a curl of smoke over the face costs the whole joke. Leave the front third of any spiral out.
+
+## Forty-one real caves (2026-12-27, batches 567 to 587)
+
+- **Small squares on the core: make them about 24 thick, not 46.** Thick ones run into each other on the curve (two vanished from a figure nine) and their sides hide the gaps.
+- **A figure on top of the core has to be about one and three quarter times life size**, with nothing hanging down round it. At life size it is a speck, and the joke goes with it.
+- **Thin rods do not make a wing.** At the size of a flying thing a wing is a panel, with a rib or two in another colour.
+- **A gesture that goes all the way round is worth more than another object in front**: a queue, a hose, a line of lamps, a staircase, a train.
+- **Search the finished drafts in parts, and not while the list of known cells is being written**: two runs that started together read half a file and stopped.

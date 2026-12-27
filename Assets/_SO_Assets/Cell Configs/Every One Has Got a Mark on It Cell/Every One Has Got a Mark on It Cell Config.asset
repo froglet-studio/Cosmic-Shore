@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every One Has Got a Mark on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every One Has Got a Mark on It
+  Description: The core is the loaf. There is one oven, and it is in the cave, because the cave was there. The whole village brings its own dough. They come up the hill in the dark with it under a cloth, held on the shoulder like somebody's baby. They have each got a mark, so that you get your own one back. The Pells do a cross. The Hobbs do two dots. There is a family who do a fish, and nobody else can do a fish, and there is a very old lady who does a sort of a wiggle, and it is meant to be a horse. He puts them in with a paddle as long as a bus. And they all sit down in the warm. That is where the news is. Nobody has got a clock, they just stop talking when it smells right. And this morning he has got them all out, and there is one that nobody will say is theirs, and it is the best one, and there is a mark on it that is not in the book. It is a paw. It was left on the side for a minute and a half, with a cloth on, by the warm. Nobody has said anything. The cat is looking at the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1184309135e2dfc4d43e13ec67722bf5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84ac756a27d0679727c8241c6de27eb6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 101891200
+    RestlessExitVolume: 101888000
+    FrenzyEnterVolume: 101942600
+    FrenzyExitVolume: 101933000
