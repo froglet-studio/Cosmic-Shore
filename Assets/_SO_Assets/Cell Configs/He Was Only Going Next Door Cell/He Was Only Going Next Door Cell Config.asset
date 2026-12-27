@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Going Next Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Going Next Door
+  Description: The core is the mole. He was only going next door. It is eleven yards. He took a small suitcase, because they always ask him to stay, and he said to his wife, I will be back for tea. And he went along by the wall, and he should have turned left at the drain. It is very dark. You do not like to stop and ask a worm. And he kept on, and he thought that it was a good way for eleven yards, and it got quite hot, at one point, and it was wet for about a fortnight. That was the sea. And in the end he thought, well, this must be it, and he went up. It is a wedding. It is a hundred and forty people and a brass band. He has come up through the cobbles, right between the cake and her uncle. And everybody looked at him, and he looked at them, and he held up the jam that he had brought. They have found him a chair. He has danced with both of the grandmothers. He has sent a card home. It says, next door are very well, they have got a lot of new friends.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d424f4eff2e2e1f0510a2df2827b6fea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 352d88c823441749b8de091345be5e09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 81641200
+    RestlessExitVolume: 81638000
+    FrenzyEnterVolume: 81695600
+    FrenzyExitVolume: 81686000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So That It Does Not Feel Bad Cell Config
+  m_EditorClassIdentifier:
+  CellName: So That It Does Not Feel Bad
+  Description: The core is the fire. They keep it in. It is not for cooking, and it is not for the cold, it is the warmest village in the county. It is for him. He used to be ever so big. There were songs, and people threw things in. He had a cloud. And then one morning he had a sort of a cough, and that was it. He was very quiet for about a hundred years. Then some people came over the top with a cow, and they said, would you mind. And he has been so good about it. The beans come up like anything. He has never once said about how it was before. But you could tell, in the evenings. So they do a turn each, with the logs, so that he has got something in the middle. And once a year, on the ninth of August, they all go out to the square in their night shirts, at four in the morning, and they run up and down. They shout, it is coming, it is coming. They do it for about a quarter of an hour. The children are the best at it. And he does his bit. He does a rumble, for them, only a small one. And somebody's cup always falls off, and that is how you know that you have got a good year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c831b3b21cec0cc257f5017362cff96, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 645b3103602c09b993430a61fb92ed45, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 248103200
+    RestlessExitVolume: 248100000
+    FrenzyEnterVolume: 248157600
+    FrenzyExitVolume: 248148000

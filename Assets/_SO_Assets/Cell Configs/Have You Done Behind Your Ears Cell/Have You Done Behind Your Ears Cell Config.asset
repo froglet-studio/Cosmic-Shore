@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Have You Done Behind Your Ears Cell Config
+  m_EditorClassIdentifier:
+  CellName: Have You Done Behind Your Ears
+  Description: It is the only one of them that has got its own. And so it has to have everybody round. And it is bath night, and there is a queue. And there is an ash, he has not had one since he was an acorn, and somebody said, you were not an acorn, and he said, well, there you are then. And it is all coming off. There is moss, and there is a bit of a fence, and there is a postcard. And underneath that he is quite a pale sort of a boy. And there is a willow and she has got her hair up, she has got it up in a sort of a pile with bubbles in. And there is a very old oak and he has just got in, and he has just gone, ah. And nobody is to ask him for anything. And there is a great deal of water on the floor. And there is one who is just letting it run out, and he is listening to it, and it goes, glug, and he thinks that it is the best bit. And there are nine hundred beetles standing on the side in a towel. They were not asked. Fly in through the bubbles, over the tubs and round the taps, right round the light, and do your neck, and do behind your ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9dcee7207cfcd44ee48084ed7d4b30d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e6559868505a6eb4d453227988c136d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 8894200
+    RestlessExitVolume: 8891000
+    FrenzyEnterVolume: 8941600
+    FrenzyExitVolume: 8932000

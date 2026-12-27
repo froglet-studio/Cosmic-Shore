@@ -499,7 +499,7 @@ SHOTS = {
     "down": look(spotr(-0.95, 20, 170)[0], spotr(-0.2, 20, 60)[0], 104, spotr(-0.7, 0, 0)[1]),
     "far": look(-S * 200 - F * 700 + UP * 980, UP * 300, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "Gondolas"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

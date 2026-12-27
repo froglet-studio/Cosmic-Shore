@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Started on the Folder Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Started on the Folder
+  Description: The core is his pocket. There was a pen in it. It was a good one, it was a present. He was about to say the bit about the growth, and he felt that it was warm. Now there is a patch. It was about as big as a penny when he sat down, and then it was a plum. He is holding a folder up against it, like a man who is very fond of the folder. They are all looking at his face, very hard, because they have all seen it. It has begun on the folder. He has got some on his thumb, and he has touched his nose. He has shaken hands with nine people. There is some on the big client. There is some on the chart, and the chart has gone up. So that is good, says the big client. It is on the walls now, it has gone along the passage, and they have got the ninth floor a new name for the colour. He got the job. He keeps his pens in the drawer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40c5962e01e67fcb1aa0925d13f28554, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 817ca25c504a5c32b7407fc615b974ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 106000200
+    RestlessExitVolume: 105997000
+    FrenzyEnterVolume: 106059600
+    FrenzyExitVolume: 106050000

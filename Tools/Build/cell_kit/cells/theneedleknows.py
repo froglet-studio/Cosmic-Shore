@@ -233,7 +233,7 @@ SHOTS = {
     "cake": eye([-420, 130, -1060], [-700, -80, -300], 84),
     "pens": eye([760, -180, -640], [60, -500, 40], 98),
 }
-PARTS = {"nucleus": "Shipinabottle", "membrane": "Lightning", "cytoplasm": ("Drop", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Shipinabottle", "membrane": "Lightning", "cytoplasm": ("Drop", "even"), "sky": "Seamstress"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

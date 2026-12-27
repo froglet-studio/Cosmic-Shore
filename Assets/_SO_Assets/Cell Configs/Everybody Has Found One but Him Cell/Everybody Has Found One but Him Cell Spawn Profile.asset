@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Everybody Has Found One but Him Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: aa16e300e072691a517c2f6191cf0bc1, type: 2}
+  - {fileID: 11400000, guid: 4fbf2862edbad615c55ab40096fc3a96, type: 2}
+  - {fileID: 11400000, guid: ffc7af831eed5b4087521cf5ac5e7c50, type: 2}
+  - {fileID: 11400000, guid: ad350d8d4a8bdf8f8596223ae0214217, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 740887ea12698a36b2e120a87a90ef65, type: 2}
+  - {fileID: 11400000, guid: deef57724cb4983e8365f6ea02af3065, type: 2}
+  - {fileID: 11400000, guid: 3aaa55215f9d852307c349a2361e4b95, type: 2}
+  - {fileID: 11400000, guid: 3583a230d39602a05e7befbd1f3196d1, type: 2}

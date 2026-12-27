@@ -278,3 +278,49 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **One big digit or one sign fills a core better than a drawing** (a seven, a seventy, a tick, a question mark, a per cent sign). Two digits one over the other do not fit: the lower one runs under the ball.
 - **Let the thing that will not stop go right round the room**: the list that he agreed to, the spaghetti, a scarf, a queue. A ribbon that leaves a gap at the way in shows its whole length at one look.
 - **Look for a face you did not mean.** Two round marks over a third one is a face, whatever they are meant to be.
+
+## Twenty-four more small habits, and twenty-three real caves (2026-12-27, batches 543 to 566)
+
+- **A real cave with one small human joke in it is the freshest vein so far**: the shop that you come out through, a post box a mile down, two boots in a hole, a party frozen in a lost cave. The banded stone gives a cell its depth all round for nothing, and the joke needs only one big thing at the heart and one person in front of it.
+- **Search the finished draft too** (`mynear.py --fresh` in the caves' tools). The story search misses a double that uses other words. It passed a cave of stone likenesses with the very joke of one that was there already; the draft search found it, before it was flown.
+- **Do not end three neighbours in the same way.** One more person than there should be, and it is a bear, is a good joke once. Read the last lines of a whole batch one after the other.
+- **Keep a drawing of small squares within about 0.55 of the core's middle.** Past that the squares run round the side of the ball and the outline is lost.
+- **Keep what hangs down out of the way between the way in and the core.** A cord, a drip or a curl of smoke over the face costs the whole joke. Leave the front third of any spiral out.
+
+## Forty-one real caves (2026-12-27, batches 567 to 587)
+
+- **Small squares on the core: make them about 24 thick, not 46.** Thick ones run into each other on the curve (two vanished from a figure nine) and their sides hide the gaps.
+- **A figure on top of the core has to be about one and three quarter times life size**, with nothing hanging down round it. At life size it is a speck, and the joke goes with it.
+- **Thin rods do not make a wing.** At the size of a flying thing a wing is a panel, with a rib or two in another colour.
+- **A gesture that goes all the way round is worth more than another object in front**: a queue, a hose, a line of lamps, a staircase, a train.
+- **Search the finished drafts in parts, and not while the list of known cells is being written**: two runs that started together read half a file and stopped.
+
+## Forty-one more real caves (2026-12-27, batches 588 to 608)
+
+- **A word on the core works with five letters, and no more.** Write it in tall narrow squares (0.047 of the radius wide, 1.8 times as high) in a band of one other colour, and leave a whole column between the letters.
+- **+x is on the LEFT from the way in.** Lay a drawing out with `(middle - i)`, or letters come out backwards.
+- **Give a collection one long shelf that winds up the cave**, not rings of shelves: it reads as one thing, and it takes the eye all the way round.
+- **A curl of wire, a strap or a string on a round thing soon turns into a face.** If it does, use fewer bends and more straight pieces.
+- **Two jokes with the same first line are a double, whatever the score says.** A second first wheel that nobody could see the use of was dropped here.
+- **Search the finished drafts with one fresh list and then without `--fresh`**: every `--fresh` run reads GitHub again, and three at once are slower than one.
+- **Fly eight cells to one start of the player.** Forty-one took seventeen minutes.
+
+## Forty-two more real caves (2026-12-27, batches 609 to 629)
+
+- **Draw a figure on the core in squares, not in slanted bars.** A falling man made of bars came apart; the same man in a grid of squares read at once.
+- **Earlier prisms win.** Where two marks cross, draw the one that must stay whole first, or it is cut to pieces without a word.
+- **Vary the big gesture round the core.** Ledges with people on them are the easy answer. Tubes coming out of it, roots gripping it, crystals pointing in, a snake or a kite's tail wound round it were each fresher.
+- **One warm plain disc with one violet mark reads best in flight**, from the furthest away.
+- **The word search does not know that a glove and a boot are the same joke.** Look for the object's relations by hand as well: glove, mitten, boot, sock.
+- **A story ends better on what somebody does than on what somebody says about it.**
+
+## Fifty more caves (2026-12-27, batches 630 to 654)
+
+- **Walls that close in all round the core beat ledges.** You are inside a nose, a cello, a loaf, a telephone. Bring the wall right up to the way in, leave only the front open, and give the place one resident and one small joke.
+- **Keep the wall's radius inside the shell at every height**: `min(R, sqrt(1080**2 - (abs(y) + 60)**2) - 30)`, so a tower or a tube never pokes out at the top.
+- **Line a wall in a regular lattice, not a scatter.** Quilting, bales, knitting and tiles read at once. A scatter is only for what is lumpy: dough, crystals, a walnut.
+- **Keep every mark on the core within six tenths of its middle.** Eyes and rays further out land on the rim and are lost in flight.
+- **A number of one or two figures reads on the core. A word does not.**
+- **Things that point in, squeeze or wind round the core** (crystals aimed at a cake, roots that hold a house, tubes that meet) are fresher than things that stand about it.
+- **When a mark on the core has a piece missing, a start place has taken it.** `room.open_starts` clears the prisms nearest to where the vessels start, and a thick mark that stands out from the core is the nearest. Lay marks thin and close, about 18 thick at 498 from the middle, and they stay whole.
+- **Read the last line of `cell.py write`.** A cell whose teams differ too much, or whose name is taken, is left out, and nothing else says so.

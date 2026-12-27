@@ -17,7 +17,7 @@ SEED = 1577
 NAME = "It Was Only a Small Sneeze"
 DESCRIPTION = "She's having her lunch. She's got her back against the wall and her legs out and she's got a bit of bamboo, and it's very quiet. She's eating it like a man eating toast. And there's the baby, it's asleep on the floor, it's about as big as a loaf. And nothing happens. That goes on for a good minute, she has another bit. And then it sneezes. It's only a small sneeze. It's a very small panda. And she goes straight up in the air. She's got her arms out, there's bamboo everywhere, she's looking all round for who did that. And the baby's lying there with its eyes shut. It did it in its sleep. Somebody'd put a camera up in there to see how they were getting on. Two hundred million people have watched it. She sits back. She has a look at the baby, and a look at the bamboo. And she goes on chewing, but she doesn't take her eyes off it."
 SUBJECT = "The sneezing baby panda video, giant panda mother startled by her cub's sneeze while eating bamboo."
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Splash", "membrane": "Zoogarden", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "living pandas, and a small sneeze",
     "today": "somebody who was having their lunch",

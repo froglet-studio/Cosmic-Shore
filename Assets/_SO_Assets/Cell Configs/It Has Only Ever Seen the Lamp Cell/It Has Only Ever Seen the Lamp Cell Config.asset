@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Ever Seen the Lamp Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Ever Seen the Lamp
+  Description: The core is the lamp. They put it in here so that you could see the big stone. That was in 1962. And a very small thing had come in on the bottom of a shoe, and it was a fern, it was one speck of a fern, and it had been in the dark for a week and it was just about to give up, and there it was. It was warm. It was yellow. It came on at nine and it went off at five. So the fern grew. It has got no idea about any of the rest. There is the lamp, and it is round, and all things lean to it. It has got a bank holiday. It has got a word for Mondays, when they are shut. Now there is some moss as well, and the moss has had a child. Every night the man comes round with his keys and he says good night to it, and he feels a bit of a fool, and he puts his hand on the switch. It holds on to what it has got. It is sixteen hours, and it has never once been late.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 25d3c8e7c2c596bbd983f68fa00a75fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1733c446af273815873d61a033432211, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b01fab9ab3eb2ae2dccb6f8bb21471b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9de658e2d394f127d3b94e53888b0484, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 77641200
+    RestlessExitVolume: 77638000
+    FrenzyEnterVolume: 77695600
+    FrenzyExitVolume: 77686000

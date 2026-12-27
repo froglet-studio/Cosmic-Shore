@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Asked for Quiet From the Violins Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Asked for Quiet From the Violins
+  Description: There's a cat gets on the piano when the lady's teaching. She'll have somebody there for their scales, and they've gone home, and it's got up on the stool. It'll press one. It puts its ear down, and it has a listen. And it'll press the one next to it. And it's not walking on it, it's sat there like a person. And somebody's seen the film of it, he's a conductor, and he's written all the rest. For an orchestra. So there's sixty people in black with their bows up, and there's a big screen come down, and there's a cat on it. And it does one note. And they've all got to wait. It's four minutes long. There was a feller on the cello said he's worked with worse. It got a standing ovation, and it was at home, asleep in the piano.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0318e0307893dd35f42f5ce90a95e214, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0852916f99672a35070107edb4da68a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 64002200
+    RestlessExitVolume: 63999000
+    FrenzyEnterVolume: 64052600
+    FrenzyExitVolume: 64043000

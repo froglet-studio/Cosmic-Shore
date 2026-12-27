@@ -17,7 +17,7 @@ SEED = 1584
 NAME = "It Took Four Goes"
 DESCRIPTION = "There's a bit of string between two trees with a cloth on it. It's been watching that all summer. There's a man gets in it on Sundays. He just gets in it, he sort of sits and leans back, and he goes to sleep with his hat on. So he's gone to work, and it's come out of the wood and had a good look. It put one paw on, and the thing went away. It came back. It put its tummy on it and went straight over the top and landed on its head. It sat there and thought about that. It had another go from the other side. It got its front half in, and its back half was walking along on the ground. And then it did it. It leaned back. And it's lovely. It's swinging, there's sky, there's a leaf coming down. It doesn't dare move. It's got all four feet in the air holding on to a bit of nothing. The man's back. He's in the kitchen window, and he's going to have to have his Sunday on a chair."
 SUBJECT = "Black bear climbing into a garden hammock in New Jersey and lying on its back."
-PARTS = {"nucleus": "Swings", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Bumblebee", "membrane": "Zoogarden", "cytoplasm": ("Leaf", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living black bear, and somebody else's hammock",
     "today": "somebody who watched how it's done",

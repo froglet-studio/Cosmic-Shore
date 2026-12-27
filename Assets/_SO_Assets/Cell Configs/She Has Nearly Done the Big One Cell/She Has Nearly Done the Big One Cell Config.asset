@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Nearly Done the Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Nearly Done the Big One
+  Description: The core is a woolly hat. It is for the big one. There is nobody comes from November to March. But somebody has to be here, for the insurance, and it is Joyce. She has got a chair and a small heater, and she has got her knitting. It is seven degrees in here. It is always seven degrees. And she looked at them all, stood there in the drip, with nothing on. Some of them have been like that for a hundred thousand years. And she thought, well, I have got the wool. She did the small ones first. They have all got a scarf. The thin one has got a stripe, because she thought that it would give him some shape. There is one that leans, and he has got a shawl. There are two that are very nearly touching, and they have got the one long scarf between them, she thinks that it might help. She does not know what they will say in the spring. There has been a drip on her chair since 1987. It has moved over. It drips next to it now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf65e08da537359f72a7e1c0fb7f5241, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ff83fdb39adf4e2ffe0ac478af3a33d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 193914200
+    RestlessExitVolume: 193911000
+    FrenzyEnterVolume: 193965600
+    FrenzyExitVolume: 193956000

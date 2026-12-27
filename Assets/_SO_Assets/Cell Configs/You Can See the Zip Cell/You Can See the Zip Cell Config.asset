@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can See the Zip Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can See the Zip
+  Description: The core is the monster. It is Roy. He is six foot five, and he does it on Tuesdays and Thursdays, and the rest of the week he has got a van. It is rubber. It weighs as much as he does, and there is no air in it, and it is eleven o'clock, and he has got a flask with a straw. He has to come out of the lake and go raaah. They have done it fourteen times. The first time there was a hair on the lens. Then somebody's stomach went. Then a real bat landed on him, and it was ever so good, and he said oh hello. And the cave does it back. He goes raaah, and it goes raaah, raaah, raaah, a lot lower, and with a sort of a wobble on it. And they all stood and listened to that. And the director has gone a bit quiet. He is looking at the cave. He said, can we get one with just that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c8b02dd612cd5aca4d4b16a6fad5f0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe2e4e1b89eb6b2eb16f45af3f80a7fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 48673200
+    RestlessExitVolume: 48670000
+    FrenzyEnterVolume: 48727600
+    FrenzyExitVolume: 48718000

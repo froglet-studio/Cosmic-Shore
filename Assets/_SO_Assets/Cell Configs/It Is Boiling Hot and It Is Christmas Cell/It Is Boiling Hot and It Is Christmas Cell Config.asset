@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Boiling Hot and It Is Christmas Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Boiling Hot and It Is Christmas
+  Description: He has come straight from work. He has done the whole of the rest of the world, in the snow, in the big coat, with the boots, and this is the last one. And it is thirty one degrees. And there is a tree there, it is hanging off the cliff by its fingers, and it is bright red all over, it has been getting ready since October. And he takes off the coat. And he hangs it on the tree. And he takes off the boots. And there is a noise that a man makes when he takes off the boots. And there is a beach, and somebody is cooking something, and somebody has buried their uncle. And they say, do you want a sausage. And he has not got a chimney to go down, so he goes down the roots. And the reindeer have gone in up to the knees. And the tree drops a few on him. It goes tick, tick, tick, all over the sand, it is red as far as the water. And he says to it, how do you stay up there. And it says, I do not look down. And he falls asleep, and somebody draws round him with a stick. Fly in over the edge, out along the boughs with the red coming down, right round the light, and hang up your coat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8c95d33519a1e9a6de0b3d5cf045656a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 373137222be27c09eba0a2ffc2e80d83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 9350200
+    RestlessExitVolume: 9347000
+    FrenzyEnterVolume: 9397600
+    FrenzyExitVolume: 9388000

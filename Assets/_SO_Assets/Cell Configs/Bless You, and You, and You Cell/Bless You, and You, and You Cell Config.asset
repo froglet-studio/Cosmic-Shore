@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Bless You, and You, and You Cell Config
+  m_EditorClassIdentifier:
+  CellName: Bless You, and You, and You
+  Description: It is the smallest thing that you can make a fuss with. It is a ball of fluff on a stick. That is all that it is, a hen would do it better. And one of them is nothing. And ten of them is nothing. And then there is a morning, it is still winter, everybody has got a scarf on, and you go round the corner and the whole of the hill has gone off. And it is bright. It is so bright that you put your hand up. And somebody has forgotten to tell it how many, they said, do some pom-poms, and went to lunch. And the possum came up here for a quiet sit down. And he said, that is nice. And he put his nose in one, and he had a good long sniff. And that was about a quarter to six. And he has not stopped. And every time, the whole tree goes, and it all comes down, and it goes up his nose, and he says, I will be all right in a minute. Fly in through the fluff, in and out of the strings of them, right round the light, and hold your breath, and bless you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a739851b5cfd24c92df75671c43a932e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28a995419f179b66894d03f323587cd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 15600
+    FrenzyExit: 15000
+    RestlessEnterVolume: 6513200
+    RestlessExitVolume: 6510000
+    FrenzyEnterVolume: 6560600
+    FrenzyExitVolume: 6551000

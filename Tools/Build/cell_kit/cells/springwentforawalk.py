@@ -150,7 +150,7 @@ SHOTS = {
     "inside": eye([560, 700, -700], [-300, 420, -60], 92),
     "behind": eye([420, 260, 1080], [-120, 40, 500], 106),
 }
-PARTS = {"nucleus": "Moire", "membrane": "Pendulums", "cytoplasm": ("Ring", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Paintedwagon", "membrane": "Pendulums", "cytoplasm": ("Ring", "even"), "sky": "Dawn"}
 FLORA = [
     {"species": "Acacia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

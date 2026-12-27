@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Could He Just Try That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Could He Just Try That One
+  Description: The core is the vanilla. We will come to that. There are ninety flavours, and it says on the wall that you may ask for a taste. So he has asked for a taste. It comes on a very small pink spoon. He shut his eyes. Hm, he said, and could he just try that one. He has had the lemon and the liquorice and the one with bread in it. He has had the blue one, and nobody knows what the blue one is. Behind him there is a queue, it goes out of the door and along the front and as far as the bandstand. A child has grown up in it. There is a heap of small pink spoons, and it has got its own weather. He goes back to number four, to be fair to number four. She has never lost her smile, she has only got one side of it. That is all ninety. He puts the last spoon down, he thinks about it for a very long time, and he says that he will have the vanilla.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5cf5d438527038f989111ec689423eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aebc4f68af18ad0e82bf22ce3143b2ac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 51705200
+    RestlessExitVolume: 51702000
+    FrenzyEnterVolume: 51768600
+    FrenzyExitVolume: 51759000

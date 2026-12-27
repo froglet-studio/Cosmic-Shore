@@ -339,6 +339,42 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Pram | a pram, somebody awake in it, and the toys | babies, nests, seeds, toys |
 | Rollerskate | one roller skate with wings, and skaters | wheels, speed, ice, feet |
 | Skullgarden | a skull with flowers growing out of it | bones, caves, old things, pirates |
+| Television | a television with the match on inside it | screens, rooms, crowds, noise |
+| Genie | a genie out of its lamp with its arms folded | treasure, deserts, smoke, magic |
+| Armour | a suit of armour with nobody in it | castles, shells, beetles, metal |
+| Sidecar | a motorbike and a dog in the sidecar | roads, dogs, journeys, wheels |
+| Popcorncart | a popcorn cart, popping | seeds, fairs, bursting things, crowds |
+| Nutcracker | a wooden soldier who cracks nuts | nuts, teeth, winter, wood |
+| Fireengine | a fire engine with its ladder up | fire, ladders, cats, streets |
+| Swanboat | a swan boat with two people in it | lakes, birds, hearts, pairs |
+| Sundae | an ice cream sundae with two spoons | fruit, sweet things, cold places |
+| Longneck | a giraffe with birds round her head | grassland, leaves, tall things |
+| Rhino | a rhinoceros and the people it has surprised | grassland, horns, mud, herds |
+| Clawmachine | a claw machine that has nearly got him | claws, toys, machines, catching |
+| Tugboat | a tug, its smoke and the gulls that go with it | harbours, ships, the sea, pulling |
+| Cementmixer | a cement mixer and the people waiting for it | building, roads, mud, turning |
+| Kennel | a dog asleep on the wrong part of his kennel | dogs, gardens, bones, naps |
+| Onemanband | a one-man band and everybody dancing | music, streets, drums, crowds |
+| Conjuror | a rabbit coming out of a hat, with the cards still in the air | magic, rabbits, tricks, hats |
+| Walrus | a walrus on the ice, with his neighbours | ice, seals, the far north, whiskers |
+| Ostrich | an ostrich with its head in the sand | deserts, big birds, eggs, hiding |
+| Moonlander | a moon lander with its ladder down | space, craters, dust, far away |
+| Jukebox | a jukebox and two people who like this one | music, dancing, cafes, records |
+| Grandpiano | a grand piano, its player and her pages | concerts, music, keys, ballrooms |
+| Racingcar | a racing car and the crowd round the track | speed, engines, roads, winning |
+| Stagecoach | a stagecoach, its horses and everybody aboard | horses, deserts, journeys, inns |
+| Crocbird | a crocodile with her mouth open, and the bird that does her teeth | rivers, teeth, reeds, scales, dentists |
+| Winchman | a helicopter coming down for one person on a ladder | rescues, mountains, air, seeds that spin |
+| Phonebox | a telephone box that is ringing, and the queue | messages, cities, waiting, voices |
+| Bumblebee | a bumblebee over a ring of flowers and hives | flowers, honey, summer, fur |
+| Tramcar | a tram with people upstairs, going to the end and back | cities, rails, streets, journeys |
+| Fourposter | a four-poster bed with three asleep in it, and the sheep | night, dreams, curtains, palaces |
+| Mammoth | a mammoth in his winter coat, with the hunters keeping back | ice, tusks, hair, the old north |
+| Paintedwagon | a painted caravan with the kettle on | roads, fairs, woods, going away |
+| Trebuchet | a trebuchet, just letting go | castles, sieges, throwing, weights |
+| Triceratops | a horned dinosaur among her ferns | ferns, horns, shields, very long ago |
+| Chameleon | a chameleon on a branch, with one fly to go | colour, forests, eyes, spirals |
+| Barberschair | somebody half way through a haircut | hair, scissors, mirrors, hedges |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
@@ -668,6 +704,26 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Dinoswamp | a swamp with dinosaurs, on an ordinary Thursday | still | dinosaurs, fossils, old plants |
 | Bigtank | an aquarium, people and penguins below | still | fish, rays, turtles, glass |
 | Bakehouse | a bakery at four in the morning | still | bread, breakfast, sleep |
+| Oceanliner | an ocean liner with her side off, and a whale underneath | still | ships, whales, journeys, dancing |
+| Airport | an airport, and a bag that has been going round since Tuesday | still | wings, flocks, journeys, waiting |
+| Chocolateworks | a chocolate works, and the one who has to taste it | still | sweet things, beans, machines |
+| Dollshouse | a doll's house, and the one who is not where he was put | still | rooms, houses, toys, families |
+| Sewers | what is under the street, all the way down | still | pipes, rats, tunnels, old things |
+| Waterpark | a water park with six ways down | still | water, slides, spirals, summer |
+| Airship | an airship on a Thursday, and a town going by underneath | still | floating things, balloons, clouds |
+| Sunkencity | a city at the bottom of the sea and who lives there now | still | the sea floor, ruins, whales, mermaids |
+| Postroom | a sorting office at Christmas | still | letters, pigeons, sorting, signals in a cell |
+| Bazaar | a market all the way up a hill, and a carpet that left | still | spice, deserts, lamps, camels, crowds |
+| Grandhotel | a grand hotel, and a lion in the bath of number twelve | still | beds, sleep, rooms, stairs, dinners |
+| Zoogarden | a zoo, seen by the animals | still | big animals, cages, monkeys, tortoises |
+| Departmentstore | a department store by its moving stairs, and a bull among the china | still | shops, hats, glass, china, scent |
+| Riceterraces | rice terraces up a mountain, and a buffalo in no hurry | still | leaves, grass, birds of the field, slow work |
+| Firestation | a fire station two seconds after the bell | still | fire, smoke, bells, ladders |
+| Filmstudio | five pictures being made at once, a wall apart | still | plays, pictures, music, things that pretend |
+| Iceage | a glacier, mammoths, and people indoors drawing them | still | snow, ice, caves, bones |
+| Cliffmonastery | a monastery on a cliff: nine hundred steps, or a basket | still | mountains, goats, towers, bells, climbing |
+| Fishingvillage | a fishing village up its own hill, and what it is fishing for | still | fish, boats, nets, crabs, gulls |
+| Viaduct | a viaduct across a valley, and the four o'clock train | still | trains, bridges, long things, cows, villages |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -932,6 +988,46 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Airlift | snow and helicopters | Snowflake, one in 4 a Helicopter |
 | Brewup | leaves and kettles | Leaf, one in 4 a Kettle |
 | Barrowload | petals and wheelbarrows | Petal, one in 4 a Barrow |
+| Crackofdawn | petals and cockerels | Petal, one in 4 a Cockerel |
+| Highpasture | snow and llamas | Snowflake, one in 4 a Llama |
+| Leapyear | drops and leaping frogs | Drop, one in 4 a Leapfrog |
+| Moosecall | snow and moose | Snowflake, one in 4 a Moose |
+| Newarrival | feathers and storks | Feather, one in 4 a Stork |
+| Notgoneyet | leaves and dodos | Leaf, one in 4 a Dodo |
+| Onlyatlowtide | bubbles and mermaids | Bubbles, one in 4 a Mermaid |
+| Onceuponatime | sparks and unicorns | Spark, one in 4 a Unicorn |
+| Surfsup | drops and surfers | Drop, one in 4 a Surfer |
+| Lovestruck | petals and cherubs | Petal, one in 4 a Cherub |
+| Hallowseve | leaves and witches | Leaf, one in 4 a Broomrider |
+| Partytrick | confetti and balloon dogs | Confetti, one in 4 a Balloondog |
+| Zipalong | rings and scooters | Ring, one in 4 a Scooter |
+| Greenfingers | petals and watering cans | Petal, one in 4 a Wateringcan |
+| Latenightjazz | rain and saxophones | Rain, one in 4 a Saxophone |
+| Plucked | feathers and harps | Feather, one in 4 a Harp |
+| Twouponeacross | grains and chess knights | Grain, one in 4 a Knight |
+| Waxed | splinters and moustaches | Splinter, one in 4 a Moustache |
+| Sunnyspell | sparks and dark glasses | Spark, one in 4 a Shades |
+| Charmed | grains and cobras | Grain, one in 4 a Cobra |
+| Goodcatch | drops and pelicans | Drop, one in 4 a Pelican |
+| Canopybar | leaves and toucans | Leaf, one in 4 a Toucan |
+| Flatout | grains and ostriches | Grain, one in 4 a Runningbird |
+| Afterlightsout | leaves and kiwis | Leaf, one in 4 a Kiwi |
+| Onduty | grains and meerkats | Grain, one in 4 a Meerkat |
+| Hauledout | snow and walruses | Snowflake, one in 4 a Whiskers |
+| Rightofway | grains and rhinoceroses | Grain, one in 4 a Onehorn |
+| Underice | bubbles and narwhals | Bubbles, one in 4 a Narwhal |
+| Cretaceous | ash and pterodactyls | Ash, one in 4 a Pterodactyl |
+| Herebe | sparks and dragons | Spark, one in 4 a Dragon |
+| Halfandhalf | petals and centaurs | Petal, one in 4 a Centaur |
+| Treasurefleet | drops and galleons | Drop, one in 4 a Tallship |
+| Assemblyline | splinters and robots | Splinter, one in 4 a Tinman |
+| Freshpowder | snow and skiers | Snowflake, one in 4 a Skier |
+| Onewheel | confetti and unicyclists | Confetti, one in 4 a Unicyclist |
+| Nurseryfloor | feathers and rocking horses | Feather, one in 4 a Rocker |
+| Seventyeight | rain and gramophones | Rain, one in 4 a Gramophone |
+| Ploughing | grains and tractors | Grain, one in 4 a Traction |
+| Firstouting | petals and prams | Petal, one in 4 a Babycarriage |
+| Threewishes | sparks and magic lamps | Spark, one in 4 a Genielamp |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |
@@ -1158,6 +1254,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Wolves | wolves, and what they have to say | wolves, snow, the moon, forests at night |
 | Treehouses | houses up trees with the lamps lit | trees, dens, children, birds |
 | Highwheelers | people in tall hats on taller bicycles | wheels, races, roads, inventions |
+| Peacocks | peacocks with everything out | peacocks, feathers, eyes, showing off |
+| Nutgatherers | squirrels with something they found | squirrels, oaks, nuts, autumn |
+| Harpists | harps and somebody to play them | strings, music, webs, looms |
+| Merrygorounds | merry-go-rounds, going round | fairs, horses, wheels, birthdays |
+| Moonwalkers | people who have got as far as the moon | space, craters, dust, far away |
+| Mermaids | mermaids on their rocks, keeping a light | the sea, coral, sirens, wrecks |
+| Walkinghouses | houses that have got up and gone for a walk | houses, stories, hens, forests |
+| Jugglers | jugglers, each on one wheel | circuses, balls, balance, tricks |
+| Lamplighters | the people who light the lamps | streets, lamps, evenings, old towns |
+| Gondolas | people being taken home by boat | canals, boats, bridges, still water |
+| Toedancers | dancers, each on the tip of one toe | dances, music, swans, ribbons |
+| Lookouts | octopuses up on their arms to look round | the deep, arms, suckers, wrecks |
+| Eyepieces | people looking at the stars through the proper thing | stars, lenses, planets, night |
+| Kiteflyers | people running with kites | wind, kites, clouds, birds |
+| Swinging | swings under trees, at the top of the swing | trees, summer, childhood, ropes |
+| Anglers | people fishing, with something on the line | ponds, rivers, fish, patience |
+| Settled | butterflies, stopped for a moment | butterflies, moths, meadows, flowers |
+| Errantry | knights, going somewhere on horses | castles, dragons, horses, quests |
+| Seamstress | sewing machines, half way along a seam | thread, cloth, quilts, workshops |
+| Moosemorning | moose, up to their knees in the morning | the north, antlers, marshes, frost |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1193,7 +1309,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Ninety-six outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** A hundred and sixteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

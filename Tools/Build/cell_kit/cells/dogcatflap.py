@@ -17,7 +17,7 @@ SEED = 1485
 NAME = "Well, the Cat Can Do It"
 DESCRIPTION = "The cat goes in and out all day. It goes flap, and she's in, and it goes flap and she's out, and nobody has to get up. The dog's watched this for four years. And there was a sausage. So it put its nose through and that was all right, and its ears went flat, and both its feet, and it was in the kitchen, it could see the sausage, and then the kitchen stopped. It's got half of itself in the garden. It's raining on that half. It can hear its own tail out there hitting the door. It isn't going to bark, because then somebody'd come, and it isn't supposed to be in the kitchen. The cat's had to go round by the window. She's on the side now, next to the sausage, looking at it. They took the door off in the end. It wore it to the vet's."
 SUBJECT = "A dog stuck in a cat flap in a door."
-PARTS = {"nucleus": "Goldfishbowl", "membrane": "Talltale", "cytoplasm": ("Downpour", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Kennel", "membrane": "Talltale", "cytoplasm": ("Downpour", "even"), "sky": "Bedroom"}
 ORIGIN = {
     "maker": "living dogs, and a door that isn't for them",
     "today": "somebody who's half way there",

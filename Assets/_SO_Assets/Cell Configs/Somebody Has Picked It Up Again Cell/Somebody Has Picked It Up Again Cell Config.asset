@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Picked It Up Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Picked It Up Again
+  Description: The core is the sea. It is a barrel, with slats, and eleven pounds of dried peas in it, and you turn the handle. If you go slowly it is a wave going out, and you stop, and then you bring it back. It is a Mr Gannet who does it. He had it from his father. You would think that it was just in there. Everybody does. They pick it up, and they put it against their ear, and they say, oh, you can hear the sea, and they never think that he might have been in the bath. He has got a gull, on a stick. He has got a sheet of tin, for weather. He used to go days and days, and then it would only be an aunt. But there is a girl. It is every night, at about ten past eight, when they have put her light out. She has never been to the sea. She does not say anything, she only breathes. He has started to put more in. On Monday he did a buoy. Last night he did a small boat coming home, with somebody singing in it, and he is not a singer. He does it until she has gone to sleep. And then he does a bit more, very quietly, on his own account, in case she is dreaming about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dd9db0307472e752a81fd43bd3ed9874, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a7ab7d8bbd63396283eed3364d7ea7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 207206acb1e7071eea8b99c19d9b739a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 209716200
+    RestlessExitVolume: 209713000
+    FrenzyEnterVolume: 209768600
+    FrenzyExitVolume: 209759000

@@ -518,7 +518,7 @@ SHOTS = {
     "oar": look(P(-240, 190, -80), P(40, 80, 0), 104, along(0.0)[1]),
     "far": look(-S * 1060 - F * 300 + UP * 360, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Hedgerow", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Oceanliner", "cytoplasm": ("Hedgerow", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
