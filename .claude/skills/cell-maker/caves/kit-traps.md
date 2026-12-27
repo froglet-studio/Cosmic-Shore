@@ -29,3 +29,7 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - A filled disc made of rings eats itself: use one square plate inside a ring.
 - Figures in front of a table hide it: stand them at x 320 and start the table at x 600.
 - A name can score as free in the search and still be taken: grep for the exact words in `cell_kit/cells` as well.
+
+- **Do not run the ship gates while a flight runs.** `fly.py` shortens the species catalog for its own time, and that gate then fails for no reason.
+- **Studs and rivets on a band** must stand clear of it (band's radius plus half its thickness, plus half the stud, plus 2). A small ring round each stud was removed whole, as it cut into the band.
+- **After fetching bleeding-edge in a partial clone**, `cell.py write` can hang for minutes while git fetches cell files one at a time. Fetch the missing blobs in one go first (`git fetch --stdin` with their ids).

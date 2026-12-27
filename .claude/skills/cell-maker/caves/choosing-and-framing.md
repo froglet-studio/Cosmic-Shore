@@ -210,3 +210,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Too much of one thing is noise.** The hats on pegs were 15,277 prisms and a carpet. Half as many, a third bigger, and one team to a row, read as hats.
 - **Search again on the FINISHED files, and read each near one in full.** Three of twenty-four were doubles that the search on the first idea had let through (scores 0.17, 0.31 and 0.32), one of them the best picture of the batch. Search with the setting's own nouns (worm, tunnel, page) before drawing.
 - **An ending can be a double when the cell is not.** Change what is under the hatch, and keep the cell.
+
+## Twenty workplaces (2026-12-27, batches 448 to 459)
+
+- **The best vein so far: where an everyday thing is kept, made or looked after.** Gravity, holes, silence, waves, dreams, fog, the axle of the world. Ask who works there, what goes wrong on a Tuesday, and what is on the shelf. The core is the thing itself, in its biggest size.
+- **A flat thing must face the CAMERA (0, 0, 1060), not the middle.** Painted mountains, boards, dials and flags that face the core are seen edge on, as a line.
+- **Nothing behind the core is seen.** Its outline is about 560 wide at the middle of the cell. Desks, rays and people go outside that, or in front of it at z 300 to 480.
+- **Keep columns, falls and ropes out of the way in** (within 0.8 of it, not 0.6, when they run from roof to floor). One pair at the front turns the whole cell into bars.
+- **A cave needs its rock.** A ribbon of river in an empty cell read as a road in space. Level courses of rock and forty stalactites made it a cave at once.
+- **Search the plain noun too** (`grep -li "house of cards"` in the cells folder). Very short descriptions score low however near they are.

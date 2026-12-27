@@ -245,3 +245,7 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A windmill** is nine rings that get smaller, a cap, and four lattice sails of two long rods with short bars. The sails carry it; make them 300 long.
 - **A pipe that winds round the room** is three plates (floor and two sides) at each of 250 steps, with a ball riding in it at every sixth, bigger as it goes up.
 - **Ships that lean**: a hull of nine ribs of nine planks, a deck, and masts with furled sails. Two ropes to the roof show that they are aground.
+
+- **A room with an office on every wall**: a small class that wraps the drawing tools and turns every plate, ring and rod by a matrix (`Tilt` in `cells/leftonsideways.py`). Draw one desk, with a person at it, and stand it on any wall. The same class turns any furniture upside down.
+- **A tunnel** is eight arches one behind the other, with bricks between them in two teams. The rings run away from you by themselves.
+- **Layers in a wall** (a cake, a cliff): one team for each course, level all the way round, soft layers set back by 22, and one plate in six left out.
