@@ -44443,3 +44443,14 @@ output on a second run. The asset generator matches disk. No Unity compile, no E
 6. Frame rate at I3 and I4 on this PC and on the low-end laptop, against `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`.
 7. With AI opponents: do they finish a lap, and how much slower than before?
 8. Host plus one client: do both see the same shapes in the same places and colours?
+
+## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
+
+No game file changed: the headless player ran out of memory on the session machine and no match was flown
+(`TOLLWAY.md` and `WRECKING_BALL.md`, "AI (step 3)"). The Scarab's AI flies as shipped.
+
+**In the editor.**
+1. Arcade > Tollway and Wrecking Ball, Scarab against an AI Scarab, intensity 2: does the AI plant toll rings in
+   Tollway, and does it bowl the ball and dash in Wrecking Ball? This is the shipped behaviour the search would be
+   measured against.
+

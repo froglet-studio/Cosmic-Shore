@@ -206,6 +206,51 @@ pass after any retune, in this order:
    the forest measures far from 396k × scale.
 7. Astro League / Scramble regression: a ball still bounces, still scores goals, still steals.
 
+## AI (step 3): the Mass-Space search, 2026-12-27 (no result)
+
+Plan step: mass-arcade, space-arcade. Asked: train the Scarab's Mass-Space AI in Tollway and Wrecking Ball with
+`Tools/Compute/evaluators/massspace_ai_search.py` (`brood_judge.py`, VC + VD per second, Scarab against Scarab, as a
+ratio to the shipped AI on the same seeds), one hour, run locally. The same section is in both games' docs.
+
+**Nothing was flown to a result, so nothing was written.** The headless player on the session machine (4 cores,
+15 GB) did not reach a match in any of four launches:
+
+| Launch (seed 1, I2, shipped AI, 200 s limit) | What happened | Wall |
+|---|---|---|
+| Tollway, tool as it is | killed by the judge's own process timeout (470 s) while still loading the menu | 470 s |
+| Wrecking Ball, then the first candidate on Tollway, tool as it is | both stopped by hand within a minute of starting, to free the memory for the next row | under 1 min each |
+| Tollway, process timeout raised by 1500 s (in a scratch driver, the tool is unchanged) | menu reached at 608 s wall with 13 `OutOfMemoryException`s on the way (the process held 10.6 GB), `MinigameTollway` loaded in 75 s, outcome `scene-not-ready`, no seats | 699 s |
+
+Candidates evaluated: 0. Seeds: 1 (none completed). Confirm: not run. Shipped AI: unchanged (`Docs/AI_SYSTEM/massspace_ai.json`
+Scarab row stays `"ship": false`; `Assets/Resources/AIMassSpacePlan.asset` untouched).
+
+What is still the record for this hull is the earlier search's confirm in that row (seeds 101-104, mean seat VC + VD
+per second, shipped -> that search's best; not re-measured here):
+
+| | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Tollway | 237.2 -> 237.4 | 1381.3 -> 237.1 | 1205.3 -> 237.5 | 1225.4 -> 237.2 |
+| Wrecking Ball | 237.4 -> 237.2 | 238.9 -> 240.1 | 239.3 -> 240.5 | 239.0 -> 239.2 |
+
+Its note stands: about 237/s is trail alone; the Tollway numbers above that are toll monuments, which the game plants
+for the AI (`TollwayController.TickAISwitchPlacement`), not the ability cycle; Wrecking Ball books no VD. The genome
+(ability timing, aggressiveness, throttle) has not moved either game.
+
+**Not done**
+- No baseline, no search, no confirm on this machine. Elemental loop step 3 for Scarab Mass and Scarab Space is not
+  marked `built`.
+- To continue on a machine with more memory than one player needs (over 16 GB; the player held 10.6 GB and ran out):
+  `export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=1`
+  then `python3 Tools/Compute/evaluators/massspace_ai_search.py run --hull Scarab --out /tmp/scarab-ms --gens 4 --pop 6 --seeds 1,2 --intensities 1,2 --workers 1`
+  and `... confirm --hull Scarab --out /tmp/scarab-ms --seeds 101,102 --intensities 1,2,3,4 --workers 1`. Start from an
+  empty `--out`: there is no `evals.jsonl` worth resuming (this session's only record was a baseline with no rates).
+- `brood_judge.judge` gives a process `150 + seeds x (limit + 120)` seconds; where the menu takes longer than that to
+  load, every evaluation is killed and recorded as a baseline with no rates, which the search then divides by. That
+  needs a fix in the tool (a longer allowance, and a refusal to search on an empty baseline) before the next run.
+- The earlier note's real ask is open: the Scarab's AI needs an objective behaviour in these games (VD in Wrecking
+  Ball, tolls on purpose in Tollway) before a timing search can find anything.
+- Not flown in Unity.
+
 ## Known limitations / follow-ups
 
 - **The ladder is an estimate** (Rampage's, scaled). Measure in-editor.
