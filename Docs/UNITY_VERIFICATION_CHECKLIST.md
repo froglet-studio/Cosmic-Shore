@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Neighbours Have Stopped Laughing, There Were Six of Them, The Bear Is Allowed Out on Thursdays, The Sea Comes Back at Eleven, A Hundred People Are Here to Watch Him Get Up, That Is the Ninth of Her Today (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Neighbours Have Stopped Laughing, There Were Six of Them, The Bear Is Allowed Out on Thursdays, The Sea Comes Back at Eleven, A Hundred People Are Here to Watch Him Get Up, That Is the Ninth of Her Today". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Neighbours Have Stopped Laughing**: Follow the animals along the path and up the ramp, in at the door of the boat, down the middle of it between the ribs, and out by the deck
+2. **There Were Six of Them**: Go in between the ladies and look up under the roof, then go right round to the other side and in under the arches to find the sister who is missing
+3. **The Bear Is Allowed Out on Thursdays**: Fly along the river under the bridge and past the bear, then up the rope to the man who is holding it and round the towers of the castle
+4. **The Sea Comes Back at Eleven**: Follow a line of buckets up from the water to the whale, go along its side past the eye, over the tail, and round to meet the sea on its way back
+5. **A Hundred People Are Here to Watch Him Get Up**: Fly down the middle of the hall along the blue carpet to the king's bed, then go out into the gardens and through the fountains
+6. **That Is the Ninth of Her Today**: Go round to all three of the big ones to see which is right, and then fly along between the rows of little ones on the washing lines
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Neighbours Have Stopped Laughing, There Were Six of Them, The Bear Is Allowed Out on Thursdays, The Sea Comes Back at Eleven, A Hundred People Are Here to Watch Him Get Up, That Is the Ninth of Her Today** (2026-12-25), six cells:
+
+- **The Neighbours Have Stopped Laughing**: An enormous wooden boat in a field, open inside so that you can see its ribs, with all of the animals in a line two by two on an orange path that goes nearly all the way round the world
+- **There Were Six of Them**: Five stone ladies as tall as houses holding up the roof of a porch on their heads, with a pole where the sixth one was, and on the other side of the world the one who was taken away, by herself, in a hall
+- **The Bear Is Allowed Out on Thursdays**: A river round the whole world with an enormous white bear standing in it, a fish in his mouth and a long rope on his collar, and beside it a castle, a lion in a cage, an elephant, and a bridge with houses on it
+- **The Sea Comes Back at Eleven**: A whale as long as a street lying on an orange beach, with wet sheets on its back and four lines of people passing buckets up from the sea, and the whole town coming down in its pyjamas
+- **A Hundred People Are Here to Watch Him Get Up**: A very long golden hall with windows on one side and mirrors on the other, candles down the middle, a hundred people in two rows, and at the end a king who has not got his shirt on yet
+- **That Is the Ninth of Her Today**: A village where everybody paints the same lady with the same smile, with three pictures of her as tall as a tower, two of them a bit wrong, and hundreds of small ones pegged out on lines to dry
+
 **It Will Be in Another Country by Lunch, They Both Said It Was Not a Competition, They Asked Each Other If They Were Dreaming, Every Half an Hour the Bird Goes First, It Is All the Way Through, Nobody Understands the Foreman** (2026-12-25), six cells:
 
 - **It Will Be in Another Country by Lunch**: Three long halls full of flowers on trolleys, with a clock at the end that goes backwards, people on benches pressing buttons, and trains of flowers going out all round the world to the lorries
