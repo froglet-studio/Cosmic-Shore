@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Use Your Fingernails Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Use Your Fingernails
+  Description: It was a ball, and he hit it with the bottoms of his hands, and it was a plate. And then he puts it on the backs of his fists, like a hat for a boxer, and he goes round. And it gets bigger. He is not pulling it! He does not pull it at all. He throws it up, and it is spinning, and the edge wants to go off in a straight line, everywhere, all at once. All of the edge does. And the middle says, no, you do not. And so it stretches. It does it all by itself, up there. And it is very fair, it is the same all the way round, because nobody is choosing. And you could read a newspaper through it. And there is a fat bit left all round the outside, so that you have got something to hold on to when it is a pizza. And he looks out of the window. He is not even looking. He says, you can hear if it is wrong. And it went on the ceiling, once, when he was a boy, and it stayed there, and it came down on a Wednesday on a priest. And then it is tomatoes, and it goes into the fire on a big flat spade. And it is ninety seconds. It took him nine years, and it is ninety seconds, and I had finished mine before he sat down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4b9e53441e33edb75a4423ef3937492, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb1ee0c7d238839e677ccae7cb5bd7b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 43378200
+    RestlessExitVolume: 43375000
+    FrenzyEnterVolume: 43425600
+    FrenzyExitVolume: 43416000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Little One Puts Her Hand Up and They All Cry Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Little One Puts Her Hand Up and They All Cry
+  Description: It is a tower, and it is made of the town. There are about four hundred people in the bottom, all squashed in, with their arms out, and everybody has got their nose in somebody else's back. And then four of them get up on the shoulders. And then four of them. And there are ten floors! And you have got to take your shoes off. And they have all got a big long black sash on, wound round and round, and that is for your back, and it is for the next one's foot as well. They go up you like a ladder. And when you are in it you can not see how it is going, you can only feel it shake. So there is a band. And the band changes the tune when they get to a different bit, and that is how you know. That is the only way that anybody knows. And then there is a very little girl, and she has got a helmet on, and she is six. And she goes up everybody. She goes over the top, and she puts up one hand with four fingers, and it is only for a second. And that is it, it counts! And then you have to get it all down again. That is when it falls, my dad says. It is when they think that they have done it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b1bd56871b173e20a5ddd816fb5e837f, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 27a56b220f994b578da938443a9606e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10a5f89db7819fc59c80817808c3735a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 64160200
+    RestlessExitVolume: 64157000
+    FrenzyEnterVolume: 64206600
+    FrenzyExitVolume: 64197000
