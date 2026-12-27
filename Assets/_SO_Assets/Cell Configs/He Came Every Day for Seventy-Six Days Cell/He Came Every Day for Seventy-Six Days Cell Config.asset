@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came Every Day for Seventy-Six Days Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came Every Day for Seventy-Six Days
+  Description: He walked out of the wood in October, and he looked at all of them, and he liked the third one along. Her name is Jessica. He has not eaten very much. He puts his chin on her back, and he leaves it there. The farmer thought that it would be over by the weekend. Now there is a man selling hot chocolate, and a bus from Boston, and a lady with a very long camera, and on Sundays you can not get your own tractor out of the yard. The children have made a sign with the number of days on it, and they change it before school. The other cows are talking about it. The core is Jessica. She has got hay in her mouth, and she has not given him an answer. She does stand a bit nearer the fence than she used to. In two days his antlers are going to fall off, both of them, and he will look at her, and he will go home, and the snow will be over the gate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40ff614b275ab0caba9e8a0a743830c0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5db9d0549f0edd105c9cd92b03bc1dfd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 68384200
+    RestlessExitVolume: 68381000
+    FrenzyEnterVolume: 68436600
+    FrenzyExitVolume: 68427000

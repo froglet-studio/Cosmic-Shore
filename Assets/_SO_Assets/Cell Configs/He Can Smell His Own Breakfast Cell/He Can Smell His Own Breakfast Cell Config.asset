@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Smell His Own Breakfast Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Smell His Own Breakfast
+  Description: Everybody asks what it looks like. It looks like that. It is very big and it is very blue and it goes past underneath without any noise at all, and you can see the lights come on in the towns. Nobody asks what it smells like. It smells of kippers. He had them at ten to seven, and then they put the lid on, and it will not come off again until half past two. He has got a straw with some warm water in it, and a small sponge to scratch his nose on, which does not reach. He has an itch. There is one cornflake in here as well, and it has gone past his left eye eleven times. There is a spider who has come along for the ride. The core is the Earth. He has dropped a spanner, and it is going to be quite hot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66bb5ceafb2c970a8045fa583b36402e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42db1fee98668a839520fe06922730ac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 42092200
+    RestlessExitVolume: 42089000
+    FrenzyEnterVolume: 42147600
+    FrenzyExitVolume: 42138000

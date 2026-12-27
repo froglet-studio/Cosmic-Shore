@@ -3,7 +3,7 @@
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
-    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus, then of the wall and sky, each cell's own prisms hide
     python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
@@ -37,9 +37,9 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK, walls as WL, moving_walls as MW, crowds as CR, company as CO, keepsakes as KS  # noqa: E402
 
-MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY})
+MB.MEMBRANES.update({**WL.WALLS, **MW.MOVING_WALLS, **CR.CROWDS, **CO.COMPANY, **KS.KEEPSAKES})
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
@@ -131,6 +131,21 @@ ABOUT = {
     "Pencil": "a pencil, sharp end first",
     "Mouse": "a mouse, tail out",
     "Bat": "a bat, wings out",
+    "Peg": "a clothes peg, jaws first",
+    "Nail": "a nail, point first",
+    "Fishhook": "a fish hook with its barb",
+    "Shoe": "a horseshoe",
+    "Cork": "a champagne cork",
+    "Arrow": "an arrow, three feathers to it",
+    "Quill": "a goose quill, nib first",
+    "Popcorn": "a piece of popcorn",
+    "Clover": "a clover with four leaves",
+    "Rose": "a rose on a short stem",
+    "Shuttlecock": "a shuttlecock, cork first",
+    "Carrot": "a carrot, point first",
+    "Lantern": "a lantern with its handle up",
+    "Firefly": "a firefly, lamp behind",
+    "Ticket": "a ticket with a corner clipped",
     "Cobweb": "down, and now and then a fly",
     "Hatchery": "feathers and eggshell",
     "Feeding": "fish bones and teeth",
@@ -172,8 +187,23 @@ ABOUT = {
     "Bloodstream": "plasma and red cells",
     "Fireworks": "sparks and rockets",
     "Schoolroom": "shavings and pencils",
-    "Pantry": "crumbs and mice",
+    "Crumbs": "crumbs and mice",
     "Roost": "splinters and bats",
+    "Linen": "petals and clothes pegs",
+    "Joinery": "shavings and nails",
+    "Angling": "drops and fish hooks",
+    "Farriery": "sparks and horseshoes",
+    "Uncorked": "bubbles and corks",
+    "Volley": "splinters and arrows",
+    "Scriptorium": "sand for the ink, and quills",
+    "Matinee": "salt and popcorn",
+    "Luck": "sprigs and four-leaved clovers",
+    "Valentine": "petals and whole roses",
+    "Rally": "feathers and shuttlecocks",
+    "Kitchengarden": "soil and carrots",
+    "Procession": "sparks and lanterns",
+    "Glowflies": "spores and fireflies",
+    "Fare": "what the clippers cut out, and tickets",
     "Clutch": "a clutch of speckled eggs, points inward",
     "Moon": "a small moon's crater rims, open between",
     "Coral": "staghorn coral forking outward",
@@ -262,6 +292,24 @@ ABOUT = {
     "Bottles": "shelves of bottles and flasks",
     "Moons": "the moon's whole month in rows",
     "Spiders": "spiders let down on their threads",
+    "Washing": "washing out on its lines",
+    "Starbursts": "shells bursting, each at another moment",
+    "Chandeliers": "chandeliers on their chains, two tiers alight",
+    "Birdcages": "birdcages, a bird on the perch in each",
+    "Hourglasses": "hourglasses, turned over before the sand is out",
+    "Fiddles": "fiddles and their bows, hung up to dry",
+    "Rungs": "ladders put up against nothing",
+    "Casements": "the windows across the street, flowers under each",
+    "Gaslights": "a street's lamps, going away round the corner",
+    "Swans": "swans on still water, each over its reflection",
+    "Paperdolls": "chains of paper dolls, hand in hand",
+    "Grapes": "a vine on its wires, bunches under the leaves",
+    "Horseshoes": "horseshoes nailed up, a few the wrong way round",
+    "Penguins": "penguins in rows, keeping warm",
+    "Skulls": "skulls over crossed bones, on shelves",
+    "Thistles": "thistles gone over a hillside",
+    "Swords": "two swords crossed behind a shield",
+    "Buoys": "bell buoys in a swell",
     "Swings": "a chair swing at full speed",
     "Zoetrope": "a drum of slits, and birds flying on the spot in it",
     "Tumblers": "the wheels of a combination lock",
@@ -444,6 +492,35 @@ ABOUT = {
     "Undercroft": "tall arches standing in black water",
     "Moonroad": "the open sea and the moon's road on it",
     "Heavysea": "great swells under torn cloud",
+    "Longgrass": "long grass from down inside it, the moon behind",
+    "Wildflowers": "long grass in flower",
+    "Rushes": "straight stems far over your head",
+    "Cloudtops": "the tops of the clouds by moonlight",
+    "Thunderhead": "towers of cloud, lit from behind",
+    "Movement": "great toothed wheels, turning",
+    "Clockface": "clocks, no two agreeing",
+    "Giantrise": "a giant with its rings, close enough to count them",
+    "Nearmoon": "a moon near enough to see the holes in it",
+    "Eclipse": "the sun with a moon exactly in the way",
+    "Lowpass": "going low over the top of a moon",
+    "Bedroom": "a papered room at night, the curtains not quite shut",
+    "Seaside": "a front room with the sea outside",
+    "Chapel": "tall windows round a dark hall",
+    "Portholes": "two rows of round windows under water",
+    "Glasshouse": "a glasshouse standing in a wood",
+    "Overgrown": "a glasshouse nobody has cut back",
+    "Office": "a high floor after everybody has gone home",
+    "Attic": "round windows under a roof, and old paper",
+    "Winterroom": "mountains, seen from indoors",
+    "Lanternroom": "the top of a lighthouse in bad weather",
+    "Culvert": "a brick drain with water in the bottom",
+    "Barrel": "a barrel with the end knocked out",
+    "Gullet": "ribbed walls, going down",
+    "Burrow": "a hole dug in earth",
+    "Tube": "iron rings, and a light coming",
+    "Rifling": "the grooves of a gun, from inside",
+    "Wellshaft": "a brick shaft with the night at the top",
+    "Hollowtree": "the inside of an old hollow tree",
     "Woodland": "old trees with mist between them",
     "Redwoods": "a few trunks as wide as houses",
     "Saplings": "hundreds of thin stems, a low moon behind",
@@ -899,7 +976,7 @@ QUIET = {"Pendulums", "Weathercocks", "Sunflowers", "Watchers", "Compasses", "Br
          "Veins", "Contours", "Crazing", "Orbits", "Swirl", "Filings", "Tendrils", "Tussock", "Spillikins", "Drizzle", "Lace",
          "Trellis", "PaperChains", "Rails", "Telegraph", "Fronds", "Brambles", "Geese", "Rigging", "Score", "Tracery",
          "Clockwork", "Pinwheels", "Butterflies", "Lampions", "Flames", "Lightning", "Steam", "Pawprints", "Ammonites", "Labyrinths", "Constellation", "Webs",
-         "Stitches", *WL.WALLS, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
+         "Stitches", *WL.WALLS, *KS.KEEPSAKES, "Abyss", "Coal", "Well", "Trench", "Neighbour", "Pinpricks", "Afterglow", "Gauze", "Frost", "Pencil", "Vigil", "Edge", "Beacon"}
 CROWD = 12                                    # cells that may share one wall and one sky before the kit says so
 
 
@@ -939,6 +1016,24 @@ def covered(layout, rays=1500):
     return float((ray @ (at[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
 
 
+def sky_hidden(layout, rays=400, stands=6, out=620):
+    """How much of its wall and sky the cell's own prisms hide from a pilot, 0 to 1: the same rays, from `stands` places
+    round the middle, `out` units from it, each prism a disc of its broad face's area."""
+    k = np.arange(rays) + .5
+    z, turn = 1 - 2 * k / rays, np.pi * (1 + 5 ** .5) * k
+    ray = np.c_[np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z]
+    at, size = np.asarray(layout["pos"], float), np.sort(np.asarray(layout["size"], float), axis=1)
+    broad = np.sqrt(size[:, 1] * size[:, 2] / np.pi)
+    seen = []
+    for a in 2 * np.pi * np.arange(stands) / stands:
+        off = at - (out * np.cos(a), 120 * np.sin(2 * a + 1), out * np.sin(a))
+        far = np.linalg.norm(off, axis=1)
+        near = far > 1
+        width = np.minimum(broad[near] / far[near], 1.2)
+        seen.append((ray @ (off[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
+    return float(np.mean(seen))
+
+
 def main(argv):
     if argv[:1] == ["covered"]:
         import cell
@@ -947,8 +1042,9 @@ def main(argv):
             path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
             if os.path.exists(path):
                 with open(path, "rb") as fh:
-                    hidden = covered(world.decode(fh.read()))
-                print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+                    layout = world.decode(fh.read())
+                parts = getattr(m, "PARTS", None) or {}
+                print(f"{covered(layout):4.0%} {sky_hidden(layout):4.0%}  {m.KEY:<24}{parts.get('nucleus', 'the shared nucleus')} / {parts.get('sky', 'the shared sky')}")
         return 0
     if argv == ["twins"]:
         import cell
