@@ -4910,6 +4910,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 FoldedRock, CrownedBall, WindShadow (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. FoldedRock: fly under the arch past the crystal; only its lowest and highest beds go all the way back
+2. CrownedBall: it is plainly the virus of 2020, so ask whether it is welcome in the HyperSea at all
+3. WindShadow: loops and tail are flat, the bow wave has depth; 34 growth steps, the bow comes last
+
 ## 🔴 Canyon, SplitLight, LungTree, StraightCurve (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
