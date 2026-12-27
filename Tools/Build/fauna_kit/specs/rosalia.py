@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
             root = K.along(side, t)[0]
             z0 = (15.4, 15.8, 11.6)[q]
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [root, P(r0 + 0.5 * dr, -8.0 + s * (z0 + 7.0)), P(r0 + 1.4 * dr, -8.0 + s * (z0 + 12.0)), P(r0 + 2.4 * dr, -8.0 + s * (z0 + 17.0))], (3.0, 1.0), 6.0, sway=WALK))          # a long leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(3)]
 FORMS = {

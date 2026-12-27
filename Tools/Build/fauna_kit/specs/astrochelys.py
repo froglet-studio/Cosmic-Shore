@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
         a0, a1 = (min((K.along(top, v / 80)[0] for v in range(81)), key=lambda p: math.dist(p, P(r0 + d, 9.0))) for d in (-5.0, 6.0))
         limbs.append(rib(f"Stride{k}_{q}", f"Fore{k}", [a0, P(r0 - 5.0 + f, 20.0), P(r0 - 6.0 + f, 28.0), P(r0 + 7.0 + f, 28.0), P(r0 + 6.0 + f, 19.0), a1], (2.8, 2.2), 7.0, normal=out, sway=WALK))
     limbs.append(rib(f"Mask{k}", f"Hind{k}", [K.along(low, 0.93)[0], P(89.0, -28.0), P(93.0, -26.0)], (1.4, 1.4), 5.0, normal=out))          # an eye
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Rim{k}", "Mask{k}"] + [f"Star{{k}}_{q}" for q in range(3)] + [f"{w}{{k}}_{q}_{v}" for w in ("Ray", "RayIn") for q in range(3) for v in range(2)]
 FORMS = {

@@ -59,6 +59,8 @@ for k, a in enumerate(K.angles(N)):
         membranes.append(K.web(u, v, 2))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [min((K.along(side, j / 80)[0] for j in range(81)), key=lambda p: abs(math.hypot(p[0], p[1]) - 12.0)), P(9.0, c + 2.0 + s * 2.6), P(14.0, c + 3.0 + s * 2.4)], (1.4, 1.4), 4.0, normal=out))          # an eye
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(8)]
 FORMS = {

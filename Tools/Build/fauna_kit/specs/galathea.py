@@ -57,7 +57,7 @@ for k, a in enumerate(K.angles(N)):
         u = rib(f"Bar{k}_{q}", f"Fore{k}", K.across(P, ang, c, K.along(top, t0)[0], K.along(low, t0 + 0.012)[0]), (1.2, 1.2), 9.0, normal=out)
         v = rib(f"BarIn{k}_{q}", f"Fore{k}", K.across(P, ang, c, K.along(top, t1)[0], K.along(low, t1 + 0.012)[0]), (1.2, 1.2), 9.0, normal=out)
         limbs += [u, v]
-        membranes.append(K.web(u, v, 2))
+        membranes.append(K.web(u, v, 2, every=4.0))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         arm = rib(f"Claw{k}_{i}", f"{name}{k}", [K.along(side, 0.60)[0], P(66.0, c + s * 27.0), P(90.0, c + s * 36.0), P(96.0, c + s * 31.0), P(124.0, c + s * 22.0), P(146.0, c + s * 13.0)], (3.6, 1.4), 6.0, normal=out, sway=WAG)          # an arm twice as long as the rest of it
         limbs += [arm, rib(f"Thumb{k}_{i}", f"Claw{k}_{i}", [K.along(arm, 0.70)[0], P(128.0, c + s * 12.0), P(144.0, c + s * 6.0)], (2.4, 1.0), 6.0, normal=out, sway=WAG)]          # a narrow claw
@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.73)[0], P(68.0, c + s * 12.0), P(71.0, c + s * 7.0)], (3.2, 3.2), 3.0, normal=out))          # an eye
         for q, (t, r0, z0, dr) in enumerate(((0.29, 22.0, 25.6, -7.0), (0.41, 34.0, 26.4, -2.0), (0.52, 46.0, 22.8, 3.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + 0.7 * dr, c + s * (z0 + 9.0)), P(r0 + 1.6 * dr, c + s * (z0 + 14.0)), P(r0 + 3.0 * dr, c + s * min(42.4, z0 + 23.0))], (2.8, 1.0), 6.0, sway=WALK))          # a leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(4)] + [f"Thorn{{k}}_{i}_{q}" for i in range(2) for q in range(2)] + ["Belt{k}", "Mask{k}_0", "Mask{k}_1", "Stride{k}_0_0", "Stride{k}_1_0"]
 FORMS = {

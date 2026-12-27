@@ -57,20 +57,22 @@ for k, a in enumerate(K.angles(N)):
         x = rib(f"Bar{k}_{i}_0", f"{name}{k}", [near(side, 5.0), P(18.0, c + s * 7.0), P(40.0, c + s * 9.4), P(72.0, c + s * 7.0)], (1.3, 1.3), 14.0, normal=out)          # one broad stripe a side
         y = rib(f"BarIn{k}_{i}_0", f"{name}{k}", [near(side, 5.0), P(18.0, c + s * 2.6), P(40.0, c + s * 3.4), P(72.0, c + s * 2.6)], (1.3, 1.3), 14.0, normal=out)
         limbs += [x, y]
-        membranes.append(K.web(x, y, 2))
+        membranes.append(K.web(x, y, 2, every=4.0))
         limbs.append(rib(f"Crest{k}_{i}", f"{name}{k}", [near(side, 52.0), P(47.0, c + s * 17.0), P(34.0, c + s * 13.0), P(16.0, c + s * 9.6)], (1.4, 1.2), 8.0, normal=out))          # the edge of the great tongue-shaped plate down the back
         x = rib(f"Case{k}_{i}", f"{name}{k}", [near(side, 58.0), P(63.0, c + s * 20.0), P(70.0, c + s * 12.0)], (1.3, 1.3), 8.0, normal=out)          # a stripe out along the square shoulder
         y = rib(f"CaseIn{k}_{i}", f"{name}{k}", [near(side, 54.0), P(56.0, c + s * 20.0), P(60.0, c + s * 12.6)], (1.3, 1.3), 8.0, normal=out)
         limbs += [x, y]
-        membranes.append(K.web(x, y, 2))
+        membranes.append(K.web(x, y, 2, every=4.0))
         for q, (r0, r1, z0, z1) in enumerate(((20.0, 27.0, 17.6, 20.6), (36.0, 44.0, 22.0, 21.0))):          # and a chequered edge
             x = rib(f"Plate{k}_{i}_{q}", f"{name}{k}", [near(side, r0), P(r0, c + s * z0)], (1.4, 1.4), 7.0, normal=out)
             y = rib(f"PlateIn{k}_{i}_{q}", f"{name}{k}", [near(side, r1), P(r1, c + s * z1)], (1.4, 1.4), 7.0, normal=out)
             limbs += [x, y]
-            membranes.append(K.web(x, y, 2))
+            membranes.append(K.web(x, y, 2, every=4.0))
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [near(side, 82.0), P(94.0, c + s * 16.0), P(112.0, c + s * 20.0)], (1.4, 1.0), 6.0, normal=out, sway=WAG))          # a straight feeler
         for q, (t, r0, z0, dr) in enumerate(((0.36, 34.0, 27.4, -10.0), (0.76, 74.0, 19.0, 8.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + 0.7 * dr, c + s * (z0 + 9.0)), P(r0 + 1.6 * dr, c + s * (z0 + 14.0)), P(r0 + 3.0 * dr, c + s * min(42.4, z0 + 23.0))], (2.8, 1.0), 6.0, sway=WALK))          # a leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = [f"{w}{{k}}_{i}_0" for w in ("Bar", "BarIn") for i in range(2)] + [f"{w}{{k}}_{i}" for w in ("Crest", "Case", "CaseIn") for i in range(2)] + [f"{w}{{k}}_{i}_{q}" for w in ("Plate", "PlateIn") for i in range(2) for q in range(2)]
 FORMS = {

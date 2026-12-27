@@ -616,7 +616,7 @@ named in at least one round):
   (not in Unity): a goliath beetle, nearly all web, read well, and a butterfly whose wings were open wire with a few
   webbed bars fell apart into loose scraps. So the parts that name the animal must be web, or stand on web. Leave a
   part open only when the animal is still itself without it.
-  - **How to make an outline solid** (101 bodies done this way on 2026-12-27; the bear and the painted lady were seen in
+  - **How to make an outline solid** (126 bodies done this way on 2026-12-27; the bear and the painted lady were seen in
     Amoebius and read at once). A leg, paw, ear or feather drawn as ONE closed line: `K.fill(name, limbs, membranes,
     prisms)`, called last, before the sting. Two lines that run the same way, back and belly or the two sides:
     `K.web(a, b, 3, every=2.6)`. No prism moves. A web over a web is brighter, so solid spots, bands and stripes still

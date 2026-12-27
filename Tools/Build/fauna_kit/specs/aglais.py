@@ -55,7 +55,7 @@ for k, a in enumerate(K.angles(N)):
     a = rib(f"Core{k}", f"Fore{k}", [K.along(top, 0.02)[0]] + [P(r, c + w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)          # a solid furred body
     b = rib(f"CoreIn{k}", f"Hind{k}", [K.along(low, 0.02)[0]] + [P(r, c - w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)
     limbs += [a, b]
-    membranes.append(K.web(a, b, 5))
+    membranes.append(K.web(a, b, 3, every=4.0))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         for q, (r0, z0, w, t) in enumerate(((23.0, 29.0, 7.6, 0.17), (64.0, 42.0, 6.8, 0.535))):          # an eye on each wing, solid, and its ring
             u = K.along(side, t)[0]
@@ -63,15 +63,18 @@ for k, a in enumerate(K.angles(N)):
             x = rib(f"Spot{k}_{i}_{q}", f"{name}{k}", [u] + [P(r0 + w * math.sin(v), c + s * (z0 + w * math.cos(v))) for v in run], (1.2, 1.2), 5.0, normal=out)
             y = rib(f"SpotIn{k}_{i}_{q}", f"{name}{k}", [u] + [P(r0 - w * math.sin(v), c + s * (z0 + w * math.cos(v))) for v in run], (1.2, 1.2), 5.0, normal=out)
             limbs += [x, y]
-            membranes.append(K.web(x, y, 5))
+            membranes.append(K.web(x, y, 3, every=4.0))
         limbs.append(rib(f"Ring{k}_{i}", f"{name}{k}", [K.along(side, 0.08)[0], P(13.0, c + s * 21.0), P(22.0, c + s * 16.6), P(33.0, c + s * 19.0), P(37.0, c + s * 28.0), P(36.0, c + s * 36.0)], (1.4, 1.4), 7.0, normal=out))          # the pale ring round the lower eye
         for q, (t0, t1, d) in enumerate(((0.735, 0.79, 10.0),)):          # a solid patch on the leading edge
             x = rib(f"Bar{k}_{i}_{q}", f"{name}{k}", [K.along(side, t0)[0], [K.along(side, t0)[0][j] + (P(-d, 0.0)[j] - P(0.0, 0.0)[j]) for j in range(3)]], (1.2, 1.2), 7.0, normal=out)
             y = rib(f"BarIn{k}_{i}_{q}", f"{name}{k}", [K.along(side, t1)[0], [K.along(side, t1)[0][j] + (P(-d, 0.0)[j] - P(0.0, 0.0)[j]) for j in range(3)]], (1.2, 1.2), 7.0, normal=out)
             limbs += [x, y]
-            membranes.append(K.web(x, y, 2))
+            membranes.append(K.web(x, y, 2, every=4.0))
         limbs.append(rib(f"Vein{k}_{i}", f"{name}{k}", [K.along(side, 0.42)[0], P(47.0, c + s * 20.0), P(50.0, c + s * 5.0)], (1.6, 1.6), 9.0, normal=out))          # where the front wing lies over the back one
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(90.0, c + s * 9.0), P(101.0, c + s * 17.0), P(105.0, c + s * 20.0)], (1.2, 2.6), 6.0, normal=out, sway=WAG))          # a feeler with a knob on the end
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Core{k}", 3, every=4.0))
+    membranes.append(K.web(f"CoreIn{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Core{k}", "CoreIn{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Spot", "SpotIn") for i in range(2) for q in range(2)] + [f"{w}{{k}}_{i}_0" for w in ("Bar", "BarIn") for i in range(2)] + [f"{w}{{k}}_{i}" for w in ("Ring", "Vein") for i in range(2)]
 FORMS = {

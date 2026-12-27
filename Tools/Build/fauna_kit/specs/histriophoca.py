@@ -68,6 +68,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Oar{k}_{i}", f"{name}{k}", [near(side, 64.0), P(58.0, c + s * 31.0), P(44.0, c + s * 39.0), P(41.0, c + s * 34.0), P(52.0, c + s * 26.0), near(side, 57.0)], (2.2, 1.6), 5.0, normal=out, sway=WALK))          # a front flipper
         limbs.append(rib(f"Fan{k}_{i}", f"{name}{k}", [near(side, 16.0), P(8.0, c + s * 13.0), P(3.0, c + s * 17.0), P(3.0, c + s * 9.0), near(side, 8.0)], (2.0, 1.4), 4.0, normal=out, sway=WAG))          # a hind flipper
         limbs.append(rib(f"Lamp{k}_{i}", f"{name}{k}", [near(side, 112.0), P(108.0, c + s * 8.0), P(106.0, c + s * 5.0), P(110.0, c + s * 4.0)], (2.2, 2.2), 3.0, normal=out))          # an eye
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Keel{k}", "Belt{k}"] + [f"{w}{{k}}_{i}" for w in ("Case", "CaseIn", "Lamp") for i in range(2)] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(2)]
 FORMS = {

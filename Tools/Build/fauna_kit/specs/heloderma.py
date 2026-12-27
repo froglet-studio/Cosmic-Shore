@@ -49,7 +49,7 @@ for k, a in enumerate(K.angles(N)):
     for j, (z, w) in enumerate(((-2.0, 11.4), (-20.0, 15.6), (-38.0, 15.6), (-62.0, 10.2), (-77.0, 11.6), (-92.0, 11.4))):          # bold bands
         for i in range(2):
             limbs.append(rib(f"Bar{k}_{j}_{i}", "Core", [[0, 0, z - 6.6 * i - S], P(w * 0.5, z + 1.8 - 6.6 * i), P(w, z - 6.6 * i)], (1.3, 1.1), 3.6))
-        membranes.append(K.web(f"Bar{k}_{j}_0", f"Bar{k}_{j}_1", 3))
+        membranes.append(K.web(f"Bar{k}_{j}_0", f"Bar{k}_{j}_1", 3, every=4.0))
     for j, (r, z) in enumerate(((5.0, -14.0), (11.0, -14.6), (5.0, -32.0), (11.4, -32.6), (5.0, 27.0))):          # beads
         limbs.append(rib(f"Scale{k}_{j}", "Core" if j < 4 else f"Face{k}", [[0, 0, z - S] if j < 4 else K.along(face, 0.30 + 0.25 * (j - 4))[0]] + [P(*q) for q in loop(r, z, 2.0, 2.0, 7)], (1.7, 1.7), 1.6))
     for j, (t, r1, z1, r2, z2) in enumerate(((0.17, 25.0, -7.0, 31.0, 4.0), (0.44, 27.0, -46.0, 34.0, -56.0))):
@@ -60,7 +60,8 @@ for k, a in enumerate(K.angles(N)):
             ang = s * (1.95 - 0.55 * i)
             limbs.append(rib(f"Toe{k}_{j}_{i}", f"Stride{k}_{j}", [K.along(paw, 0.98)[0], P(r2 + 4.4 * math.cos(ang), z2 + 4.4 * math.sin(ang)), P(r2 + 8.4 * math.cos(ang), z2 + 8.4 * math.sin(ang))], (1.6, 0.5), 2.2, sway=WALK))
     prisms += K.plates(side, (0.17, 0.27, 0.37, 0.47), (0.5, 2.0, 4.6)) + K.plates(side, (0.64, 0.75), (0.5, 1.9, 4.2))
-membranes += [K.web("Face0", "Face1", 2)]
+membranes += [K.web("Face0", "Face1", 2, every=4.0)]
+membranes.append(K.web(f"Side0", f"Side1", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Reach{k}"] + [f"Bar{{k}}_{j}_{i}" for j in range(6) for i in range(2)] + [f"Scale{{k}}_{j}" for j in range(5)] + [f"Toe{{k}}_{j}_{i}" for j in range(2) for i in range(4)]
 FORMS = {

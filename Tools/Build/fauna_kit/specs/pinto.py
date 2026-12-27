@@ -77,6 +77,8 @@ for k, a in enumerate(K.angles(N)):
     limbs += [x, y]
     membranes.append(K.web(x, y, 2))
     limbs.append(rib(f"Mask{k}", f"Hind{k}", [min((K.along(low, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(9.0, -29.0))), P(5.0, -40.0), P(9.0, -52.0), P(5.0, -64.0)], (2.8, 1.0), 6.0, normal=out, sway=WAG))          # a tail carried high
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Peak{k}_0", "PeakIn{k}_0"] + [f"{w}{{k}}_{q}" for w in ("Band", "BandIn") for q in range(4)]
 FORMS = {

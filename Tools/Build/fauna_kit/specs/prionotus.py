@@ -56,16 +56,18 @@ for k, a in enumerate(K.angles(N)):
         rim = rib(f"Vane{k}_{i}", f"{name}{k}", [K.along(side, 0.74)[0], P(76.0, c + s * 32.0), P(72.0, c + s * 42.0), P(60.0, c + s * 42.0), P(46.0, c + s * 40.0), P(36.0, c + s * 33.0), P(33.0, c + s * 24.0), K.along(side, 0.60)[0]], (2.2, 1.2), 5.0, normal=out, sway=WAG)          # a fan spread like a wing
         inn = rib(f"VaneIn{k}_{i}", f"{name}{k}", [K.along(side, 0.72)[0], P(71.0, c + s * 30.0), P(67.0, c + s * 35.0), P(60.0, c + s * 35.0), P(50.0, c + s * 33.0), P(43.0, c + s * 28.0), P(41.0, c + s * 23.0), K.along(side, 0.60)[0]], (1.2, 1.0), 6.0, normal=out, sway=WAG)
         limbs += [rim, inn]
-        membranes.append(K.web(rim, inn, 2))
+        membranes.append(K.web(rim, inn, 2, every=4.0))
         for q, t in enumerate((0.38, 0.57, 0.76)):          # the rays of the fan
             limbs.append(rib(f"Vein{k}_{i}_{q}", f"{name}{k}", [K.along(side, 0.69)[0], P(60.0 - 2.5 * q, c + s * (23.0 - q)), K.along(inn, t)[0]], (1.0, 0.8), 12.0, normal=out, sway=WAG))
         fan = rib(f"Rachis{k}_{i}", f"{name}{k}", [K.along(side, 0.13)[0], P(9.0, c + s * 5.0), P(4.0, c + s * 3.0)], (1.2, 1.0), 5.0, normal=out, sway=WAG)          # half a fan of a tail
         fin = rib(f"RachisIn{k}_{i}", f"{name}{k}", [K.along(side, 0.12)[0], P(9.0, c + s * 13.0), P(5.0, c + s * 13.0)], (1.2, 1.0), 5.0, normal=out, sway=WAG)
         limbs += [fan, fin]
-        membranes.append(K.web(fan, fin, 2))
+        membranes.append(K.web(fan, fin, 2, every=4.0))
         for q in range(3):          # three loose fingers, walking
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, 0.80 + 0.03 * q)[0], P(84.0 + 5.0 * q, c + s * (23.0 - 1.0 * q)), P(91.0 + 6.0 * q, c + s * (27.0 - 2.0 * q)), P(98.0 + 6.0 * q, c + s * (25.0 - 3.0 * q))], (1.4, 0.8), 6.0, normal=out, sway=WALK))
         limbs.append(rib(f"Ring{k}_{i}", f"{name}{k}", [K.along(side, 0.88)[0], P(88.0, c + s * 6.0), P(83.0, c + s * 2.5), P(78.0, c + s * 6.0), P(83.0, c + s * 9.5), P(88.0, c + s * 6.0)], (1.6, 1.6), 4.0, normal=out))          # an eye
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Ring{k}_1"] + [f"{w}{{k}}_{i}" for w in ("Vane", "VaneIn", "Rachis", "RachisIn") for i in range(2)] + [f"Vein{{k}}_{i}_{q}" for i in range(2) for q in range(3)]
 FORMS = {

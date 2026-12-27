@@ -55,15 +55,18 @@ for k, a in enumerate(K.angles(N)):
     a = rib(f"Core{k}", f"Fore{k}", [K.along(top, 0.02)[0]] + [P(r, c + w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)          # a solid furred body
     b = rib(f"CoreIn{k}", f"Hind{k}", [K.along(low, 0.02)[0]] + [P(r, c - w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)
     limbs += [a, b]
-    membranes.append(K.web(a, b, 5))
+    membranes.append(K.web(a, b, 3, every=4.0))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         for q, (t, r0, z0, m) in enumerate(((0.72, 66.0, 37.0, 4.4), (0.80, 66.0, 22.0, 3.8), (0.33, 27.0, 25.0, 4.2))):          # loose round blotches, solid, each on a thread
             x = rib(f"Bar{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + m, c + s * z0), P(r0, c + s * (z0 + m)), P(r0 - m, c + s * z0)], (1.3, 1.3), 5.0, normal=out)
             y = rib(f"BarIn{k}_{i}_{q}", f"Bar{k}_{i}_{q}", [K.along(x, 0.55 if q != 2 else 0.5)[0], P(r0, c + s * (z0 - m)), P(r0 - m, c + s * (z0 - 0.6))], (1.3, 1.3), 5.0, normal=out)
             limbs += [x, y]
-            membranes.append(K.web(x, y, 2))
+            membranes.append(K.web(x, y, 2, every=4.0))
         limbs.append(rib(f"Vein{k}_{i}", f"{name}{k}", [K.along(side, 0.465)[0], P(43.0, c + s * 18.0), P(50.0, c + s * 6.0)], (1.2, 1.2), 9.0, normal=out))          # the front edge of the hind wing
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(90.0, c + s * 9.0), P(101.0, c + s * 17.0), P(105.0, c + s * 20.0)], (1.2, 2.6), 6.0, normal=out, sway=WAG))          # a feeler with a knob on the end
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Core{k}", 3, every=4.0))
+    membranes.append(K.web(f"CoreIn{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}", "Vein{k}_0", "Vein{k}_1"] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(3)]
 FORMS = {

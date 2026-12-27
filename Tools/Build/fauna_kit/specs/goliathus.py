@@ -57,15 +57,17 @@ for k, a in enumerate(K.angles(N)):
         a = rib(f"Crest{k}_{i}", f"{name}{k}", [K.along(side, t)[0] for t in (0.06, 0.18, 0.30, 0.42, 0.52)], (1.2, 1.2), 14.0, normal=out)          # a dark wing case, solid
         b = rib(f"CrestIn{k}_{i}", f"{name}{k}", [K.along(side, 0.05)[0]] + [P(r, -8.0 + s * 2.2) for r in (20.0, 32.0, 44.0, 54.0)], (1.2, 1.2), 14.0, normal=out)
         limbs += [a, b]
-        membranes.append(K.web(a, b, 4))
+        membranes.append(K.web(a, b, 3, every=4.0))
         for q, (u, v) in enumerate(((21.6, 15.0), (10.0, 3.6))):          # solid stripes down the shield
             c = rib(f"Bar{k}_{i}_{q}", f"Lamp{k}", [K.along(limbs[lampn], 0.5 - s * u / 44.0)[0], P(74.0, -8.0 + s * u), P(86.0, -8.0 + s * u * 0.62)], (1.2, 1.2), 14.0, normal=out)
             d = rib(f"BarIn{k}_{i}_{q}", f"Lamp{k}", [K.along(limbs[lampn], 0.5 - s * v / 44.0)[0], P(74.0, -8.0 + s * v), P(87.0, -8.0 + s * v * 0.62)], (1.2, 1.2), 14.0, normal=out)
             limbs += [c, d]
-            membranes.append(K.web(c, d, 2))
+            membranes.append(K.web(c, d, 2, every=4.0))
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(108.0, -8.0 + s * 3.0), P(116.0, -8.0 + s * 9.0)], (2.6, 1.2), 4.0, normal=out, sway=WAG))          # half of a forked horn
         for q, (t, r0, z0, dr) in enumerate(((0.26, 26.0, 22.6, -9.0), (0.48, 50.0, 24.6, 0.0), (0.74, 76.0, 25.0, 8.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + 0.6 * dr, -8.0 + s * (z0 + 7.0)), P(r0 + 1.8 * dr, -8.0 + s * (z0 + 12.0)), P(r0 + 3.2 * dr + (3.0 if q == 1 else 0.0), -8.0 + s * (z0 + 16.6))], (4.4, 1.4), 6.0, sway=WALK))          # a strong hooked leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(2)] + [f"{w}{{k}}_{i}" for w in ("Crest", "CrestIn") for i in range(2)]
 FORMS = {

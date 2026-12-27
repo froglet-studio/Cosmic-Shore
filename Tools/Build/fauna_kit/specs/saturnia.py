@@ -55,7 +55,7 @@ for k, a in enumerate(K.angles(N)):
     a = rib(f"Core{k}", f"Fore{k}", [K.along(top, 0.02)[0]] + [P(r, c + w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)          # a solid furred body
     b = rib(f"CoreIn{k}", f"Hind{k}", [K.along(low, 0.02)[0]] + [P(r, c - w) for r, w in ((14.0, 2.4), (28.0, 3.6), (42.0, 3.0), (50.0, 4.4), (60.0, 4.4))], (1.4, 1.4), 9.0, normal=out)
     limbs += [a, b]
-    membranes.append(K.web(a, b, 5))
+    membranes.append(K.web(a, b, 3, every=4.0))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         near = lambda side, r: min((K.along(side, j / 80)[0] for j in range(8, 81)), key=lambda p: abs(math.hypot(p[0], p[1]) - r))
         for q, (tt, r0, z0, w) in enumerate(((0.17, 27.0, 27.0, 6.6), (0.60, 68.0, 32.0, 6.6))):          # an eye on every wing: solid, with a ring outside it
@@ -63,7 +63,7 @@ for k, a in enumerate(K.angles(N)):
             x = rib(f"Bar{k}_{i}_{q}", f"{name}{k}", [K.along(side, tt)[0], P(r0 - m, c + s * (z0 + 1.0)), P(r0 - m * 0.2, c + s * (z0 + w)), P(r0 + m, c + s * z0)], (1.3, 1.3), 4.0, normal=out)
             y = rib(f"BarIn{k}_{i}_{q}", f"Bar{k}_{i}_{q}", [K.along(x, min((j / 40 for j in range(41)), key=lambda j: math.dist(K.along(x, j)[0], P(r0 - m, c + s * (z0 + 1.0)))))[0], P(r0 - m * 0.2, c + s * (z0 - w)), P(r0 + m, c + s * (z0 - 0.6))], (1.3, 1.3), 4.0, normal=out)
             limbs += [x, y]
-            membranes.append(K.web(x, y, 3))
+            membranes.append(K.web(x, y, 3, every=4.0))
         limbs.append(rib(f"Vein{k}_{i}", f"{name}{k}", [K.along(side, 0.465)[0], P(43.0, c + s * 16.0), P(50.0, c + s * 6.0)], (1.2, 1.2), 9.0, normal=out))          # the front edge of the hind wing
         limbs.append(rib(f"Edge{k}_{i}", f"{name}{k}", [K.along(side, 0.60)[0], P(58.0, c + s * 38.0), P(56.0, c + s * 18.0), P(54.0, c + s * 5.0)], (1.2, 1.2), 9.0, normal=out))          # the pale border inside the edge of the front wing
         horn = rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.955)[0], P(106.0, c + s * 10.0), P(114.0, c + s * 19.0)], (1.4, 0.8), 5.0, normal=out, sway=WAG)          # a feathered feeler
@@ -72,6 +72,9 @@ for k, a in enumerate(K.angles(N)):
             p = K.along(horn, tt)[0]
             r = math.hypot(p[0], p[1]); 
             limbs.append(rib(f"Toe{k}_{i}_{v}", f"Mask{k}_{i}", [p, P(r + dr, c + s * ({0.45: 9.0, 0.70: 13.6}[tt] + dz))], (0.8, 0.5), 6.0, normal=out, sway=WAG))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Core{k}", 3, every=4.0))
+    membranes.append(K.web(f"CoreIn{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}"] + [f"{w}{{k}}_{i}" for w in ("Vein", "Edge") for i in range(2)] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(2)] + [f"Toe{{k}}_{i}_{v}" for i in range(2) for v in range(4)]
 FORMS = {

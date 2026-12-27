@@ -54,21 +54,23 @@ for k, a in enumerate(K.angles(N)):
     m = rib(f"Crest{k}", f"Fore{k}", [K.along(top, 0.66)[0], P(76.0, 31.0), P(64.0, 30.0), P(48.0, 25.0), P(32.0, 17.0), P(16.0, 10.0), P(5.0, 4.0)], (2.4, 1.4), 6.0, normal=out, sway=WAG)          # a stiff mane, ears to tail
     n = rib(f"CrestIn{k}", f"Fore{k}", [K.along(top, t)[0] for t in (0.65, 0.54, 0.43, 0.32, 0.21, 0.05)], (1.2, 1.2), 9.0, normal=out)
     limbs += [m, n]
-    membranes.append(K.web(m, n, 5))
+    membranes.append(K.web(m, n, 3, every=4.0))
     for q, (t, u) in enumerate(((0.10, 0.17), (0.23, 0.28), (0.36, 0.39), (0.49, 0.51))):          # stripes, back to belly
         a = rib(f"Bar{k}_{q}", f"Fore{k}", [K.along(top, t)[0], K.along(low, u)[0]], (1.2, 1.2), 18.0, normal=out)
         b = rib(f"BarIn{k}_{q}", f"Fore{k}", [K.along(top, t + 0.045)[0], K.along(low, u + 0.045)[0]], (1.2, 1.2), 18.0, normal=out)
         limbs += [a, b]
-        membranes.append(K.web(a, b, 2))
+        membranes.append(K.web(a, b, 2, every=4.0))
     c = rib(f"Case{k}", f"Fore{k}", [K.along(top, 0.86)[0], K.along(top, 0.985)[0]], (1.2, 1.2), 9.0, normal=out)          # a dark muzzle
     d = rib(f"CaseIn{k}", f"Hind{k}", [K.along(low, 0.80)[0], K.along(low, 0.93)[0]], (1.2, 1.2), 9.0, normal=out)
     limbs += [c, d]
-    membranes.append(K.web(c, d, 2))
+    membranes.append(K.web(c, d, 2, every=4.0))
     limbs.append(rib(f"Wisp{k}", f"Hind{k}", [K.along(low, 0.05)[0], P(4.0, -24.0), P(5.0, -38.0), P(8.0, -48.0)], (3.0, 4.0), 5.0, normal=out, sway=WAG))          # a brush of a tail
     for i, up in enumerate((1.0, -1.0)):
         limbs.append(rib(f"Mask{k}_{i}", f"Fore{k}", [K.along(top, 0.68)[0], V(83.0, 6.0 * up, 31.0), V(80.0, 10.0 * up, 34.6), V(88.0, 9.0 * up, 30.0), V(91.0, 5.0 * up, 23.0)], (2.4, 1.4), 5.0, sway=WALK))          # a tall pointed ear
         for q, (t, r0) in enumerate(((0.16, 14.0), (0.49, 60.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"Hind{k}", [K.along(low, t)[0], V(r0 + 4.0 + 5.0 * up, 9.0 * up, -30.0), V(r0 + (-3.0 if q == 0 else 0.0) + 5.0 * up, 10.0 * up, -44.0), V(r0 + 1.0 + 5.0 * up, 10.0 * up, -60.0), V(r0 + 9.0 + 5.0 * up, 10.0 * up, -62.0)], (6.0, 2.6), 7.0, sway=WALK))          # a leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Crest{k}", "CrestIn{k}", "Case{k}", "CaseIn{k}", "Wisp{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(4)] + [f"Mask{{k}}_{i}" for i in range(2)]
 FORMS = {

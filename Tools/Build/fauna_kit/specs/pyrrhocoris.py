@@ -62,7 +62,7 @@ for k, a in enumerate(K.angles(N)):
     m = rib(f"Crest{k}", f"Fore{k}", [K.along(top, 0.87)[0], P(90.0, c + 4.4), P(96.0, c + 1.0)], (1.2, 1.2), 5.0, normal=out)          # a solid head
     n = rib(f"CrestIn{k}", f"Hind{k}", [K.along(low, 0.88)[0], P(90.0, c - 4.4), P(96.0, c - 1.0)], (1.2, 1.2), 5.0, normal=out)
     limbs += [a, b, g, h, m, n]
-    membranes += [K.web(a, b, 2), K.web(g, h, 2), K.web(m, n, 2)]
+    membranes += [K.web(a, b, 2, every=4.0), K.web(g, h, 2, every=4.0), K.web(m, n, 2, every=4.0)]
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         for q, (r0, z0, w, t) in enumerate(((31.0, 11.4, 8.0, 0.40), (52.0, 13.0, 2.8, 0.60))):          # a great round spot, and a small one above it
             u = K.along(side, t)[0]
@@ -74,6 +74,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.95)[0], P(103.0, c + s * 9.0), P(114.0, c + s * 13.0), P(121.0, c + s * 21.0)], (1.8, 1.8), 6.0, normal=out, sway=WAG))          # a long feeler
         for q, (t, r0, z0, dr) in enumerate(((0.44, 44.0, 24.4, -8.0), (0.62, 61.0, 20.0, 0.0), (0.79, 77.0, 12.4, 7.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + 0.7 * dr, c + s * (z0 + 8.0)), P(r0 + 2.0 * dr, c + s * (z0 + 13.0)), P(r0 + 3.4 * dr + (3.0 if q == 1 else 0.0), c + s * (z0 + 18.0))], (2.6, 1.0), 6.0, sway=WALK))          # a thin leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Bar{k}", "BarIn{k}", "Case{k}", "CaseIn{k}", "Crest{k}", "CrestIn{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Spot", "SpotIn") for i in range(2) for q in range(2)]
 FORMS = {

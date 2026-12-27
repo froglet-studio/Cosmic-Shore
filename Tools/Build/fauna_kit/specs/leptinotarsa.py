@@ -59,7 +59,7 @@ for k, a in enumerate(K.angles(N)):
         a = rib(f"Bar{k}_{q}", f"{name}{k}", [K.along(side, 0.03)[0]] + [P(r, -8.0 + u * wide(r)) for r in (18.0, 40.0, 58.0, 68.0)], (1.2, 1.2), 14.0, normal=out)
         b = rib(f"BarIn{k}_{q}", f"{name}{k}", [K.along(side, 0.03)[0]] + [P(r, -8.0 + v * wide(r)) for r in (18.0, 40.0, 58.0, 68.0)], (1.2, 1.2), 14.0, normal=out)
         limbs += [a, b]
-        membranes.append(K.web(a, b, 4))
+        membranes.append(K.web(a, b, 3, every=4.0))
     for i, (side, name, s) in enumerate(((top, "Fore", 1.0), (low, "Hind", -1.0))):
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.90)[0], P(103.0, -8.0 + s * 9.0), P(111.0, -8.0 + s * 15.0)], (1.4, 2.4), 4.0, normal=out, sway=WAG))          # a feeler, thick at the end
         for q, (t, dr) in enumerate(((0.25, -11.0), (0.44, 2.0), (0.66, 10.0))):
@@ -67,6 +67,8 @@ for k, a in enumerate(K.angles(N)):
             r0 = (28.0, 47.0, 73.0)[q]
             z0 = (-8.0 + s * wide(r0)) if q < 2 else -8.0 + s * 15.4
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [root, P(r0 + 0.4 * dr, z0 + s * 4.0), P(r0 + dr, z0 + s * 7.0), P(r0 + 1.5 * dr, z0 + s * 10.5)], (3.0, 1.0), 6.0, sway=WALK))          # a short leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=4.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(4)] + [f"Mask{{k}}_{i}" for i in range(2)]
 FORMS = {
