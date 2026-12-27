@@ -303,6 +303,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Golfgreen | the eighteenth green, and a ball that stopped | golf, balls, holes, lawns |
 | Shipinabottle | a ship in a bottle, and people asking how | the sea, sailors, glass, storms |
 | Mountaintop | a mountain with thirteen people roped up it, and goats | mountains, goats, cold, high places |
+| Easel | a picture on an easel, and a painter who is not happy with it | painting, colours, pictures, drawing |
+| Bigbrolly | an umbrella with nine people and dogs under it, and ducks who do not mind | rain, umbrellas, weather, shelter |
+| Octopus | an octopus juggling, with four arms to spare | octopuses, squid, arms, balance |
+| Teapot | a teapot pouring, with a dormouse under the lid | tea, cups, kitchens, dormice, steam |
+| Cello | a cello with its bow across it, and everybody it plays with | music, strings, sound, notes |
+| Honeybear | a bear with its paw in the honey, and the bees on their way | bears, bees, honey, sweet things |
+| Bellowscamera | a camera on three legs, the man under the cloth, and people holding still | photographs, eyes, looking, families |
+| Weighingscales | a pair of scales, on which the mouse is heavier | weighing, balance, choosing, justice |
+| Hourglass | an hourglass with people digging in both ends | time, sand, waiting, deserts |
+| Robot | a tin robot with a key in its back, and thirteen small ones | machines, toys, clockwork, factories |
+| Hermitcrab | a hermit crab in a good shell, and a queue for it by size | crabs, shells, houses, moving in |
+| Magnet | a magnet, and the whole of the kitchen drawer | forces, metal, things that stick or pull |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

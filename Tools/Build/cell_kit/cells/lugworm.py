@@ -17,7 +17,7 @@ SEED = 1318
 NAME = "You Have Only Ever Seen the Other End"
 DESCRIPTION = "You know the squiggles on the beach. Everybody has stepped over one. There is somebody at the bottom of it. It lives in a tunnel the shape of a U, and it eats the sand at one end, all of it, keeps what is any good, and comes backwards up the other end every forty minutes to put the rest outside in a neat heap. Then the tide takes that away, so it does it again. The whole beach has been through a worm, several times. It is very clean sand. You're welcome."
 SUBJECT = "A lugworm, Arenicola marina, in its U-shaped burrow under a sandy beach, with its worm cast on top."
-PARTS = {"nucleus": "Anthill", "membrane": "Antnest", "cytoplasm": ("Lobsterpot", "even"), "sky": "Burrow"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Antnest", "cytoplasm": ("Lobsterpot", "even"), "sky": "Burrow"}
 ORIGIN = {
     "maker": "living lugworms and a floor that can be eaten",
     "today": "a creature that takes the floor in at one end and puts it out at the other",

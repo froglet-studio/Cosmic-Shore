@@ -16,7 +16,7 @@ KEY = "oracle"
 SEED = 1299
 NAME = "There Was a Mussel in Both of Them"
 DESCRIPTION = "They put a mussel in each box, and a flag on each box, and whichever one he ate first was going to win. He got the first one right. He got all of them right. He did eight in a row. By then it was live on the television, and one side had promised him a medal and the other side had sent in recipes. There was a man in Spain who wanted to buy him. He retired after the final and didn't give any interviews. He had only ever thought that it was lunch."
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Seaserpent", "cytoplasm": ("Eightarms", "even"), "sky": "Domes"}
+PARTS = {"nucleus": "Octopus", "membrane": "Seaserpent", "cytoplasm": ("Eightarms", "even"), "sky": "Domes"}
 ORIGIN = {
     "maker": "a living octopus in a tank with something to choose",
     "today": "a creature that chooses, and gets it right",
