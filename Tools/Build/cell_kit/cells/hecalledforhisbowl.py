@@ -137,11 +137,11 @@ def build(w):
     for k, q in enumerate(W.fibonacci(560)):                                 # it is a king, and he is as wide as his chair
         if q[2] < -0.30 and np.hypot(q[0], q[1] + 0.05) < 0.80:
             continue
-        o = q * P(540, 500, 500)
-        n = W.unit(q / P(540, 500, 500))
+        o = q * P(545, 465, 500)
+        n = W.unit(q / P(545, 465, 500))
         fur = q[2] < -0.30 and np.hypot(q[0], q[1] + 0.05) < 0.93
         fill(w, o, n, W.tangent_pair(n)[0], (62, 26 if fur else 18, 62), W.BLUE if fur or k % 17 == 0 else KING, "the king", 424, 1172)
-    hd = P(30, 690, -80)
+    hd = P(20, 560, -190)
     for q in W.fibonacci(230):
         fill(w, hd + q * P(214, 200, 200), q, W.tangent_pair(q)[0], (48, 17, 48), W.BLUE if q[2] < -0.3 and q[1] < 0.35 and q[1] > -0.75 else KING, "his face", 424, 1172)
     for m in range(3):                                                       # and all of his chins are laughing

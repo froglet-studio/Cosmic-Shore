@@ -162,7 +162,7 @@ def build(w):
                     continue
                 if side == 0 and 270 < x < 460 and y < -430:
                     continue
-                if y > 520:
+                if y > 425:
                     continue
                 win = side != 0 and abs((x + 1000) % 330 - 165) < 60 and (j % 8) in (4, 5, 6)
                 if win:
@@ -172,34 +172,44 @@ def build(w):
             x = -wd + 2 * wd * i / 4
             for j in range(26):
                 y = -800 + 52 * j
-                if y > 520 or side == 0 and np.hypot(x, y - 10) < 425:
+                if y > 425 or side == 0 and np.hypot(x, y - 10) < 425:
                     continue
                 put(n * (dp + 27) + t * x + UP * y, n, UP, (46, 32, 49), WOOD, "new wood")
-        for y in (-800, -330, 130, 520):
+        for y in (-800, -330, 60, 425):
             for i in range(m):
                 x = -wd + (i + 0.5) * 2 * wd / m
                 if side == 0 and np.hypot(x, y - 10) < 425:
                     continue
-                put(n * (dp + 27) + t * x + UP * y, n, t, (46, 34, 2 * wd / m * 0.93), W.BLUE if y == 520 else WOOD, "new wood")
+                put(n * (dp + 27) + t * x + UP * y, n, t, (46, 34, 2 * wd / m * 0.93), W.BLUE if y == 425 else WOOD, "new wood")
         for i in range(4):
             for j in range(9):
                 u = (j + 0.5) / 9
                 x = -wd + 2 * wd * (i + (u if i % 2 else 1 - u)) / 4
-                y = 130 + 390 * u
+                y = 60 + 365 * u
                 if side == 0 and np.hypot(x, y - 10) < 425:
                     continue
                 put(n * (dp + 27) + t * x + UP * y, n, UP + t * 0.75 * (1 if i % 2 else -1), (38, 30, 48), WOOD, "new wood")
     for e in (-1, 1):                                                        # it leans over
         for j in range(12):
             u = (j + 0.5) / 12
-            for i in range(24):
-                x = -650 + 56.5 * i
-                q = P(x, 540 + 430 * (1 - u), e * (20 + 560 * u))
-                put(q, P(0, 0.80, 0.62 * e), X, (62, 16, 53), W.BLUE if (i * 5 + j * 3) % 9 == 0 else THEM, "the roof")
+            for i in range(23):
+                z = -600 + 54.5 * i
+                q = P(e * (20 + 640 * u), 445 + 330 * (1 - u), z)
+                put(q, P(0.46 * e, 0.89, 0), Z, (62, 16, 51), W.BLUE if i in (0, 22) or (i * 5 + j * 3) % 9 == 0 else THEM, "the roof")
+    for e in (-1, 1):                                                        # and the windows lean
+        for j in range(6):
+            y = 475 + 48 * j
+            hw = 610 * (775 - y) / 330 - 40
+            m = max(1, round(2 * hw / 56))
+            for i in range(m):
+                x = -hw + (i + 0.5) * 2 * hw / m
+                if abs(x) < 60 and 1 <= j <= 2:
+                    continue
+                put(P(x, y, e * B), Z * e, UP, (2 * hw / m * 0.93, 16, 45), WOOD if i in (0, m - 1) or abs(x) < 95 and j <= 3 else HOUSE, "a little house")
     for j in range(9):                                                       # and the smoke does not know which way it is meant to be going
         for i in range(8):
             g = math.tau * i / 8
-            put(P(330 + 56 * math.cos(g), 700 + 46 * j, 56 * math.sin(g)), P(math.cos(g), 0, math.sin(g)), UP, (40, 18, 42), W.BLUE if j == 8 else HOUSE, "the chimney")
+            put(P(330 + 56 * math.cos(g), 600 + 46 * j, 56 * math.sin(g)), P(math.cos(g), 0, math.sin(g)), UP, (40, 18, 42), W.BLUE if j == 8 else HOUSE, "the chimney")
     for i in range(8):                                                       # and the door leans
         for j in range(4):
             put(P(-294 - 0 + 0, -770 + 48 * i, -B - 30) + X * (660 + 46 * j - 0) - X * 0, Z * -1, UP, (43, 20, 45), THEM if j not in (0, 3) and i < 7 else W.BLUE, "the door")
