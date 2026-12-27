@@ -44,7 +44,7 @@ What follows from it:
 | `ties` | a cross-tie every n rings (hoops on a shell, rungs on a core) |
 | `barbs` | side filaments, always ribbons: `count`, `length` [root, tip], `angle` from the limb, `sides`, `dir: tangent` to lay them round the body, `flutter` |
 | `glow` | `bright` [root, tip] and `waves`: light that travels down the limb |
-| `wire` | a strand's own half-width, root and tip |
+| `wire` | a strand's own half-width, root and tip; `[0.09, 0.04]` when left out, which is under a pixel from 200 units (`ladder/view.py --in-game` shows it). A wider strand costs no vertices |
 
 The library today: **core** (a body's axis), **spar** (a leading edge, an arm), **vein** (a hind edge), **whip** (a
 tail), **tendril** (a stinging line with side lines), **frill** (lace), **rib** (a bell's rib), **rachis** (a feather:

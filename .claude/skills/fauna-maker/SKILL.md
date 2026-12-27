@@ -610,6 +610,12 @@ named in at least one round):
 - **The sheet draws limbs now.** Until 2026-12-11 `fauna.py sheet` drew only membranes and prisms (a grown limb is
   edges, and it drew triangles), so every maker judged a body it could not see. Fixed in `dossier.sheet`. For four
   views, or one element form: `python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png [--form Charge]`.
+- **Those drawings make every limb too bold: look at `view.py <name> out.png --in-game` before you call a body done.**
+  A limb's strand is 0.18 units wide at its root and 0.08 at its tip, which is under one pixel on a 1080-line screen
+  from 200 units. The plain picture and the naming test draw it as a full bright line. Seen in Amoebius on 2026-12-27
+  (not in Unity): a goliath beetle, nearly all web, read well, and a butterfly whose wings were open wire with a few
+  webbed bars fell apart into loose scraps. So the parts that name the animal must be web, or stand on web. Leave a
+  part open only when the animal is still itself without it.
 - **The outline number is a guard against twins, not a target.** `elements.py --silhouette <name>` takes about 10
   seconds: run it on the first ROUGH body to see who you resemble. Under about 0.40 against a kept body means change
   the PLAN. Do not search shape numbers to raise it: makers who did passed the bar and lost the animal. And check the
