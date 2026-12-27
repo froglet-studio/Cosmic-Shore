@@ -188,7 +188,7 @@ SHOTS = {
     "back": eye([760, 260, 820], [0, 0, 0], 108),
     "up": eye([560, -700, -600], [0, 120, 0], 112),
 }
-PARTS = {"nucleus": "Sharks", "membrane": "Bulrushes", "cytoplasm": ("Fetch", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Sharks", "membrane": "Bulrushes", "cytoplasm": ("Fetch", "even"), "sky": "Nightfishers"}
 FLORA = [
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},

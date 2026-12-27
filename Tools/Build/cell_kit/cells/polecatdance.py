@@ -17,7 +17,7 @@ SEED = 1526
 NAME = "Do Not Make Any Sudden Socks"
 DESCRIPTION = "It was asleep. And then a sock came round the door. So it's up, and its back's gone up in the middle like a croquet hoop and its tail's gone like a bottle brush, and it's hopping, it's hopping sideways with all four feet at once and its mouth open, going dook dook dook. It hits the skirting board. It didn't see that. It bounces off and goes the other way as if it had meant to, it goes backwards into a chair, it falls off the step. It's the most frightening thing it knows how to do. There's another one now. There's seven. They're not cross with each other, they've no idea who started it, they're going round and round the furniture like something out of a washing machine. The sock hasn't moved. And then they all stop. One of them sits down and has a scratch. And they're asleep, in a heap, on the sock."
 SUBJECT = "Polecats or ferrets doing the weasel war dance."
-PARTS = {"nucleus": "Trampoline", "membrane": "Veins", "cytoplasm": ("Ring", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Trampoline", "membrane": "Veins", "cytoplasm": ("Ring", "even"), "sky": "Joeys"}
 ORIGIN = {
     "maker": "living polecats, and something that came round a door",
     "today": "seven of them, and none of them started it",

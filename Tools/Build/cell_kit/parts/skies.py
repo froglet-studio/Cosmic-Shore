@@ -469,6 +469,18 @@ SKIES.update({
     "Cowherd": {**OUT, "_StandKind": 84.0, "_StandCount": 8, "_StandTall": 0.46, "_StandWarm": 0.8, "_StandLamps": 0.8, "_StandFull": 0.9},
     "Cygnets": {**OUT, "_StandKind": 85.0, "_StandCount": 7, "_StandTall": 0.50, "_StandWarm": 0.3, "_StandLamps": 0.8, "_StandFull": 0.8, "_StandGround": 0.0,
                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Nightfishers": {**OUT, "_StandKind": 86.0, "_StandCount": 7, "_StandTall": 0.50, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.7, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Firebreathers": {**OUT, "_StandKind": 87.0, "_StandCount": 6, "_StandTall": 0.70, "_StandWarm": 1.0, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Joeys": {**OUT, "_StandKind": 88.0, "_StandCount": 8, "_StandTall": 0.60, "_StandWarm": 0.9, "_StandLamps": 0.8, "_StandFull": 0.9},
+    "Wizards": {**OUT, "_StandKind": 89.0, "_StandCount": 9, "_StandTall": 0.64, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Wishingwells": {**OUT, "_StandKind": 90.0, "_StandCount": 8, "_StandTall": 0.54, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Recitals": {**OUT, "_StandKind": 91.0, "_StandCount": 7, "_StandTall": 0.54, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Waders": {**OUT, "_StandKind": 92.0, "_StandCount": 11, "_StandTall": 0.62, "_StandWarm": 0.9, "_StandLamps": 0.8, "_StandFull": 0.9, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Wolves": {**OUT, "_StandKind": 93.0, "_StandCount": 8, "_StandTall": 0.56, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 0.9},
+    "Treehouses": {**OUT, "_StandKind": 94.0, "_StandCount": 8, "_StandTall": 0.74, "_StandWarm": 0.9, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Highwheelers": {**OUT, "_StandKind": 95.0, "_StandCount": 8, "_StandTall": 0.60, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 0.9},
 })
 
 
