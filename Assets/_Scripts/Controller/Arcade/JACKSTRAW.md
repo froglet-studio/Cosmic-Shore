@@ -158,11 +158,11 @@ No offline race model exists for this mode, so `/compute-scout` cannot teach it 
 (`Docs/AI_SYSTEM/AI_PLAN.md`), this is the Thresher's Charge arcade game, where its charge genome would train
 (`charge-arcade`); nothing has been trained here.
 
-## AI (step 3), 2026-12-27: the judge and search are written; NOTHING is trained yet
+## AI (step 3), 2026-12-27: the judge, the search and a one-seed shipped baseline; NOTHING is trained yet
 
 Elemental loop step 3 for the Thresher's Charge (AI plan step `charge-arcade`), in Yash's session
 (`claude/ai-train-jackstraw-1227`). Mode settings only: no Thresher file is read or changed, and
-`JackstrawSettings.asset` is unchanged. **No match was scored, so no candidate was flown and nothing was written.**
+`JackstrawSettings.asset` is unchanged. **Only the shipped baseline was scored (four matches, one seed); nothing was written.**
 
 **The judge.** Amoebius headless, the race judge's strike-duel combat path (`RaceJudge` takes `"mode": "Jackstraw"`),
 four Thresher AIs 2v2 (Jade against Ruby), every seat the mode's own hunter at one AI level, card start levels.
@@ -178,11 +178,26 @@ writes the one-gene sweep list, `--walk N` a seeded walk round the best). Both a
 | 1 | 480 s | the judge's timeout (240 s + 2 x limit, copied from Sentry) fired while the player was still loading the menu |
 | 2 (timeout raised to 900 s + 3 x limit) | 963 s | `scene-not-ready`. The menu was reached at 890 s wall (300 s sim, the judge's cap, not the fixed 5 s); `MinigameJackstraw` then loaded in 51 s, but the seats were never ready. The log holds 13 `OutOfMemoryException`s (textures that could not be decoded, and two thrown from a `Dictionary` constructor) |
 
-One headless player held 10.1-11 GB of this machine's 15 GB (4 cores), one at a time (`--workers 1`). The block is the
-machine's memory, not the mode: nothing here says whether the judge's Jackstraw path seats four Threshers and reads
-their strikes, because no run got that far.
+One headless player held 10.1-11 GB of this machine's 15 GB (4 cores), one at a time (`--workers 1`). Those two
+runs were blocked by the machine's memory, not the mode.
 
-**To continue on a machine with 32 GB or more** (the baseline first, then the sweep, then the confirm):
+**The shipped baseline (Legendary, seed 1, 120 s matches, one match a rung; flown later the same day).** With
+`DOTNET_GCHeapHardLimitPercent=5A DOTNET_GCConserveMemory=7 DOTNET_gcConcurrent=0` exported (found by the Bullrush
+session), the player reaches the menu and the judge's Jackstraw path seats four Threshers and reads their strikes:
+four matches in 1,018 s wall, about 255 s each, one player at a time.
+
+| Rung | Strikes by seat (Jade, Ruby, Jade, Ruby) | Strikes a seat a minute | Petals taken a seat a minute | Ended at the target |
+|---|---|---|---|---|
+| I1 | 0, 1, 2, 0 | 0.37 | 0.00 | no |
+| I2 | 1, 2, 0, 1 | 0.50 | 0.25 | no |
+| I3 | 2, 1, 0, 0 | 0.37 | 0.12 | no |
+| I4 | 3, 2, 0, 1 | 0.75 | 0.50 | no |
+
+Mean 0.50, composite (mean + half the worst rung) 0.687. A match is 3 to 6 strikes in all, so one strike moves a rung
+by 0.125: one seed cannot rank candidates, and a search needs several seeds or longer matches. No match reached its
+target in 120 s (the I2 target is 9).
+
+**To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
 
     export DOTNET_ROOT=$HOME/.dotnet10 PATH=$HOME/.dotnet10:$PATH REGATTA_JUDGE_BIN=/tmp/judge-bin REGATTA_JUDGE_WORKERS=<RAM GB / 11, rounded down>
     python3 Tools/Compute/evaluators/jackstraw_judge.py --levels Legendary --seeds 1,2 --limit 180 --out base.json
@@ -196,8 +211,8 @@ The sweep is 28 candidates (the first is the shipped Legendary itself), four mat
 
 **Not done:**
 
-- The shipped baseline (no match scored), the search, the fresh-seed confirm and its negative control.
-- Whether `"mode": "Jackstraw"` scores a match at all in the judge: unproven here.
+- The shipped baseline on a second seed and on Easy, Medium and Hard; the search; the fresh-seed confirm and its
+  negative control.
 - Nothing written to `JackstrawSettings.asset`; the ladder in "AI: the hunter" above is still the untrained one.
 - `Docs/ElementalLoop/loop.json` is not touched: Thresher Charge step 3 stays where it was.
 - Not flown in Unity.

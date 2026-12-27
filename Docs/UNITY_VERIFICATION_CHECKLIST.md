@@ -44449,8 +44449,7 @@ output on a second run. The asset generator matches disk. No Unity compile, no E
 
 Elemental loop step 3 for the Thresher's Charge (`Assets/_Scripts/Controller/Arcade/JACKSTRAW.md` "AI (step 3)"). Adds
 `Tools/Compute/evaluators/jackstraw_judge.py` and `jackstraw_search.py` only: no C#, no asset. The real-game judge
-(Amoebius headless) was started twice and scored no match (the 15 GB machine ran out of memory loading the menu), so
-the hunter's ladder in `JackstrawSettings.asset` is unchanged and untrained.
+(Amoebius headless) scored only the shipped Legendary baseline (I1-I4, one seed: 0.37 / 0.50 / 0.37 / 0.75 strikes a
+seat a minute); no candidate was flown, so the hunter's ladder in `JackstrawSettings.asset` is unchanged and untrained.
 
-- [ ] On a machine with 32 GB or more, `jackstraw_judge.py --levels Legendary --intensities 2 --seeds 1 --limit 120` scores one match (four Threshers seated 2v2, strikes above 0 for at least one seat).
 - [ ] Jackstraw I2, four Legendary AI seats 2v2 (ModeSmokeLauncher): every seat hunts, strikes land, the match ends at the target.
