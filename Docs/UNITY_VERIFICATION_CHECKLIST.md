@@ -65,6 +65,35 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-four more caves, from He Is Only Little and He Is Doing His Best to He Is Early and Nobody Is Ready (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Is Only Little and He Is Doing His Best**: what is the core, and is anybody getting wet?
+2. **Please Do Not Look at His Hands**: how many things is the bear keeping in the air?
+3. **You Do Hear About Mice**: what has he eaten?
+4. **None of Them Is Allowed to Move**: who has come up in the middle of the parade?
+5. **There Will Be a Ring Round It Afterwards**: what is the man in the boat doing with his hat?
+6. **He Thinks That It Is Shy**: who is in love, and with what?
+7. **He Was Told There Would Be a Ceiling**: whose head is it, and what is hanging from his ear?
+8. **It Was the Only One in His Size**: who is trying on the hat?
+9. **They Have Sent Him Somewhere Warm**: what is on his head, and what has the man round his neck?
+10. **Nobody Has Ever Asked Him for Pepper**: who is doing the toast?
+11. **He Would Like It to Look As If He Had Not Bothered**: what has he got in his mane?
+12. **He Is Worried About the One in the Red Hat**: who is looking at whom?
+13. **They Are All to His Mother**: how many letters can you count?
+14. **They Have Got a Village in It**: who has come out of the coat?
+15. **They Both Say That They Saw It First**: whose two flags are on the island, and what is it really?
+16. **She Is Keeping One Foot on the Floor**: what is she being weighed for, and why does the needle say so little?
+17. **The Barn Is Now Boarding at Gate Four**: which way up are you, and where is the first flight going?
+18. **Do Not Knock Before April**: what is outside the doors?
+19. **It Has Got to Be Up There by Four**: who is in the bubble?
+20. **You Have to Breathe on It First**: which half has been done, and where is the small star?
+21. **It Has Got Her Father's Chin**: what is she really sitting on?
+22. **This May Take Ten Thousand Years**: who is waiting behind him?
+23. **This Is Where the Other One Goes**: what is the sock doing here?
+24. **He Is Early and Nobody Is Ready**: which one is the reflection?
+
 ### 🔴 Twenty-four more caves, from Not Known at This Address to He Does the Snoring for the Whole Street (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

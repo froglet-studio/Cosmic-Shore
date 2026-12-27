@@ -183,3 +183,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **What the camera can see at the way in**: with the eye at z 1060, a thing is hidden behind the core when its distance from the middle line is under about 0.6 of its distance from the eye, and it is out of the top of the picture past about 0.85. A fireplace 575 to the side and 535 back could not be seen; at 770 and 170 it frames the cat.
 - **A mouth wide open round the core** (the dragon) turns the core into what is in the throat: lips as a line on a ball of 566, teeth pointing in, a tongue that hangs out to the floor, a shell of 548 behind.
 - **Left and right are turned round**: plus x is on the LEFT of the picture. A clock drawn with plus x on the right tells the wrong time.
+
+## Twenty-four more heroes on the core (2026-12-27, batches 408 to 419)
+
+- **Turn the whole room over.** Bats at an airport, hanging, with their faces, hats and smiles the other way up and only the board the right way round for the player, is one of the strongest pictures of the batch and cost one line, `G(x, y) = F(x, -y)`. Two tall bodies that go UP out of the frame also frame the core better than two that go down.
+- **Clear the wall behind whatever breaks the outline.** Ears, tusks and eight arms with letters in them were all there and could not be seen against shelves of the same colours. Three rows of shelves in place of six, and they stood on open sky.
+- **Words belong on the floor in front of the core**, tilted up to the camera. A board on the wall behind the pair in front is always hidden by one of them.
+- **Search the joke, not only the subject.** An elephant tuning a piano, a sphinx who has forgotten the answer and an ostrich playing hide and seek had all been made; a hill buying a hat, a fish with a season ticket to look at the people and a mountain at the dentist's had not.
+- **When the core is a thing and not a face**, give it one place where somebody is: a man fishing in the bubble of a raindrop, a stone shell in the side of an egg, a heart on the palm of a glove.

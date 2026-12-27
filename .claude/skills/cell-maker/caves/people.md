@@ -129,3 +129,9 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A sheet, a map or a slate** held in front of somebody's face hides who they are. Put it 130 to the outside of the head, or down at the belt and turned up to the camera.
 - **A stone statue** is one pale colour, with only the hair on its face, the hat and the braid in colours.
 - **An arm held out to the side** of the picture has room for a row of small birds, but at 0.8 of the usual size or less, and no closer than 60 apart, or half of them vanish where they touch.
+
+## A hand, a glove and a man in the mirror (2026-12-27, batches 408 to 419)
+
+- **A glove as a person**: a flat oval body of ten rows, four fingers of five rings each, 77 apart at the root, and a thumb. Closer than that and the fingers run together into a lump.
+- **Knitting as crossed stitches on the ball loses four in five** where they touch. A plain smooth skin with two coloured bands and a ribbed cuff reads as wool from any distance.
+- **A half shaved face**: soap as pale rings turned every way on one side, short bristles on the other, and a line down the middle. A frame of 655 by 740 round the head says mirror.

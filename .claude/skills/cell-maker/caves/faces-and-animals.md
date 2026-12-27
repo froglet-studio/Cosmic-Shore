@@ -216,3 +216,14 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A pigeon as tall as a man** needs a round head, two bands of colour at the neck and a breast of twelve rings. The small bird made bigger came out as a box.
 - **People made of dust**: a soft middle and about a hundred thin plates standing out every way, with round gold eyes. One of the best new makes of person, and it costs little.
 - **A goldfish, a pilot fish or any fish that stands up** in front: thirteen rings, pale at the front, eyes turned a little to the sides, a round mouth, and clothes.
+
+## Big heads that worked (2026-12-27, batches 408 to 419)
+
+- **A frog**: the eyes stand on TOP of the ball, two of 92, each with a lid round it, and the mouth is one violet line right across. Nothing else is needed.
+- **A lion in curlers**: rollers of three rings, 120 wide, in a ring of 15 at 640 from the middle, each turned along the ring. At 590 and half that size they could not be seen.
+- **A giraffe** is a cushion of a nose as big as a third of the face, two knobbed horns, level ears, and patches kept off the front.
+- **A badger** is three stripes. Leave the eyes in the dark ones, in gold, with a pale ring.
+- **A yeti** is a bare gold face with long pale plates laid downwards all round it. **A mammoth** is the same, with a dome, a trunk that comes out to the camera and curls, and tusks at 700 from the middle.
+- **A dragon with a kind face** has round gold eyes with upright pupils, a heavy lid, and a paper hat.
+- **A mountain with a face** wants one warm colour for the rock, or the pale eyes are lost in it, and an open mouth of two lips, with the teeth in one colour and the dark behind in one colour.
+- **A bird with a wing up** holding a duster or a tin: five plates out from the shoulder, three deep.

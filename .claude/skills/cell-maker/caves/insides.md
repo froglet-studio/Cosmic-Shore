@@ -244,3 +244,9 @@ every seam (They Had to Use What There Was).
 - **Ribs of a whale**: ten hoops of pale plates along the way in, 140 apart, plates between them in two colours with one in three left out, a gold backbone, two long benches and straps. The hoops running away behind the core are the picture.
 - **The top of the sea seen from below**: four rings of plates at y 318, from 560 out, with a gentle wave in them, the bottoms of boats let in, and a gap at the front so that it does not hide the core.
 - **A suit of armour**: leave an opening in the front of the helmet with a gold line round it and let the bare core shine in it, and stand somebody small on the edge.
+
+## Works, hotels and lofts (2026-12-27, batches 408 to 419)
+
+- **A curtain of drops on threads**: thirty threads on a circle of 820, three to six drops on each, four rings to a drop. It makes a wall that you can see through.
+- **Rows of small numbered doors** with boots outside, in four storeys round the back, say hotel at once. Eleven to a storey is enough.
+- **A star half polished**: the ball in two colours with a line of pale plates down the join, five long points that keep the colour of their side, small stars on shelves and on ropes.
