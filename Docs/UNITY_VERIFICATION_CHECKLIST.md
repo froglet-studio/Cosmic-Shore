@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Are in the Way In All the Way Up to I Think That the Music Has Stopped (2026-12-27, `claude/forest-cells-139`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{toriiwood,handflower,gympiewood,mahoganypod,rattanwood,waxpalms,swingballwood,cheeserollwood,piggybackwood,ringoroses,ylangwood,parcelwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Are in the Way In All the Way Up: in under the first one and keep going, up and round and round the light, and when you get to the top do not ask, it is just up here.
+- [ ] Do Not Shake It, You Will Never Get Away: in between the fingers, up from the wrist, right round the light, and hold on, there, and let go.
+- [ ] It Looks So Soft: in between the hearts, and keep your elbows in, right round the light, and whatever it says to you, do not give it a hug.
+- [ ] It Is Going to Be a Sideboard: in under the doors and up, round and round with all of them, right round the light, and take your time.
+- [ ] It Has Been Coming Past Since Breakfast: in alongside, and round, and round, and round, and round, and round, right past the light, and if it gets you by the hat, wait a while.
+- [ ] They Only Came Up for the View: in through the cloud and up, and up, and up, round the light, in with the heads, and have a look, it is ever such a view.
+- [ ] It Is Your Turn, It Is Behind You: in along the string, and round, and round, and up, right round the light, and duck.
+- [ ] You Can Get One of Those in a Shop: in at the top and lean back, down and round the light, all the way round, and for goodness sake do not try and stop it.
+- [ ] Why Do I Always Have to Be the Horse: in behind them, round the outside, right round the light, and get on, quick, hold tight.
+- [ ] We Were Supposed to Do That All Together: in over the ones who are down, and round to the ones who are not, right round the light, and all together this time.
+- [ ] She Comes In a Good Minute Before She Does: up inside, in among the long petals, right round the light, and just a drop, just a drop, just behind the ear.
+- [ ] I Think That the Music Has Stopped: in where it is torn, in under the paper, right round the light, and then you have got to pass it on.
+
 ## 🔴 Twelve forests, There Were No Trees Yet, So It Had a Go to It Has to Go Right Over the Block, Sir (2026-12-27, `claude/forest-cells-138`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{prototaxites,hundredhorses,photofinish,firsttree,quininewood,treasurepalms,tablewood,striptwillow,toothbrushtree,iceforest,tincanwood,hooplawood}.py`.
