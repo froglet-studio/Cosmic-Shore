@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Still a Bit of Tiger on This One**: Along any line, under the sheets and over the pegs, and if one of them says your name just keep going.
+2. **You Can Still See the Seven Times Table**: Level with the darts, down the length of the crease, and pull up before the pencil.
+3. **It Was Only Hungry**: In at the zip while they have got it open, round behind lunch, and out again before it starts to laugh.
+4. **We Have Got Ages**: Down the middle, between the two of them, and take as long as you like. It has not started yet.
+5. **Not Yet, They Have Got a Wedding**: Along the front row at foot height, past the one with the watch, and do not say anything that sounds like go.
+6. **Nobody Gets In Without a Biscuit**: In by the door if you know the word, round behind the chairs if you do not, and mind the bit that is lava.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them". Never run in Unity. Toy Box, Cell Selector.

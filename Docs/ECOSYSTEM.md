@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Still a Bit of Tiger on This One, You Can Still See the Seven Times Table, It Was Only Hungry, We Have Got Ages, Not Yet, They Have Got a Wedding, Nobody Gets In Without a Biscuit** (2026-12-25), six cells:
+
+- **There Is Still a Bit of Tiger on This One**: They hang up all the way over and they drip. There is still a bit of tiger on this one, says the lady with the pegs.
+- **You Can Still See the Seven Times Table**: The roof has a crease in it and a red tick. You can still see the seven times table, says the engineer, licking his thumb.
+- **It Was Only Hungry**: There is a ladder up one side and two men with a lamp. It was only hungry, says the doctor, and now it is showing us its lunch.
+- **We Have Got Ages**: It is not very wide but nobody has ever hurried. We have got ages, says the barber, with the other half of the beard to do.
+- **Not Yet, They Have Got a Wedding**: They are all up here in rows with their toes on the edge. Not yet, says the one with the watch, they have got a wedding, and a small one starts to cry.
+- **Nobody Gets In Without a Biscuit**: There is a torch in the roof and some biscuits. You have to say the word, says the sentry, who is four.
+
 **Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them** (2026-12-25), six cells:
 
 - **Is It Still in There**: There are ten bars of light and a lifeline with houses on. Is it still in there, says the sky, and one thumb goes up a bit.
