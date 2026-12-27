@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "he has just been put down on her apron",
     "needs": "him to stop looking like that",
 }
-DOG, COIN, WITCH = W.TEAMS
+DOG, COIN, WITCH = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
 UP = np.array([0.0, 1.0, 0.0])
 
 

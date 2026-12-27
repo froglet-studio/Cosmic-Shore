@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "the littlest one says that her boat is heavy",
     "needs": "to be asked",
 }
-BOATS, TREES, SHOES = W.TEAMS
+BOATS, TREES, SHOES = W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]
 UP = np.array([0.0, 1.0, 0.0])
 
 

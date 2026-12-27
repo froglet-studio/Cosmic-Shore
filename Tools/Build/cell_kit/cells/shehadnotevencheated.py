@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "she has got as far as the sixth leg",
     "needs": "somebody to say that it was very good",
 }
-GIRL, CLOTH, LADY = W.TEAMS
+GIRL, CLOTH, LADY = W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]
 UP = np.array([0.0, 1.0, 0.0])
 
 

@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "it has cracked right across and she has got as far as the window",
     "needs": "to be allowed to look out of it",
 }
-FRAME, CLOTH, RIVER = W.TEAMS
+FRAME, CLOTH, RIVER = W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]
 UP = np.array([0.0, 1.0, 0.0])
 
 

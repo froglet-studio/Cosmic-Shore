@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "he has got as far as he is going to go",
     "needs": "them to believe him about the flowers",
 }
-BRASS, CRAB, BEACH = W.TEAMS
+BRASS, CRAB, BEACH = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
 UP = np.array([0.0, 1.0, 0.0])
 
 

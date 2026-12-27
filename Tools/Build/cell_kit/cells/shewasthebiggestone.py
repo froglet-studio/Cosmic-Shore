@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "he has got on and she is going right out",
     "needs": "somebody to give him a drink",
 }
-BELL, STONE, HIM = W.TEAMS
+BELL, STONE, HIM = W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]
 UP = np.array([0.0, 1.0, 0.0])
 
 

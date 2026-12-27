@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "it has stopped and it does not know why",
     "needs": "somebody to have told it about colds",
 }
-METAL, WEED, GERM = W.TEAMS
+METAL, WEED, GERM = W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]
 UP = np.array([0.0, 1.0, 0.0])
 
 

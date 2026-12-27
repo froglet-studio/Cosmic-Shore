@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "it has come through the wood and it is burbling",
     "needs": "a vorpal one",
 }
-IT, WOOD, BOY = W.TEAMS
+IT, WOOD, BOY = W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]
 UP = np.array([0.0, 1.0, 0.0])
 
 

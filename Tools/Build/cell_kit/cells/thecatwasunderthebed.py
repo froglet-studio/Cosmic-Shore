@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "it is right in the middle, where it is quiet",
     "needs": "to go on for so long that you stop minding",
 }
-WIND, HOUSE, LAND = W.TEAMS
+WIND, HOUSE, LAND = W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]
 UP = np.array([0.0, 1.0, 0.0])
 
 

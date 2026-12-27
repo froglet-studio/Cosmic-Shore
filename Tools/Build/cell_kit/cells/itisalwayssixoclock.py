@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "he has nearly gone in",
     "needs": "somebody to do the washing up",
 }
-POT, GUEST, TABLE = W.TEAMS
+POT, GUEST, TABLE = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
 UP = np.array([0.0, 1.0, 0.0])
 
 

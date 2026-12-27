@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "everybody has stopped",
     "needs": "some more, please",
 }
-COPPER, BOYS, MASTER = W.TEAMS
+COPPER, BOYS, MASTER = W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]
 UP = np.array([0.0, 1.0, 0.0])
 
 
