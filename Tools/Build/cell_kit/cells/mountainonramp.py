@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -480,6 +481,7 @@ def core(w):
 def build(w):
     rest(w)
     core(w)
+    air.fill(w, "wheel", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="cog")
     land.first(w, "goat", "drip", "beam", "folk", "tools", "pipe", "root", "chair", "tyre", "pine", "post", "arm", "belly", "hill", "small", "room", "roofs", "window", "door", "house", "roof", "tree", "land", "core", "core")
     room.open_starts(w)
 

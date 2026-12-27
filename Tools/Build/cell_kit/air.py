@@ -522,9 +522,339 @@ def brolly(k, a, b, c, i):
         k.p((0.16 - 0.16 * math.cos(v), 0, -0.8 - 0.16 * math.sin(v)), Y, (math.sin(v), 0, -math.cos(v)), (0.1, 0.1, 0.15), c)
 
 
+def anchor(k, a, b, c, i):
+    """An anchor, with a bit of its chain."""
+    k.rod((0, 0, 0.5), (0, 0, -0.75), 0.17, a, 3)
+    k.rod((-0.42, 0, 0.36), (0.42, 0, 0.36), 0.14, b, 2)
+    k.hoop((0, 0, 0.72), 0.2, 7, 0.13, (b,), axis=Y)
+    for q in (-1, 1):
+        for g in range(3):
+            v = 0.32 + 0.42 * g
+            k.p((0.72 * math.sin(v) * q, 0, -0.1 - 0.66 * math.cos(v)), Y, (math.cos(v) * q, 0, math.sin(v)), (0.2, 0.15, 0.34), a)
+        k.p((0.68 * q, 0, 0.0), Y, (0.45 * q, 0, 1), (0.4, 0.12, 0.3), c)
+    for g in range(3):
+        k.hoop((0, 0, 0.98 + 0.26 * g), 0.14, 5, 0.1, (BLUE,), axis=X if g % 2 else Y)
+
+
+def barrel(k, a, b, c, i):
+    """A barrel, rolling."""
+    for h in range(4):
+        y = 0.4 * (h - 1.5)
+        k.hoop((0, y, 0), 0.62 - 0.08 * (h in (0, 3)), 11, 0.38, (a, a, BLUE), axis=Y, tilt=0.18 * (h - 1.5) / 1.5)
+    for q in (-1, 1):
+        k.hoop((0, 0.42 * q, 0), 0.7, 12, 0.1, (b,), axis=Y)
+        for g in (-1, 0, 1):
+            k.p((0.32 * g, 0.74 * q, 0), Y * q, Z, (0.29, 0.08, 0.96 - 0.2 * abs(g)), c if g else BLUE)
+
+
+def bicycle(k, a, b, c, i):
+    """A bicycle with nobody on it."""
+    for q in (-1, 1):
+        k.hoop((0, 0.66 * q, -0.28), 0.46, 13, 0.1, (BLUE,), axis=X, thick=0.1)
+        for g in range(3):
+            v = math.pi * g / 3
+            k.rod((0, 0.66 * q - 0.4 * math.cos(v), -0.28 - 0.4 * math.sin(v)), (0, 0.66 * q + 0.4 * math.cos(v), -0.28 + 0.4 * math.sin(v)), 0.05, BLUE)
+    seat, crank, head = (0, -0.3, 0.32), (0, -0.06, -0.3), (0, 0.46, 0.34)
+    for p, q in ((seat, crank), (crank, head), (seat, head), (seat, (0, -0.66, -0.28)), (crank, (0, -0.66, -0.28)), (head, (0, 0.66, -0.28))):
+        k.rod(p, q, 0.11, a)
+    k.p((0, -0.32, 0.44), Z, Y, (0.2, 0.11, 0.38), c)
+    k.rod((-0.34, 0.42, 0.52), (0.34, 0.42, 0.52), 0.1, c, 2)
+    for g in range(3):
+        k.p((0.2 * (g - 1), 0.72, 0.36), Y, Z, (0.18, 0.1, 0.3), b)
+
+
+def bottle(k, a, b, c, i):
+    """A bottle with a note in it."""
+    for h, (z, r) in enumerate(((-0.72, 0.36), (-0.36, 0.38), (0.0, 0.38), (0.32, 0.26), (0.62, 0.14))):
+        k.hoop((0, 0, z), r, (8, 8, 8, 6, 5)[h], 0.32, (a, BLUE) if h < 3 else (a,), tilt=(0, 0, 0, 0.7, 0.05)[h], turn=0.5 * (h % 2))
+    k.p((0, 0, 0.86), X, Z, (0.18, 0.18, 0.2), c)
+    k.p((0, 0.42, -0.2), Y, Z, (0.4, 0.09, 0.42), b)
+
+
+def broom(k, a, b, c, i):
+    """A broom, on its own."""
+    k.rod((0, 0.95, 0.12), (0, -0.25, 0), 0.12, b, 4)
+    k.hoop((0, -0.34, 0), 0.17, 6, 0.2, (c,), axis=Y)
+    for g in range(3):
+        k.hoop((0, -0.54 - 0.24 * g, 0), 0.22 + 0.08 * g, 7 + g, 0.25, (a, a, BLUE), axis=Y, tilt=0.3, turn=0.5 * (g % 2))
+
+
+def cactus(k, a, b, c, i):
+    """A cactus in flower."""
+    for h in range(5):
+        k.hoop((0, 0, -0.75 + 0.36 * h), 0.26 if h < 4 else 0.16, 7, 0.34, (a, a, BLUE), tilt=0.7 if h == 4 else 0, turn=0.5 * (h % 2))
+    for q, z in ((-1, -0.1), (1, 0.18)):
+        k.rod((0.28 * q, 0, z), (0.62 * q, 0, z), 0.26, a)
+        for g in range(2):
+            k.hoop((0.7 * q, 0, z + 0.16 + 0.3 * g), 0.17, 6, 0.28, (a,), tilt=0.5 * g)
+        k.p((0.7 * q, 0, z + 0.66), Z, Y, (0.2, 0.14, 0.2), c)
+    for e in range(5):
+        v = math.tau * e / 5
+        k.p((0.17 * math.cos(v), 0.17 * math.sin(v), 0.94), (math.cos(v), math.sin(v), 1), (-math.sin(v), math.cos(v), 0), (0.2, 0.08, 0.18), c)
+
+
+def chair(k, a, b, c, i):
+    """A kitchen chair."""
+    for q in (-1, 1):
+        k.rod((0.4 * q, 0.4, -0.05), (0.44 * q, 0.44, -0.85), 0.14, a, 2)
+        k.rod((0.4 * q, -0.4, 0.9), (0.44 * q, -0.44, -0.85), 0.14, a, 4)
+    for g in range(3):
+        k.p((0, 0.3 * (g - 1), 0.02), Z, X, (0.29, 0.13, 0.96), b if g % 2 else BLUE)
+        k.p((0, -0.44, 0.34 + 0.24 * g), Y, X, (0.18, 0.1, 0.76), c if g % 2 else a)
+
+
+def cheese(k, a, b, c, i):
+    """A round cheese with a piece gone."""
+    for h in range(2):
+        for e in range(13):
+            v = math.tau * (e + 1.5) / 16
+            o = np.array((math.cos(v), math.sin(v), 0.0))
+            k.p(o * 0.8 + Z * 0.27 * (2 * h - 1), o, Z, (0.3, 0.12, 0.5), a if (e + h) % 4 else b)
+            if h and e % 2 == 0:
+                k.p(o * 0.5 + Z * 0.55, Z, o, (0.36, 0.1, 0.62), a if e % 4 else BLUE)
+    for v in (0.35, -0.35):
+        o = np.array((math.cos(v), math.sin(v), 0.0))
+        k.p(o * 0.42, np.cross(o, Z), o, (0.95, 0.09, 0.74), c)
+
+
+def comb(k, a, b, c, i):
+    """A comb."""
+    k.p((-0.45, 0, 0.3), Y, X, (0.34, 0.16, 0.84), a)
+    k.p((0.45, 0, 0.3), Y, X, (0.34, 0.16, 0.84), a)
+    for g in range(9):
+        k.p((0.21 * (g - 4), 0, -0.26 - 0.05 * (g % 2)), Y, Z, (0.12, 0.12, 0.74), c if g in (0, 8) else (b if g % 3 == 0 else BLUE))
+
+
+def crab(k, a, b, c, i):
+    """A crab, going sideways."""
+    for g in range(-1, 2):
+        k.p((0.36 * g, 0, 0.12 - 0.12 * abs(g)), (0.5 * g, 0, 1), Y, (0.38, 0.24, 0.74 - 0.12 * abs(g)), a if g else BLUE)
+    for q in (-1, 1):
+        for g in range(3):
+            y = -0.32 + 0.26 * g
+            k.p((0.7 * q, y * 1.2, 0.08), (-0.5 * q, 0, 1), (q, 0, 0.5), (0.13, 0.1, 0.4), a)
+            k.p((0.94 * q, y * 1.4, -0.12), (q, 0, 0.3), (0.3 * q, 0, -1), (0.12, 0.1, 0.5), b)
+        k.p((0.52 * q, 0.56, 0.1), Z, (0.6 * q, 1, 0), (0.18, 0.16, 0.42), a)
+        for r in (-1, 1):
+            k.p(((0.68 + 0.13 * r) * q, 0.95, 0.14), Z, (-0.25 * r * q, 1, 0), (0.17, 0.2, 0.46), c)
+        k.p((0.16 * q, 0.38, 0.4), Y, Z, (0.13, 0.13, 0.34), b)
+
+
+def crown(k, a, b, c, i):
+    """A crown nobody is wearing."""
+    k.hoop((0, 0, -0.32), 0.72, 12, 0.36, (a, a, b))
+    k.hoop((0, 0, -0.56), 0.76, 12, 0.13, (BLUE,))
+    for e in range(6):
+        v = math.tau * e / 6
+        o = np.array((math.cos(v), math.sin(v), 0.0))
+        k.p(o * 0.76 + Z * 0.12, o - Z * 0.15, Z, (0.34, 0.12, 0.5), a)
+        k.p(o * 0.82 + Z * 0.52, o, Z + np.cross(Z, o), (0.22, 0.2, 0.22), c)
+
+
+def drum(k, a, b, c, i):
+    """A drum and its two sticks."""
+    k.hoop((0, 0, -0.1), 0.66, 12, 0.6, (a, BLUE))
+    for q in (-1, 1):
+        k.hoop((0, 0, -0.1 + 0.37 * q), 0.71, 12, 0.13, (b,))
+    for g in (-1, 0, 1):
+        k.p((0.36 * g, 0, 0.3), Z, Y, (0.34, 0.07, 1.16 - 0.26 * abs(g)), BLUE)
+    for q in (-1, 1):
+        k.rod((0.2 * q, 0.1, 0.42), (0.5 * q, -0.6, 0.86), 0.09, c, 2)
+        k.p((0.16 * q, 0.18, 0.42), Z, Y, (0.18, 0.18, 0.18), c)
+
+
+def feather(k, a, b, c, i):
+    """One very big feather."""
+    P = [np.array((0.16 * math.sin(2.2 * t), 1.9 * t - 1.0, 0.24 * math.sin(math.pi * t))) for t in np.linspace(0, 1, 8)]
+    for g in range(7):
+        k.rod(P[g], P[g + 1], 0.09, c)
+        if g:
+            for q in (-1, 1):
+                n = (0, 0.3, 0.44, 0.48, 0.44, 0.34, 0.2)[g]
+                k.p((P[g] + P[g + 1]) / 2 + X * q * n * 0.55, (0.25 * q, 0, 1), (q, 0.75, 0), (0.22, 0.07, n * 1.15), a if g % 3 else b)
+
+
+def flower(k, a, b, c, i):
+    """A flower, open."""
+    for e in range(8):
+        v = math.tau * e / 8
+        o = np.array((math.cos(v), math.sin(v), 0.0))
+        k.p(o * 0.42 + Z * 0.4, Z - o * 0.5, o, (0.3, 0.09, 0.5), a)
+        k.p(o * 0.78 + Z * 0.52, Z - o * 0.1, o, (0.34, 0.09, 0.32), a if e % 2 else BLUE)
+    k.hoop((0, 0, 0.46), 0.17, 6, 0.24, (c,), tilt=0.5)
+    k.rod((0, 0, 0.3), (0.1, 0, -0.95), 0.12, b, 4)
+    for q in (-1, 1):
+        k.p((0.3 * q, 0, -0.42 - 0.12 * q), (-0.5 * q, 0, 1), X, (0.28, 0.08, 0.52), b)
+
+
+def ladder(k, a, b, c, i):
+    """A ladder leaning on nothing."""
+    for q in (-1, 1):
+        k.rod((0.34 * q, -0.2, -1.0), (0.26 * q, 0.2, 1.0), 0.14, a, 5)
+    for g in range(6):
+        t = (g + 0.5) / 6
+        k.p((0, -0.2 + 0.4 * t, -1.0 + 2.0 * t), Y, X, (0.13, 0.15, 0.62), c if g % 2 else b)
+
+
+def mushroom(k, a, b, c, i):
+    """A toadstool."""
+    for h in range(3):
+        k.hoop((0, 0, -0.75 + 0.3 * h), 0.24 - 0.03 * h, 6, 0.29, (BLUE,), turn=0.5 * (h % 2))
+    for h in range(3):
+        k.hoop((0, 0, (0.08, 0.34, 0.52)[h]), (0.76, 0.56, 0.24)[h], (12, 9, 5)[h], 0.36, (a, a, c) if h == 1 else (a,), tilt=(0.45, 0.95, 1.3)[h], turn=0.5 * (h % 2))
+    k.hoop((0, 0, -0.02), 0.5, 9, 0.5, (b,), tilt=1.45)
+
+
+def palm(k, a, b, c, i):
+    """A palm tree, roots and all."""
+    P = [np.array((0.3 * t * t, 0, -0.95 + 1.45 * t)) for t in np.linspace(0, 1, 6)]
+    for g in range(5):
+        k.hoop((P[g] + P[g + 1]) / 2, 0.16 - 0.012 * g, 5, 0.28, (b, BLUE), axis=P[g + 1] - P[g], tilt=-0.15)
+    for e in range(7):
+        v = math.tau * e / 7
+        o = np.array((math.cos(v), math.sin(v), 0.0))
+        for g in range(3):
+            k.p(P[-1] + o * (0.22 + 0.29 * g) + Z * (0.14, 0.1, -0.12)[g], Z + o * (0.1, 0.55, 1.2)[g], o - Z * (0.1, 0.5, 1.1)[g], (0.24 - 0.04 * g, 0.07, 0.33), a)
+    for q in (-1, 1):
+        k.p(P[-1] + np.array((0.12 * q, 0.1, -0.08)), X, Z, (0.17, 0.17, 0.17), c)
+
+
+def plane(k, a, b, c, i):
+    """A small aeroplane, with two wings on each side."""
+    for g in range(5):
+        k.hoop((0, 0.62 - 0.36 * g, 0.02 * g), (0.2, 0.24, 0.23, 0.17, 0.1)[g], 6, 0.35, (a,) if g != 2 else (a, BLUE), axis=Y)
+    for z in (-0.18, 0.36):
+        for g in range(-2, 3):
+            k.p((0.4 * g, 0.36, z), Z, X, (0.4, 0.08, 0.38), b if g % 2 else a)
+    for q in (-1, 1):
+        k.rod((0.66 * q, 0.36, -0.14), (0.66 * q, 0.36, 0.32), 0.07, c)
+        k.p((0.26 * q, -0.94, 0.1), Z, X, (0.28, 0.07, 0.4), b)
+        k.hoop((0.2 * q, 0.44, -0.46), 0.12, 6, 0.1, (BLUE,), axis=X)
+    k.p((0, -0.94, 0.3), X, Z, (0.3, 0.07, 0.36), c)
+    k.p((0, 0.86, 0), Y, (1, 0, 0.6), (0.13, 0.07, 0.8), c)
+
+
+def pumpkin(k, a, b, c, i):
+    """A pumpkin."""
+    for h in range(4):
+        q = (h - 1.5) * 0.62
+        k.hoop((0, 0, 0.6 * math.sin(q)), 0.76 * math.cos(q), (8, 12, 12, 8)[h], 0.4, (a, b) if h in (1, 2) else (a, BLUE), tilt=q)
+    k.rod((0, 0, 0.55), (0.1, 0, 0.95), 0.18, c, 2)
+    k.p((0.34, 0, 0.68), Z, X, (0.3, 0.07, 0.4), c)
+
+
+def scissors(k, a, b, c, i):
+    """A pair of scissors, open."""
+    for q in (-1, 1):
+        d = W.unit(np.array((0.3 * q, 1.0, 0.0)))
+        for g in range(3):
+            k.p(d * (0.2 + 0.3 * g) + Z * 0.05 * q, Z, d, (0.2 - 0.045 * g, 0.08, 0.31), BLUE if g % 2 else b)
+        k.rod(Z * 0.05 * q, -d * 0.42 + Z * 0.05 * q, 0.13, a)
+        k.hoop(-d * 0.68, 0.26, 8, 0.15, (a,), axis=Z, thick=0.12)
+    k.p((0, 0, 0), Z, Y, (0.2, 0.28, 0.2), c)
+
+
+def shell(k, a, b, c, i):
+    """A scallop shell, a little open."""
+    for q in (-1, 1):
+        for g in range(7):
+            v = 0.36 * (g - 3)
+            o = np.array((math.sin(v), 0.0, math.cos(v)))
+            for h in range(3):
+                bulge = (0.24, 0.32, 0.16)[h] * math.cos(0.7 * v)
+                k.p(np.array((0, 0, -0.75)) + o * (0.34 + 0.44 * h) + Y * q * (bulge + 0.1 * h), Y * q + o * (-0.5, 0.0, 0.5)[h], o,
+                    (0.33 * (0.34 + 0.44 * h), 0.1, 0.42), (a if g % 2 else b) if h < 2 else BLUE)
+    k.p((0, 0, -0.74), Z, X, (0.5, 0.2, 0.62), c)
+
+
+def sledge(k, a, b, c, i):
+    """A sledge with somebody's hat left on it."""
+    for q in (-1, 1):
+        k.rod((0.36 * q, -0.85, -0.4), (0.36 * q, 0.6, -0.4), 0.12, c, 3)
+        k.p((0.36 * q, 0.8, -0.26), (0, -0.7, 0.7), (0, 0.7, 0.7), (0.12, 0.12, 0.4), c)
+        for y in (-0.6, 0.3):
+            k.rod((0.36 * q, y, -0.36), (0.3 * q, y, -0.08), 0.1, b)
+    for g in range(4):
+        k.p((0.24 * (g - 1.5), -0.15, 0), Z, Y, (0.2, 0.1, 1.5), a if g % 2 else BLUE)
+    k.hoop((0, -0.4, 0.22), 0.22, 7, 0.3, (b,), tilt=0.3)
+    k.p((0, -0.4, 0.46), Z, Y, (0.18, 0.18, 0.18), c)
+
+
+def snowman(k, a, b, c, i):
+    """A snowman in a hat."""
+    _ball(k, (0, 0, -0.55), 0.46, (BLUE, BLUE, a), 4, 0.32)
+    _ball(k, (0, 0, 0.2), 0.31, (BLUE,), 3, 0.28)
+    k.hoop((0, 0, 0.5), 0.34, 8, 0.2, (c,), tilt=1.4)
+    k.hoop((0, 0, 0.68), 0.2, 6, 0.32, (c,))
+    k.hoop((0, 0, -0.08), 0.32, 8, 0.15, (b,), tilt=0.3)
+    k.rod((0, 0.32, 0.22), (0, 0.62, 0.2), 0.11, b)
+    for q in (-1, 1):
+        k.p((0.13 * q, 0.32, 0.36), Y, Z, (0.09, 0.09, 0.09), c)
+        k.rod((0.42 * q, 0, -0.36), (0.95 * q, 0.1, 0.05), 0.08, b, 2)
+
+
+def tent(k, a, b, c, i):
+    """A small tent with the light on."""
+    for q in (-1, 1):
+        for y in range(3):
+            for z in range(2):
+                k.p((q * (0.56 - 0.36 * z), 0.5 * (y - 1), -0.38 + 0.5 * z), (q * 0.82, 0, 0.57), (-q * 0.57, 0, 0.82), (0.48, 0.08, 0.58), a if (y + z) % 2 else b)
+        k.rod((0.3 * q, 0.78, -0.6), (0, 0.78, 0.3), 0.1, c)
+    k.p((0, -0.76, -0.25), Y, Z, (0.62, 0.07, 0.72), BLUE)
+    k.p((0, 0.2, -0.36), Y, Z, (0.26, 0.2, 0.4), c)
+    k.p((0, 0, -0.68), Z, Y, (1.24, 0.08, 1.5), BLUE)
+
+
+def tree(k, a, b, c, i):
+    """A round tree with its bit of ground."""
+    for h in range(3):
+        k.hoop((0, 0, -0.6 + 0.26 * h), 0.13, 5, 0.25, (c,))
+    _ball(k, (0, 0, 0.42), 0.56, (a, a, BLUE), 4, 0.36)
+    k.hoop((0, 0, -0.78), 0.4, 8, 0.5, (b,), tilt=1.35)
+
+
+def trumpet(k, a, b, c, i):
+    """A trumpet."""
+    k.rod((0, -0.85, 0.18), (0, 0.4, 0.18), 0.12, a, 4)
+    for g in range(3):
+        k.hoop((0, 0.52 + 0.17 * g, 0.18), (0.14, 0.24, 0.42)[g], (6, 7, 10)[g], (0.2, 0.22, 0.3)[g], (a,) if g < 2 else (a, b), axis=Y, tilt=(-0.2, -0.6, -1.0)[g])
+    for e in range(3):
+        v = math.pi / 2 + math.pi * (e + 0.5) / 3
+        k.p((0, -0.42 + 0.22 * math.cos(v), -0.04 + 0.22 * math.sin(v)), (0, math.cos(v), math.sin(v)), (0, -math.sin(v), math.cos(v)), (0.12, 0.1, 0.22), b)
+    k.rod((0, -0.4, -0.26), (0, 0.3, -0.26), 0.11, b, 2)
+    for g in range(3):
+        k.rod((0, -0.2 + 0.18 * g, -0.2), (0, -0.2 + 0.18 * g, 0.44), 0.12, c)
+    k.hoop((0, -0.92, 0.18), 0.1, 5, 0.13, (c,), axis=Y)
+
+
+def wheel(k, a, b, c, i):
+    """A cartwheel, rolling along by itself."""
+    k.hoop((0, 0, 0), 0.82, 16, 0.24, (a, a, BLUE), axis=X, thick=0.16)
+    k.hoop((0, 0, 0), 0.18, 6, 0.4, (c,), axis=X)
+    for e in range(8):
+        v = math.tau * e / 8
+        o = np.array((0, math.cos(v), math.sin(v)))
+        k.rod(o * 0.22, o * 0.74, 0.12, b)
+
+
+def windmill(k, a, b, c, i):
+    """A small windmill."""
+    for h in range(4):
+        k.hoop((0, 0, -0.75 + 0.36 * h), 0.42 - 0.06 * h, 8, 0.35, (a, a, BLUE), tilt=0.16, turn=0.5 * (h % 2))
+    k.hoop((0, 0, 0.56), 0.18, 6, 0.24, (c,), tilt=0.9)
+    for e in range(4):
+        v = math.tau * e / 4 + 0.4 + 0.3 * i
+        o = np.array((math.cos(v), 0, math.sin(v)))
+        t = np.cross(Y, o)
+        for g in range(2):
+            k.p(np.array((0, 0.46, 0.36)) + o * (0.26 + 0.38 * g) + t * 0.07, Y + t * 0.2, o, (0.24, 0.07, 0.36), b if g else c)
+
+
 THINGS = {f.__name__: f for f in (cloud, gulls, kite, lantern, drop, parasol, flake, leaf, card, burst, bell, page, moth, clock, dart, balloon, islet, house,
                                   boat, star, moon, hat, sock, key, note, letter, bucket, cup, car, sheep, case, boot, pillow, duck, candle, toy, teapot,
-                                  button, post, cog, bed, brolly, parcel, book, cone, camel, fish, pot, spoon, lamp)}
+                                  button, post, cog, bed, brolly, parcel, book, cone, camel, fish, pot, spoon, lamp,
+                                  anchor, barrel, bicycle, bottle, broom, cactus, chair, cheese, comb, crab, crown, drum, feather, flower, ladder,
+                                  mushroom, palm, plane, pumpkin, scissors, shell, sledge, snowman, tent, tree, trumpet, wheel, windmill)}
 
 
 # ---- ways: (w, line, the up at a point, hues, i) ---------------------------------------------------------------------------------------

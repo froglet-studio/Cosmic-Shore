@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Oh, a Duck**: Go round under the ones that are laughing, and then up the one that is not.
+2. **To You, to You**: Go under the glacier or in below the lid. There is no room round the side.
+3. **Nobody Has Told It**: Have a look at its face, but quietly. The wind is round the back with the pen.
+4. **It Is the Right Sort of Shape**: Go low across the lake towards the mountain that is really there. The one in the water has got a palm tree on it.
+5. **One of Each, Please**: Come up behind the river, go along over the jars, and then pick a way down.
+6. **Your Snow Is on My Side**: Follow the fence between the two of them. It goes all the way round.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent". Never run in Unity. Toy Box, Cell Selector.

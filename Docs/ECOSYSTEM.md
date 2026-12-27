@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side** (2026-12-25), six cells:
+
+- **Oh, a Duck**: All of the chimneys have been told the joke and they are bent right over. There is one that is still thinking. Oh, it says, a duck.
+- **To You, to You**: They are getting the glacier up the valley and it has stuck at the bend. To you, says the one at the back. To you, says the one at the front.
+- **Nobody Has Told It**: The wind has drawn on the big dune while it was asleep. There is a moustache, and glasses. All of the little dunes are being very quiet, and nobody has told it.
+- **It Is the Right Sort of Shape**: The lake has got the wrong mountain in it. It was in a hurry this morning. It is the right sort of shape, says the lake, and keeps very still.
+- **One of Each, Please**: The river has got to the sea and there are nine ways to do it. It has been standing there since the spring. One of each, please, it says.
+- **Your Snow Is on My Side**: Summer and winter have got one valley between them and there is a line down the middle. Your snow is on my side, says summer. Your bees are on mine.
+
 **Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent** (2026-12-25), six cells:
 
 - **Mind Your Head on the Evening**: The mountain has grown again. When the evening comes down it has to bend over, and there is a dent with stars round it. Mind your head on the evening, says its mother.
