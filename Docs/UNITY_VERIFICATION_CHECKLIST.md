@@ -4232,6 +4232,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was Here Before You, It Has Come In for Its Tea, One Is Called Alfa and One Is Called Beto, It Only Wants to See What Happens, It Wasn't Me, Somebody Has Had the Toast, It Has Got to Second, He Saw It First, He Did Not Say Goodbye to Anybody, It Has Got to the Seventeenth Floor (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Here Before You**: does it read as a sea lion, and do you find the pelican?
+2. **It Has Come In for Its Tea**: does it read as a hippopotamus, and do you see the bucket?
+3. **One Is Called Alfa and One Is Called Beto**: does it read as a donkey with books on it?
+4. **It Only Wants to See What Happens**: do they read as an eagle and a crow, and do you see whose tail it is?
+5. **It Wasn't Me**: do they read as a gibbon and two tiger cubs?
+6. **Somebody Has Had the Toast**: do they read as giraffes, and do you find the toast?
+7. **It Has Got to Second**: does it read as a squirrel, and do you see the baseball pitch?
+8. **He Saw It First**: do they read as mice, and do you find the man lying down?
+9. **He Did Not Say Goodbye to Anybody**: does it read as an octopus in a pipe?
+10. **It Has Got to the Seventeenth Floor**: does it read as a raccoon climbing a building?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Had Found Somewhere to Hang On, It Was Here in October, Has He Got Anything to Say, Has It Gone, He Is With the Bride, It Has Got Them Trained, It Heard You Put Your Sandwich Down, They Think It Was the Butler, It Only Wanted the End One, It Came Up and Asked Him for a Light (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

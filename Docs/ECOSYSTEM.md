@@ -17396,6 +17396,21 @@ And ten more, from a bat on a rocket to pigeons in cowboy hats:
 
 They ask for a rocket, a judge's bench, a safari car, a top hat, a bell, a television, a barbecue, and very small cowboy hats.
 
+And ten more, from a sea lion at the fish counter to a raccoon up a tower:
+
+- **It Was Here Before You**: a sea lion with its chin up over the core, at the counter of a fish market.
+- **It Has Come In for Its Tea**: a hippopotamus in a kitchen doorway with the core under its chin, and a lady with a bucket of tea.
+- **One Is Called Alfa and One Is Called Beto**: a donkey standing over the core with shelves of books on its back, and three children.
+- **It Only Wants to See What Happens**: an eagle on one side of the core with its tail underneath it, and a crow pulling the tail.
+- **It Wasn't Me**: a gibbon hanging over the core with one long arm down to a tiger cub's ear.
+- **Somebody Has Had the Toast**: two giraffes with their heads in at the breakfast room windows, and the core on the table.
+- **It Has Got to Second**: a squirrel going round the core on a baseball pitch, with everybody after it.
+- **He Saw It First**: two mice standing up on an underground platform, fighting over the core, which is a crumb.
+- **He Did Not Say Goodbye to Anybody**: looking down a drain pipe to the sea, with an octopus going along it round the core.
+- **It Has Got to the Seventeenth Floor**: a raccoon climbing up the front of an office block, past the window with the core in it.
+
+They ask for a fish counter, a bucket of tea, two shelves of books, a toast rack, a baseball pitch, an underground platform, a drain pipe, and an office block.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
