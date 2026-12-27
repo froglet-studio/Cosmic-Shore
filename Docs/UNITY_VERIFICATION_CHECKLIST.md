@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Changed His Mind About the Buttons**: Fly up his front from the buttons to his face, then along the pinned sleeve.
+2. **It Is Twice Round the Church for an Egg**: Weave between the columns of steam, and go once round the church with the people who are waiting.
+3. **Nobody Else Is Up Except the Cat**: Go in at the open shutter, over the tables and into the oven.
+4. **The Train Will Wait, but Not for Sugar**: Follow a queue in to its tap, then climb round the urn to the teapot.
+5. **It Is Not Your Heart, It Is Next Door's Drum**: Drop in over the feathers and go round between two rings, with one of them coming towards you.
+6. **It Has Been in the Family Since the Corner**: Fly the length of the street under the lace, and look for the mistake.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It". Never run in Unity. Toy Box, Cell Selector.

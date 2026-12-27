@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Changed His Mind About the Buttons, It Is Twice Round the Church for an Egg, Nobody Else Is Up Except the Cat, The Train Will Wait, but Not for Sugar, It Is Not Your Heart, It Is Next Door's Drum, It Has Been in the Family Since the Corner** (2026-12-25), six cells:
+
+- **He Has Changed His Mind About the Buttons**: A giant who has come down to be measured for a wedding suit stands with his arms out while forty-one tailors go up and down him on ladders, with one sleeve finished and the other only pinned.
+- **It Is Twice Round the Church for an Egg**: A village where steam comes up out of a hole at every door, and people let the dinner down into it in a basket and go for a walk.
+- **Nobody Else Is Up Except the Cat**: A bakery at four in the morning with the oven open, the loaves going in on a wooden spade as long as the shop, and the only light in the town falling into the street.
+- **The Train Will Wait, but Not for Sugar**: A brass tea urn as tall as a church on a station platform in the snow, with nine taps, a teapot the size of a house keeping warm on top, and the whole train out queueing in slippers.
+- **It Is Not Your Heart, It Is Next Door's Drum**: Five rings of dancers with big drums tied on their fronts jump round a tall fire, each ring going the other way from the next.
+- **It Has Been in the Family Since the Corner**: Two rows of women making lace outside their doors, all working on one piece that goes from lap to lap over the street like the roof of a tunnel.
+
 **The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It** (2026-12-25), six cells:
 
 - **The Trees Did Not Want to Use the Stairs**: A block of flats with a whole tree on every other balcony, and one more tree going up on a crane.
