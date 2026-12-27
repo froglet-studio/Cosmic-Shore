@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had a Hundred of Them and Now They Have Got the One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had a Hundred of Them and Now They Have Got the One
+  Description: They had been all over the place, and everything had gone wrong, and his teacher had told him that it was all for the best. And they got in a boat with no oars, and it went down a river, and the river went in under a mountain. And they came out, and there was a town. And there were some children, and they were playing, and they were playing with rubies. And the teacher called them in, and they just left them there on the floor. So he picked them up, and he took them back. And everybody laughed. And they had their dinner in the pub, and they had four soups and a big bird. And they tried to pay with the gold. And the man said, oh, that is only off the road. And the king was nice, and nobody was in prison, and there was not even a prison. And they could have stopped there. And they stopped for a month. And then he thought, if we go home we will be richer than anybody. So the king said, well, it is your funeral, and he gave them a hundred sheep. And they were red, and they could go up a mountain, and they had all got jewels on their backs. And two went in a bog. And some fell off a cliff. And they got to the sea, and there were two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8485853acf6aef04b27b6183fa200a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a656536038e63f8bb23e2371be6fc4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b879652f6ec51d1fbe53ab86235a7d02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 33870200
+    RestlessExitVolume: 33867000
+    FrenzyEnterVolume: 33916600
+    FrenzyExitVolume: 33907000
