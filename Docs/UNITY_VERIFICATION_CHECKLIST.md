@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Gone for His Tea**: Fly up the ladder, put your head through anyway, and come down past the teapot.
+2. **Not Until It Has Warmed Up**: Fly between its legs, under the cold toe, and along the top over the carts.
+3. **Turn Out Your Pockets**: Fly in over what it had on it, round the hill, and past each of its pockets.
+4. **Just to the End of the Chapter**: Fly round the flame, in between the volcano and the page, and out past the biscuit.
+5. **Is Anybody In Yet**: Fly over the seats, through the gap in the water, and take a bow.
+6. **The Third One Is Flat**: Fly along the row under the hammers, from the low end to the high end.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down". Never run in Unity. Toy Box, Cell Selector.

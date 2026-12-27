@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Gone for His Tea, Not Until It Has Warmed Up, Turn Out Your Pockets, Just to the End of the Chapter, Is Anybody In Yet, The Third One Is Flat** (2026-12-25), six cells:
+
+- **He Has Gone for His Tea**: The man who was mending the sky has gone for his tea. His ladder is still leaning on it, and there is a hole that goes right through, and a bucket. Two stars have already got out. A pigeon is holding the torch. He will not be long, says the pigeon, but he said that on Tuesday. Please do not put your head through.
+- **Not Until It Has Warmed Up**: The bridge is meant to stand in the river. It has put one toe in. It is much too cold, it says, and it is not going in until it has warmed up. So it is standing on one leg on the bank with all the carts on its back, and they have been there since breakfast. The river says it is lovely.
+- **Turn Out Your Pockets**: Turn out your pockets, says the policeman, and the hill does. There is a lake, a piece of string, two sheep, half a castle, and somebody's Sunday. It says that it was looking after them.
+- **Just to the End of the Chapter**: Somebody very big is reading in bed, and there is a volcano on the bedside table to do it by. Just to the end of the chapter, he says. The people who live on the volcano would like to go to sleep. He turns over a page and all of their washing goes.
+- **Is Anybody In Yet**: The waterfall is a pair of curtains. There is a man each side with a rope. Behind it there is a stage, and everybody on it is ready, and one tree is being sick. Is anybody in yet, they say. There are two ducks and a fisherman.
+- **The Third One Is Flat**: The mountains are for playing. A small one is high and a big one is low, and there are four people to each hammer. The third one is flat. They have sent for a man with a file. The goats have learnt to jump on the second beat.
+
 **It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down** (2026-12-25), six cells:
 
 - **It Is the Pepper Works Again**: It is the pepper works again. The whole street has gone. That is the church, with its hat off, and those are all of the doors. It is going to be very loud in a minute. The man from number nine is over the canal with his tea, and he has not spilled it yet. Bless you, says the bus.
