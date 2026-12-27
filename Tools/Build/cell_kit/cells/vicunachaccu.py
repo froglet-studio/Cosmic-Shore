@@ -17,7 +17,7 @@ SEED = 1561
 NAME = "Everybody Hold On to the Rope"
 DESCRIPTION = "You want about two hundred people. You start at the bottom of the mountain before it's light and you get a rope that's a mile long, with ribbons tied on, and everybody takes a bit, and you walk. That's all it is. You walk up, and you keep in line, and you shout a bit, and they go up ahead of you, they're like deer with better coats. And you come round in a ring and it gets smaller, and there's somebody's gran on that side and the schoolteacher on this side, and there they are in the middle. They used to shoot them. There were six thousand left. And now they get one haircut every two years, off the back, and somebody says thank you, and everybody lets go of the rope. They run off up the hill. They look a bit thin. It's the softest thing there is, and it was the king's, nobody else could wear it, and there's enough there for about half a sock."
 SUBJECT = "vicuna chaccu, human chain with a rope and ribbons herding wild vicunas for shearing, Andes, Peru"
-PARTS = {"nucleus": "Ropebridge", "membrane": "Geese", "cytoplasm": ("Raceday", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Ropebridge", "membrane": "Weddingday", "cytoplasm": ("Raceday", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "living vicunas, and a very long rope",
     "today": "everybody in the village, and somebody's gran",

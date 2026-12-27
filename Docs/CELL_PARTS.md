@@ -724,6 +724,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Cliffmonastery | a monastery on a cliff: nine hundred steps, or a basket | still | mountains, goats, towers, bells, climbing |
 | Fishingvillage | a fishing village up its own hill, and what it is fishing for | still | fish, boats, nets, crabs, gulls |
 | Viaduct | a viaduct across a valley, and the four o'clock train | still | trains, bridges, long things, cows, villages |
+| Vineyard | a vineyard at harvest, the press, and the cellar under it | still | fruit, hills, barrels, trees with something ripe |
+| Motorworks | a motor works, a car on every floor | still | cars, roads, wheels, machines |
+| Cupfinal | the cup final, with one minute left | still | balls, races, games, crowds, contests |
+| Newspaperoffice | a newspaper at midnight, the presses warm | still | paper, letters, books, stories, reading |
+| Caravanserai | an inn for camels, with a cistern under the court | still | deserts, wells, palms, carpets, tents |
+| Swimmingbaths | the swimming baths, from the clock down to the boiler | still | baths, bubbles, divers, water birds |
+| Hydrodam | a dam, with the old village still at the bottom of the lake | still | rivers, mountains, beavers, electricity |
+| Witchhouse | a witch's crooked house, supper on | still | owls, cats, spiders, moons, dark woods |
+| Weddingday | a wedding with a cake eleven storeys tall | still | weddings, dances, rings, lace, swans |
+| Chimneytops | the tops of the houses at night, with sweeps and cats | still | towns, streets, cats, the small hours |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

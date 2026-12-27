@@ -17,7 +17,7 @@ SEED = 1563
 NAME = "They Like It Next to the Trolleys"
 DESCRIPTION = "There's a wood. It's just over there, it's got oaks in, it's been there since the Normans. And there's a tree outside the supermarket about as thick as your arm, with a bit of wire round it, between the trolleys and the disabled bays. And at four o'clock in December they start coming in. They come in one at a time, bouncing, and they land on the roof of somebody's car and run about on it, and then they all go up at once and they're in the tree. There's five hundred. It looks as if it's got its leaves back. It's two degrees warmer, it's the lights, and it's the bakery. And an owl won't come here, it doesn't like the tannoy. There's a woman with her bags who's been standing there for ten minutes. She's stopped looking for her keys. They've all gone quiet. And then one of them moves up a bit and they have to start again."
 SUBJECT = "pied wagtails roosting together in a small tree in a supermarket car park in winter, Motacilla alba"
-PARTS = {"nucleus": "Bonsai", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Treehouses"}
+PARTS = {"nucleus": "Bonsai", "membrane": "Motorworks", "cytoplasm": ("Snowflake", "even"), "sky": "Treehouses"}
 ORIGIN = {
     "maker": "living wagtails, and a tree nobody asked",
     "today": "somebody who's stopped looking for their keys",

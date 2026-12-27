@@ -236,7 +236,7 @@ SHOTS = {
     "sister": eye([620, 300, -1130], [200, 60, -100], 86),
     "above": eye([-560, 760, 860], [0, 60, 0], 96),
 }
-PARTS = {"nucleus": "Bismuth", "membrane": "Kelp", "cytoplasm": ("Bubbles", "streams"), "sky": "Anglers"}
+PARTS = {"nucleus": "Bismuth", "membrane": "Hydrodam", "cytoplasm": ("Bubbles", "streams"), "sky": "Anglers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

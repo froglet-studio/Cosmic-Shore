@@ -17,7 +17,7 @@ SEED = 1648
 NAME = "It Does Not Know There Is Another Way"
 DESCRIPTION = "There were eleven, and there was one at the end who couldn't get his back legs to do it. So the lady had brought him in to the vet's in a shoe box. And you know what for. And the vet's had him out on the table, and he's looked up at him, and he's grunted. And the vet said, leave him with me. He went home. He'd a boy, and the boy'd got a box of that stuff, it's all rods and wheels and it goes together. And he sat up. He'd got his glasses on the end of his nose. It took him till two. And he's put him in it. There's a strap. And the piglet stood there, and he had a think, and he did one foot, and the back came too. Well. He went right round the kitchen. He went under the table, he went out of the door, he went twice round the garden with his ears flat and the wheels off the ground. He had to have a bigger one by June. He couldn't stop. They did a thing about brakes."
 SUBJECT = "A living piglet born with lame back legs running in a home made wheelchair cart."
-PARTS = {"nucleus": "Racingcar", "membrane": "Geese", "cytoplasm": ("Zipalong", "even"), "sky": "Merrygorounds"}
+PARTS = {"nucleus": "Racingcar", "membrane": "Motorworks", "cytoplasm": ("Zipalong", "even"), "sky": "Merrygorounds"}
 ORIGIN = {
     "maker": "a living piglet, and a box of bits",
     "today": "a man with his glasses on the end of his nose",

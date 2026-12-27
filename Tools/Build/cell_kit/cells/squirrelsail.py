@@ -17,7 +17,7 @@ SEED = 1574
 NAME = "There Is a Bit of a Breeze Getting Up"
 DESCRIPTION = "There's nuts on the other side. It can see them. It's gone all the way round before and it took a week. So it's got a bit of bark, and it's got it down to the edge, and it's looked at it. It's got on. It's a very small boat and it's gone down at one side. And it's sat up straight in the middle, and it's put its tail up. That's all you've got to do. Linnaeus said so, he put it in his book. He'd never seen it, a man had told him, and somebody had told the man. They say that if there's too much wind they all go over, and it's a good day for the people on the bank, they go home with a coat. It's a story. A squirrel can swim, if it has to, it just looks awful. But this one's half way. It's got its paws on its tummy. It's going along very nicely, and it's thought of something. It doesn't know how you stop."
 SUBJECT = "Red squirrel crossing a lake on a piece of bark using its tail as a sail, folklore told by Linnaeus and Olaus Magnus."
-PARTS = {"nucleus": "Sails", "membrane": "Geese", "cytoplasm": ("Treasurefleet", "streams"), "sky": "Nutgatherers"}
+PARTS = {"nucleus": "Sails", "membrane": "Hydrodam", "cytoplasm": ("Treasurefleet", "streams"), "sky": "Nutgatherers"}
 ORIGIN = {
     "maker": "a living squirrel, and a story about one",
     "today": "somebody who's read about it",

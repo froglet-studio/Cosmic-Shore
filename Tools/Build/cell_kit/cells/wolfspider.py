@@ -17,7 +17,7 @@ SEED = 1320
 NAME = "Has Everybody Got Somebody to Hold"
 DESCRIPTION = "She carried them about in a silk bag for three weeks, and bit it open when they knocked. Then they all climbed up her legs and on to her back, about a hundred of them, two and three deep, and that is where they live now. They hold on to her and they hold on to each other. She still has to go to work. If you brush them off by accident she stops, and puts her legs out flat, and doesn't move until they have all come back up. They don't eat. After a week they get down, one at a time, and go."
 SUBJECT = "A mother wolf spider, Lycosidae, carrying her spiderlings on her abdomen."
-PARTS = {"nucleus": "Magnifier", "membrane": "Roots", "cytoplasm": ("Webbing", "even"), "sky": "Stagline"}
+PARTS = {"nucleus": "Magnifier", "membrane": "Witchhouse", "cytoplasm": ("Webbing", "even"), "sky": "Stagline"}
 ORIGIN = {
     "maker": "living wolf spiders with somebody to carry",
     "today": "a creature that carries a hundred small ones, which get off one at a time",
