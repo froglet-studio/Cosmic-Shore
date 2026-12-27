@@ -329,6 +329,7 @@ NEW_FIELDS = f"""  rule: {{fileID: 11400000, guid: {G_ASSET['BendsScoringRule']}
   aiAimBlastReach: 2400
   aiAimBlastDuration: 2.7
   aiAimHumanFocus: 3
+  aiAimSilencedFocus: 2
   aiAimMaxRange: 2400
 """
 
