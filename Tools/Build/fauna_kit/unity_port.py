@@ -821,6 +821,16 @@ def self_test():
     return fails
 
 
+def longer_names(own):
+    """The species whose names begin with one of these (GiraffeWeevil, for Giraffe): files that start with them are theirs."""
+    names = set()
+    for f in os.listdir(os.path.join(HERE, "specs")):
+        if f.endswith(".py") and not f.startswith("_"):
+            m = re.search(r'(?m)^    "species": "([^"]+)"', open(os.path.join(HERE, "specs", f)).read())
+            names |= {m.group(1)} if m else set()
+    return {n for n in names if n not in own and any(n.startswith(o) for o in own)}
+
+
 def main(argv):
     if "--self-test" in argv:
         fails = self_test()
@@ -856,7 +866,9 @@ def main(argv):
             # what an earlier run of this tool wrote for this species and this run no longer makes (a limb that left a form)
             mine = re.compile(r"^(%s)[A-Z][A-Za-z]*\d\.asset(\.meta)?$" % "|".join(re.escape(f[1]["species"]) for f in forms))
             folder = os.path.join(REPO, "Assets/_Models/Fauna")
-            gone = [f for f in sorted(os.listdir(folder)) if mine.match(f) and f"Assets/_Models/Fauna/{f}" not in files]
+            longer = longer_names({f[1]["species"] for f in forms})
+            gone = [f for f in sorted(os.listdir(folder)) if mine.match(f) and f"Assets/_Models/Fauna/{f}" not in files
+                    and not any(f.startswith(n) for n in longer)]
             for f in gone:
                 os.remove(os.path.join(folder, f))
             print(f"wrote {n} file(s)" + (f", removed {len(gone)} this species no longer makes" if gone else ""))
