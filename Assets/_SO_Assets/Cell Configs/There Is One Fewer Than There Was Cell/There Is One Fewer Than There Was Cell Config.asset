@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Fewer Than There Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Fewer Than There Was
+  Description: You go round. That is all there is to it, you go round, and you do not run, and you do not hang about by a stump looking at the sky. That means you, fox. And there is a cricket doing the music, and he has got his back to you. And everybody counted before they started. Eight of us. Seven of those. And you look at who you are going to have to sit on. The hare can do it in one go. The mole has not found out yet that they have started. The stork has got to fold up first, and it takes a while. And the bear has sat down. The music is still going. He says his feet hurt. And nobody is going to be the one to tell him. So that is seven of us and six of those. Fly round with them, over the stumps, faster, under the stork, in front of the fox, and once round the light, and keep one ear open. And there used to be eleven trees here. That was a very long game. Now. No. He was only turning the page.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73d2e77c692d0d7c5b6655d16070cd4e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e7e5c9d707e3ccaaef39dddc3cb563f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 35352200
+    RestlessExitVolume: 35349000
+    FrenzyEnterVolume: 35399600
+    FrenzyExitVolume: 35390000

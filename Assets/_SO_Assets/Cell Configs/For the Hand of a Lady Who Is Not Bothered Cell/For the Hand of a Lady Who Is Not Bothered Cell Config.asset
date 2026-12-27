@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: For the Hand of a Lady Who Is Not Bothered Cell Config
+  m_EditorClassIdentifier:
+  CellName: For the Hand of a Lady Who Is Not Bothered
+  Description: He says that he shall do it for her glove. And she says, have it, I have got another one. And they put a saucepan on his head. And the other one has got a saucepan on as well, with a lid. And there is a trumpet. And off they go, clop clop clop, he is doing that with his mouth, and he has got the pole out in front and it weighs more than he does, and it goes down, and it goes up, and he can not see a thing. And nothing happens. And he thinks, that was a long run up. Because somebody has built it in a ring, you see, the fence goes all the way round and it comes back again. They are both on the outside of it going the same way. They have been doing it since the spring. And every time that they come past she claps. And he goes quite red. And she is not looking at him at all, she is looking at the horse, she says to her friend, is that a sock. Fly down the fence as fast as you can, keep your head under the pole, right round the light, and bring her back a glove.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e60ebf43c528136c2857e83037233fa5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 710efb9688e73acf635217ff270c26a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 12748200
+    RestlessExitVolume: 12745000
+    FrenzyEnterVolume: 12795600
+    FrenzyExitVolume: 12786000
