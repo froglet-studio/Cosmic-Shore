@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Put On Weight, Everybody Says**: In by the buttons, round by the pockets, and out over the collar when he looks the other way.
+2. **It Is Letting In the Morning a Bit at a Time**: Out between the lids on a heave, and back in before they let go.
+3. **That Will Not Come Out**: Round the ring once for luck, under the mug, and keep away from the cloth.
+4. **You Go Round the Edge First**: Round the edge by the road, over the milk, and leave the middle until last.
+5. **They Have Still Got Their Shoes On**: In along the floor with the light, round the shoes, and back into the carpet if they move.
+6. **It Is Only Us and the H Now**: Right round the inside of the O, and out of the gap to see if it says anything yet.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce". Never run in Unity. Toy Box, Cell Selector.

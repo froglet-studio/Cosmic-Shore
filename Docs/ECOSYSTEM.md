@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now** (2026-12-25), six cells:
+
+- **He Has Put On Weight, Everybody Says**: It has got four pockets and they are all let. The buttons are the back doors. When he walks, it is a boat. It is only him that does not know. He gave a penny to a man, and the third floor got it back.
+- **It Is Letting In the Morning a Bit at a Time**: There are two long curtains and they have got lashes on. There is a round window, and it goes small when it is bright. Everybody on this side has got a job with a rope. They are up, they are up. No. Down again.
+- **That Will Not Come Out**: It is brown, and it goes right round, and it has got a gap where the biscuit was. They have built on it. It is good soil. There is a wet cloth, a long way off, and it is looking at them.
+- **You Go Round the Edge First**: It is white hills and they are hot. There is a road round the edge, where it is cooler, and there is a lake of milk that comes in from the north. There is a gold bit in the middle. It is not to be stirred. Somebody has stirred it.
+- **They Have Still Got Their Shoes On**: It is one long low room with a gold wall. Two dark towers go past, and stop, and go away again. There is talking, and somebody laughs. The village has all lain down to look. It is ever so late. They are having the good biscuits.
+- **It Is Only Us and the H Now**: It is a glass street that goes round, and it is pink, and it buzzes. When it comes on everybody has to shut their eyes. The rest of it went in March, and nobody has been up. From the road, now, all that it says is OH.
+
 **There Is Somebody in the Dip, Do Not Touch the Cake Yet, It Was a Letter Before It Was a Boat, He Is Going to Ask for the Blue One, They Have Told Everybody It Was the Moon, It Is for a Mrs. Allardyce** (2026-12-25), six cells:
 
 - **There Is Somebody in the Dip**: It is all white hills and they are warm. A long way off there is a noise like the sea and it is a dad. Somebody small has come down the middle with cold feet. The village has moved over, again.
