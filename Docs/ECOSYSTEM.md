@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down** (2026-12-25), six cells:
+
+- **You Can See Tomorrow's Town From Here**: Three tall wooden towers full of wheat beside a railway, with their town's name on them, on land so flat that you can see the next town, and the one after, and a dog that ran away on Tuesday
+- **Nobody Has Told the Wheel**: A water wheel as high as a church tower on the side of a wet green hill, still pumping out a mine that shut long ago. A wooden rod goes off along the hill on arches, there and back, and a school is on the spiral stairs
+- **Everybody Who Comes In Looks Up**: A bronze giant standing with one foot on each side of a harbour, so that all the ships come in underneath. There is a fire in one hand, and the other hand is over his eyes
+- **She Said She Missed the Hills**: A garden built up in the air on brick arches, seven floors of it, in a hot flat brown city. Leaves hang down over every edge, and people are turning two very long screws to bring the water up from the river
+- **It Stopped Just Before the Altar**: A village that a volcano has covered up with rock, all except for the towers and the inside of the church. The rock came in at the front and stopped just before the altar, and the farmer whose field it was has put up a sign
+- **Take Your Coat Off as You Go Down**: Twelve round steps going down into the ground, with something different growing on every step. It is freezing at the top and warm at the bottom, and there is a llama on a step where it should not be
+
 **Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon** (2026-12-25), six cells:
 
 - **Do Not Get in Front of Grandmother**: A mountain meadow very early in the morning, and twelve people cutting it with scythes in a slanting line, with twelve neat stripes of hay behind them. Grandmother is in the front

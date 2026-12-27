@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can See Tomorrow's Town From Here, Nobody Has Told the Wheel, Everybody Who Comes In Looks Up, She Said She Missed the Hills, It Stopped Just Before the Altar, Take Your Coat Off as You Go Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can See Tomorrow's Town From Here**: Fly low over the wheat with the wind, between the towers, and along the tops of the wagons under the spout
+2. **Nobody Has Told the Wheel**: Fly through between the spokes, round inside the rim with the buckets emptying past you, and along the rod over the arches
+3. **Everybody Who Comes In Looks Up**: Fly in from the sea with the ships between his feet, up past the knees, and round by the fire to see his face
+4. **She Said She Missed the Hills**: Fly up from floor to floor under the hanging leaves, through the arches where it is cool, and over the top to see how flat it is
+5. **It Stopped Just Before the Altar**: Fly low over the waves of rock, in at the front of the church, and down the inside to the altar
+6. **Take Your Coat Off as You Go Down**: Fly round and down from ring to ring to the little green circle in the bottom, and look up
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Get in Front of Grandmother, The Mice Have Been Trying Since 1690, The Wind Is No Help Either, It Has Not Come Down So Far, We Think the Car Is Under Here, Do Not Drop the Spoon". Never run in Unity. Toy Box, Cell Selector.
