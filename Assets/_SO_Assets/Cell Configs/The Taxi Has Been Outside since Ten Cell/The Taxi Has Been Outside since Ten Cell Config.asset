@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Taxi Has Been Outside since Ten Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Taxi Has Been Outside since Ten
+  Description: The core is the mirror. It is a round one, with lights. She went in on the first of the month, and she was a caterpillar, and she knew exactly what she was going to wear. She had got a picture of it, out of a magazine. She has been at it for three weeks. And she got the left one on this morning, and she turned round to look at it, and she said, oh. She does not know that it is her. It was more of a lemon, in the picture. She has got the right one over the back of a chair. There are eleven pairs of shoes out, she has only just gone down to three. And there is a hoot. That is the taxi. It is Barbara in the taxi, she was done by eight, she is a cabbage white, she had the one frock and she put it on. Barbara has been up twice and talked through the wall. She has said that nobody will be looking. She has said that it is only a garden. And it has gone very quiet in there. And then there was a sort of a voice, and it said, Barbara, does it do up at the back. And Barbara said, they do not do up, love. She said, you just open them. There was a long wait. She said, all of them are like this, the first time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ccdc44eccebcd83c4ec5dbec8301ad48, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dcf54cee1a6eec94afb9b0421f056fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d26bdc16c69ebf40c81562ef724c02f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 115086200
+    RestlessExitVolume: 115083000
+    FrenzyEnterVolume: 115146600
+    FrenzyExitVolume: 115137000
