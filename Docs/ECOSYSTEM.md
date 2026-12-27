@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Pull It, You Have to Be This Small, Up to Here and No Further, It Was All Under There, Left a Bit, Oh, That Is It, It Falls Every Night, You Know** (2026-12-25), six cells:
+
+- **Do Not Pull It**: A river went back for something and has got itself into a knot. Two towns have a hold of the ends and are both pulling. A heron has been brought in who is good at shoelaces. There is a barge in the very middle that has been under the same bridge nine times.
+- **You Have to Be This Small**: A mountain wants to have a go on the slide and it has queued up like everybody else. It is at the top now with its knees up, and the slide has gone the shape of a banana. The children behind it are being very good about it. The sandpit has been cleared as far as the coast.
+- **Up to Here and No Further**: The sky has not been worn since last summer and it does not do up any more. Six people are pulling on the two sides and a man is sitting on the horizon. It has gone at the seam over the sea, and some of the night is showing through.
+- **It Was All Under There**: Somebody has lifted up one corner of the sea to sweep, and it was all under there. There is a street, eleven anchors, a bus, and everything anybody ever dropped off a pier. A whale has been moved onto the sofa while they do it. The broom is about the size of a cathedral.
+- **Left a Bit, Oh, That Is It**: A hill has got a bad back, and it is lying on its front while a small town walks up and down on it. They have all taken their shoes off. The church is doing the difficult bit between the shoulders. The hill has its face in the lake and is making a noise.
+- **It Falls Every Night, You Know**: Night falls every evening at about six, and there are four people underneath with a blanket to catch it. It has just let go. It comes down all in one piece with its corners up. They have only dropped it once, and there is still a bit of Tuesday that never came back up.
+
 **It Only Hurts When I Rumble, There Is Somebody in There, Do Not Look Down, It Said, It Is the Room, Not Me, That One Is Not Ours, Third Floor, Hail** (2026-12-25), six cells:
 
 - **It Only Hurts When I Rumble**: A thunderstorm has toothache and is in the waiting room with a scarf tied round it. A volcano is next, and a small earthquake is under a chair. In the other room the chair goes up and down and the drill is one for wells. There is a tank with a sea in it, to keep everybody calm.
