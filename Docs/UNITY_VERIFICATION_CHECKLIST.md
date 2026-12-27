@@ -375,6 +375,13 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Bug hunt 2026-12-27 (`claude/ys-bughunt-1227-1b9607`, in `Ys-work`, Yash) — COMPILED WITH UNITY'S COMPILER OUTSIDE THE EDITOR AND BY AMOEBIUS (0 ERRORS), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Open the project on `Ys-work`: the Console shows no red compile error after the import (the first open after the `bleeding-edge` merge `5fe14386b6` imports about 87,000 changed files).
+- [ ] Test Runner, EditMode, `PartyInviteSystemTests`: all pass, the two new ones included (`FriendsInitializer_ListensForSignOut_FromStartToDestroy`, `FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow`).
+- [ ] Friends after an expired sign-in (`629dfe2893`): Play, reach the menu signed in, open the friends list. No "Friends Service is not initialized" error in a normal session. The expiry itself takes a long pause to reach by hand (Bidipta's was a 31 minute freeze); if one happens, the list works again after the next sign-in, with no restart.
+- [ ] Ecology (`71dade76a1`): fly any cell with creatures for a few minutes and kill some limbs. No "Index was outside the bounds of the array" from `Fauna.RearmourBody`, no "Quaternion To Matrix conversion failed" from `SnowChanger`; a dying limb leaves its shard, and the shards look as they did.
+
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
