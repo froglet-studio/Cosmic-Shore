@@ -24,9 +24,10 @@ always like ring and all like switchback of dolphin, we need unique environment 
 that resembles and can take opportunity from stoat's orbit mechanics." Slingshot's environment is now a planetary system:
 every corner is a body you whip round (`SlingshotOrrery`, laid by `SlingshotController.OnCourseRaised`).
 
-**The move.** The orrery was laid for the catch pair's press point, 150 u ahead and 45 u to that side
-(`SlingshotOrrery.PressAhead` / `PressSide`); the swing lays its hole 150 u ahead and 35 u aside, so a press as the moon
-comes up puts the hole just inside it (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
+**The move.** The I1 beacon stands where a press with the reticle pushed all the way to the moon's side lays the hole
+on the moon: 85 u ahead and 35 u to that side (`SlingshotOrrery.PressAhead` / `PressSide`, read back from
+`StoatSlingConfig.asset`'s `aimAhead` / `aimSideMax` by `SlingshotOrreryTests`). Until 2026-12-27 it was the retired catch
+pair's press point (150 / 45), which put the beacon 65 u early for the placed hole of 2026-12-10. Every turning corner (15 deg or more) has a MOON just
 outside its ring, on the turn's inside (its surface 8 u from the rim). **The moons are only obstacles** (LOCKED: a game
 mode never changes the vessel): they pull nothing.
 
