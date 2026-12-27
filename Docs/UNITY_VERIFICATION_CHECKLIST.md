@@ -42018,6 +42018,25 @@ No "after" number exists yet. Verified outside Unity only.
 - [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
 - [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
 
+## 🔴 The Arcade rests behind a game's open window (2026-12-27, `Ys-work`, NOT RUN IN EDITOR)
+
+Before (Yash's PC, Menu_Main, a game's window open, `bugledger/yskha` 2026-12-24 15:13, Release): 41 fps, `KitRectMask2D.Clip`
+4.4 ms over 18 calls and `ClipperRegistry.Cull` 3.7 ms a frame. Now a card list that another window's solid panel hides stops
+clipping (`KitRectMask2D`, `HiddenWorldCrop.IsBehindCover`). Nothing should look different. About 8 minutes; Code
+Optimization = Release, and pick **Performance** when Play asks what the test is for.
+- [ ] Test Runner, Edit Mode: `KitRectMask2DTests` and `HiddenWorldCropTests` pass.
+- [ ] Speed: Arcade > Skim Race, leave its window open until the S2-1min capture is done (about 1:30), then stop Play. **Pass:**
+      `KitRectMask2D.Clip` is called about 2 or 3 times a frame, not 18, and `Clip` plus `Cull` is under 1.5 ms. Write both
+      numbers and the fps in `Docs/PERFORMANCE_OPTIMIZATION.md`, the 12-27 row.
+- [ ] Look: scroll the Arcade down a row or two, open a game, press Back. **Pass:** every card is there from the first frame of
+      the close, at the same scroll position, with no blink and no card missing its picture or name. Repeat with B on a pad.
+- [ ] With the game's window open, mark the game as a favourite. **Pass:** nothing appears over the top bar, and after Back the
+      card list shows the new order.
+- [ ] The strip behind the top bar looks the same with the game's window open as it did before this change.
+- [ ] Open a game, press Back, open another, five times quickly. **Pass:** the Arcade never comes back empty.
+- [ ] Repeat the look test in the Arena, and with the Maelstrom's window. Start a match from the window, return to the menu and
+      open the Arcade: the cards are all there.
+
 ## 🔴 The first six forest cells (2026-12-24, `claude/forest-cells-1`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{shycrowns,strangler,scaletrees,redwoods,dragonsblood,mangrove}.py`. Judged from
