@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Edge, It Was a Hill This Morning**: Up past the ladder, round the flame on the side away from the draught, and down the wall before the wall comes with you.
+2. **Here It Comes**: Follow the orange up from the boiler as far as it has got, then wait with everybody else until it goes tick.
+3. **We Turn It Round on Tuesdays**: In behind the lamps, round the folded dark, and once past the handle. Do not lean on it, or it will be morning.
+4. **He Says There Is an Outside**: Past the lamp and once round under the good pictures, and look out of the hole when he is not in it.
+5. **It Was Much Further Away on Saturday**: Low over the washing with your wing nearly on the sky, round the knot at the bottom, and back up between the poles.
+6. **We Only Came for the Winter**: Up the stairs with the mice, along the third shelf, and round the inside of the bow. Do not sneeze until you are out.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says". Never run in Unity. Toy Box, Cell Selector.

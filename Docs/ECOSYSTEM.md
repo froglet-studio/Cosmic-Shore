@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter** (2026-12-25), six cells:
+
+- **Mind the Edge, It Was a Hill This Morning**: The square has gone soft and the bandstand is sitting down. Mind the edge, says the man with the ladder, it was a hill this morning.
+- **Here It Comes**: It is dark and everybody has their hats on. Here it comes, says somebody near the boiler, and the whole town ticks.
+- **We Turn It Round on Tuesdays**: It is all brackets and lamps in here and the dark side is folded up. We turn it round on Tuesdays, says the man with the handle.
+- **He Says There Is an Outside**: The walls are cream and there is a nice yellow sofa. He says there is an outside, says the lamp, and somebody taps.
+- **It Was Much Further Away on Saturday**: The sky is very close and it has a wrinkle in it. It was much further away on Saturday, says the lady with the washing.
+- **We Only Came for the Winter**: There are eleven beds and a staircase cut in the flour. We only came for the winter, says the mouse, putting up another shelf.
+
 **Over, Under, and Mind the Pub, It Will Show If You Pull That, That Was a Flat, Go Round Again, Not So Hard, You Will Have the Church Over, That Is Him with the Fork, Five More Minutes, It Says** (2026-12-25), six cells:
 
 - **Over, Under, and Mind the Pub**: They began in the spring and they have got to the North Sea. Over, under, and mind the pub, says the one in front.
