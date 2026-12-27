@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been in the Same Tent Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been in the Same Tent
+  Description: There was a list and everybody's dad was on it, and hers was on it, and he was old and he was not very well. And she had not got a big brother. So she went to the shops. She got a horse at one shop and a saddle at another one, and she got a bridle, and a whip. And she did her hair like a man and she put on his armour and she went instead. And she was gone for twelve years. And she was really good at it. And they got back, and the emperor was giving everybody prizes, and he said, what would you like. And she said, a camel, a fast one, so that I can go home. And her little brother was sharpening the knife for the pig. And she went upstairs and she put on her old dress, and she did her hair in the window, and she came out. And all of her friends from the army were there. And they said, we were with you for twelve years. And she said, when two rabbits are running can you tell which is which.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f373538864c438b8f7e89880bb17f64, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b79e425141c98c4675c111346e6215d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e91fdcc14a01270a9ae6762660a10be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 66637200
+    RestlessExitVolume: 66634000
+    FrenzyEnterVolume: 66683600
+    FrenzyExitVolume: 66674000

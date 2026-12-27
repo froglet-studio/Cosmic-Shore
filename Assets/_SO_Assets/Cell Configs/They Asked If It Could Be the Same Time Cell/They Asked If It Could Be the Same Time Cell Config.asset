@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Asked If It Could Be the Same Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Asked If It Could Be the Same Time
+  Description: Two men came and they were all wet, and they had knocked on a thousand doors. And everybody said no. And there was a little house at the end with a straw roof, and there were two old people in it, and they had got married in it. And they said, mind your heads. And she blew on the fire. And the table had a short leg, and she put a bit of pot under it. And they had cabbage and one egg each, and wine that was not very good. And they had got a goose, and it was their only one, and they went to catch it for them, and they are old, and it is a goose, and it ran all round the kitchen, and it hid behind the men. And they poured the wine out, and they looked, and the jug was still full. And they looked at each other. And one of the men said, we are not really men. And he said, what would you like? You can have anything. And they went off in the corner and they whispered. And they said, we do not want one of us to have to see the other one's funeral. And that was all. And then ever so long after, they were on the step, and he saw that she had got leaves. And she saw that he had. And they said goodbye, and they both said it at once. And there is a bench in the park, and it has got two names on it and only one of them has got a second number. And he sits on it. He does the crossword and he leaves her side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 25d3c8e7c2c596bbd983f68fa00a75fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36c72a73f6200b5c6f615803e22ccee8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 921a81bc8e6d167ca098b954f84d01a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 29381200
+    RestlessExitVolume: 29378000
+    FrenzyEnterVolume: 29427600
+    FrenzyExitVolume: 29418000

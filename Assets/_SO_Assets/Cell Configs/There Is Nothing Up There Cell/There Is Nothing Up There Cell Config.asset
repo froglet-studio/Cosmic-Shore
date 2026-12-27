@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing Up There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing Up There
+  Description: The core is the oldest root, and he is in the chair. They have been looking into it for two hundred years. It is said that there is something above. It is said that it is green, and that it moves about, and that it is a good deal bigger than they are, and that they are only holding on to the end of it. They have had a vote, and there is not. The worm has been up. He went on Thursday, and it was wet, and it was very bright, and something with a beak tried to talk to him. He has brought back a leaf. They have passed it round. It has been found to be a root of an unusual kind. The carrot has not said a word all afternoon. He has got his hat on, and he will not take it off. He has always had a feeling at the top of his head as if there was a draught.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec58144466ec00591f032757474711f1, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31030dafbae9101a2113948d53d77c95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa9d842d7dfce13e223890e0359d2a5e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 71667200
+    RestlessExitVolume: 71664000
+    FrenzyEnterVolume: 71720600
+    FrenzyExitVolume: 71711000

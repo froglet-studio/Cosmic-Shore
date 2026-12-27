@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants to Know if You Got Any Socks Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants to Know if You Got Any Socks
+  Description: In Iceland there are thirteen of them, and they come down from the mountain one at a time, one every night. And one of them licks the spoons, and one of them slams the doors, all night, and one of them just looks in at the window. One steals the sausages. One has got stiff legs and he bothers the sheep. And their mum is a troll. And their mum has got a cat. And it is bigger than your house. It is black, and it has got eyes like lamps and big sharp whiskers, and it walks about in the snow on Christmas Eve, and it looks in at all of the windows to see what everybody got. And if you got something new to wear, that is all right. It goes to the next one. It can be anything. It can be socks. And if you did not get anything new to wear it eats your dinner. And then it eats you. So everybody has to finish the wool before Christmas, that was the idea. And that is why, when somebody gives you socks, you should say thank you, and mean it, and hold them up where it can see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d7c34c522b7805e2c4a5fdcd99b2ec1, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9314b22ca3d37ac864ff6fed34bf4a1d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4b324b8aa052a804d1f2c07fade88aa7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 121654200
+    RestlessExitVolume: 121651000
+    FrenzyEnterVolume: 121700600
+    FrenzyExitVolume: 121691000

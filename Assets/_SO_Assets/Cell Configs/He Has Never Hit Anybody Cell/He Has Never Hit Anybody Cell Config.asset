@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Never Hit Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Never Hit Anybody
+  Description: He has got driving gloves. He has got a cushion, and a flask, and he looked under the car before he got in. The core is the big ball of lamps over the track. When the music began he put his arm out, and waited for a gap, and pulled off nicely, and he has kept to eight miles an hour and to the left ever since. There is a queue behind him now. The nun has been trying to pass since the second corner. The boy with the candy floss has leaned on his horn, and there is no horn. A sergeant of police has joined on at the back without quite knowing why. He came to the zebra crossing. He brought that himself, in a roll. He has stopped at it, and he is letting a duck go over, and he has lifted one finger from the wheel to the duck. It is sixty years without a scratch. His wife says that he is only happy here. Everywhere else, he says, they drive like lunatics.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b816347e0dda360e6774bbed1d4a2ce2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2701d3b8c82bdbdd8a1809dee55e4117, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 57274200
+    RestlessExitVolume: 57271000
+    FrenzyEnterVolume: 57328600
+    FrenzyExitVolume: 57319000

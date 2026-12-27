@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got a Cup and He Threw It Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got a Cup and He Threw It Away
+  Description: He had a house and he did not want it. So he got a jar, one of the big ones for oil, and he put it on its side in the middle of the town, and he lived in that. And he had a stick and a bag and a cup. And then he saw a boy having a drink with his hands. And he said, a child has beaten me, and he threw the cup away. And he used to go round in the daytime with a lamp, and it was lit, and he put it up to people's faces. And they said, what are you doing? And he said, I am looking for an honest man. And he hugged statues in the winter to get used to it. And there was a king, and he was the king of nearly everywhere, and he was only twenty. And everybody went to see him and this man did not. So the king came to him. And he had got all of his soldiers, and he stood right in front, and he said, I am the king. And he said, I am the dog. And he said, you can have anything that you want, what would you like? And the man looked up at him, and he said, could you just move over a bit. You are in my sun. And they all laughed. And the king did not laugh. He said, if I was not me, then I would like to be him. And my uncle has got a van, and he lives in it, by the sea. And everybody is always saying have you got somewhere yet. And he says, yes, look, it has got a door on both sides.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fe6e15b8ec6a78016beb75cb4ca1c70d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2b78419b79483d95a0425c84f453b9e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f67589678ff5fce4a3b273ed2e6ace41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 43813200
+    RestlessExitVolume: 43810000
+    FrenzyEnterVolume: 43860600
+    FrenzyExitVolume: 43851000

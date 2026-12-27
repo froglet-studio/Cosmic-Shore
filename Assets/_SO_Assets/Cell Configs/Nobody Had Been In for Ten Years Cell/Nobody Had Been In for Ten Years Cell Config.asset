@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Been In for Ten Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Been In for Ten Years
+  Description: There was a wall and there was not a door in it. And she had walked right round it. She was a very cross girl, and she had not got anybody, and it was a massive house, and there was somebody crying in it at night and they said that it was the wind. And the gardener said that there was a door, but you are not to go poking your nose in. And the robin was on the other side of it. And it hopped along, and it sat on some earth, and there was a bit of metal sticking up. And it was a key. And then it was days. And then it was windy, and it blew all of the ivy sideways, and there was a doorknob, right there under her hand. And she looked behind her and nobody was coming. And it was all grey inside. It was roses, and they had climbed up over everything and they had let go of the wall and they hung down like curtains, and you could not tell if it was all dead. And she got down on her knees. And there were little green points. And she did not tell anybody, she only moved the grass, so that they could breathe. There is a bit behind the garages, and I am not telling you which garages.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a598a4212a504a2194ff54c7ceb733d4, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9165eec07740455900b6f1f35d10de94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84d21e1166982dd1db039ec2ec4f9a7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 78488200
+    RestlessExitVolume: 78485000
+    FrenzyEnterVolume: 78534600
+    FrenzyExitVolume: 78525000

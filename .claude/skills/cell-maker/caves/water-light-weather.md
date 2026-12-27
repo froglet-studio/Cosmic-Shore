@@ -71,3 +71,8 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **The bottom of a river** (They Are Still Finding Them in the River): two boats seen from below with pieces of ice round them, weed that all leans one way, and mud in ripples.
 - **Glass bottles** (Three of Them Rang So It Is Going to Be a Bad One): twelve thin upright lines and five rings in the pale team, open between them, with water at the bottom in one team and the animal in another. They read as glass from the way in, which a closed shell never did.
 - **Lightning** (The Bulbs Are in the Grass and They Are Not Plugged In): a line of short prisms that bends one way and then the other, with thinner branches at every second bend and branches on those. All in one team, out to the edge of the cell. It is the strongest first sight of any of these places.
+- **A cloud** (Who Put This In) is a plain pale ball with curls all round its outline, each a ring in cyan with paler rings in it, and pink cheeks. Its tap stands where a nose would.
+- **The night as cloth**: a long quilt in two of the teams, hanging a little in the middle, with one constellation drawn across it in gold rings and bars.
+
+- **A river** is three plates across and two raised edges at each of 330 steps along a path, with short waves on every ninth. Let it swing in and out as well as up and down, and end it in a ring round the core.
+- **A ceiling of sand seen from below** is level rings of plates that tip up and down by turns, in two teams, with boots coming through.

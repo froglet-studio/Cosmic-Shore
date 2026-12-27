@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Was Quite Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Was Quite Warm
+  Description: He was up on a pole and he was gold all over, and he had a red stone on his sword and two blue ones for his eyes. And there was a swallow, and he was late. All of the others had gone to Egypt. He only stopped for one night, and he got under the feet, and a drop fell on him, and there was not a cloud. It was the statue. And he said, I can see all of it from here, I can see a boy and he has got a temperature and they have only got river water. Will you take him my ruby? And he said, I am supposed to be in Egypt. And he took it. And he said that it was funny, he felt quite warm, and it was freezing. And then it was one more night, and it was an eye. And then it was the other eye. And he said, now I can not see, and the swallow said, I will stop with you then. And he did all of the gold, he picked it off a leaf at a time, and he took it round. And then it snowed. And he had just got enough left to get up on to his shoulder. And something went crack, inside, and it was the heart, and it had gone right in half. And in the morning the mayor said, how shabby, take it down. And they melted him, and the heart would not melt. So they threw it on the rubbish and the bird was already there. And my grandad was reading it to me, and he stopped, and he said, you do the last bit. I do not think that he had got his glasses.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c465c27e3e6f4f2b36693f307a95a6e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0cc1c068df0aceb1fe723a59ba7144c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 46803200
+    RestlessExitVolume: 46800000
+    FrenzyEnterVolume: 46850600
+    FrenzyExitVolume: 46841000

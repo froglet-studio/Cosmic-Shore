@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went to the City in a Bowl Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went to the City in a Bowl
+  Description: They had wanted one for a long time and they had said, even if it is only a little one. And it was one inch. And he did not get any more. So when he was big, but he was not big, he said, I am going to be a soldier. And his mum gave him a needle for a sword, and a bit of straw to keep it in, and he had a rice bowl for a boat, and he rowed it with a chopstick. And it was a long way, and he got to a lord's house, and he shouted, and the lord nearly trod on him. And he looked after the lord's daughter. And there was a demon on the road, a great big one, and it wanted her, and it picked him up and it swallowed him. And he had still got his needle. So he went all round the inside of it, poking. And it spat him out and it ran off, and it left its hammer behind. And it was a magic one. And she hit the floor with it and she said, get big. And he did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d71469e257dcf144ef5ee8c57490b38c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 689fb064e5e709a5e14fc2082a7dd098, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ffb7ce106f0ab3678c3d044c31a44c28, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f17efd669cc1e08d1e303b28d882f7f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 39752200
+    RestlessExitVolume: 39749000
+    FrenzyEnterVolume: 39798600
+    FrenzyExitVolume: 39789000
