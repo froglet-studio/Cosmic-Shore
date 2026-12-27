@@ -17,7 +17,7 @@ KEY = "hermits"
 SEED = 139
 NAME = "Next in Line"
 DESCRIPTION = "A giant hermit crab has taken the core for its shell, and the rest are queueing by size for the one it left. Weave between its legs, then follow the line down to the smallest."
-PARTS = {"nucleus": "Hermitcrab", "membrane": "Ammonites", "cytoplasm": ("Tideline", "streams"), "sky": "Parasols"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Ammonites", "cytoplasm": ("Tideline", "streams"), "sky": "Sideways"}
 ORIGIN = {
     "maker": "a line of living hermit crabs, all changing houses on the same day",
     "today": "a creature's body is its own for life, and what the dead leave is only eaten",

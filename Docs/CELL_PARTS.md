@@ -768,6 +768,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Courthouse | a court in session, the cells underneath | still | judges, wigs, quarrels, scores, police |
 | Racecourse | the races, with the grandstand full | still | horses, running, hats, tickets, contests |
 | Swamphouse | a house on stilts in a swamp | still | herons, turtles, frogs, moss, crocodiles |
+| Highbridge | a great bridge being painted, a liner going under it | still | crossings, boats, roads, long spans |
+| Drillrig | an oil rig in weather, and what it stands over | still | deep water, pipes, engines, fire |
+| Giantskitchen | a giant's kitchen while he is out | still | food, cheese, cups, very small thieves |
+| Cathedralworks | a cathedral half built, the crypt under it | still | stone, bells, arches, long jobs |
+| Colosseum | an arena, with the lifts and the lions underneath | still | contests, horns, crowds, big cats |
+| Templesteps | a stepped temple in the jungle, and a way in | still | jungles, snakes, parrots, buried things |
+| Allotments | the allotments, from above and from below | still | vegetables, sheds, worms, moles |
+| Scrapyard | a scrapyard with a crane and a robot | still | cars, iron, springs, things that broke |
+| Balloonmorning | a morning of balloons, one of them a cow | still | sky, wind, heights, clouds |
+| Musicfestival | a music festival in the mud | still | music, drums, dancing, crowds, tents |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1378,6 +1388,14 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Leafcarriers | ants with leaves a good deal bigger than they are | leaves, insects, fungus, gardens |
 | Bambootime | pandas, having lunch | bears, bamboo, grass, honey |
 | Longwaydown | cable cars, with the mountains a long way down | mountains, snow, valleys, ice, lines |
+| Silentrunning | submarines, up for a look round | deep water, squid, whales, wrecks, secrets |
+| Highwatermark | sandcastles, with a bucket and a spade | beaches, tides, stones, holidays |
+| Highboard | somebody going off the high board | pools, ladders, cliffs, jumping |
+| Threeriddles | sphinxes on their plinths | deserts, cats, lions, questions |
+| Sideways | crabs with both claws up | shells, rock pools, claws, armour |
+| Twentytofive | cockerels crowing | hens, eggs, farms, early mornings |
+| Nothingtoday | somebody in a hammock between two palms | islands, sleep, palms, warm nights |
+| Backbymorning | spiders in the middle of their webs | silk, thread, looms, cages |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1413,7 +1431,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** A hundred and thirty-six outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** A hundred and forty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
