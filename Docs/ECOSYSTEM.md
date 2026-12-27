@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is One Mistake and It Is on Purpose, Hold Up the Baby So He Can See, Which End Is the Front, It Has Only Had a Small One, The Horse Knows All the Words by Now, You Can Stay in Bed for This Part** (2026-12-25), six cells:
+
+- **There Is One Mistake and It Is on Purpose**: A carpet as high as a house is still on its loom, and thirty people are sitting on three planks in front of it, tying the knots.
+- **Hold Up the Baby So He Can See**: A steam train full of soldiers comes into a station with a round glass roof, and both of the platforms are full of people with flags.
+- **Which End Is the Front**: Seven warships lie in a harbour, painted in stripes and zigzags so that nobody can tell which way they are going, and two of them have run into each other.
+- **It Has Only Had a Small One**: An aeroplane as fat as a barrel has its whole nose swung open to one side, and twenty people are pushing another aeroplane in at the front.
+- **The Horse Knows All the Words by Now**: A horse walks a stone wheel round a ring of apples, and nine people hang on the end of a whole tree to press the juice out.
+- **You Can Stay in Bed for This Part**: A sleeping train is being pushed on to a ship three coaches at a time, side by side, through a front that swings up like the front of a helmet.
+
 **You Have Never Seen It from This Side, As Tall as Whoever Is Under It, He Always Stops Just There, The Last One Went Through the Floor, The Fire Is Behind You, Whoever Is Still Dry** (2026-12-25), six cells:
 
 - **You Have Never Seen It from This Side**: You are inside a glass ball with all of the countries of the world painted on it, with lamps behind them, and a glass bridge goes through from one side to the other.
