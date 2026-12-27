@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Have Anything Stronger Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Have Anything Stronger
+  Description: Good evening, he said. He said it from the pavement, and then he waited, and it was a while before Mr Pettifer thought to say, do come in. The core is the Count. He would like something for the sun. He is going away for the first time in four hundred years, with a coach party, to Margate. Mr Pettifer has shown him the factor thirty. The Count has read the back of the bottle, holding it a long way off, and he has asked, very politely, if there is anything stronger. Mr Pettifer has shown him the factor fifty. That one is for babies. There is a pause. He has already got the hat, and the other hat to go on top, and a pair of gloves, and a windbreak. He has bought a small bucket. He has never seen the sea with the light on. Mr Pettifer has gone into the back, and he has come out with a tin of paint. It is white. It is for boats. The Count has gone quite pink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 081b71ea38d0717b89b94645653db024, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c520c1ac48efb76178b2f4e388b3134a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 64756200
+    RestlessExitVolume: 64753000
+    FrenzyEnterVolume: 64810600
+    FrenzyExitVolume: 64801000

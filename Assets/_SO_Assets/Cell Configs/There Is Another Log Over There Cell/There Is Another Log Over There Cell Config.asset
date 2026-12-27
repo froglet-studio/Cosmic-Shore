@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Another Log Over There Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Another Log Over There
+  Description: There's one log and the sun's on it. So the first one gets out, and it takes him ten minutes, and he gets his neck out and all four feet and his toes spread, and he shuts his eyes. Then there's a second one. There's plenty of log. She doesn't want log, she wants to be higher up, there's more sun higher up. So she gets on him. And that's how it starts. There's eleven now. Number four's the wrong way round. Number seven has got her foot in somebody's face and she knows. Every so often one of them moves a leg and there's a sort of clonk all the way along, and everybody waits. There's another log over there, exactly the same, and it's empty. If you cough they all go in, all of them, one after the other, plop, plop, plop, and there's the first one, blinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53e354dda594b5fce5d2c3a0cdd96b6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dfb59820d19dd404710c4bad6fd6a869, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 31309200
+    RestlessExitVolume: 31306000
+    FrenzyEnterVolume: 31359600
+    FrenzyExitVolume: 31350000
