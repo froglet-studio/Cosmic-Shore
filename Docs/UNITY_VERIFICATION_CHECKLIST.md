@@ -1167,6 +1167,33 @@ inspector; the species should appear in its place and the shapeshifter be drawn 
 
 ---
 
+### 🔴 The Manta on PC: the mouse schemes get Yawstery and Soar, and Time speeds the trigger turn (`claude/ys-manta-1227-4febc7`, 2026-12-27, Yash) — COMPILED IN AMOEBIUS (live compile of the game's own source), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT FLOWN
+
+**What landed.** Two fixes in `MantaAnalogTurnBoostExecutor` (the per-frame trigger turn and Soar every device but
+touch uses) and one wire on `Manta.prefab`:
+- The executor named only the pad and the keyboard, while `R_VesselActionHandler.OverridesFor` also sends DualMouse and
+  MouseKeyboard to the gamepad overrides, where the Manta binds nothing else. A mouse-flown Manta had no Yawstery and no
+  Soar. It now runs on every device but touch.
+- Time's turn dial (`YawsteryActionSO.turnRateMultiplier`, x1 at rest to x1.5 at Time 10, the Time card's "whips the flat
+  turns round faster") was read only by the touch turn. The executor has a new `yawsteryTuning` field, wired on the prefab
+  to `YawsteryAction-Right.asset`, and multiplies its 60 degrees a second by that dial. An AI Manta turns through the same
+  line, so its Yawstery pivot also tightens with Time.
+
+1. Run EditMode `MantaAutopilotDriveTests` (four new: `TriggerYaw_AtRest_IsTheAuthoredRate`,
+   `TriggerYaw_FollowsTheTimeDial_AndNeverReverses`, `MantaPrefab_WiresTheTriggerTurnToTheYawsteryDial`,
+   `EveryTriggerDevice_ReachesTheTriggerTurn`), then `RedlineCourseTests` and `TrailSpeedShapeTests` (unchanged, they read
+   the same prefab).
+2. Open `Manta.prefab`: the `MantaAnalogTurnBoostExecutor` shows **Yawstery Tuning = YawsteryAction-Right**.
+3. Redline I1 (Time at rest), keyboard: hold Right Shift alone for a full circle and time it. Expected about 6 s
+   (60 degrees a second).
+4. Redline I2 or higher (the hull starts at Time 5): the same circle. Expected about 4.8 s (75 degrees a second), and both
+   Shifts together Soar.
+5. Only with two mice and `MouseFlightConfigSO.DualMouseRawInput` on (off by default), Redline I2: the right button of
+   each mouse is its trigger; one turns the Manta and both together Soar. Before this change neither did anything.
+6. Phone or touch: Yawstery and Soar unchanged (the touch path is not touched).
+
+---
+
 ### 🔴 The Manta: a prism hit bleeds its Soar; Redline: a garden of ruins at every intensity (`claude/manta-collision-redline-courses`, 2026-12-09, Garrett) — COMPILED WITH UNITY'S ROSLYN (unity_refcompile), REDLINE TESTS RUN HEADLESS, NOT COMPILED IN UNITY, NOT FLOWN
 
 **What landed.**
