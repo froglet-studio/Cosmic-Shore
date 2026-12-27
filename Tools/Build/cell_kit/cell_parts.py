@@ -3,7 +3,7 @@
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
-    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus, then of the wall and sky, each cell's own prisms hide
     python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
@@ -1016,6 +1016,24 @@ def covered(layout, rays=1500):
     return float((ray @ (at[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
 
 
+def sky_hidden(layout, rays=400, stands=6, out=620):
+    """How much of its wall and sky the cell's own prisms hide from a pilot, 0 to 1: the same rays, from `stands` places
+    round the middle, `out` units from it, each prism a disc of its broad face's area."""
+    k = np.arange(rays) + .5
+    z, turn = 1 - 2 * k / rays, np.pi * (1 + 5 ** .5) * k
+    ray = np.c_[np.sqrt(1 - z * z) * np.cos(turn), np.sqrt(1 - z * z) * np.sin(turn), z]
+    at, size = np.asarray(layout["pos"], float), np.sort(np.asarray(layout["size"], float), axis=1)
+    broad = np.sqrt(size[:, 1] * size[:, 2] / np.pi)
+    seen = []
+    for a in 2 * np.pi * np.arange(stands) / stands:
+        off = at - (out * np.cos(a), 120 * np.sin(2 * a + 1), out * np.sin(a))
+        far = np.linalg.norm(off, axis=1)
+        near = far > 1
+        width = np.minimum(broad[near] / far[near], 1.2)
+        seen.append((ray @ (off[near] / far[near, None]).T > np.cos(width)).any(axis=1).mean())
+    return float(np.mean(seen))
+
+
 def main(argv):
     if argv[:1] == ["covered"]:
         import cell
@@ -1024,8 +1042,9 @@ def main(argv):
             path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
             if os.path.exists(path):
                 with open(path, "rb") as fh:
-                    hidden = covered(world.decode(fh.read()))
-                print(f"{hidden:4.0%}  {m.KEY:<24}{(getattr(m, 'PARTS', None) or {}).get('nucleus', 'the shared nucleus')}")
+                    layout = world.decode(fh.read())
+                parts = getattr(m, "PARTS", None) or {}
+                print(f"{covered(layout):4.0%} {sky_hidden(layout):4.0%}  {m.KEY:<24}{parts.get('nucleus', 'the shared nucleus')} / {parts.get('sky', 'the shared sky')}")
         return 0
     if argv == ["twins"]:
         import cell
