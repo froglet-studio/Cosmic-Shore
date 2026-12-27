@@ -16725,6 +16725,21 @@ And ten more, from caterpillars going round a flowerpot to a flying fox having a
 
 They ask for a line with no front to it, a house with ninety front doors, an animal that is only cross with some people, and a bed that can be carried home.
 
+And ten more, from two storks saying hello to an aardwolf at a termite hill:
+
+- **They Do This Every Time He Comes In**: two storks on their nest, one each side of the core, throwing their heads back.
+- **Not Before It Gets Dark**: an ocelot asleep over a branch, with its arms and legs hanging down either side of the core.
+- **It Did Say Something About Cats**: a jaguar coming down over the core on to a caiman.
+- **That One Was There a Minute Ago**: under a row of carrots, with a gopher pulling the core down by the root.
+- **She Leans on Him on Purpose**: the bottom of a carthorse's foot, with the core in the middle of the shoe.
+- **He Has Had a Little Operation**: a dog in a plastic cone, looking straight at you, and the core is its nose.
+- **All Ears and No Eyes to Speak Of**: a bilby standing over the core, with its burrow going down in a corkscrew.
+- **Saint Peter Has Got Pigeon on Him**: straight down on four falcon chicks on a cathedral ledge with their mouths open.
+- **It Does It With Its Tail**: a snipe diving round the core and humming with its tail feathers, and the rings are the noise.
+- **It Is a Hyena, but Do Not Say So**: an aardwolf licking a termite hill with its mane up.
+
+They ask for a hello from somebody with no voice, a thief who works from underneath, a dog that can only see forwards, and a noise you can fly through the rings of.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
