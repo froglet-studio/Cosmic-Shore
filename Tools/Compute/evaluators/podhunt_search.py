@@ -8,7 +8,9 @@ rung; fitness = mean over the rungs + half the worst rung. Also reported: petals
 Charge score, SILENCE.md section 6) and the time to win. The empty candidate {} is the shipped asset (no override).
 Candidates come from a JSON list (--candidates) or a seeded random walk round the best so far (--walk N). Every match
 is appended to --log as it lands ("kind": "match") and every candidate when its rungs are done ("kind": "candidate"),
-so a search can be stopped and read (--report) at any time.
+so a search can be stopped and read (--report, --markdown) at any time, and started again with the same command: a
+match or a candidate already in the log is not flown twice. --drop stops a candidate after its first seed when it is
+under the shipped asset's score on that seed.
 
     python3 Tools/Compute/evaluators/podhunt_search.py --candidates c.json --log s.jsonl [--level Legendary] [--seeds 1]
     python3 Tools/Compute/evaluators/podhunt_search.py --walk 12 --log s.jsonl
@@ -45,40 +47,95 @@ def to_overrides(genes):
     return [{"asset": SETTINGS, "fields": fields}]
 
 
-def match_row(race, genes, level, seed):
+def match_row(race, genes, level, seed, limit_s):
     secs = race.get("race_s") or 0
     seats = race.get("seats") or []
     mins = secs / 60 if secs > 0 else 0
     per = lambda key: round(statistics.mean(s.get(key, 0) for s in seats) / mins, 3) if mins and seats else 0.0
     return {"kind": "match", "genes": genes, "level": level, "seed": seed, "intensity": race["intensity"],
-            "outcome": race.get("outcome"), "secs": round(secs, 1), "bpm": per("points"), "ppm": per("petals_taken"),
-            "points": [s.get("points", 0) for s in seats], "petals": [s.get("petals_taken", 0) for s in seats]}
+            "limit_s": limit_s, "outcome": race.get("outcome"), "secs": round(secs, 1), "bpm": per("points"),
+            "ppm": per("petals_taken"), "points": [s.get("points", 0) for s in seats],
+            "petals": [s.get("petals_taken", 0) for s in seats]}
 
 
-def evaluate(genes, level, seeds, limit_s, intensities, log):
-    matches, wall, commit = [], 0.0, None
-    for intensity in intensities:
-        for seed in seeds:
-            res = pj.judge(2, 1, [intensity], limit_s, seed, to_overrides(genes), difficulty=level, workers=1)
-            wall, commit = wall + res["wall_s"], res["engine_commit"]
-            rows = [match_row(r, genes, level, seed) for r in res["races"]] or [
-                {"kind": "match", "genes": genes, "level": level, "seed": seed, "intensity": intensity,
-                 "outcome": "no-result", "secs": 0, "bpm": 0.0, "ppm": 0.0}]
-            for row in rows:
-                row["wall_s"] = res["wall_s"]
-                append(log, row)
-                print(f"  I{intensity} seed {seed}: {row['outcome']} {row['secs']} s, blasts/seat/min {row['bpm']}, "
-                      f"petals/seat/min {row['ppm']}, wall {res['wall_s']} s", flush=True)
-            matches += rows
-    per = {i: statistics.mean(m["bpm"] for m in matches if m["intensity"] == i) for i in intensities}
-    fit = statistics.mean(per.values()) + 0.5 * min(per.values())
-    return {"kind": "candidate", "genes": genes, "level": level, "seeds": list(seeds), "limit_s": limit_s,
-            "fitness": round(fit, 3), "per_rung": {f"I{i}": round(v, 3) for i, v in per.items()},
-            "petals_per_rung": {f"I{i}": round(statistics.mean(m["ppm"] for m in matches if m["intensity"] == i), 3)
-                                for i in intensities},
+def key(genes):
+    return json.dumps(genes, sort_keys=True)
+
+
+def fly(genes, level, seed, intensity, limit_s, log):
+    """One match, one process. A match already in the log (same genes, level, seed, rung, limit) is reused, so a
+    stopped search carries on where it was. A match with no result is flown once more before it counts as zero."""
+    for m in read_log(log, "match"):
+        if (key(m["genes"]), m["level"], m["seed"], m["intensity"], m.get("limit_s")) == \
+                (key(genes), level, seed, intensity, limit_s) and m["outcome"] in ("ended", "timeout"):
+            return m
+    for attempt in (1, 2):
+        res = pj.judge(2, 1, [intensity], limit_s, seed, to_overrides(genes), difficulty=level, workers=1)
+        row = (match_row(res["races"][0], genes, level, seed, limit_s) if res["races"] else
+               {"kind": "match", "genes": genes, "level": level, "seed": seed, "intensity": intensity,
+                "limit_s": limit_s, "outcome": "no-result", "secs": 0, "bpm": 0.0, "ppm": 0.0})
+        row["wall_s"], row["engine_commit"] = res["wall_s"], res["engine_commit"]
+        append(log, row)
+        print(f"  I{intensity} seed {seed}: {row['outcome']} {row['secs']} s, blasts/seat/min {row['bpm']}, "
+              f"petals/seat/min {row['ppm']}, wall {res['wall_s']} s", flush=True)
+        if row["outcome"] in ("ended", "timeout"):
+            break
+    return row
+
+
+def composite(per_rung):
+    return statistics.mean(per_rung) + 0.5 * min(per_rung)
+
+
+def summarise(genes, level, limit_s, intensities, matches, dropped=False):
+    seeds = sorted({m["seed"] for m in matches})
+    rung = lambda i, f: statistics.mean(m[f] for m in matches if m["intensity"] == i)
+    by_seed = {s: composite([m["bpm"] for m in matches if m["seed"] == s]) for s in seeds}
+    return {"kind": "candidate", "genes": genes, "level": level, "seeds": seeds, "limit_s": limit_s,
+            "fitness": round(composite([rung(i, "bpm") for i in intensities]), 3),
+            "fitness_by_seed": {str(s): round(v, 3) for s, v in by_seed.items()},
+            "per_rung": {f"I{i}": round(rung(i, "bpm"), 3) for i in intensities},
+            "petals_per_rung": {f"I{i}": round(rung(i, "ppm"), 3) for i in intensities},
             "win_s": {f"I{i}": [m["secs"] for m in matches if m["intensity"] == i and m["outcome"] == "ended"]
                       for i in intensities},
-            "wall_s": round(wall, 1), "engine_commit": commit}
+            "dropped": dropped}
+
+
+def evaluate(genes, level, seeds, limit_s, intensities, log, drop_below=None):
+    """Seeds outside, rungs inside. With drop_below, a candidate whose first seed scores under it on the rungs flown is
+    dropped there: its other seeds are not flown."""
+    matches = []
+    for n, seed in enumerate(seeds):
+        matches += [fly(genes, level, seed, i, limit_s, log) for i in intensities]
+        if n == 0 and drop_below is not None and len(seeds) > 1 and \
+                composite([m["bpm"] for m in matches]) < drop_below:
+            return summarise(genes, level, limit_s, intensities, matches, dropped=True)
+    return summarise(genes, level, limit_s, intensities, matches)
+
+
+def shipped_first_seed(log, level, seed, limit_s, intensities):
+    rows = [m for m in read_log(log, "match") if not m["genes"] and m["level"] == level and m["seed"] == seed
+            and m.get("limit_s") == limit_s and m["outcome"] in ("ended", "timeout")]
+    got = {m["intensity"]: m["bpm"] for m in rows}
+    return composite([got[i] for i in intensities]) if all(i in got for i in intensities) else None
+
+
+def markdown(log):
+    """The compact table for PODHUNT.md: the latest row of each candidate at each (level, seeds, limit)."""
+    latest = {}
+    for r in read_log(log):
+        latest[(key(r["genes"]), r["level"], tuple(r["seeds"]), r["limit_s"])] = r
+    out = ["| Candidate | Seeds | Match | Composite (by seed) | Blasts a seat a minute I1 / I2 / I3 / I4 | "
+           "Petals a seat a minute I1 / I2 / I3 / I4 | Won (s) |", "|---|---|---|---|---|---|---|"]
+    for r in latest.values():
+        name = ", ".join(f"`{k}` {v}" for k, v in sorted(r["genes"].items())) or "shipped"
+        wins = "; ".join(f"{k} {', '.join(str(round(x)) for x in v)}" for k, v in r["win_s"].items() if v) or "none"
+        by = ", ".join(f"{v}" for v in r.get("fitness_by_seed", {}).values())
+        out.append(f"| {name}{' (dropped after its first seed)' if r.get('dropped') else ''} | "
+                   f"{', '.join(map(str, r['seeds']))} | {r['limit_s']:.0f} s | **{r['fitness']}** ({by}) | "
+                   f"{' / '.join(str(v) for v in r['per_rung'].values())} | "
+                   f"{' / '.join(str(v) for v in r['petals_per_rung'].values())} | {wins} |")
+    return "\n".join(out)
 
 
 def append(path, row):
@@ -114,7 +171,13 @@ def main():
     ap.add_argument("--limit", type=float, default=300)
     ap.add_argument("--log")
     ap.add_argument("--report")
+    ap.add_argument("--markdown", help="print the compact table of a log, for PODHUNT.md")
+    ap.add_argument("--drop", action="store_true", help="drop a candidate under shipped's first-seed score after "
+                    "its own first seed (shipped must be in the log on the same seed and limit)")
     a = ap.parse_args()
+    if a.markdown:
+        print(markdown(a.markdown))
+        return
     if a.report:
         for r in sorted(read_log(a.report), key=lambda r: -r["fitness"]):
             print(f"fit {r['fitness']:6.3f}  {r['level']:<9} seeds {r['seeds']}  blasts {r['per_rung']}  "
@@ -125,16 +188,21 @@ def main():
 
     def run(genes):
         print(f"candidate {genes or 'SHIPPED'}", flush=True)
-        row = evaluate(genes, a.level, seeds, a.limit, rungs, a.log)
+        done = [r for r in read_log(a.log) if key(r["genes"]) == key(genes) and r["level"] == a.level
+                and r["limit_s"] == a.limit and (r["seeds"] == seeds or r.get("dropped"))]
+        if done:
+            return
+        bar = shipped_first_seed(a.log, a.level, seeds[0], a.limit, rungs) if a.drop and genes else None
+        row = evaluate(genes, a.level, seeds, a.limit, rungs, a.log, bar)
         append(a.log, row)
-        print(f"fit {row['fitness']:6.3f}  {row['per_rung']}", flush=True)
+        print(f"fit {row['fitness']:6.3f}  {row['per_rung']}{'  DROPPED' if row['dropped'] else ''}", flush=True)
 
     if a.candidates:
         for genes in json.load(open(a.candidates)):
             run(genes)
     rng = random.Random(a.walk_seed)
     for _ in range(a.walk):
-        rows = [r for r in read_log(a.log) if r["level"] == a.level and r["seeds"] == seeds]
+        rows = [r for r in read_log(a.log) if r["level"] == a.level and r["seeds"] == seeds and r["limit_s"] == a.limit]
         best = max(rows, key=lambda r: r["fitness"])["genes"] if rows else {}
         run(walk_from(best, rng, a.scale))
 

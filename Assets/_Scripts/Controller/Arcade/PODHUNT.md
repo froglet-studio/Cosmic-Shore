@@ -77,6 +77,14 @@ Fitness 0.469 (mean 0.406 + half the worst rung 0.125). At these rates a domain 
 the target of 15, so no time to win is measured, and the AI helms take no petals at all. One seed: the seed-to-seed
 swing is not known.
 
+**The search, 300 s matches, three seeds a candidate** (Yash's go-ahead, 2026-12-27; Legendary, Orcas 2v2, seeds
+1-3, one process a match; a candidate under shipped after its first seed is dropped; this table is rewritten after
+every candidate, by the search itself):
+
+<!-- podhunt-search-table:start -->
+No candidate has finished yet.
+<!-- podhunt-search-table:end -->
+
 **The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
 
 | Run | Rung | Seed | Result | Wall |
