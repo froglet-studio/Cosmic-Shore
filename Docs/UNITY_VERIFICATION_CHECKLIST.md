@@ -1458,16 +1458,20 @@ A pilot who joined a party saw only themselves and the host for 17-20 s. Both jo
 - [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
 - [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
 
-### 🔴 Stoat: the audit pass on Ys-work - Mass gauge, Slingshot I1 beacon, card text (`claude/ys-stoat-1227-4332f5`, 2026-12-27, Yash) — NOT COMPILED OR FLOWN IN UNITY
+### 🔴 Stoat: the audit pass on Ys-work - Mass gauge, Slingshot I1 beacon, card text (`claude/ys-stoat-1227-4332f5`, 2026-12-27, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT FLOWN
 
 Ran: the Amoebius live compile of `Assets/_Scripts` (0 errors); the Stoat and Slingshot edit-mode tests in a scratch
 NUnit project against the Amoebius engine (186 of 188; the two that fail need Unity's `Resources.Load` and a
-GameObject); `author_stoat_assets.py --check`, `orrery_port.py --check`. Not run: a Unity compile, Unity's test runner,
-any flight. On PC: WASD flies, the mouse moves the hole reticle, left mouse button places a hole (RT), right mouse
+GameObject); `author_stoat_assets.py --check`, `orrery_port.py --check`; and Unity's own C# compiler (csc from the
+6000.3.17f1 editor, the editor's references and defines) on `Assembly-CSharp` and `Assembly-CSharp-Editor` of this
+branch after merging `Ys-work` at 97714bbfbc: 0 errors. Not run: a compile inside the editor, Unity's test runner, any
+flight. Amoebius could not fly a game on 2026-12-27 (its main menu load did not finish on today's `Ys-work`), so there
+is no AI or ladder data from this pass. On PC: WASD flies, the mouse moves the hole reticle, left mouse button places a hole (RT), right mouse
 button bites (LT), Space holds still.
 
-1. Toybox, Vessel Changer, Stoat. Place a hole on a trail so it swallows prisms: the **Mass card's gauge** fills as the
-   hole swallows (full at 3 prisms) and a stone is left when the hole dies. Before this change it never moved.
+1. Toybox, Vessel Changer, Stoat. Place a hole on a RIVAL's trail or on neutral prisms (your own trail does not
+   count): the **Mass card's gauge** fills as the hole swallows (full at 3 prisms) and a stone is left when the hole
+   dies. Before this change it never moved.
 2. Slingshot at I1: the "press here" beacon before a moon sits where the reticle can reach (85 u ahead, 35 u to the
    side). Pressing with the reticle on the beacon lays the hole on the moon, not short of it.
 3. Hangar or the vessel card: the Stoat's description names one black hole on the right stick and right trigger and the
