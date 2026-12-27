@@ -940,6 +940,11 @@ for the game's own lace on the spindle shader; it is not ported and is not meant
 
 **Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
 from the `--in-game` picture, in two drafts at most):
+- **Two animals and one thing between them** (2026-12-27; robins and one worm, boobies bill to bill, storks on one nest were
+  named by both judges on the first draft). With N = 2 the crystal is the thing they share: the middle of the worm, the point
+  where the bills meet, the ridge of the tent. The act names the animal, so pick one people already know from a picture.
+  It does not rescue a plain outline: eagles with locked talons came back as eagles, then crows, then parrots, and wasps
+  on a paper comb came back as honeybees every time.
 - **Fill as you draw, in the same loop**: every part is a closed outline, and one `K.fill` list at the end names them all. A solid first draft shows at
   once what the shape says; an open one hides a bad outline behind its lines.
 - **A slim body (an eel, an arm, a neck) is one middle line and a list of half widths**: `strip` in `heteroconger`, the arms in `amphioctopus`. Moving the
