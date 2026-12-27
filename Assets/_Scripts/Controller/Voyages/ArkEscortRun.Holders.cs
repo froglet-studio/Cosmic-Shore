@@ -25,6 +25,8 @@ namespace CosmicShore.Gameplay
     public sealed partial class ArkEscortRun
     {
         readonly List<IVessel> _holders = new();
+        // Every holder's name this run, kept after it leaves: a plate it shot can fall after it is gone.
+        readonly HashSet<string> _holderNames = new();
         int _holdersLeg = -1;
 
         /// <summary>The leg changed (<see cref="TrackLeg"/>): the last world's holders go home, the next world's take its core.</summary>
@@ -58,6 +60,7 @@ namespace CosmicShore.Gameplay
                 {
                     if (!_active || _holdersLeg != forLeg) { swapper.DespawnAiCompanion(vessel); return; }
                     _holders.Add(vessel);
+                    if (vessel?.VesselStatus is { } st && !string.IsNullOrEmpty(st.PlayerName)) _holderNames.Add(st.PlayerName);
                 });
                 sent++;
             }
@@ -85,6 +88,8 @@ namespace CosmicShore.Gameplay
             _holders.Clear();
             _holdersLeg = -1;
         }
+
+        bool IsHolderName(string name) => !string.IsNullOrEmpty(name) && _holderNames.Contains(name);
 
         /// <summary>A holder that strayed from its core is set back on it (the leash check, every couple of seconds).</summary>
         void LeashHolders()

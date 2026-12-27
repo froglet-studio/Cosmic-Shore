@@ -138,6 +138,8 @@ namespace CosmicShore.Gameplay
             public float PeakShare;
             /// <summary>Hull prisms lost to the squad's own fire in this world.</summary>
             public int FriendlyFire;
+            /// <summary>Hull plates this world's rival holders shot off (ArkEscortRun.Holders.cs).</summary>
+            public int RivalFire;
 
             // The fauna threats (Docs/Voyages/ARK_ESCORT.md; briefs/fauna_threats_DONE.md), per world.
             /// <summary>Plate latches taken by forager boids (Scarab Reef's piranha) while the Ark was in this world.</summary>
@@ -178,6 +180,8 @@ namespace CosmicShore.Gameplay
         public int KillsElsewhere;
         /// <summary>Ark hull prisms destroyed by something other than a creature: the squad's own fire.</summary>
         public int FriendlyFire;
+        /// <summary>Ark hull prisms destroyed by a rival holder's fire (ArkEscortRun.Holders.cs), kept apart from the squad's own.</summary>
+        public int RivalFire;
         /// <summary>Who did it, as <c>"destroyer:count"</c> (the destroyer name stamped on the prism), most first.</summary>
         public List<string> FriendlyFireBy = new();
         /// <summary>One line per escort seat from its role (<c>IArkEscortRole.Notes</c>): what it did, in counters.</summary>
@@ -249,7 +253,7 @@ namespace CosmicShore.Gameplay
             sb.Append($", hull min {HullMinFraction:P0} of {HullTotal}, {EndedAt - UnderwayAt:0}s under way " +
                       $"({InsideSeconds:0}s in cells, {OutsideSeconds:0}s out, mean {MeanArkSpeed:0.0} u/s), " +
                       $"plates lost {PlatesLost} ({PlatesLostShielded} shielded, {PlatesLostSuper} super, " +
-                      $"{FriendlyFire} to friendly fire{(FriendlyFireBy.Count > 0 ? " [" + string.Join(", ", FriendlyFireBy) + "]" : "")}), {Kills} kills ({KillsOnArk} on the Ark / {KillsElsewhere} elsewhere), " +
+                      $"{FriendlyFire} to friendly fire{(FriendlyFireBy.Count > 0 ? " [" + string.Join(", ", FriendlyFireBy) + "]" : "")}, {RivalFire} to rival fire), {Kills} kills ({KillsOnArk} on the Ark / {KillsElsewhere} elsewhere), " +
                       $"{PacifiedLegs} worlds pacified, {Wingmates} wingmates, {Pilots} escort pilots. Legs:");
             foreach (var l in LegReports)
             {

@@ -245,15 +245,15 @@ never came up. The Maw fell to 4 to 6 fps at the end of every run.
   the Core's retake crew is released. They are leashed to the core (`holderLeash` nucleus radii), leave when the squad
   takes the world or the Ark leaves it, and are counted per leg (`LegReport.Holders`). Default counts by difficulty
   `{0,1,1,1,2,2,2,3,3}` (run 3 and 4 used the first draft's 2 at difficulty 5). Sim knobs `escort.holders`,
-  `escort.holderLeash`.
+  `escort.holderLeash`. The holders' shots at the hull are counted as rival fire (`RivalFire`), apart from the squad's
+  own friendly fire (run 4 had filed 103 of them as friendly).
 - `ArkEscortRun.Turn.cs`: the contest for the current core is told in the feed under the objective chip, from authored
   lines in the escort asset (`turningLine`, `holdLine`, `slippingLine`, `takenLine`, `keptLine`; `turningShare` 0.5).
 - `ArkEscortRun.Raze.cs`: the Dolphin seat flies through the rival prisms in the current core while the Ark has fewer than
   `ai.raze.whenThreatsBelow` (5) threats and the rivals hold at least `ai.raze.minRivalVolume` (1500) there. It rides the
   claim errand (`ArkEscortRun.Claim.cs`).
 
-**Open.** The holders' Sparrow guns are filed under "friendly fire" in the report (103 plates in run 4): they are rival
-fire. One run per change is not a tuning: the escort sim should set the holder counts, and whether 75% share is still the
+**Open.** One run per change is not a tuning: the escort sim should set the holder counts, and whether 75% share is still the
 right line now that the core has a real owner. The Maw's frame rate and the unreachable Frenzy line are the next items.
 
 ## 5. On the galactic map (the HyperSea)

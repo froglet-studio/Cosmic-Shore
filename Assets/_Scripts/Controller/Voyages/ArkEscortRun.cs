@@ -78,6 +78,13 @@ namespace CosmicShore.Gameplay
         void CountFriendlyFire(Prism prism)
         {
             if (!_active || !prism || prism.DestroyedByCreature) return;
+            if (IsHolderName(prism.DestroyerName))
+            {
+                // A rival holder's shot (ArkEscortRun.Holders.cs): the enemy's fire, not the squad's.
+                _report.RivalFire++;
+                if (_leg >= 0) _report.LegReports[_leg].RivalFire++;
+                return;
+            }
             _report.FriendlyFire++;
             if (_leg >= 0) _report.LegReports[_leg].FriendlyFire++;
             string who = string.IsNullOrEmpty(prism.DestroyerName) ? "(unnamed)" : prism.DestroyerName;
@@ -217,6 +224,7 @@ namespace CosmicShore.Gameplay
             if (!_aiLocal) _sea.HomeOverride = _home;
             _sea.EndsOnArkFall = !_following;
 
+            _holderNames.Clear();
             _report = new ArkEscortReport
             {
                 Difficulty = _difficulty,
