@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Machine for Making Toast Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Machine for Making Toast Cold
+  Description: It is silver, and it is a row of little gates, and it has got a ring on top so that you can carry it. And there is a piece of toast in every one, and they are all standing up very straight, and they are not touching. My grandad likes it. He is the only one. Because it goes cold! It goes cold in about a minute. That is what it is for. It is not a mistake. If you put them in a heap then they are lovely and hot, but they are breathing. Toast has got a lot of steam in it. And it breathes out, and the next one gets it all in the back, and they go soggy, like a letter that has been in the rain. So you have to choose. You can have it hot, or you can have it so that it makes a noise. And he wants the noise. He says that a breakfast that does not make a noise is not a breakfast, it is only food. And there is some butter, and it is in curls, and it will not melt, not any more, so it sits there. And there is a pot of marmalade with a spoon that has got his school on it. And he has got the newspaper up, like a wall. You can only see his fingers. And one of them comes out and takes the crusty one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26999e2f2db9dc839c1f87cc279b7536, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1fae6eae8bd871223f61f0ecc5863b0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 87067200
+    RestlessExitVolume: 87064000
+    FrenzyEnterVolume: 87114600
+    FrenzyExitVolume: 87105000
