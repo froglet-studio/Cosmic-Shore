@@ -45106,3 +45106,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Only Two of Them Who Would Come Up and Fight**: do both pirates stand clear on the deck?
 31. **She Had So Many Boats That They Gave Her What She Wanted**: do the sails read as a Chinese ship's sails?
 32. **She Had Some Paper and She Did a List of What Is Annoying**: can you count several robes, one inside the other?
+
+## 🔴 Thirty-two more small worlds: a lord in a bath to pink pigeons, mostly true (2026-12-27, `claude/small-worlds-60`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Would Come Out for Dinner but He Had It in There**: does the beard read as hair floating on water, all in long strands?
+2. **She Had Been Up Since Four and She Got It on the Pillow**: does the flea frame the core, and is the cannon plainly pointed at it?
+3. **He Was Not the King but You Had to Be Home by Eleven**: do the hat and the boots read as one tall man, with the core as his middle?
+4. **That Is His Real Coat and That Is Not His Real Head**: does the hat sit clear of the core, so that the core is the head?
+5. **There Were a Hundred and Thirty Ships and It Was His Go**: does the hand read as fingers round the bowl, with ships far off?
+6. **He Said to the Hiccups, I Will Frighten You Off**: does the nightshirt read, and is a candle in each hand?
+7. **He Had Gone Without One All His Life and Now Look at Him**: do the lid, the chain and the hands read as a watch?
+8. **They Were Very Kind About It and They Said He Had to Go**: does the neck read as a horse and never as a snake?
+9. **He Built a Ballroom and He Did Not Ask Anybody to Come**: can you fly down the tunnel without touching a hoop?
+10. **It Would Have Bought a Ship and He Had It With a Herring**: is the front petal low enough to see the core from the front?
+11. **He Had a Year to Find Out What Women Want and He Asked**: do the tusks and the hair make a face of the core?
+12. **She Learned Her Words in It and Then She Had a Nap**: does the outline read as a coffin, with padding inside it?
+13. **They Had Put a Girl on Every Column to See Her Go By**: does the arch frame the core, with a girl on each column?
+14. **He Went Out When He Was Twenty One and He Was Forty Nine**: can you follow the road all the way round the core?
+15. **She Had Three Fights at a Party and She Sang on the Friday**: do the rings read as the guard of a sword?
+16. **They All Knew and They Had Been Told Not to Say**: do the ribs read as a hull, and the hammer as his?
+17. **They Fell Out About Who Was Sitting at the Piano**: does the core read as a button on a coat, with the sword broken on it?
+18. **He Broke Them One at a Time and He Did Not Stop**: does the outline read as a violin, with one string left?
+19. **There Were Sixty and If You Talked He Started Again**: does the hair read as locks, the wet ones behind in another colour?
+20. **He Went to Bed for Fifteen Years and He Wrote It All Down**: does it read as a room, and can you get out of it?
+21. **He Bought Twelve So That He Would Not Have to Think**: do the suits hang in a ring, with a gap at the front to come in by?
+22. **He Said That Everybody Had Been Doing It Wrong**: do the two halves read as one cake with the middle gone?
+23. **He Did Thirty Nine Operas and Then He Did the Dinner**: do the tubes read as macaroni, with holes in the ends?
+24. **There Were Ice Pillows and There Was an Ice Clock**: do the lit windows show, and does the fire come from the trunk?
+25. **They Pulled the Rope and He Jumped On and Held Its Arms**: does the caiman read at once, jaws open, with him on the top?
+26. **He Did a Garden and Then He Looked at the Cows**: do the two cows and the wasps read, with the plate behind?
+27. **The Rest of Him Had to Wait for a Hundred and Forty Years**: does the wig sit round the core with its curls at the sides?
+28. **She Did Not Go Out but the Gingerbread Did**: is the core in the basket, and can you see it over the rim?
+29. **There Are Fifty More of Them Upstairs in the Museum**: is the core the eye of a parrot, with the beak at the left?
+30. **He Did His Nails Pink and He Had Rocks for Furniture**: does the core sit in the chair, with the lid on the sky above it?
+31. **Somebody Told Him to Stand Over There and He Went Back**: does the picture read as a picture, with Lear round and she small?
+32. **You Could Tell It Was Sunday Because the Pigeons Were Pink**: do the pigeons make three rings of three colours round the core?
