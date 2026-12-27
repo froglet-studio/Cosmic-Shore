@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **No Two the Same or You Start Again**: Fly in between the columns, over the tables, and down through the hole with the snow to the white country underneath.
+2. **Just Until It Settles Down**: Go in under the rim where it has lifted up, down into the pot, and out again past the sparks.
+3. **The Violet Always Comes Out Last**: Fly between the hanging stripes from the red side to the violet side, then out under the ones that have been put back.
+4. **Mind the Chimneys, and Pull Your Feet In**: Fly over the pillows and past the mast, then underneath between the brass legs where the lost things are, and round the church tower.
+5. **Throw the Little Ones Back**: Follow a line down from a boat to its hook, fly through the shoal of stars, and come up inside the big net.
+6. **It Has Only Got a Mile of It**: Start at the crane at the back and fly along the roofs under the rails that are being handed forward, then drop down past the engine.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young". Never run in Unity. Toy Box, Cell Selector.

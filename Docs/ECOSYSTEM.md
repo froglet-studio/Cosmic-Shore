@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**No Two the Same or You Start Again, Just Until It Settles Down, The Violet Always Comes Out Last, Mind the Chimneys, and Pull Your Feet In, Throw the Little Ones Back, It Has Only Got a Mile of It** (2026-12-25), six cells:
+
+- **No Two the Same or You Start Again**: A round hall above the clouds where all of the snow is cut out with scissors at long tables, with a hole in the middle of the floor for the ones that passed.
+- **Just Until It Settles Down**: A volcano with a saucepan lid on it, and forty people sitting on the lid to keep it down.
+- **The Violet Always Comes Out Last**: A long shed where rainbows are put through a mangle, walked out by seven people with a stripe each, and hung over high rails to dry.
+- **Mind the Chimneys, and Pull Your Feet In**: A brass bed as big as a ship, sailing over the roofs of a town at night with two sheets for sails, nine children in pyjamas and a teddy bear on lookout.
+- **Throw the Little Ones Back**: Forty rowing boats on the top of the night sky, with their lines let down a very long way to fish for stars.
+- **It Has Only Got a Mile of It**: A train going across the desert on its own mile of railway, which is lifted up behind it, passed along the roof and put down again in front.
+
 **It Has Been in Everybody Else's Bath First, That One Was Only a Practice, It Has Brought Its Own Legs, It Has to Be Lit by Twenty to Six, Every Seventh One He Leans On It, The Cottage at the Back Is Only Young** (2026-12-25), six cells:
 
 - **It Has Been in Everybody Else's Bath First**: A hundred and sixty baths going down a hill in a curl, with the water running over from each one into the next, and one hot tap at the top.
