@@ -451,11 +451,240 @@ def rest(w):
             o1 = UP * math.cos(b1) + S * math.sin(b1)
             w.part = "strap"
             w.plate(p - UP * 102 + o1 * 27, o1, np.cross(F, o1), (13, 9, 25), C if m % 3 else A)
+    def clear(d1, x, z):
+        return False
+
+    def prop(kind, c, u, f, m, k=1.0):
+        s = np.cross(u, f)
+        h1, h2 = ((A, C), (B, A), (C, B))[m % 3]
+        P = lambda x, y, z: c + (s * x + f * y + u * z) * k
+        L = lambda p, nn, l, a, b0, e, hue: w.plate(p, nn, l, (a * k, b0 * k, e * k), hue)
+        w.part = "prop"
+        if kind == "umbrella":
+            for q in range(4):
+                L(P(0, 0, 18 + 34 * q), f, u, 9, 9, 32, W.BLUE)
+            for q in range(3):
+                hoop(w, P(0, 0, 150 - 13 * q), u, f, (18 + 27 * q) * k, 8, 30 * k, 8 * k, (h1, h1, h2, h2), tilt=(1.25, 1.05, 0.8)[q])
+            L(P(0, 0, 166), f, u, 6, 6, 20, W.BLUE)
+        elif kind == "clock":
+            for q in range(3):
+                L(P(0, 0, 22 + 40 * q), f, u, 34, 26, 38, h1)
+            hoop(w, P(0, 4, 150), f, u, 34 * k, 10, 26 * k, 15 * k, (h2,))
+            L(P(0, 2, 150), f, u, 48, 10, 48, W.BLUE)
+            L(P(0, 12, 161), f, u, 7, 6, 28, h1)
+            L(P(10, 12, 150), f, s, 7, 6, 24, h1)
+        elif kind == "lamp":
+            for q in range(4):
+                L(P(0, 0, 20 + 38 * q), f, u, 14 - 2 * q, 14 - 2 * q, 36, W.BLUE)
+            for q, z in enumerate((168, 194, 216)):
+                hoop(w, P(0, 0, z), u, f, (20, 24, 12)[q] * k, 6, 25 * k, 9 * k, (C if q == 1 else h1,), tilt=(-0.3, 0.1, 0.9)[q])
+        elif kind == "bobbin":
+            for z in (8, 118):
+                hoop(w, P(0, 0, z), u, f, 36 * k, 9, 40 * k, 13 * k, (W.BLUE,), tilt=99.0)
+            for q in range(4):
+                hoop(w, P(0, 0, 26 + 25 * q), u, f, (36 + 5 * (q in (1, 2))) * k, 9, 23 * k, 13 * k, (h1, h1, h2) if q % 2 else (h1,))
+        elif kind == "bouquet":
+            for q in range(3):
+                hoop(w, P(0, 0, 22 + 30 * q), u, f, (12 + 11 * q) * k, 7, 30 * k, 8 * k, (W.BLUE, h2), tilt=-0.35)
+            for q in range(7):
+                b0 = math.tau * q / 6
+                rr = 38 if q else 0
+                p = P(rr * math.cos(b0), rr * math.sin(b0), 118 + (22 if q == 0 else 0))
+                L(p, u, W.unit(f * math.cos(b0) + s * math.sin(b0)), 34, 14, 34, h1 if q % 2 else (C if h1 != C else B))
+                L(p + u * 11 * k, u, f, 13, 9, 13, W.BLUE)
+        elif kind == "chairs":
+            for e in (-1, 1):
+                L(P(0, 40 * e, 38), u, f, 42, 9, 42, h1 if e > 0 else h2)
+                L(P(0, 63 * e, 74), f, u, 42, 9, 62, h1 if e > 0 else h2)
+                for x in (-1, 1):
+                    for y in (-1, 1):
+                        L(P(16 * x, (40 + 16 * y) * e, 16), f, u, 7, 7, 33, W.BLUE)
+            hoop(w, P(0, 0, 58), u, f, 13 * k, 6, 24 * k, 8 * k, (W.BLUE,), tilt=99.0)
+            L(P(0, 0, 27), f, u, 8, 8, 50, W.BLUE)
+        elif kind == "bulb":
+            for q, (z, rr) in enumerate(((14, 17), (34, 19), (58, 30), (86, 44), (116, 46), (142, 32))):
+                hoop(w, P(0, 0, z), u, f, rr * k, 6 if q < 2 else 9, (19 if q < 2 else 27) * k, 9 * k, (W.BLUE,) if q < 2 else (h1, h1, h2) if m % 4 else (C,), tilt=(0, 0, -0.5, -0.2, 0.25, 0.95)[q])
+            L(P(0, 0, 160), u, f, 26, 8, 26, C)
+        elif kind == "boxes":
+            for q in range(3 + m % 3):
+                x = 8 * math.sin(2.1 * q + m)
+                L(P(x, 0, 22 + 42 * q), f, s, 40, 62 - 6 * q, 78 - 9 * q, (h1, h2, W.BLUE)[q % 3])
+                L(P(x, 0, 44 + 42 * q), u, f, 12, 5, 64 - 6 * q, C if h1 != C else B)
+        elif kind == "teacup":
+            hoop(w, P(0, 0, 7), u, f, 46 * k, 10, 36 * k, 8 * k, (W.BLUE, h2), tilt=1.35)
+            for q in range(3):
+                hoop(w, P(0, 0, 24 + 24 * q), u, f, (24, 33, 38)[q] * k, 9, 25 * k, 9 * k, (h1,) if q != 1 else (h2, W.BLUE), tilt=(-0.6, -0.25, -0.12)[q])
+            hoop(w, P(53, 0, 48), f, u, 17 * k, 6, 10 * k, 9 * k, (h1,))
+            L(P(0, 0, 70), u, f, 50, 6, 50, C if h1 != C else B)
+        elif kind == "numbers":
+            for q in range(3):
+                L(P(7 * math.sin(q + m), 0, 30 + 58 * q), W.unit(f + s * 0.25 * math.sin(2.0 * q + m)), u, 56, 54, 55, (h1, h2, W.BLUE)[q])
+                L(P(7 * math.sin(q + m), 30, 30 + 58 * q), f, u, 10, 8, 38, C if q != 1 or h2 == A else B)
+        elif kind == "stool":
+            for q in range(4):
+                b0 = math.tau * q / 4 + 0.78
+                L(P(26 * math.cos(b0), 26 * math.sin(b0), 36), f, u, 10, 10, 70, W.BLUE)
+            hoop(w, P(0, 0, 76), u, f, 20 * k, 8, 38 * k, 12 * k, (h1, h2), tilt=99.0)
+        elif kind == "tuft":
+            for q in range(7):
+                b0 = math.tau * q / 7
+                o1 = f * math.cos(b0) + s * math.sin(b0)
+                L(c + (o1 * 16 + u * 26) * k, W.unit(np.cross(o1, u)), W.unit(u + o1 * 0.55), 9, 7, 52, h1 if q % 3 else W.BLUE)
+        elif kind == "coats":
+            for q in range(4):
+                L(P(0, 0, 20 + 40 * q), f, u, 11, 11, 38, W.BLUE)
+            for q in range(4):
+                b0 = math.tau * q / 4 + 0.4
+                o1 = f * math.cos(b0) + s * math.sin(b0)
+                L(c + (o1 * 30 + u * 112) * k, o1, W.unit(u - o1 * 0.18), 46, 16, 76, (h1, h2, W.BLUE, h1)[q])
+                L(c + (o1 * 16 + u * 162) * k, np.cross(o1, u), W.unit(o1 + u * 0.6), 9, 9, 34, W.BLUE)
+        elif kind == "barrel":
+            for q in range(3):
+                hoop(w, P(0, 0, 20 + 32 * q), u, f, (32, 38, 32)[q] * k, 9, 31 * k, 10 * k, (h1, h1, h2) if q == 1 else (h1,), tilt=(-0.25, 0, 0.25)[q])
+            L(P(0, 0, 100), u, f, 40, 8, 40, W.BLUE)
+        elif kind == "bell":
+            for e in (-1, 1):
+                L(P(46 * e, 0, 72), f, u, 12, 12, 142, W.BLUE)
+            L(P(0, 0, 146), f, s, 13, 13, 108, W.BLUE)
+            for q in range(3):
+                hoop(w, P(0, 0, 60 + 26 * q), u, f, (34, 26, 18)[q] * k, 8, 27 * k, 9 * k, (h1, h1, h2) if q == 0 else (h1,), tilt=0.28)
+            L(P(0, 0, 42), f, u, 12, 12, 16, C if h1 != C else B)
+        elif kind == "flag":
+            for q in range(5):
+                L(P(0, 0, 20 + 39 * q), f, u, 10, 10, 37, W.BLUE)
+            for q in range(3):
+                L(P(24 + 36 * q, 9 * math.sin(1.7 * q + m), 176), W.unit(f + s * 0.4 * math.cos(1.7 * q + m)), u, 34, 7, 50, (h1, h2, h1)[q])
+        elif kind == "mushroom":
+            for q in range(2):
+                hoop(w, P(0, 0, 20 + 34 * q), u, f, 14 * k, 6, 33 * k, 9 * k, (W.BLUE,))
+            for q in range(3):
+                hoop(w, P(0, 0, 74 + 17 * q), u, f, (50, 38, 19)[q] * k, 9 - 2 * (q == 2), 28 * k, 10 * k, (h1, h1, h2), tilt=(0.6, 0.85, 1.2)[q])
+        elif kind == "books":
+            for q in range(5):
+                v = W.unit(f + s * 0.35 * math.sin(2.3 * q + m))
+                L(P(0, 0, 11 + 21 * q), u, v, 74 - 6 * (q % 3), 18, 94 - 8 * (q % 2), (h1, h2, W.BLUE)[(q + m) % 3])
+        elif kind == "bucket":
+            for q in range(3):
+                hoop(w, P(0, 0, 16 + 27 * q), u, f, (22, 27, 32)[q] * k, 8, 26 * k, 8 * k, (h1,) if q != 1 else (h1, h2), tilt=-0.18)
+            for q in range(5):
+                b0 = math.pi * (q + 0.5) / 5
+                L(P(34 * math.cos(b0), 0, 84 + 34 * math.sin(b0)), f, W.unit(-s * math.sin(b0) + u * math.cos(b0)), 7, 7, 21, W.BLUE)
+        elif kind == "boat":
+            for q in range(5):
+                x = q - 2
+                for e in (-1, 1):
+                    L(P((25 - 5.5 * x * x) * e, 33 * x, 24 + 2.4 * x * x), W.unit(s * e - u * 0.5), f, 34, 9, 33, h1)
+            L(P(0, 0, 14), u, f, 22, 9, 120, W.BLUE)
+            L(P(0, 6, 88), s, u, 9, 9, 130, W.BLUE)
+            for q in range(3):
+                L(P(0, -14 - 8 * (2 - q) * 0.5, 62 + 34 * q), s, f, 32, 7, 62 - 19 * q, h2)
+        elif kind == "cake":
+            for q in range(3):
+                hoop(w, P(0, 0, 16 + 28 * q), u, f, (46, 34, 21)[q] * k, 10 - 2 * q, 27 * k, 11 * k, (h1, h1) if q % 2 == 0 else (h2,))
+                hoop(w, P(0, 0, 31 + 28 * q), u, f, (40, 28, 13)[q] * k, 9 - 2 * q, 16 * k, 6 * k, (W.BLUE,), tilt=99.0)
+            L(P(0, 0, 104), f, u, 8, 8, 24, C)
+        elif kind == "cone":
+            for q in range(4):
+                hoop(w, P(0, 0, 18 + 30 * q), u, f, (8, 15, 23, 31)[q] * k, 6 + q, 29 * k, 8 * k, (W.BLUE, h2), tilt=-0.27)
+            for q in range(3):
+                hoop(w, P(0, 0, 134 + 21 * q), u, f, (36, 32, 17)[q] * k, 9 - 2 * (q == 2), 24 * k, 9 * k, (h1,), tilt=(0.0, 0.45, 1.0)[q])
+        elif kind == "sign":
+            for q in range(4):
+                L(P(0, 0, 20 + 39 * q), f, u, 13, 13, 37, W.BLUE)
+            for q in range(3):
+                b0 = 1.9 * q + 0.8 * m
+                v = f * math.cos(b0) + s * math.sin(b0)
+                L(c + (u * (150 - 30 * q) + v * 42) * k, np.cross(u, v), v, 25, 9, 84, (h1, h2, C if h1 != C else B)[q])
+        elif kind == "pot":
+            for q in range(2):
+                hoop(w, P(0, 0, 15 + 27 * q), u, f, (24, 30)[q] * k, 8, 26 * k, 9 * k, (h1,), tilt=-0.2)
+            for q in range(5):
+                b0 = math.tau * q / 5
+                v = f * math.cos(b0) + s * math.sin(b0)
+                L(c + (u * 86 + v * 22) * k, W.unit(np.cross(v, u)), W.unit(u + v * 0.5), 16, 7, 66, h2 if q % 2 else W.BLUE)
+                L(c + (u * 122 + v * 40) * k, W.unit(u + v), W.unit(np.cross(v, u)), 25, 9, 25, C if h2 != C else B)
+        elif kind == "candle":
+            hoop(w, P(0, 0, 8), u, f, 34 * k, 8, 32 * k, 9 * k, (h2,), tilt=1.3)
+            for q in range(3):
+                hoop(w, P(0, 0, 30 + 38 * q), u, f, 16 * k, 7, 36 * k, 9 * k, (W.BLUE,) if q % 2 else (h1,))
+            L(P(0, 0, 140), f, u, 18, 13, 26, C)
+            L(P(0, 0, 160), f, u, 9, 9, 16, C)
+        elif kind == "letterbox":
+            for q in range(4):
+                hoop(w, P(0, 0, 17 + 33 * q), u, f, 27 * k, 8, 32 * k, 9 * k, (h1,) if q else (W.BLUE,))
+            for q in range(2):
+                hoop(w, P(0, 0, 142 + 10 * q), u, f, (28, 13)[q] * k, 8 - 2 * q, 25 * k, 9 * k, (h1,), tilt=(0.9, 1.35)[q])
+            L(P(0, 32, 104), f, s, 11, 8, 36, W.BLUE)
+            L(P(0, 32, 82), f, u, 25, 7, 24, h2)
+        elif kind == "drum":
+            for z in (10, 74):
+                hoop(w, P(0, 0, z), u, f, 45 * k, 10, 13 * k, 13 * k, (h2,))
+            hoop(w, P(0, 0, 42), u, f, 42 * k, 10, 48 * k, 8 * k, (h1, h1, W.BLUE, h1, W.BLUE))
+            L(P(0, 0, 80), u, f, 56, 7, 56, W.BLUE)
+            for e in (-1, 1):
+                L(P(14 * e, 0, 96), W.unit(np.cross(u, f + s * e)), W.unit(f + s * 0.7 * e + u * 0.25), 8, 8, 74, C)
+        elif kind == "hat":
+            hoop(w, P(0, 0, 9), u, f, 48 * k, 10, 36 * k, 9 * k, (h1,), tilt=99.0)
+            for q in range(3):
+                hoop(w, P(0, 0, 24 + 26 * q), u, f, 28 * k, 8, 25 * k, 9 * k, (h2,) if q == 0 else (h1,), tilt=-0.06)
+            L(P(0, 0, 90), u, f, 40, 9, 40, h1)
+        elif kind == "teapot":
+            for q in range(4):
+                hoop(w, P(0, 0, 16 + 21 * q), u, f, (32, 42, 40, 26)[q] * k, 9, 24 * k, 9 * k, (h1,) if q != 1 else (h1, h2), tilt=(-0.45, -0.1, 0.35, 0.8)[q])
+            L(P(0, 0, 97), u, f, 34, 9, 34, h2)
+            L(P(0, 0, 108), u, f, 13, 13, 13, C)
+            for q in range(3):
+                L(P(0, 46 + 13 * q, 40 + 17 * q), s, W.unit(f + u * 1.1), 15 - 2 * q, 14, 25, h1)
+            hoop(w, P(0, -50, 52), s, f, 22 * k, 7, 10 * k, 9 * k, (h2,))
+        elif kind == "ladder":
+            for e in (-1, 1):
+                for q in range(4):
+                    L(P(21 * e, -30 + 10 * q, 24 + 45 * q), s, W.unit(u + f * 0.22), 9, 9, 44, h1)
+            for q in range(6):
+                L(P(0, -30 + 6.6 * q, 24 + 30 * q), u, s, 9, 8, 33, W.BLUE if q % 2 else h2)
+        elif kind == "stone":
+            for q in range(4):
+                v = W.unit(f + s * 0.6 * math.sin(2.7 * q + m))
+                L(P(6 * math.sin(3 * q + m), 5 * math.cos(2 * q + m), 14 + 25 * q), W.unit(u + s * 0.09 * math.sin(q + m)), v, 78 - 16 * q, 24, 64 - 12 * q, (h1, W.BLUE, h2, W.BLUE)[q])
+        elif kind == "feather":
+            for q in range(6):
+                L(P(0, 3 * q * q * 0.5, 15 + 27 * q), s, W.unit(u + f * 0.11 * q), 7, 7, 27, W.BLUE)
+                if q > 0:
+                    for e in (-1, 1):
+                        L(P(17 * e * (1.15 - 0.15 * q), 3 * q * q * 0.5, 24 + 27 * q), f, W.unit(s * e + u * 0.8), 23, 6, 42 - 4 * q, h1 if q % 3 else h2)
+        elif kind == "wheel":
+            hoop(w, P(0, 0, 56), f, u, 46 * k, 11, 14 * k, 15 * k, (h1,))
+            for q in range(4):
+                v = u * math.cos(q * 0.785) + s * math.sin(q * 0.785)
+                L(P(0, 0, 56), f, v, 7, 7, 78, W.BLUE)
+            L(P(0, 0, 56), f, u, 19, 24, 19, h2)
+
+
+    def near(c):                                                  # keep the street out of every picture's way
+        for q in SHOTS.values():
+            v = c - np.asarray(q["pos"])
+            far = np.linalg.norm(v)
+            if far < 165 or (far < 300 and v @ W.unit(np.asarray(q["target"]) - np.asarray(q["pos"])) > 0.72 * far):
+                return True
+        return False
+
+    def put(k, d1, x, z):
+        f1 = turned(d1, UP + S * 0.4 * (-1) ** k + F * -0.8)
+        c1 = d1 * rise(d1)
+        if near(c1 + d1 * 60):
+            return
+        if k % 8 == 2:
+            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 8 % 3], (C, C, B)[k // 8 % 3], 1 + k // 8 % 2, 1.05)
+        else:
+            prop("letterbox" if k % 5 < 3 else "sign", c1 + d1 * 2, d1, f1, k, 0.82 + 0.12 * (k % 3))
+    spread(w, 80, clear, put)
     for m in range(66):
-        z = 0.92 - 1.72 * m / 65
-        a = gold * m + 0.5
+        z = 0.92 - 1.80 * m / 65
+        a = gold * m + 5.90
         d = UP * z + (F * math.cos(a) + S * math.sin(a)) * math.sqrt(1 - z * z)
         c1 = d * (rise(d) + 2)
+        if near(c1 + d * 60):
+            continue
         f1 = turned(d, F)
         if m % 6 == 1:                                            # and that's the stop. it's a request stop. nobody's asked yet
             s1 = np.cross(d, f1)
@@ -463,24 +692,10 @@ def rest(w):
             w.part = "stop"
             w.plate(c1 + d * 146, f1, s1, (46, 8, 58), C if m % 4 == 1 else B)
             person(w, c1 + s1 * 46, d, f1, (B, C)[m % 4 // 2], (C, A)[m % 4 // 2], (1.5, 2.8), 1.2)
-        else:
+        elif m % 5 == 2:
             hs(w, c1, d, f1, (B, W.BLUE, A)[m % 3], (C, B, C)[m % 3], 1, 1.02 + 0.13 * (m % 3))
-    def clear(d1, x, z):
-        return False
-
-    def put(k, d1, x, z):
-        f1 = turned(d1, UP + S * 0.4 * (-1) ** k)
-        c1 = d1 * rise(d1)
-        d, f, c = d1, f1, c1
-        if k % 5 < 2:
-            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 2 % 3], (C, C, B)[k // 2 % 3], 1 + k // 2 % 2, 1.05, C)
-        else:
-            for h, r in ((0, 38), (1, 31), (2, 19)):
-                w.part = "tree"
-                hoop(w, c + d * (42 + 33 * h), d, f, r, 9 - h, 35, 11, ((A, A, W.BLUE), (B, B, W.BLUE))[k % 2], tilt=0.5, off=h % 2)
-            w.part = "tree"
-            w.plate(c + d * 14, f, d, (13, 13, 28), W.BLUE)
-    spread(w, 100, clear, put)
+        elif m % 3:
+            prop("sign" if m % 4 < 2 else "letterbox", c1, d, turned(d, F * math.sin(m) + S * math.cos(m)), m, 0.85 + 0.12 * (m % 3))
     ground(w, rise, 48, lambda d1, i, h: ("land", (A, W.BLUE, B, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
 
 
@@ -495,7 +710,7 @@ def core(w):
 def build(w):
     rest(w)
     core(w)
-    land.first(w, "stop", "strap", "pole", "window", "door", "house", "out", "roof", "bus", "fold", "tree", "land", "core", "core")
+    land.first(w, "stop", "strap", "pole", "prop", "window", "door", "house", "out", "roof", "bus", "fold", "tree", "land", "core", "core")
     room.open_starts(w)
 
 

@@ -23,16 +23,16 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 7fc125b181441ad5053e8f145dabc536, type: 2}
-  EnvironmentPrefab: {fileID: 5270000000000103, guid: 283fa99bb7180374cf49123ab00f2322, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c73f084878ef2e071e9c826678e350fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b7c27bdf947b2f1a2ea235106f7f096, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 11500
-    RestlessExit: 11300
-    FrenzyEnter: 21000
-    FrenzyExit: 20400
-    RestlessEnterVolume: 154040200
-    RestlessExitVolume: 154037000
-    FrenzyEnterVolume: 154087600
-    FrenzyExitVolume: 154078000
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 148562200
+    RestlessExitVolume: 148559000
+    FrenzyEnterVolume: 148608600
+    FrenzyExitVolume: 148599000

@@ -472,15 +472,6 @@ def rest(w):
         if np.linalg.norm(p) > 560:
             w.part = "crumb"
             w.plate(p, u1, turned(u1, F), (19, 16, 21), C if m % 3 else B)
-    for m in range(66):
-        z = 0.90 - 1.78 * m / 65
-        a = gold * m + 0.5
-        d = UP * z + (F * math.cos(a) + S * math.sin(a)) * math.sqrt(1 - z * z)
-        c1 = d * (rise(d) + 2)
-        if m % 5 == 1:                                            # everybody's got their hands out. it's not greedy, it's organised
-            person(w, c1, d, turned(d, F), (C, B, A)[m % 3], (B, C, C)[m % 3], (2.9, 2.7), 1.30)
-        else:
-            hs(w, c1, d, turned(d, F), (B, W.BLUE, A)[m % 3], (C, B, C)[m % 3], 1, 0.94 + 0.10 * (m % 3))
     def clear(d1, x, z):
         return False
 
@@ -708,6 +699,19 @@ def rest(w):
         else:
             prop("teacup" if k % 5 < 3 else "cake", c1 + d1 * 2, d1, f1, k, 0.87 + 0.12 * (k % 3))
     spread(w, 85, clear, put)
+    for m in range(66):
+        z = 0.92 - 1.80 * m / 65
+        a = gold * m + 0.60
+        d = UP * z + (F * math.cos(a) + S * math.sin(a)) * math.sqrt(1 - z * z)
+        c1 = d * (rise(d) + 2)
+        if near(c1 + d * 60):
+            continue
+        if m % 5 == 1:                                            # everybody's got their hands out. it's not greedy, it's organised
+            person(w, c1, d, turned(d, F), (C, B, A)[m % 3], (B, C, C)[m % 3], (2.9, 2.7), 1.30)
+        elif m % 6 == 2:
+            hs(w, c1, d, turned(d, F), (B, W.BLUE, A)[m % 3], (C, B, C)[m % 3], 1, 0.94 + 0.10 * (m % 3))
+        elif m % 3:
+            prop("cake" if m % 4 < 2 else "teacup", c1, d, turned(d, F * math.sin(m) + S * math.cos(m)), m, 0.90 + 0.12 * (m % 3))
     ground(w, rise, 48, lambda d1, i, h: ("land", (A, W.BLUE, B, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
 
 
