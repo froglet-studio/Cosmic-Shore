@@ -16695,6 +16695,21 @@ And ten more, from a Pallas's cat to a two-faced cuttlefish:
 
 They ask for a cat that brings its own mat, a creature that wears a poison it did not make, a bird the same as its floor, and an animal that says two things at once.
 
+And ten more, from a bugling elk to a goshawk:
+
+- **You Would Think It Would Be Lower**: a bull elk with his nose in the air and his antlers laid back over the core.
+- **Seventy-Six, I Counted Twice**: straight down on a goosander swimming round the core with seventy-six ducklings in a line.
+- **A Bit Further Up**: a green turtle having its shell cleaned by yellow fish, with the core for the middle of its back.
+- **Nobody Has to Be on the End**: fourteen long-tailed tits asleep in a ring on a round branch.
+- **It Has Gone Yellow Specially**: a crab spider in a flower with its arms open round the core, and a bee coming.
+- **Mmf**: the front of a jawfish with the core in its mouth, because the core is all its eggs.
+- **I Am Only Having the One**: a kinkajou hanging by its tail round the core with its face in a flower.
+- **She Heard It Turn Over**: a serval in the middle of a jump over the core, and a mouse in the grass.
+- **Nobody Is in Charge of This**: five dholes running round the core with their feet on it.
+- **It Measured That on the Way In**: a goshawk going sideways between two trees, with its wings bent round the core.
+
+They ask for a big animal with a small voice, a line that gets longer because it is a line, eggs that hatch in somebody's mouth, and a pack that nobody leads.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

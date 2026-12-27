@@ -3641,6 +3641,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 You Would Think It Would Be Lower, Seventy-Six, I Counted Twice, A Bit Further Up, Nobody Has to Be on the End, It Has Gone Yellow Specially, Mmf, I Am Only Having the One, She Heard It Turn Over, Nobody Is in Charge of This, It Measured That on the Way In (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **You Would Think It Would Be Lower**: does it read as an elk, and do you find the other one across the valley?
+2. **Seventy-Six, I Counted Twice**: do they read as ducklings, and do you find their mother at the front?
+3. **A Bit Further Up**: does it read as a turtle, and do the fish look busy?
+4. **Nobody Has to Be on the End**: do they read as small birds, and which one is awake?
+5. **It Has Gone Yellow Specially**: does it read as a spider, and do you find the bee and the husband?
+6. **Mmf**: does it read as a fish with its mouth full?
+7. **I Am Only Having the One**: do you see its tail round the bough, and its tongue?
+8. **She Heard It Turn Over**: does it read as a cat with big ears, and do you find the mouse?
+9. **Nobody Is in Charge of This**: do they read as running dogs, from close by and from far off?
+10. **It Measured That on the Way In**: does it read as a hawk on its side?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Brought Its Own Mat, It Only Eats the Bones, It Thinks That It Is Hidden, It Is Putting On Its Poison, Mind Where You Put Your Feet, The Tall One Wins and That Is All, It Tastes of Coins, On Three, You Can Have the First Bite, Keep Him on Your Left (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
