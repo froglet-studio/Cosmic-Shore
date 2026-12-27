@@ -236,7 +236,7 @@ SHOTS = {
     "robert": eye([-760, 700, -960], [-240, 380, -100], 84),
     "soup": eye([-240, -560, -1280], [-60, -620, -200], 84),
 }
-PARTS = {"nucleus": "Posy", "membrane": "Brollies", "cytoplasm": ("Pencil", "even"), "sky": "Marbling"}
+PARTS = {"nucleus": "Barberschair", "membrane": "Brollies", "cytoplasm": ("Pencil", "even"), "sky": "Marbling"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

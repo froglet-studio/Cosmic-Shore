@@ -223,7 +223,7 @@ SHOTS = {
     "keeper": eye([-860, -460, -860], [-120, -300, 0], 86),
     "above": eye([-420, 980, 480], [0, 120, 0], 92),
 }
-PARTS = {"nucleus": "Padlocks", "membrane": "Castlecut", "cytoplasm": ("Crown", "even"), "sky": "Undercroft"}
+PARTS = {"nucleus": "Bestseat", "membrane": "Castlecut", "cytoplasm": ("Crown", "even"), "sky": "Highplace"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

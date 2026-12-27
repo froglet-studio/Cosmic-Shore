@@ -411,6 +411,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Griffin | a griffin on her nest with her wings up | nests, claws, two animals in one |
 | Minotaur | a minotaur with an axe in a small maze | mazes, horns, stripes, being lost |
 | Mowing | somebody mowing a round lawn, and the neighbours | grass, sweeping, neat rows, Sundays |
+| Upholder | somebody on one knee holding the world up, and the turtle and the sun going round | weights, worlds, duty, things that must not be dropped |
+| Pegasus | a winged horse going up off a cloud, and small temples | horses, feathers, open air, old stories |
+| Halfhorse | a centaur with his bow drawn, and the targets | deep woods, arrows, two animals in one |
+| Motorcycle | a motorcycle and its rider, and the road round them with its diners | roads, engines, wheels, long distances |
+| Chopper | a helicopter with its rotor turning, over the traffic | roofs, cities, rescues, seeds that spin |
+| Motley | a jester on a drum, juggling, with the cards and the bells | courts, jokes, bells, games |
+| Bestseat | a throne with a cat on it, and the king on the step | palaces, cats, crowns, the wrong chair |
+| Stingtail | a scorpion with her tail up, and the tents and the palms | deserts, claws, stings, armour |
+| Stonehead | a great stone head being walked along on ropes | stones, statues, islands, many people pulling |
+| Guitarist | a guitarist standing on the amplifiers, and everybody's hands in the air | strings, songs, noise, strings that nobody touches |
+| Bigtelescope | a big telescope with somebody at the eyepiece, and the planets | stars, lenses, looking, clocks |
+| Gargoyle | a gargoyle on its corner with its wings half open, and the roofs and bats | churches, bats, stone, bad weather |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
