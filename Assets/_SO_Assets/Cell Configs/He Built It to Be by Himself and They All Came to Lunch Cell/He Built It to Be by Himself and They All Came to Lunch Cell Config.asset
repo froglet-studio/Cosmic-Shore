@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Built It to Be by Himself and They All Came to Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Built It to Be by Himself and They All Came to Lunch
+  Description: He had written the one about the three of them, and there were really four. And he had written the one about the man who gets out of prison in a sack. And he had such a lot of money. And so he said, I will build a castle, in a wood, and it will be so quiet. And he had faces carved all round it, and they were all the people who wrote the best things, and he put his own over the front door. And there was a little one as well, with water all round it, and that was just for writing in. And there was one word on every stone of it, and it was the names of all his books. And he had a party, and he asked six hundred. And they liked it. And they stayed. And there was somebody in the bath and he did not know who it was. And he had dogs, and he had three monkeys, and he had a vulture, and it was called Jugurtha. And he did the cooking himself, and he could do it for everybody, and he did it in his shirt. And he wrote in the morning, and blue was for stories and yellow was for poems and pink was for the paper. And it was two years. And then it had all gone, and a man came for the chairs. And he said, take that one as well, it squeaks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b3eb96e1547e931483876873eb4a8166, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55e11ce8f7c56f4666ab53fa191b6dd5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38465a7c1f6ac16e480b3b282c3517ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 43431200
+    RestlessExitVolume: 43428000
+    FrenzyEnterVolume: 43478600
+    FrenzyExitVolume: 43469000
