@@ -752,6 +752,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Recital | notes and violins | Note, one in 3 a Violin |
 | Catacomb | ash and skulls | Ash, one in 4 a Skull |
 | Airdrop | dandelion seeds and parachutes | Pappus, one in 4 a Parachute |
+| Coastguard | bubbles and sharks | Bubbles, one in 5 a Shark |
+| Glide | krill and manta rays | Krill, one in 5 a Manta |
+| Eightarms | sand and octopuses | Grain, one in 4 an Octopus |
+| Lobsterpot | salt and lobsters | Salt, one in 4 a Lobster |
+| Snakegrass | leaves and snakes | Leaf, one in 4 a Viper |
+| Hibernation | leaves and hedgehogs | Leaf, one in 4 a Hedgehog |
+| Warren | sprigs and rabbits | Sprig, one in 4 a Rabbit |
+| Nightwatch | feathers and owls | Feather, one in 4 an Owl |
+| Suntrap | splinters and geckos | Splinter, one in 4 a Gecko |
+| Underarock | sand and scorpions | Grain, one in 4 a Scorpion |
+| Daisychain | petals and daisies | Petal, one in 2 a Daisy |
+| Perry | leaves and pears | Leaf, one in 4 a Pear |
+| Birthday | confetti and cupcakes | Confetti, one in 4 a Cupcake |
+| Sawmill | shavings and saws | Shaving, one in 4 a Saw |
+| Studio | drops of paint and brushes | Drop, one in 3 a Paintbrush |
+| Downhill | snowflakes and sledges | Snowflake, one in 4 a Sledge |
+| Marchpast | notes and drums | Note, one in 4 a Drum |
+| Bedtime | stars and new moons | Star, one in 4 a Crescent |
+| Tether | stars and somebody in a space suit | Star, one in 4 an Astronaut |
+| Broomcupboard | ash and broomsticks | Ash, one in 4 a Broomstick |
 
 | Sky | What it is | Good for |
 |---|---|---|

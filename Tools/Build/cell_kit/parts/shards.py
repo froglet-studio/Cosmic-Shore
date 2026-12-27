@@ -12,6 +12,7 @@ import numpy as np
 from . import mesh as M
 from . import curios as CU
 from . import flotsam as FL
+from . import wanderers as WA
 from . import trinkets as TR
 from .solids import ball, cut, outward, turned
 
@@ -766,7 +767,7 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Duckling": duckling, "Gingerbread": gingerbread, "Mitten": mitten, "Brick": brick, "Pawn": pawn, "Cherries": cherries, "Pip": pip, "Amphora": amphora, "Candle": candle, "Seahorse": seahorse, "Sock": sock, "Emmet": emmet, "Tumbleweed": tumbler, "Pumpkin": pumpkin, "Snowman": snowman,
           "Moth": moth, "Ghost": ghost, "Bulb": bulb, "Froglet": froglet, "Cog": cog, "Chilli": chilli, "Die": die, "Phage": phage, "Antibody": antibody, "Corpuscle": corpuscle,
           "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat,
-          "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES, **FL.MOTES}
+          "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES, **FL.MOTES, **WA.MOTES}
 
 
 def mesh(name):
@@ -791,7 +792,7 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Bathtime": ("Bubbles", "Duckling", 4), "Bakery": ("Salt", "Gingerbread", 4), "Snowday": ("Snowflake", "Mitten", 6), "Playroom": ("Confetti", "Brick", 3), "Endgame": ("Coin", "Pawn", 3), "Cordial": ("Drop", "Cherries", 3), "Harvest": ("Leaf", "Pumpkin", 5), "Slicing": ("Drop", "Pip", 2), "Tomb": ("Sherd", "Amphora", 4), "Vespers": ("Ash", "Candle", 5), "Eelgrass": ("Bubbles", "Seahorse", 5), "Laundry": ("Bubbles", "Sock", 4), "Foragers": ("Leaf", "Emmet", 2), "Drought": ("Grain", "Tumbleweed", 5), "Snowmen": ("Snowflake", "Snowman", 6),
          "Lamplight": ("Grain", "Moth", 4), "Haunting": ("Ash", "Ghost", 5), "Filament": ("Spark", "Bulb", 4), "Croaking": ("Rain", "Froglet", 4), "Horology": ("Shaving", "Cog", 3), "Spice": ("Salt", "Chilli", 4), "Wager": ("Coin", "Die", 3),
          "Infection": ("Rod", "Phage", 3), "Immunity": ("Drop", "Antibody", 2), "Bloodstream": ("Drop", "Corpuscle", 2), "Fireworks": ("Spark", "Skyrocket", 5), "Schoolroom": ("Shaving", "Pencil", 4), "Crumbs": ("Grain", "Mouse", 5), "Roost": ("Splinter", "Bat", 4),
-         "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3), **TR.PAIRS, **CU.PAIRS, **FL.PAIRS}
+         "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3), **TR.PAIRS, **CU.PAIRS, **FL.PAIRS, **WA.PAIRS}
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
            "disc": 8, "globes": 9, "funnel": 10, "pillars": 11, "knot": 12, "twine": 13, "fountain": 14, "arches": 15,

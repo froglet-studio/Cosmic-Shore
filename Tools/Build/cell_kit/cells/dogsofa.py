@@ -17,7 +17,7 @@ SEED = 1497
 NAME = "He Does Not Know How Big He Is"
 DESCRIPTION = "He was allowed on it when he was a puppy. He fitted under one arm. Nobody's told him since, and he's eleven stone. It's a two-seater. He gets up on it one half at a time, and he goes round, he goes round again, and then he lets go of everything and it all comes down at once and the end lifts off the floor. And then he turns over. He's got one leg against the wall and one over the back and his head's hanging down off the end with his ears on the carpet and all his lips have gone the wrong way, so that you can see his teeth, as if somebody'd told him something. He's running. He's after something, his feet are going. You could ask him to move. People do ask him, and he opens one eye, and he sighs, it goes on for about a minute. So there's three of you sat on the floor."
 SUBJECT = "A Great Dane asleep on its back on a small sofa."
-PARTS = {"nucleus": "Suds", "membrane": "Slices", "cytoplasm": ("Pappus", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Suds", "membrane": "Slices", "cytoplasm": ("Bedtime", "even"), "sky": "Bedroom"}
 ORIGIN = {
     "maker": "living dogs, and people who'll sit on the floor",
     "today": "somebody enormous who thinks he's small",
