@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs** (2026-12-25), six cells:
+
+- **Breathe In, No, the Other Way**: The Equator is a belt, and after such a big dinner it is being let out one hole. It takes sixty men to lift the prong, and they all have to pull before they can let go. You can see the mark where it used to be, with little flowers coming up in it. A tailor stands with pins in his mouth and will not say the number.
+- **Could We Have Greenwich Again, Please**: The lines of longitude are strings, and once a year a man comes to tune them. Greenwich is the one he goes by. One snapped in the night over Siberia and has made a curl, with a village in it. Somebody has been drying shirts on ninety west. A boy with a very big drumstick has been told to touch nothing.
+- **You Are On After Wednesday**: Behind the curtain the days of the week are waiting to go on, and Thursday cannot find a shoe. They each have a sun to carry and it is hot to hold. Sunday is in a dressing gown with the paper. Somebody is painting a bit more afternoon. A child is only a bank holiday and has two words.
+- **He Has Got as Far as the Bit He Cannot Do**: A giant is learning the piano and there is a village on the lid. It has been there since the piano was a tree. They take the plates off the shelf at ten to four, and the low notes are bad for the chimneys. Everybody knows the bit he cannot do, and they all stop what they are doing just before it.
+- **The Three O'Clock Has Been Crying Again**: Night has been let out to lodgers and there is a different person in every hour. Twelve has the big room and clocks. Two is a nurse. Three cannot sleep and walks up and down. Four has the birds in the attic. Five is a baker. The landlady is the moon and she comes round with a lamp to see who is still up.
+- **Mind the Pole, It Is Coming Down the Stairs**: North is moving house, and all of its things are out on the snow. The pole is in two bits and goes on the roof of the van. The compasses have all come out to see where it is going. A bear is sitting in the armchair and will not get off. They have found eleven explorers behind the wardrobe.
+
 **Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It** (2026-12-25), six cells:
 
 - **Mind My Foothills**: The hills have a dance once in ten thousand years, and nobody has seen both. The big ones are holding hands, with a band of thunder in the middle and a lightning fiddle. The villages have been told to hold on to something. One hill has trodden on a river, and a small one has been sat against the wall since it started.

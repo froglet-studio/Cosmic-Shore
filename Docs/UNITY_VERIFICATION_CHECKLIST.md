@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Breathe In, No, the Other Way**: Fly along the leather in the groove, under the prong, over the holes one after another, and out where the end is flapping.
+2. **Could We Have Greenwich Again, Please**: Fly up between two strings to the pegs, round the man with his ear down, and through the curl.
+3. **You Are On After Wednesday**: Fly along behind the scenery, past the row of doors, and out through the gap into the lights.
+4. **He Has Got as Far as the Bit He Cannot Do**: Fly along the keys as they go down, up over the strings inside, and out across the roofs on the lid.
+5. **The Three O'Clock Has Been Crying Again**: Fly up the stairs past every hour, by the one who is walking, and through the roof when the birds go.
+6. **Mind the Pole, It Is Coming Down the Stairs**: Fly down the lane between the furniture, up over the van, and round the hole where the pole was.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind My Foothills, Could You Turn It Down a Little, He Has Got the Curtains Again, That Is Very Good, Is It a Boat, Hold On, He Has Licked His Thumb, It Went In Like This When We Bought It". Never run in Unity. Toy Box, Cell Selector.
