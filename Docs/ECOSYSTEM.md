@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing** (2026-12-25), six cells:
+
+- **The Ball Is in the Sea Again**: A football pitch made of planks and barrels, floating beside a village on legs, with two teams of boys and a ball that has just gone over the side.
+- **The One with Fewer People Gets Taken to Bits**: A bent railway track round the world with small bamboo trucks on it, and four people taking theirs apart because the one coming the other way has more on it.
+- **She Talks All the Way Through It**: A film with a great sad face in it, shown on the front of a church in a square at night, with the whole town on chairs from home and more people in the windows.
+- **They Are Too Red, Leave Them Out**: Hills covered with hundreds of carpets that have been put out in the sun to fade, in three great regions of one colour each, and people running to roll them up under one small cloud.
+- **He Went Up There for Some Peace**: A stone pillar in the desert with a man living on top of it to be alone, a ladder with three people on it, and a crowd all round the bottom.
+- **Two Lemons, and Mind My Washing**: A very tall narrow street round the whole world, with a basket on a string from the windows, washing hung across it, and people shouting up from below.
+
 **It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five** (2026-12-25), six cells:
 
 - **It Has Not Rained Here Since April**: A narrow old street that goes all the way round the world, with nearly two hundred open umbrellas hung on wires above it for shade, in lengths of one colour.

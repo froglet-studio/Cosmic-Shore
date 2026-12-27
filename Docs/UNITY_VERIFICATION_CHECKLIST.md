@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Ball Is in the Sea Again, The One with Fewer People Gets Taken to Bits, She Talks All the Way Through It, They Are Too Red, Leave Them Out, He Went Up There for Some Peace, Two Lemons, and Mind My Washing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Ball Is in the Sea Again**: Go down the middle of the pitch, out after the ball, then along the street of the village.
+2. **The One with Fewer People Gets Taken to Bits**: Follow the rails round through the rice, over one truck after another.
+3. **She Talks All the Way Through It**: Go up the beam from the machine to the screen, over everybody's heads and the dog.
+4. **They Are Too Red, Leave Them Out**: Skim over the hills just above the carpets, then up round the cloud.
+5. **He Went Up There for Some Peace**: Go up the pillar past the ladder and round the man, then straight back down.
+6. **Two Lemons, and Mind My Washing**: Go along the street between the strings, under and over the washing.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five". Never run in Unity. Toy Box, Cell Selector.
