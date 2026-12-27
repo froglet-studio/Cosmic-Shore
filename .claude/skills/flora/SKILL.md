@@ -900,6 +900,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **A process has a picture too.** The moment of coming apart (the ladder unzipping, a cell sharing out, noise piling up behind a dart) is as well known as the thing at rest, and leaves a gap for the crystal.
 * **A fine line wants one thin layer.** The Koch curve at two layers deep was a rope with bumps; one thin layer, a little larger, and every small point stood out.
 * **Say what the thing sits in.** Five whirls between straight rails read as rollers in a machine; the same whirls with the stream bulging round each one were named at once.
+* **Let the picture point at the crystal.** Rays that meet at one place, with the crystal hung there, make the thing worth taking the middle of the drawing.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
