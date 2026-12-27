@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing** (2026-12-25), six cells:
+
+- **It Is Done on This Side**: The lake is done on this side. They have got a long thing under the edge of it and they are going to turn it over. All the skaters have been told to go up at the same time and come down when it does. There is a man with butter. Somebody's dog has gone right up over the trees.
+- **Next Stop, It Is Coming**: The train does not go. It is too heavy. It stands there with its steam up and they pull the country past it on a rope. Here comes the church. Here come four fields and a bridge. A hundred and ten men are at the end of it with their feet dug in, and Birmingham is stuck.
+- **It Is Their Day Off**: It is the donkeys' day off and they have come to the people. There is a row of nine uncles on the sand in straw hats with bells on. The donkeys have paid and they are going up as far as the pier and back. One of the uncles will not go. He has sat down. He has seen another uncle he does not like.
+- **It Is Nearly June**: Winter has gone to sleep on the sofa and it is nearly June. Spring is in the hall with its bags. They have tried the hoover. They have tried saying its name. All the lambs have been told to wait in the van. If you lift up an arm it goes flop and there is a small blizzard.
+- **It Has Gone All Over the Hills**: They have to paint the evening every day by about seven. Today somebody knocked over the orange. It has gone all over the hills and into a village and down the side of a cow. The man who does the purple says that it is not his fault. They are putting it back with spoons.
+- **It Only Wants Its Ears Doing**: The sea has come up on to the quay and put its head in the harbour master's lap. It only wants its ears doing. If you stop, it looks at you. It is purring, and all the masts are going like knitting needles, and nobody is able to get to the fish.
+
 **It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp** (2026-12-25), six cells:
 
 - **It Went Under the Church**: The village has seen a mouse. All of the houses are up on chairs with their steps held up. The church is on a table. It went under there, says the post office, pointing with its flag. The mouse is having its lunch and does not know what all the noise is about.

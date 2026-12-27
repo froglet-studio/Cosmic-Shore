@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Done on This Side, Next Stop, It Is Coming, It Is Their Day Off, It Is Nearly June, It Has Gone All Over the Hills, It Only Wants Its Ears Doing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Done on This Side**: Fly in underneath the lake while it is still up, and out past the skaters on the other side.
+2. **Next Stop, It Is Coming**: Fly along the train by the windows, and then along the rope to see who is pulling.
+3. **It Is Their Day Off**: Fly along the row of uncles, under the donkeys, as far as the pier and back.
+4. **It Is Nearly June**: Fly under the arm that is hanging down, over winter from end to end, and out to the hall.
+5. **It Has Gone All Over the Hills**: Follow the orange down from the pot, through the village, then up behind the evening they had done so far.
+6. **It Only Wants Its Ears Doing**: Fly up the back of the sea to its ears, under the harbour master's hand, and out between the masts.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Went Under the Church, Do Not Anybody Breathe On It, Do Not Sit It by the Fire, I Did Not See You There, And Hold It, and Breathe, Mind, Some of Them Are Sharp". Never run in Unity. Toy Box, Cell Selector.
