@@ -404,6 +404,17 @@ Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), 
 6. Hangar or Configure, Dolphin, Time: the Drift Charge text says a full bank takes 2.6 s at rest and 1.3 s at level 10.
    In flight at Time 0, hold the drift from an empty boost meter: it fills in about 2.6 s.
 
+### 🔴 The weekly challenge's lock shows on the seat card, holds the whole party, and never reaches an ordinary card (`claude/weekly-challenge-lock`, 2026-12-24) — RIG TESTS PASS ON THE ENGINE PORT, REF-COMPILE INCOMPLETE (0 errors in changed files; a Unity package could not be downloaded), NOT COMPILED IN UNITY, NOT PLAYED
+
+1. Arcade > the weekly challenge card. The seat card reads SET BY CHALLENGE in full (not cut off), the team flown is
+   lit, the other two are dimmed.
+2. Close it, open the ordinary Skim Race card as host: domain and intensity both change, and nothing is dimmed.
+3. Two people: the guest taps the weekly challenge card, leaves the party, then opens ordinary Skim Race. Its header
+   must not say WEEKLY CHALLENGE, and domain and intensity both change.
+4. Two people, both on this build (protocol 60): the host opens the weekly challenge. The guest's panel says WEEKLY
+   CHALLENGE and SET BY CHALLENGE, their other teams are dimmed and do nothing, and both fly the challenge's domain.
+5. The same on a week whose mode needs an opponent (Joust, Dog Fight): one AI rival is seated and Start works.
+
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (wheels in mesh, turning), Clockwork (rings swinging inside rings), the windmills cell (a turbine), Puzzle Ball (inner balls rolling), Honesty (the inner ribbon of a peel winding).
@@ -1458,16 +1469,20 @@ A pilot who joined a party saw only themselves and the host for 17-20 s. Both jo
 - [ ] The same with an invite: A invites C, C accepts. Expect the same marks on C.
 - [ ] C leaves and joins again. Expect no member listed twice and no `partyRemove` of a member who is still there.
 
-### 🔴 Stoat: the audit pass on Ys-work - Mass gauge, Slingshot I1 beacon, card text (`claude/ys-stoat-1227-4332f5`, 2026-12-27, Yash) — NOT COMPILED OR FLOWN IN UNITY
+### 🔴 Stoat: the audit pass on Ys-work - Mass gauge, Slingshot I1 beacon, card text (`claude/ys-stoat-1227-4332f5`, 2026-12-27, Yash) — COMPILED WITH UNITY'S ROSLYN, NOT FLOWN
 
 Ran: the Amoebius live compile of `Assets/_Scripts` (0 errors); the Stoat and Slingshot edit-mode tests in a scratch
 NUnit project against the Amoebius engine (186 of 188; the two that fail need Unity's `Resources.Load` and a
-GameObject); `author_stoat_assets.py --check`, `orrery_port.py --check`. Not run: a Unity compile, Unity's test runner,
-any flight. On PC: WASD flies, the mouse moves the hole reticle, left mouse button places a hole (RT), right mouse
+GameObject); `author_stoat_assets.py --check`, `orrery_port.py --check`; and Unity's own C# compiler (csc from the
+6000.3.17f1 editor, the editor's references and defines) on `Assembly-CSharp` and `Assembly-CSharp-Editor` of this
+branch after merging `Ys-work` at 97714bbfbc: 0 errors. Not run: a compile inside the editor, Unity's test runner, any
+flight. Amoebius could not fly a game on 2026-12-27 (its main menu load did not finish on today's `Ys-work`), so there
+is no AI or ladder data from this pass. On PC: WASD flies, the mouse moves the hole reticle, left mouse button places a hole (RT), right mouse
 button bites (LT), Space holds still.
 
-1. Toybox, Vessel Changer, Stoat. Place a hole on a trail so it swallows prisms: the **Mass card's gauge** fills as the
-   hole swallows (full at 3 prisms) and a stone is left when the hole dies. Before this change it never moved.
+1. Toybox, Vessel Changer, Stoat. Place a hole on a RIVAL's trail or on neutral prisms (your own trail does not
+   count): the **Mass card's gauge** fills as the hole swallows (full at 3 prisms) and a stone is left when the hole
+   dies. Before this change it never moved.
 2. Slingshot at I1: the "press here" beacon before a moon sits where the reticle can reach (85 u ahead, 35 u to the
    side). Pressing with the reticle on the beacon lays the hole on the moon, not short of it.
 3. Hangar or the vessel card: the Stoat's description names one black hole on the right stick and right trigger and the
@@ -43381,3 +43396,14 @@ python gates only. Not run in Unity, and not run on two machines.
    `PilotFlyingDownTheTrack_ThreadsTheRing_FlyingAcrossItDoesNot` failed its last assert, both pure maths, so they may
    be red in Unity too); `SquirrelJoustSpeedTests` (2 red: a `SerializedObject` path and a prefab component the
    outside runner could not read); `SkimRaceTrackFingerprintTests.ShippedPolicies_TunedFilesRecordTheirMap_TheGeneralOneRecordsNone`.
+
+## 🔴 Slingshot sound: rivals' abilities and pile-ups (2026-12-23, NOT RUN IN EDITOR)
+
+Every AI Stoat's warp and fling (2D placeholders) played on the player's hull at full volume, and a hull through a wall
+started one impact per prism in one frame. Checked outside Unity: the shipped banks rendered through FMOD 2.03.13 with
+a synthetic race's timings, and `OneShotFrameGateTests` (4) on NUnit. The game itself was not played.
+- [ ] EditMode: `OneShotFrameGateTests` and `ProjectileFireCostTests` green in the Test Runner.
+- [ ] Slingshot, Stoat, AI rivals: your own warp and fling are heard; a rival's across the course are not.
+- [ ] Fly through a ruin at I4: impacts are heard, with no crackle or distortion.
+- [ ] Lay a hole beside your own trail: the prisms it eats are heard as a steady break-up, not a wall of noise.
+- [ ] Another mode (Sparrow full-auto, a blast in a forest): shots and breaks still sound full.

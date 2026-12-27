@@ -180,3 +180,10 @@ smaller than the 1.16-1.21x measured in the real game on 2026-11-17: since then 
 (2026-12-01), and the model has always read the real game low. `run.sh tests`: 157 passed, 0 failed (it includes the two
 tests this change edits). The Amoebius player build compiles the game's scripts with the change (0 errors). Not run in
 the Unity editor.
+
+**The real-game ladder was not re-measured that day.** The headless judge was started on Yash's PC with five other
+sessions running and did not get past loading its first match in 15 minutes, so it was stopped; no real-game number
+exists for the landed rung. To measure it on a free machine:
+`python3 Tools/Build/time_ladder_judge.py --mode Switchback --hull Dolphin --levels Medium,Legendary --seeds 1,2,3`
+(I3 should read between I2 and I4 for both levels). Until then the offline table above and a person's four-rung flight
+are the evidence.
