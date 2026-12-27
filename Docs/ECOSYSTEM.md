@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The One With the Horse in It Broke, Nobody Asked Them How They Took It, They Know What Time the Boat Is, They Are the Only Things That Are Straight, He Comes Right Through the Dinner, The Birds Think It Is for Them** (2026-12-25), six cells:
+
+- **The One With the Horse in It Broke**: Five steam engines having a race in a field in 1829, with ten thousand people in tall hats watching: the yellow winner under its long smoke, the blue one that keeps blowing up, the green one that is too heavy, and one with a horse inside it.
+- **Nobody Asked Them How They Took It**: A harbour at night, with a hundred people dressed up as somebody else throwing boxes of tea off three ships, and the water round them turned brown.
+- **They Know What Time the Boat Is**: A small island with a hundred and twenty cats sitting in rows looking at the sea, one enormous cat behind them, and a boat coming in.
+- **They Are the Only Things That Are Straight**: The lower deck of an old ship leaning over in a big sea, with two hundred sailors asleep in hammocks that hang straight down whatever she does.
+- **He Comes Right Through the Dinner**: A theatre with a wooden road running from the stage through the middle of the audience, and an enormous actor stopped half way along it with sleeves as big as kites.
+- **The Birds Think It Is for Them**: A palace with onion domes on the plains, its walls covered in pictures made out of corn cobs, with birds eating them and people on ladders putting up more.
+
 **The Neighbours Have Stopped Laughing, There Were Six of Them, The Bear Is Allowed Out on Thursdays, The Sea Comes Back at Eleven, A Hundred People Are Here to Watch Him Get Up, That Is the Ninth of Her Today** (2026-12-25), six cells:
 
 - **The Neighbours Have Stopped Laughing**: An enormous wooden boat in a field, open inside so that you can see its ribs, with all of the animals in a line two by two on an orange path that goes nearly all the way round the world
