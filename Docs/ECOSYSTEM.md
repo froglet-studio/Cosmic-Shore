@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head** (2026-12-25), six cells:
+
+- **It Is Not Any of Those**: This is where all the lost keys went, and they made a hill of them. The doors have come to see if theirs is there. There is a queue of them down the road, front doors mostly, and a castle. A piano is waiting too, and a tin of sardines, and a diary that cannot see. The biggest keyhole of all has only come to have a look.
+- **That Was Never That Blue**: Every night the colour runs out of the world, and forty people have to put it back before anybody is up. They have done as far as the ladders. In front of them everything is still plain. A girl is doing the rainbow from memory. Somebody very brave is painting a tiger while it is asleep.
+- **Mind, There Is a Lot of Sand in It**: The bottom of the sea has been taken up, hung over a line between two mountains, and is being beaten. The flatfish did not get off in time. Forty women have carpet beaters and old anchors keep falling out. The sea is standing in the yard in tin baths, and one of them has most of a whale in it.
+- **Just Take the Trees Off the Ears**: A very old hill is having its hair cut. There is a sheet as big as a parish tucked in all round the bottom, and it has gone to sleep. The barber is up a ladder and it all falls down in lumps with the birds still in. He has found a village behind one ear. He holds up a lake so that it can see the back.
+- **It Has Been Asked to Tea**: A volcano is trying very hard to be a teacup. They made it a handle out of a viaduct, and its lava has gone brown. The island is the saucer and the little hills are cakes. A man in a silver suit is stirring it. All the guests have their little finger out and a helmet on. It must not slurp.
+- **They Are on Top of Your Head**: The fog has lost its glasses and is feeling its way through a town with both hands out in front of it. It has said good morning to a pillar box and is patting the roofs one at a time. A boy has found the glasses. They are as big as two ponds, and nobody can work out how to tell it.
+
 **It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804** (2026-12-25), six cells:
 
 - **It Has Been Out There Since Breakfast**: A big wave has stopped at the front door of a house by the sea and does not like to knock. It is standing in the garden holding everything it picked up. There is a boat in it, and a bench with two people on, and they have been very good about it. A man has come out with a cup of tea and has not decided.

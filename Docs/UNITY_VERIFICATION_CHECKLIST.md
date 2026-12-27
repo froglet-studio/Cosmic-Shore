@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Not Any of Those**: Fly up the queue between the doors, over the top of the hill past the great key, and through the keyhole.
+2. **That Was Never That Blue**: Fly along the ladders where the colour stops, under the half of the rainbow, and low past the tiger.
+3. **Mind, There Is a Lot of Sand in It**: Fly in between the two sides of it as it hangs, out along the line of women, and over the baths.
+4. **Just Take the Trees Off the Ears**: Fly up over the sheet, through the part that has not been done yet, round the ladder and past the lake.
+5. **It Has Been Asked to Tea**: Fly round under the handle, over the lip and across the top past the spoon, and down between the cakes.
+6. **They Are on Top of Your Head**: Fly between the fingers, along the roofs it has not got to yet, and through both lenses.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804 (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804". Never run in Unity. Toy Box, Cell Selector.
