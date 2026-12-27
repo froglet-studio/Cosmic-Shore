@@ -68,6 +68,9 @@ match is appended to the log as it lands.
 |---|---|---|---|---|
 | shipped, Legendary | I1 | 1 | no result: `OutOfMemoryException` in `SceneInstantiator` while loading `Menu_Main`; the judge then waited its 300 s of game time for a menu (582 s wall) and the process hit the 600 s limit | 600 s |
 | shipped, Legendary | I2 | 1 | no result: the process held 10.6 GB, never got past `Authentication` to `Menu_Main` in 600 s | 600 s |
+| shipped, Legendary, `--limit 600` | I2 | 1 | `scene-not-ready`: out of memory loading `Menu_Main` (menu at 300 s of game time, 657 s wall), out of memory again loading `MinigamePodHunt`; the match never started | 677 s |
+
+A longer process limit alone does not fix it on 16 GB: the third run had the time and still ran out of memory.
 
 Matches flown to an end: **0**. Candidates scored: **0**. The player builds in under a minute; it is the menu load that
 does not fit this machine (the process alone takes 10.6 GB of the 16 GB, with no swap).
