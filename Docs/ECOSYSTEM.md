@@ -16890,6 +16890,21 @@ And ten more, from a mink with an eel to a zebra foal and its mother:
 
 They ask for a river bank, an umbrella, a paper bag, a barn brush, and a slice of pizza.
 
+And ten more, from an alpaca minding hens to bumblebees asleep in a flower:
+
+- **It Thinks They Are Its Sisters**: an alpaca standing over the core with nine hens going about underneath it.
+- **Everybody Hold On to the Rope**: a ring of people holding one long rope round the core, with seven vicunas running inside it.
+- **You Can See the Shed From Up Here**: a goat standing over the core with her kid standing on her back.
+- **They Like It Next to the Trolleys**: a small bare tree in a car park with the core in its branches, full of wagtails.
+- **Somebody Is Lying on My Foot**: eight degus asleep in a ring round the core, with ten babies in the middle.
+- **It Had the Ones Off the Ground First**: a moose stuck in an apple tree with the core among the apples.
+- **He Does Not Say Much**: a black swan and a pedal boat shaped like a swan, heads together over the core.
+- **He Has Put Five Thousand of Them Somewhere**: a jay with an acorn in its beak, and the rest of them under the grass.
+- **Is This the One for Norfolk**: a woodcock flying over the sea with a goldcrest sitting on its back.
+- **They Could Not Be Bothered to Go Home**: seven bumblebees asleep in a flower, heads in, with the core for the middle of it.
+
+They ask for a hen run, a mile of rope, some shopping trolleys, a pedal boat, and an apple tree.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
