@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Road Goes In and Does Not Say Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Road Goes In and Does Not Say Anything
+  Description: It was meant to be an entrance. There was a man who had got a house, and he wanted people to come up to it and be a bit impressed. So he put in a hundred and fifty of them, about as high as his hat, and he had a look, and it was not very impressive, and he died. And they did not know that. They have gone on doing it. They got as high as the house, and nobody said stop. And they put an arm out over the road, and there was one coming the other way, and they shook hands. And they have not let go. You go in, and it is a nice day, and it goes green, and then it goes sort of brown, and it is quite cold. And people who were talking in the car are not talking. There is somebody in grey, down at the end, going along by the trunks. She goes past all of them, and at the last one she is not there. They think that it was her house. She has never said what she thinks of it. Fly in between the trunks, under all of the arms, the whole way round the light, and out by the last tree, and you could say that it is very impressive.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c70600ee78d320d45b45cdcb5b97ad96, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d697bbb3c36ffa4c9b3add23182fea1d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 9120200
+    RestlessExitVolume: 9117000
+    FrenzyEnterVolume: 9167600
+    FrenzyExitVolume: 9158000

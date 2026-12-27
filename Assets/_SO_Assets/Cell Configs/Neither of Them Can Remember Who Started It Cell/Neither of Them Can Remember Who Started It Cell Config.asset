@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Neither of Them Can Remember Who Started It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Neither of Them Can Remember Who Started It
+  Description: It was about a nut. The marten came along the bough, quite slowly, he was only having a look. And she went round to the other side. So he went round to the other side. And she went round to the other side. That was on Sunday. They have been round four hundred times. And after a while, if you are going round, and he is going round, and you are both going at the same speed, you can not really say that he is after you. He is just there. He has got his nose on your tail, and you have got your nose on his. And she was thinking, about halfway through this morning, am I chasing him. She did not know. She has got quite cross with him. And he has started looking over his shoulder. And they can not stop, because if you stop you have got to be the one who stopped. There is an owl. He came out to see what the draught was. He says that it is making him feel sick. Fly in behind the two of them, all the way up and round the light, and if you catch one up, just say sorry, after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 227a896293f27f20b98f757ee966f63d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d7b4ff343926f5358a023810621e91c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 4910200
+    RestlessExitVolume: 4907000
+    FrenzyEnterVolume: 4958600
+    FrenzyExitVolume: 4949000

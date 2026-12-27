@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Told Them It Is Balsa Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Told Them It Is Balsa
+  Description: They all got one each this morning. The boss said, there is a wood, bring it over here. And they looked at them. They are the same length. And they are the big lads, they have got belts on. And six of them got round one, and they said one, two, three, and it went up about as far as their knees. And they are doing quite well. They have done eleven yards. They have had two sit downs. And then somebody came past them. He is the thin one who does the tea. And he has got one on his shoulder, on his own, and he has got his other hand in his pocket, and he is whistling. He said, morning. And they did not say anything for a bit. They looked at him go up the hill. He put it down on one finger to scratch his nose. And he was going to tell them. He really was, he had got it all ready, he was going to say, it is all bubbles, look, a kite is heavier. But one of them has just called him sir. Fly up the path beside him, round the light, and over the six of them, and do not laugh. He has not had many Tuesdays like this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 11d684d3faaec88d7d54c20caf60089b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d63f0ba66f2d9e2a22fe660d64a4b0f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 5964200
+    RestlessExitVolume: 5961000
+    FrenzyEnterVolume: 6012600
+    FrenzyExitVolume: 6003000

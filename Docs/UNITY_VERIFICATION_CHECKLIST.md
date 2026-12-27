@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Will Not Be Any for Ten Years to It Has Gone Out of Tune and Into Leaf (2026-12-27, `claude/forest-cells-122`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{appleman,cidermill,hedgeonlegs,oldolive,squirrelandmarten,balsaman,poplarriver,ropeswing,busqueue,beechtunnel,cloudtree,pianowood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Will Not Be Any for Ten Years: along behind the man, back the way he came, and round the light, and have one.
+- [ ] The Horse Thinks He Is Nearly There: along behind the horse, over the wheel, once round the light, and past the man on the barrel, and he will be so pleased, he does like a bit of company on the road.
+- [ ] One of Them Has Got Ideas: between the legs and round the light and out over the top, where it is flat, and do not tell the duchess.
+- [ ] It Is Mostly a Hole: in through the hole, out through the leaves, all the way round the light, and take a bottle.
+- [ ] Neither of Them Can Remember Who Started It: in behind the two of them, all the way up and round the light, and if you catch one up, just say sorry, after you.
+- [ ] He Has Not Told Them It Is Balsa: up the path beside him, round the light, and over the six of them, and do not laugh.
+- [ ] He Has Paid Them to Wait: low along the water, between the trees and the trees, round the light, and mind the paint.
+- [ ] You Go. No, You Go: along the way that the rope goes, out past the light, and let go at the end.
+- [ ] There Will Be One Along in a Minute: along the queue from the back to the front, round the light, and past the pole, and do not stop there, somebody will put their arm out.
+- [ ] The Road Goes In and Does Not Say Anything: in between the trunks, under all of the arms, the whole way round the light, and out by the last tree, and you could say that it is very impressive.
+- [ ] Would You Mind Holding This: in under the boughs, in between the frogs and the pineapples, round the light, and do not put anything down.
+- [ ] It Has Gone Out of Tune and Into Leaf: up the keys from the low end to the high end, in and out of the black ones, round the light, and you will have played something.
+
 ## 🔴 Twelve forests, He Has Asked Them Nicely to It Is Not You, It Is the Wood (2026-12-27, `claude/forest-cells-121`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{hatmonkeys,mastyear,hedgelaying,headlessrider,jackstraws,tuliptreecanoe,cucumbertrees,coraltrees,breadcrumbs,kauritree,treefarm,wildgarlic}.py`.
