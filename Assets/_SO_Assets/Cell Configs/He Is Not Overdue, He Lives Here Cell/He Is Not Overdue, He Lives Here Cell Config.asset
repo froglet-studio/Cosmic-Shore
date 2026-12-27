@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not Overdue, He Lives Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not Overdue, He Lives Here
+  Description: There's a library in Iowa, and it's January, it's the coldest night there's been. And they've come in to open up. And there's a slot in the wall for the books, you post them through, and there's a noise coming out of it. And the lady's lifted the lid. And there's a kitten at the bottom, under a book about cars. Somebody's posted him. His feet were frozen. And he's stood up, and he's gone round and thanked them all, one at a time, with his head. So they've had a meeting, it went to the council, and he's on the staff. He's got a job, it's written down. He's to sit on people. And he did it nineteen years. He'd know who wanted it. You'd come in on your own and you'd get your paper, and you'd sit down. And there'd be a cat on the paper. And you'd not got to the crossword, and you didn't mind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a656bbab789cdbdcc18d479ecd33b651, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0ecd13b21f40acc389ab6d319008c68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 55106200
+    RestlessExitVolume: 55103000
+    FrenzyEnterVolume: 55155600
+    FrenzyExitVolume: 55146000

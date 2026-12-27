@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Found Out About the Hose Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Found Out About the Hose
+  Description: There's a baby elephant and it's bath time. They've got a tin bath out in the yard, and there's a keeper with a brush on a pole and a pair of waders. And she's got one leg in. And she's got the other leg in. And then she's got them both out. And she's sat in it. There's no water in it now, it's gone, it's gone all over the yard. So he's put the hose in again. And she's found out about the hose. If you stand on it, it stops, and he looks down the end. And if you get off it then it starts. She did that four times. And she's worked out it's her that's doing it. You could see it go in. She's stood on it, and she's waited till he's got it right up to his eye, and she's lifted her foot up. So he's stood there dripping. And he's not cross. He's gone and got his mate, and he's said, here, have a look down the end of this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf7f034d82c8921478704cef2cecd23f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57b1d5ee4cc74483f624b0f3aa4d5e15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 82298200
+    RestlessExitVolume: 82295000
+    FrenzyEnterVolume: 82346600
+    FrenzyExitVolume: 82337000
