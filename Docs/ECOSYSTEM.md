@@ -17336,6 +17336,21 @@ And ten more, from an alpaca minding hens to bumblebees asleep in a flower:
 
 They ask for a hen run, a mile of rope, some shopping trolleys, a pedal boat, and an apple tree.
 
+And ten more, from a bull in a china shop to a fire station dog:
+
+- **It Is Holding Its Breath**: a bull standing over the core in a china shop, with a teacup on one horn.
+- **Wait for the Green Man**: a road round the core with cars on it, and four crows at the crossing with walnuts.
+- **They Were All Wearing Them That Summer**: a killer whale curled round the core with a dead salmon on its nose for a hat.
+- **There Is a Bit of a Breeze Getting Up**: a red squirrel on a piece of bark, with its tail up over the core for a sail.
+- **Do Not Look, Just Step Off**: mandarin ducklings coming down past the core out of a hole in a tree, and their mother calling.
+- **He Goes In Backwards**: a tiger lying in a pool round the core, with a paw out to a coconut.
+- **He Is Not Allowed, He Is at Work**: a police horse standing over the core in the rain, and a child with a carrot.
+- **It Was Only a Small Sneeze**: a panda with all four legs in the air behind the core, and the cub that did it.
+- **Who Is a Good Boy, Come Here**: a parrot on a perch over the core, and the dog it has just called.
+- **He Has Still Got the Hat**: a spotted dog in a fireman's helmet beside the core, with the hose wound round it.
+
+They ask for a shop's worth of plates, some small cars, a dead salmon, a coconut, a carrot, and a fire hose.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
