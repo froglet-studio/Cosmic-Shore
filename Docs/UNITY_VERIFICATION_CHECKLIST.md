@@ -44064,3 +44064,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **Everybody Had Said How Good It Was**: does the core read as ice cream in a glass?
 31. **Next Door Does a Very Good Pie**: can you find the other chair?
 32. **He Only Wants the Ones Who Have Died**: can you count the horses?
+
+## 🔴 Thirty-two more small worlds: tales, plays, operas and true stories (2026-12-27, `claude/small-worlds-53`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were All Holding Hands**: can you find her in the flames?
+2. **It Is Not Every Day You Get to Do One**: does it read as a fence being painted?
+3. **He Had Already Had His Dinner**: does it read as a mouth?
+4. **There Is Only One Brick Left to Do**: can you see how many rows of bricks are left?
+5. **It Was the Heap That Saved Them**: can you count the men in the air?
+6. **The Rats Were the Ones Who Did It**: does the blade read as swinging?
+7. **He Said the Water Was Quite Nice**: can you find him in the water?
+8. **The Reeds Have Been Saying Things**: do they read as ears?
+9. **Do Not Breathe on That One**: can you find the short one?
+10. **They Said That It Might Settle**: does it read as a pillow?
+11. **He Did Not Ask Where Down Was**: can you find both pegs?
+12. **He Did It in All of His Armour**: can you see that the bridge is going?
+13. **They Let Him Have It Every Time**: does it read as a uniform?
+14. **It Was Getting Heavy Anyway**: can you find the goose?
+15. **He Coughs When He Hears the Stairs**: does it read as a bed?
+16. **It Goes Brekekekex and Then Two More**: does the great frog read as a frog?
+17. **He Said That It Would Look Bad**: does it read as a horn?
+18. **It Stopped for a Lie Down**: can you see both hammers?
+19. **That Is Six and There Is One Left**: can you find both boys?
+20. **He Never Asked How Much of Him There Was**: does it read as a dragon going over you?
+21. **He Is Carrying Her in His Feet**: does it read as a hawk with a nut?
+22. **The Horse Knew and It Went Anyway**: does the horse read as a horse?
+23. **They Did Say Sorry When They Came Back**: does it read as a foot?
+24. **He Promised Not to Take It Off**: can you find the other garters?
+25. **They Are Not Allowed Past the Middle**: can you see who has got the tail?
+26. **That Is Another One for Number Nine**: does it read as a stork?
+27. **It Was a Very Good Song, Everybody Says So**: can you follow her hair all the way down?
+28. **He Said That He Was a Wall, and They Said Right**: does it read as two fingers?
+29. **You Could Have Just Said**: does it read as a hand in a fire?
+30. **He Would Like Somebody to Hang Everybody**: does he read as holding on to it?
+31. **She Said That They Were in the Dance**: can you count the spiders?
+32. **She Said That His Chin Was Like a Beak**: can you see his chin?
