@@ -904,6 +904,7 @@ Each of these was wrong in the first picture and right after the change named.
 * **The body has a wiring diagram for every organ.** One pipe from start to end, laid flat with its two or three odd turns (the nephron), reads better than the organ it is in.
 * **The same on both sides reads as made or alive.** Curls in matching pairs were a wrought-iron gate, and paths thrown back evenly were a spider's legs. Lopsided, as the real thing is, both were named at once.
 * **A diagram may leave out the body.** A raindrop drawn as a hoop was still named at once, because the path of the light was right to the degree. Get the one line that carries the idea exactly right, and spend nothing on the rest.
+* **Before drawing, run `python3 Tools/Build/figure_index.py "<word>|<word>"`, then read the whole list.** The names are riddles (GreenCoins is a chloroplast), so a search of names misses a double: a synapse, a caffeine molecule, a tesseract and six others were each drawn twice before this list existed.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
