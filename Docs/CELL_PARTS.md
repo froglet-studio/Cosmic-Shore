@@ -159,7 +159,7 @@ with `places.py`: cells about streets and railways close a ball round the middle
 for every cell) before drawing a set, and draw for the open cells.
 The second number `covered` prints is how much of the wall and the sky a pilot's own view loses to the prisms. Under 50% the sky is the place and
 is worth the rarest one that fits; over 80% (rooms, caves, insides) nobody will see it, so leave it alone. Of the 199 cells first given windows and
-pipes by subject, 46 hid them, 2026-12-27. Run it over every cell first and spend new skies where the number is low.
+pipes by subject, 45 hid them, 2026-12-27. Run it over every cell first and spend new skies where the number is low.
 
 **A thing with a name beats a pattern.** A village, a laid table, a church's ribs are known at a glance and belong to one kind of cell; a lattice belongs to all of
 them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
