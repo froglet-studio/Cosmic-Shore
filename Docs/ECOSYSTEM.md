@@ -17576,6 +17576,21 @@ And ten more, from a donkey lifted up by its cart to hippos in a private lake:
 
 They ask for a cart and bricks, an airport scanner, bottles, a crash barrier, a lorry in the snow, a sailing boat, a window with a city behind it, a shop full of tins, a record player, and a lake.
 
+And ten more, from a bat in parliament to a deer in a hair salon:
+
+- **It Has Not Said Which Way It Is Voting**: a bat with its wings out over the core, and the benches of a debating chamber down both sides.
+- **He Swam Up and Asked If They Were Open**: a dog swimming in front of the core, with an oil rig standing over it and a rope coming down.
+- **He Has Got a Pass with His Photo On**: a hawk seen from above with its wings round the core, over a tennis court with pigeons leaving.
+- **He Thought It Was His Wife**: a mouse at a workbench with its arms round the core, and nuts and bolts all round.
+- **It Is Pretending It Meant To**: an owl doing breaststroke in a lake, with rings going out under it.
+- **The Good Bit Is Where It Tries to Eat It**: a squirrel holding a camera, and the core is the lens.
+- **He Said Just Act Natural**: an elephant stood over the core, squirting a photographer.
+- **It Has Been There Since the Clocks Went Back**: a bear under a house with its arms round the core, and a lady with a torch.
+- **They Have Said It Can Go in Two Halves**: a peacock with its tail up behind the core, stood on a luggage trolley.
+- **Just a Tidy Up Round the Ears**: a deer going over the core through a hairdresser's window, with two ladies under the dryers.
+
+They ask for a debating chamber, an oil rig, a tennis court, a workbench with nuts and bolts, a lake, a camera, a photographer with a tripod, a house with a crawl space, a luggage trolley, and a hairdresser's window.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

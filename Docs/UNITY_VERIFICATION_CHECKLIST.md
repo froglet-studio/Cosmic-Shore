@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Not Said Which Way It Is Voting, He Swam Up and Asked If They Were Open, He Has Got a Pass with His Photo On, He Thought It Was His Wife, It Is Pretending It Meant To, The Good Bit Is Where It Tries to Eat It, He Said Just Act Natural, It Has Been There Since the Clocks Went Back, They Have Said It Can Go in Two Halves, Just a Tidy Up Round the Ears (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Said Which Way It Is Voting**: does it read as a bat, and do you see two sides of benches?
+2. **He Swam Up and Asked If They Were Open**: does it read as a dog, and do you see that it is an oil rig?
+3. **He Has Got a Pass with His Photo On**: does it read as a hawk from above, and do you see the court under it?
+4. **He Thought It Was His Wife**: does it read as a mouse, and do you see the nuts and bolts?
+5. **It Is Pretending It Meant To**: does it read as an owl swimming, or as one standing on a hill?
+6. **The Good Bit Is Where It Tries to Eat It**: do you see that the core is the front of a camera, and does the tail read?
+7. **He Said Just Act Natural**: do you see the water going from the trunk on to the man?
+8. **It Has Been There Since the Clocks Went Back**: does it read as a bear, and do you see the house round it?
+9. **They Have Said It Can Go in Two Halves**: does it read as a peacock, and do you see the trolley?
+10. **Just a Tidy Up Round the Ears**: do you see the deer, the broken window and the ladies?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Can See Right Over the Wall, She Has Asked It to Take Its Belt Off, He Had Started on the Bottom Shelf, It Got as Far as the Middle, It Was Going to Be a Circus, There Was an Egg Every Day Except the Tuesday, He Would Like to Know What You Are Watching, It Is Looking for the Yoghurts, She Had Only Got the One Record, He Had Only Bought the Four (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
