@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 ButterflyPath, MagnetLines, GravityWell, LighthouseStar (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ButterflyPath**: fly along the path. Can you stay on it through the crossing?
+2. **MagnetLines**: is the crystal reachable inside the bar?
+3. **GravityWell**: it is nearly flat. Is it good to look at edge-on?
+4. **LighthouseStar**: do the two beams get in the way when several stand together?
+
 ## 🔴 CubeOfHoles, Buckyball, PyramidOfPyramids (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

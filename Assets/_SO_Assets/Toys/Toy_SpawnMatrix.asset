@@ -5834,6 +5834,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6b87c750e3c76a9548a7bc3f3fde7369, type: 2}
     - {fileID: 11400000, guid: bf5878a9c437def25dea90d99f8b86e8, type: 2}
     - {fileID: 11400000, guid: c503c84f880de919c1d8e981e1658d2b, type: 2}
+  - Name: ButterflyPath
+    ElementConfigs:
+    - {fileID: 11400000, guid: 45cfd889ac82438eb16cdacf06f4299e, type: 2}
+    - {fileID: 11400000, guid: 358f14eac8dbdddfd403a491d0fbad52, type: 2}
+    - {fileID: 11400000, guid: 94ef26c11d01a2a860f01a912340dc58, type: 2}
+    - {fileID: 11400000, guid: 98dba449e2edbfc3185f6125a1c9277b, type: 2}
+  - Name: MagnetLines
+    ElementConfigs:
+    - {fileID: 11400000, guid: bff4b8a893a4ba8ac312d41118b0cc0d, type: 2}
+    - {fileID: 11400000, guid: a15c4632732da53cc4e63c657b864808, type: 2}
+    - {fileID: 11400000, guid: 247c9893eb5356e977071c1df41b9539, type: 2}
+    - {fileID: 11400000, guid: a561f541fb588f01ff309a27ae66d8da, type: 2}
+  - Name: GravityWell
+    ElementConfigs:
+    - {fileID: 11400000, guid: ee56dcc0a60139641d9a00419d2a06ae, type: 2}
+    - {fileID: 11400000, guid: 39e0580bc86fd3a9319bed650557fc2a, type: 2}
+    - {fileID: 11400000, guid: dedecb13059ad2564b65d1454d7c2630, type: 2}
+    - {fileID: 11400000, guid: e8056ea16f45babfcf0107a31935df3a, type: 2}
+  - Name: LighthouseStar
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0c42ffa5bff7f211726d175a6ce09503, type: 2}
+    - {fileID: 11400000, guid: 8032d8acc1df291fb90352253f56a17c, type: 2}
+    - {fileID: 11400000, guid: 9203b2489ad3e55b2a7c4de2ae0f254d, type: 2}
+    - {fileID: 11400000, guid: e436f07752979fb77c3ca5dfc7da88eb, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7811,6 +7835,14 @@ MonoBehaviour:
     Description: "Soot, looked at closely. Each element is its own plant."
   - Species: PyramidOfPyramids
     Description: "It is the same all the way down. Nobody has found the last one. Each element is its own plant."
+  - Species: ButterflyPath
+    Description: "It has never been here before and it never will be again. Each element is its own plant."
+  - Species: MagnetLines
+    Description: "They were always there. Now you can see them. Each element is its own plant."
+  - Species: GravityWell
+    Description: "Everything leans towards it, a little. So do you. Each element is its own plant."
+  - Species: LighthouseStar
+    Description: "It has kept perfect time since before there was anybody to be late. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
