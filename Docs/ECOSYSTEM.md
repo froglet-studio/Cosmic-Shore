@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Are a Little Fatter Each Time, Nobody Is Allowed Out, So They Sing, She Has Not Moved for Fifty Years, He Is Up There and She Is Writing It Down, She Did That One Without a Ruler, They Took Up the Dance Floor** (2026-12-25), six cells:
+
+- **They Are a Little Fatter Each Time**: A round workshop where racks of candles hang from a great slow wheel, and go down one after another into vats of hot wax, a little fatter each time.
+- **Nobody Is Allowed Out, So They Sing**: A tall narrow street with nobody on the road, and somebody on nearly every balcony with a guitar, a saucepan, a violin or an accordion.
+- **She Has Not Moved for Fifty Years**: A stone woman with wings and no head is being let down the grandest staircase in the country on two planks, with ropes, while everybody holds their breath.
+- **He Is Up There and She Is Writing It Down**: A telescope as long as a street hangs in a great wooden frame in a garden, with a man on a platform at the top of it and his sister at a window below, writing.
+- **She Did That One Without a Ruler**: A village where every house, gate and yard wall is painted in big bright steps, arrows and diamonds, and no two are the same.
+- **They Took Up the Dance Floor**: A balloon as big as a church lies across the floor of a dance hall, half full of air, with people sitting all round the edges sewing it.
+
 **It Is Only Because of the Miller, He Always Stops at the Good Part, They Do Behind the Ears First, It Is Six Minutes and You Will Get Wet, It Is Hung from Up There by a Chain, Somebody Has Rung the Police** (2026-12-25), six cells:
 
 - **It Is Only Because of the Miller**: A town is having its yearly battle with oranges, with people in leather helmets throwing them down from horse carts and everybody on the ground throwing them back.
