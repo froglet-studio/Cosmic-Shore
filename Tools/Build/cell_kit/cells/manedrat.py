@@ -17,7 +17,7 @@ SEED = 1421
 NAME = "It Is Putting On Its Poison"
 DESCRIPTION = "That tree's what people used to put on arrows for elephants. The rat's chewing it. It doesn't swallow, it works it up into a paste, very carefully, and then it turns round and does its sides. It's got special hair there, with holes in, like a wick. When it's done it looks like a big soft badger that you'd like to pick up. If anybody comes at it, it doesn't run, it isn't good at that, it parts its hair down the middle and shows them the stripe, like somebody opening a coat, and says go on then. Dogs do go on, once. The ones who lived won't go near it. Nobody knows why it isn't dead itself. It's got a wife, and they do each other's necks. It's very gentle, it's just that you can't hold hands."
 SUBJECT = "An African crested rat (maned rat) chewing poison arrow tree bark to poison its hair."
-PARTS = {"nucleus": "Bronchi", "membrane": "Brambles", "cytoplasm": ("Spore", "even"), "sky": "Cavemouth"}
+PARTS = {"nucleus": "Hamsterwheel", "membrane": "Brambles", "cytoplasm": ("Spore", "even"), "sky": "Cavemouth"}
 ORIGIN = {
     "maker": "living maned rats, and a tree that nobody ought to chew",
     "today": "a soft animal that borrows its poison",

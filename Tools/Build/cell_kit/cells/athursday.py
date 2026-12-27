@@ -433,7 +433,7 @@ SHOTS = {
     "wheels": look(UP * (R + 60) - F * 290 + S * 50, UP * (R + 90) + F * 60, 104, UP),
     "far": look(-F * 700 - S * 760 + UP * 560, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Traffic", "membrane": "Bicycles", "cytoplasm": ("Commuters", "clumps"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Pennyfarthings", "membrane": "Highstreet", "cytoplasm": ("Commuters", "clumps"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

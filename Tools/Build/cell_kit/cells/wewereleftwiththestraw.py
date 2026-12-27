@@ -382,7 +382,7 @@ SHOTS = {
     "crab": look(spot(0.10, 1.05) * 690, spot(0.55, 1.18) * 540, 104, spot(0.3, 0.9)),
     "far": look(-F * 900 - S * 420 + UP * 620, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Cattle", "membrane": "Wicker", "cytoplasm": ("Threshing", "clumps"), "sky": "Windmills"}
+PARTS = {"nucleus": "Cattle", "membrane": "Harvesthome", "cytoplasm": ("Threshing", "clumps"), "sky": "Scarecrows"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

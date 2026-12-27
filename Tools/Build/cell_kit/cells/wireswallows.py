@@ -17,7 +17,7 @@ SEED = 1389
 NAME = "Is Everybody Here"
 DESCRIPTION = "It's September. They've started coming down in the evenings and sitting on the wires, with the same gap between each of them, about one swallow wide. Some of them have never been anywhere. They came out of a mud cup in a cowshed in June, and they're going to Africa, and nobody has told them where that is, and it's all right, they know. They shuffle up. One flies off and they all go, and then they all come back again and sit down in a different order. There are five wires, and if you look at it with your head on one side it's music. A man did that once, he wrote them down and played it, and it was quite good. In the morning you'll look out and it'll be only wires."
 SUBJECT = "Barn swallows lined up on telephone wires before they migrate."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Telegraph", "cytoplasm": ("Birdsong", "even"), "sky": "Pylons"}
+PARTS = {"nucleus": "Swifts", "membrane": "Telegraph", "cytoplasm": ("Birdsong", "even"), "sky": "Pylons"}
 ORIGIN = {
     "maker": "living swallows, and something thin for them to sit on",
     "today": "a crowd that's about to leave and doesn't know how it knows",

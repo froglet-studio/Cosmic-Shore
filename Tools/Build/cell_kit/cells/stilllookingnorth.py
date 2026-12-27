@@ -334,7 +334,7 @@ SHOTS = {
     "moon": look(-F * 500 + S * 440 + UP * 720, F * 600 - S * 440 + UP * 420, 104, UP),
     "far": look(-F * 820 - S * 480 + UP * 480, UP * 160, 104, UP),
 }
-PARTS = {"nucleus": "Moon", "membrane": "Webs", "cytoplasm": ("Snowflake", "even"), "sky": "Listeners"}
+PARTS = {"nucleus": "Moon", "membrane": "Sleddogs", "cytoplasm": ("Snowflake", "even"), "sky": "Listeners"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

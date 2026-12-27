@@ -16,7 +16,7 @@ KEY = "aardvark"
 SEED = 1226
 NAME = "You Will Have to Speak Up"
 DESCRIPTION = "It has a pig's nose and a rabbit's ears and a kangaroo's tail, and it is not related to any of them, or to anybody. It is all that is left of its family. What it is for is digging. Four men with spades were raced against one once, and it had gone. Its ears fold down so that the sand does not get in, and its nose shuts. Come in down the slope, round the core, along the long face to the ears, and out at the back, through the sand, which is still going up."
-PARTS = {"nucleus": "Marchers", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Marchers", "membrane": "Roots", "cytoplasm": ("Digging", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living aardvark on a night plain",
     "today": "a creature goes round a hill",

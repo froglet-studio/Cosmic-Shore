@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Does It Grow Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Does It Grow
+  Description: It is a garden, and it is all in rows. And there is a girl, and she has got a watering can, and somebody has said something to her, and she has got her arms folded. And there are silver bells, and they are on stalks, and there are shells all up the edges with their mouths open. And there are the maids, and they are all in a row, and they have got frocks on like upside down tulips. And that is all it says. It asks her how does it grow, and it does not wait. And everybody wants it to be somebody horrible. They say it was a queen, and the bells were for squashing your thumbs. My dad says that there is no reason to think so. Somebody made that up later on, because they liked it. And how does it grow? That is a proper question, that is. I asked the man in the garden shop, and he did not know either! He said, you put it in the dirt. And it is not even made of the dirt. They tried it. There was a man, and he put a little tree in a big pot, and he weighed all of the dirt, and he watered it for five years. And it was a great big tree. And he weighed the dirt again, and it was all still there. So what is it made of? It is made of air. She knows. She is not cross, she is just not telling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7950ec893a65599da94e79604d71377b, type: 3}
+  Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49bf1ef1ebe65f75386d8004f3464f18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46f0b53c022d61b557d6617ce4daa629, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 27805200
+    RestlessExitVolume: 27802000
+    FrenzyEnterVolume: 27852600
+    FrenzyExitVolume: 27843000

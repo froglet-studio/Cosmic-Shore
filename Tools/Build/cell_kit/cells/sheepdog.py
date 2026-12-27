@@ -17,7 +17,7 @@ SEED = 1338
 NAME = "She Is Only Looking at Them"
 DESCRIPTION = "There are fifteen of them and one of her. Any one of them could walk straight over her if it thought about it, and she knows that, and the whole business is not letting them think about it. She doesn't bark. She gets down very low and she looks. It is the look that a wolf gives you just before, and that's all it is, the first half of being a wolf with the last half left off. The man at the gate whistles and she goes left. He whistles again and she stops dead with one foot up. There's always one at the back. She's seen it."
 SUBJECT = "A border collie sheepdog herding a flock of sheep with its eye, with a shepherd at the gate."
-PARTS = {"nucleus": "Peel", "membrane": "Thistles", "cytoplasm": ("Hedgerow", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Sheepdog", "membrane": "Thistles", "cytoplasm": ("Hedgerow", "even"), "sky": "Foothills"}
 ORIGIN = {
     "maker": "living sheep, and a dog that they mind",
     "today": "a creature that moves a whole flock without touching it",

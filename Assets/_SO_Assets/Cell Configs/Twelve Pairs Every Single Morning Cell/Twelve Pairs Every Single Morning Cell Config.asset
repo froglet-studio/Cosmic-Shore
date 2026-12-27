@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Twelve Pairs Every Single Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: Twelve Pairs Every Single Morning
+  Description: There were twelve of them and they all slept in one room, and their dad locked the door. And every morning all of the shoes had holes in. And he could not work it out, and it was costing him a lot of money. So he said that anybody who found out could marry one, and if they did not then he would chop their head off. And lots of them tried, and they all went to sleep, because somebody gave them a drink. And there was a soldier who was old and he had got a bad leg. And a lady told him, do not drink the drink. So he tipped it down a sponge, and he snored. And one of them knocked on her bed, and it went down in the floor, and there were stairs. And he had got a cloak so that they could not see him, and he trod on somebody's dress. And there was a wood where the leaves were silver, and one where they were gold, and one where they were diamonds, and he broke a twig off each of them and it went bang. And there was a lake, and twelve boats, and he got in with the littlest one. And the prince said, it is very heavy today. And they danced until three in the morning, until they were through to the floor. And he told. He had got the twigs. And he got to marry the oldest one. And nobody asked her. They had not done anything! They were only dancing. And I bet that he put a rug on it. I bet that she can still hear it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 059b25358dbe6aa79abb2017d226e5a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e265f48f200dbf07820534741d598e65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 67523200
+    RestlessExitVolume: 67520000
+    FrenzyEnterVolume: 67569600
+    FrenzyExitVolume: 67560000

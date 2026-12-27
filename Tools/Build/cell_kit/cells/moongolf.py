@@ -279,7 +279,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Moon", "membrane": "Orbits", "cytoplasm": ("Star", "layers"), "sky": "Lowpass"}
+PARTS = {"nucleus": "Moon", "membrane": "Moonshot", "cytoplasm": ("Overhead", "layers"), "sky": "Lowpass"}
 FLORA = [
     {"species": "Moonwort", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Boojum", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

@@ -17,7 +17,7 @@ SEED = 1441
 NAME = "Lefty Loosey"
 DESCRIPTION = "It's an egg, and it's got a thread on it. She laid it on the sand and it was soft, and she'd got about a day. So she picked it up in her mouth and took it to a crack in the rock, and pushed, and turned it, and pushed, and it went in a bit further. When it set it was in there for good. Nobody's going to get that out. Crabs have had a go and seals have had a go, and people who study them have to bring the rock. There's somebody in it, he's got a year in there. He's about as long as a pencil, with a spike on each fin and a face like a small pig. When he's done he comes out of the wide end. He doesn't have to turn it. Nobody knows who showed her about screws, and she can't have seen one."
 SUBJECT = "A horn shark (Port Jackson shark) spiral egg case with its embryo."
-PARTS = {"nucleus": "Auger", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "even"), "sky": "Kelpbeds"}
+PARTS = {"nucleus": "Sharks", "membrane": "Kelp", "cytoplasm": ("Eelgrass", "twine"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "living horn sharks, and an egg that can be screwed into a rock",
     "today": "an egg with a thread on it",

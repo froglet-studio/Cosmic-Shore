@@ -17,7 +17,7 @@ SEED = 1381
 NAME = "It Is Going Back Up for Another Go"
 DESCRIPTION = "There's snow on the church in a town in the far north, and there's a raven at the top. It looks about. It sits down, and leans back, and lets go, and it comes all the way down on its shoulders with its feet up. Then it flies round to the top. Somebody has worked out that it isn't cleaning anything, and it isn't looking for anything, and there's nothing to eat at the bottom. They do it when it's sunny. They do it with a jam jar lid sometimes. There was one that did it lying on its front, with its wings held out, and one that rolled. There's another raven at the edge who's been watching with his head on one side. He's far too old for that sort of thing. He's moving round towards the steps."
 SUBJECT = "A raven playing, sliding down a snowy roof on its back."
-PARTS = {"nucleus": "Gyroid", "membrane": "Kites", "cytoplasm": ("Snowday", "streams"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Kites", "cytoplasm": ("Snowday", "streams"), "sky": "Rooftops"}
 ORIGIN = {
     "maker": "living ravens, and a steep place with snow on it",
     "today": "a creature that does a thing because it's nice",
