@@ -874,6 +874,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Look for the double in the shape, not only in the name.** A hurricane from above was named a spiral galaxy by both judges, and there was one already.
 * **A frame names the thing.** A flower of overlapping circles inside a double ring was a cathedral window to both judges. The same circles without the ring were named at once, sure 3 of 3.
 * **Check which way is up before the judges do.** Orion was drawn head down at first: `np.cross(F, X)` points down when X is the right hand and F faces the viewer. Use `np.cross(X, F)`.
+* When both judges are sure of something else, draw that: a stroke of forked lightning was a nerve cell to both at sure 3, and with a beaded line added it was one.
+* A cage of hoops reads as a soap bubble only in a cluster of different sizes with the hoops cut away where two meet.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

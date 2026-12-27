@@ -5912,6 +5912,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1be5a7c75fe07a29239d58f1d142c2e8, type: 2}
     - {fileID: 11400000, guid: a4587f8d440e816257b894c3d4ddc51f, type: 2}
     - {fileID: 11400000, guid: 053559ca8aa1346b92f40093e883bf00, type: 2}
+  - Name: SquareTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: 39ec6979745b9067ca3c271e19d9fb72, type: 2}
+    - {fileID: 11400000, guid: 13ce2bbd21f8c7df0837b409daebfcb3, type: 2}
+    - {fileID: 11400000, guid: e37a210b6c8cd22f08cc9a2e3cf0c557, type: 2}
+    - {fileID: 11400000, guid: bbc4d5c05ef70d210015dfb47e849a78, type: 2}
+  - Name: NerveCell
+    ElementConfigs:
+    - {fileID: 11400000, guid: 28a1bc544256ace3d08abbac29ff3546, type: 2}
+    - {fileID: 11400000, guid: aca1dae38cdd5b0e126bedc3851cb091, type: 2}
+    - {fileID: 11400000, guid: 7c52bf96e4e93c2a20f3e0411ef6f2ef, type: 2}
+    - {fileID: 11400000, guid: bf0a90764d57d91faac9bf530b00e92b, type: 2}
+  - Name: Atoll
+    ElementConfigs:
+    - {fileID: 11400000, guid: 24de6925ba3897800e1e67707b20cade, type: 2}
+    - {fileID: 11400000, guid: a79d32ebecd982532303cca99b97109e, type: 2}
+    - {fileID: 11400000, guid: 2fa7a311fb13b8031d587795dd8bb133, type: 2}
+    - {fileID: 11400000, guid: ce313234739cd033d420b8227c0810af, type: 2}
+  - Name: BubbleRaft
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d155d8a6bc87ae75686f77f7cd64aec, type: 2}
+    - {fileID: 11400000, guid: f134d89cee1e199a56f66614b80efc4e, type: 2}
+    - {fileID: 11400000, guid: 2be065e7292a85ee5abffb322a2d3130, type: 2}
+    - {fileID: 11400000, guid: cf0147163395b8b44dd877dab6b9ea7e, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7915,6 +7939,14 @@ MonoBehaviour:
     Description: "You can see exactly what it is wrapped round. There is nothing there. Each element is its own plant."
   - Species: Hunter
     Description: "It has been about to let go of that arrow for a very long time. Each element is its own plant."
+  - Species: SquareTree
+    Description: "One rule, followed all the way out. Each element is its own plant."
+  - Species: NerveCell
+    Description: "It has one thing to say and has been waiting to say it. Each element is its own plant."
+  - Species: Atoll
+    Description: "There was a mountain in the middle once. Each element is its own plant."
+  - Species: BubbleRaft
+    Description: "Nobody breathe. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -4910,6 +4910,15 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 SquareTree, NerveCell, Atoll, BubbleRaft (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SquareTree: from the front one big open square carries two smaller ones, and so on up to a curled crown; the small squares are whole, not open
+2. NerveCell: the sheath is four beads with bare line between them, and the feet at the far end are joined on
+3. Atoll: the palms stand on the sand ring and the sea comes in through one gap
+4. BubbleRaft: you can fly into the big bubble between its hoops; look for hoops that poke into a neighbour
+
 ## 🔴 Hunter, WoundRing, FlowerOfCircles (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
