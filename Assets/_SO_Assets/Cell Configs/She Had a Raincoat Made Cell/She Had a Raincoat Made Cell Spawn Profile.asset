@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Had a Raincoat Made Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: fd40f73137fa1958d3240420f7c034ad, type: 2}
+  - {fileID: 11400000, guid: 27cfe4a7ef398cbab94b968965122756, type: 2}
+  - {fileID: 11400000, guid: a44cc91273e115c609fec0958174cee3, type: 2}
+  - {fileID: 11400000, guid: 04deb3802c6e1858306d12cb5b31a22c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c3db0f58d11bf6739df3e8af972dc3d1, type: 2}
+  - {fileID: 11400000, guid: 6fadb96d0dc45052c29f41b02212cc81, type: 2}
+  - {fileID: 11400000, guid: 74eaece734e4514844d93ce1d93992c4, type: 2}
+  - {fileID: 11400000, guid: 2ade280b0eab3a0facf14e26267cd00a, type: 2}

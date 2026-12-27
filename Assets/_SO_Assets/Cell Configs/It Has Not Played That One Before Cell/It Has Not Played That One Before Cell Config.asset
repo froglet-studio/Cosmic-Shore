@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Played That One Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Played That One Before
+  Description: You sit on the steps with your shoes off. That is all that anybody told you. There are slots in the front of the steps, and somebody has cut thirty-five pipes into the stone behind them, long and short, and they go down under the water, and the end is open. A wave comes in at the bottom and it pushes the air up in front of it. That is a note. It does not know that it is one. A small wave does a small one, and when a ship goes by a long way out then about ten minutes later there is a chord, and people look up from their sandwiches. Nobody is playing it. People do come and ask when it starts. There was a man who came every evening for a year to write it down, and he said that it had never once repeated itself, and he said that it had been very close on the fourth of May. Down here you can see it coming. The core is the big hollow stone that all of the pipes run through on the way. It is round and it has holes in it, and the wind goes in at one and comes out at another. It hums before the note. If you put your hand on it then you can feel which one is next. It is going to be a low one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac5246413ce6612629037ad51b2b2021, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6ff388cc2f75a8f4421d362fb117b3a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 125450200
+    RestlessExitVolume: 125447000
+    FrenzyEnterVolume: 125508600
+    FrenzyExitVolume: 125499000

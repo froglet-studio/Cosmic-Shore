@@ -131,7 +131,7 @@ SHOTS = {
     "behind": eye(-RUN * 1080 + UP * 220 + Z * 240, UP * 0, 108),
     "strip": eye(RUN * 820 - UP * 400 + Z * 520, -UP * 360 - RUN * 300, 104),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Cilia", "cytoplasm": ("Cinders", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Storm", "membrane": "Cilia", "cytoplasm": ("Cinders", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "TorchLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

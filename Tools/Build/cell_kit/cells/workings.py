@@ -118,7 +118,7 @@ SHOTS = {
     "deep": ride(1, 2.1, 0.5, 10, -20),
     "outer": ride(5, 1.0, 0.34, 6, 30),
 }
-PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "layers"), "sky": "Murk"}
+PARTS = {"nucleus": "Toolbox", "cytoplasm": ("Dig", "layers"), "sky": "Cavemouth"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.5},
     {"species": "GhostBells", "element": "Space", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 0.5},

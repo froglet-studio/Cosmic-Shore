@@ -16,7 +16,7 @@ KEY = "walliserops"
 SEED = 1112
 NAME = "There Is Always One Who Brings a Fork"
 DESCRIPTION = "This is a trilobite. It lived on the bottom of the sea four hundred million years ago with ten thousand other kinds of trilobite, and nearly all of them managed without. The fork is as long as the rest of it. It cannot reach its mouth with it. It may be for arguing with. The core is what it has got on the end. Fly in between the prongs, and then go down its back, over the spines, to the other end."
-PARTS = {"nucleus": "Shattered", "membrane": "Cilia", "cytoplasm": ("Barb", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Scallops", "membrane": "Cilia", "cytoplasm": ("Barb", "even"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living trilobite of a kind that did not need to be living any more",
     "today": "a creature has what it needs",

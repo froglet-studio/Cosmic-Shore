@@ -19,7 +19,7 @@ MAT = "Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat"
 # [HDR] in the shader: the material holds light. Every other colour is held as sRGB and Unity makes light of it.
 HDR = {"_GalacticEmission", "_NebulaColor1", "_NebulaColor2", "_NebulaColor3", "_CoreColor", "_CoreHaloColor",
        "_AndromedaDiskColor", "_AndromedaNucleusColor"}
-VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection"}
+VECTORS = {"_GalacticNormal", "_CoreDirection", "_AndromedaDirection", "_SisterDirection", "_ShaftDirection", "_HaloDirection", "_RockDirection", "_CanvasDirection", "_DrapeDirection", "_SeaDirection", "_CloudDirection", "_WheelDirection", "_PipeDirection", "_GlobeDirection", "_GlobeLight", "_GlobePole"}
 
 
 def numbers(name=None):
@@ -199,11 +199,657 @@ def _sisters(m, d):
     return light, show
 
 
+def _halos(m, d):
+    if m["_HaloStrength"] < 0.001:
+        return 0.0
+    w, size, count = m["_HaloWidth"], m["_HaloSize"], m["_HaloCount"]
+    away = np.arccos(np.clip(d @ unit(m["_HaloDirection"]), -1, 1))
+    ring = np.clip(np.floor(away / (size / count) + 0.5), 1, count)
+    off = np.abs(away - ring * size / count)
+    ink = (1 - step(w, w * 2.4, off) + 0.22 * np.exp(-off / (w * 6))) * (away <= size + w * 30)
+    out = (ring - 1) / max(count - 1, 1)
+    ink = ink * (0.45 + 0.75 * noise(d * 5 + (ring * 7)[:, None])) * (1.25 - 0.75 * out)
+    hue = np.clip(out * 1.4 - 0.4, 0, 1)[:, None]
+    return (m["_CoreHaloColor"] * (1 - hue) + m["_CellOverlayColor"] * hue) * ink[:, None] * m["_HaloStrength"]
+
+
+def _ridges(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_RidgeStrength"] < 0.001:
+        return light, show
+    rise, mirror = m["_RidgeRise"], m["_RidgeMirror"]
+    on = np.flatnonzero(d[:, 1] - m["_RidgeHeight"] <= rise * 1.7)
+    e = d[on]
+    up = e[:, 1] - m["_RidgeHeight"]
+    water = (up < 0) & (mirror > 0.001)
+    up = np.where(water, -up + (noise(e * (9.0, 130.0, 9.0)) - 0.5) * 0.10 * rise, up)
+    around = e * (1.0, 0.0, 1.0)
+    around = around / np.maximum(np.linalg.norm(around, axis=1, keepdims=True), 1e-4) * m["_RidgeScale"]
+    tent = lambda p: 1 - np.abs(2 * noise(p) - 1)
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    for k in range(4):
+        far = k / 3
+        p = around * (1 + 0.45 * k) + k * 17.0
+        line = tent(p) * 0.6 + tent(p * 2.1 + 31.0) * 0.28 + tent(p * 4.7 + 57.0) * 0.12
+        below = rise * (0.05 + 0.62 * far + (1 - 0.35 * far) * line) - rise * 0.25 * (1 - far) - up
+        cover, deep = step(-0.0012, 0.0012, below), np.maximum(below, 0)
+        body = (0.02 + 0.16 * far * far + np.exp(-deep / (0.05 * rise)) * (0.16 + 0.34 * far)) * np.exp(-deep * 5)
+        glow += (body * cover * seen)[:, None] * m["_CellOverlayColor"]
+        seen = seen * (1 - cover)
+    glow *= np.where(water, mirror * np.exp(-up * 2.5), 1.0)[:, None]
+    seen = np.where(water, 0.45 + (seen - 0.45) * mirror, seen)
+    light[on] = glow * m["_RidgeStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_RidgeStrength"], 1.0)
+    return light, show
+
+
+def _trunks(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_TrunkStrength"] < 0.001:
+        return light, show
+    on = np.flatnonzero(np.hypot(d[:, 0], d[:, 2]) >= 0.10)
+    e, seed = d[on], m["_TrunkSeed"]
+    level = np.hypot(e[:, 0], e[:, 2])
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    opened, roots = step(0.10, 0.45, level), 1 + 0.7 * step(0.15, 0.75, -e[:, 1])
+    glow, seen = np.zeros(len(e)), np.ones(len(e))
+    for k in range(4):
+        far = k / 3
+        many = np.floor(m["_TrunkCount"] * (1 + 0.7 * k) + 0.5)
+        p = around * many + (noise(e * (1.5, 4.0, 1.5) + k * 11.0) - 0.5) * min(0.30, many * 0.013)
+        spot = np.floor(p)
+        tree = spot - many * np.floor(spot / many)
+        roll = lambda n: hash31(np.stack([tree + 0.5, np.full_like(tree, k * 3.0 + seed), np.full_like(tree, n)], -1))
+        thick = m["_TrunkWidth"] * (0.10 + 0.16 * roll(9.0)) * roots
+        off = p - spot - 0.5 - (roll(13.0) - 0.5) * 0.36
+        soft = 0.0003 * many / level
+        cover = (1 - step(thick - soft, thick + soft, np.abs(off))) * opened * (roll(5.0) >= 0.22)
+        bark = noise(np.stack([tree * 7 + off / thick * 3, e[:, 1] / level * 9, np.full_like(tree, k * 5.0)], -1))
+        body = 0.015 + 0.07 * far * far + np.exp(-np.maximum(thick - off, 0) / thick * 5) * (0.12 + 0.30 * far) + 0.05 * bark * bark
+        glow += body * cover * seen
+        seen = seen * (1 - cover)
+    light[on] = glow[:, None] * m["_CellOverlayColor"] * m["_TrunkStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_TrunkStrength"], 1.0)
+    return light, show
+
+
+def _rock(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    if m["_RockStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    seed, deep = m["_RockSeed"], np.full(len(d), 10.0)
+    for k in range(int(min(np.ceil(m["_RockCount"]), 7))):
+        at = unit(m["_RockDirection"] if k == 0 else hash33(np.array([k * 2.3 + 1, seed + 4, k * 1.9 + 3])) - 0.5)
+        size = m["_RockOpen"] * (1.0 if k == 0 else 0.35 + 0.55 * hash31(np.array([k * 4.1 + 2, 6.0, seed + 1])))
+        deep = np.minimum(deep, np.arccos(np.clip(d @ at, -1, 1)) - size)
+    deep = deep + ((noise(d * 3.2 + seed) - 0.5) * 0.9 + (noise(d * 8.0 + 9.0) - 0.5) * 0.36 + (noise(d * 23.0 + 5.0) - 0.5) * 0.10) * min(m["_RockOpen"], 0.6)
+    cover, deep = step(0.0, 0.006, deep), np.maximum(deep, 0)
+    bed = 1 - np.abs(2 * noise(d * (5.0, 19.0, 5.0) + ((noise(d * 4.0) - 0.5) * 5)[:, None]) - 1)
+    body = 0.012 + 0.03 * bed ** 2 + np.exp(-deep * 3.2) * (0.03 + 0.26 * bed ** 3) + 0.55 * np.exp(-deep * 45)
+    return (body * cover * m["_RockStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_RockStrength"], 1.0)
+
+
+def _town(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_TownStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_TownHeight"]
+    on = np.flatnonzero(slope <= m["_TownRise"] * 1.4 + 6 / m["_TownCount"])
+    e, level, slope, pitch = d[on], level[on], slope[on], m["_TownRoof"]
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    for k in range(3):
+        far, many = k / 2, np.floor(m["_TownCount"] * (1 + 0.6 * k) + 0.5)
+        lot, p = 6.2831853 / many, around * many
+        spot = np.floor(p)
+        x, house = p - spot - 0.5, spot - many * np.floor(spot / many) + 0.5
+        roll = lambda n, at=house: hash31(np.stack([at, np.full_like(house, k * 3.0 + m["_TownSeed"]), np.zeros_like(house) + n], -1))
+        broad, kind = 0.43 + 0.07 * roll(9.0), roll(13.0)
+        wall = m["_TownRise"] * (0.25 + 0.75 * roll(5.0)) * (0.65 + 0.70 * far)
+        roof = pitch * lot * np.where(kind < 0.2, 0, 0.45 + 0.35 * kind)
+        top = wall + roof * np.maximum(1 - np.abs(x) / broad, 0)
+        sx, sy = 0.0004 * many / level, 0.0008
+        cover = (1 - step(broad - sx, broad + sx, np.abs(x))) * (1 - step(top - sy, top + sy, slope))
+        pot = wall + (roof + 0.10 * lot) * min(pitch, 1.0)
+        cover = np.maximum(cover, (1 - step(0.05 - sx, 0.05 + sx, np.abs(x - (kind - 0.5) * 0.7))) * (1 - step(pot - sy, pot + sy, slope)) * (pitch > 0.01))
+        across = np.floor(2 + 2.99 * roll(17.0))
+        u, v = (x / broad * 0.5 + 0.5) * across, (wall - slope) / (2 * broad * lot / across * 1.25)
+        lamp, su = roll(np.floor(v) + 21.0, house + 31.0 * np.floor(u)), sx * across
+        pane = (1 - step(0.22 - su, 0.22 + su, np.abs(u - np.floor(u) - 0.5))) * (1 - step(0.26 - su, 0.26 + su, np.abs(v - np.floor(v) - 0.5)))
+        lit = np.where((v > 0) & (lamp < m["_TownLit"]), pane * (0.35 + 0.65 * lamp / m["_TownLit"]) * step(-2 * m["_TownRise"] - 0.02, -0.4 * m["_TownRise"], slope) * (1 - 0.45 * far), 0)
+        rim = np.exp(-np.maximum(top - slope, 0) / (0.05 * lot))
+        body = (0.02 + 0.10 * far * far + rim * (0.16 + 0.26 * far)) * np.exp(np.minimum(slope, 0) * 2.5)
+        glow += (body[:, None] * m["_CellOverlayColor"] + lit[:, None] * 0.17 * m["_CoreColor"]) * (cover * seen)[:, None]
+        seen = seen * (1 - cover)
+    light[on] = glow * m["_TownStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_TownStrength"], 1.0)
+    return light, show
+
+
+def _canvas(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    if m["_CanvasStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    hub, reach = unit(m["_CanvasDirection"]), m["_CanvasReach"]
+    far = np.arccos(np.clip(d @ hub, -1, 1))
+    side = unit(np.cross(hub, (0.0, 1.0, 0.0) if abs(hub[1]) < 0.9 else (1.0, 0.0, 0.0)))
+    many = 2 * np.floor(m["_CanvasCount"] * 0.5 + 0.5)
+    p = (np.arctan2(d @ np.cross(hub, side), d @ side) / 6.2831853 + 0.5) * many
+    spot = np.floor(p)
+    f, pale = p - spot, spot - 2 * np.floor(spot * 0.5)
+    swell = 4 * f * (1 - f)
+    hem = reach - 0.05 + 0.05 * np.sqrt(np.maximum(swell, 0))
+    cover = 1 - step(hem - 0.002, hem + 0.002, far)
+    seam = np.exp(-np.minimum(f, 1 - f) * 6.2831853 / many * np.sin(np.minimum(far, 1.5707)) * 160)
+    border = np.exp(-np.abs(far - reach + 0.15) * 220) + np.exp(-np.maximum(hem - far, 0) * 220)
+    lit = 0.30 + 0.70 * np.exp(-far * 1.4)
+    cloth = ((0.03 + 0.20 * pale) * (0.55 + 0.45 * swell) + 0.16 * seam + 0.30 * border) * lit * step(0.02, 0.05, far)
+    return (cloth * cover * m["_CanvasStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_CanvasStrength"], 1.0)
+
+
+def _drapes(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    if m["_DrapeStrength"] < 0.001:
+        return np.zeros_like(d), np.ones(len(d))
+    way = np.array(m["_DrapeDirection"], float)[[0, 2]]
+    way = way / max(np.hypot(*way), 1e-4)
+    x, z = d[:, 0], d[:, 2]
+    aside = np.arctan2(z * way[0] - x * way[1], x * way[0] + z * way[1])
+    slope, a = d[:, 1] / np.maximum(np.hypot(x, z), 0.02), np.abs(aside)
+    gap = m["_DrapeOpen"] * np.where(slope > -0.25, 1 - 0.80 * step(-0.25, 0.95, slope), 1 - 0.22 * step(0.25, 0.6, -slope))
+    inside = a - gap
+    cover, deep = step(-0.002, 0.002, inside), np.maximum(inside, 0)
+    fold = 0.5 + 0.5 * np.sin(((a - gap * 0.7 * np.exp(-deep * 1.3)) * m["_DrapeCount"] + (noise(d * 2.2 + 7.0) - 0.5) * 1.6) * 6.2831853)
+    cloth = 0.02 + 0.24 * fold ** 3 + 0.45 * np.exp(-deep * 90)
+    cloth = cloth + 0.45 * np.exp(-np.abs(slope + 0.25 + 0.5 * deep) * 70) * (1 - step(0.22, 0.30, inside))
+    cloth = cloth * (0.25 + 0.75 * np.exp(-deep * 1.1))
+    hem = 0.66 - 0.05 * np.abs(np.sin(aside * 9))
+    over, above = step(hem - 0.002, hem + 0.002, slope), np.maximum(slope - hem, 0)
+    pelmet = (0.03 + 0.10 * (0.5 + 0.5 * np.sin(aside * 90)) ** 2 + 0.45 * np.exp(-above * 60)) * np.exp(-above * 1.2) * (0.30 + 0.70 * np.exp(-a * 0.8))
+    boards = step(0.90, 0.904, -slope)
+    cloth = cloth + (pelmet - cloth) * over
+    cloth = cloth + (0.010 + 0.14 * np.exp(np.minimum(slope + 0.90, 0) * 40) * np.exp(-a) - cloth) * boards
+    cover = np.maximum(np.maximum(cover, over), boards)
+    return (cloth * cover * m["_DrapeStrength"])[:, None] * m["_CellOverlayColor"], 1 - cover * min(m["_DrapeStrength"], 1.0)
+
+
+def _shelf(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_ShelfStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    on = np.flatnonzero(d[:, 1] / level <= m["_ShelfTop"] + 0.05)
+    e, level, jars, seed = d[on], level[on], m["_ShelfJars"], m["_ShelfSeed"]
+    slope = e[:, 1] / level
+    many = 12 * np.floor(m["_ShelfCount"] / 12 + 0.5)
+    lot, rise = 6.2831853 / many, m["_ShelfRise"]
+    p, q = (np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5) * many, (m["_ShelfTop"] - slope) / rise
+    spot, row = np.floor(p), np.floor(q)
+    x, y = p - spot - 0.5, 1 - (q - row)
+    here = lambda n: hash31(np.stack([spot + 0.5, row + seed, np.zeros_like(p) + n], -1))
+    case = np.floor(spot / 12)
+    sx, sy = 0.0004 / lot / level, 0.0008 / rise
+    # what stands on the shelf: a book, or a jar with its lid
+    tall = (0.52 + 0.33 * here(3.0)) * (1 - 0.20 * jars)
+    broad = 0.36 + 0.13 * here(7.0) - 0.05 * jars
+    neck = np.maximum(broad * (1 - jars * (0.34 * step(tall - 0.20, tall - 0.12, y) - 0.12 * step(tall - 0.10, tall - 0.09, y))), 0.05)
+    some = (here(11.0) < 0.90 - 0.18 * jars) * 1.0
+    thing = some * (1 - step(neck - sx, neck + sx, np.abs(x))) * (1 - step(tall - sy, tall + sy, y))
+    edge = np.exp(-np.maximum(neck - np.abs(x), 0) * lot * level / 0.0022) + np.exp(-np.maximum(tall - y, 0) * rise / 0.0022)
+    band = np.exp(-np.abs(y - tall * (0.22 + 0.5 * here(17.0))) * rise / 0.0020)
+    # the wood: a board under each row and an upright at each end of a case
+    board = np.exp(-np.minimum(y, 1 - y) * rise / 0.006)
+    post = np.exp(-np.maximum(np.minimum(p - 12 * case, 12 * case + 12 - p) - 0.10, 0) * lot * level / 0.003)
+    fall = np.exp(-np.abs(slope) * 0.9) * (0.45 + 0.55 * hash31(np.stack([case + 0.5, row + seed, np.zeros_like(p) + 23.0], -1)))
+    pale = here(29.0)
+    ink = thing * (0.03 + 0.26 * pale * pale + 0.28 * edge + 0.24 * band * (1 - jars)) + 0.30 * np.maximum(board, post)
+    gilt = here(31.0)
+    warm = thing * (jars * (gilt < 0.22) * np.exp(-((x / 0.30) ** 2 + ((y - 0.30) / 0.22) ** 2) * 1.6) * 0.26 + (1 - jars) * (gilt < 0.14) * (0.035 + 0.10 * band))
+    cover = 1 - step(m["_ShelfTop"] - 0.001, m["_ShelfTop"] + 0.001, slope)
+    light[on] = ((0.006 + ink * fall)[:, None] * m["_CellOverlayColor"] + (warm * fall)[:, None] * m["_CoreColor"]) * cover[:, None] * m["_ShelfStrength"]
+    show[on] = 1 - cover * min(m["_ShelfStrength"], 1.0)
+    return light, show
+
+
+def _arches(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_ArchStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_ArchHeight"]
+    deep = np.where(slope < 0, 1 - 0.55 * m["_ArchMirror"], 1.0)
+    slope = np.where((m["_ArchMirror"] > 0.01) & (slope < 0), -slope, slope)
+    around = np.arctan2(d[:, 2], d[:, 0]) / 6.2831853 + 0.5
+    glow, seen = np.zeros(len(d)), np.ones(len(d))
+    for k in range(3):
+        far, many = k / 2, np.floor(m["_ArchCount"] * (1 + 0.6 * k) + 0.5)
+        lot, rise = 6.2831853 / many, m["_ArchRise"] * (1 - 0.30 * far)
+        p = around * many + 0.5 * k
+        x, q = (p - np.floor(p) - 0.5) * lot, slope / rise
+        row = np.floor(q)
+        y, half = (q - row) * rise, 0.36 * lot
+        spring = max(rise - half - 0.16 * lot, 0.1 * rise)
+        up = np.maximum(y - spring, 0)
+        # how far outside the opening of this arch
+        out = np.sqrt(x * x + up * up) - half
+        soft = 0.0008
+        wall = step(-soft, soft, out) * (1 - step(m["_ArchTiers"] * rise - soft, m["_ArchTiers"] * rise + soft, slope)) * (row >= 0)
+        rim = np.exp(-np.maximum(out, 0) / (0.012 * lot + 0.0015))
+        ring = np.exp(-np.abs(out - 0.085 * lot) / (0.006 * lot + 0.001))
+        stone = np.arctan2(up, x) * 15 / 3.14159265
+        joint = np.exp(-np.abs(stone - np.floor(stone + 0.5)) * 0.2 * half / 0.0015) * (up > 0) * (out < 0.085 * lot)
+        ledge = np.exp(-np.minimum(y, np.abs(rise - y)) / 0.0035)
+        body = 0.012 + 0.07 * far * far + rim * (0.42 + 0.10 * far) + (0.20 * ring + 0.14 * joint + 0.26 * ledge) * (1 - 0.4 * far)
+        glow += body * wall * seen * np.exp(-np.abs(slope) * 0.8)
+        seen = seen * (1 - wall)
+    # the floor, where there is no water to see it all again in
+    floor = 1 - step(-0.0008, 0.0008, slope)
+    glow = glow + floor * seen * (0.010 + 0.30 * np.exp(-np.maximum(-slope, 0) * 160) + 0.05 * np.exp(-np.maximum(-slope, 0) * 5))
+    seen = seen * (1 - floor)
+    light = (glow * deep * m["_ArchStrength"])[:, None] * m["_CellOverlayColor"]
+    return light, 1 + (seen * deep - 1) * min(m["_ArchStrength"], 1.0)
+
+
+def _sea(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_SeaStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    flat = np.stack([d[:, 0], np.zeros(len(d)), d[:, 2]], -1) / level[:, None]
+    under = m["_SeaHeight"] - d[:, 1] / level
+    on = np.flatnonzero(under > -0.002 - m["_SeaRise"])
+    f, u = flat[on], under[on]
+    way = np.array(m["_SeaDirection"], float)[[0, 2]]
+    way = way / max(np.hypot(*way), 1e-4)
+    away = 1 / (np.maximum(u, 0) + 0.02)
+    p = f * away[:, None] * m["_SeaScale"]
+    lie = lambda s, t: noise(np.stack([(p[:, 0] * way[1] - p[:, 2] * way[0]) * 0.45 * s, np.zeros(len(p)) + t, (p[:, 0] * way[0] + p[:, 2] * way[1]) * s], -1))
+    wave, sum_ = np.zeros(len(on)), 0.0
+    for s, w, t in ((1.0, 0.55, 1.0), (2.7, 0.30, 5.0), (6.9, 0.15, 9.0)):
+        n = 1 - np.abs(2 * lie(s, t) - 1)
+        keep = 1 - step(6.0, 30.0, away * m["_SeaScale"] * s)
+        wave += w * (n * keep + 0.45 * (1 - keep))
+    crest = wave ** 4
+    cos = f[:, 0] * way[0] + f[:, 2] * way[1]
+    path = np.exp(-(1 - cos) * (14 + 60 * np.exp(-np.maximum(u, 0) * 6)))
+    fade = np.exp(-np.maximum(u, 0) * 0.9)
+    cool = 0.012 + (0.60 * crest + 0.04 * np.exp(-np.maximum(u, 0) * 14)) * fade + 0.22 * np.exp(-np.maximum(u, 0) / 0.003)
+    warm = m["_SeaGlint"] * path * (step(0.42, 0.72, wave) * 0.55 + 0.05) * fade
+    cover = step(-0.0008, 0.0008, u)
+    glow = (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]) * cover[:, None]
+    seen = 1 - cover
+    # great swells one before another, the nearest last
+    if m["_SeaRise"] > 0.001:
+        for k in range(4):
+            hump = 1 - np.abs(2 * noise(f * (6.5 - 1.2 * k) + 3.0 + 7.0 * k) - 1)
+            hump = 0.75 * hump * hump + 0.25 * noise(f * (17.0 - 3.0 * k) + 11.0 * k)
+            line = m["_SeaRise"] * (hump * (0.55 + 0.25 * k) - 0.30 * k * k * 0.75)
+            deep = line + u
+            over = step(-0.0008, 0.0008, deep)
+            deep = np.maximum(deep, 0)
+            torn = 1 - np.abs(2 * noise(np.stack([f[:, 0] * 16, deep * 34 - hump * 9, f[:, 2] * 16], -1) + 5.0 * k) - 1)
+            foam = 0.012 + 0.03 * k * np.exp(-deep * 6) + 0.34 * np.exp(-deep / 0.004) + 0.26 * torn ** 6 * np.exp(-deep * 7) + 0.18 * hump * np.exp(-deep * 26)
+            gold = m["_SeaGlint"] * np.exp(-(1 - cos) * 5) * (0.45 * np.exp(-deep / 0.004) + 0.22 * torn ** 6 * np.exp(-deep * 9))
+            glow = glow * (1 - over)[:, None] + (foam[:, None] * m["_CellOverlayColor"] + gold[:, None] * m["_CoreColor"]) * over[:, None]
+            seen = seen * (1 - over)
+    light[on] = glow * m["_SeaStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_SeaStrength"], 1.0)
+    return light, show
+
+
+def _clouds(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_CloudStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    u = m["_CloudHeight"] - d[:, 1] / level
+    on = np.flatnonzero(u > -0.01 - 1.1 * m["_CloudRise"])
+    u, e, lamp = u[on], d[on], unit(m["_CloudDirection"])
+    f = np.stack([e[:, 0], np.zeros(len(e)), e[:, 2]], -1) / level[on][:, None]
+    facing = e @ lamp
+    lit = np.exp((facing - 1) * 2.2)
+    glow, seen = np.zeros_like(e), np.ones(len(e))
+    # the nearest bank first
+    for k in range(4):
+        far = 1 - k / 3
+        size = m["_CloudScale"] * (1.0 + 0.55 * k)
+        heap = noise(f * size * 0.55 + 13.0 * k + 2.0)
+        puff = np.abs(2 * noise(np.stack([f[:, 0] * size * 1.7, u * size * 1.1, f[:, 2] * size * 1.7], -1) + 5.0 * k) - 1)
+        curl = np.abs(2 * noise(np.stack([f[:, 0] * size * 4.6, u * size * 3.4, f[:, 2] * size * 4.6], -1) + 9.0 * k) - 1)
+        wisp = np.abs(2 * noise(np.stack([f[:, 0] * size * 11.0, u * size * 9.0, f[:, 2] * size * 11.0], -1) + 3.0 * k) - 1)
+        top = m["_CloudRise"] * (1.25 * step(0.25, 0.85, heap) - 0.45 * far * 1.6 + 0.30 * puff + 0.13 * curl + 0.05 * wisp - 0.25)
+        deep = top + u
+        cover = step(0.0, 0.012 + 0.02 * m["_CloudRise"], deep)
+        deep = np.maximum(deep, 0) / m["_CloudRise"]
+        edge = np.exp(-deep * 9)
+        round_ = 0.35 + 0.65 * (0.55 * puff + 0.30 * curl + 0.15 * wisp)
+        cool = round_ * (0.03 + 0.10 * (1 - far) + 0.34 * edge * (0.35 + 0.65 * lit)) * np.exp(-deep * 0.5)
+        warm = m["_CloudGlow"] * lit * lit * round_ * round_ * (0.10 + 0.55 * edge)
+        glow += (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]) * (cover * seen)[:, None]
+        seen = seen * (1 - cover)
+    light[on] = glow * m["_CloudStrength"]
+    show[on] = 1 + (seen - 1) * min(m["_CloudStrength"], 1.0)
+    return light, show
+
+
+def _wheels(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_WheelStrength"] < 0.001:
+        return light, show
+    face, ink, warm, seen = m["_WheelFace"], np.zeros(len(d)), np.zeros(len(d)), np.ones(len(d))
+    for k in range(int(min(m["_WheelCount"], 9))):
+        roll = hash33(np.array([[k * 2.3 + 1.0, m["_WheelSeed"] + 4.0, k * 1.9 + 3.0]]))[0]
+        at = unit(np.asarray(m["_WheelDirection"], float)) if k == 0 else unit(roll - 0.5)
+        size = m["_WheelSize"] * (1.0 if k == 0 else 0.30 + 0.60 * hash31(np.array([[k * 4.1 + 2.0, 6.0, m["_WheelSeed"] + 1.0]]))[0])
+        far = np.arccos(np.clip(d @ at, -1, 1)) / size
+        side = unit(np.cross(at, (0.0, 1.0, 0.0) if abs(at[1]) < 0.9 else (1.0, 0.0, 0.0)))
+        turn = np.arctan2(d @ np.cross(side, at), d @ side)
+        fine = 0.0012 / size
+        teeth = np.floor(14 + 60 * size + 0.5)
+        saw = np.abs(np.mod(turn / 6.2831853 * teeth, 1.0) - 0.5) * 2
+        rim = 0.92 + 0.08 * step(0.35, 0.65, saw) * (1 - face)
+        arms = np.floor(4 + 3.99 * roll[1])
+        q = np.mod(turn / 6.2831853 * arms, 1.0) - 0.5
+        off = np.abs(q) * 6.2831853 / arms * np.maximum(far, 0.05)
+        spoke = 1 - step(0.045 - fine, 0.045 + fine, np.abs(np.sin(np.minimum(np.abs(q) * 6.2831853 / arms, 1.5707))) * far)
+        body = 1 - step(rim - fine, rim + fine, far)
+        gear = np.maximum(np.maximum(step(0.74 - fine, 0.74 + fine, far), 1 - step(0.20 - fine, 0.20 + fine, far)), spoke) * step(0.07 - fine, 0.07 + fine, far)
+        line = lambda x, w: np.exp(-np.abs(x) * size / w)
+        cut = 0.40 * line(far - rim, 0.004) + 0.30 * line(far - 0.74, 0.003) + 0.26 * line(far - 0.20, 0.003) + 0.26 * line(far - 0.07, 0.002) + 0.12 * line(far - 0.83, 0.002)
+        gear_ink = (0.035 + 0.05 * (1 - far) + cut) * gear
+        # a clock's face: twelve strokes, sixty dots, two hands and nothing behind them
+        hour = (np.mod(turn / 6.2831853 * 12, 1.0) - 0.5) * 0.5235988 * far
+        minute = (np.mod(turn / 6.2831853 * 60 + 0.5, 1.0) - 0.5) * 0.10471976 * far
+        hand = lambda a, long, wide: (1 - step(wide - fine, wide + fine, np.abs(np.sin(turn - a)) * far * (1 + 1.5 * far / long))) * (1 - step(long - fine, long + fine, far)) * (np.cos(turn - a) > 0)
+        a = np.floor(roll[0] * 144) / 144 * 6.2831853
+        marks = np.maximum((1 - step(0.018 - fine, 0.018 + fine, np.abs(hour))) * (far > 0.70) * (far < 0.84), (1 - step(0.005, 0.005 + fine, np.abs(minute))) * (far > 0.875) * (far < 0.90))
+        hands = np.maximum(np.maximum(hand(a * 12, 0.74, 0.030), hand(a, 0.48, 0.045)), 1 - step(0.05 - fine, 0.05 + fine, far))
+        face_ink = 0.02 + 0.03 * np.exp(-far * 2) + 0.40 * line(far - rim, 0.005) + 0.22 * line(far - 0.92, 0.002)
+        solid = body * (gear * (1 - face) + face)
+        ink += (gear_ink * (1 - face) + face_ink * face * (1 - np.maximum(marks, hands))) * body * seen
+        warm += face * body * seen * (0.16 * marks + 0.20 * hands)
+        seen = seen * (1 - solid)
+    s = m["_WheelStrength"]
+    return s * (ink[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (seen - 1) * min(s, 1.0)
+
+
+def _grass(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_GrassStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_GrassHeight"]
+    on = np.flatnonzero(slope <= 1.35 * m["_GrassRise"])
+    e, level, slope = d[on], level[on], slope[on]
+    around = np.arctan2(e[:, 2], e[:, 0]) / 6.2831853 + 0.5
+    cool, warm, seen = np.zeros(len(e)), np.zeros(len(e)), np.ones(len(e))
+    # the nearest stand first
+    for k in range(3):
+        far = k / 2
+        many = np.floor(m["_GrassCount"] * (1 + 0.9 * k) + 0.5)
+        lot, p = 6.2831853 / many, around * many
+        spot = np.floor(p)
+        for n in (-1, 0, 1):
+            blade = spot + n - many * np.floor((spot + n) / many) + 0.5
+            roll = lambda j: hash31(np.stack([blade, np.full_like(blade, k * 3.0 + m["_GrassSeed"]), np.zeros_like(blade) + j], -1))
+            tall = m["_GrassRise"] * (0.35 + 0.65 * roll(5.0)) * (1 - 0.30 * far)
+            t = np.maximum(slope / tall, 0)
+            lean = (roll(9.0) - 0.5) * 2 * m["_GrassLean"]
+            x = p - spot - 0.5 - n - (roll(13.0) - 0.5) * 0.6 - lean * t * t
+            soft = 0.0006 / lot / level
+            bloom = (roll(17.0) < m["_GrassBloom"]) * 1.0
+            wide = np.maximum((0.15 + 0.10 * roll(21.0)) * (1 - 0.65 * bloom) * (1 - t * t * (1 - 0.6 * bloom)), 0)
+            cover = (1 - step(wide - soft, wide + soft, np.abs(x))) * (t < 1)
+            rib = np.exp(-np.abs(x) * lot * level / 0.0016)
+            edge = np.exp(-np.maximum(wide - np.abs(x), 0) * lot * level / 0.0016)
+            ink = (0.02 + 0.05 * far + 0.22 * edge + 0.10 * rib) * (0.12 + 0.88 * np.minimum(t, 1))
+            # the flower: petals round an eye
+            size = lot * (0.42 + 0.30 * roll(25.0))
+            dx, dy = (x) * lot, slope - tall
+            r = np.sqrt(dx * dx + dy * dy) / size
+            petal = 0.72 + 0.28 * np.abs(np.cos(np.arctan2(dy, dx + 1e-6) * 2.5 + 6.0 * roll(29.0)))
+            head = bloom * (1 - step(petal - 0.03, petal + 0.03, r))
+            hue = (0.015 + 0.07 * np.exp(-np.abs(r - petal) * 9) + 0.025 * r) * head * (1 - 0.45 * far)
+            eye = 0.18 * np.exp(-r * r * 22) * head
+            whole_ = np.maximum(cover, head)
+            cool += (ink * cover * (1 - head) + 0.25 * hue) * seen
+            warm += (hue + eye) * seen
+            seen = seen * (1 - whole_)
+    # the ground they stand in
+    floor = 1 - step(-0.05 * m["_GrassRise"], 0.12 * m["_GrassRise"], slope)
+    cool = cool + floor * seen * 0.008
+    seen = seen * (1 - floor)
+    s = m["_GrassStrength"]
+    light[on] = s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"])
+    show[on] = 1 + (seen - 1) * min(s, 1.0)
+    return light, show
+
+
+def _globe(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_GlobeStrength"] < 0.001:
+        return light, show
+    at, lamp, pole = unit(m["_GlobeDirection"]), unit(m["_GlobeLight"]), unit(m["_GlobePole"])
+    reach = np.sin(m["_GlobeSize"])
+    on = np.flatnonzero(d @ at > 0)
+    e = d[on]
+    flat = (e - (e @ at)[:, None] * at) / reach                 # across the disc, 1 at its limb
+    r = np.linalg.norm(flat, axis=1)
+    fine = 0.0012 / reach
+    disc = 1 - step(1 - fine, 1 + fine, r)
+    n = flat - at * np.sqrt(np.maximum(1 - r * r, 0))[:, None]  # the way its surface looks
+    day = step(-0.06, 0.55, n @ lamp)
+    # the bands of a giant, or the plains and pits of a moon
+    h = n @ pole
+    stir = noise(n * 3.1 + 7) - 0.5
+    curl = noise(np.stack([n[:, 0] * 5, h * 21, n[:, 2] * 5], -1) + 3) - 0.5
+    band = 0.5 + 0.5 * np.sin(h * m["_GlobeBands"] + 1.6 * stir + 1.9 * curl)
+    band = band * (0.72 + 0.28 * np.sin(h * m["_GlobeBands"] * 2.7 + 2.0 * curl))
+    plain = step(0.42, 0.62, noise(n * 2.3 + 11) * 0.7 + noise(n * 6.1 + 5) * 0.3)
+    grit = noise(n * 26.0 + 9)
+    stone = (0.42 + 0.58 * plain) * (0.80 + 0.20 * grit)
+    if m["_GlobeStone"] > 0.001:
+        for k in range(40):                                     # its craters, each lit on the side that faces the sun
+            y, roll = 1 - (k + 0.5) / 20, k * 0.7548777 % 1.0
+            c = np.array([np.sqrt(1 - y * y) * np.cos(k * 2.3999632), y, np.sqrt(1 - y * y) * np.sin(k * 2.3999632)])
+            wide = 0.07 + 0.26 * roll * roll * roll
+            off = n - c
+            a = np.linalg.norm(off, axis=1) / wide
+            lean = off @ lamp / np.maximum(a * wide, 1e-4)
+            rim = np.exp(-((a - 0.92) / 0.13) ** 2)
+            stone = stone * (1 - 0.45 * (1 - step(0.60, 0.95, a))) * (1 + rim * (0.30 + 1.3 * lean * (2 * step(0.75, 1.0, a) - 1)))
+    face = band + (stone - band) * m["_GlobeStone"]
+    limb = np.exp(-(1 - np.minimum(r, 1)) * 26)
+    cool = disc * (face * day * 0.42 + 0.012 + limb * (0.10 + 0.50 * day))
+    warm = disc * face * day * day * m["_GlobeWarm"]
+    hidden = disc.copy()
+    # its rings lie in the plane of its equator
+    if m["_GlobeRing"] > 0.001:
+        tilt = at @ pole
+        tilt = tilt if abs(tilt) > 0.02 else 0.02
+        depth = (flat @ pole) / tilt                            # how far beyond the globe's middle the plane is met
+        q = flat - at * depth[:, None]
+        w = np.linalg.norm(q, axis=1)
+        gap = 0.55 + 0.45 * np.sin(w * 31.0) * np.sin(w * 13.0 + 1.0)
+        ring = step(1.32, 1.36, w) * (1 - step(2.28, 2.34, w)) * (1 - np.exp(-((w - 1.93) / 0.035) ** 2)) * (0.30 + 0.70 * gap)
+        front = np.where(depth > 0, 1.0, 1 - disc)
+        along = q @ lamp
+        shade = 1 - (along < 0) * (1 - step(0.92, 1.04, np.linalg.norm(q - along[:, None] * lamp, axis=1)))
+        ring = ring * front * m["_GlobeRing"]
+        cool = cool * (1 - 0.85 * ring) + ring * (0.05 + 0.40 * shade)
+        warm = warm * (1 - 0.85 * ring) + ring * shade * 0.35 * m["_GlobeWarm"]
+        hidden = 1 - (1 - hidden) * (1 - 0.80 * ring)
+    # a sun behind it: the corona
+    if m["_GlobeCrown"] > 0.001:
+        out = np.maximum(r - 1, 0)
+        way = flat / np.maximum(r, 1e-4)[:, None]
+        ray = noise(way * 3.3 + 4) * 0.6 + noise(way * 11.0 + 8) * 0.4
+        crown = (1 - disc) * (0.55 * np.exp(-out * 9) + 0.50 * np.exp(-out / (0.10 + 1.5 * ray * ray * ray)) * ray)
+        warm = warm + m["_GlobeCrown"] * (crown + np.exp(-((r - 1.0) / 0.012) ** 2) * 0.8)
+    s = m["_GlobeStrength"]
+    light[on] = s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"])
+    show[on] = 1 - hidden * min(s, 1.0)
+    return light, show
+
+
+def _panes(m, d):
+    """(their light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PaneStrength"] < 0.001:
+        return light, show
+    level = np.maximum(np.hypot(d[:, 0], d[:, 2]), 0.02)
+    slope = d[:, 1] / level - m["_PaneHeight"]
+    around = np.arctan2(d[:, 2], d[:, 0]) / 6.2831853 + 0.5
+    many = np.floor(m["_PaneCount"] + 0.5)
+    lot, rise = 6.2831853 / many, m["_PaneRise"]
+    row = np.clip(np.floor(slope / rise), 0, max(m["_PaneTiers"] - 1, 0))
+    p = around * many
+    x, y = (p - np.floor(p) - 0.5) * lot, slope - row * rise
+    half, tall = 0.5 * lot * m["_PaneWidth"], rise * m["_PaneTall"]
+    # how far outside this window
+    up = np.maximum(y - (tall - half), 0)
+    square = np.maximum(np.abs(x) - half, np.maximum(-y, y - tall))
+    arched = np.maximum(np.sqrt(x * x + up * up) - half, -y)
+    round_ = np.sqrt(x * x + (y - 0.5 * tall) ** 2) - min(half, 0.5 * tall)
+    out = square if m["_PaneShape"] < 0.5 else arched if m["_PaneShape"] < 1.5 else round_
+    soft = 0.0008
+    glass = 1 - step(-soft, soft, out)
+    # its bars
+    wide = 2 * half / m["_PaneBars"]
+    a, b = (x + half) / wide, y / (wide * 1.35)
+    bar = np.minimum(np.abs(a - np.clip(np.floor(a + 0.5), 1, max(m["_PaneBars"] - 1, 1))) * wide + 9 * (m["_PaneBars"] < 1.5), np.abs(b - np.maximum(np.floor(b + 0.5), 1)) * wide * 1.35 + 9 * (m["_PaneBars"] < 1.5))
+    thick = 0.0022 + 0.020 * wide
+    bars = (1 - step(thick - soft, thick + soft, bar)) * glass
+    barline = np.exp(-np.abs(bar - thick) / 0.0012)
+    # curtains, tied back a third of the way up
+    gather = np.where(y >= tall * 0.34, 0.50 - 0.42 * step(0.0, 1.0, (y / tall - 0.34) / 0.60), 0.50 + 0.30 * step(0.0, 1.0, (0.34 - y / tall) / 0.34))
+    s = np.abs(x) / half
+    t = (s - gather) / (1.16 - gather)
+    cloth = m["_PaneCloth"] * step(0.0, 0.02, t) * (1 - step(1.14, 1.16, s)) * (y > -0.05 * tall) * (y < 1.04 * tall)
+    fold = 0.5 + 0.5 * np.sin(t * 22.0)
+    tie = np.exp(-((y / tall - 0.34) / 0.016) ** 2)
+    weave = cloth * ((0.006 + 0.036 * fold * fold + 0.036 * np.exp(-np.maximum(t, 0) * 16)) * (0.45 + 0.55 * np.clip(1 - y / tall, 0, 1)) + 0.07 * tie)
+    dark = cloth * 0.05 * fold
+    # the wall: paper above the rail, panels under it
+    q = around * many * 8
+    stripe = q - np.floor(q) - 0.5
+    line = np.exp(-np.abs(np.abs(stripe) - 0.40) * lot / 8 / 0.0012)
+    high = slope / (lot / 8)
+    v = high + 0.5 * np.mod(np.floor(q), 2)
+    v = v - np.floor(v) - 0.5
+    r, turn = np.sqrt(stripe * stripe + v * v), np.arctan2(v, stripe + 1e-6)
+    leaf = 0.24 + 0.09 * np.cos(4 * turn)
+    print_ = np.exp(-np.abs(r - leaf) * lot / 8 / 0.0014) + 0.7 * np.exp(-r * r * 160)
+    paper = m["_PanePaper"] * (0.26 * print_ + 0.12 * line) * (slope > -0.10 * rise)
+    lit = np.exp(-np.maximum(out, 0) / (0.30 * half))
+    rim = np.exp(-np.maximum(out, 0) / 0.0016) + 0.6 * np.exp(-np.abs(out - 0.12 * half) / 0.0014)
+    rail = np.exp(-np.abs(slope + 0.10 * rise) / 0.0018) + 0.6 * np.exp(-np.abs(slope + 0.13 * rise) / 0.0014)
+    panel = np.maximum(np.abs(x) - 0.40 * lot, np.abs(slope + 0.13 * rise + 0.24) - 0.18)
+    panel = np.exp(-np.abs(panel) / 0.0018) * (slope < -0.13 * rise)
+    wall = 0.010 + 0.05 * lit + paper * (0.5 + 0.5 * lit) + 0.55 * rim + 0.40 * rail + 0.24 * panel
+    # the top of the wall, and the floor
+    top = m["_PaneTiers"] * rise
+    over = step(-soft, soft, slope - top) if m["_PaneRoof"] < 0.5 else 0.0 * slope
+    roof = step(-soft, soft, slope - top) * m["_PaneRoof"]
+    wall = wall + 0.22 * np.exp(-np.abs(slope - top) / 0.002)
+    foot = -0.13 * rise - 0.48
+    floor = 1 - step(-soft, soft, slope - foot)
+    away = np.minimum(np.abs(foot + m["_PaneHeight"]), 9) / np.maximum(np.abs(d[:, 1]), 1e-3)
+    fx, fz = d[:, 0] * away * 9, d[:, 2] * away * 2.2 
+    board = np.floor(fx)
+    plank = np.exp(-np.abs(fx - np.floor(fx + 0.5)) / 0.03)
+    grain = hash31(np.stack([board, 0 * board + 3, 0 * board + 7], -1))
+    sheen = np.exp(-np.abs(slope - foot) * 2.2) * np.exp(-(x / half) ** 2 * 1.2)
+    boards = 0.012 + 0.030 * grain + 0.07 * plank + 0.16 * sheen * (0.5 + 0.5 * grain)
+    wall = wall * (1 - floor) + boards * floor
+    beam = np.minimum(1.0 / np.maximum(np.abs(d[:, 1]), 1e-3) * top, 40.0)
+    c = d[:, 0] * beam * 2.0
+    joist = np.abs(c - np.floor(c) - 0.5)
+    joist = 0.008 + 0.05 * step(0.34, 0.36, joist) + 0.12 * np.exp(-np.abs(joist - 0.35) / 0.02)
+    wall = wall * (1 - roof) + joist * roof
+    glass = glass * (1 - floor) * (1 - roof) * (1 - over)
+    open_ = np.maximum(glass * (1 - bars), over)
+    cloth = cloth * (1 - floor) * (1 - roof) * (1 - over)
+    pane = 0.010 + 0.03 * step(0.80, 1.0, np.sin((x + y) / half * 2.6 + np.floor(p) * 1.7))
+    cool = (wall * (1 - glass) * (1 - over) + (0.02 + 0.45 * barline) * bars + pane * glass * (1 - bars)) * (1 - cloth) + dark * (1 - floor) * (1 - roof) * (1 - over)
+    warm = weave * (1 - floor) * (1 - roof) * (1 - over)
+    seen = open_ * (1 - cloth)
+    s = m["_PaneStrength"]
+    return s * (cool[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (seen - 1) * min(s, 1.0)
+
+
+def _pipe(m, d):
+    """(its light, how much of the sky behind still shows)."""
+    light, show = np.zeros_like(d), np.ones(len(d))
+    if m["_PipeStrength"] < 0.001:
+        return light, show
+    axis = unit(m["_PipeDirection"])
+    side = unit(np.cross(axis, (0.0, 1.0, 0.0) if abs(axis[1]) < 0.9 else (1.0, 0.0, 0.0)))
+    rise = np.cross(side, axis)
+    c = d @ axis
+    s = np.sqrt(np.maximum(1 - c * c, 1e-6))
+    z = c / s                                                   # how far along the wall is, in its own radii
+    px, py = d @ side / s, d @ rise / s                         # where round the wall
+    # water lying in the bottom of it shows the roof again
+    wet = (py < -m["_PipeWater"]) * (m["_PipeWater"] < 0.999) * 1.0
+    # the same line of sight, met by the water before the wall
+    zw = z * m["_PipeWater"] / np.maximum(-py, 1e-3)
+    xw = px * m["_PipeWater"] / np.maximum(-py, 1e-3)
+    ripple = noise(np.stack([xw * 5, zw * 2.2, np.zeros(len(d)) + 3], -1)) - 0.5
+    py = np.where(wet > 0, -2 * m["_PipeWater"] - py + 0.10 * ripple, py)
+    turn = np.arctan2(px, py + 1e-6) / 6.2831853 + 0.5
+    many = np.floor(m["_PipeStaves"] + 0.5)
+    v = z * m["_PipeRings"]
+    row = np.floor(v)
+    odd = row - 2 * np.floor(row * 0.5)
+    u = turn * many + 0.5 * m["_PipeBond"] * odd + m["_PipeTwist"] * z
+    u = u - many * np.floor(u / many)
+    stave = np.floor(u)
+    near = 1 / (1 + z * z)                                      # an angle on the wall shrinks so with distance
+    keep = np.exp(-np.abs(z) * m["_PipeRings"] * 0.10)
+    along = np.abs(v - np.floor(v + 0.5)) / m["_PipeRings"] * near
+    around = np.abs(u - np.floor(u + 0.5)) / many * 6.2831853 * s
+    seam = np.exp(-along / 0.0022) * keep + 0.8 * np.exp(-around / 0.0022) * (0.25 + 0.75 * np.exp(-np.abs(z) * 0.25)) * (many > 1.5)
+    tone = hash31(np.stack([stave, row, np.zeros(len(d)) + 5], -1))
+    tone = 0.5 + (tone - 0.5) * keep
+    swell = 0.5 + 0.5 * np.cos((v - np.floor(v + 0.5)) * 6.2831853)     # between two ribs
+    swell = 1 + m["_PipeRibs"] * ((1 - swell) ** 2 * 1.6 - 0.8) * keep
+    rough = noise(np.stack([px * 3.0, py * 3.0, z * 1.6], -1)) * 0.6 + noise(np.stack([px * 9.0, py * 9.0, z * 4.5], -1)) * 0.4
+    rough = 1 + m["_PipeRough"] * (rough - 0.5) * 2.4 * np.exp(-np.abs(z) * 0.10)
+    # the light that comes in at its ends
+    far, back = np.exp(-np.maximum(m["_PipeLong"] - z, 0) * 4.5 / m["_PipeLong"]), np.exp(-np.maximum(m["_PipeLong"] + z, 0) * 4.5 / m["_PipeLong"])
+    glow = 0.020 + 0.022 * np.exp(-z * z * 0.6)
+    wall = (glow * (0.2 + 1.6 * tone) + (0.26 * far + 0.12 * back) * (0.6 + 0.8 * tone)) * swell * np.maximum(rough, 0) + 0.34 * m["_PipeSeams"] * seam * (0.35 + far + 0.5 * np.exp(-z * z * 0.25))
+    warm = m["_PipeWarm"] * (0.34 * far * far * np.maximum(rough, 0) * swell * (0.6 + 0.8 * tone) + 0.10 * np.exp(-np.maximum(m["_PipeLong"] - z, 0) * 0.16) * seam * m["_PipeSeams"])
+    dim = 1 - wet * (0.45 + 0.25 * np.exp(-np.abs(zw)))
+    line = np.exp(-np.abs(d @ rise / s + m["_PipeWater"]) / 0.006) * (m["_PipeWater"] < 0.999)
+    wall = wall * dim + 0.30 * line * (0.3 + 0.7 * near) + wet * step(0.10, 0.34, ripple) * (0.03 + 0.30 * far)
+    warm = warm * dim
+    out = step(m["_PipeLong"] - 0.15, m["_PipeLong"] + 0.15, np.abs(z))
+    st = m["_PipeStrength"]
+    return st * (1 - out)[:, None] * (wall[:, None] * m["_CellOverlayColor"] + warm[:, None] * m["_CoreColor"]), 1 + (out - 1) * min(st, 1.0)
+
+
 def _over(m, d, soft):
     """The soft part of the sky at the directions `d`, with all that is drawn finely laid in it."""
     back, dust, front = soft
     light, show = _sisters(m, d)
-    return ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light
+    sky = ((back + _stars(m, d)) * dust + front + _net(m, d) + _currents(m, d)) * show[:, None] + light + _halos(m, d)
+    for before in (_globe, _ridges, _clouds, _sea, _town, _trunks, _rock, _panes, _pipe, _arches, _shelf, _wheels, _grass, _canvas, _drapes):
+        light, show = before(m, d)
+        sky = sky * show[:, None] + light
+    return sky
 
 
 def whole(m, d):

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Keeping the Rain Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Keeping the Rain Off
+  Description: You have got new shoes. It was fine as far as the station. And there it is, on your heel, a little round house with a roof on. It is all water inside. It has been put there on purpose. The top floor has come away from the floor underneath, because it was being rubbed, and there was a gap, and it all came in to fill it up, so that nothing would bump. It is only a cushion. And down there in the wet they are laying a new floor as fast as they can go. You can feel them, it is hot. They have got a roof on, and the roof is keeping everybody out, and there is quite a crowd out there who would like to come in. So you do not pop it. I know. I know that it would only take a pin. It would be lovely for a minute. But then there is no roof, and it is raining, and they have not got the floor down. Give them until Thursday. They will let the water out themselves, and the old roof will come off, like a stamp, and there you will be, as pink as a prawn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3e713316f0c8ff6971e5eab7aa025ec2, type: 3}
+  Sky: {fileID: 2100000, guid: 185e3cb9b0b24d7275212c15724f5fdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f272b4582cdcdf760492d8abc37c2ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c5c604e1db1cd3ab0aa79e94d6f7a17, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 88107200
+    RestlessExitVolume: 88104000
+    FrenzyEnterVolume: 88153600
+    FrenzyExitVolume: 88144000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Have Got to Be Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Have Got to Be Six
+  Description: If the ravens go then the tower will fall down, and after that so will the country. That is what they told the king, about three hundred and fifty years ago, when he wanted to get rid of them, because they were being rude on his telescope. So he kept the ravens and he moved the telescope. There have got to be six. There are always seven, in case. There is a man who looks after them, in a black and red coat and a flat hat, and he has had a lot of other jobs, and he was a soldier for more than twenty years, and he says that this is the hard one. He lets them out when it gets light. He puts them to bed. They have got a mouse each, and a biscuit with blood on it, and once a week an egg. One of them can say good morning, and says it in the man's own voice. One of them lies down on its back and plays dead till there is a crowd. They had to let one go. He was called George, and what he did was eat television aerials. It was all done properly. There was a letter, and it said that his conduct had not been satisfactory, and he was sent to a zoo in Wales. The core is the big one. It knows how many there are. It has just hopped round behind the chimney, to see what happens.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83f0066f946b56c4aeeb9fcaaa38e783, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4cefef3ebf68fe932e045818ddfaaeb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 73756200
+    RestlessExitVolume: 73753000
+    FrenzyEnterVolume: 73814600
+    FrenzyExitVolume: 73805000

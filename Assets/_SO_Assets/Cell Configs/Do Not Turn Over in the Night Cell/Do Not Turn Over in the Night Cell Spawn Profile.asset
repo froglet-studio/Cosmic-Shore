@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Do Not Turn Over in the Night Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: efb360ae55666fdf130d2c18e8790303, type: 2}
+  - {fileID: 11400000, guid: 844aab7535348a6894d127627ce454cd, type: 2}
+  - {fileID: 11400000, guid: 875d45e05819e27e87a5c53aa11c37ed, type: 2}
+  - {fileID: 11400000, guid: 130a41ee5f2945474bbdfd32ec8d8403, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 1441701cf3134f294b9bab6aa8427577, type: 2}
+  - {fileID: 11400000, guid: 7d13c50de05152ff6da32b564177efe9, type: 2}
+  - {fileID: 11400000, guid: 876051fe9b44e704acc5d52fd0129553, type: 2}
+  - {fileID: 11400000, guid: 46cfceae6283186e5c6092b7c6e4a692, type: 2}

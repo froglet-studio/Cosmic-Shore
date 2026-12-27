@@ -312,7 +312,7 @@ SHOTS = {
     "football": look(at(0.24, 1.9, rise(0) + 150), UP * (rise(0) + 25), 104, UP),
     "far": look(at(1.7, 4.4, 1140), UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Petal", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Hats", "membrane": "Puzzle", "cytoplasm": ("Petal", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

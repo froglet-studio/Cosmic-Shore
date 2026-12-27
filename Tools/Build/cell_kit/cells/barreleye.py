@@ -16,7 +16,7 @@ KEY = "barreleye"
 SEED = 1083
 NAME = "You Can See What It Is Thinking"
 DESCRIPTION = "The top of its head is glass. Its eyes are inside, two green barrels pointing straight up through its own forehead, so that it can lie in the dark and watch for something to eat going over. What look like two sad eyes at the front are its nostrils. The core is what is on its mind. Go in under the dome, round the barrels, and out along the back."
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Snowflake", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Jellies", "membrane": "Fishbones", "cytoplasm": ("Uncorked", "clumps"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living barreleye, and the jelly that it steals its supper from",
     "today": "what is inside a creature cannot be seen from outside",
@@ -175,7 +175,7 @@ FLORA = [
     {"species": "SeaLily", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "VenusBasket", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "Radiolarian", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
+    {"species": "Radiolarian", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.45},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Salp", "Space"), ("Lantern", "Charge"), ("Copepod", "Time"), ("Isopod", "Mass"))]

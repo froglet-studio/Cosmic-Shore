@@ -16,7 +16,7 @@ KEY = "narwhals"
 SEED = 263
 NAME = "Crossed Tusks"
 DESCRIPTION = "Six narwhals have come up round the core to cross tusks. Climb between two bellies from the dark, thread the star of tusks at the top, and break out through the floes."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Snowflake", "layers"), "sky": "Aurora"}
+PARTS = {"nucleus": "Icebloom", "membrane": "Foam", "cytoplasm": ("Snowflake", "layers"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a pod of living narwhals at a hole in living ice",
     "today": "creatures of one kind keep together and take no notice of each other",

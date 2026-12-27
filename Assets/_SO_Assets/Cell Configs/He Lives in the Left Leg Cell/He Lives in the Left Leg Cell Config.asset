@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Lives in the Left Leg Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Lives in the Left Leg
+  Description: There was going to be an elephant. It was going to be made out of bronze, from the cannons, and it was going to have water coming out of its nose. They did a big one in plaster first to see what it would look like, and then there was a battle, and somebody else was in charge, and he did not like elephants. So this is the one that you get. It is forty feet high. It has been out in the rain for thirty years, and one of its tusks has come off, and nobody can say whose job it is. There is a door in the back of the leg. There is a stair that goes round and round, and it comes out up here, in the tummy, where it is all beams, like a ship the wrong way up. The moon comes in at the holes. When there is a wind it hums. A boy lives here. He is eleven. He says that it is the best address in Paris, because you never have to ask anybody where the elephant is. He has let two smaller ones stay. He found them outside a barber's. There are a great many rats, and they ate his cat. So he went to the zoo and he borrowed the wire off the monkeys, and he put it over the bed. The core is the bed. It is a mattress of straw and a blanket that belonged to a giraffe, and three boys, and a wire over the top. The rats sit round the outside and look in. It is quite dry. It is the only room in the whole of Paris that has an elephant all the way round it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fbe793a96901ec8d2ecfea98978b08b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08ebf12b6f7c27bea1f66945318a71be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 189671200
+    RestlessExitVolume: 189668000
+    FrenzyEnterVolume: 189747600
+    FrenzyExitVolume: 189738000

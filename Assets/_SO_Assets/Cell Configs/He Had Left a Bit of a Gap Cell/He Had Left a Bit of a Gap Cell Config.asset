@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Left a Bit of a Gap Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Left a Bit of a Gap
+  Description: The town council wanted to know what the world looked like, and he had been to Portugal, so they asked him. They made a ball out of clay, and put linen all over it with paste, and cut it in half to get the clay out, and sewed it up again. Then a painter painted on everything that anybody knew. There were kings in tents, and elephants, and a place where the pepper came from, and a sea with a mermaid in it, and two thousand names, and a note about the people who have only got one foot. He called it the apple. If you turn it round, there is Europe, and Africa, and then a very big sea with some islands in it that a saint had found, and then there is Japan. And that is all. He thought that it was about right. He put on a few more ships, because it looked empty. They paid him twenty-four florins, and there was some wine. A man had set off in August to go across that very sea, and was due to run into Japan at any time. The core is the globe. It is the oldest one there is, and it was out of date by March.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb467fc410994590a586b2c4571cbf25, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6a22070f8412c13b2fb7d0eac309636f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7a0723e4fcba3d6de53cb31d1759c77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 79138200
+    RestlessExitVolume: 79135000
+    FrenzyEnterVolume: 79202600
+    FrenzyExitVolume: 79193000

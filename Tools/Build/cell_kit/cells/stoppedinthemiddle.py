@@ -209,7 +209,7 @@ SHOTS = {
     "tower": look(base(2)[0] * (G0 + 330) + W.unit(np.cross(base(2)[0], Y)) * 430, base(2)[0] * (G0 + 400), 94, base(2)[0]),
     "along": beside(4, 0.14, -80, 50, 100, 0.35),
 }
-PARTS = {"nucleus": "Stairwell", "membrane": "Pawprints", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Pawprints", "cytoplasm": ("Endgame", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.35},

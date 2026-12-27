@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Nothing in the Rules about a Bear Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Nothing in the Rules about a Bear
+  Description: He was seventeen, and he was a lord, and he wrote poems, and he had got a very large dog. The college said that he could not have the dog. It was in the rules. So he asked if he could see the rules, and he sat down, and he read all of them, which nobody had done since they were written. It said no dogs. It did not say anything about bears. So he went to a fair and he bought one. He kept it up in a tower, over his room, and he took it for a walk in the afternoon, round the court, on a chain, and he was very polite about it. The college had a meeting. They read all of the rules as well. Then they sent somebody to ask him what he was going to do with it, and he said that he thought it should sit for a fellowship. That is what he told his friends in a letter. He said that this answer did not make them happy. It did as well in the exam as some people had. Then he left, and so did the bear. They have fixed the rules now. It says no dogs, and no bears, and then it has got quite a long list. The core is the bear. Somebody has put a hat on it. It has written its name at the top, and it is thinking about the first question.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 227960990ff9579e58a7459d4b167477, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 857974f402d1715e4d1f42d62e044f64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 89777200
+    RestlessExitVolume: 89774000
+    FrenzyEnterVolume: 89841600
+    FrenzyExitVolume: 89832000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was One Stone Left Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was One Stone Left Over
+  Description: The bridge was in London and it was sinking. It had been going down by about an inch every eight years, for a hundred and thirty years, and it was going down more on one side. So the city thought that they would sell it. People said, who is going to buy that. A man in America bought it. He had a new town, out in the desert, by a lake, and nobody was coming to it. They took the bridge down, and they painted a number on every stone, first the arch, and then the row, and then which one along, and there were ten thousand of them, and they went by ship, and then by lorry. And they put it all together again on the sand. There was not any water. It was a bridge over nothing. It is much easier to build a bridge over nothing. When it was done then they dug a river to go under it. People say that he thought he was getting the other one, with the towers. He always said that he did not. He said that he had counted. Anyway, it is there now, with the lamps, and people come, and in the evening the bats come out from the inside, because it is hollow. The core is a parcel. It came last. It is the right paper, and it has the right stamps, and there is a number on it. They have looked, and there is not a gap anywhere. They have put it under the middle arch for now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ea4fd354b64a6d86ceece250b90195, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c740866c6fc2c79a4cefecae392373f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 394caeafd65da48d7d1aad5e1efca518, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 191724200
+    RestlessExitVolume: 191721000
+    FrenzyEnterVolume: 191776600
+    FrenzyExitVolume: 191767000

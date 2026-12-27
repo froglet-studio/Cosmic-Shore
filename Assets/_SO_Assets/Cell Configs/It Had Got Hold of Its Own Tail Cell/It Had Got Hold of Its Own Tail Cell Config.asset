@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Got Hold of Its Own Tail Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Got Hold of Its Own Tail
+  Description: There were six of them, and six of the little ones, and he could not get them to go. He knew what was in it. He had tried them in a line, and there were always some hands left over with nobody to hold. He was sitting by the fire and he ought to have been writing his book. He turned his chair round and shut his eyes, and there they all were, jumping about. They got into rows. The rows were twisting and turning like snakes. And then one of the snakes had got hold of its own tail, and it went round and round in front of him, and he said that it seemed to be laughing at him. He woke up as if somebody had struck a match. It is a ring. It goes round. Nearly everything that smells nice has got one in it, and mothballs, and aspirin. He told them all about it at a party twenty-five years later. Let us learn to dream, gentlemen, he said. But do check it in the morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99ca0d32e342f2d42d784c33bd6f2104, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a985d3217701f6491a8beaeb0cb89720, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 8111200
+    RestlessExitVolume: 8108000
+    FrenzyEnterVolume: 8157600
+    FrenzyExitVolume: 8148000

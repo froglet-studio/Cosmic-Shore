@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Did Stir It the Same as Always Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Did Stir It the Same as Always
+  Description: When you go round and round on the roundabout, you get pushed out. Everybody does. If you let go you go in the hedge. So I had a cup of tea, and there were leaves in it, right at the bottom, and I stirred it, round and round, as fast as I could without any going in the saucer. And I took the spoon out. And they should all have gone to the outside. And they did not. They went in the middle, and they sat there in a heap. I did it again, and they did it again. I asked my dad. He said, that is because of the sugar. It is not the sugar. There was a very clever man, with hair, and somebody's wife asked him at dinner, and he had to go home and think about it. And he wrote it down, with a picture of a cup. It is because the bottom of the cup is holding on to the tea. So the tea at the bottom can not go round as fast as the tea at the top. So it all goes down the outside, and in along the bottom, and up in the middle. And the tea can go up but the leaves are too fat to go with it, so that is where they stop. And he said, it is the same with rivers. It is why they have got bends in. So it is not only my cup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f23aa4f710a05e2301332804ef9adcb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b20466c2f4b57aea1a5b5466a7c5fd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 50080200
+    RestlessExitVolume: 50077000
+    FrenzyEnterVolume: 50128600
+    FrenzyExitVolume: 50119000

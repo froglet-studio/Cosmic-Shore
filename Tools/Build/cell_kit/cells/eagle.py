@@ -15,7 +15,7 @@ KEY = "eagle"
 SEED = 373
 NAME = "Feet First"
 DESCRIPTION = "An eagle has the core in its talons and its wings thrown open to stop. Fly up between the claws, along the great feathers to their tips, and down among the peaks that ring the floor."
-PARTS = {"nucleus": "Knot", "membrane": "Plumage", "cytoplasm": ("Snowflake", "streams"), "sky": "Aurora"}
+PARTS = {"nucleus": "Plumes", "membrane": "Plumage", "cytoplasm": ("Snowflake", "streams"), "sky": "Cloudtops"}
 ORIGIN = {
     "maker": "a living eagle, which saw something shine from two miles up",
     "today": "whatever hunts in a cell comes at its prey along the level",
@@ -216,7 +216,7 @@ SHOTS = {
 FLORA = [
     {"species": "Edelweiss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Conifer", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Conifer", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Lupin", "element": "Mass", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

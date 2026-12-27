@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Whole Country Changed Sides on a Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Whole Country Changed Sides on a Sunday
+  Description: They had always gone on the left. Everybody next door went on the right, and it made for a surprise at the border. They had a vote, and nearly everybody said no, thank you. So it was decided that they would. It took four years to get ready. There were three hundred and sixty thousand signs, and every one had a sack over it, and in the night people went round with ladders and took the sacks off some and put them on others. The buses had their doors on the wrong side, so there were new buses, and the old ones went to Pakistan. There was a song about it, and it was on the milk, and there were special pants with an H on. And then at ten to five every car in the country stopped. It was dark, and it was raining a bit. They all moved over, very slowly, to the other side, and stopped again. People had come out in their coats to look at it. At five o'clock somebody said go, on the wireless, and they went. There were fewer accidents that Monday than on any other Monday, because everybody was frightened to death. By the winter they were used to it. The core is the sign. It is the last one with a sack still on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a4ef490e313167f41d1993a189178c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8e0e0593c041a4a7507dd669492aa0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 105834200
+    RestlessExitVolume: 105831000
+    FrenzyEnterVolume: 105902600
+    FrenzyExitVolume: 105893000

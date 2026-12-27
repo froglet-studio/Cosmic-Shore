@@ -78,13 +78,97 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Auger | a water screw climbing in a cage of staves | drills, taps, corkscrews, wells |
 | MusicBox | a pinned drum and its steel comb | music, instruments, songs |
 | Moire | two balls of slanted wire, turning opposite ways: a third pattern moves where they cross | nets, cages, magnets, weaving |
+| Lamp | the lens out of a lighthouse, four bull's-eyes going round | lights, lamps, beacons, ships at night |
+| Village | houses, steeples and lanes, right round the ball | towns, streets, islands, moving house |
+| Waterwheel | a waterwheel turning between its trestles | mills, rivers, fountains, washing |
+| Flotilla | three fleets sailing past each other | boats, harbours, regattas |
+| Feast | six places laid, a glass at every corner | kitchens, picnics, anything to eat |
+| Icebloom | snow crystals edge to edge, no two alike | winter, glaciers, frost |
+| Ziggurat | six step pyramids back to back | deserts, monuments, old cities |
+| Vault | the ribs and rose windows of a round church | churches, theatres, halls |
+| Railway | three round railways, a train on each | trains, roads, belts, pipes |
+| Balloons | hot air balloons, all let go at once | parties, fairs, things that float |
+| Pomegranate | a pomegranate torn open on its seeds | fruit, pods, cones, vegetables |
+| Masks | six faces in six moods | people, jokes, being looked at |
+| Clutch | speckled eggs, points inward | birds, mothers, anything about to hatch |
+| Moon | a small moon's crater rims, open between | night animals, howling, space |
+| Coral | staghorn coral forking outward | reefs, sea slugs, octopuses |
+| Bones | long bones crossed, a spine wound round them | dinosaurs, vultures, X-rays |
+| Web | orb webs across a frame of twigs | spiders |
+| Scallops | ribbed shells like a grotto's roof | crabs, shells, the sea bed |
+| Tuft | tufts of bent grass, a few in flower | meadows, plains animals, small things in grass |
+| Acorns | acorns in their cups, with oak leaves | woods, squirrels, autumn |
+| Plumes | plumes with barbed vanes | birds |
+| Cactus | round cacti, ribbed and spined | deserts, spiny animals |
+| Jaws | two round jaws of teeth facing one another | anything with its mouth open |
+| Molecule | a folded molecule, balls on sticks | chemistry, the inside of living cells |
+| Caps | toadstools with their feet together | fungi, damp woods |
+| Jellies | jellyfish drifting round on three levels | open water, drifting things |
+| Firs | a wood of small firs in skirts | conifer woods, snow |
+| Grove | round-headed trees, as a child draws them | broad-leaved woods, orchards |
+| Posy | open flowers on short stalks | one flower or many, gardens |
+| Band | horns, drums and bells pointing outward | music, noise, waves |
+| Toolbox | hammers, spanners, saws and screwdrivers | tools, machines, making and mending |
+| Reels | cotton reels, each one's thread going to the next | sewing, rope, thread, spirals |
+| Flutter | butterflies going round on three tilted ways | meadows, flowers, insects |
+| Marchers | ants in file on hoops of twig, some with a leaf | insects, forest floors |
+| Clocks | six clock faces, no two agreeing | time, waiting, slow things |
+| Atom | balls racing round a knot of balls on tilted hoops | physics, light, stars |
+| Crockery | teapots, jugs and stacks of cups, feet together | kitchens, tea, anything poured |
+| Boots | laced boots standing out every way | walkers, soldiers, camps |
+| Castle | six small castles on one world, each with its flag | towns, towers, fairy tales |
+| Fruitbowl | apples, pears, bananas and grapes | fruit, pots, things that get eaten |
+| Allotment | carrots, turnips, leeks and radishes, pulled up | gardens, roots, vegetables |
+| Chessmen | the whole rank of chessmen, back to back | games, sums, small wooden people |
+| Anchors | anchors on their chains, let go every way | ships, wrecks, knots, deep water |
+| Crabs | crabs with their claws up | shores, reefs, the sea bed |
+| Rockets | rockets of the old kind, leaving | bangs, bases, stars |
+| Traffic | toy cars, lorries and buses on three ring roads | roads, towns, machines |
+| Satellites | satellites going round a small striped world | dishes, telescopes, orbits |
+| Carousel | a fairground carousel of horses, two rows going round | fairs, toys, wheels |
+| Hats | bowlers, top hats, sun hats, a witch's and a crown | crowds, shows, things worn |
+| Books | books fallen open, and piles of shut ones | libraries, measuring, anything written down |
+| Gramophones | gramophones, horns out, a record on each | sound, sirens, speeches |
+| Luggage | suitcases, trunks and a hat box in the air | journeys, moving house, lost things |
+| Bells | bells with their clappers flying | churches, races, thresholds |
+| Peaks | a small world all mountains | hills, passes, quarries, volcanoes |
+| Viaducts | three viaducts going right round, arch after arch | bridges, borders, tunnels |
+| Bakes | loaves, plaits, buns, pretzels and long sticks | kitchens, ovens, meals |
+| Sheaves | corn in sheaves, ears out | farms, harvest, gardens |
+| Cattle | cows standing out all over | farmyards, plains, beasts of burden |
+| Signposts | signposts, no two agreed about the way | roads, crossings, the lost |
+| Chairs | kitchen chairs, ladder backs and stools | rooms, audiences, houses that move |
+| Cats | cats sitting up, walking, and one asleep | cats, houses, anything curious |
+| Dice | dice in the air, no two showing the same | chance, games, sums |
+| Post | letters shut and open, parcels, a pillar box now and then | messages, offices, copying |
+| Hands | hands: open, pointing, waving, a thumb up | people, helping, holding on |
+| Telephones | telephones with dials, some off the hook | calls, hearing, waiting |
+| Shears | scissors, blades out | hair, hedges, cloth, cutting |
+| Flasks | a chemist's flasks and tubes, some bubbling over | chemistry, kitchens, bright ideas |
+| Cakes | tiered cakes, slices and little ones in paper | parties, sharing, layers |
+| Ducks | ducks and their ducklings | ponds, baths, parks |
+| Hearts | plump hearts, some with an arrow through | love, blood, valentines |
+| Padlocks | padlocks sprung and shut, some with a key or a dial | safes, gates, lock and key |
+| Candles | candles alight in their saucers | night, birthdays, mirrors |
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only
 glints of it show, so spend the thought on the wall, the sky and the motes. On 2026-12-26, 604 of 1,580 cells were open and
-600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it.
+600 were shut; the ten newest nuclei were first given to cells by subject alone, and every cell that wore Iris hid it. The same slip was made
+with `places.py`: cells about streets and railways close a ball round the middle, animals and plants leave it open. Run `covered` with no key (it takes under a minute
+for every cell) before drawing a set, and draw for the open cells.
+The second number `covered` prints is how much of the wall and the sky a pilot's own view loses to the prisms. Under 50% the sky is the place and
+is worth the rarest one that fits; over 80% (rooms, caves, insides) nobody will see it, so leave it alone. Of the 199 cells first given windows and
+pipes by subject, 45 hid them, 2026-12-27. Run it over every cell first and spend new skies where the number is low.
 
-**Eighteen of them move**: the last ten above, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**A thing with a name beats a pattern.** A village, a laid table, a church's ribs are known at a glance and belong to one kind of cell; a lattice belongs to all of
+them and so to none. Peel, the plainest, was on 306 cells until `parts/places.py`. A closed shell (an egg was tried) is a dull lump from most sides: draw a thing by
+its ribs, or as many small copies standing out from the middle.
+
+Broad smooth bodies do not work: a ring of breaking waves (tried for `parts/belongings.py`) was a heap of domes from every side. Water reads by its
+drops, as in Splash. A bridge needs thick piers and a wide deck, or its arches look like the spokes of a wheel.
+
+**Thirty of them move**: Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
@@ -157,8 +241,66 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Toadstools | toadstools in rows | still | fungi, the floor of a wood |
 | Zellige | panels of star tiles, missing at the edges | still | baths, halls, mosques, kitchens |
 | Ivy | ivy going up, a leaf at every turn | still | gardens, ruins, climbers |
+| Pendulums | rows of pendulums | let go together, each a little faster than the last | clocks, waiting, swings |
+| Weathercocks | weathercocks on their rods | swing to one wind that changes its mind | roofs, farms, wind |
+| Sunflowers | open sunflowers in patches | faces follow a sun that goes right round | gardens, summer, anything that is a sun |
+| Watchers | pairs of round eyes | all look at one thing going round behind you | the dark, hiding, being watched |
+| Compasses | compasses, large and small | hunt for a north that wanders | magnets, the lost |
+| Brollies | umbrellas from above | twirl | rain, beaches, crowds |
+| Carillon | rows of bells | ring in rounds, down each row | bells, churches |
+| Mobiles | arms hung under arms, a leaf at each end | each arm drifts round | nurseries, hanging things |
+| Dominoes | long winding rows of dominoes | go down one after another, and get up again | games, cards |
+| Kites | kites with bowed tails | lean and nod on one wind | beaches, kite days |
+| Cranes | tower cranes with a load on the hook | slew to and fro | docks, building sites, yards |
+| Herds | a bull, a horse and a deer running, over and over | still | painted caves, large beasts |
+| Hands | hands with a stencil's mist round them | still | caves, hands, string, people |
+| Starfish | starfish with bent arms, solid | still | reefs, tide lines; a black sky only |
+| Slices | oranges and lemons cut across | tip to and fro | fruit, kitchens |
+| Fishbones | backbones with ribs, head and tail | still | fishes, fishers, wrecks |
+| Beetles | beetles in level rows, large to small | still | insects, spiders, collections |
+| Autumn | maple leaves with their veins | rock down, each at its own pace | woods, animals of the woods |
+| Whales | pods of whales with calves | rise and sink at the nose | open sea, ice |
+| Puzzle | jigsaw pieces, most of them joined | loose ones turn over and over | puzzles, small odd rooms |
+| Cutlery | a plate, a fork, a knife and a spoon | still | meals, shops, houses |
+| Planets | ringed worlds, many small and a few large, solid | spin, a moon going round each | stars, light, weather high up |
+| Germs | rods with tails and hairs | shiver, some turn end for end | microscopic life, bodies |
+| Wheat | ears of wheat with awns | lean as gusts go over | fields, birds, grass |
+| Geckos | geckos climbing, toes spread | still | lizards, warm forests, caves |
+| Bamboo | clumps of jointed bamboo with sprays of leaves | still | jungle, pandas, temples |
+| Pines | the edge of a pine wood, three trees deep | still | northern woods, snow, camps |
+| Owls | owls on branches | heads go over and back | woods at night, anything watched |
+| Snails | snails and the roads they have made | still | gardens, damp, vegetables |
+| Hares | hares running, and one in three sitting up to look | still | fields, grassland, chases |
+| Frogs | frogs from above, sitting and jumping | still | ponds, rain, leaves |
+| Bicycles | bicycles with nobody on them | rock | wheels, hills, fairs |
+| Suits | hearts, clubs, diamonds and spades | turn over | games, chance, sums |
+| Keys | old keys hanging up, no two alike | swing | doors, locks, houses, ghosts |
+| Dinghies | small boats on their own bit of water | lean over and back | lakes, harbours, ships |
+| Chromosomes | chromosomes, doubled and banded | still | cells dividing, inheritance |
+| Neurons | nerve cells reaching for one another | still | nerves, brains, eyes |
+| Bottles | shelves of bottles and flasks | still | kitchens, chemists, jars |
+| Moons | the moon's whole month in rows | still | nights, tides, calendars |
+| Spiders | spiders let down on their threads | swing and turn | webs, attics, silk |
+| Washing | washing out on its lines | blow and sag | houses, streets, anything with clothes in it |
+| Starbursts | shells bursting, each at another moment | still | fireworks, parties, explosions |
+| Chandeliers | chandeliers on their chains, two tiers alight | a few swing | palaces, ballrooms, theatres |
+| Birdcages | birdcages, a bird on the perch in each | turn on their hooks | parrots, canaries, anything shut in |
+| Hourglasses | hourglasses, turned over before the sand is out | turn over | waiting, being late, very old things |
+| Fiddles | fiddles and their bows, hung up to dry | sway a little | music, dances, workshops |
+| Rungs | ladders put up against nothing | still | climbing, building, orchards, deep holes |
+| Casements | the windows across the street, flowers under each | still | streets, flats, rooms, towns |
+| Gaslights | a street's lamps, going away round the corner | still | nights, last trains, fog |
+| Swans | swans on still water, each over its reflection | rock | lakes, canals, boats |
+| Paperdolls | chains of paper dolls, hand in hand | flutter | children, schools, things folded or cut |
+| Grapes | a vine on its wires, bunches under the leaves | still | vineyards, cellars, picnics |
+| Horseshoes | horseshoes nailed up, a few the wrong way round | still | horses, donkeys, smiths, luck |
+| Penguins | penguins in rows, keeping warm | shuffle from foot to foot | ice, zoos, queues |
+| Skulls | skulls over crossed bones, on shelves | still | tombs, crypts, pirates |
+| Thistles | thistles gone over a hillside | nod in gusts | sheep, goats, moors, prickly plants |
+| Swords | two swords crossed behind a shield | still | castles, knights, kings |
+| Buoys | bell buoys in a swell | roll | harbours, ferries, lobsters |
 
-Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight) behind a wall drawn in lines: the two tangle and neither reads.
+Never put a sky drawn in lines (Currents, Marbling, Barometer, Lattice, Elder, Leadlight, Tissue, Grooves, Raindrop, Curtainup, Scenery, Cloister, Galleries, Undercroft, Heavysea, Movement) behind a wall drawn in lines: the two tangle and neither reads.
 
 A wall made of small solid shapes (Geese, Butterflies, Pinwheels, Bats) is dark violet: put a black sky behind it, never Dawn or Tissue,
 whose blue is as dark as the birds are and swallows them.
@@ -167,13 +309,16 @@ Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Rin
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark,
 Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, Rod (a microbe and its whips), Gull,
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
-Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern), and `Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
+Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
+Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, and `Dust` for the shared one.
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and eight that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
-`whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
+`whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
+`globes` (eight hollow balls), `funnel` (three ribbons winding up a throat that opens), `pillars` (a wood of columns). Those eight draw their motes 1.8 times
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
 broad walls the figure is hidden. The count of motes is the same
-in each, and the emptiest place still gets some.
+in each, and the emptiest place still gets some. The last four are written only for the motes some cell strews that way
+(every mote every way would be a thousand files), so after giving one to a cell run `cell_parts.py write` before `cell.py write`.
 
 **Two motes in one field.** A pair is named as a mote is, `"cytoplasm": ("Orchard", "streams")`. `SnowChanger.companion` is the
 second shard and `companionEvery` says how rare it is; the count, the places and the way they point do not change, and both
@@ -206,6 +351,64 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Tideline | hoops of foam and turret shells | Ring, one in 3 a Whelk |
 | Hedgerow | burrs and winged seeds | Burr, one in 3 a Samara |
 | Cavern | crystal chips and dripping water | Splinter, one in 3 a Drop |
+| Cobweb | down, and now and then a fly | Pappus, one in 4 a Fly |
+| Hatchery | feathers and broken eggs | Feather, one in 3 an Eggshell |
+| Feeding | what is left after dinner | Fishbone, one in 3 a Tooth |
+| Quayside | rain on a fish market | Rain, one in 6 a Fishbone |
+| Toadwood | spores, and what dropped them | Spore, one in 4 a Toadcap |
+| Lawn | fern ends and ladybirds | Sprig, one in 5 a Ladybird |
+| Reedbed | drops, and dragonflies over them | Drop, one in 5 a Dragonfly |
+| Solution | bubbles, and water at its smallest | Bubbles, one in 2 a Trio |
+| Downpour | rain, and people caught in it | Rain, one in 7 an Umbrella |
+| Mailroom | confetti and the post | Confetti, one in 3 an Envelope |
+| Fairground | confetti, and balloons let go | Confetti, one in 5 a Balloon |
+| Teatime | petals in the tea things | Petal, one in 5 a Teacup |
+| Tracks | dust, with paw prints in it | Grain, one in 4 a Paw |
+| Seabed | sand and scallop shells | Grain, one in 4 a Scallop |
+| Bathtime | bubbles and bath ducks | Bubbles, one in 4 a Duckling |
+| Bakery | sugar and gingerbread men | Salt, one in 4 a Gingerbread |
+| Snowday | snow and lost mittens | Snowflake, one in 6 a Mitten |
+| Playroom | scraps and toy bricks | Confetti, one in 3 a Brick |
+| Endgame | draughts and pawns | Coin, one in 3 a Pawn |
+| Cordial | juice and cherries | Drop, one in 3 a Cherries |
+| Harvest | leaves and small pumpkins | Leaf, one in 5 a Pumpkin |
+| Slicing | juice and pips | Drop, one in 2 a Pip |
+| Tomb | sherds and whole jars | Sherd, one in 4 an Amphora |
+| Vespers | soot and candles | Ash, one in 5 a Candle |
+| Eelgrass | bubbles and seahorses | Bubbles, one in 5 a Seahorse |
+| Laundry | suds and odd socks | Bubbles, one in 4 a Sock |
+| Foragers | cut leaves and ants | Leaf, one in 2 an Emmet |
+| Drought | dust and tumbleweeds | Grain, one in 5 a Tumbleweed |
+| Snowmen | snow and snowmen | Snowflake, one in 6 a Snowman |
+| Lamplight | dust and moths | Grain, one in 4 a Moth |
+| Haunting | soot and ghosts | Ash, one in 5 a Ghost |
+| Filament | sparks and light bulbs | Spark, one in 4 a Bulb |
+| Croaking | rain and small frogs | Rain, one in 4 a Froglet |
+| Horology | brass shavings and cogs | Shaving, one in 3 a Cog |
+| Spice | salt and chillies | Salt, one in 4 a Chilli |
+| Wager | coins and dice | Coin, one in 3 a Die |
+| Infection | germs and the viruses that land on them | Rod, one in 3 a Phage |
+| Immunity | drops and antibodies | Drop, one in 2 an Antibody |
+| Bloodstream | plasma and red cells | Drop, one in 2 a Corpuscle |
+| Fireworks | sparks and rockets | Spark, one in 5 a Skyrocket |
+| Schoolroom | shavings and pencils | Shaving, one in 4 a Pencil |
+| Crumbs | crumbs and mice | Grain, one in 5 a Mouse |
+| Roost | splinters and bats | Splinter, one in 4 a Bat |
+| Linen | petals and clothes pegs | Petal, one in 4 a Peg |
+| Joinery | shavings and nails | Shaving, one in 3 a Nail |
+| Angling | drops and fish hooks | Drop, one in 4 a Fishhook |
+| Farriery | sparks and horseshoes | Spark, one in 4 a Shoe |
+| Uncorked | bubbles and corks | Bubbles, one in 4 a Cork |
+| Volley | splinters and arrows | Splinter, one in 3 a Arrow |
+| Scriptorium | sand for the ink, and quills | Grain, one in 4 a Quill |
+| Matinee | salt and popcorn | Salt, one in 3 a Popcorn |
+| Luck | sprigs and four-leaved clovers | Sprig, one in 4 a Clover |
+| Valentine | petals and whole roses | Petal, one in 4 a Rose |
+| Rally | feathers and shuttlecocks | Feather, one in 3 a Shuttlecock |
+| Kitchengarden | soil and carrots | Grain, one in 4 a Carrot |
+| Procession | sparks and lanterns | Spark, one in 5 a Lantern |
+| Glowflies | spores and fireflies | Spore, one in 3 a Firefly |
+| Fare | what the clippers cut out, and tickets | Confetti, one in 3 a Ticket |
 
 | Sky | What it is | Good for |
 |---|---|---|
@@ -251,6 +454,72 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Veil | one slow veil across lit water | orchids, fungi, climbers |
 | Window | a light on one side, and its beams right across | rooms, workshops, orchards |
 | Barometer | a weather map with one cell riding over it | towns, wheels, weather, games |
+| Sunburst | a light with rays all round it | deserts, heat, middays |
+| Harbour | lamps along a shore at night | water at night, houses, travel |
+| Nave | a few wide beams from high up | halls, vaults, stations |
+| Stormfront | heavy cloud low down, a light under it | storms, falls, fights |
+| Rime | frost on a pane with northern lights behind | snow, ice |
+| Parting | a warm light on one side, a galaxy on the other | pairs, opposites |
+| Aquarium | far cells going up through long beams | deep water and what lives in it |
+| Overhang | one veined cell filling a third of the sky | night animals, small things looked down on |
+| Foothills | four ranges of low hills all along the horizon | farms, orchards, processions, large walking animals |
+| Stillwater | hills round a lake, seen twice | water birds, boats, ponds |
+| Sierra | high mountains with the day coming up behind | climbs, castles, anything with a long way down |
+| Fjord | steep sides, deep water, northern lights | snow, ice, wolves, long ships |
+| Sundown | the last of the sun behind one line of hills | deserts, dust, races, the end of a day |
+| Moonring | a small moon with a ring of light round it | night animals, moons, sleep |
+| Raindrop | nine rings going out from one drop | rain, water, small sounds |
+| Grooves | the whole sky a gramophone record | music, reels, anything that turns |
+| Woodland | old trees all round with mist between them | forests, forest animals, things found in a wood |
+| Redwoods | a few trunks as wide as houses, long beams between | giant trees, treehouses, ladders |
+| Saplings | hundreds of thin stems, a low moon behind | birch, bamboo, reeds, avenues |
+| Cavemouth | deep in a cave, the stars outside its one mouth | burrows, dens, bats, hermits |
+| Skylights | a cavern whose roof has fallen in, in seven places | sinkholes, mines, digging |
+| Icecave | the northern lights through the way out | ice, hoards, anybody awake at night |
+| Lookout | mountains and a lake from a cave above them | ledges, watchers, old stones |
+| Rooftops | old streets all round, gables and chimneys, lamps in a few windows | towns, parades, postmen, burglars |
+| Downtown | tall blocks at night, floor on floor of windows | flats, building sites, neon, anything high up in a city |
+| Hamlet | a village on low hills, one light here and there | cottages, gardens, small railways, village affairs |
+| Bigtop | the inside of a striped tent, up to its ring | circuses, fairs, camping |
+| Parasol | one great sunshade seen from under it | beaches, picnics, anything that keeps the sun or the rain off |
+| Curtainup | stage curtains all round, folded and lit from below | theatres, music, magicians, animals that dance |
+| Scenery | painted flats and boards behind a curtain | the back of a stage, pictures, things that are not what they look like |
+| Library | a round library, some spines gilt, the night over the top shelf | books, archives, maps, writing |
+| Pantry | jars on every shelf, a few of them alight | kitchens, cellars, chemists, anything kept in a bottle |
+| Cloister | a covered walk of arches, three deep | churches, palaces, old halls |
+| Galleries | four storeys of arches with nobody in them | castles, stations, towers, big shops |
+| Undercroft | tall arches standing in black water | cisterns, crypts, tunnels, moats |
+| Moonroad | the open sea, a low moon and its road on the water | boats, fishing, islands, swimmers |
+| Heavysea | great swells one before another under torn cloud | storms, lighthouses, wrecks, whales that fight |
+| Longgrass | long grass from down inside it, a moon behind | beetles, mice, foxes, anything small in a field |
+| Wildflowers | the same grass in flower | bees, moths, single flowers |
+| Rushes | straight stems far over your head, mist at their feet | ponds, frogs, wading birds |
+| Cloudtops | the tops of the clouds by moonlight | fliers, balloons, things that fall slowly |
+| Thunderhead | towers of cloud lit from behind | storms, hail, lightning |
+| Movement | great toothed wheels, turning slowly | clockwork, engines, mills |
+| Clockface | clocks that do not agree | waiting, being late, anything done by the minute |
+| Giantrise | a banded giant and its rings, close enough to count them | stations, probes, the first people to look up |
+| Nearmoon | a moon near enough to see the holes in it | night woods, tides, moths, launderettes |
+| Eclipse | a black disc with the sun behind it | the few minutes when everybody looks up |
+| Lowpass | the ground of a moon going by underneath | landers, orbits, anything that left home |
+| Bedroom | a papered room, the curtains not quite shut, a moon outside | beds, toys, small hours |
+| Seaside | a front room with the sea outside | parlours, tea, doctors' rooms, beach huts |
+| Chapel | tall arched windows round a dark hall | halls, schools, towers, music |
+| Portholes | two rows of round windows under water | boats, submarines, airliners |
+| Glasshouse | glass in four storeys, a wood outside | orchids, palms, tomatoes |
+| Overgrown | the same glass, with the weeds inside | anything nobody has cut back |
+| Office | the city at night from a high floor | machines, desks, lifts, lost property |
+| Attic | round windows and old paper | puppets, paints, dolls, things put away |
+| Winterroom | mountains, from indoors | huts, kitchens, workshops |
+| Lanternroom | glass all round, over a bad sea | lighthouses, signal boxes, gales |
+| Culvert | a round brick drain with water lying in it | sewers, cisterns, plug holes |
+| Barrel | staves, and the end knocked out | casks, tubs, saunas |
+| Gullet | ribbed walls going down to a light | throats, veins, windpipes, ears |
+| Burrow | bare earth, a way out at each end | warrens, setts, tunnels dug by hand |
+| Tube | bolted iron rings, and a light coming | railways, boring machines, wind tunnels, tubas |
+| Rifling | grooves turning as they go | cannon, corkscrews, taps, trumpets |
+| Wellshaft | a brick shaft, the night at the top | wells, silos, mines, anything at the bottom |
+| Hollowtree | the inside of an old tree | hollow logs, woodpiles, nests in trunks |
 
 **The last fourteen are lit by four things the shared sky has never had**: curtains, sister cells, shafts and currents
 (`HyperSeaSkybox.shader`, 2026-12-26). Each is one `_...Strength` number, 0 in the shared sky, so nothing else in the game changed:
@@ -259,6 +528,26 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 
 - **Under half strength.** At 1.0 every one was beautiful alone and drowned the world in front of it. Aurora is 0.42, Currents 0.32.
 - **A sky with a thing in it needs a wall you see through.** Elder behind Cilia is the best sky there is; behind Mudflat it is a stain.
+- **Look for twins.** `cell_parts.py twins` names the cells that wear the same nucleus, wall and sky as another. Two parts that suit a subject suit its neighbours too, so a family dressed in one sitting comes out alike: change at least the sky and one more for each.
+- **A sky can be a near thing.** The shader stands four rows of tree trunks round the cell (`_TrunkStrength`, `_TrunkCount`, `_TrunkWidth`, `_TrunkSeed`), or makes the sky the inside of a cave with one to seven openings (`_RockStrength`, `_RockCount`, `_RockOpen`, `_RockSeed`, `_RockDirection`). They cover whatever else the sky draws, hills included, so a mouth of rock with a lake beyond it is two lines. Point the first opening where the cell is open. The trunks are the better of the two in play: they stand behind any cell that is open, forest or not. The rock suits a cell with gaps in it; a cell that is itself a cave hides it. Behind the trunks use a wall of small things, never one of level lines.
+- **A horizon turns a cell into a place.** The sky shader draws far hills (`_RidgeStrength`, `_RidgeHeight`, `_RidgeRise`, `_RidgeScale`, and `_RidgeMirror` for still water below) and rings of light round one point (`_HaloStrength`, `_HaloCount`, `_HaloSize`, `_HaloWidth`, `_HaloDirection`). Both cost one test when off. Put them behind a subject that stands on the ground; a microscopic cell or a deep-sea one loses by them.
+- **A sky can be a built place.** Streets of roofs with lit windows (`_Town...`), a tent roof of striped cloth (`_Canvas...`) and
+  stage curtains (`_Drape...`), 2026-12-26. Keep the windows dim: at 0.4 they are the brightest thing in the cell, at 0.17 they are a town.
+- **Rows make a room.** Shelves (`_Shelf...`), arches (`_Arch...`) and the sea (`_Sea...`), 2026-12-26: one shape drawn small and many
+  times, in rows that bend round the cell, reads at once and leaves the middle to the world. A few warm ones among the many (a gilt
+  spine, a jar alight) do more than making them all brighter. A thick wall (Columns, Masonry, Tracery) hides all of it.
+- **One near thing beats a pattern in a sky.** A single world (`_Globe...`) filling a third of the view gives the pilot a direction to fly by and leaves the rest of
+  the sky dark for the prisms. Keep its day side dimmer than the prisms' faces: 0.6 for one that fills half the sky, 0.8 for one that does not.
+- **A room is a frame for another sky.** The windows (`_Pane...`: square, arched or round, curtained or bare, up to six storeys) are clear, so any far sky
+  stands behind them: the sea, a wood, a town, mountains, a moon. Two parts that were each worn out make a new place together. Never wear the
+  Casements or Columns walls in front of one, and set a moon low, or a curtain hides it, 2026-12-27.
+- **A pipe gives a sky two ends.** The passage (`_Pipe...`) has real depth: rings crowd together toward a small round piece of far sky, so a pilot always
+  knows which way is out. One part makes brick, staves, iron, flesh, earth, a gun and a hollow tree, by how it is ringed, ribbed and roughened;
+  stood upright it is a well, 2026-12-27.
+- **Scale tells you how big you are.** Grass (`_Grass...`) higher than the cell makes a beetle of the pilot; cloud tops (`_Cloud...`)
+  below the horizon make a bird of them; a wheel (`_Wheel...`) wider than the view puts them inside the watch, 2026-12-26.
+- **A generic wall is a wall nobody chose.** Ask what would hang on the walls of this place (washing, ladders, fiddles, horseshoes) and draw that
+  before reaching for strata or ripples again: a flat piece of 15 thin bars, hung level in crowds or rows, takes ten lines, 2026-12-27.
 - **Lines before lines are a tangle.** Currents, Marbling and Barometer never go behind a wall that is lines itself (Strata, Contours,
   Swirl, Filings, Labyrinths, Orbits, Score, Ripples). Put them behind solid shapes or a net.
 - **What they cost.** The shader run as C++ on a processor, the shared sky being 1.00: Nursery 0.77, Abyss 0.83, Elder 0.87, Shafts 0.88,
@@ -301,9 +590,14 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
 
+- **A wall's piece turns but cannot travel**: its place is fixed and its turn is baked at 24 keys in a 12 second loop. So a moving wall is made of
+  things that swing, tip, slew, spin or look, at most six swings in a loop. One cause for the whole wall (one wind, one sun, one thing to watch) reads better than
+  a cause for each piece. Pieces of 100 to 250 units read from the core; at half that they were specks. A piece that swings out of the wall must stay inside
+  1,050 to 1,400 at every phase; `write` checks only the first.
+
 ## Add one
 
-1. Add a function and its name to `parts/nuclei.py` (`parts/working.py` when it moves), `parts/walls.py` (membranes.py is full) or `parts/shards.py`, and a line to `ABOUT` in
+1. Add a function and its name to `parts/nuclei.py` (`parts/places.py` for a place or a made thing, `parts/wild.py` for one out of nature, `parts/working.py` when it moves), `parts/walls.py` (`parts/crowds.py` for a crowd of one thing with a name, `parts/moving_walls.py` when every piece moves by itself) or `parts/shards.py`, and a line to `ABOUT` in
    `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is

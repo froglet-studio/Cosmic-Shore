@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Can Whistle Down Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Can Whistle Down Here
+  Description: It has got three bunks and a kettle, and a telephone, and it is standing on the bottom of the sea on four legs. They are in there for a month to see what happens. This is what has happened. The air is a special sort, and it has made everybody talk like a duck. The Captain rang up the Admiral to say that it was all going very well, and the Admiral thought that it was children. You cannot whistle. You cannot light a match. A cake will not go up. They have got a hole in the floor for a front door, and the sea just stays in it, looking up. The post comes at ten, in a pot, on a rope. It is a very good place to look at fish. They had not thought of it the other way round. By the second week there were some every evening. By the third week they were bringing the family. There is a big one with a chin, and he comes at six, and he gets up close, and he looks at them having their supper until they have finished it. The core is the house. The lights are on. Everybody can see right in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56a563faf94365206005608ffdb384fc, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a15e261c9581d296c445de14384f9daf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eedb0ae3f4d87b1d7bdb71d81b19ee1f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 107805200
+    RestlessExitVolume: 107802000
+    FrenzyEnterVolume: 107864600
+    FrenzyExitVolume: 107855000
