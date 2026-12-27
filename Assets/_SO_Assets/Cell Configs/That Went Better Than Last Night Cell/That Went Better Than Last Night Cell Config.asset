@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Went Better Than Last Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Went Better Than Last Night
+  Description: It's been to Argentina. It's done six thousand miles, it's slept on the sea, it's come back to the same island and the same field and the same hole, in the pitch dark with no moon, because of the gulls. There's nothing out there that flies better than that. And it can't land. It's not got the legs for it. It comes in over the wall at forty miles an hour and folds up, and there's a thump. And there's another one. They're coming down all over the hill like somebody throwing boots. It sits there a minute. It's got grass on. And there's a noise from under the ground like a cockerel being strangled, and that's his wife, she's been in there on the egg for six days, and she knows his thump. He goes up to the door on his elbows. It's the wrong door. He says sorry to a rabbit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bcfe7de8b746614d4c39e782d5f2689, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b9bacd4ccf6d42ea617273d423dfd49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 19321200
+    RestlessExitVolume: 19318000
+    FrenzyEnterVolume: 19370600
+    FrenzyExitVolume: 19361000
