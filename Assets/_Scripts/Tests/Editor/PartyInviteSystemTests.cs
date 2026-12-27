@@ -1178,6 +1178,70 @@ namespace CosmicShore.Tests
                 BindingFlags.Public | BindingFlags.Instance));
         }
 
+        /// <summary>
+        /// The sign-out handler existed with no caller: no inspector listener and no code subscription.
+        /// A session that expired left the component and the facade reading "initialized" over a Friends
+        /// SDK that had cleaned itself up (Bug Ledger E-cbee731a01, E-d8dcb12dd5). Start must subscribe
+        /// the handler to OnSignedOut, and OnDestroy must take it off again.
+        /// </summary>
+        [Test]
+        public void FriendsInitializer_ListensForSignOut_FromStartToDestroy()
+        {
+            var auth = ScriptableObject.CreateInstance<AuthenticationDataVariable>();
+            var signedIn = ScriptableObject.CreateInstance<CosmicShore.Soap.ScriptableEventNoParam>();
+            var signedOut = ScriptableObject.CreateInstance<CosmicShore.Soap.ScriptableEventNoParam>();
+            auth.Value = new AuthenticationData { OnSignedIn = signedIn, OnSignedOut = signedOut };
+
+            var go = new GameObject("FriendsInitializerUnderTest");
+            var initializer = go.AddComponent<CosmicShore.Gameplay.FriendsInitializer>();
+            var type = typeof(CosmicShore.Gameplay.FriendsInitializer);
+            const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+            type.GetField("authenticationDataVariable", Private).SetValue(initializer, auth);
+
+            try
+            {
+                type.GetMethod("Start", Private).Invoke(initializer, null);
+                CollectionAssert.Contains(signedOut.GetAllObjects(), initializer,
+                    "Start must subscribe HandleSignedOutEvent to AuthenticationData.OnSignedOut.");
+
+                type.GetMethod("OnDestroy", Private).Invoke(initializer, null);
+                CollectionAssert.DoesNotContain(signedOut.GetAllObjects(), initializer,
+                    "OnDestroy must unsubscribe from AuthenticationData.OnSignedOut.");
+                CollectionAssert.DoesNotContain(signedIn.GetAllObjects(), initializer);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(auth);
+                Object.DestroyImmediate(signedIn);
+                Object.DestroyImmediate(signedOut);
+            }
+        }
+
+        /// <summary>
+        /// FriendsService.Instance throws until UnityServices is up, so the facade's old
+        /// "Service == null" guard threw instead of guarding. A sign-out that arrives before the
+        /// Friends service was ever wired must reset the data and stay quiet.
+        /// </summary>
+        [Test]
+        public void FriendsServiceFacade_SignOutBeforeTheServiceWasWired_ResetsAndDoesNotThrow()
+        {
+            var friends = ScriptableObject.CreateInstance<FriendsDataSO>();
+            try
+            {
+                friends.IsInitialized = true;
+                var facade = new CosmicShore.Core.FriendsServiceFacade(null, friends);
+
+                Assert.DoesNotThrow(() => facade.HandleSignedOut());
+                Assert.IsFalse(facade.IsInitialized);
+                Assert.IsFalse(friends.IsInitialized);
+            }
+            finally
+            {
+                Object.DestroyImmediate(friends);
+            }
+        }
+
         #endregion
 
         // ─────────────────────────────────────────────────────────────────────
