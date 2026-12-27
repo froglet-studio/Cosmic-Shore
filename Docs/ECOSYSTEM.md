@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down** (2026-12-25), six cells:
+
+- **It Is the Pepper Works Again**: It is the pepper works again. The whole street has gone. That is the church, with its hat off, and those are all of the doors. It is going to be very loud in a minute. The man from number nine is over the canal with his tea, and he has not spilled it yet. Bless you, says the bus.
+- **One at a Time, and Shoes Off**: You can have a go on the moon. It is one at a time and shoes off. There is a ladder, and a queue on the ladder, and it goes back past the church. You come down on the slide. It is only a small moon. It is like a bed. Mr Hale has been on it since Friday and he says that nobody told him how long.
+- **Open Wide, Here Comes the 9.15**: The hill does not like trains. It would not open its mouth. The 9.15 is waiting outside with its lamps on and the driver is being very nice about it. Open wide, he says, here it comes, round the houses and in. It is only a small one. It has had the 8.40 and it did not finish that.
+- **It Is Lovely Once You Are In**: The cliff has gone in up to its knees. It has rolled its trousers up and it is holding its shoes. It is lovely once you are in, it says, but it has said that for nine thousand years. All of the houses are up on its shoulders. The sea is being quite good about it. Every so often it does it on purpose.
+- **Somebody Has Found the End of It**: The fog is only knitted. Somebody has found the end of it. They are pulling, all down the harbour, and it is coming off the town in one long bit, and they wind it round the chairs. There is a church in there after all. The harbour master wants it back by November. It will make eleven thousand hats.
+- **Change Here for Down**: This one is for the people who live up. It is on the bottom of a cloud. The trains hang on by their wheels and you get in by the roof. Change here for down, says the man, and he is holding his hat on with both hands. Do not let go of the pram. The tea has been a problem from the start.
+
 **It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping** (2026-12-25), six cells:
 
 - **It Has Got Its Arms Folded**: The windmill has got its arms folded. It has turned its back on the wind and it will not say what the matter is. The wind has been round to the front twice and it turned round again. There is no flour. The miller has been up the ladder with a bun. It was something the wind said about its hat.

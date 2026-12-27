@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is the Pepper Works Again, One at a Time, and Shoes Off, Open Wide, Here Comes the 9.15, It Is Lovely Once You Are In, Somebody Has Found the End of It, Change Here for Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is the Pepper Works Again**: Fly down the middle of the street, through the sneeze, and mind the doors.
+2. **One at a Time, and Shoes Off**: Fly up beside the ladder, once along the moon, and down round the slide.
+3. **Open Wide, Here Comes the 9.15**: Fly in at its mouth, down its throat, and out where the 8.40 still is.
+4. **It Is Lovely Once You Are In**: Fly between its knees, up its back, and over the houses.
+5. **Somebody Has Found the End of It**: Fly in under the fog at the edge, down the street by the lamps, and back out along the wool.
+6. **Change Here for Down**: Fly along the platform over everybody's hats, and down the stairs in the middle.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Has Got Its Arms Folded, Lights Out, We Said Half an Hour Ago, Whatever You Do, Do Not Rock It, It Knows What It Did, Going Up, One Night, Mind the Edges, Would You Mind Not Dripping". Never run in Unity. Toy Box, Cell Selector.
