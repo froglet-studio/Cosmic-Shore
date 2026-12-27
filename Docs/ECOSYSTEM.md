@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It** (2026-12-25), six cells:
+
+- **It Has Got Its Mouth Open Again**: A mountain has a cold and has been going to sneeze since Tuesday. They have put a scarf round it that took nine villages' knitting. All the slates in the street have been tied down, and everybody is standing with one hand on their hat. A cable car has stopped half way, looking right up.
+- **Which One Is the Plough**: On Sundays the whole town lies down on its back to look at the sky. The houses have their front doors on top and the church has its arms behind its head. The lamp posts and the trees have lain down too. The town hall is pointing at a cloud and says it looks like a duck.
+- **Which One Did You Want**: They have let the sky down on six handles, so that somebody short can reach it. It has come as far as the lamp posts. An old lady has wanted to touch a star since she was four. The big ones have been moved to the back so as not to frighten her, and nobody in the street is saying a word.
+- **It Said Ten Past**: Nine islands are waiting for a bus, at a post in the middle of the sea. One has all its palm trees in a bag. The big one with a volcano is not supposed to smoke. A very flat one keeps being mistaken for the kerb. They have been passed by two whales with the lights off, and then three come together.
+- **You Are Not Going Out on Just a Star**: This is the kitchen where they make the sun its breakfast before it is let out. It says it is not hungry and it has one boot on. They have made it a hill of porridge with a lake of honey in the middle. It has burnt the toast by looking at it. A cockerel is standing in the door with a watch.
+- **I Will Know It When I See It**: The wind is in a hat shop and has been in since ten. It has tried on everything and put none of it back, so they are all going round with it. The lady says that it is a medium and it says it is a gale. A sombrero has got out, and people are running down the road after it.
+
 **Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock** (2026-12-25), six cells:
 
 - **Support the Head**: A big mountain has been handed somebody else's baby hill to hold, only for a minute. It has never held one before and is keeping completely still. The baby has four trees, a very small sheep and a stream already. Everybody in the valley has gone up to say who it takes after.

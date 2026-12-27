@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got Its Mouth Open Again, Which One Is the Plough, Which One Did You Want, It Said Ten Past, You Are Not Going Out on Just a Star, I Will Know It When I See It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got Its Mouth Open Again**: Fly along the street where they are holding on, up over the scarf, and in at its open mouth.
+2. **Which One Is the Plough**: Fly along over the front doors, past the church, and out past the soles of its feet.
+3. **Which One Did You Want**: Fly in low between the lamp posts under the stars, past the men on the handles, and up through the gap by her hand.
+4. **It Said Ten Past**: Fly along the queue from the back, round the post, and out to where the whales went by.
+5. **You Are Not Going Out on Just a Star**: Fly round the bowl, in under the sun's chin, over the burnt toast, and out by the door with the cockerel.
+6. **I Will Know It When I See It**: Fly in at the door, up the middle of them all with the wind, past the shelves, and out after the sombrero.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock". Never run in Unity. Toy Box, Cell Selector.
