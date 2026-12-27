@@ -396,7 +396,7 @@ SHOTS = {
     "cow": look(beside(0.52, -0.10, 70)[0], beside(0.46, -0.30, 40)[0], 104, course(0.5)),
     "far": look(-F * 700 + S * 860 + UP * 420, UP * 100, 104, UP),
 }
-PARTS = {"nucleus": "Firs", "membrane": "Pines", "cytoplasm": ("Snowday", "streams"), "sky": "Sierra"}
+PARTS = {"nucleus": "Firs", "membrane": "Skiers", "cytoplasm": ("Snowday", "streams"), "sky": "Sierra"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

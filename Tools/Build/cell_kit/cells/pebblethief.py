@@ -17,7 +17,7 @@ SEED = 1470
 NAME = "I Was Just Looking at It"
 DESCRIPTION = "There isn't anything to make a nest out of. There's rock, there's ice, and there's stones about so big, and there aren't enough of those. So he's been getting them since October. He gets one and he brings it home in his mouth and he puts it down in front of her and she has a look at it. It keeps the eggs up out of the wet when it thaws. There are good ones down at the beach but it's half a mile, and there's one just here. He walks past it with his flippers in, very slim, looking at the sky. He leans over. Then he's off, and he's got it, and he puts it on his own heap and goes back. While he was out somebody's had two of his. A scientist painted some red. They were all over the colony by Friday."
 SUBJECT = "An Adelie penguin stealing pebbles from a neighbour's nest."
-PARTS = {"nucleus": "Huddle", "membrane": "Penguins", "cytoplasm": ("Snowday", "even"), "sky": "Fjord"}
+PARTS = {"nucleus": "Penguinmarch", "membrane": "Penguins", "cytoplasm": ("Snowday", "even"), "sky": "Fjord"}
 ORIGIN = {
     "maker": "living penguins, and not quite enough stones",
     "today": "a street where everybody's a burglar",

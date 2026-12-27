@@ -17,7 +17,7 @@ SEED = 1337
 NAME = "It Comes Off on Your Hands"
 DESCRIPTION = "Nearly every bird that is red or green isn't really. It's a trick of the feather, or else it is something that it ate. This one is really red. It makes the colour itself, out of copper, which it gets from fruit, and it takes about a year to save up enough. It is a very good red. It isn't quite fixed, though. If you wash the bird the water goes pink. They told somebody at a museum that, a long time ago, and he said that it was nonsense, and then he had to go and find another shirt. It does like a bath. It doesn't look at the water afterwards."
 SUBJECT = "A turaco bathing, whose red copper pigment turacin washes out of its wing feathers and dyes the water."
-PARTS = {"nucleus": "Showers", "membrane": "Rainclouds", "cytoplasm": ("Downpour", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Bathtime", "membrane": "Rainclouds", "cytoplasm": ("Downpour", "even"), "sky": "Woodland"}
 ORIGIN = {
     "maker": "living turacos and somewhere to have a bath",
     "today": "a creature whose colour washes out of it into the water",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Could Understand the Map Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Could Understand the Map
+  Description: They went to look for one and there were ten of them, and all of them began with a B. And there was a baker who could only do wedding cakes, and there was a butcher who could only do beavers. And there was a beaver. So that was awkward. And the captain had only got one idea about sailing and it was to ring his bell. And he had bought a map, and it was a big one, and there was no land on it. There was not one bit. And they were so pleased, because they could all understand it. They said, the other ones have got islands and capes on, but this one is perfect. And it was just blank! And I thought about it, and it was right. If you are in the middle of the sea it is what it looks like. And they looked for it with thimbles, and they looked for it with forks, and they threatened it with a railway share. And you know if you have found one, because it gets up late and it does not get jokes. But some of them are a different sort. And if you find that sort then you just very softly stop. And the baker was up on a rock, and he shouted, it is a, and they never heard the end. And there was not a button or a feather. And children wrote to him to ask him what it was about, and he said that he was very sorry but he did not know. And the butcher and the beaver were friends for always. It was the sums that did it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfc50e8ce7345cb0051519dda8786ec2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 460425660a9aafbdc97c36c89708e0e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 33087200
+    RestlessExitVolume: 33084000
+    FrenzyEnterVolume: 33133600
+    FrenzyExitVolume: 33124000

@@ -149,7 +149,7 @@ SHOTS = {
     "word": eye([0, 90, -420], [0, 480, -900], 116),
     "above": eye([300, 1090, -120], [0, 0, 0], 110),
 }
-PARTS = {"nucleus": "Books", "membrane": "Stitches", "cytoplasm": ("Schoolroom", "layers"), "sky": "Library"}
+PARTS = {"nucleus": "Books", "membrane": "Bookstacks", "cytoplasm": ("Schoolroom", "layers"), "sky": "Afterglow"}
 FLORA = [
     {"species": "SpiralAloe", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Dahlia", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

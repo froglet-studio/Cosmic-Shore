@@ -16,7 +16,7 @@ KEY = "harvestmouse"
 SEED = 1264
 NAME = "She Weighs the Same as a Twopence"
 DESCRIPTION = "She lives upstairs. She splits the leaves lengthwise without picking them, and weaves them into a ball as big as a tennis ball, so that the house stays green as long as the field does. The tail is a fifth hand and goes round the banister. She has nine at home and there is no front door. When she wants to go in she pushes, and when she comes out she pulls it to behind her."
-PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Threshing", "even"), "sky": "Longgrass"}
+PARTS = {"nucleus": "Scarecrow", "membrane": "Windmill", "cytoplasm": ("Threshing", "even"), "sky": "Longgrass"}
 ORIGIN = {
     "maker": "a living harvest mouse in a corn field",
     "today": "a creature that lives in tall grass",

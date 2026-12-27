@@ -26,3 +26,41 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A generic wall is a wall nobody chose** (the cell parts thread): ask what would hang on the walls of this place before taking strata or ripples.
 - **One near thing in the sky** (a world, an eclipse) beats a pattern: it gives the pilot a direction and leaves the rest dark for the prisms.
 - **The sky says how big you are.** Grass over your head makes a beetle of you; cloud tops below make you a bird.
+- **Ask "where is this?" and let the answer choose the sky** (the cell parts thread). A bakery wants a street, a lullaby a bedroom. `cell_parts.py list`
+  counts who wears each one: past about 60 wearers take a rarer one (Dawn, Hearth and Hush are far past it).
+- **Let the count of hidden sky decide how much to care.** `cell_parts.py covered <key>` also prints how much sky the prisms hide. Under 50% the sky IS the
+  place, so spend the thought there; over 80% leave it alone.
+- **A room is a frame for another sky.** A room with windows (Bedroom, Chapel, Glasshouse, Office) gives a household subject its place at once: the candle
+  clock came alive in the Chapel and the rocking horse in the Bedroom. Never put a Casements or Columns wall in front of one.
+- **Run `cell_parts.py twins` after every merge of bleeding-edge**, not only after a batch: the other threads dress cells at the same time.
+- **A sky that is a surface** (Blackboard, Blueprint, Tiles, Patchwork, Letter and their kind) suits a cell with no country. Give it a wall of a few solid
+  things, never a wall of lines and never a second copy of itself (the cell parts thread).
+- **Keep the plain mote as the weather and pair it with the one thing the story has in it.** Eight plain motes were drifting in 1,095 cells.
+- **Name the country first, then take the rarer sky.** New cells kept arriving in the same dozen soft skies (Dawn, Afterglow, Hearth, Shafts, Moonrise,
+  Upwelling), and that is what makes twins.
+- **Dress a batch as one table** (cell, sky, wall, motes, nucleus; the cell parts thread). Fill the sky column first, because it names the country, and
+  give each cell the rarer of two parts that suit it. `twins` should then print none of yours.
+- **Peel is the kit's default nucleus.** A cell that still wears it has not been dressed.
+- **A flat picture (a card, a page, a sign) faces the main camera.** Four cards stood round a table looking at its middle: from the front, two were posts.
+- **A nucleus that is one named thing with its company going round it is the strongest there is** (from the cell parts
+  work: a beehive and its bees, a finishing post and the horses, a maypole and its dancers). It only shows where the
+  cell leaves its middle open: run `cell_parts.py covered <key>` first. Under about 55 per cent hidden, it carries the
+  cell; above that, spend nothing on it. `Docs/CELL_PARTS.md` says what each part suits.
+- **A thin thing may stand right in front of the core.** The sword over the chair (`nothungryanymore`) is laid against
+  the bright core from top to bottom, and it reads from any distance. A wide thing in the same place hides the core and
+  itself.
+- **What stands behind the core has to be a third larger than the core looks.** The first camera is near, so a door 1,100
+  wide at 560 behind the middle was wholly hidden by a face 1,000 wide in front of it. Bring it level with the core and
+  leave a round hole.
+- **Weigh the three teams before the details.** A big smooth surface (a hand, a foot, an apple) weighs five times what its
+  owner's things do. Give it plates 3 to 6 thick, or give another team a big plain thing of its own (the Monkey King's
+  sleeve), before drawing the small parts.
+- **Judge a wall in the real game.** `cell.py look` shows a wall far brighter than the game does, and a thin line drawing
+  can all but vanish there. Fly the cell before you keep or drop its wall.
+- **A mark that has to be read gets a colour of its own.** The word on the Golem's forehead and the 7 on the tailor's belt
+  were lost in the colour of what they sat on. In the third team, on a large plain surface, they read at once. Then keep
+  them within about 500 of the middle's height, or the game's nearer camera cuts them off.
+- **Lay the batch's first pictures side by side before you ship it.** Twenty-two different stories looked like one cell,
+  because `A, B, C = W.TEAMS` had been filled the same way each time: the great thing first, so teal, and the floor last,
+  so orange. Give the great thing another team in each cell (`= W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]`). The volumes stay
+  even, so it costs one line and one `write`.

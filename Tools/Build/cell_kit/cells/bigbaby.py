@@ -184,7 +184,7 @@ SHOTS = {
     "above": {"pos": P(-300, 960, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(120, -300, 1030).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Birdhouses", "membrane": "Canopy", "cytoplasm": ("Birdsong", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Cuckooclock", "cytoplasm": ("Birdsong", "even"), "sky": "Bedroom"}
 FLORA = [
     {"species": "Barley", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "CottonGrass", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

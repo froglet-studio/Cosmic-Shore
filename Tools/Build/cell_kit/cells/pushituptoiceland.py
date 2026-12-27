@@ -347,7 +347,7 @@ SHOTS = {
     "down": look(UP * 1120 + F * 30, UP * 300, 104, F),
     "far": look(-F * 600 + S * 700 - UP * 420, UP * 100, 104, UP),
 }
-PARTS = {"nucleus": "Chessmen", "membrane": "Compasses", "cytoplasm": ("Endgame", "layers"), "sky": "Starchart"}
+PARTS = {"nucleus": "Chessmen", "membrane": "Treasuremap", "cytoplasm": ("Endgame", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

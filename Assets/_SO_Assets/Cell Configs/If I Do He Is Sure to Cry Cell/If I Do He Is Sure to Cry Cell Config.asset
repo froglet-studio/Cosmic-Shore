@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If I Do He Is Sure to Cry Cell Config
+  m_EditorClassIdentifier:
+  CellName: If I Do He Is Sure to Cry
+  Description: It is a haystack, and there is a boy under it, and he is fast asleep. And he has got a horn. It is blue, it is the only thing that he has got to do. And he is blue as well. And there is a sheep in the meadow and it is up to its tummy. And there is a cow in the corn! She is in the middle of it, and there is only her back, and she has got it sticking out of both sides of her mouth. And nobody has blown anything. And a cow should not have it, it is much too good for her. She does not know how to stop. It goes all to gas inside and she blows up, and the farmer has to come and stick a thing in her side. So that is what the horn is for. It is not for the corn. And somebody is looking over the gate, and they have got to decide. And it says, will you wake him? And it says no. Not I. For if I do he is sure to cry. And I think that is the best thing that anybody says in any of them. Everything is going wrong, and it is hot, and he is only little, and he got up at four. And they all went and got the cow out themselves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5c285203ef87ff07777ab04a1305321, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb43f15b5abca681a1ae1a7c33695477, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 20366200
+    RestlessExitVolume: 20363000
+    FrenzyEnterVolume: 20413600
+    FrenzyExitVolume: 20404000

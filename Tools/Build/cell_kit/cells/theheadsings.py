@@ -376,7 +376,7 @@ SHOTS = {
     "hand": look(P(260, 420, 330), P(20, 250, 230), 104, UP),
     "far": look(F * -660 - S * 760 + UP * 470, UP * 480, 104, UP),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Hands", "cytoplasm": ("Birdsong", "streams"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Masks", "membrane": "Festmasks", "cytoplasm": ("Birdsong", "streams"), "sky": "Stillwater"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
