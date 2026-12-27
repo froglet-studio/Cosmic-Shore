@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down** (2026-12-25), six cells:
+
+- **Do Not Water It in the Daytime**: A glass house as big as a hill with the sun in it, in a tub of straw, looked after for the winter by seven gardeners in dark glasses.
+- **He Has Got His Head Back**: A town between the boots of a giant who has a cold, with everybody holding on to the railings because he is about to sneeze.
+- **Do You Want It with a Goat**: A warehouse with a long aisle, where new islands are kept on three floors of shelves until somebody has a sea to put them in.
+- **It Will Not Go Back the Way It Was**: A whole country that has been folded up like a map with the people still in it, so that towns on both sides of a fold lean across and hang their washing over the gap.
+- **And the Thunder Comes In on Four**: An orchestra of fifty people in three rings over the clouds, who tip out watering cans on a cricket match when the conductor puts up a hand.
+- **It Does Get Dark When He Sits Down**: A town at the bottom of a coat pocket, with a peppermint, a pencil and a bus ticket, and a brown button where the sun ought to be.
+
 **Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa** (2026-12-25), six cells:
 
 - **Do Not Tread on Their Feet**: Nine mountains asleep in a row under one blanket made of fields, with three hundred people pulling it up to their necks.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Water It in the Daytime, He Has Got His Head Back, Do You Want It with a Goat, It Will Not Go Back the Way It Was, And the Thunder Comes In on Four, It Does Get Dark When He Sits Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Water It in the Daytime**: Go in by the open doors and all the way round the sun under the glass, then along the beds where the small ones are coming up.
+2. **He Has Got His Head Back**: Fly up from the bell, between the fingers of the hand, and into the open mouth and out again.
+3. **Do You Want It with a Goat**: Fly down the aisle and round the island on the fork-lift with the birds, then in between the shelves and up to the light in the roof.
+4. **It Will Not Go Back the Way It Was**: Fly along the inside of a fold with villages growing out of both walls, and look for the river that goes down into the crease.
+5. **And the Thunder Comes In on Four**: Fly down between the rings of falling water to the pitch, then up again past the conductor and the sheet of tin that does the thunder.
+6. **It Does Get Dark When He Sits Down**: Fly down the street under the lamps that are hung from the stitches, and out through the hole at the end to the shoes.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Tread on Their Feet, Please Wipe Your Fins, It Was Only Tied On at One Corner, It Will Be Rain by Friday, Yours Is the One with the Hat, Bit More, Bit More, Whoa". Never run in Unity. Toy Box, Cell Selector.
