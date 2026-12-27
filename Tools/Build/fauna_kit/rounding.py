@@ -40,7 +40,8 @@ def _area(verts, tris):
 def flatness(webs):
     """0 for a sheet of paper, 1 for a body as broad from every side. `webs`: [(verts, tris)]"""
     faces = [f for verts, tris in webs for f in _area(verts, tris)]
-    seen = [sum(abs(f[0] * math.cos(q) + f[1] * math.sin(q)) for f in faces) for q in (math.pi * n / 24 for n in range(24))]
+    turns = [(math.cos(q), math.sin(q)) for q in (math.pi * n / 24 for n in range(24))]
+    seen = [sum([abs(x * c + y * s) for x, y, _ in faces]) for c, s in turns]
     return min(seen) / max(seen) if max(seen, default=0.0) > 1e-6 else 1.0
 
 

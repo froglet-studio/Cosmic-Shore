@@ -33,6 +33,7 @@ A str is u8 length + UTF-8.
 import hashlib
 import json
 import math
+import multiprocessing
 import os
 import re
 import struct
@@ -124,6 +125,46 @@ def pace_seconds(a, b):
     return peak * 1.5 / (30 * STRIDE)
 
 
+def stale(cached, stamp):
+    return cached is None or abs(cached[1] - stamp) > 1e-3
+
+
+def lines_out(route):
+    """The forms a form's own lines lead to: one down, one up, and the sideways ones."""
+    return [route[w]["to"] for w in ("down", "up") if route[w] and route[w]["viable"]] + list(route["side"])
+
+
+_FORMS, _PACE_PAIRS = [], []
+
+
+def _body_at(i):
+    return S.body_json(_FORMS[i])
+
+
+def bodies_of(forms):
+    """Every form's designed body, built on all cores: hundreds of them take minutes on one."""
+    global _FORMS
+    _FORMS = forms
+    with multiprocessing.get_context("fork").Pool() as pool:
+        return pool.map(_body_at, range(len(forms)), chunksize=8)
+
+
+def _pace_at(i):
+    return round(pace_seconds(*_PACE_PAIRS[i]), 3)
+
+
+def measure_paces(pairs, cache, stamp):
+    """Measure every pace the cache lacks, on all cores: a batch of new bodies has thousands of them."""
+    global _PACE_PAIRS
+    _PACE_PAIRS = [(a, b) for a, b in pairs if stale(cache.get(a["name"] + "|" + b["name"]), stamp(a) + 2 * stamp(b))]
+    if len(_PACE_PAIRS) < 32:
+        return
+    print(f"  {len(_PACE_PAIRS)} paces to measure", flush=True)
+    with multiprocessing.get_context("fork").Pool() as pool:
+        for (a, b), seconds in zip(_PACE_PAIRS, pool.map(_pace_at, range(len(_PACE_PAIRS)), chunksize=16)):
+            cache[a["name"] + "|" + b["name"]] = [seconds, stamp(a) + 2 * stamp(b)]
+
+
 def model():
     """Everything the library holds, as plain data."""
     forms, missing = S.corpus()
@@ -133,8 +174,7 @@ def model():
     rt = S.routes(net)
     idx = {f["name"]: i for i, f in enumerate(forms)}
     rows = []
-    for f in forms:
-        b = S.body_json(f)
+    for f, b in zip(forms, bodies_of(forms)):
         _, root = S.turn_of(f)
         st = S.seats(f, b)
         C, Sc = world_of(f, root)
@@ -150,10 +190,11 @@ def model():
     def pace(a, b):
         k = a["name"] + "|" + b["name"]
         c = cache.get(k)
-        if c is None or abs(c[1] - (stamp(a) + 2 * stamp(b))) > 1e-3:
+        if stale(c, stamp(a) + 2 * stamp(b)):
             c = cache[k] = [round(pace_seconds(a, b), 3), stamp(a) + 2 * stamp(b)]
         return c[0]
 
+    measure_paces([(f, forms[idx[n]]) for f, row in zip(forms, rows) if not row["kind"] for n in lines_out(rt[f["name"]])], cache, stamp)
     for f, row in zip(forms, rows):
         if row["kind"]:
             continue
