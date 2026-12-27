@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Said That He Would Not Get Up Until He Knew to It Is Not Going to Rain, Is It (2026-12-27, `claude/forest-cells-137`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{botree,doumpalm,lipstickpalm,zombiepalm,elephantsfoot,candlenut,bubblegumtree,fireeater,hulawood,sedanchair,gondolawood,umbrellastand}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Said That He Would Not Get Up Until He Knew: in under the hearts, once round behind the ones who are sitting down, right round the light, and do not ask, he will only start again.
+- [ ] Left or Right, and Then the Same Again: in, and when you get to the light go left, or right, and then the same again.
+- [ ] That Is Not My Colour at All: round the bog between the stems, up past the red bits, right round the light, and tell them that they look very nice.
+- [ ] On No Account Give Him Any Salt: round with them, between the needles, under the silver fans, right round the light, and have a peanut.
+- [ ] Some of Those Are Not Its Legs: in between the legs, count them if you like, right round the light, and mind the one that is breathing.
+- [ ] It Is Just Gone Nine Nuts: along the stick from the one that is lit, right round the light, twice, and it will be nearly time for breakfast.
+- [ ] Whatever Happens, Do Not Breathe In: in through the side, it closes up behind you, right round the light, and come out again very, very slowly.
+- [ ] Are You Sure You Have Done This Before: along the inside of it, from his mouth, right round the light, and tell him, somebody has got to.
+- [ ] They Are Telling You Something With Their Hips: round with them, this way and then that way, right round the light, under the arms, and watch the hands.
+- [ ] Put Me Down, I Have Changed My Mind: in at the one window and out at the other, between the poles, right round the light, and do not drop it.
+- [ ] He Only Knows the One and It Is About Ice Cream: along the water, and in under all of the bridges, right round the light, and hold your breath under the last one, and ask her.
+- [ ] It Is Not Going to Rain, Is It: down into the stand between them, right round the light, and out under the open one, and see what you can hear.
+
 ## 🔴 Twelve forests, One of These Is the Real One to Outside Leg First, I Said Outside (2026-12-27, `claude/forest-cells-136`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{tupelowood,raffiapalm,cabbagetree,seagrape,pohutukawa,fishtailpalm,bottlepalm,treadmillwood,cancanwood,coraclewood,hottubwood,threelegged}.py`.

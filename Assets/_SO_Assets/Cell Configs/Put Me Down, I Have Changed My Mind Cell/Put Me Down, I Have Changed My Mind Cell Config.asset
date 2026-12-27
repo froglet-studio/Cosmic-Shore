@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Put Me Down, I Have Changed My Mind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Put Me Down, I Have Changed My Mind
+  Description: She is four, and she is a silver birch, and she has got new shoes on, and she is not going to walk. And so they sent for the chair. And there is one at the front and there is one at the back, and the one at the front can see where he is going and the one at the back can see the chair. And that is the whole of his career. And she looks out of the window. She says, faster. And she says, not that fast. And she wants to know what that is. And that is the light, miss. And they have been round it now, and she says, there it is again. And there was a bump, and the bottom came out, and she had to run along inside, on her own feet, for a hundred yards, and she did not say a word. She waved. And there is another chair in front with a very old oak in it, and he is asleep, and he has been to the party. It was last year. And then they get there, and there are balloons, and she can hear them all in there. And she says, put me down. And then she says, no. Fly in at the one window and out at the other, between the poles, right round the light, and do not drop it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96218a05a99c5ea64e40ba15b2b38f05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc370692263943eb13dcd8bc911c3f20, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 7371200
+    RestlessExitVolume: 7368000
+    FrenzyEnterVolume: 7419600
+    FrenzyExitVolume: 7410000
