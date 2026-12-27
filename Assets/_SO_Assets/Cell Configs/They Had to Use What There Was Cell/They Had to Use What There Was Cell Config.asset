@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Use What There Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Use What There Was
+  Description: The teddy bear is going to be the first one from the village to come down slowly. He was volunteered. The core is the bear. Everybody gave something for the parachute. There are nine sheets and a table cloth. There is a wedding dress, because she said that she was not going to do that again. There are the vicar's spotted pants, and he thought nobody would know, and everybody knew. They sewed it all together in the hall in one night, and they threw him off the church tower, and it opened. It was the best thing they had ever seen. There was one small mistake. They had tested it with a brick. A bear is much lighter than a brick. He has not come down. That was on Saturday. He went over the shop, and he went over the hill, and he has been going up ever since, and he can see the sea from here. He has never seen the sea. Down there somebody small is running along underneath him with her arms out, and she has not stopped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fa8d1c7e8a1bedf1ec606f8f674866d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57feb61c175e7354171e35cdfeaccf00, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 55974200
+    RestlessExitVolume: 55971000
+    FrenzyEnterVolume: 56028600
+    FrenzyExitVolume: 56019000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Told to Practise Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Told to Practise
+  Description: He was on top of the piano. He looks at people. He looked at her all the way through the scale of G, and when she got to the F he looked at her even more. So he is in here now. The core is his head. It is only plaster. It has got a chip out of the nose from when he went in. She is sitting on the lid, and she has told them that she can not find him anywhere, and that she can not very well play without him. Her legs are swinging. She has been told to practise until half past. It is twenty five past. In here there are forty years of tunes, and all of them have got a hard bit, and somebody has written LOOK UP on every one. There is a mouse who has made a bed out of the slow movement. She thinks that it is much the best use of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54f4eaa498e549ba21a42a2234c50b51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 378b03ddb6f77f06a155f0df2f1221dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 132922200
+    RestlessExitVolume: 132919000
+    FrenzyEnterVolume: 132996600
+    FrenzyExitVolume: 132987000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Limping since the Alps Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Limping since the Alps
+  Description: He has walked from Norway on that. He thought it was the boot. He has blamed the cobbler and the cobbler's wife, and he has sat down on a hill now that was quite a nice hill, and he is having it off. The core is the stone. It is only a small one. It is a church tower. There was somebody in it, for the bells, and he is in it yet, and he has been ringing them at every step since Innsbruck. The giant had thought that was his knee. The laces go across from side to side up there, and you can see the sky in between, and a bit of sock. There are goats. They came in at the hole in the sole on the way over the pass, and they like it, and one of them has had most of the lining. There is a nail that has come through. A hand is on its way in at the top. It can not get past the ankle. It never can.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 948ad6a37d08d2b37d22eb7a0fa1c462, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 727bf1f8391ef6c2442d3234079fa58d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 101996200
+    RestlessExitVolume: 101993000
+    FrenzyEnterVolume: 102048600
+    FrenzyExitVolume: 102039000

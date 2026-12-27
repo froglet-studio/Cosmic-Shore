@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Has Had Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Has Had Enough
+  Description: There are twenty nine in here, and any child can see what is wrong with that. They were all pairs once. They came in twos and they said they would stay in twos. The core is a pair. It is the pair that has lasted, and she did it up in a ball in 1994 and it has never been undone, and they are both in there together, very tight, and they are not speaking. You can hear everything through the wood. There is a grey one at the back who says that his wife went out one Tuesday in a wash with some towels. There is one with a reindeer on. There is one that was knitted by an aunt, and it has got a heel at each end. The drawer has come open a hand's width, and there is light, and a big hand, and it is feeling about for two the same. In the corner there is a small square box that nobody is supposed to find until Friday. The moth has read the card. She has told everybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f8e033c53c49c1e862c66729d7ac5f23, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c107845c3c1eea2efdda6c0b6c10bb7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b62c3c17c3dcf2c80cecc9552e3305d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 27900
+    FrenzyExit: 27300
+    RestlessEnterVolume: 88641200
+    RestlessExitVolume: 88638000
+    FrenzyEnterVolume: 88713600
+    FrenzyExitVolume: 88704000

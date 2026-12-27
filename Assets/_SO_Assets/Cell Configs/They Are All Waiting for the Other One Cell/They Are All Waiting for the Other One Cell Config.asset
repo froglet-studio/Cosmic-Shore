@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Waiting for the Other One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Waiting for the Other One
+  Description: Mr Tanaka lives at the top, and he has been on his feet all day. He sat down on the bed and he took off a shoe, and he let it drop. The core is the other one. It is hanging from his toe. He has gone to sleep. Underneath him there are eleven people and a dog, and they were all nearly off, and they all heard the first one. They are lying there with their eyes open, looking at the ceiling. The dentist has got his fingers in his ears. The lady with the harp has put down the harp. Somebody is counting. It is only a shoe. Any minute now it is going to go, and there will be a bump, and they can all turn over. A quarter of an hour ago the baby said it. She has never said a word before. She sat up in the cot, and she pointed at the ceiling, and she said it very clearly, and nobody has told him yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5112c0eef657487a8c2ac3f95b1d5861, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1418975d233749560f537629cfa02799, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 83231200
+    RestlessExitVolume: 83228000
+    FrenzyEnterVolume: 83284600
+    FrenzyExitVolume: 83275000
