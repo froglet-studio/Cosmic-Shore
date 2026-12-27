@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One** (2026-12-25), six cells:
+
+- **It Has Hidden Its Trees**: The hills are having their dinner. One of them has hidden its trees under its fork. No lake until you have finished, it is told. The little one has got snow all round its mouth.
+- **It Goes All the Way Up**: The glacier caught it on a rock. It goes all the way up. There are people on the edge with nail varnish, trying to stop it at the top, and one of them has fallen in and is quite comfortable.
+- **He Has Gone Over the Lines**: They are doing the coast today. The sea is one crayon and the grass is another one. He has gone over the lines at the harbour, and so there are cows in it. The top corner has not been done yet, and nobody can go there.
+- **Can Somebody Do My Nose**: Somebody has to hold it up at the edge. There are forty of them and they have got their arms up. Can somebody do my nose, says the one by the sea. They are going to put it down for one minute, all together, on three.
+- **They Have Had to Take the Legs Off It**: To me, says one, and to you, says the other one. They have got the whole sunset, and it has got to go down four floors and round the bend by the tap. They have taken the legs off it. There is orange all up the wall.
+- **It Only Knows the One**: The river has got a recorder. It only knows the one. All of the towns have shut the windows, one after another, down as far as the sea, and the sea has got its fingers in its ears. Lovely, dear, says the lake.
+
 **Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off** (2026-12-25), six cells:
 
 - **Everybody Move Down, Please**: The town is in the egg timer. When the sand has gone they all pick up their houses and go to the other end, and it is turned over. Everybody move down, please. It does very good eggs. Nobody has ever finished a jigsaw.

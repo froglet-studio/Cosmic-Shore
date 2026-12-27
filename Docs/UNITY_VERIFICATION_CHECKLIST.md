@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Hidden Its Trees**: Fly down the middle of the table, between the candles, and out past the smallest one.
+2. **It Goes All the Way Up**: Fly up beside the ladder, in under the skirt, and out between the icicles.
+3. **He Has Gone Over the Lines**: Fly along the line you are meant to stop at, and past his chin.
+4. **Can Somebody Do My Nose**: Fly in under the hem, between the arms, and see who has not got a hand free.
+5. **They Have Had to Take the Legs Off It**: Fly down the stairs beside it, round and round the post, and out to the van.
+6. **It Only Knows the One**: Fly down the recorder with the notes, along between the towns, and round to the sea.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off". Never run in Unity. Toy Box, Cell Selector.
