@@ -171,7 +171,10 @@ def run(handler_src, label, dotnet, quiet=False, tests=True):
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(text)
     csc = sorted(glob.glob(os.path.join(dotnet, "sdk/*/Roslyn/bincore/csc.dll")))[-1]
-    refdir = sorted(glob.glob(os.path.join(dotnet, "packs/Microsoft.NETCore.App.Ref/*/ref/net8.0")))[-1]
+    # The SDK's own reference pack: ref/net8.0 where it has one, else its newest (a .NET 10 SDK has only ref/net10.0).
+    packs = os.path.join(dotnet, "packs/Microsoft.NETCore.App.Ref/*/ref/")
+    refdir = (sorted(glob.glob(packs + "net8.0")) or
+              sorted(glob.glob(packs + "net*"), key=lambda d: [int(n) for n in re.findall(r"\d+", os.path.basename(d))]))[-1]
     version = sorted(os.listdir(os.path.join(dotnet, "shared/Microsoft.NETCore.App")))[-1]
     sources = [os.path.join(HERE, "Stubs.cs"), os.path.join(HERE, "Driver.cs")] + \
               [os.path.join(out, n) for n in ("Handler.cs", "Router.cs", "Fleet.cs")] + \
