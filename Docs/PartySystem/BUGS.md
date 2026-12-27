@@ -3829,8 +3829,17 @@ classifies it Gone and runs the recovery it already has (forget the lobby, rejoi
 **Held by:** `PartyRefreshRecoveryTests.PresenceRead_WithoutOurOwnEntry_IsALostMembership`. In a log: after a long `stall`,
 one `Refresh error (SessionException)` naming `NotInLobby`, then `Presence lobby is gone - rejoining at once`, and no `PublishPartyState error` / `[INVITE-SEND] ERROR` after it.
 
-**Not fixed here.** The 1110 s frame itself (`PreLateUpdate.DirectorUpdateAnimationBegin`, editor unfocused, second instance
-in front). Whatever freezes an unfocused editor for 18 minutes also drops its Relay (B36).
+**The 1110 s frame (read 2026-12-28, not proven).** Most likely the laptop went to sleep; nothing in the record points at
+the game. The record is from a laptop (Ryzen 5 7530U, 16 GB, plugged in, Balanced plan), Windows user Bidipta, at 04:11
+local time, with a scripted performance capture running and nobody at the keyboard. Its own capture 90 s before the freeze
+(`diag_Menu_Main_S2_20261228_041008`) shows 59 fps, the CPU at full speed, 11.8 GB of commit free, no second game among the
+busiest processes, and `DirectorUpdateAnimationBegin` at 0.25 ms a frame. No C# of ours runs in that phase (no animation
+job, playable or animator callback in `Assets/_Scripts`). The freeze ended by itself with the editor still unfocused, and
+the first press came 57 s later. Of the 37 stalls in every shared record it is the only one in that phase; the next longest
+unfocused one is 27 s. That phase is where the main thread first waits on worker threads, which is where a process being
+suspended stops. Proof is on that laptop only: Windows Event Viewer, System log, `Kernel-Power` and `Power-Troubleshooter`
+events at 04:11:44 and 04:30:15 IST on 28 Dec. If they are there, the open question is whether the game should keep a PC
+awake while it is in a party.
 
 **Hand test.** Two instances on one PC, both in the menu and listing each other. Leave one unfocused until it has frozen for
 over two minutes, then click back into it. Expect: within about 15 s each lists the other again with Invite, and the Invite
