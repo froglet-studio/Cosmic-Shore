@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804 (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Out There Since Breakfast**: Fly up the path, in at the front of the wave and past the bench, and down the back where it is still coming up the road.
+2. **They Were Only Ever Told to Fill the Corner**: Fly along the frame past the dragons, round the ship, between the four boys, and into the bit with nothing on it.
+3. **Do Not Look Down, That Is What Did It**: Fly along its back past the queue, down under its chest between the knees, and across the gap to the other side.
+4. **Do Not Pull, It Will Leave a Mark**: Fly in under the standing water, look up at the face in the middle, and come out over the dusty back.
+5. **It Will Be All Right in a Minute**: Fly along the good bit, over the stopped cars, round behind its back and down to its feet in the river.
+6. **I Have Been Pointing Since 1804**: Fly down the street between the generals, low over the bath, and round the woman with the lamp.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Been Out There Since Breakfast, They Were Only Ever Told to Fill the Corner, Do Not Look Down, That Is What Did It, Do Not Pull, It Will Leave a Mark, It Will Be All Right in a Minute, I Have Been Pointing Since 1804** (2026-12-25), six cells:
+
+- **It Has Been Out There Since Breakfast**: A big wave has stopped at the front door of a house by the sea and does not like to knock. It is standing in the garden holding everything it picked up. There is a boat in it, and a bench with two people on, and they have been very good about it. A man has come out with a cup of tea and has not decided.
+- **They Were Only Ever Told to Fill the Corner**: This is where the maps keep their dragons. They stay round the edge because that is where they were drawn. A whale has got two spouts and is not proud of it. The wind is four fat boys with their cheeks out. A ship is as big as Spain. There is one bit with nothing on it because the pen ran out.
+- **Do Not Look Down, That Is What Did It**: A bridge has got half way over and lost its nerve. It has shut its eyes and its knees are going. There is a queue behind it with a horse in and they are all being nice. People on the other side are holding out a biscuit. An older bridge has come up the valley to talk to it, and says to look at one tree.
+- **Do Not Pull, It Will Leave a Mark**: The moon came down to the lake to see itself close up and has got its face stuck. It is in up to the ears. The tide does not know where to go and is standing in the road. They have a rope round it, a tractor and nine geese. The back of the moon is very dusty, and there is a deck chair on it.
+- **It Will Be All Right in a Minute**: A road that came all the way from Rome has got tired and sat down. It has its feet in the river and its milestones in a heap. The cars have stopped at its knees and people are having their sandwiches. A little lane has brought it some water. It has put out one arm to let the doctor by.
+- **I Have Been Pointing Since 1804**: The town where the statues go on the one night they are let down. The generals want to walk and the horses want to lie down. A lion has let its mouth shut. The woman who holds the lamp has been changing arms all evening. At five they have to be back and remember which leg.
+
 **Breathe In, No, the Other Way, Could We Have Greenwich Again, Please, You Are On After Wednesday, He Has Got as Far as the Bit He Cannot Do, The Three O'Clock Has Been Crying Again, Mind the Pole, It Is Coming Down the Stairs** (2026-12-25), six cells:
 
 - **Breathe In, No, the Other Way**: The Equator is a belt, and after such a big dinner it is being let out one hole. It takes sixty men to lift the prong, and they all have to pull before they can let go. You can see the mark where it used to be, with little flowers coming up in it. A tailor stands with pins in his mouth and will not say the number.
