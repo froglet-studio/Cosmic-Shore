@@ -196,7 +196,7 @@ SHOTS = {
     "butcher": eye([-1010, 330, -480], [-460, -60, -100], 92),
     "above": eye([240, 1080, -300], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Bakes", "membrane": "Whales", "cytoplasm": ("Bubbles", "streams"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Rubberduck", "membrane": "Whales", "cytoplasm": ("Bubbles", "streams"), "sky": "Heavysea"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

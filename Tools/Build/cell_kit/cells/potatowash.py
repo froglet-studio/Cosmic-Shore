@@ -17,7 +17,7 @@ SEED = 1555
 NAME = "It Was Her Idea"
 DESCRIPTION = "There's an island, and somebody'd put some sweet potatoes out on the beach so they could count the monkeys. And they're nice, but they've got sand on. You sit there and you crunch. Everybody crunched. And there was one who was a year and a half old, they called her Imo, and she picked hers up and went down to the stream and put it in. And she had it, and it was just the potato. So she did the next one. Her friend did it. Her mother did it. It went round the children first, and then it was their mums, and the big old ones sat at the back and went on crunching, they weren't going to be told. And then she found out about the sea. It's got salt in it. That was in 1953. They all do it now. They've no idea who started it, it's just how you have a potato."
 SUBJECT = "Japanese macaque Imo washing sweet potatoes in the sea, Koshima island 1953, cultural transmission in monkeys"
-PARTS = {"nucleus": "Longship", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Gorillatower", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "living macaques, and sweet potatoes",
     "today": "somebody a year and a half old",

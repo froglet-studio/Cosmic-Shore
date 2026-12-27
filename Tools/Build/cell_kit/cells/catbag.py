@@ -17,7 +17,7 @@ SEED = 1552
 NAME = "It Is Right Behind It"
 DESCRIPTION = "There was a bag on the floor. It was empty, it'd had shoes in. So the cat's been in it, and it was very good, it sat in there with its eyes going black and waited for a foot. And then it came out, and it came out through the handle. And it's gone two steps and there's a noise. There's something behind it. It's big, it's square, and it's breathing. It goes faster and the thing goes faster. It's gone along the back of the sofa and up the curtain and over the table with the jigsaw on, and it's still there, it's right on it, it's flapping. It went under the bed, and it can hear it in there with it. And you've got to get hold of it, and it doesn't want getting hold of, and you've had to use the scissors. It's under there now. It's looking at the bag. You've put it in the recycling. It'll be Thursday before it comes down for its tea."
 SUBJECT = "domestic cat with its head through the handle of a paper carrier bag, running from the bag, panic"
-PARTS = {"nucleus": "Lionrock", "membrane": "Hauntedhouse", "cytoplasm": ("Catflap", "streams"), "sky": "Catwatch"}
+PARTS = {"nucleus": "Armchair", "membrane": "Hauntedhouse", "cytoplasm": ("Catflap", "streams"), "sky": "Catwatch"}
 ORIGIN = {
     "maker": "living cats, and an empty bag",
     "today": "somebody who'd only gone in to look",

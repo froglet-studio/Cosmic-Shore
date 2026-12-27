@@ -17,7 +17,7 @@ SEED = 1518
 NAME = "You Go and Tell It"
 DESCRIPTION = "It's a carthorse and it's asleep in the gateway. It hasn't lain down, it's just stopped. Its head's gone down and down, and its bottom lip's hanging, it wobbles when it breathes out, and it's got one back foot on tiptoe like somebody waiting for a bus. It weighs a ton. And they want to get through. There's the farmer, and there's a man with a trailer, and there's a girl with a bucket, and they're all standing there, talking in whispers. It isn't fierce. It's only that nobody wants to be the one. It's got a robin on its back, and that's asleep. Somebody coughs. An ear goes round, and it points at them, only the ear, and it stays there for a bit and goes back. So they've all sat down on the bank and had their sandwiches. They could've gone round by the road."
 SUBJECT = "A carthorse asleep standing up."
-PARTS = {"nucleus": "Anvil", "membrane": "Barn", "cytoplasm": ("Bedtime", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Nightbus", "membrane": "Barn", "cytoplasm": ("Bedtime", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "living horses, and a gate for one to be in",
     "today": "somebody who was only shutting his eyes",

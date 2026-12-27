@@ -16,7 +16,7 @@ KEY = "bluedragon"
 SEED = 1213
 NAME = "It Is Wearing Its Dinner"
 DESCRIPTION = "It is about as long as a thumbnail and it lives upside down under the top of the sea, held up by one bubble that it swallowed on purpose. It eats the jellyfish that everybody else gets out of the water for. It does not digest the stings. It keeps the best ones, and carries them out to the ends of its fingers, and has them ready. Come in between two of its hands, go round the bubble, out along one finger as far as the tip, and back down the tail to see what is left of lunch."
-PARTS = {"nucleus": "Dragons", "membrane": "Foam", "cytoplasm": ("Drop", "beads"), "sky": "Pagodas"}
+PARTS = {"nucleus": "Rubberduck", "membrane": "Foam", "cytoplasm": ("Drop", "beads"), "sky": "Pagodas"}
 ORIGIN = {
     "maker": "a living blue dragon on the open sea",
     "today": "a creature eats and it is gone",

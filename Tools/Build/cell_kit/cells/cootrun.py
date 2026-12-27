@@ -17,7 +17,7 @@ SEED = 1493
 NAME = "It Does Not Really Want to Fly"
 DESCRIPTION = "It's black, it's round, it's got a white thing on its front like a stamp. And it's cross. There's another one over there, by the reeds, and it's looking at it. So it puts its head down and it goes. It doesn't fly, flying's a lot of trouble, it's got to run to do it anyway. It runs. It runs on the water, flat out, slap slap slap slap, with its wings going and its neck stuck out, and its feet are enormous, they're green, they've got flaps down each toe like leaves, somebody drew them who was thinking about something else. The other one's seen it and it's running as well. Then they get there and they sit back on their tails and kick each other. Then they've forgotten. There's a nest somewhere with a crisp packet in it, and seven babies with red heads as if they'd been cooking."
 SUBJECT = "A coot running along the water of a lake."
-PARTS = {"nucleus": "Waterlilies", "membrane": "Bulrushes", "cytoplasm": ("Reedbed", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Rollerskate", "membrane": "Bulrushes", "cytoplasm": ("Reedbed", "even"), "sky": "Stillwater"}
 ORIGIN = {
     "maker": "living coots, and another one over there",
     "today": "somebody small and cross with big feet",

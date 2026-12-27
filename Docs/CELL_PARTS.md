@@ -327,6 +327,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Circuscannon | a circus cannon with somebody in it, and clowns | things thrown or fired, circuses, seeds that burst |
 | Tuba | a tuba, and a band of mice | brass, bands, big low sounds |
 | Boxingring | a boxing ring, two boxers and the crowd | fights, rivals, horns and claws |
+| Rubberduck | one very big rubber duck and a great many small ones | baths, ponds, floats, toys |
+| Gorillatower | a gorilla up a tower, and aeroplanes | apes, towers, cities, anything too big |
+| Burger | a burger with everything in it, and chips | food, layers, kitchens |
+| Digger | a digger at the edge of its hole, and the gang | holes, roads, mud, builders |
+| Nightbus | a bus with two floors, everybody on it asleep | streets, queues, going home |
+| Drumkit | a drum kit, somebody at it, and the front row | noise, bands, beats |
+| Anglerfish | an anglerfish, its light, and everybody going to look | the deep, traps, teeth, lamps |
+| Hydrant | a fire hydrant and every dog in the street | dogs, water, streets |
+| Armchair | an armchair, the cat asleep in it, and the mice | cats, mice, rooms, sleep |
+| Pram | a pram, somebody awake in it, and the toys | babies, nests, seeds, toys |
+| Rollerskate | one roller skate with wings, and skaters | wheels, speed, ice, feet |
+| Skullgarden | a skull with flowers growing out of it | bones, caves, old things, pirates |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
