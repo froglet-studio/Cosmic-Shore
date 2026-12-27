@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Somebody's Birthday for a While Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Somebody's Birthday for a While Now
+  Description: It has no idea how to be a tree. It did not come from anywhere near a tree. It started off as a sort of a weed, and it saw what the trees were doing, and it said I can do that, and it went up. And then it did not know what to do about the branches. So it did pipes. And they all stop at the same height, because it had seen that on a table once, at a big house. And then it lit them. Nobody asked. The whole hill has got a birthday, every hill, right the way down to the river. The rhino came up to see, and he is stood there waiting for somebody to cut it. And you must not touch it. If you break a bit off it is full of milk, and that milk is not for tea. There was a man who burned it on his fire and he cooked his sausage, and we do not talk about him. So this other man has got a stick. He is going to do them one at a time. He has been doing it since he was a boy and there is always one behind him that has come on again. Fly in between the pipes, over the arms, round the light, and make a wish. It will be a while.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e1186bbd4faf78431bf43923482d5bd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61c3873fe2f9dedaefcda7c47c0786b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 20364200
+    RestlessExitVolume: 20361000
+    FrenzyEnterVolume: 20411600
+    FrenzyExitVolume: 20402000

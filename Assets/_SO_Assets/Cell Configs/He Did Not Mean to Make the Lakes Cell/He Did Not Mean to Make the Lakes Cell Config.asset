@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Mean to Make the Lakes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Mean to Make the Lakes
+  Description: When he was one week old he had his father's clothes on. They had to have five storks. And when he was a year he turned over in his sleep, and that was a village. Nobody was cross. They said could he perhaps have a boat to sleep in, a little way off. And then there was a winter when it was so cold that the snow came down blue, and he found this calf in it, and it had gone blue as well, and it stayed blue. So that is Babe. She eats a ton of hay before you have got your coat on. And he needed someone to talk to, because everybody else is such a long way down. It has all been a bit of an accident, really. He had the axe over his shoulder and he let it drag, and that is the Grand Canyon. And when it rains you get ten thousand lakes. He goes on tiptoe. It makes no difference. He has just found this light and he is holding his breath, so as not to blow it out. Fly in over the trees, between his boots, under the ox, and up past the beard, and wave. He would like that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e56ecef249cd5fd97548619fdeb40777, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b92d98f100acd7ba06b98dd9b0581060, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 20303200
+    RestlessExitVolume: 20300000
+    FrenzyEnterVolume: 20350600
+    FrenzyExitVolume: 20341000

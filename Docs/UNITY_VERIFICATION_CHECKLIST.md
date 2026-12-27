@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Somebody Has to Go Up There Eight Times to It Was the Best Three Weeks of His Life (2026-12-27, `claude/forest-cells-120`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{datepalm,candletree,polesandwires,planetree,flametrees,corkscrewhazel,ghostintree,mothsheet,peachboy,bunyan,briarcastle,januarytrees}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Somebody Has to Go Up There Eight Times: up past the bunches, in through the leaves, and round the light.
+- [ ] It Has Been Somebody's Birthday for a While Now: in between the pipes, over the arms, round the light, and make a wish.
+- [ ] One of Them Has Remembered: along the wires, all the way up, and do not make the birds go.
+- [ ] It Thinks That Nobody Can See It: up in the arms, in and out of the patches, round the light and down again, and if anybody asks you it is a wall.
+- [ ] The Fire Brigade Has Stopped Coming: round under the umbrellas, over the red bit of the road, and round the light, and you will need to catch the next one.
+- [ ] It Was Trying to Remember What It Went In For: up one of them, round and round and round, and over the light, and do not lose count.
+- [ ] All Right, but What Would You Have Done: in along the flat boughs, round the light, and mind the ghost, and if he asks you something say you do not know.
+- [ ] They Have Come to See the Sheet: round the lamp with everybody else, in and out of the wings, and past the sheet, and he will write you down.
+- [ ] All Right, Put the Knife Down: in at the cut, round the stone, and out along the river, and nobody is to tell the ogres.
+- [ ] He Did Not Mean to Make the Lakes: in over the trees, between his boots, under the ox, and up past the beard, and wave.
+- [ ] It Was Going to Open at Six Anyway: in at the gap, before it is six, round the light, and out over the roses, and do not wake the cook.
+- [ ] It Was the Best Three Weeks of His Life: up the street, past all the doors, once round the light, and go quietly.
+
 ## 🔴 Twelve forests, They Have All Put Them Up and It Is Not Raining to The Elephant Says He Is Fine (2026-12-27, `claude/forest-cells-119`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{stonepines,foiltree,partridge,kudzu,sherwood,futurelibrary,snowstop,stagewood,laburnum,jabuticaba,dawnredwood,marula}.py`.

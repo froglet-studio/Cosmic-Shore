@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Trying to Remember What It Went In For Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Trying to Remember What It Went In For
+  Description: A man was walking along a lane and there was a hedge. And it was a hedge, and it was a hedge, and it was a hedge, and then it was that. It goes up, and then it thinks, no, I have left the gas on. And it goes back. And then it thinks, no, I did turn it off, and it goes up again. All of it is like that. The whole bush. It has never once got to the shop. And he dug it up, and he took it home, and he gave a bit to everybody, and every one of them in the whole world is that same one from the hedge. They can not make a stick like it. They have tried, with steam. And there was a man on the stage who used to sing, in a kilt, and he had a walking stick off it, so he could never get anywhere either, and he was ever so popular. It is best in the winter with nothing on. In the summer it has got leaves and it just looks as if it has not been well. Fly up one of them, round and round and round, and over the light, and do not lose count. It does not matter if you do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e0a98bd1a1f783d163e1f3e1033d2a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a372b15322f61ce5ce539bc26b1dfc4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 16815200
+    RestlessExitVolume: 16812000
+    FrenzyEnterVolume: 16862600
+    FrenzyExitVolume: 16853000
