@@ -135,7 +135,7 @@ def spiral(a, centre, r0, turns, shrink, start=math.pi, steps=9):
 def along(s, t):
     """The point a share t of the way down a grown limb, and the direction it runs there."""
     import organic
-    pts = organic.smooth(s["path"], 41)
+    pts = organic.curve(tuple(map(tuple, s["path"])), 41)
     i = min(39, max(0, int(round(t * 40))))
     a, b = pts[i], pts[i + 1]
     return [round(v, 6) for v in a], [round(b[c] - a[c], 6) for c in range(3)]

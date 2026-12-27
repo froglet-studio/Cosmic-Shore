@@ -17,6 +17,7 @@ Every vertex carries two things the lab's vertex stage plays, so nothing is anim
 - GLOW, a brightness and a pulse phase: light that travels down the limb.
 A READER of specs: it returns vertices, edges, triangles, sway and glow, and writes nothing.
 """
+import functools
 import math
 
 import celestial as C
@@ -26,6 +27,13 @@ ZERO6 = [0.0] * 6
 
 def smooth(points, n):
     """n points along a Catmull-Rom curve through `points`, evenly spaced by arc length."""
+    return [list(p) for p in curve(tuple(map(tuple, points)), n)]
+
+
+@functools.lru_cache(maxsize=2048)
+def curve(points, n):
+    """`smooth`, remembered, for a tuple of tuples. A spec asks for the same limb hundreds of times (`near` tries every
+    share of it), and that was nearly all the time it took to load. Do not write to what this returns."""
     if len(points) == 2:
         return [[points[0][i] + (points[1][i] - points[0][i]) * k / (n - 1) for i in range(3)] for k in range(n)]
     p = [points[0]] + list(points) + [points[-1]]
