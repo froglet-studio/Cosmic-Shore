@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Were Next Door to the Church on Monday**: Start at the top and go down between the houses. Follow the marks if you want to see where they were.
+2. **Do Not Bring Me Into It**: Go up the middle with the river, and keep your head down.
+3. **You Can Come Out Now**: Fly along the beach behind everybody, and do not look round. There is a washing line further back.
+4. **We Have Got a Different View Again**: Go up the street, it is only the one and it goes round. Then see where the hill has been.
+5. **Do Not Give It to Me**: Go between the volcano and the balloon, and do not startle it.
+6. **It Does That When It Is Stroked**: Fly under it with the river, then up over its back, and find the ones that are asleep.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That". Never run in Unity. Toy Box, Cell Selector.

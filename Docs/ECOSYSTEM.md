@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked** (2026-12-25), six cells:
+
+- **We Were Next Door to the Church on Monday**: The whole village goes down the hill a little every night. Nobody minds, it is a nice hill. We were next door to the church on Monday, says number four.
+- **Do Not Bring Me Into It**: The two cliffs have not agreed since the ice went. They shout across all day and the river has to go in the middle. Do not bring me into it, says the river.
+- **You Can Come Out Now**: The sun has gone behind a cloud to change its shirt. Everybody on the beach has turned round and is not looking. You can come out now, says the beach.
+- **We Have Got a Different View Again**: The hill sets off a little after ten with the village on its back. It has done forty yards since the harvest. We have got a different view again, says the woman at the end house.
+- **Do Not Give It to Me**: Somebody has given the volcano a balloon. It is holding the string at the very end and leaning the other way. Do not give it to me, it had said.
+- **It Does That When It Is Stroked**: The bridge was quite flat this morning. Then the river went by underneath and rubbed along it. It does that when it is stroked.
+
 **That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That** (2026-12-25), six cells:
 
 - **That Is the Fourth Glass of Water**: The tide has come up the stairs again in the night. It would like a glass of water. The moon has got up and is standing on the landing in its dressing gown. That is the fourth glass of water, it says.
