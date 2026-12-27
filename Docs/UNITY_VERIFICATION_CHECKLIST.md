@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, You Have to Get Down on Your Knees and Look Up to He Went Round It Thirty-Four Times and Was a Pip (2026-12-27, `claude/forest-cells-144`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lacemaplewood,judastreewood,cedartableswood,pussywillowwood,matchsticktreewood,stringybarkwood,giantlobeliawood,sugarcanewood,crownimperialwood,cobralilywood,stickybudwood,moontreewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] You Have to Get Down on Your Knees and Look Up: in on your knees at the gap, and look up, and go round with the trunk, right round the light, and out through the hands.
+- [ ] It Comes Out in Flowers Where Other People Get a Rash: up the trunk and out along an arm, all in among it, and round the light, and through the next one, and tell it that it looks very nice.
+- [ ] She Has Laid for Thirty and Nobody Has Said: in under the low one and up between the tables, one after the other, right round the light, and take an egg, and say that it all looks lovely, she has been to a lot of trouble.
+- [ ] Do Not Pick That, They Are Not Ready: up a stick, in and out, left and right, and round the light where it is warm, and mind their hats, and do not pick that, they are not ready.
+- [ ] Forty-One Thousand, and Nobody Is to Sneeze: in between the sticks, and up the trunk, and right round the light with your engine very low, and do not brush against the heads, and do not, whatever you do, sneeze.
+- [ ] You Could Hang That Up, You Know: in and out of the hanging bits, and round behind them, and up a clean leg, and round the light, and if you touch anything, put it back where it was, it knows.
+- [ ] It Shuts at Six With a Warm Drink Inside: in between the leaves, quick, before they shut, and round the inside with the light, where it is warm, and out by the last one, it always leaves that one a bit open.
+- [ ] He Says He Is Not Hungry and He Can Not Stand Still: in at the gap and up the row, and round, and down the next one, as fast as he is going, right round the light, and out like a cork, and do not have more than one.
+- [ ] It Is Not Crying, It Always Looks Like That: up inside a bell and round the tear, and out, and into the next, all round the light, and up through the hair, and do not say anything about it.
+- [ ] They Only Stand Like That Because They Are Shy: in between them, and up a tube, and in under the chin, and round the hood, and there are the windows, and it is not that way, and back down, and round the light, and say good afternoon.
+- [ ] It Has Slept in That and It Will Drop Out: in over the sticky bits, and do not touch the sides, and up between the hands, and in and out of the fingers, right round the light, and it is all right, it will drop out.
+- [ ] He Went Round It Thirty-Four Times and Was a Pip: round with him, thirty-four times, right round the light, and out past the flag, and back in between the ones that are listening, and it did not half go on.
+
 ## 🔴 Twelve forests, Hold Your Breath Until the Other End to He Has Not Come Down Yet, and He Is Waving (2026-12-27, `claude/forest-cells-143`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{coveredbridgewood,stiltvillagewood,resurrectionfernwood,tablefootballwood,broomstickwood,hammockwood,greenjackwood,birchcanoewood,yurtwood,glassdomewood,maidenhairwood,javelinwood}.py`.
