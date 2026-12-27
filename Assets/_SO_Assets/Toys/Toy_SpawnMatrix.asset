@@ -5750,6 +5750,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 38d33b86a1235bda6eb8bb2a626cfb34, type: 2}
     - {fileID: 11400000, guid: a5b9f6d6de85fe9f8e1e9a922870c29b, type: 2}
     - {fileID: 11400000, guid: 684e046bc07170d093ebc00270defdfe, type: 2}
+  - Name: SplashCrown
+    ElementConfigs:
+    - {fileID: 11400000, guid: 120444ffd47a492c1609f99bebbe70e4, type: 2}
+    - {fileID: 11400000, guid: 5c2c0cd54d78cd40ff4b9781eefb0d61, type: 2}
+    - {fileID: 11400000, guid: a596e0249653f1b6df4cdb6f5e52ff50, type: 2}
+    - {fileID: 11400000, guid: cc89ee985740ac7ba1172ffa6876fac6, type: 2}
+  - Name: PocketGalaxy
+    ElementConfigs:
+    - {fileID: 11400000, guid: 29d482ec35745249145c2b51122822f1, type: 2}
+    - {fileID: 11400000, guid: 18fe69efd8bd94670aaa4b29f2f07a26, type: 2}
+    - {fileID: 11400000, guid: ba45fcc1ba40c1a73b25866d768c60ce, type: 2}
+    - {fileID: 11400000, guid: f2524aaae68072433c569208e8a2f768, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -7699,6 +7711,10 @@ MonoBehaviour:
     Description: "Every sixty-three minutes, give or take the sixty-three minutes. Each element is its own plant."
   - Species: StoneStack
     Description: "Do not be the one who adds an eighth. Each element is its own plant."
+  - Species: SplashCrown
+    Description: "It has not finished happening. Each element is its own plant."
+  - Species: PocketGalaxy
+    Description: "Two hundred billion suns, and room for a ship. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

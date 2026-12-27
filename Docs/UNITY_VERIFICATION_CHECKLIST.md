@@ -4910,6 +4910,13 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
 
+## 🔴 SplashCrown, PocketGalaxy (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SplashCrown**: drop in through the open top; the crystal is inside the hanging drop. Is there room to turn?
+2. **PocketGalaxy**: it is thin from the edge. Are the arms' loose ends still seen from far off?
+
 ## 🔴 FlyAgaric, Geyser, StoneStack (2026-12-26)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
