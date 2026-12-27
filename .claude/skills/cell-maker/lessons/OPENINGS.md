@@ -106,3 +106,7 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   to the sides, and nothing of the machine in front.
 - **Nobody stands in front of a low wall.** A row of people before a hedge or a tomb hid both. Stand one person on top of it, or at its end
   (`theyhadforgottenaboutthetop`).
+- **What goes round a head makes the core a face** (`itcameoffatbedtime`, `hewassayingitandhewaswritingitdown`, `itwasallinthechin`): a striped headdress, a wig with
+  its curls, a collar. Leave the front of it open and put the shoulders below, and nobody has to draw the face.
+- **A mouth wide open round the core** needs lips in one team and teeth in another, and one tooth that is wrong (`peopletriednottolookatit`).
+- **One huge body needs thinner plates.** A figure that fills the cell in one team weighs too much; take its plates down to 7 to 10 before recolouring anything.
