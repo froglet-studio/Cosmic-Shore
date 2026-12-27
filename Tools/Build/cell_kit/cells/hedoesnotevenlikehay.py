@@ -178,9 +178,9 @@ def build(w):
             for i in range(k):
                 v = a * math.cos(math.tau * i / k) + b * math.sin(math.tau * i / k)
                 fill(w, c + v * rr, n, np.cross(n, v) if h else a, (s * 0.92, th, math.tau * rr / k * 0.92 if h else s), col(h / m) if col else dom, part, 446, 1130)
-    pth = [P(math.sin(a) * 600, -245 + 60 * math.cos(a * 0.5) - 34 * abs(math.sin(a)), -math.cos(a) * 600) for a in [-0.95 + 0.46 * i for i in range(13)]]      # it has got a dent in it that is his shape
+    pth = [P(math.sin(a) * 600, -245 + 60 * math.cos(a * 0.5) - 34 * abs(math.sin(a)), -math.cos(a) * 600) for a in [-0.42 + 0.45 * i for i in range(13)]]      # it has got a dent in it that is his shape
     tube(w, pth, [120, 128, 124, 118, 116, 120, 128, 132, 130, 118, 90, 62, 30], DOG, "he got in it because it was warm", 18, 50, lambda t, k: W.BLUE if k % 6 == 0 else DOG)
-    f = W.unit(P(-0.25, 0.05, -1)); s = W.unit(np.cross(UP, f)); hd = P(-480, -20, -530)
+    f = W.unit(P(-0.72, 0.02, -0.7)); s = W.unit(np.cross(UP, f)); hd = P(-330, -40, -690)
     ball(hd, 122, DOG, "somebody should tell the man", 38, 16)                # he showed her all of his teeth
     tube(w, [hd + f * 90 - UP * 6, hd + f * 170 - UP * 4, hd + f * 250 + UP * 2], [72, 58, 50], DOG, "he showed her all of his teeth", 12, 40, lambda t, k: DOG)
     tube(w, [hd + f * 70 - UP * 84, hd + f * 140 - UP * 112, hd + f * 215 - UP * 124], [44, 40, 34], DOG, "he showed her all of his teeth", 10, 38, lambda t, k: DOG)
@@ -217,7 +217,7 @@ def eye(p, q, fov=92, up=UP):
 
 SHOTS = {
     "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
-    "dog": eye([-640, 60, -1440], [-400, 0, 0], 58),
+    "dog": eye([-700, 200, -1500], [-380, -60, -300], 62),
     "cows": eye([160, 60, -1420], [200, 140, 0], 78),
     "above": eye([-300, 860, -1080], [0, -160, 0], 84),
 }
