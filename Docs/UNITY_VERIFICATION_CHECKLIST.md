@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Only Got a Single, She Came Up for the View, She Has Been Given Offside Twice, It Has Not Made Any Difference to Him, It Is Left at the Buoy and Then You Will See It, They Only Showed Her Once, The One at the Front Is Following the One at the Back, It Has Signed for It, She Would Rather Know Before Than After, It Has Got the Window Seat (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Only Got a Single**: does it read as a sheep in a boat?
+2. **She Came Up for the View**: does it read as a cow, and do you see that it is up on a balcony?
+3. **She Has Been Given Offside Twice**: does it read as a goose sitting, and do you see the pitch and the goal?
+4. **It Has Not Made Any Difference to Him**: do you see that it is a cockerel with the core for a head?
+5. **It Is Left at the Buoy and Then You Will See It**: do you see who is leading and who is following?
+6. **They Only Showed Her Once**: does it read as a horse going uphill, and do you see what she is carrying?
+7. **The One at the Front Is Following the One at the Back**: do they read as sheep from above, and can you find the one going the other way?
+8. **It Has Signed for It**: does it read as a pigeon, and do you see the rucksack?
+9. **She Would Rather Know Before Than After**: does it read as a gorilla, and do you see the stick going into the water?
+10. **It Has Got the Window Seat**: does it read as a cat, and do you see that it is on a bus?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Not Said Which Way It Is Voting, He Swam Up and Asked If They Were Open, He Has Got a Pass with His Photo On, He Thought It Was His Wife, It Is Pretending It Meant To, The Good Bit Is Where It Tries to Eat It, He Said Just Act Natural, It Has Been There Since the Clocks Went Back, They Have Said It Can Go in Two Halves, Just a Tidy Up Round the Ears (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

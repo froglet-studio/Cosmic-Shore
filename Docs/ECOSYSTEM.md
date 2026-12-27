@@ -17591,6 +17591,21 @@ And ten more, from a bat in parliament to a deer in a hair salon:
 
 They ask for a debating chamber, an oil rig, a tennis court, a workbench with nuts and bolts, a lake, a camera, a photographer with a tripod, a house with a crawl space, a luggage trolley, and a hairdresser's window.
 
+And ten more, from a sheep in a rowing boat to a cat that takes the bus:
+
+- **It Has Only Got a Single**: a sheep sat in the back of a rowing boat, the core for its middle, and a man rowing.
+- **She Came Up for the View**: a cow on a third floor balcony over the core, looking down at everybody.
+- **She Has Been Given Offside Twice**: a goose on the centre spot of a football pitch with the core under her wing.
+- **It Has Not Made Any Difference to Him**: a cockerel with a big tail and the core where its head would be, and a farmer on a ladder feeding it.
+- **It Is Left at the Buoy and Then You Will See It**: a dolphin going over the core with two whales following underneath, along the sand.
+- **They Only Showed Her Once**: a small horse going up a hill over the core with shells on her back.
+- **The One at the Front Is Following the One at the Back**: sheep walking round and round the core, seen from above, and one going the other way.
+- **It Has Signed for It**: a pigeon on a prison wall with a rucksack on.
+- **She Would Rather Know Before Than After**: a gorilla up to her middle in a pool, feeling for the bottom with a stick.
+- **It Has Got the Window Seat**: a cat sat up on a bus seat with its arms round the core.
+
+They ask for a rowing boat, a block of flats, a goal with a net, a farmer with a ladder, a sandbank, a hill with shells going off, a worn track in a field, a wall with wire on it, a pool with a hut over it, and the inside of a bus.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
