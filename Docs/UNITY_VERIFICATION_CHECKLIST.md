@@ -65,6 +65,25 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B66: a one-way invite after a long freeze (`Ys-work`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `PresenceLobbyService.RefreshAsync` checks, after each server read of the presence lobby, that the read still
+lists this player; if not it throws `NotInLobby` and the refresh rejoins at once (`LocalPlayerMissing`). Cause and log:
+`Docs/PartySystem/BUGS.md` B66 (`bidipta-20261227_223018`).
+
+**Proven without the editor.** Read against the Sessions SDK source (`ISession.CurrentPlayer` is a lookup of our id in
+`Players`) and the log's 24 `PublishPartyState error` and 5 `[INVITE-SEND] ERROR` lines, all a null `CurrentPlayer`.
+
+**Not run.** `unity_refcompile` and `gates.sh` (they cannot run on this PC), a Unity compile, the edit-mode test
+`PartyRefreshRecoveryTests.PresenceRead_WithoutOurOwnEntry_IsALostMembership`, any play run (the owner was testing by hand).
+
+- [ ] The project compiles, and `PartyRefreshRecoveryTests` passes (run that class by name).
+- [ ] Two instances on one PC, both in the menu, each listing the other with Invite. Leave one unfocused until it has frozen
+      for over two minutes, click back into it. Expect: within about 15 s both list each other with Invite again and an Invite
+      arrives. In the log: `Presence lobby is gone - rejoining at once` once, then no `PublishPartyState error`,
+      no `[INVITE-SEND] ERROR`.
+- [ ] Ordinary play, no freeze: no `Refresh error` naming `NotInLobby` (it would mean a false rejoin).
+
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
 These checks sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day. Fly them on a controller first (Yash,

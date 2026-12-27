@@ -47,6 +47,7 @@ One line per bug, with its current state. Full entries (repro, root cause, fix) 
 | P-B62: the Lobby SDK's own event errors ("lobby not found" after a leave, events subscription lost / failed to connect); "lost while busy" was never retried | Fixed 2026-12-08 (Transient in `UgsRequestPolicy`, one warning each in `BenignLobbyLogFilter`), not played |
 | P-B63: an invite pressed while the party session is being replaced: two errors, no word on screen | Fixed 2026-12-08 (warned once, the panel's "not ready" toast), not played |
 | P-B64: `Rpc methods can only be invoked after starting the NetworkManager!` from a crystal respawn while the host restarts | Fixed 2026-12-08 (`NetworkCrystalManager` checks `IsSpawned`), not played |
+| P-B66: one-way invite after a long freeze: the frozen pilot was removed from the presence lobby and never noticed (failed invites, invisible to the other pilot) | Fixed 2026-12-28 (the presence read checks it still lists us; if not, `NotInLobby` and a rejoin), not compiled in Unity, not played |
 | P-B39 to P-B44: recovery after a dropped host (rows advertising a dead host, stale memberships, ignored Rejoin, host ending its own party, roster NRE, online before menu) | Fixed 2026-10-31; held in the 10-31 / 11-01 tests, two-machine retest still listed |
 | P-B18 to P-B25, P-B29 (Count case), P-B31 to P-B35, P-B37, P-B38; Pr-B1, Pr-B4, Pr-B6 | 🟡 fixed, each needs the playtest named in its entry |
 
