@@ -45930,3 +45930,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Did His Nails Pink and He Had Rocks for Furniture**: does the core sit in the chair, with the lid on the sky above it?
 31. **Somebody Told Him to Stand Over There and He Went Back**: does the picture read as a picture, with Lear round and she small?
 32. **You Could Tell It Was Sunday Because the Pigeons Were Pink**: do the pigeons make three rings of three colours round the core?
+
+## 🔴 Thirty-two more small worlds: Giotto's circle to a giant done with a broom (2026-12-27, `claude/small-worlds-61`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Put His Elbow In and He Went Round Once**: does the ring read as one red stroke of a brush round the core?
+2. **He Had Fooled the Birds and the Other One Had Fooled Him**: do the grapes read as one bunch, and the curtain as cloth?
+3. **She Called Him Three Times and He Was Doing a Hat**: does the ring look round and solid from every side?
+4. **He Did Them Fifty at a Time to Save on the Fire**: can you see that they are eggs in a pot of glue?
+5. **It Walked In by Itself and Then It Opened Down the Front**: does it read as a lion with its chest open?
+6. **He Had Done the Fence and Now He Was Doing the Floor**: does the kiln look like a room of fire that you can fly into?
+7. **There Were Two Hundred Plates and He Threw Them All In**: can you tell that the ring is a rim of hot metal?
+8. **They Had to Pass the Potatoes Round the Outside of It**: does the wombat read as an animal, or as a loaf?
+9. **They Left Him Some Socks and a Letter for the King**: does the tent read with its door open round the core?
+10. **He Went Up the Hill and He Did Fifty Goes at the Sky**: do the clouds look heaped and round, with light on top?
+11. **He Wanted to Do the Stars and He Could Not See His Paints**: is the hat plainly a hat from underneath?
+12. **He Did the One About the Bridge and They Threw a Herring**: does the tent feel like a big top, with the ring below?
+13. **They Used to Put the Clocks Right When He Went By**: do the lamp posts and the big clock read from the start?
+14. **He Got In Because It Was Cold and He Came Out With an Idea**: does it feel like being inside a tiled stove, looking out of a round door?
+15. **He Wrote a Very Long Book and Then He Did Some Boots**: are the tall slabs plainly books, and the boots plainly boots?
+16. **He Asked Them to Tie Him On and It Was Four Hours**: does the storm turn round the core, with the mast leaning?
+17. **He Won and the Chicken Did Most of It**: do the footprints read as footprints, and as maple leaves too?
+18. **It Is Only Seventeen Bits Long and That Is All of It**: can you see the two legs going in over the splash?
+19. **He Had Three Days to Make Them and He Did Not Make Any**: do the straw men look like hedgehogs?
+20. **He Was Born With White Hair and They Left Him on a Hill**: does the great ring read as two wings, with a head on top?
+21. **He Pretended to Be Mad and They Shut Him in With It**: can you find the man and the donkey upside down on the far wall?
+22. **They Lit It and He Went Up and Then He Swam Home**: do the seven rockets read as a ring round the cage?
+23. **They Were All Behind Him and He Did Not Want to Be Rude**: can you see that the donkey and the man look opposite ways?
+24. **He Wrote It All Out and He Went Home With the Geese**: does the long neck lead your eye round the core and up to the beak?
+25. **He Married the Picture and She Did Very Well Out of It**: does the core read as a face under a very grand hat?
+26. **They Were Going to Put It Back Up Afterwards**: does the chain of monkeys read, from the branch down to the water?
+27. **He Wrote Down How to Make All Fifty of Them**: do the two little men stand clear in their doors?
+28. **The Pockets Kept Coming Off and His Wife Was Fed Up**: does the pocket read as a pocket, with a rivet in each corner?
+29. **It Took Him Twelve Years and She Learned It in a Week**: can you see marks on the tall leaves?
+30. **They Had to Shovel Coal All Day to Make It Blue**: does the boat read as a shell, and the roof as rock?
+31. **He Only Got It Wrong by a Day in Five Thousand Years**: do the rings read as one long spiral, with a small end left over?
+32. **He Did the Eyebrows With a Broom and He Ran Out of Ink**: does it read as a face from the front, and as a scribble from the side?
