@@ -17411,6 +17411,21 @@ And ten more, from a sea lion at the fish counter to a raccoon up a tower:
 
 They ask for a fish counter, a bucket of tea, two shelves of books, a toast rack, a baseball pitch, an underground platform, a drain pipe, and an office block.
 
+And ten more, from a swan on a motorway to an elephant stopping a sugar lorry:
+
+- **It Looked Like a River from Up There**: a swan sitting in the middle of a wet motorway with its wings up round the core.
+- **It Was Not Even Entered**: an ostrich running flat out over the core, and a bicycle race trying to keep in front of it.
+- **Do You Think It Is Going to Do Anything**: two kangaroos on a golf green, looking at the core, which is the ball.
+- **After You, No, After You**: a deer and a person bowing to each other, and the core is a biscuit.
+- **It Has Only Ever Wanted the Left One**: a fox asleep round the core, from straight above, with everybody's shoes round it.
+- **They Think It Is Up to Him**: a man in a very small aeroplane over the core, and three geese down each side of him.
+- **They Come Down in the Lift at Eleven**: a hotel fountain from over it, with five ducks going round the core.
+- **You Have to Throw It Quite Hard**: a child with both arms up round the core, letting a puffin go off a cliff.
+- **It Has Got a Bit of Room in the Shoulders**: a very small penguin in a jumper, and the core is in the front of the jumper.
+- **It Is the Same for Everybody**: an elephant with its trunk over the core and into the back of a sugar lorry.
+
+They ask for a motorway, bicycles, a golf green, a heap of shoes, a small aeroplane, a fountain, a jumper, and a lorry full of sugar cane.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
