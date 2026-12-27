@@ -249,3 +249,7 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A room with an office on every wall**: a small class that wraps the drawing tools and turns every plate, ring and rod by a matrix (`Tilt` in `cells/leftonsideways.py`). Draw one desk, with a person at it, and stand it on any wall. The same class turns any furniture upside down.
 - **A tunnel** is eight arches one behind the other, with bricks between them in two teams. The rings run away from you by themselves.
 - **Layers in a wall** (a cake, a cliff): one team for each course, level all the way round, soft layers set back by 22, and one plate in six left out.
+
+- **A street of house fronts** that lean on each other: a tilted up vector per house, windows in the light team, a stepped roof, two props behind. Two rings of them, the inner one with gaps.
+- **Doors ajar all round a room**: turn each door about its own hinge by a different amount, with a frame that stays square and a few steps up to it.
+- **Loops of string or bunting from peg to peg**: a parabola of nine points, 96 deep, five courses, each course half a step round from the last.

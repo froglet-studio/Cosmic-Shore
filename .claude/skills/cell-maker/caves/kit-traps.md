@@ -33,3 +33,9 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Do not run the ship gates while a flight runs.** `fly.py` shortens the species catalog for its own time, and that gate then fails for no reason.
 - **Studs and rivets on a band** must stand clear of it (band's radius plus half its thickness, plus half the stud, plus 2). A small ring round each stud was removed whole, as it cut into the band.
 - **After fetching bleeding-edge in a partial clone**, `cell.py write` can hang for minutes while git fetches cell files one at a time. Fetch the missing blobs in one go first (`git fetch --stdin` with their ids).
+
+- **`w.ring(c, axis, r, long, thick, n, team)`: the fourth number is the length ALONG the axis, the fifth is how thick it is outward.** Swapped, a roll or a tape comes out as ragged fins.
+- **"TEAMS DIFFER" belongs to the cell on the line just above it.** Move one LARGE surface to the light team or the neutral one; small parts do not change the balance.
+- **Letters are mirrored** when x offsets run the wrong way for the face they stand on. Look at one word before drawing the rest.
+- **Rings of confetti or teacups hide the picture.** Choose streams, and a thin mote (Needles, Pencil, Shaving), for a cell with small things in it.
+- **A plate on a door that stands ajar** (handle, sign) is moved out along the DOOR's own face, not the wall's.

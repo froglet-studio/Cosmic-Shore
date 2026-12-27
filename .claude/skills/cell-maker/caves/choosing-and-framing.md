@@ -219,3 +219,13 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Keep columns, falls and ropes out of the way in** (within 0.8 of it, not 0.6, when they run from roof to floor). One pair at the front turns the whole cell into bars.
 - **A cave needs its rock.** A ribbon of river in an empty cell read as a road in space. Level courses of rock and forty stalactites made it a cave at once.
 - **Search the plain noun too** (`grep -li "house of cards"` in the cells folder). Very short descriptions score low however near they are.
+
+## Nineteen more workplaces (2026-12-27, batches 460 to 469)
+
+- **Things nobody can touch make good stock.** Tempers, luck, sleep, excuses, promises, secrets, talents, yesterday. Give each one a container (cage, jar, vault, bolt of cloth, barrel), and the picture explains the word.
+- **Small habits everybody has** (forgetting what you came upstairs for, lying down when the bell rings, glasses on your own head) read at once and need no fact.
+- **One mark on the core tells what it is**: a padlock, a ribbon with a bow, two closed eyes, a pair of glasses. A plain ball with none of these stays a ball.
+- **Look at the outline of the core.** A bell with two bands was a barrel. A skirt of six rings that flares from 522 to 650 with a lip at 690 made it a bell.
+- **Rays, ears and hats in front of the core, not beside it.** At z 295 they start at 494 from the axis and show all round. At z 40 the core covers them up to 585.
+- **Words on a wall** hide behind the core past an angle of about 1.95. Split them, half on each side.
+- **A shop needs walls.** Shelves floating in the dark did not read as a room until boards stood behind them.
