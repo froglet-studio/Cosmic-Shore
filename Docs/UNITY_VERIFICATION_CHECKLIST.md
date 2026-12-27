@@ -3995,6 +3995,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 There Is More of It Than There Was, Somebody Put Up an Umbrella, It Is Right Behind It, She Said She Would Only Be a Minute, He Has Not Eaten Since April, It Was Her Idea, That Is Dinner and It Is Going Home, That Went Better Than Last Night, You Can Feel It Through the Floor, I Would Know You Anywhere (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Is More of It Than There Was**: does it read as a mink, and do you see where the eel goes?
+2. **Somebody Put Up an Umbrella**: does it read as a goat on its back, and do you see the umbrella?
+3. **It Is Right Behind It**: does it read as a cat, and does the thing behind it read as a bag?
+4. **She Said She Would Only Be a Minute**: do they read as a cow and a brush, and do you find the queue?
+5. **He Has Not Eaten Since April**: does it read as a tall bird with chicks, and do you find the one that isn't his?
+6. **It Was Her Idea**: does it read as a monkey in the water?
+7. **That Is Dinner and It Is Going Home**: do they read as a rat and a slice of pizza?
+8. **That Went Better Than Last Night**: does it read as a bird on its front with its wings up?
+9. **You Can Feel It Through the Floor**: does it read as a big cat, and do you find the three kittens?
+10. **I Would Know You Anywhere**: do they read as two zebras, one big and one small?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Neighbours Are Already Furious, There Was Going to Be Blossom, It Is Full on the Underneath Too, Nobody Said Left, Hold On to Somebody's Foot, It Has Been Going On Since Two, He Would Like to Do Another One, You Can Hear Him Coming, That Is the Idea, He Has Signed It Here, and Here, It Came With This and Nobody Has Said (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

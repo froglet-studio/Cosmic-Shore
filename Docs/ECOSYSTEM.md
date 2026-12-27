@@ -16875,6 +16875,21 @@ And ten more, from a trogon in a wasps' nest to a baby elephant and its trunk:
 
 They ask for a bough to hang a nest on, a bag of peanuts, some mud, a flood, and forty tulips.
 
+And ten more, from a mink with an eel to a zebra foal and its mother:
+
+- **There Is More of It Than There Was**: a mink going round the core with an eel, and the eel going round it the other way.
+- **Somebody Put Up an Umbrella**: a goat flat on its back with four stiff legs round the core, under an umbrella.
+- **It Is Right Behind It**: a cat running over the core with its head through the handle of a paper bag.
+- **She Said She Would Only Be a Minute**: a cow leaning on a big turning brush, with the core for the middle of it.
+- **He Has Not Eaten Since April**: an emu standing over the core with ten striped chicks round his feet, one of them not his.
+- **It Was Her Idea**: a macaque sitting in the sea with its arms round the core, washing it.
+- **That Is Dinner and It Is Going Home**: a rat taking a slice of pizza down some steps, with the core for the topping.
+- **That Went Better Than Last Night**: a shearwater that has landed on its front with its wings up round the core.
+- **You Can Feel It Through the Floor**: a puma lying round the core with three spotted kittens, and a purr going out from them.
+- **I Would Know You Anywhere**: a zebra and her foal nose to nose, making a ring round the core.
+
+They ask for a river bank, an umbrella, a paper bag, a barn brush, and a slice of pizza.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
