@@ -66,6 +66,8 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(rib(f"Fan{k}_{i}_{q}", f"Mask{k}_{i}", [K.along(stem, 0.97)[0], P((98.0 + r) / 2, c + s * (21.0 + z) / 2), P(r, c + s * z)], (1.0, 3.0), 7.0, normal=out, sway=WAG))
         for q, (t, r0, z0, dr) in enumerate(((0.34, 30.0, 21.0, -10.0), (0.56, 52.0, 20.0, 2.0), (0.72, 68.0, 16.0, 8.0))):
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [K.along(side, t)[0], P(r0 + 0.7 * dr, c + s * (z0 + 9.0)), P(r0 + 1.6 * dr, c + s * (z0 + 14.0)), P(r0 + 3.0 * dr, c + s * min(42.4, z0 + 23.0))], (2.8, 1.0), 6.0, sway=WALK))          # a leg
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=5.0))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Keel{k}"] + [f"{w}{{k}}_{i}_{q}" for w in ("Bar", "BarIn") for i in range(2) for q in range(2)] + [f"Fan{{k}}_{i}_{q}" for i in range(2) for q in (0, 1, 3)] + ["Stride{k}_0_0", "Stride{k}_1_0"]
 FORMS = {

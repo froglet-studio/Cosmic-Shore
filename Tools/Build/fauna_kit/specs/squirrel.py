@@ -58,7 +58,7 @@ limbs.append(tip)
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}",):
         K.fill(outline, limbs, membranes, prisms)
-membranes += [K.web("Mask0", "Mask1", 4)]
+membranes += [K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tip, -LONG - 44.0, 5.0))
 SKIN = ["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Lamp{k}", "Nib{k}", "Brush{k}", "Shade{k}"]
 FORMS = {

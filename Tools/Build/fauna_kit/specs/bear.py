@@ -48,7 +48,7 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):
     for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}"):
         K.fill(outline, limbs, membranes, prisms)
-membranes += [K.web("Side0", "Side1", 5), K.web("Mask0", "Mask1", 4)]
+membranes += [K.web("Side0", "Side1", 5, every=2.6), K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 8.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long amble before winter: ribbons off its shoulders.", grow=[("stream", "Side{k}", 0.24, (0.8, 0.0, -1.0), 24.0)]),

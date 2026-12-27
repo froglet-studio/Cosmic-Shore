@@ -78,6 +78,8 @@ for k, a in enumerate(K.angles(N)):
     for i, (r0, z0) in enumerate(((118.0, 1.0), (109.0, 3.5))):
         limbs.append(rib(f"Tooth{k}_{i + 2}", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(r0, z0))), P(r0 - 0.5, z0 - 9.0)], (2.6, 0.5), 3.0, normal=out))
     limbs.append(rib(f"Mask{k}", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(80.0, 4.0))), P(72.0, 11.0), P(66.0, 9.0), P(72.0, 5.0)], (1.4, 1.4), 5.0, normal=out, sway=WAG))          # the breast fin
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Tooth{k}_0", "Tooth{k}_1", "Tooth{k}_2", "Tooth{k}_3"] + [f"{w}{{k}}_{q}" for w in ("Crest", "CrestIn") for q in range(3)] + [f"{w}{{k}}_{q}" for w in ("Band", "BandIn") for q in range(2)]
 FORMS = {

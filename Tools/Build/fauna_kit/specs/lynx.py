@@ -90,6 +90,10 @@ for k, a in enumerate(K.angles(N)):
         y = rib(f"PeakIn{k}_{i}", f"Hind{k}", [min((K.along(low, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(r0 + 4.0, z0))), P(r0 - 0.2, z0 - 11.0)], (1.4, 1.2), 4.0, normal=out, sway=WAG)
         limbs += [x, y, rib(f"Mask{k}_{i}", f"Peak{k}_{i}", [K.along(x, 0.96)[0], P(r0 - 2.0, z0 - 20.0)], (0.8, 0.5), 6.0, normal=out, sway=WAG)]
         membranes.append(K.web(x, y, 2))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Stride{k}_0", f"Stride{k}_1", f"Stride{k}_2", f"Stride{k}_3",):
+        K.fill(outline, limbs, membranes, prisms)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Band{k}_9", "BandIn{k}_9"] + [f"{w}{{k}}_{i}" for w in ("Peak", "PeakIn") for i in range(2)] + [f"{w}{{k}}_{q}" for w in ("Spot", "SpotIn") for q in range(5)]
 FORMS = {

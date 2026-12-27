@@ -96,6 +96,8 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(rib(f"Stride{k}_1", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(14.0, -2.0))), P(22.0, 13.0), P(15.0, 32.0)], (2.8, 2.0), 6.0, normal=out, sway=WALK))
     limbs.append(rib(f"Stride{k}_2", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(46.0, -2.0))), P(45.0, 14.0), P(42.0, 32.0)], (2.8, 2.0), 6.0, normal=out, sway=WALK))
     limbs.append(rib(f"Stride{k}_3", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(52.0, -2.0))), P(60.0, 10.0), P(58.0, 31.0)], (2.8, 2.0), 6.0, normal=out, sway=WALK))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Band{k}_9", "BandIn{k}_9"] + [f"{w}{{k}}_{q}" for w in ("Spot", "SpotIn") for q in range(7)]
 FORMS = {

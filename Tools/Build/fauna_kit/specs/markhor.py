@@ -67,6 +67,10 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(rib(f"{w}{k}_{i}", f"Hind{k}", [root] + twist, (1.6, 1.0), 7.0, normal=out))
         membranes.append(K.web(limbs[-2], limbs[-1], 2))
     limbs.append(rib(f"Fan{k}", f"Hind{k}", [min((K.along(low, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(63.0, -49.0))), P(56.0, -53.0), P(51.0, -50.0), P(58.0, -46.0)], (1.4, 1.4), 4.0, normal=out, sway=WAG))          # an ear
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Stride{k}_0", f"Stride{k}_1", f"Stride{k}_2", f"Stride{k}_3",):
+        K.fill(outline, limbs, membranes, prisms)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}_0", "Band{k}_0", "BandIn{k}_0", "Fan{k}"] + [f"{w}{{k}}_{i}" for w in ("Mask", "MaskIn") for i in range(2)]
 FORMS = {

@@ -65,6 +65,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"Hind{k}", [K.along(low, 0.70)[0], V(80.0, 10.0 * up, -22.0), V(70.0, 16.0 * up, -25.0), V(74.0, 14.0 * up, -18.0), V(83.0, 7.0 * up, -15.0)], (2.4, 1.4), 5.0, sway=WALK))          # a breast fin
         for q, (r, z) in enumerate(((126.0, -21.0), (118.0, -27.0))):
             limbs.append(rib(f"Barb{k}_{i}_{q}", f"Fore{k}", [K.along(top, 0.985)[0], V(122.0 - 3.0 * q, 3.0 * up, -15.0), V(r, 7.0 * up, z), V(r + 1.0, 9.0 * up, z - 4.0)], (1.4, 0.6), 4.0, sway=WALK))          # whiskers
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"{w}{{k}}_{q}" for w in ("Case", "CaseIn") for q in range(3)] + [f"Barb{{k}}_{i}_{q}" for i in range(2) for q in range(2)]
 FORMS = {

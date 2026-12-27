@@ -65,6 +65,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(stem)
         limbs.append(rib(f"Vein{k}_{i}", f"{name}{k}", [K.along(side, 0.40)[0], P(40.0, c + s * 16.0), P(50.0, c + s * 6.0)], (1.2, 1.2), 9.0, normal=out))          # the front edge of the hind wing
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [K.along(side, 0.975)[0], P(90.0, c + s * 9.0), P(101.0, c + s * 17.0), P(105.0, c + s * 20.0)], (1.2, 2.6), 6.0, normal=out, sway=WAG))          # a feeler with a knob on the end
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Core{k}", 3, every=2.6))          # each wing to the body, so the notch between the wings stays open
+    membranes.append(K.web(f"CoreIn{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}"] + [f"{w}{{k}}_{i}" for w in ("Case", "CaseIn", "Lamp", "Vein") for i in range(2)]
 FORMS = {

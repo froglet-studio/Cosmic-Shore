@@ -57,7 +57,7 @@ membranes += [K.web("Side0", "Side1", 4)]
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     for outline in (f"Oar{k}",):
         K.fill(outline, limbs, membranes, prisms)
-membranes += [K.web("Fan0", "Fan1", 4)]
+membranes += [K.web("Fan0", "Fan1", 4, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 6.8, 5.0))
 SKIN = ["Side{k}", "Mask{k}", "Nib{k}", "Pad{k}", "Lamp{k}", "Oar{k}", "Fan{k}"] + [f"Spot{{k}}_{j}" for j in range(6)] + [f"Bristle{{k}}_{j}" for j in range(3)] + [f"Ray{{k}}_{j}" for j in range(3)]
 FORMS = {

@@ -76,6 +76,8 @@ for k, a in enumerate(K.angles(N)):
     limbs += palm
     membranes.append(K.web(palm[0], palm[1], 2))
 membranes += [K.web("Fan0_1", "Fan1_1", 2)]
+membranes.append(K.web(f"Case0", f"Case1", 4, every=2.6))
+membranes.append(K.web(f"Face0", f"Face1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 25.6, 5.0))
 SKIN = ["Case{k}", "Ring{k}", "Lamp{k}", "Palm{k}_0", "Palm{k}_1"] + [f"Spot{{k}}_{j}" for j in range(5)]
 FORMS = {

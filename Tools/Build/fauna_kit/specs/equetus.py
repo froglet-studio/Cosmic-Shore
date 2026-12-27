@@ -62,6 +62,8 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(rib(f"Wisp{k}", f"Fore{k}", [K.along(top, 0.57)[0], P(56.0, 13.0), P(40.0, 10.0), P(24.0, 7.0), K.along(top, 0.14)[0]], (2.0, 1.4), 6.0, normal=out, sway=WAG))          # a long low fin behind it
     for i, up in enumerate((1.0, -1.0)):
         limbs.append(rib(f"Mask{k}_{i}", f"Hind{k}", [K.along(low, 0.68)[0], V(78.0, 6.0 * up, -30.0), V(68.0, 9.0 * up, -37.0), V(70.0, 8.0 * up, -27.0), V(77.0, 4.0 * up, -20.6)], (2.4, 1.4), 5.0, sway=WALK))          # a long belly fin
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Case{k}", "CaseIn{k}", "Bar{k}", "BarIn{k}"]
 FORMS = {

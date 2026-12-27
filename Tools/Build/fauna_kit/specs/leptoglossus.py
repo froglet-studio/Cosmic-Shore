@@ -70,6 +70,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Stride{k}_{i}_1", f"{name}{k}", [near(side, 57.0), P(58.0, c + s * 25.0), P(54.0, c + s * 36.0)], (1.8, 0.8), 7.0, sway=WALK))
         limbs.append(rib(f"Stride{k}_{i}_2", f"{name}{k}", [near(side, 74.0), P(84.0, c + s * 21.0), P(96.0, c + s * 28.0)], (1.8, 0.8), 7.0, sway=WALK))
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [near(side, 94.0), P(106.0, c + s * 11.0), P(122.0, c + s * 20.0)], (1.4, 1.0), 6.0, normal=out, sway=WAG))          # a long feeler
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Keel{k}", "Belt{k}"] + [f"{w}{{k}}_{i}" for w in ("Crest", "Fan", "FanIn") for i in range(2)] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(1)]
 FORMS = {

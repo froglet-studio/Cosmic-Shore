@@ -65,6 +65,8 @@ for k, a in enumerate(K.angles(N)):
         for q, (r0, pts) in enumerate(((74.0, ((92.0, 26.0), (100.0, 30.0), (124.0, 22.0))), (70.0, ((78.0, 30.0), (82.0, 36.0), (100.0, 41.0))), (64.0, ((60.0, 30.0), (57.0, 36.0), (46.0, 42.0))), (60.0, ((48.0, 32.0), (40.0, 37.0), (12.0, 42.0))))):          # four long legs a side
             limbs.append(rib(f"Stride{k}_{i}_{q}", f"{name}{k}", [near(side, r0)] + [P(r, c + s * z) for r, z in pts], (3.0, 0.8), 7.0, normal=out, sway=WALK))
         limbs.append(rib(f"Mask{k}_{i}", f"{name}{k}", [near(side, 76.0), P(84.0, c + s * 6.0), P(90.0, c + s * 3.0)], (2.0, 1.0), 4.0, normal=out, sway=WAG))          # a feeler at the mouth
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Crest{k}"] + [f"{w}{{k}}_{q}" for w in ("Bar", "BarIn") for q in range(2)] + [f"Mask{{k}}_{i}" for i in range(2)]
 FORMS = {

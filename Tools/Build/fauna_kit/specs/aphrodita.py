@@ -58,6 +58,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Fringe{k}_{j}", f"Side{k}", [q, P(r0 + l * 0.62, z0 - l * 0.30), P(r0 + l * (0.92 - 0.02 * j), z0 - l * 0.95)], (1.3, 0.5), 2.6, sway=WAVE))
     limbs.append(K.ridge(f"Ridge{k}", [h for h in limbs if h["name"].startswith(f"Hoop{k}_")], -5.0, -LONG + 1.0, step=3.2))
     prisms += K.plates(side, (0.26, 0.40, 0.54, 0.68, 0.82), (0.5, 1.8, 4.2))
+membranes.append(K.web(f"Side0", f"Side1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 12.6, 5.0))
 SKIN = ["Ridge{k}", "Horn{k}"] + [f"Hoop{{k}}_{j}" for j in range(7)] + [f"Scale{{k}}_{j}" for j in range(8)] + [f"Fringe{{k}}_{j}" for j in range(17)]
 FORMS = {

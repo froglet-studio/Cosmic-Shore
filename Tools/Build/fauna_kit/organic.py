@@ -170,9 +170,9 @@ def tube(spindle, base=None, base_end=None):
     return verts, edges, sway, glow, lines
 
 
-def sheet(a, b, across=9, base_a=None, base_b=None):
-    """A membrane woven between limb a and limb b: (verts, edges, sway, glow, tris)."""
-    n = max(8, int(max(length(a["path"]), length(b["path"])) / 1.3) + 1)
+def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3):
+    """A membrane woven between limb a and limb b: (verts, edges, sway, glow, tris). `every` is the units from row to row."""
+    n = max(8 if every <= 1.3 else 5, int(max(length(a["path"]), length(b["path"])) / every) + 1)
     A, B = smooth(a["path"], n), smooth(b["path"], n)
     na, nb = C.unit(a.get("normal", [0, 1, 0])), C.unit(b.get("normal", [0, 1, 0]))
     verts, edges, sway, glow, tris = [], [], [], [], []

@@ -79,6 +79,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Hoop{k}_{j}", "Core", [P(0.2, z), P(3.6, z - 1.4), P((7.8, 7.2, 5.4)[j], z - 0.2)], (0.9, 0.8), 1.8))
     prisms += K.plates(lead, (0.86,), (0.5, 1.6, 3.6)) + K.plates(keel, (0.42, 0.74), (0.5, 1.6, 3.6)) + K.plates(side, (0.44,), (0.5, 1.6, 3.2))
 membranes += [K.web("Side0", "Side1", 2), K.web("Cap0", "Cap1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Quill{k}_0", f"Quill{k}_1", f"Quill{k}_2", f"Quill{k}_3",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 64.6, 5.0))
 SKIN = ["Lamp{k}", "Fan{k}"] + [f"Hoop{{k}}_{j}" for j in range(3)] + [f"Crest{{k}}_{j}" for j in range(5)]
 FORMS = {

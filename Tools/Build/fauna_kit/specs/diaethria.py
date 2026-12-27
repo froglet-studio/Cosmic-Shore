@@ -66,6 +66,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"Fore{k}", [K.along(top, 0.96)[0], P(80.0, -4.0 + s * 4.0), P(92.0, -6.0 + s * 9.0)], (0.9, 2.8), 4.0, normal=out, sway=WAG))          # a clubbed feeler
     for q, r0 in enumerate((50.0, 58.0)):
         limbs.append(rib(f"Stride{k}_{q}", f"Fore{k}", [min((K.along(top, v / 80)[0] for v in range(81)), key=lambda p: math.dist(p, P(r0, 7.0))), P(r0 + 3.0, 16.0), P(r0 + 1.0, 25.0)], (1.6, 0.9), 6.0, normal=out))          # a leg to stand on
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Ring{k}", "Vein{k}", "Band{k}", "BandIn{k}", "Bar{k}_0", "Bar{k}_1"]
 FORMS = {

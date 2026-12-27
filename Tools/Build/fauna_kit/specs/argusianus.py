@@ -69,6 +69,9 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(f"Train{k}_0", f"Train{k}_1", 2))
     prisms += K.plates(long[0], (0.34,), (0.5, 1.7, 4.4))
 membranes += [K.web("Side0", "Side1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Plume{k}_0", f"Plume{k}_1", f"Plume{k}_2", f"Plume{k}_3", f"Plume{k}_4", f"Plume{k}_5",):
+        K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 45.6, 5.0))
 SKIN = ["Lamp{k}", "Train{k}_1"] + [f"Hoop{{k}}_{j}" for j in range(3)] + [f"Spot{{k}}_{j}_{i}" for j in range(6) for i in range(2)]
 FORMS = {

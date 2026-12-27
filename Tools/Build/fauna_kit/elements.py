@@ -170,7 +170,7 @@ def form(spec, element, refit=True):
         out["eroded"] = "authored"
 
     base_across = {m["name"]: m.get("across", 9) for m in out["membranes"]}
-    out["membranes"] = [dict(m, across=max(4, int(round(base_across[m["name"]] * r["across"])))) for m in out["membranes"]]
+    out["membranes"] = [dict(m, across=max(min(3, base_across[m["name"]]) if "every" in m else 4, int(round(base_across[m["name"]] * r["across"])))) for m in out["membranes"]]
     out["sway_hz"] = out.get("sway_hz", 0.5) * r["hz"]
     out["turn"] = turn_of(spec, element)
     if out.get("unity"):
@@ -183,7 +183,7 @@ def form(spec, element, refit=True):
     return _fit(out)
 
 
-LIGHTEST = 2.6      # the coarsest a form's wire is ever made to fit the bar: rings this many times further apart
+LIGHTEST = 3.2      # (2.6 until 2026-12-27) the coarsest a form's wire is ever made to fit the bar: rings this many times further apart
 
 
 def _fit(out):
@@ -204,7 +204,8 @@ def _fit(out):
             s["step"] = s.get("step", 1.0) * k
             if s.get("barbs") and k > 1.5:
                 s["barbs"] = dict(s["barbs"], count=max(3, int(round(s["barbs"]["count"] / (k / 1.5)))))
-        out["membranes"] = [dict(m, across=max(4, int(round(m["across"] / k ** 0.5)))) for m in out["membranes"]]
+        out["membranes"] = [dict(m, across=max(min(3, m["across"]), int(round(m["across"] / k ** 0.5))), every=m["every"] * k ** 0.5) if "every" in m
+                            else dict(m, across=max(4, int(round(m["across"] / k ** 0.5)))) for m in out["membranes"]]
         out["lightened"] = k
         if mesh_size(out) <= SP.CREATURE_VERTS:
             break

@@ -53,7 +53,7 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     for outline in (f"Fore{k}", f"Hind{k}",):
         K.fill(outline, limbs, membranes, prisms)
-membranes += [K.web("Side0", "Side1", 4), K.web("Mask0", "Mask1", 4)]
+membranes += [K.web("Side0", "Side1", 4, every=2.6), K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tip, -LONG - 48.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long walk through tall things: ribbons off its shoulders.", grow=[("stream", "Side{k}", 0.26, (0.8, 0.0, -1.0), 24.0)]),

@@ -78,6 +78,9 @@ rope = tail
 tail = K.grown("Tip", "Tail", [[0, 0, -LONG - 36.0], [0, 0, -LONG - 40.0], [0, 0, -LONG - 44.0]], girth=(0.5, 0.2), design="spar", step=2.0, sway=SWING)
 limbs.append(rope)
 membranes += [K.web("Side0", "Side1", 2), K.web("Cap0", "Cap1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Flag{k}", f"Quill{k}_0", f"Quill{k}_1", f"Quill{k}_2", f"Quill{k}_3", f"Quill{k}_4",):
+        K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 43.6, 4.8))
 SKIN = ["Lamp{k}"] + [f"Whisker{{k}}_{j}" for j in range(3)] + [f"Bar{{k}}_{j}" for j in range(4)]
 FORMS = {

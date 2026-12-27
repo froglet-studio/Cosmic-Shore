@@ -71,6 +71,9 @@ for k, a in enumerate(K.angles(N)):
             p = K.along(horn, tt)[0]
             r = math.hypot(p[0], p[1]); 
             limbs.append(rib(f"Toe{k}_{i}_{v}", f"Mask{k}_{i}", [p, P(r + dr, c + s * ({0.45: 9.0, 0.70: 13.6}[tt] + dz))], (0.8, 0.5), 6.0, normal=out, sway=WAG))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Core{k}", 3, every=2.6))          # each wing to the body, so the notch between the wings stays open
+    membranes.append(K.web(f"CoreIn{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Core{k}", "CoreIn{k}"] + [f"{w}{{k}}_{i}" for w in ("Vein", "Edge", "Bar", "BarIn") for i in range(2)] + [f"Toe{{k}}_{i}_{v}" for i in range(2) for v in range(4)]
 FORMS = {

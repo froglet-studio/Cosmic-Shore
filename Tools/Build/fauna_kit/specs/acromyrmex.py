@@ -63,6 +63,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Mask{k}_{i}", f"Fore{k}", [min((K.along(top, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(71.0, 3.0))), P(84.0, z1), P(r2, z2)], (1.4, 1.2), 4.5, normal=out, sway=WAG))          # an elbowed feeler
     for q, r0 in enumerate((41.0, 47.0)):
         limbs.append(rib(f"Crest{k}_{q}", f"Hind{k}", [min((K.along(low, v / 120)[0] for v in range(121)), key=lambda p: math.dist(p, P(r0, -17.0))), P(r0 - 2.0, -24.0)], (1.6, 0.6), 4.0, normal=out))          # a spine on its back
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Fore{k}", f"Hind{k}", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Leaf{k}", "Band{k}", "BandIn{k}"]
 FORMS = {

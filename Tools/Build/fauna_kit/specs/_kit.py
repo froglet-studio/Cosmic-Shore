@@ -150,13 +150,14 @@ def plates(limb, shares, size=(0.5, 1.5, 3.2), kind="health"):
     return out
 
 
-def web(a, b, across=5):
-    """A membrane between two limbs (the limbs, or their names) that run the same way."""
+def web(a, b, across=5, every=None):
+    """A membrane between two limbs (the limbs, or their names) that run the same way. `every`: the units from row to row
+    (1.3 when left out). A big plain web needs few: 2.6 costs half, and lets a heavy form thin it further."""
     a, b = (x if isinstance(x, str) else x["name"] for x in (a, b))
-    return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across}
+    return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across, **({"every": every} if every else {})}
 
 
-def fill(name, limbs, membranes, prisms=(), across=3):
+def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):
     """Make a closed outline (a paw, an ear, a leg drawn all the way round) solid: cut it at the far end into two limbs
     that both leave the root, `name` out and `name`In back, and web them. Nothing moves: what was seated on the outline
     keeps its place and belongs to the half it sits on. Call it last, when the outline's claws and prisms are made.
@@ -178,7 +179,7 @@ def fill(name, limbs, membranes, prisms=(), across=3):
     for p in prisms:
         if p["spindle"] == name and nearer(p["at"]):
             p["spindle"] = other["name"]
-    membranes.append(web(whole, other, across))
+    membranes.append(web(whole, other, across, every=every))
     return whole, other
 
 

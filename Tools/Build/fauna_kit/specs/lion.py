@@ -42,7 +42,7 @@ membranes += [K.web("Side0", "Side1", 4), K.web("Tassel0", "Tassel1", 2)]
 for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
     for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}",):
         K.fill(outline, limbs, membranes, prisms)
-membranes += [K.web("Mask0", "Mask1", 4)]
+membranes += [K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tip, -LONG - 38.2, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long evening: ribbons off the ruff.", grow=[("stream", "Ruff{k}", 0.16, (0.8, 0.0, -1.0), 26.0)]),
