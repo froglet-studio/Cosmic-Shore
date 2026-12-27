@@ -1489,6 +1489,10 @@ button bites (LT), Space holds still.
    bite on the left trigger (no ripple, no two triggers). The Space card says a hole at rest throws you straight on and
    a tilt bends the swing; Space 5 (Accretion) says rival prisms are stolen; the Time card says x2.2 to x3.7.
 4. Run the EditMode tests `StoatSlingTests`, `SlingshotOrreryTests`, `StoatLatchTests`, `StoatOmniHuntTests`: all green.
+5. **Mass-Space, in Brood Rush for now (Yash, 2026-12-27; Fulmen stays parked).** Arena, Brood Rush, pick the Stoat, AI
+   on the other seats. Nobody has flown the Stoat here and nothing was measured. Say: does a hole placed in the nucleus
+   eat rival mass there, does the stone it leaves count toward your claim, and at Space 5 do the stolen prisms count
+   as yours? Can a Stoat team win a brood, and do AI Stoats do anything useful for their team?
 
 ### 🔴 Stoat: the feel pass - slower, a smaller aim area, a gentler bend (`claude/stoat-feel-pass`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
