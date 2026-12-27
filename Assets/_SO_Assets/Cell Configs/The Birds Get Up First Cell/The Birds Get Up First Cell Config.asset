@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Birds Get Up First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Birds Get Up First
+  Description: The core is a parachute. There is a wood, with ferns, and there is a good path, and then there is no wood. It goes down for twelve hundred feet and it gets wider as it goes. The birds live in it. They get up first, that is the rule, and there are fifty thousand of them, and they have to go round and round to get out, the way that the water goes in a bath, only up. It takes them half an hour. Then the people may go. They have come a very long way to step off the edge of a wood. He has got one foot out. It takes ten seconds to get down, and you have to do something with your arms. At the bottom there is a beetle that has never been told about any of this. It is dark and it is quite warm. Then you have to come back up on a rope, and that takes two hours, and you will meet the birds. They come home at six, and they just fold up and drop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76e4cf1dc32694755f89db750375526d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f36a92b8aa146827a163b41f47c77796, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 189325200
+    RestlessExitVolume: 189322000
+    FrenzyEnterVolume: 189385600
+    FrenzyExitVolume: 189376000

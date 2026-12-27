@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Moved as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Moved as Well
+  Description: The core is the drip. There are forty of them, and they have sung in here every evening for six hundred years, and it is very beautiful, and there is one drip. It gets Brother Anselm. It comes on the same word each time, just on the top of his head, where there is not any hair. He bore it for a year. He thought that it might be meant. Then he changed places with Brother Hugh, and it was very quiet, and he got as far as the word, and it got him. It had moved. He has tried the back. He has tried the other side, he has tried behind a pillar and he has sung it with a hymn book on his head, and it went in at the collar. The others have started to look forward to it. They slow down a little bit before the word. And last Tuesday it did not come. He stood there. Nobody could sing. They all looked up, and he got out from under the hood, and he said, are you all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87a941112f5991a1c5d08c0b9e8e3c59, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba6e1043d4ac48fb9c2a65f74190b403, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 949dd5abab3873fc8e431634e33b04f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 101254200
+    RestlessExitVolume: 101251000
+    FrenzyEnterVolume: 101305600
+    FrenzyExitVolume: 101296000

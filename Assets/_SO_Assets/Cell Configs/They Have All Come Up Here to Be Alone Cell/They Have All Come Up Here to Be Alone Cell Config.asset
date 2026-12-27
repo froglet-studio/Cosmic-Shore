@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have All Come Up Here to Be Alone Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have All Come Up Here to Be Alone
+  Description: The core is the moon. He gave away his chair. He gave away his good boots, and he walked for nineteen days, and it was the furthest that you could get from anybody. It was a small dry cave with a view. And he sat down, and it was so quiet that he could hear the snow. And on the Thursday somebody coughed. There was a man next door. He had come up here to be alone as well. So they did not speak about it. And by the spring there was one on the other side, and one over the top who drops things. There are fifty-three now. They have all put up a sign. They have had to have a rota for the spring. They have had to have a meeting, about the noise, and it was rather a good meeting, somebody had made a soup, and it went on till late. So now they have it every week, to talk about how to be on your own. He has never had so many friends. He sits there at night and he looks at the moon, and he thinks, well, somebody might come and see her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e8e05f679a1290468f4146f5e52f332, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41c09c7b339e66d51b555ce31d958245, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 155494200
+    RestlessExitVolume: 155491000
+    FrenzyEnterVolume: 155548600
+    FrenzyExitVolume: 155539000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got the One Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got the One Window
+  Description: The core is the window. There is only the one. It is round, and it is quite high up, and you get the sun in it until about eleven. And at the moment you do not get the sun in it, because you have got Mr Prout. He is a pigeon. He is from the agent's. He has only been able to get his head in. He says, as you can see, it is a very generous living space. He can see one corner of it and a bit of the floor. Mr and Mrs Tit have come with a tape measure. She has gone all round the walls, tapping. She says, where is the bathroom. He says that it is what they call open plan. He says that the last people were very happy here, there were eleven of them, and she said, in this. There is some moss. There is one very small sock behind the pipe. And Mr Tit is standing in the middle, he has not said anything. He has got his eyes shut. He is seeing where a cot would go. She has seen him do it. She has put the tape measure back in her bag, and she has turned round to the window, with her chin up, and she says, well, it is very dark, and it is very small. She says, we will take it. And Mr Prout says, that is marvellous. He says, could one of you give me a push.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a5b1d66d67d879757c229a9cd528a7, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ca893731f2a75eb8ff2ca05284b206c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22f5d530cf4bdb67975e316f520ca755, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 249215200
+    RestlessExitVolume: 249212000
+    FrenzyEnterVolume: 249267600
+    FrenzyExitVolume: 249258000

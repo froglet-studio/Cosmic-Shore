@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was My Stomach Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was My Stomach
+  Description: The core is the microphone. He collects quiet. He has got the quiet from a library, and the quiet from a church after a wedding, and the quiet you get just after somebody has dropped a tray. But he has never got a proper one. This is the one that all the others are made of. You walk for two hours to get here. He only needs one minute of it. They have turned off the torches, because a torch hums. There is a drip, and Sandra is holding a sponge up to it on a stick. There was a moth, and it has been asked to sit down. There are nineteen of them, and they are holding their breath. Nobody is wearing nylon. Fifty six seconds. Fifty seven. And it was a small one to start with. It was like a door a long way off. And then it went on, and it went up at the end, like a question. Nobody looked at anybody. It is on the tape. He says now that it is the best thing he has ever got.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 398c98f5b4aaffc2608d306a48b5e2be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7e18eaa02b921366d9959e1fd24dd82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 107309200
+    RestlessExitVolume: 107306000
+    FrenzyEnterVolume: 107369600
+    FrenzyExitVolume: 107360000

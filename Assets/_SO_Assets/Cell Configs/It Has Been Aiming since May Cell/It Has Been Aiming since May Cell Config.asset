@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Aiming since May Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Aiming since May
+  Description: The core is a drip. It is the biggest one on the roof, and it has been getting ready since the spring. There is a man called Trevor who does the tours. He stands just there, six times a day, and he says his piece about the ice age, and he has not got any hair. It is a beautiful head. It is round, and it shines, and there is a small lamp over it. All of the other drips have had a go. One of them got his shoulder in 1998, and they still talk about it. It is a matter of counting. He stops, and he says good afternoon, and he says forty thousand years, and then he always takes one step back so that a lady can see. It is the step back. So this time it is going to let go on the word forty. They have all gone quiet. There are four hundred of them up there, leaning over to look. It has got as fat as it can get. It is holding on by a thread. And he has just said good afternoon. And he has stopped, and he has looked up, and he has put his hat on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 33513d4ee581f5f37440208bfca697cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5bd3a1680c351f478c03c0ac94375b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 59829200
+    RestlessExitVolume: 59826000
+    FrenzyEnterVolume: 59889600
+    FrenzyExitVolume: 59880000

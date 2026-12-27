@@ -65,6 +65,252 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Fifty more caves, from He Took the Scenic Route to It Is His Turn with the Glasses (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Took the Scenic Route**: does the way go round and round before it gets there?
+2. **It Is Only Holding On**: do the roots look as if they are holding on to the house?
+3. **They All Want It Like the Picture**: is it a barber's sign?
+4. **It Would Have Been Quicker to Walk**: do the tubes read as tubes, and can you fly between them?
+5. **It Has Been Aiming since May**: is it a drip, and who is under it?
+6. **They Have Hired a Sun**: does it read as a beach under a roof?
+7. **It Is Not Supposed to Be the Chief**: is it a chief with the wrong legs?
+8. **It Is Only Snowing in Here**: is it plain that it only snows in here?
+9. **She Is Listening to the Sea**: is it a whale with a shell?
+10. **He Has Not Breathed Out since Tuesday**: does he look as if he is holding his breath?
+11. **He Has Gone Left**: is it a pie, and is there a boat?
+12. **Nobody Is to Stand on Tiptoe**: are they children, and is it one drop?
+13. **They Have Left It with a Neighbour**: does the number read as a four?
+14. **He Turns It Up and She Turns It Down**: does the number read as fourteen?
+15. **Everybody Who Has Found It Has Put Up a Sign**: do you want to press it?
+16. **They Are in the Glass**: are they teeth in a glass?
+17. **It Is a Very Warm Cave**: is it a nose, and does it close in round you?
+18. **Somebody Has Left the Light On**: is it a skull seen from inside?
+19. **There Is Somebody in the Next One**: is it hollow, and is there somebody in it?
+20. **He Thinks That It Was His Idea**: is it an ear?
+21. **The Rest of Them Are Next Door**: is it a cello from inside?
+22. **If You Wake Up There Is a Biscuit**: is it a hedgehog's face?
+23. **He Is Asleep in the Bell Again**: is it a bell from inside?
+24. **You Can See Stars from Down Here**: is it a star, and does the well close in?
+25. **They Have Dug Round It**: does it read as a glass marble?
+26. **He Will Be Out in a Minute**: is it an egg from inside?
+27. **Somebody Has Picked It Up Again**: does the wall wind like a shell?
+28. **Bring Your Own Towel**: is it a beach ball, and is it a pool?
+29. **So That It Does Not Feel Bad**: is it a fire, and does the wall close to a hole at the top?
+30. **It Is Bath Night and They Have Drawn the Curtains**: is it a tennis ball, and is it hair all round?
+31. **Nobody Has Mentioned the Mothball**: do the walls read as knitting?
+32. **She Only Slipped**: is it a cabbage, and are they sheep?
+33. **They Began in the Middle**: does the number read as a one, and is it bread all round?
+34. **She Has Had It Done**: is it a melon, and is it a fork?
+35. **There Was a Door When They Started**: does it read as bales?
+36. **He Is Sure That There Is Somebody through the Wall**: can you see the flat wall and the bumpy one?
+37. **He Has Only Come in to Warm Up**: do you find the bear?
+38. **They Have Been Practising in the Dark**: do all the points aim at the cake?
+39. **The Whole Village Has Been Late since Easter**: is it a clock from inside?
+40. **Mind the Step, It Is Sticky**: is it a bun, and do the flies look nervous?
+41. **It Pays Its Rent on a Friday**: is it a frog, and is it a throat?
+42. **It Has Got the One Window**: is it a pigeon?
+43. **Nobody Has Liked to Say**: is it an umbrella from underneath, and is it the sun?
+44. **It Is Raining Upstairs**: is it a bath duck?
+45. **The Taxi Has Been Outside since Ten**: is it a mirror, and has she got one wing on?
+46. **He Would Like Them to Stop Shouting**: are the ten finger holes plain?
+47. **Nobody Is to Slam the Door**: does the wall look soft?
+48. **This Is Not His Usual Head**: is it a head with a few hairs, and a quilted hat?
+49. **She Has Not Looked Inside It**: do you find the eye?
+50. **It Is His Turn with the Glasses**: is it a letter with kisses on it?
+
+### 🔴 Forty-two more caves, from It Is Meant to Hang That Way to The Mud Would Like to Go for a Walk (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is Meant to Hang That Way**: is it a pair of trousers upside down, and who has hung it?
+2. **It Is Longer on the Way Out**: is it a tape measure?
+3. **Ready in Ten Days**: is it a cluster of crystals, and how much of the cave has it filled?
+4. **Has Anybody Seen Number Seven**: does the plate read as a seven?
+5. **She Has Brought It Back**: can you find the gap in the row?
+6. **There Are Three Places Laid**: is it a silver dish cover?
+7. **He Says Excuse Me**: is it a blackboard with a bat on it?
+8. **She Would Like a Window**: is it a window?
+9. **There Is One Over**: is it a steering wheel?
+10. **It Is Only the One Fish**: is it a float?
+11. **He Has Sharpened His Knife Twice**: is it a fried egg?
+12. **It Is Nineteen Candles to the End**: is it a candle?
+13. **The War Can Wait Until She Has Finished**: is it a web, and is the spider plain?
+14. **He Is Still Going to the Party**: is it a present with a bow?
+15. **He Said That It Was Under the Stone**: is it a lock?
+16. **That Is Another One in the Roof**: is it a football, and are there more in the roof?
+17. **It Said Black Tie**: is it a bow tie?
+18. **It Was Only a Small Boy with a Pencil**: is it a face with a moustache on it?
+19. **It Only Wants to Give Him His Hat Back**: is it a boulder coming after somebody?
+20. **She Has Nearly Done the Big One**: is it a woolly hat?
+21. **North Is a Bit Embarrassed**: is it a compass, and can you find the stone?
+22. **Nobody Is to Touch the Wedge**: can you see the wedge?
+23. **Nobody Counted the Last One**: does the number read?
+24. **You Have Arrived**: is it an arrow on a round dial?
+25. **They Have Rescued the Wrong One**: is it the head of a dummy, and who is on the stretcher?
+26. **The Knot Was at the Other End**: does the note say OH?
+27. **Everybody Is Looking at the Roof**: is it a bath with an arm in it?
+28. **He Was Only Ever the Under-Gardener**: is it a turnip?
+29. **They Have Given Him Spots**: is it a bull with spots?
+30. **Nobody Has Read It**: is it an open book?
+31. **They Are Not Lost**: can you count the chalk marks?
+32. **It Has Been Wet for Two Million Years**: is it the sign with a man falling over?
+33. **It Is Firmer Than It Looks**: is it somebody under a quilt, with the feet out?
+34. **She Is Just Going into a Tunnel**: is it a jar with three dots in it?
+35. **He Has Got One Bar**: do the four bars read, with one full?
+36. **It Is Not Your Turn Until Four**: is it a warm stone with something round it?
+37. **She Has Been Told Not to Lick It**: is it an ice cream?
+38. **There Is No Wind in Here at All**: is it a kite, and who is holding the string?
+39. **It Was on His Head the Whole Time**: is it a helmet with the lamp on it?
+40. **He Was Told to Scrub It Off**: is it a lamp with green growing over it?
+41. **He Only Snores in the Quiet Parts**: is it a film reel?
+42. **The Mud Would Like to Go for a Walk**: is it the sole of a boot?
+
+### 🔴 Forty-one more caves, from He Only Went Down for the Hat to Good Night, Number Two Hundred and Six (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Only Went Down for the Hat**: is it a hat, and who is still at the top?
+2. **It Has Got Its Legs in the Air**: is it a deer, and which way up is it?
+3. **It Was Not About a Goat When It Started**: can you make out the carving?
+4. **It Was the Shovel**: what is it made of?
+5. **He Took a Wrong Turn at the Glacier**: is it a cornet, and is there a flake?
+6. **Handbags, Gloves and Underground Lakes**: what does the dial point at?
+7. **He Said to Wait and He Would Be Five Minutes**: what is on the meter, and does it look full?
+8. **It Has Come Up Lovely**: can you see which half?
+9. **It Was Only the One Coin**: is it a coin, and is the dragon asleep round it?
+10. **Mine Was Taller**: can you read the number on the label?
+11. **He Is Waiting for Him to Go First**: who is standing on the other side?
+12. **They Have All Come Up Here to Be Alone**: is it the moon, and how many caves are lit?
+13. **It Is the Nile**: does it look like a submarine that knows the answer?
+14. **He Kissed It in 1974 and He Has Not Stopped Since**: is it a pair of lips?
+15. **It Was Only Ever for the Post**: is it plain that it is a letter box?
+16. **It Rained Once in 1998**: is it a frog, and is it asleep?
+17. **There Were Nine Sets of Keys and a Duke**: can you see the arm coming through the bars?
+18. **The Way Out Was on the Fold**: can you see where the hole in the map is?
+19. **Nobody Screams at Him Any More**: is it a ghost, and what is its face like?
+20. **They Were Saving the Batteries**: can you read the letter on the sign?
+21. **They Had Been Told to Bring a Rock**: is it a drum, and is everybody holding something?
+22. **He Knows That It Is in Here Somewhere**: is it a marble, and how many more are there?
+23. **And Three Million of Them Said Bless You**: is it a bat, and is it the right way up for one?
+24. **It Is the Only Bit That Is Level**: is it a billiard ball, and does all the rest lean?
+25. **It Said That There Was Room for Eight Persons**: is it a tuba?
+26. **The Drip Was the Best Thing in It**: is it a drip, and does it look pleased?
+27. **It Is Marked on the Map as a Small Puddle**: is it a hat on some water?
+28. **Only Until Somebody Finds a Plank**: whose boots are those on the back?
+29. **He Has Run Out of Blue**: is it a thumb print?
+30. **It Was Only the Two Teas**: is it a teapot, and how many teas are there?
+31. **It Is Still Tuesday Down Here**: can you see that the clock has no hands?
+32. **It Had Only Been Going for Nine Thousand Years**: does it look like an uncle who has nodded off?
+33. **He Could Have Done It in Nine**: is there a big cross on the stone?
+34. **The Bucket Always Comes Up with Something Else**: what is in the bucket?
+35. **He Was Only Going Next Door**: is it a mole, and can you find the cake?
+36. **She Has Got to the Bit with the Dragon**: can you see the shadow on the tent, and what is behind it?
+37. **It Is Looking for a Signal**: is it a troll, and is there a queue on the bridge?
+38. **They All Breathe Out at Five**: is he breathing out?
+39. **None of Them Has Written a Letter**: is there a penguin on the stamp?
+40. **Every One of Them Says Stone**: can you read the label?
+41. **Good Night, Number Two Hundred and Six**: is it a lamp, and are the far ones lit?
+
+### 🔴 Forty-one more caves, from He Has Read the Sign to It Has Been in Tune Ever Since (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Has Read the Sign**: is he frightened, and what has he put across the door?
+2. **He Is Only Here for the Summer**: what has he been brought?
+3. **There Are Nine of Them and One Hose**: can you tell who is who?
+4. **Somebody Else Was Hiding Already**: who else is hiding?
+5. **He Says It Every Time**: does the dent fit him?
+6. **Everybody Ducked a Bit Early**: does the roof come down?
+7. **It Will Be for Somebody Else**: does anybody want to answer it?
+8. **She Said That She Had Dropped Something**: what is she still looking for?
+9. **They Have Got Until Ten Past Two**: how long have they got?
+10. **He Has to Say That It Is Not the Real One**: is the man on the door plain?
+11. **It Has Moved as Well**: has he moved, and has it?
+12. **The Bedroom Has Got a Bit Smaller**: how much room is left for the wardrobe?
+13. **The Neighbours Heard Scraping**: what hangs in the middle?
+14. **How Is That, How Is That, How Is That**: is it a cricket ball?
+15. **Mrs Bell Has Got a Visitor**: whose face is it, and is he pleased?
+16. **Every One Has Got a Mark on It**: what is the mark?
+17. **That Is Not the Bottom**: where is the real bottom?
+18. **There Is a Sheep on the Chimney Again**: which way are you looking?
+19. **It Is the Other One's Lunch**: what is he hiding in his beard?
+20. **It Is Meant to Be a Witch**: what does it look like to you?
+21. **Everybody Whisper, She Has Laid One**: do the long pink ones read as olms?
+22. **There Is Somebody with Sherry on the Other Side**: what is he doing to his nose?
+23. **It Has Gone Behind a Cloud**: can you follow the light round?
+24. **You Can See the Zip**: can you see the zip?
+25. **All Those in Favour, Knock**: how do they vote?
+26. **It Was Definitely Behind One of Them**: what year is it?
+27. **That Was My Stomach**: what does it hear?
+28. **He Only Stopped to Read the Sign**: which side of it is he?
+29. **You Have to Dance Round It**: what do they have to dance round?
+30. **She Has Bottled the Whole of August**: what is in the jar?
+31. **That Is Not a Barn**: is it a barn?
+32. **There Is a Very Good Alto in the Wall**: who is in the wall?
+33. **Somebody Has Left Him a Button**: what has he been given?
+34. **They Were Eleven Feet from the Dining Room**: do they know?
+35. **Everybody Has Found One but Him**: what is he sitting on?
+36. **He Only Wanted a Shelf for the Jam**: who is in the bath?
+37. **He Thought It Would Be Bigger**: how big did he think that it would be?
+38. **Four Thousand and Six, or It Might Be Seven**: how many are there?
+39. **Number Three Is Late Again**: is there a tune in the drips?
+40. **He Has Got as Far as You Are**: which side of the clock are you on?
+41. **It Has Been in Tune Ever Since**: is it on its feet?
+
+### 🔴 Forty-seven more caves, from It Likes You to It Is Mostly the Back of a Head (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Likes You**: what is the core, and whom does the smoke follow?
+2. **The Picture Will Go Over That**: what is the core, and what is wrong with the picture?
+3. **I Think That It Is Filming**: what is everybody waiting for?
+4. **Six out of Ten for the Arms**: do the arms read as one person who is slipping?
+5. **It Is Too Late to Tell Him Now**: what letter is on the parcel?
+6. **There Is Some on It**: what is the core, and what goes round the room?
+7. **Your Call Is Important to Us**: what is the core, and how long have they been there?
+8. **He Has Filled It Too Full**: what is the core, and what runs down it?
+9. **He Did See Her**: whose eyes are they, and where do they look?
+10. **The Bag Has Got the Seat**: what is the core, and who has to stand?
+11. **It Goes Up About an Inch**: what is the core, and why are they all in here?
+12. **It Has Started on the Folder**: what is the core, and what is on it?
+13. **Could He Just Try That One**: what lies across the core?
+14. **It Has Never Once Been Biscuits**: what should be in it, and what is?
+15. **Nobody Move Their Feet**: what is the core, and what are they all doing on the floor?
+16. **It Is More of a Comment**: what is the core, and does anybody want to look?
+17. **There Is a Whole Lunch in There**: what is the core, and what comes down round it?
+18. **She Has Saved Forty Pounds**: what is the core, and what have they come for?
+19. **One Corner Has Let Go**: what is the core, and what has let go?
+20. **They Are Only Having a Look**: what is the core, and what kind of a shop is it?
+21. **Start from the Outside**: what is the core, and what stands all round it?
+22. **It Touched His Hand and Went Away**: what is he trying to find?
+23. **The Next One Is Free**: what is on the core, and how many has he got?
+24. **He Has Got Them On in Bed**: what is the core, and where is he really?
+25. **The Birds Get Up First**: what is the core, and which way do the birds go?
+26. **They Come Once a Year with Tweezers**: what is the core made of, and what are they doing?
+27. **It Has Only Ever Seen the Lamp**: what grows there, and round what?
+28. **J. Ward Was Here and It Was Damp**: what is the core, and what is on the walls?
+29. **It Has Not Landed Yet**: what are they all listening for?
+30. **The Post Goes at Four**: what is the core, and how does the post get out?
+31. **You Come Out Through the Shop**: what is it that he has kept in his coat?
+32. **He Lights It Behind the Elephant**: what animal is the core, and where does the light come from?
+33. **He Was Only Going to Put Some Wine in It**: what was he looking for room for?
+34. **He Says He Is Only Having a Rest**: what is the core, and where is the rest of him?
+35. **They Are a Finger Apart**: what is the core, and what is it about to do?
+36. **Everybody Has to Say It Quietly**: who else says I do?
+37. **She Has Got as Far as Green**: what is missing from its face?
+38. **It Has Got as Far as the Bathroom**: what is the core, and what goes up the walls?
+39. **Mind the Jelly**: what is the core, and what is on the ledges?
+40. **He Has Drawn on the Wall Again**: what is on the core, and who drew it?
+41. **It Used to Take Four of Them**: what is round the core?
+42. **They Come On Better If You Do Not Look**: what is the core, and why has he turned his back?
+43. **The Number Nine Has Never Come**: what number is on the core?
+44. **Somebody Has Painted It Again**: what is the core, and how would you get to it?
+45. **One of Them Is a Mint**: what is he doing, and why?
+46. **They Did Laugh at the Umbrella**: what is the core, seen from below?
+47. **It Is Mostly the Back of a Head**: what is the core, and what will be on the photographs?
+
 ### 🔴 Thirty-eight more caves, from It Is Only the One Line of It to There Are Eleven on the Bed (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

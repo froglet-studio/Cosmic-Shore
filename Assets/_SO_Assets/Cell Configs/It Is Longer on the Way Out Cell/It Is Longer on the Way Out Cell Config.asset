@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Longer on the Way Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Longer on the Way Out
+  Description: The core is the tape measure. It has got a handle on the side that you wind. They are only here to do the length. Mr Fenn holds the dumb end, and Joan walks. And they did it yesterday, and it was four hundred yards going in. So they wrote that down, and they had an egg. And they measured it again on the way out, to be sure, and it was six hundred and twelve. Joan said that it was him. He said that it was her. They have been married for a long time. So today they have come back with a new tape, and they have done it very slowly, with chalk. And it was four hundred going in. And they stood at the bottom in the dark, and they did not say anything. And they turned round. It is not the tape. It is the cave. It holds itself in when there is anybody coming. It has done it all its life. It heard the car, and it went, oh no, and it pulled everything in. And it can only do it for about an hour. They have put four hundred. Joan patted it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bb467fc410994590a586b2c4571cbf25, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 159709ac54cb2e8ee2c220737f822315, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b854a8b3d598a2011411f77212e48845, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 219883200
+    RestlessExitVolume: 219880000
+    FrenzyEnterVolume: 219938600
+    FrenzyExitVolume: 219929000
