@@ -170,8 +170,9 @@ def tube(spindle, base=None, base_end=None):
     return verts, edges, sway, glow, lines
 
 
-def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3):
-    """A membrane woven between limb a and limb b: (verts, edges, sway, glow, tris). `every` is the units from row to row."""
+def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3, puff=0.0):
+    """A membrane woven between limb a and limb b: (verts, edges, sway, glow, tris). `every` is the units from row to row.
+    `puff` rounds it out of its plane, as a share of its own half width: +0.6 and -0.6 on the same two limbs make a body."""
     n = max(8 if every <= 1.3 else 5, int(max(length(a["path"]), length(b["path"])) / every) + 1)
     A, B = smooth(a["path"], n), smooth(b["path"], n)
     na, nb = C.unit(a.get("normal", [0, 1, 0])), C.unit(b.get("normal", [0, 1, 0]))
@@ -180,9 +181,18 @@ def sheet(a, b, across=9, base_a=None, base_b=None, every=1.3):
         s = i / (n - 1)
         sa, sb = sway6(a.get("sway"), A[i], s, na, base_a), sway6(b.get("sway"), B[i], s, nb, base_b)
         ga, gb = glow2(a.get("glow"), s), glow2(b.get("glow"), s)
+        square, wide = [0.0, 0.0, 0.0], 0.0
+        if puff:          # square to the web here: across it, by along it
+            f, g, h, k = A[max(0, i - 1)], A[min(n - 1, i + 1)], B[max(0, i - 1)], B[min(n - 1, i + 1)]
+            over, wide = [B[i][c] - A[i][c] for c in range(3)], math.dist(A[i], B[i])
+            ahead = [g[c] - f[c] + k[c] - h[c] for c in range(3)]
+            side = [over[1] * ahead[2] - over[2] * ahead[1], over[2] * ahead[0] - over[0] * ahead[2], over[0] * ahead[1] - over[1] * ahead[0]]
+            size = math.sqrt(sum(v * v for v in side))
+            square = [v / size for v in side] if size > 1e-6 else square
         for j in range(across):
             u = j / (across - 1)
-            verts.append([A[i][c] + (B[i][c] - A[i][c]) * u for c in range(3)])
+            out = puff * math.sqrt(max(0.0, 1.0 - (2.0 * u - 1.0) ** 2)) * wide * 0.5
+            verts.append([A[i][c] + (B[i][c] - A[i][c]) * u + out * square[c] for c in range(3)])
             sway.append([sa[c] + (sb[c] - sa[c]) * u for c in range(6)])
             glow.append([0.55 * (ga[0] + (gb[0] - ga[0]) * u), ga[1] + (gb[1] - ga[1]) * u])
             v = i * across + j

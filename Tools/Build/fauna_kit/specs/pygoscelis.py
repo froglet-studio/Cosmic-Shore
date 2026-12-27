@@ -53,18 +53,24 @@ for k, a in enumerate(K.angles(N)):
     ring = [P(18.6 + 1.9 * math.cos(t * math.pi / 3), 0.6 + 1.9 * math.sin(t * math.pi / 3)) for t in range(7)]
     lamp = rib(f"Lamp{k}", f"Upper{k}", [near(back, ring[1])] + ring[1:] + ring[1:2], (1.2, 1.2), 1.4)          # the white ring round its lamp
     limbs.append(lamp)
-    flipper = shape(f"Blade{k}", back, [P(34.0, -15.0), P(44.0, -21.0), P(56.0, -34.0), P(65.0, -50.0), P(60.0, -50.4), P(50.0, -42.0), P(40.0, -30.0)], (1.7, 1.3), 2.8, sway=FLAP)
-    limbs.append(flipper)
+    for j, name in enumerate(("Blade", "BladeFar")):          # a flipper to each side
+        limbs.append(shape(f"{name}{k}", back, [P(34.0, -15.0), P(44.0, -21.0), P(56.0, -34.0), P(65.0, -50.0), P(60.0, -50.4), P(50.0, -42.0), P(40.0, -30.0)], (1.7, 1.3), 2.8, sway=FLAP))
+        K.splay(limbs[-1], a, 20.0 - 40.0 * j, 0.7)
     for j, (r, tip) in enumerate(((20.0, 11.0), (31.0, 22.0))):
         limbs.append(shape(f"Stride{k}_{j}", front, [P(r, -69.0), P(r - 4.0, -75.0), P(tip, -78.0), P(tip + 1.0, -81.0), P(r + 3.0, -80.6), P(r + 6.0, -72.0)], (1.4, 1.2), 2.6))
+        K.splay(limbs[-1], a, 8.0 - 16.0 * j)
     for j, (r, z, s) in enumerate(((5.6, -84.4, 4.2), (15.4, -87.0, 4.4), (25.6, -87.4, 4.2), (35.6, -86.4, 4.6), (45.6, -85.6, 3.8), (10.6, -94.4, 4.0), (20.8, -95.4, 4.2))):          # the stones
         ring = [P(r + s * (1.0 + 0.12 * math.sin(2.7 * t + j)) * math.cos(t * math.pi / 3 + 0.4 * j), z + 0.86 * s * math.sin(t * math.pi / 3 + 0.4 * j)) for t in range(6)]
         host = core if j == 0 else K.find(limbs, f"Stone{k}_0") if j == 5 else limbs[-1]
         limbs.append(shape(f"Stone{k}_{j}", host, [near(host, ring[3])] + ring[3:] + ring[:3], (1.4, 1.4), 3.4))
-    prisms += K.plates(back, (0.46, 0.60, 0.73, 0.86), (0.6, 2.0, 4.4)) + K.plates(flipper, (0.28,), (0.6, 1.8, 3.8))
+    prisms += K.plates(back, (0.46, 0.60, 0.73, 0.86), (0.6, 2.0, 4.4)) + K.plates(K.find(limbs, f"Blade{k}"), (0.28,), (0.6, 1.8, 3.8))
 for k in range(N):
-    for part in [f"Bib{k}", f"Blade{k}", f"Stride{k}_0", f"Stride{k}_1"] + [f"Stone{k}_{j}" for j in range(7)]:
+    for part in [f"Bib{k}", f"Blade{k}", f"BladeFar{k}", f"Stride{k}_0", f"Stride{k}_1"] + [f"Stone{k}_{j}" for j in range(7)]:
         K.fill(part, limbs, membranes, prisms, every=3.4)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}"], 0.75)
+    K.round_out(membranes, [f"WebBib{k}Bib{k}In"], 1.1)
+    K.round_out(membranes, [f"WebStone{k}_{j}Stone{k}_{j}In" for j in range(5)], 0.9)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Bib{k}"] + [f"Stone{{k}}_{j}" for j in range(7)]
 FORMS = {

@@ -87,7 +87,10 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):
     for part in [f"Bite{k}_0", f"Bite{k}_1"] + [f"Fang{k}_{j}" for j in range(5)] + [f"Spot{k}_{j}" for j in range(5)]:
         K.fill(part, limbs, membranes, prisms, every=3.0)
-membranes.append(K.web("Reef0", "Reef1", 3, every=3.4))
+membranes.append(K.web("Reef0", "Reef1", 5, every=3.4))
+K.round_out(membranes, ["WebReef0Reef1"], 0.7)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebCrest{k}Throat{k}", f"WebBite{k}_0Bite{k}_0In", f"WebBite{k}_1Bite{k}_1In"], 0.85)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Frill{k}"] + [f"Spot{{k}}_{j}" for j in range(5)] + [f"Fang{{k}}_{j}" for j in range(5)]
 FORMS = {

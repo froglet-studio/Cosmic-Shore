@@ -50,18 +50,24 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(back, belly, 3, every=2.6))
     ring = [P(18.4 + 1.5 * math.cos(t * math.pi / 3), 0.6 + 1.5 * math.sin(t * math.pi / 3)) for t in range(7)]
     limbs.append(rib(f"Lamp{k}", f"Upper{k}", [near(back, ring[1])] + ring[1:] + ring[1:2], (1.0, 1.0), 1.4))
-    limbs.append(shape(f"Sail{k}", back, [P(35.0, -17.0), P(41.0, -11.0), P(54.0, -9.0), P(68.0, 0.0), P(82.0, 13.0), P(74.0, -7.0), P(62.0, -22.0), P(48.0, -31.0), P(38.0, -30.0)], (1.6, 1.2), 3.4))          # the wing, its tip in the air
+    for j, name in enumerate(("Sail", "SailFar")):
+        limbs.append(shape(f"{name}{k}", back, [P(35.0, -17.0), P(41.0, -11.0), P(54.0, -9.0), P(68.0, 0.0), P(82.0, 13.0), P(74.0, -7.0), P(62.0, -22.0), P(48.0, -31.0), P(38.0, -30.0)], (1.6, 1.2), 3.4))
+        K.splay(limbs[-1], a, 17.0 - 34.0 * j, 0.7)          # the wing, its tip in the air
     limbs.append(shape(f"Stride{k}_0", belly, [P(38.0, -48.0), P(38.4, -62.0), P(25.0, -70.0), P(20.0, -76.0), P(30.0, -75.4), P(35.0, -80.0), P(40.0, -76.0), P(50.0, -78.0), P(46.0, -70.0), P(43.0, -62.0), P(43.0, -48.0)], (1.5, 1.4), 2.8))
-    limbs.append(shape(f"Stride{k}_1", belly, [P(26.0, -43.0), P(17.0, -49.0), P(10.0, -42.0), P(3.0, -39.0), P(5.6, -47.0), P(2.6, -55.0), P(9.0, -56.0), P(12.0, -64.0), P(18.6, -56.0), P(31.0, -46.6)], (1.5, 1.4), 2.8, sway=STEP))          # the one it is showing you
+    K.splay(limbs[-1], a, 6.0)
+    limbs.append(shape(f"Stride{k}_1", belly, [P(26.0, -43.0), P(17.0, -49.0), P(10.0, -42.0), P(3.0, -39.0), P(5.6, -47.0), P(2.6, -55.0), P(9.0, -56.0), P(12.0, -64.0), P(18.6, -56.0), P(31.0, -46.6)], (1.5, 1.4), 2.8, sway=STEP))
+    K.splay(limbs[-1], a, -6.0)          # the one it is showing you
     for j, (parent, start, tips) in enumerate(((0, (40.6, -62.0), ((22.0, -74.6), (35.0, -78.6), (48.0, -76.6))), (1, (17.0, -52.6), ((4.6, -40.6), (4.6, -54.4), (12.0, -62.4))))):          # toes, with the web between
         for q, tip in enumerate(tips):
             limbs.append(rib(f"Toe{k}_{3 * j + q}", f"Stride{k}_{parent}", [near(K.find(limbs, f"Stride{k}_{parent}"), P(*start)), P(0.5 * (start[0] + tip[0]), 0.5 * (start[1] + tip[1])), P(*tip)], (1.5, 1.0), 3.0, **({"sway": STEP} if j else {})))
     prisms += K.plates(back, (0.42, 0.54, 0.66, 0.78), (0.6, 2.0, 4.4)) + K.plates(K.find(limbs, f"Stride{k}_0"), (0.52,), (0.6, 1.8, 3.8)) + K.plates(K.find(limbs, f"Stride{k}_1"), (0.52,), (0.6, 1.8, 3.8))
 for k in range(N):
-    for part in (f"Sail{k}", f"Stride{k}_0", f"Stride{k}_1"):
+    for part in (f"Sail{k}", f"SailFar{k}", f"Stride{k}_0", f"Stride{k}_1"):
         K.fill(part, limbs, membranes, prisms)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}"], 0.6)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
-SKIN = ["Lamp{k}", "Sail{k}"] + [f"Toe{{k}}_{j}" for j in range(6)]
+SKIN = ["Lamp{k}", "Sail{k}", "SailFar{k}"] + [f"Toe{{k}}_{j}" for j in range(6)]
 FORMS = {
     "Time": K.form(limbs, N, "left, right, left.", grow=[("stream", "Sail{k}", 0.45, (0.8, 0.0, -0.6), 22.0)]),
     "Charge": K.form(limbs, N, "a spear, into the sea.", grow=[("blade", "Upper{k}", 0.55, (0.4, 0.3, 1.0), 13.0)], thorns=["Stride{k}_0"], bare=SKIN),

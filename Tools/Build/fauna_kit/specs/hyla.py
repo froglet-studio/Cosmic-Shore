@@ -65,6 +65,9 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):
     for part in (f"Drum{k}", f"Reach{k}", f"Stride{k}_0", f"Stride{k}_1"):
         K.fill(part, limbs, membranes, prisms)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}", f"WebDrum{k}Drum{k}In"], 0.85)
+    K.round_out(membranes, [f"WebStride{k}_0Stride{k}_0In"], 1.6)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}"] + [f"Seam{{k}}_{j}" for j in range(3)]
 FORMS = {

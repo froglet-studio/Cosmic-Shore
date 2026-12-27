@@ -60,12 +60,17 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Twig{k}_{j}", f"{'Bowl' if j in (0, 2, 4, 6) else 'Rim'}{k}", [root, P(r, z), P(r1, z1)], (1.4, 1.2), 3.4))
     for j, (r, z, r1) in enumerate(((42.0, -40.0, 40.0), (49.0, -41.0, 51.0))):          # long bare legs
         limbs.append(shape(f"Stride{k}_{j}", low, [P(r - 1.5, z), P(r - 0.9, z - 14.0), P(r1 - 0.9, -72.0), P(r1 + 0.9, -72.0), P(r + 1.3, z - 14.0), P(r + 1.9, z)], (1.2, 1.1), 3.0))
+        K.splay(limbs[-1], a, 5.0 - 10.0 * j)
     chick = shape(f"Chick{k}", rim, [P(9.0, -73.0), P(8.6, -65.0), P(7.0, -61.0), P(4.4, -49.0), P(9.0, -58.0), P(9.6, -47.0), P(12.0, -57.0), P(15.6, -62.0), P(14.0, -67.0), P(17.0, -73.0)], (1.4, 1.2), 2.4, sway=BOW)          # hungry
     limbs.append(chick)
     prisms += K.plates(back, (0.52, 0.64, 0.76, 0.88), (0.6, 2.0, 4.4)) + K.plates(base, (0.40, 0.70), (0.6, 2.2, 4.8))
 for k in range(N):
     for part in (f"Sail{k}", f"Stride{k}_0", f"Stride{k}_1", f"Chick{k}"):
         K.fill(part, limbs, membranes, prisms)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}", f"WebChick{k}Chick{k}In"], 0.7)
+    K.round_out(membranes, [f"WebSail{k}Sail{k}In"], 1.3)
+    K.round_out(membranes, [f"WebRim{k}Bowl{k}"], 1.5)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Sail{k}", "Chick{k}"] + [f"Twig{{k}}_{j}" for j in range(7)]
 FORMS = {

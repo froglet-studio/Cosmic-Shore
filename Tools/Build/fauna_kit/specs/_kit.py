@@ -157,6 +157,32 @@ def web(a, b, across=5, every=None):
     return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across, **({"every": every} if every else {})}
 
 
+def splay(limb, a, out, by=0.3):
+    """Lean a limb drawn in the plane of angle `a` out of it by `out` units: a wing or a leg to each side of the body, one
+    with +out and one with -out. The lean grows over the first `by` of the way (and falls back over the last, when the
+    limb is a closed outline), so the root stays where it was. Call it before anything is seated on the limb."""
+    path = limb["path"]
+    closed = math.dist(path[0], path[-1]) < 0.5
+    side, last = polar(1.0, a + math.pi / 2, 0.0), len(path) - 1
+    for i, p in enumerate(path):
+        t = i / last
+        w = min(1.0, (min(t, 1.0 - t) * 2.0 if closed else t) / by)
+        w = w * w * (3.0 - 2.0 * w)
+        path[i] = [round(p[c] + out * w * side[c], 6) for c in range(3)]
+    limb["to"] = list(path[-1])
+    return limb
+
+
+def round_out(membranes, names, puff=0.6):
+    """Give flat webs a body's thickness: each web named (`Web` + its two limbs) bulges by `puff` of its half width to one
+    side, and a second one bulges to the other. No limb and no prism moves. A figure drawn in one plane is a sheet of
+    paper from its edge, and nothing in the world looks flat: do this to the trunk of every body that `domed` does not bend."""
+    for name in names:
+        one = next(m for m in membranes if m["name"] == name)
+        one["puff"] = puff
+        membranes.append(dict(one, name=name + "Far", puff=-puff))
+
+
 def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):
     """Make a closed outline (a paw, an ear, a leg drawn all the way round) solid: cut it at the far end into two limbs
     that both leave the root, `name` out and `name`In back, and web them. Nothing moves: what was seated on the outline

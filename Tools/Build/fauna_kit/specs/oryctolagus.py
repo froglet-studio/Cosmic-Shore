@@ -50,6 +50,7 @@ for k, a in enumerate(K.angles(N)):
     membranes.append(K.web(top, low, 3, every=2.6))
     for j, pts in enumerate((((22.6, 2.8), (21.6, 11.0), (25.0, 19.4), (30.0, 20.4), (32.0, 12.0), (29.0, 2.4)), ((28.4, 2.6), (33.0, 11.0), (42.0, 19.0), (49.0, 20.0), (46.0, 11.0), (33.6, -3.0)))):
         limbs.append(shape(f"Leaf{k}_{j}", top, [P(*q) for q in pts], (1.6, 1.3), 2.8, sway=dict(EAR, phase=1.7 * j)))
+        K.splay(limbs[-1], a, 6.0 - 12.0 * j)
     ring = [P(20.4 + 1.9 * math.cos(t * math.pi / 3), -4.4 + 1.9 * math.sin(t * math.pi / 3)) for t in range(7)]
     limbs.append(rib(f"Lamp{k}", f"Upper{k}", [near(top, ring[1])] + ring[1:] + ring[1:2], (1.2, 1.2), 1.6))
     limbs.append(shape(f"Haunch{k}", low, [P(58.0, -75.0), P(66.0, -64.0), P(65.0, -50.0), P(57.0, -42.0), P(47.0, -45.0), P(41.0, -55.0), P(42.0, -67.0), P(49.0, -75.0)], (1.5, 1.3), 3.0))
@@ -66,6 +67,9 @@ for k, a in enumerate(K.angles(N)):
 for k in range(N):
     for part in [f"Leaf{k}_0", f"Leaf{k}_1", f"Haunch{k}", f"Stride{k}_0", f"Stride{k}_1", f"Puff{k}", f"Blade{k}"] + [f"Petal{k}_{j}" for j in range(3)]:
         K.fill(part, limbs, membranes, prisms, every=3.0)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}", f"WebPuff{k}Puff{k}In"], 0.7)
+    K.round_out(membranes, [f"WebHaunch{k}Haunch{k}In"], 1.5)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Puff{k}", "Blade{k}"] + [f"Petal{{k}}_{j}" for j in range(3)]
 FORMS = {

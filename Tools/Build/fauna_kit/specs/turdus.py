@@ -67,10 +67,14 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(shape(f"Bib{k}", belly, [P(33.0, -7.0), P(29.4, -20.0), P(31.0, -32.0), P(38.0, -40.0), P(38.4, -24.0), P(37.0, -12.0)], (1.3, 1.2), 2.8))          # the red breast
     for j, (r, r1) in enumerate(((41.0, 30.0), (48.0, 38.0))):          # heels dug in
         limbs.append(shape(f"Stride{k}_{j}", belly, [P(r, -43.0), P(r - 5.0, -56.0), P(r1, -68.0), P(r1 - 11.0, -72.0), P(r1 - 3.0, -71.0), P(r1 - 5.0, -76.0), P(r1 + 2.0, -71.6), P(r1 + 10.0, -73.4), P(r1 + 3.4, -68.4), P(r - 2.0, -56.0), P(r + 3.6, -44.0)], (1.3, 1.2), 2.6))
+        K.splay(limbs[-1], a, 6.0 - 12.0 * j)
     prisms += K.plates(back, (0.38, 0.49, 0.60, 0.72, 0.85), (0.6, 2.0, 4.4)) + K.plates(belly, (0.36,), (0.6, 2.0, 4.4))
 for k in range(N):
     for part in (f"Tongs{k}", f"TongsLow{k}", f"Sail{k}", f"Bib{k}", f"Curl{k}", f"Stride{k}_0", f"Stride{k}_1"):
         K.fill(part, limbs, membranes, prisms)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebUpper{k}Lower{k}", f"WebWorm{k}WormIn{k}"], 0.7)
+    K.round_out(membranes, [f"WebSail{k}Sail{k}In"], 1.6)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = ["Lamp{k}", "Curl{k}", "Fan{k}"] + [f"{w}{{k}}_{j}" for w in ("Ring", "RingIn") for j in range(5)]
 FORMS = {

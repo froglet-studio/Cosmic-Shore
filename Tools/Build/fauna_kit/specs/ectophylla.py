@@ -66,6 +66,8 @@ for k in range(N):
     for j in range(2):
         for part in ("Bat", "Cloak", "CloakIn"):
             K.fill(f"{part}{k}_{j}", limbs, membranes, prisms)
+for k in range(N):          # a body, not a sheet of paper
+    K.round_out(membranes, [f"WebBat{k}_{j}Bat{k}_{j}In" for j in range(2)], 0.8)
 prisms.append(K.sting(tail, -LONG - 16.4, 5.0))
 SKIN = [f"Lamp{{k}}_{j}" for j in range(4)] + [f"{w}{{k}}_{j}" for w in ("Cloak", "CloakIn") for j in range(2)]
 FORMS = {
