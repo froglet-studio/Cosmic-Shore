@@ -17,7 +17,7 @@ SEED = 1469
 NAME = "It Says Squirrel-Proof on the Box"
 DESCRIPTION = "It was thirty pounds. It's got a cage round it, and a dome on top so that they slide off, and there's grease on the pole. It took it eleven minutes. It sat on the fence for ten of them with its chin on its hands. Then it went along the washing line, and dropped, and it's hanging on by its back feet, they turn right round, and it's got its whole arm in up to the shoulder. The birds are in a row on the gutter. There's a man at the kitchen window with a tea towel. He's going to put chilli on them next, birds don't mind chilli. And then a spring, and then a thing that spins. He isn't winning. If you asked him he'd say he hated them. He goes out every morning to see how it did it."
 SUBJECT = "A squirrel raiding a squirrel-proof bird feeder."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Squirrels", "cytoplasm": ("Oakfall", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Oakchase", "membrane": "Squirrels", "cytoplasm": ("Oakfall", "even"), "sky": "Hamlet"}
 ORIGIN = {
     "maker": "living squirrels, and somebody at the kitchen window",
     "today": "a lock with somebody clever looking at it",

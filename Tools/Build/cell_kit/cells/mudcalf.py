@@ -17,7 +17,7 @@ SEED = 1415
 NAME = "He Was Told Not to Go In That Far"
 DESCRIPTION = "He was told not to go in, and then he was told not to go in that far. It's up to his chin. He's stopped shouting, which is worse. So his mother's got down on her elbows on one side, and his aunt's got down on the other, though she isn't really his aunt, and they've each got a trunk round him. One of them's kicking the edge of the hole in to make a ramp. Somebody taught her that. Somebody must have fallen in once. It'll take about an hour and nobody will let go to have a drink. When he comes out he'll make a noise like a boot. Then they'll all stand round him and touch him all over, on the face mostly, and then his mother will give him such a smack."
 SUBJECT = "Elephants rescuing a calf stuck in a mud hole."
-PARTS = {"nucleus": "Elephants", "membrane": "Herds", "cytoplasm": ("Splashing", "even"), "sky": "Parting"}
+PARTS = {"nucleus": "Bigparade", "membrane": "Herds", "cytoplasm": ("Splashing", "even"), "sky": "Parting"}
 ORIGIN = {
     "maker": "living elephants, a family of them, and some mud",
     "today": "a crowd that won't go on without the smallest",

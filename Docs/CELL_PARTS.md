@@ -182,6 +182,22 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Campfires | campfires, a pot over some of them | camps, watches kept at night |
 | Pianos | grand pianos, lids up | concerts, practising |
 | Pennyfarthings | penny-farthings | bicycles, one big wheel |
+| Saucers | a cow in the air and the saucers that came for her | cows, visitors, fields at night |
+| Wagontrain | covered wagons round a camp fire | trails, camps, oxen |
+| Lightship | a lighthouse, its two beams and ships going round | ships, harbours, wrecks |
+| Dragons | a castle with dragons round it | serpents, castles, dragon things |
+| Picnic | a cake, and two lines of ants | ants, cakes, small things |
+| Penguinmarch | an igloo and penguins walking round it | penguins, ice |
+| Oakchase | an oak and the squirrels chasing round it | squirrels, acorns, nuts |
+| Bigparade | elephants going round a circus tent | elephants, circuses |
+| Trawler | a trawler with its net up, and every gull there is | nets, harbours, gulls |
+| Turtlereef | a coral head, its small fish and turtles | reefs, turtles |
+| Sheepdog | a pen, a flock and one dog | sheep, dogs |
+| Marchingband | a band walking round its bandstand | bands, drums, music |
+| Goldfishbowl | a goldfish in a bowl and six cats | cats, bowls |
+| Cheeseboard | a cheese with holes in it, and mice | mice, cheese, larders |
+| Haunted | a house and its ghosts | ghosts, empty places |
+| Whalewatch | an iceberg and the whales round it | whales, ice |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
 | Skaters | skaters round a fire, both ways | ice, rinks |
@@ -216,7 +232,7 @@ its ribs, or as many small copies standing out from the middle.
 Broad smooth bodies do not work: a ring of breaking waves (tried for `parts/belongings.py`) was a heap of domes from every side. Water reads by its
 drops, as in Splash. A bridge needs thick piers and a wide deck, or its arches look like the spokes of a wheel.
 
-**Forty-six of them move**: Derby to Hareandtortoise and Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
+**Sixty-two of them move**: Saucers to Hareandtortoise and Swings to Moire above, Lamp, Waterwheel, Flotilla, Railway, Jellies, Flutter, Marchers, Clocks, Atom, Traffic, Satellites, Carousel, and Iris, Storm, Orrery, Gears, Armillary (each ring swings on its pivots and carries the ones inside), Turbine, PuzzleBall (the inner
 balls roll) and Peel (the inner ribbon winds). In `parts/working.py` (`WORKING`) and `parts/nuclei.py` such a nucleus is in `MOVING`: its function returns the still body
 and its parts, each with what it hangs from, an axis through the centre and a rate. `NucleusMotion` turns them from the clock, so
 wheels in mesh stay in mesh. Every part turns about the centre and stays inside the ball, so the control zone never changes.
@@ -818,7 +834,7 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
 
-- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`
+- **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py` and `parts/roundabouts.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as

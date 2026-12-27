@@ -17,7 +17,7 @@ SEED = 1492
 NAME = "There Was a Bird"
 DESCRIPTION = "They were new. They're wood, they were made to measure, somebody'd come round with a tape. You pull one string and they go up and you pull the other one and they go flat, and you'd got them just so, with the light coming in in stripes. Then there was a noise. It was like somebody dropping a xylophone. And there's a head in the middle, looking out, with one slat over its eyebrow and one under its chin and its ears pressed down, and two paws. It isn't stuck. It's perfectly comfortable. It only wanted to see who it was. It was a pigeon. You can hear it breathing on the glass. There's nine of them bent, and one's come right off and it's hanging, and it's still going round. It's got its own window, in the kitchen, with a cushion on it."
 SUBJECT = "A cat with its head through a venetian blind at a window."
-PARTS = {"nucleus": "Windings", "membrane": "Alleycats", "cytoplasm": ("Feather", "even"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Goldfishbowl", "membrane": "Alleycats", "cytoplasm": ("Feather", "even"), "sky": "Rooftops"}
 ORIGIN = {
     "maker": "living cats, and pigeons to go past",
     "today": "somebody who had to know",
