@@ -18176,6 +18176,21 @@ And ten more, from a rat driving a car made of a jar to a camel in a car wash:
 
 They ask for a laboratory floor, a bed in a sleep laboratory, a front room with a carpet, a bowling green, an ice rink with a crowd, a front room with a settee, a street on carnival day, a back garden with a washing line, a snowfield under the northern lights, and a car wash.
 
+And ten more, from a gull that fell in a curry to a bee drinking from a teaspoon:
+
+- **It Has Had to Have Washing-Up Liquid**: a gull coming up out of a big pot with its wings held away from itself, the core in the pot, and chicken floating.
+- **It Has Got Him by the Flipper Again**: a seal and a diver right round the core, nose to flipper, with weed and crabs underneath.
+- **The Tall Ones Are Not to Lean**: three giraffes on a round raft with a fence, the core in the middle, and one of them looking the wrong way.
+- **The Other One Started It**: two peacocks with their tails up, one either side of the core, one orange and one the colour of glass, and a car door between.
+- **It Has Done Forty-One to Sixty in One Go**: a parrot on top of the core with its wings half out, sausages hung round it, and a queue at the counter.
+- **It Has Been Put on the Rota**: an owl sitting on the front of a fire engine with the core for the bell, and mice on the road.
+- **It Is Only the One Note but It Is in Tune**: looking down the bell of a tuba with the core at the bottom, a frog sitting on the edge, and notes going round.
+- **It Has Been Told Not to Wag**: a yellow dog with stripes painted on it standing over the core, and a monkey up a coffee bush.
+- **It Is Still Warm From the Inside**: looking down on a python all the way round the core with a square part in it, and a wire coming out of its mouth.
+- **This Bus Is Being Held to Even Out the Bees**: a stripy bee leaning over a teaspoon with the core for the drop in it, and somebody's hand.
+
+They ask for a factory yard, a sea bed with weed, a lake, a drive with a car on it, a butcher's shop, a road at night, a band hut, a coffee farm, a table at the vet's, and the step of a bus.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
