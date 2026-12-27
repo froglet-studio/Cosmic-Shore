@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock** (2026-12-25), six cells:
+
+- **Support the Head**: A big mountain has been handed somebody else's baby hill to hold, only for a minute. It has never held one before and is keeping completely still. The baby has four trees, a very small sheep and a stream already. Everybody in the valley has gone up to say who it takes after.
+- **Breathe In**: A cloud has been told to come in by the garden gate, to do the lettuces. It has got as far as its middle. The rest of it is out in the lane and there is a bus behind it. Nine people are pushing. It has rained a bit with the effort, and there is a hen underneath that is furious.
+- **To Me, To You, Mind the Swan**: Eight men are carrying a lake to the other side of a valley. They are doing it flat so that it does not run off, with the reeds and the island still in. The swan has not been told. It is slopping at one corner. The hole is ready for it, and it is not quite the right shape.
+- **Who Is Doing Wales**: It is Monday morning, and all the weather gets sent out from one yard. The drizzle has put its hand up for everywhere. Four gales are being told not to go through the gate together. A frost has overslept, and a thunderstorm wants to know if anybody is having a wedding.
+- **You Have to Jiggle It**: Winter is handing over to spring and will not let go of the keys. They have met half way up the valley with a clipboard. One side is still white and the river is stood up in its bed. On the other, all the bulbs are waiting on tiptoe. Winter has left a bit of snow behind a wall, in case.
+- **And What Do We Do at a Rock**: It is a young river's first day at going round things. There is a line of them on a hillside in little boots, and the old river that takes the class has only ever had one idea, which is down. One has gone up by mistake. There is an oxbow lake sitting on its own outside.
+
 **It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head** (2026-12-25), six cells:
 
 - **It Is Not Any of Those**: This is where all the lost keys went, and they made a hill of them. The doors have come to see if theirs is there. There is a queue of them down the road, front doors mostly, and a castle. A piano is waiting too, and a tin of sardines, and a diary that cannot see. The biggest keyhole of all has only come to have a look.

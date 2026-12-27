@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And What Do We Do at a Rock Cell Config
+  m_EditorClassIdentifier:
+  CellName: And What Do We Do at a Rock
+  Description: There is a line of them on a hillside in little boots. The old river takes the class and has only ever had one idea. Down. A stream has gone up by mistake and is crying. They do bends after dinner. One of them can already do a waterfall and will not stop. There is an oxbow lake sitting on its own outside the door, and it knows why. At four o'clock the sea comes to fetch them. Fly up beside the old river, along the row of little ones, through the bends, and down to the gate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2b54f74abd9623ed9e0341593d1fc82, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ad9c1fb49e21bb57768a5454f4a2fea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07f403c6324215f3a3feda99ff5c17c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 44707200
+    RestlessExitVolume: 44704000
+    FrenzyEnterVolume: 44753600
+    FrenzyExitVolume: 44744000

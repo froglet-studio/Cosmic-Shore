@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Support the Head, Breathe In, To Me, To You, Mind the Swan, Who Is Doing Wales, You Have to Jiggle It, And What Do We Do at a Rock". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Support the Head**: Fly up the path with the callers, round the baby hill, and in under the big one's chin.
+2. **Breathe In**: Fly along the lane under the big end, squeeze through the gate, and come out over the lettuces.
+3. **To Me, To You, Mind the Swan**: Fly in under it between the men, up over the corner that is slopping, across to the island and on to the hole.
+4. **Who Is Doing Wales**: Fly in over the gate, down the yard between the lines of them, past the board, and out after the ones that have gone.
+5. **You Have to Jiggle It**: Fly up the white side, between the two of them, and down low among the bulbs.
+6. **And What Do We Do at a Rock**: Fly along the row of little ones, past the old river and the board, down through the bends and out at the gate.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Not Any of Those, That Was Never That Blue, Mind, There Is a Lot of Sand in It, Just Take the Trees Off the Ears, It Has Been Asked to Tea, They Are on Top of Your Head". Never run in Unity. Toy Box, Cell Selector.
