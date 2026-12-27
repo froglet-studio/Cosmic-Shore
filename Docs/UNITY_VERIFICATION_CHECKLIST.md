@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is It Still in There**: Up one finger and down the next, in and out of the light, and slowly past the eye. He only wants to look.
+2. **It Will Float, It Is Just Not Finished Being a Boat**: In at the front where the door is going to be, along between the ribs, and out where it is not finished.
+3. **Who Left the Morning On**: Round behind the coats, once over the table while the kettle is quiet, and out of the door before the shift changes.
+4. **I Will Be There by Thursday**: In under the lid, between the ropes while they are still thinking, and do not touch the sides. You would be there by Thursday.
+5. **She Has Got to the Sky**: Up the pattern a row at a time, over the needles when she stops to count, and out before the bobble comes down.
+6. **I Live in All of Them**: Down any street you like. It is the same one, and there are eleven more of you on the corner, all turning left.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter". Never run in Unity. Toy Box, Cell Selector.

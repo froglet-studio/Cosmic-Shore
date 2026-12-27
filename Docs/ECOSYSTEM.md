@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Is It Still in There, It Will Float, It Is Just Not Finished Being a Boat, Who Left the Morning On, I Will Be There by Thursday, She Has Got to the Sky, I Live in All of Them** (2026-12-25), six cells:
+
+- **Is It Still in There**: There are ten bars of light and a lifeline with houses on. Is it still in there, says the sky, and one thumb goes up a bit.
+- **It Will Float, It Is Just Not Finished Being a Boat**: You can see right through it and there is a cat on the keel. It will float, says the shipwright, it is just not finished being a boat.
+- **Who Left the Morning On**: There are forty coats on the pegs and the walls are very bright. Who left the morning on, says somebody with a mug.
+- **I Will Be There by Thursday**: It comes down off the ceiling in ropes. I will be there by Thursday, says the milkman, with one foot up.
+- **She Has Got to the Sky**: The clouds are on the needles and the roof is only half done. She has got to the sky, says the man on the ladder, and here comes the bobble.
+- **I Live in All of Them**: You go out of one door and five more of you go out as well. I live in all of them, says the man, but I only pay for the one.
+
 **Mind the Edge, It Was a Hill This Morning, Here It Comes, We Turn It Round on Tuesdays, He Says There Is an Outside, It Was Much Further Away on Saturday, We Only Came for the Winter** (2026-12-25), six cells:
 
 - **Mind the Edge, It Was a Hill This Morning**: The square has gone soft and the bandstand is sitting down. Mind the edge, says the man with the ladder, it was a hill this morning.
