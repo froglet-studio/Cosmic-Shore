@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Wood Floats, He Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: Wood Floats, He Said
+  Description: Wood floats, he said. He has said it eleven times. It is the best thing about wood. And they have all got a rubber ring on, and two arm bands, and a hat, so as not to get leaves in the filter. And there is a birch who is doing very well. She has let go. She is going round. She has not noticed. And do not look down, and kick, and they say what with. And the heron has never had to learn, he just stood in it, he has no idea what the matter is. And there is one who has got hold of the side. He is a willow. You would think. His whole family lives in it. And he says he has got it on up to his knots and that is as far as he goes. Fly low over the water, in and out of the rubber rings, once round the light, and up over the heron, and no running. And the little one has just let go with one hand. It is only the one. But nobody say anything. He is floating.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3763f08ec36f0f0d61b28b70ba7ae542, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28fe5c282271c2dc68ea07c0e4604053, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 25763200
+    RestlessExitVolume: 25760000
+    FrenzyEnterVolume: 25810600
+    FrenzyExitVolume: 25801000

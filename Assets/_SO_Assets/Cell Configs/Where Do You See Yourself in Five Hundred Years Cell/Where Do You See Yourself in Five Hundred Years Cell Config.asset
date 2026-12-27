@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Where Do You See Yourself in Five Hundred Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: Where Do You See Yourself in Five Hundred Years
+  Description: It has got a tie on. It is his uncles. He has come on the bus. And they say, thank you for coming in, and do sit down, and he has sat down, and it is a low chair, it is on purpose. And there are seven of them. You can not tell where one stops. And the one in the middle puts his glasses on, and it takes about a month. And it says here that you are four. And he says, and a half. And what would you say was your greatest weakness. And he says, deer. And they all write that down. And do you work well with others. Well, he was in a tray. There were two hundred and forty of them in it. And where do you see yourself in five hundred years. And he has gone blank. He practised this. He looks at the window, and he looks at them, and he looks at all of that bark. And he says, there. Behind there. Fly along the desk, past every one of them, down the long carpet, under the chair, and once round the light. They have not said anything yet. They will let him know. It will be after he has grown.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 289d044b2de5764fe82f868f08c4ab87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68ef9aa246795670e0b202dc6fb25fd6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 21092200
+    RestlessExitVolume: 21089000
+    FrenzyEnterVolume: 21140600
+    FrenzyExitVolume: 21131000
