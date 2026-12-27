@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Second O Has Fallen Over Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Second O Has Fallen Over Again
+  Description: They were only meant to stay up for a year and a half. They are as high as five floors, and behind, where nobody looks, they are all telegraph poles and tin and string. From down in the town it says something splendid. From up here it is a row of sheds. Last night it blew, and the second O went over on its back, and now it looks as if the hill is surprised. A lorry has come up the track with ropes. Two of them are pulling, one is pushing, and somebody down in the town is holding a telephone and saying left a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1fb2fbe596c1800f62ffc83ef6958c36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1542ac4c290ac34fefbc7a63e1786bef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 62977200
+    RestlessExitVolume: 62974000
+    FrenzyEnterVolume: 63023600
+    FrenzyExitVolume: 63014000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Bend, It Will Be Over Soon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Bend, It Will Be Over Soon
+  Description: There are three cooks in a kitchen the shape of a corridor, and it is doing ninety. They know every bend on the line. Just before one, all three of them lift up what they are doing, lean, and put it down again on the other side, without a word. Out in the dining car the lamps all swing together and the soup climbs up one side of the plate and looks over. The waiter goes along with five dinners up one arm, leaning like a sailor. The people at the end table have never been on a train before. They are holding on to the table, and the table is not fixed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6a2058a8103020b352085a7d87e27c20, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76e8fb5bb0e84b97a14f913538ed204e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a372b541e25d20c20c0f88e986920d7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 60919200
+    RestlessExitVolume: 60916000
+    FrenzyEnterVolume: 60965600
+    FrenzyExitVolume: 60956000

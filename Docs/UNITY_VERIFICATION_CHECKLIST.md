@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Trees Did Not Want to Use the Stairs**: Go up between the balconies and under the trees, past the gardeners on their ropes, and over the wood on the roof. The tree on the crane has its roots in a bag.
+2. **The Second O Has Fallen Over Again**: Come up from the palm trees until you can read it, then go over the top and fly along behind, where it is all poles and tin. People are pulling the fallen one up with ropes.
+3. **We Very Nearly Had It That Time**: Fly low over the pond, under the long rakes and the big net, and round the hedge. The real moon is up above. Three barrels are standing by the hedge, and the man on the horse has not seen them.
+4. **Mind Your Knees in the Tunnel, Please**: Go round with the train, over the bridge, past the shed and through the tunnel in the compost. The vegetables are in the middle. His wife is standing by the signal with a red flag.
+5. **It Is Only a Bend, It Will Be Over Soon**: Fly in at the kitchen end between the cooks and the hanging pans, through the door, and down between the tables under the swinging lamps. Outside, the train is on a long bridge over a river.
+6. **Somebody Has to Go Out and Hit It**: Go up the path that winds round the mountain, over the hut and its four chains, and round the mast where the man is. All of the ice points into the wind, so it shows you which way that is.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say". Never run in Unity. Toy Box, Cell Selector.

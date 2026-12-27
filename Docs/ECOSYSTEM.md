@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Trees Did Not Want to Use the Stairs, The Second O Has Fallen Over Again, We Very Nearly Had It That Time, Mind Your Knees in the Tunnel, Please, It Is Only a Bend, It Will Be Over Soon, Somebody Has to Go Out and Hit It** (2026-12-25), six cells:
+
+- **The Trees Did Not Want to Use the Stairs**: A block of flats with a whole tree on every other balcony, and one more tree going up on a crane.
+- **The Second O Has Fallen Over Again**: Enormous white letters standing on a hillside above a town, with one of them blown over on its back.
+- **We Very Nearly Had It That Time**: People with rakes round a village pond in the middle of the night, trying to get the moon out of it.
+- **Mind Your Knees in the Tunnel, Please**: A railway in a garden with an engine no bigger than a dog, and grown men sitting on the carriages with their knees up.
+- **It Is Only a Bend, It Will Be Over Soon**: The kitchen and dining car of an express train going round a bend, with all of the soup on one side.
+- **Somebody Has to Go Out and Hit It**: A weather station chained to the very top of a mountain, with ice growing sideways on everything and one man outside with a hammer.
+
 **He Was in the Middle of Describing a Cloud, The Last One In Has to Sweep It, They Cannot Hear the Music Up There, Breathe In to Go Upstairs, Whatever Happens, Leave the Plug In, If There Is a Hole in It, Now Is the Time to Say** (2026-12-25), six cells:
 
 - **He Was in the Middle of Describing a Cloud**: The head of a poet as big as a house, lying in the long grass of a park and looking up, with children sitting all over him.
