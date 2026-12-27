@@ -85,6 +85,7 @@ every candidate, by the search itself):
 | Candidate | Seeds | Match | Composite (by seed) | Blasts a seat a minute I1 / I2 / I3 / I4 | Petals a seat a minute I1 / I2 / I3 / I4 | Won (s) |
 |---|---|---|---|---|---|---|
 | shipped | 1, 2, 3 | 300 s | **0.983** (0.787, 1.188, 0.925) | 0.683 / 0.85 / 0.55 / 0.75 | 0.017 / 0.017 / 0.067 / 0.083 | none |
+| `aiScanRange` 2000 | 1, 2, 3 | 300 s | **0.858** (0.938, 0.675, 0.688) | 0.667 / 0.6 / 0.517 / 0.617 | 0.1 / 0.05 / 0.0 / 0.05 | none |
 <!-- podhunt-search-table:end -->
 
 **What the 300 s baseline shows (shipped, Legendary, seeds 1, 2, 3).** Composite by seed 0.79, 1.19 and 0.93: the
