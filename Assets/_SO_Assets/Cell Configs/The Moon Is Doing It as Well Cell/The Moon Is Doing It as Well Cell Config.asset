@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Moon Is Doing It as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Moon Is Doing It as Well
+  Description: It did not hit him. Everybody says that it did, and it did not, he was having tea. He was only in the garden because there was a plague and they had shut the school. And he saw it come down and he thought, why does it always go down. Why does it not go a bit to the side. And he thought, does it get to the top of the tree? It does. Does it get to the top of a hill? It does. So where does it stop? And he looked up and there was the moon. And it had not come down. And that is the good bit, because he thought, yes it has. It is coming down right now. It is falling the whole time, only it is going along so fast that it keeps on missing us. I had to have that done with a ball on a string. And the tree fell over in a storm, that was two hundred years ago, and nobody took it away. And it grew up again out of its own side. And it still has apples on, they are green and a bit red and they are for cooking. You can go and stand there. And they took a piece of it up in a rocket, so that it could be the one bit of that tree that did not come down. And it did not, it floated about. But it was falling. It was falling just as much as the apple. It kept missing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dcaf425b591a79c1b0deb3a91c945fe5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04a7f64efd8c7c0bad2f63445318fea5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 25575200
+    RestlessExitVolume: 25572000
+    FrenzyEnterVolume: 25622600
+    FrenzyExitVolume: 25613000
