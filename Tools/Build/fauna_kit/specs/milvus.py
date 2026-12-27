@@ -64,7 +64,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Claw{j}{k}", f"Side{k}" if j < 2 else f"Fan{k}", [near(front if j < 2 else hem, P(r, z)), P((r + u) / 2 + 0.6, (z + v) / 2 + 0.4), P(u, v)], (2.0, 1.1), 1.8))
     tail_ = shape(f"Hind{k}", core, [P(0.6, -52.0), P(4.6, -50.0), P(7.0, -58.0), P(10.0, -70.0), P(15.0, -84.0), P(8.0, -80.0), P(0.6, -76.0), P(0.6, -64.0)], (1.8, 1.5), 1.9)
     limbs.append(tail_)
-    K.stout([f"Side{k}", f"Fan{k}"], limbs, membranes, a, (0.9, 0.6), every=2.6)
+    K.stout([f"Pad{k}", f"Side{k}", f"Fan{k}"], limbs, membranes, a, (1.3, 0.9), every=2.6)
     prisms += K.plates(front, (0.30, 0.44, 0.58, 0.72, 0.86), (0.5, 1.5, 2.8)) + K.plates(tail_, (0.35,), (0.5, 1.4, 2.6))
 for k in range(N):
     for part in (f"Mask{k}", f"Dome{k}", f"Hind{k}"):

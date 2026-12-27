@@ -105,7 +105,7 @@ for k, a in enumerate(K.angles(N)):
 {marks}    rear = shape(f"Hind{{k}}", core, [{tail}], (1.6, 1.3), 1.8)
     limbs.append(rear)
     prisms += K.plates(front, {plates}, (0.5, 1.5, 2.8)) + K.plates(rear, (0.3,), (0.5, 1.4, 2.6))
-    K.stout([{stout}], limbs, membranes, a, (0.9, 0.6), every=2.6)          # a dark wing's edges, wide enough to see
+    K.stout([{stout}], limbs, membranes, a, (1.3, 0.9), every=5.0)          # the body's and the wings' edges, wide enough to see
 for k in range(N):
     for part in ({solid},):
         K.fill(part, limbs, membranes, prisms)
@@ -177,7 +177,7 @@ def write(bird):
         marks += f'    limbs.append(rib(f"Claw{j}{{k}}", {parent}["name"], [near({parent}, P{tuple(root)}), P{middle}, P{tuple(tip)}], (2.0, 1.2), 1.8))\n'
     solid = [f'f"{n}{{k}}"' for n in bird["patches"]] + ([] if bird.get("dark_tail") else ['f"Hind{k}"'])
     f = [quoted(x) for x in bird["forms"]]
-    stout = ['f"Side{k}"', 'f"Fan{k}"'] + [f'f"Claw{j}{{k}}"' for j in range(len(bird.get("fingers", ()))) if bird.get("stout_fingers")]
+    stout = ['f"Pad{k}"', 'f"Side{k}"', 'f"Fan{k}"'] + [f'f"Claw{j}{{k}}"' for j in range(len(bird.get("fingers", ()))) if bird.get("stout_fingers")]
     return SPEC.format(
         doc=bird["doc"].strip(), long=float(bird["long"]), body=float(bird.get("body", 9.0)), head=points(bird["head"]),
         front0=tuple(bird["front"][0]), front=points(bird["front"][1:]), hem0=tuple(bird["hem"][0]), hem=points(bird["hem"][1:]),

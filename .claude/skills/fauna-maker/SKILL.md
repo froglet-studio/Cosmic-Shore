@@ -1053,6 +1053,7 @@ from the `--in-game` picture, in two drafts at most):
   - Ducks are the hardest: only a head pattern nobody else has worked (bufflehead). Egyptian goose and king eider were dropped.
   - When both judges agree on ANOTHER bird the game lacks, that is the bird you drew: check the name and make it that one (Abdim's stork, woodchat
     shrike, long-tailed sylph, brown booby and Wilson's petrel all came about so).
+- **A dark body still needs an edge you can see.** In Amoebius (2026-12-27) the mockingbird was two wings and a tail: its outline was a hairline. `K.stout([Pad, Side, Fan], limbs, membranes, a, (1.3, 0.9), every=5.0)` draws the outline of head, body and tail as a band and costs few vertices; 33 birds were redone so. `flyer.py` does it by itself. Photograph one of every new kind in the game before drawing twenty.
 - **A bird drawn from above is a sheet of paper from the side: bank it** with `P = K.aloft(a)` in place of `K.polar` (one wing up, the other
   down; both up in a V breaks L6, the body must not have an up). Its dark wing edges are hairlines in the game: `K.stout([...], a, (0.9, 0.6),
   every=2.6)` makes them solid. At (2.6, 1.2) a judge took them for extra limbs and named three of seven; at 0.9 two judges named all six.

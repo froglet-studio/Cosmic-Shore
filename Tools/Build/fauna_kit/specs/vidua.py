@@ -52,7 +52,7 @@ for k, a in enumerate(K.angles(N)):
     rear = shape(f"Hind{k}", core, [P(1.0, -41.0), P(2.8, -41.0), P(6.0, -56.0), P(9.4, -76.0), P(10.0, -96.0), P(9.0, -114.0), P(8.0, -113.0), P(8.6, -96.0), P(8.0, -77.0), P(4.6, -57.0)], (1.6, 1.3), 1.8)
     limbs.append(rear)
     prisms += K.plates(front, (0.3, 0.44, 0.58, 0.72, 0.86), (0.5, 1.5, 2.8)) + K.plates(rear, (0.3,), (0.5, 1.4, 2.6))
-    K.stout([f"Side{k}", f"Fan{k}", f"Claw0{k}"], limbs, membranes, a, (0.9, 0.6), every=2.6)          # a dark wing's edges, wide enough to see
+    K.stout([f"Pad{k}", f"Side{k}", f"Fan{k}", f"Claw0{k}"], limbs, membranes, a, (1.3, 0.9), every=5.0)          # the body's and the wings' edges, wide enough to see
 for k in range(N):
     for part in (f"Nose{k}", f"Rim{k}", f"Dome{k}", f"Band{k}",):
         K.fill(part, limbs, membranes, prisms)

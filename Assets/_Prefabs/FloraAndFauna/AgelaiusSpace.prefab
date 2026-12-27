@@ -1414,7 +1414,7 @@ Transform:
   m_GameObject: {fileID: 524271672168157767}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.037961, y: 38.359061, z: -23.972453}
+  m_LocalPosition: {x: -12.041679, y: 38.786595, z: -24.146172}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1447,7 +1447,7 @@ Transform:
   m_GameObject: {fileID: 668777902137476466}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.458414, y: -14.210149, z: 17.83781}
+  m_LocalPosition: {x: 2.454696, y: -14.06722, z: 17.569223}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1535,7 +1535,7 @@ Transform:
   m_GameObject: {fileID: 69020762970918915}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.458414, y: 14.210149, z: -17.83781}
+  m_LocalPosition: {x: -2.454696, y: 14.06722, z: -17.569223}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2399,7 +2399,7 @@ MonoBehaviour:
   - {fileID: 832938107656434161}
   - {fileID: 62031801363603422}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 64.58
+  reach: 62.913
   lagSeconds: 0.21
   maxLag: 0.32
   springHz: 0.91
@@ -2413,11 +2413,11 @@ MonoBehaviour:
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
   turnLength: 128.96507
-  turnCentre: {x: 0, y: 0, z: -52.099888}
+  turnCentre: {x: 0, y: 0, z: -52.099873}
   turnSmoothing: 0.1
   riderTurnBasis:
   - 0.126283
-  - -0.155296
+  - -0.155297
   - -0.274606
   - -0.127834
   - 0.112892
@@ -2445,11 +2445,11 @@ MonoBehaviour:
   - -0.321578
   - -0.194644
   - 0.11858
-  - -0.126938
+  - -0.126937
   - 0.129697
   - -0.10167
   - 0.031717
-  - -0.184796
+  - -0.184797
   - -0.342137
   - -0.220025
   - 0.120862
@@ -2483,7 +2483,7 @@ MonoBehaviour:
   - 0.040824
   - -0.080221
   - -0.345277
-  - 0.136172
+  - 0.136171
   - 0.070203
   - 0.015715
   - -0.096249
