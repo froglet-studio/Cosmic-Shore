@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Full of Bags Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Full of Bags
+  Description: The core is the bag that all of the other bags go in. Every one of them was too good to throw away. There is one from the shoe shop, and one from the seaside, and one from a shop that has been shut for eleven years. They do not come out again. More go in on a Friday. There are bags in there that have got bags in them, and she thinks that one of those is this one. She only wanted a small one, for the sandwiches. She has got hold of a handle and pulled, and there was another bag on the end of it, and there was another one on the end of that. They go back a very long way now, and they are still coming. She has filled the kitchen. She will have to put them all back, and the only way to do that is with a foot. Then she will go to the shop. She will be at the front of the queue before she thinks of it, and they are five pence.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53bfe37920ff58b9067a4b2d5067c610, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 356baf5e5464c6a41090a2fe324df5fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 105649200
+    RestlessExitVolume: 105646000
+    FrenzyEnterVolume: 105703600
+    FrenzyExitVolume: 105694000

@@ -65,6 +65,33 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Twenty-two more caves, from He Said Nine Minutes to It Is Full of Bags (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **He Said Nine Minutes**: what is the big button, and how long does it give?
+2. **Butter Side Down, Every Time**: what are they testing, and which side is down?
+3. **She Was Waving at Somebody Behind Him**: who is she waving at, and who waved back?
+4. **It Is a Black One with a Scarf in the Sleeve**: what is on the bed, and which one is hers?
+5. **It Does Say**: what does the door say, and what is everybody doing?
+6. **There Is Nothing for Your Face to Do**: what is the core, and what is the one in the middle doing?
+7. **It Is Still Up There**: what is up there, and who said it?
+8. **He Is Not Going Back for a Second Go**: what is he carrying, and how many times will he go?
+9. **That Is Not What I Sound Like**: what is he listening to?
+10. **He Has Turned Round as if He Forgot Something**: what has he just walked past?
+11. **They Are Both Going Left**: why can neither of them get by?
+12. **A Hair to the Left**: which side is hot, and how far do you turn it?
+13. **It Is Either Eggs or Egypt**: what does the note say?
+14. **He Was Only Looking**: what has he picked up, and what will happen to it?
+15. **Did I Turn the Oven Off**: what is he thinking of, and where is he?
+16. **It Is Only a Very Small One**: what are we inside of, and what is in it with us?
+17. **He Is Very Interested in His Shoes**: what is in the tin, and why is he looking at his shoes?
+18. **It Must Do Something**: what does the switch do?
+19. **He Is Still Quite a Long Way Off**: who holds the door, and how far off is the other man?
+20. **It Goes Da Da Da**: what are they trying to find, and what are they all doing?
+21. **Nobody Has Ever Folded One**: what is the core, and what is on the blackboard?
+22. **It Is Full of Bags**: what is in the bag?
+
 ### 🔴 Nineteen more caves, from Somebody Has Had Four Minutes Out of It to His Knee Says Rain (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
