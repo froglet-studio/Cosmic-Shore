@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Was Like That When I Opened It to That One Is Mine, No, That One Is Mine (2026-12-27, `claude/forest-cells-142`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{lacebarkwood,treepenswood,dogwoodwood,leaningtowerwood,catalpawood,balloonwood,tongueleafwood,firedrillwood,stavechurchwood,sugarpinewood,tumblingtowerwood,stickraceriverwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was Like That When I Opened It: in under the edge of it, and up through the holes, and over the light and down again, and do not snag it, and do not say anything to the stick.
+- [ ] It Is Not Meant to Be Anything: along the line, out and in and out again, right round the light, and do not take your pencil off, and it is not meant to be anything.
+- [ ] The Bark Is a Great Deal Worse: in between the shelves, over the shirts and under the shirts, right round the light, and bring it back, and drop it.
+- [ ] Left a Bit, No, Your Left: in through the arches, and round and up and out at the top where the bells are, and down the leaning side, and left a bit, and hold it, hold it, and there.
+- [ ] Nobody Has Ever Found Out What They Are For: in through the beans, and they all go, and it is like somebody looking for the scissors, and round behind the light, and out, and they are still going.
+- [ ] What Is It, It Is a Dog, They Are All Dogs: along the sausages, round and over and round, and mind the gorse, and what is it, it is a dog, they are all dogs.
+- [ ] There Was a Wood Here Once, Look: in low along the leaf, from the stalk up to the tip and over on to the next one, right round the light, and it is not white at all when you get close.
+- [ ] Walk, Leave It, You Can Get It Afterwards: down the stair, round and round and round the light, one hand on the rail, and walk, and leave it, you can get it afterwards.
+- [ ] They Kept the Dragons on, to Be on the Safe Side: in at the door, and up between the posts, roof over roof over roof, right round the light, and out by the dragon, and nod.
+- [ ] He Put Them Right at the End, Where You Can Not Reach: round in between the cones, they all swing, and past the end of the thin part of the bough, right round the light, and hold your arms out, and wait.
+- [ ] You Touched It, So You Have to Take That One: in by the holes, up and across and out at the top, right round the light, and do not touch the sides, because if you touch it you have to take it.
+- [ ] That One Is Mine, No, That One Is Mine: in under the bridge, along with the sticks, right round the light, and out from under the other side, and hang over, and there, look, no, there.
+
 ## 🔴 Twelve forests, South Is the Warm One, Is It to He Is All of the Sad Ones (2026-12-27, `claude/forest-cells-141`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{flyingsouthwood,waterpolowood,skatingwood,curtaincallwood,gorsewood,funnymirrorswood,teakwood,surfwood,tapawood,soapberrywood,nipawood,ebonywood}.py`.
