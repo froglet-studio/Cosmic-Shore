@@ -17381,6 +17381,21 @@ And ten more, from an owl in a Christmas tree to a frog and a rocket:
 
 They ask for a slide, a toy boat, a trombone, an underground carriage, a very big cup, and a car.
 
+And ten more, from a bat on a rocket to pigeons in cowboy hats:
+
+- **It Had Found Somewhere to Hang On**: a bat holding on to the outside of a rocket's big tank, with the core inside it.
+- **It Was Here in October**: a bison standing over the core, sweeping the snow out of the way with its face.
+- **Has He Got Anything to Say**: a cockerel in the dock on one side of the core, and a judge in a big wig on the other.
+- **Has It Gone**: a cheetah on the roof of a safari car, looking in upside down at people sitting very still.
+- **He Is With the Bride**: a llama in a top hat and a bow tie, and the core is the knot in the tie.
+- **It Has Got Them Trained**: a swan with its neck over the core, pulling a rope to ring for its lunch.
+- **It Heard You Put Your Sandwich Down**: the face of a great grey owl, rings and rings of it, with the core in the middle.
+- **They Think It Was the Butler**: three owl chicks on a window sill, and the core is the television.
+- **It Only Wanted the End One**: a kookaburra with a whole string of sausages coming out of its beak, round the core and down to the barbecue.
+- **It Came Up and Asked Him for a Light**: three pigeons in cowboy hats on a sign with light bulbs round it.
+
+They ask for a rocket, a judge's bench, a safari car, a top hat, a bell, a television, a barbecue, and very small cowboy hats.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
