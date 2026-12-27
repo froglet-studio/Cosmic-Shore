@@ -124,7 +124,7 @@ still use their abilities, but those abilities can not harm").
 | 2 | The pilot who lands a bend gets no sign that the rival is silenced. Only the victim's own screen shows it | SILENCE.md section 5: "a rival's or an AI's silence changes nothing on your screen" |
 | 3 | A silenced Dolphin that flies into a crystal still spends the crystal and its whole banked energy on a blast that does nothing | `VesselExplosionByCrystalEffectSO.Execute` reads no silence. By the 2026-10-20 ruling this is intended; it is harsh on a hull whose only weapon costs a crystal |
 | 4 | Echo Sight (the Dolphin's Charge ability) lights targets for a silenced pilot as if the blast would work | `EchoSightActionExecutor` reads no silence |
-| 5 | The AI does not know either: a silenced AI still races for the crystal, and no AI presses a silenced rival | `BendsController` has no `VesselSilence` read; Jackstraw, Kelpwood, Standoff, Riposte and Corona's hunters do (`silencedFocus`) |
+| 5 | The AI does not know either: a silenced AI still races for the crystal, and no AI presses a silenced rival | **changed 2026-12-27**: the aim provider reads `VesselSilence` (a silenced AI stops aiming at pilots; a silenced rival is preferred by `aiAimSilencedFocus` 2). A silenced AI still flies to crystals. BENDS.md "the AI reads silence" |
 
 Number 4 and number 3 are changes to what an ability does: the vessel's, and Garrett's to rule (decision 2).
 Number 5 is the AI's skill, not the vessel: next piece (size S-M).
@@ -265,7 +265,7 @@ the course tables, which these changes do not touch.
 | # | Piece | Size | Waits for |
 |---|---|---|---|
 | 1 | Switchback: rings face the sling, Time crystals on the sling line | S | written here, unchecked |
-| 2 | The Bends: the card says it; then the AI reads silence | S, then S-M | card text written here; AI next |
+| 2 | The Bends: the card says it; then the AI reads silence | S, then S-M | both written (AI 2026-12-27), not flown in Unity |
 | 3 | Simulator and course tests on the shipped Dolphin (781 u/s, x1.375), bands re-read | M | nothing; do before any AI work |
 | 4 | Switchback AI learns the sling (hold, release aim, re-drift), then Regatta | L | 3, and Compute or a hand run |
 | 5 | Mass-Space: Rampage on the brood rule, four rungs, generator, tests | L (2-3 sessions) | decision 1 |
