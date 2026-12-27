@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -462,6 +463,7 @@ def build(w):
     callers(w)
     night(w)
     core(w)
+    air.fill(w, "key", "river", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boat")
     land.first(w, "fish", "postman", "dog", "bell", "key", "flower", "lantern", "mat", "door", "step", "frame", "sail", "boat", "pot", "rain", "moon", "sunset", "evening", "night", "core", "core")
     room.open_starts(w)
 

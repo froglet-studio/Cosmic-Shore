@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -273,6 +274,7 @@ def build(w):
     bundles(w)
     street(w)
     core(w)
+    air.fill(w, "sock", "washing", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "people", "beaten", "splash", "suds", "tub", "line", "wash", "post", "flame", "copper", "steam", "pole", "bundle", "river", "street", "core")
     room.open_starts(w)
 

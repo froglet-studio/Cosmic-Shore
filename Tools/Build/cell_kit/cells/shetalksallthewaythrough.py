@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -404,6 +405,7 @@ def build(w):
     church(w)
     country(w)
     core(w)
+    air.fill(w, "chair", "flags", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="lamp")
     land.first(w, "dog", "watcher", "hat", "arm", "man", "machine", "beam", "neighbour", "chair", "screen", "window", "house", "roof", "church", "wall", "cypress", "square", "vines", "core", "core")
     room.open_starts(w)
 

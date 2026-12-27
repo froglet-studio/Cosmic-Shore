@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -286,6 +287,7 @@ def build(w):
     vines(w)
     ground_(w)
     core(w)
+    air.fill(w, "barrel", "flags", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="boot")
     land.first(w, "people", "splash", "bucket", "juice", "pipe", "tub", "hoop", "stave", "leg", "grape", "floor", "lid", "barrel", "bunch", "leaf", "post", "earth", "core")
     room.open_starts(w)
 

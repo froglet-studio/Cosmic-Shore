@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -441,6 +442,7 @@ def build(w):
     heaps(w)
     orchard(w)
     core(w)
+    air.fill(w, "barrel", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="wheel")
     land.first(w, "collar", "hat", "arm", "man", "wasp", "juice", "hanging", "lever", "horse", "axle", "stone", "trough", "vat", "cheese", "bed", "apple", "trunk", "leaves", "window", "house", "wall", "roof", "yard", "land", "core", "core")
     room.open_starts(w)
 

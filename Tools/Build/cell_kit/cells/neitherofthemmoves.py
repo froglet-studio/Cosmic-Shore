@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -296,6 +297,7 @@ def build(w):
     furrows(w)
     country(w)
     core(w)
+    air.fill(w, "wheel", "rope", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="sheep")
     land.first(w, "people", "plough", "engine", "drum", "wheel", "wire", "gull", "furrow", "stubble", "smoke", "lane", "grass", "core")
     room.open_starts(w)
 

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -276,6 +277,7 @@ def build(w):
     melons(w)
     farm(w)
     core(w)
+    air.fill(w, "gulls", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="house")
     land.first(w, "people", "ladder", "door", "band", "top", "tower", "bird", "house", "melon", "path", "melons", "core")
     room.open_starts(w)
 

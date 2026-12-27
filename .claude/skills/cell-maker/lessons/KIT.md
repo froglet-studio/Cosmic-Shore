@@ -41,3 +41,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   so in the sign's own axes (normal n, up u) the reader's right is `cross(n, u)`. Check with a 9 or a P, which look wrong at once.
 - **Plates that cross at one point take each other out.** A star is five short spokes that start a little way out from the middle, and a small hoop needs a radius of 18 or more with six sides, or its plates go.
 - **A plate laid along a bend must be no longer than its step along the bend**, or every second one is removed.
+- **The `hoop` helper copied from cell to cell takes (tall, thick), and works out the length along the ring itself.** Give it the length and it makes blocks that clip each other. To lay a ring flat (a clock face, a table, a hat brim) pass `tilt=99`; its `flat` squashes the ring and does not lay it down.

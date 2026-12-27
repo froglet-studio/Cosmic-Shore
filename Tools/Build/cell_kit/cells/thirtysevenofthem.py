@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -360,6 +361,7 @@ def build(w):
     mountain(w)
     slopes(w)
     core(w)
+    air.fill(w, "snowman", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="drum")
     land.first(w, "hat", "head", "arm", "man", "tusk", "trunk", "ear", "rug", "snow", "tower", "elephant", "spear", "peak", "rock", "stone", "fir", "path", "land", "core", "core")
     room.open_starts(w)
 

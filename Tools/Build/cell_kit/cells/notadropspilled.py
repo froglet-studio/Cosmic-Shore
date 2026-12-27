@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -291,6 +292,7 @@ def build(w):
     cafes(w)
     city(w)
     core(w)
+    air.fill(w, "bottle", "road", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="cup")
     land.first(w, "glass", "bottle", "bow", "tray", "apron", "waiter", "banner", "customer", "table", "chair", "awning", "pane", "roof", "front", "tree", "road", "square", "core")
     room.open_starts(w)
 

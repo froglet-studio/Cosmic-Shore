@@ -71,3 +71,9 @@ rich with it in one day. What worked:
 - **A road or a river in a team's colour wants nothing under it.** Leave the ground out along its line, or the overlap takes half of its plates and it reads as crumbs.
 - **Cut the world in two colours along the line that is flown.** Purple country to the left, teal to the right and an orange road between them reads from outside and from the cockpit,
   where the same three teams scattered evenly are confetti.
+- **Put the pilot inside the subject, and the core at its heart.** An onion, a telescope, a pie, a quilt, a loaf: the subject is a wall at 850 to 1,050 u that goes
+  right round, and the street stands on the core. Bare views fell to 5 to 14 in 100 with nothing scattered in the air (a subject on top of the core left 28 to 62).
+  Twenty-four were made in a day (`onionskies`, `raincathedral`, `piedish`, `daybasket`). Leave one real way out (the slits of a pie, the crack of an egg): it gives the eye a direction.
+- **Such a wall wears team colours, in large fields.** An egg and a flour sack in pale blue were grey rooms; the same walls in broad bands or ticking stripes read at once.
+  Keep one field of it for the story (the hot end of the pipes, the clean half of the moon).
+- **`air.py` fills what is still bare**: `air.fill(w, "thing", "way", hues, SHOTS, SEED)`, last in `build`, after the core. Choose the thing from the story, never the same pair for two cells.

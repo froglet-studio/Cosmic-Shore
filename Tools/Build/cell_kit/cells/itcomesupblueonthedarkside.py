@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -450,6 +451,7 @@ def build(w):
     block(w)
     moon(w)
     core(w)
+    air.fill(w, "cheese", "road", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="moon")
     land.first(w, "lamp", "mouse", "taster", "miner", "wire", "rail", "wedge", "truck", "flag", "cheese", "rind", "earth", "crumb", "hollow", "moon", "core", "core")
     room.open_starts(w)
 

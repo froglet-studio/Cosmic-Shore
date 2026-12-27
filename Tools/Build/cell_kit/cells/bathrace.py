@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -319,6 +320,7 @@ def build(w):
     track(w)
     floor(w)
     core(w)
+    air.fill(w, "duck", "flags", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="cog")
     land.first(w, "people", "racer", "wheel", "whoosh", "straw", "banner", "gate", "stand", "bale", "road", "post", "grass", "core")
     room.open_starts(w)
 

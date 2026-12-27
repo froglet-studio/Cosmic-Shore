@@ -78,3 +78,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   round a box, and he reads from every side; two raised fingers with the core between them are a wall with a hole in it (Pyramus).
 - **Lay a wall or an arch before the bricks that cross it, and keep a fire low in front.** Fortunato's arch was clipped away whole by
   its own bricks, and the Snow Maiden stood behind flames until the front ones came down to her knees.
+- **Inside a wall, measure the camera's distance from the core before you trust "clear".** A finder that looks for open space likes it best outside the wall. Keep the camera 100 u inside it.

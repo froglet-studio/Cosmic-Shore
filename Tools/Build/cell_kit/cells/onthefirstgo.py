@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -325,6 +326,7 @@ def build(w):
     cranes(w)
     yard(w)
     core(w)
+    air.fill(w, "bottle", "flags", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="trumpet")
     land.first(w, "people", "bottle", "string", "funnel", "screw", "bridge", "rail", "chain", "hull", "deck", "stand", "crane", "way", "prop", "splash", "quay", "river", "yard", "core")
     room.open_starts(w)
 

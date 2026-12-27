@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -243,6 +244,7 @@ def build(w):
     counting(w)
     river(w)
     core(w)
+    air.fill(w, "fish", "river", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="boat")
     land.first(w, "people", "fish", "booth", "lip", "fall", "pool", "water", "tower", "road", "dam", "lake", "pillar", "river", "core")
     room.open_starts(w)
 

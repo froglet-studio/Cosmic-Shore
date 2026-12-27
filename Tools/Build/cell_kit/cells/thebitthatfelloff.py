@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -302,6 +303,7 @@ def build(w):
     plinth(w)
     towers(w)
     core(w)
+    air.fill(w, "bell", "rope", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="bucket")
     land.first(w, "candle", "altar", "clapper", "people", "relief", "crown", "piece", "bell", "floor", "plinth", "slit", "onion", "wall", "fir", "square", "core")
     room.open_starts(w)
 

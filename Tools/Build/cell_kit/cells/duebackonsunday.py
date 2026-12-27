@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -420,6 +421,7 @@ def build(w):
     children(w)
     desert(w)
     core(w)
+    air.fill(w, "book", "road", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="camel")
     land.first(w, "eaten", "head", "hat", "arm", "man", "book", "box", "neck", "hump", "body", "leg", "rope_", "mast", "tent", "palm", "window", "house", "roof", "land", "core", "core")
     room.open_starts(w)
 

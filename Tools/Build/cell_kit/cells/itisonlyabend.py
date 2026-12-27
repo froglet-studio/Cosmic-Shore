@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -447,6 +448,7 @@ def build(w):
     carriage(w)
     outside(w)
     core(w)
+    air.fill(w, "teapot", "train", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="cup")
     land.first(w, "soup", "plate", "tray", "chefhat", "pot", "pan", "lampshade", "guest", "hat", "arm", "man", "seat", "cloth", "range", "door", "under", "floor", "side", "ceiling", "bridge", "tree", "window", "house", "wall", "roof", "river", "land", "core", "core")
     room.open_starts(w)
 

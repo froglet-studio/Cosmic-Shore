@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -453,6 +454,7 @@ def build(w):
     pier(w)
     rest(w)
     core(w)
+    air.fill(w, "hat", "flags", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="trumpet")
     land.first(w, "eye", "bell", "ear", "hoof", "brim", "donkey", "uncle", "deckchair", "brolly", "dome", "pier", "window", "door", "house", "roof", "foam", "sand", "sea", "land", "core", "core")
     room.open_starts(w)
 

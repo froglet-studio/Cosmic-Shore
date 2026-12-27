@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -319,6 +320,7 @@ def build(w):
     fish(w)
     bottom(w)
     core(w)
+    air.fill(w, "anchor", "shoal", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="shell")
     land.first(w, "man", "chain", "fish", "weed", "arm", "hull", "shadow", "light", "sand", "core")
     room.open_starts(w)
 

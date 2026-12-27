@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -293,6 +294,7 @@ def build(w):
     signal(w)
     hills(w)
     core(w)
+    air.fill(w, "star", "rope", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="note")
     land.first(w, "people", "cable", "bow", "dome", "line", "bridge", "tower", "block", "edge", "mesh", "signal", "palm", "hill", "core")
     room.open_starts(w)
 

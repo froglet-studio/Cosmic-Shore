@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -358,6 +359,7 @@ def build(w):
     gulls_and_boats(w)
     ground_and_sea(w)
     core(w)
+    air.fill(w, "lamp", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="gulls")
     land.first(w, "people", "lamp", "glass", "window", "door", "tower", "balcony", "jack", "beam", "track", "sleeper", "ram", "pond", "duck", "chair", "bicycle", "house", "roof", "trunk", "leaf", "sail", "boat", "gull", "boulder", "cliff", "path", "sea", "grass", "core")
     room.open_starts(w)
 

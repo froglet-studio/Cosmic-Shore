@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -441,6 +442,7 @@ def build(w):
     tent(w)
     fair(w)
     core(w)
+    air.fill(w, "wheel", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="star")
     land.first(w, "lady", "rider", "bike", "streak", "foot", "net", "lamp", "pole", "crowd", "seat", "tent", "window", "wheel", "van", "ring", "grass", "core", "core")
     room.open_starts(w)
 

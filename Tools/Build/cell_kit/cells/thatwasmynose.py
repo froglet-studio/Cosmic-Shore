@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -288,6 +289,7 @@ def build(w):
     race(w)
     shores(w)
     core(w)
+    air.fill(w, "hat", "flags", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="duck")
     land.first(w, "person", "paddle", "swimmer", "canoe", "funnel", "ferry", "post", "banner", "towel", "splash", "sea", "beach", "land", "core")
     room.open_starts(w)
 

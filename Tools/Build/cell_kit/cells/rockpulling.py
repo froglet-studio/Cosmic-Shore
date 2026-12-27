@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -327,6 +328,7 @@ def build(w):
     hung(w)
     shop(w)
     core(w)
+    air.fill(w, "shell", "rope", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="letter")
     land.first(w, "letter", "middle", "stick", "people", "rock", "sugar", "pan", "box", "coil", "steam", "tile", "core")
     room.open_starts(w)
 

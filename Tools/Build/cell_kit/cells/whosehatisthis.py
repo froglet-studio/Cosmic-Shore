@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -413,6 +414,7 @@ def build(w):
     cloister(w)
     lawn(w)
     core(w)
+    air.fill(w, "hat", "flags", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="book")
     land.first(w, "hat", "arm", "man", "tassel", "board", "cap", "hood", "gown", "camera", "arch", "stone", "pane", "corner", "belfry", "bell", "tiles", "tree", "window", "house", "roof", "land", "core", "core")
     room.open_starts(w)
 

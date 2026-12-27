@@ -96,3 +96,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   (`bands(u / (len(P) - 1), e)`), and look for the great limb's own colour in the first picture before you judge its shape.
 - **A smooth skin beats a ragged one.** Lola Montez's skirts were loose tiles until each plate lay along the line from its tier's waist
   to its hem, with its face at right angles to that line; after that the same plates were cloth.
+- **Rings round one point make the strongest wall.** Colour the inside of a globe in bands that spread from ONE place in the story (where the gong was hit, the hinge, the plug hole), four or five courses to a band. `moonbell`, `clockspring` and `iceballroom` read at once from every camera; the same tiles mixed at random read as confetti.

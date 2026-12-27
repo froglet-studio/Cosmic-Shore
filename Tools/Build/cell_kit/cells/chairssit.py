@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -426,6 +427,7 @@ def build(w):
     stage(w)
     rest(w)
     core(w)
+    air.fill(w, "chair", "steps", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="hat")
     land.first(w, "key", "leg", "folk", "seat", "lamp", "piano", "pillar", "curtain", "stage", "tree", "carpet", "boards", "land", "core", "core")
     room.open_starts(w)
 

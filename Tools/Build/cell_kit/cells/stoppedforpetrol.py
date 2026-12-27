@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -393,6 +394,7 @@ def build(w):
     looking(w)
     country(w)
     core(w)
+    air.fill(w, "bottle", "road", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="car")
     land.first(w, "eye", "string", "feeler", "luggage", "wheel", "car", "caravan", "ribbon", "crown", "tail", "leg", "face", "door", "hole", "front", "neck", "guitar", "stalk", "prawn", "pineapple", "wool", "banana", "potato", "sign", "bush", "road", "dirt", "core")
     room.open_starts(w)
 

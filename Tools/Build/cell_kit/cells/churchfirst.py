@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -357,6 +358,7 @@ def build(w):
     road(w)
     leftover(w)
     core(w)
+    air.fill(w, "house", "road", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="bell")
     land.first(w, "window", "chimney", "smoke", "washing", "person", "spire", "tractor", "wall", "roof", "beam", "wheel", "rope", "pole", "wire", "mine", "leftover", "tree", "road", "hole", "field", "core")
     room.open_starts(w)
 

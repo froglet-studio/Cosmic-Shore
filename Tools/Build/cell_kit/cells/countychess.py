@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -485,6 +486,7 @@ def build(w):
     fronts(w)
     rest(w)
     core(w)
+    air.fill(w, "crown", "fence", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="house")
     land.first(w, "eye", "folk", "crown", "hand", "arm", "pond", "piece", "tree", "edge", "cloud", "window", "door", "house", "roof", "square", "land", "core", "core")
     room.open_starts(w)
 

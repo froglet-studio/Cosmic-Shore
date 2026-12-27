@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -330,6 +331,7 @@ def build(w):
     volcano(w)
     shore(w)
     core(w)
+    air.fill(w, "shell", "river", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="crab")
     land.first(w, "face", "hand", "head", "towel", "toes", "dial", "rim", "post", "stick", "brolly", "shovel", "lady", "mound", "lava", "smoke", "cone", "wave", "pine", "sand", "sea", "hill", "core")
     room.open_starts(w)
 

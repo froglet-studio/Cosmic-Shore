@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -448,6 +449,7 @@ def build(w):
     park(w)
     field(w)
     core(w)
+    air.fill(w, "wheel", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="car")
     land.first(w, "hat", "arm", "man", "flag", "camera", "last", "tread", "hop", "arch", "wheel", "car", "sign", "tyre", "tree", "window", "house", "roof", "land", "core", "core")
     room.open_starts(w)
 
