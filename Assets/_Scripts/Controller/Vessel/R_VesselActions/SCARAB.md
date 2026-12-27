@@ -2339,7 +2339,7 @@ Map asset: `Assets/Resources/ElementalAbilityMaps/Scarab.asset` (exact folder + 
 > | **Charge (1)** | **Shove** (the juke's blast) | **Cooldown** 2.5 s → **1.25 s** at Charge 10 (`ScarabCavitationBlast.cooldownSeconds` × `cooldownScale`, an `ElementalFloat` ×1 → ×0.5 floored ×0.25 on `Scarab.prefab`; re-cut 2026-11-11, see the note below) | **Backdraft** — the plate mirrors about its start plane: push and pull (§3.9) |
 > | **Mass (2)** | **Switch** | Ring aperture (`switchScale` 1 → 2.5) | **Sun Cores** — a scored switch's dais raises its super-shielded suns (`ScarabSwitch.LaysDaisElement`); without it only the wings rise |
 > | **Space (3)** | **Nucleus Seeding** | Seeded ball size ×1 → ×4 (`ScarabBallForge.SizeScaleFor`) | **Core Breaker** — the ball breaks super-shielded prisms (§4.1b) |
-> | **Time (4)** | **Throttle** | Top speed ×1 → ×1.5 | **Snap Dash** — 500 u/s, 5 s cooldown (§3.6) |
+> | **Time (4)** | **Throttle** | Top speed ×0.95 → ×1 (205 → 216 u/s; was ×1 → ×1.5 until the Regatta retune of 2026-11-18, `ThrottleScalerMultiplier` on `Scarab.prefab`), acceleration ×1 → ×2 (`accelerationScale`) | **Snap Dash** — 500 u/s, 5 s cooldown (§3.6) |
 >
 > The ball forge (crystal at full energy → a ball) is the omni-crystal ability and forges at ×1.
 > Cavitation Shear (`DevastatingOverride`) is retired.
@@ -2605,8 +2605,10 @@ populated, ≥2 material slots per hull MeshRenderer.
   more than a flash after the fact — but only while the intent exists.*
 - **Control hints**: LT → drift and A → switch derive automatically; RT → the
   Time entry's `Input` places the RT glyph on Throttle even with no `ShipActionSO` bound to the
-  event (the map is the hint system's first lookup, verified). The **juke has no hint address**
-  (§15).
+  event (the map is the hint system's first lookup, verified). The **juke has no input event** (the
+  stick is polled), so the Shove card names its control itself (2026-12-27): `ScarabHUDController.Initialize`
+  sets `HintBinding.PadRightStick` / `KeyRightStick` on the Charge card, drawn from the glyph set as
+  **RS** on a pad and **P L ; '** on a keyboard. The card stays unpressable (no `InputEvents` behind it).
 
 ---
 
@@ -2629,7 +2631,7 @@ the prefab becomes authoritative for them; until then, edit the C#.
 | Knob | Where | Value |
 |---|---|---|
 | `accelerationPerSecond` / `coastDragPerSecond` | transformer (C# initializer — see above) | 90 / 120 |
-| `baseTopSpeed` (Time-scaled ×1→1.5) | transformer (C# initializer — see above) | **216 → 324** |
+| `baseTopSpeed` × `ThrottleScalerMultiplier` (Time-scaled ×0.95 → ×1 on the prefab since 2026-11-18; was ×1 → ×1.5) | transformer (C# initializer — see above) × prefab | **205 → 216** (was 216 → 324) |
 | `DefaultMinimumSpeed` | prefab | 0 (throttle-off is a real stop) |
 | Pitch/Yaw/Roll · `RotationThrottleScaler` | prefab | 100/100/30 · 0.1 |
 | Drift single / sharp (`Mult`, damping) | drift SOs | 1.4, 0.5 / 1.8, 0.25 |

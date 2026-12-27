@@ -43407,3 +43407,28 @@ a synthetic race's timings, and `OneShotFrameGateTests` (4) on NUnit. The game i
 - [ ] Fly through a ruin at I4: impacts are heard, with no crackle or distortion.
 - [ ] Lay a hole beside your own trail: the prisms it eats are heard as a steady break-up, not a wall of noise.
 - [ ] Another mode (Sparrow full-auto, a blast in a forest): shots and breaks still sound full.
+
+## 🔴 Scarab: the Shove card names its control (2026-12-27, `claude/ys-scarab-1227-ece149`, NOT RUN IN EDITOR)
+
+**What changed.** The Scarab's Charge card (Shove) drew no control chip on any device, because the shove rides the
+right-stick dash and no input event names it. `ScarabHUDController.Initialize` now names the control on that card:
+**RS** on a gamepad, **P L ; '** on a keyboard (`HintBinding.PadRightStick` 15 / `KeyRightStick` 30, one new row in
+`Assets/Resources/ControlGlyphSet.asset`). No mechanic, control or number changed. `SCARAB.md` and the transformer's
+tooltip now state the shipped top speed (205 to 216 u/s over Time 0 to 10).
+
+**What ran outside Unity (Amoebius, not the editor).** The game's scripts compile, 0 errors. 343 edit-mode tests in the
+Scarab, control-chip and Switchback/Rally files ran: 333 pass, 10 fail, and the same 10 fail on `bleeding-edge`
+(`ScarabShoveCooldownTests` x4 "Scarab.prefab carries no ScarabCavitationBlast", `SwitchbackAISteeringTests` x5,
+`SwitchbackRuinsTests.I4LaysRuinsOnEveryCourse_InsideTheBudget`). The four games' asset generators match disk.
+No game was flown: the Amoebius player did not reach the menu on the test PC that day.
+
+**In the editor.**
+1. Compile: no red errors. Test Runner > EditMode > `ControlChipBindingTests` (12, one new:
+   `RightStickHasAGlyphOnBothDevicesButNoInput`), `ScarabShoveCooldownTests`, `SwitchbackAISteeringTests`,
+   `SwitchbackRuinsTests`. The last three are the ones that could not be judged outside Unity: say which fail here.
+2. Toy Box > Vessel Changer > Scarab, keyboard and mouse: the Shove card (first of the four, lower right) shows a
+   keycap reading **P L ; '**. Press one of those keys while moving: the hull dashes that way and the card greys for
+   about 4 seconds. Does the keycap fit the card, or is the label too wide?
+3. Same with a gamepad: the keycap reads **RS**; push the right stick to its rim.
+4. The other three cards still read SPACE / A (Switch), nothing (Nucleus Seeding), RSHIFT / RT (Throttle); the Drift
+   card beside the row reads LSHIFT / LT.
