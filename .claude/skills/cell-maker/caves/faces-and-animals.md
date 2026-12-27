@@ -193,3 +193,42 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Shark**: a profile. The snout goes across the view, a cone of nine rings, two rows of pale teeth, one eye and a fin behind; from the front it is a ball.
 - **Duck**: a round head, a bill of three plates that get wider, a body of four rows of twelve plates, three wing plates a side; body, head and bill each in a colour of their own.
 - **A beast curled round the core** goes BEHIND it: from the head in front on one side, round the back, to a thin tail in front on the other. Across the front it hides everybody. The head is half turned to the side, so that snout, horn and ear are outline, at 1.36 times life.
+
+## Faces on a ball, and animals at the front (2026-12-27, batches 384 to 395)
+
+- **A sleeping face on a plain pale ball** needs no more than two shut eyes (nine short plates each, with a few lashes) and a smile (a row of about thirteen), in the ball's own shape: it is the friendliest core there is, and costs almost nothing.
+- **A face on something close, low and small** (a loaf, a doll) must be drawn from its own place looking straight at the camera's true position, or it slides round the edge and cannot be read; on a gold surface its lines are PALE, never violet, or they vanish.
+- **An elephant that stands like a person**: a round head, a trunk in one thick tapering line of several points (the line tells its mood), fans of plates for ears with an inner row in a second colour, and a round body, each a flat colour.
+- **A walrus** is a gold muzzle of two balls under the eyes, pale whiskers out to the sides and two pale tusks; give the muzzle a colour that nothing else on the animal has.
+- **A frog** is a wide flat head of three ovals, two raised balls on top for eyes with a bright ring round each, and a mouth line of small plates that runs the whole width of the front.
+- **Features on a pale ball** want the bright cyan or the orange; violet on the pale blue cannot be read from the gate. The same goes for letters and numbers.
+- **A fox** is a round gold head with tall ears, white cheeks swept back and down, and a long nose of four rings that turn pale half way; the white tip on the tail finishes it. **A sheep** is a dark face with ears out level, in a heap of pale plates each turned its own way.
+- **A fish tail held in a beak or a hand** must hang DOWN and stay smaller than the animal's own eyes, or the eye reads it as part of the face.
+- **Penguins, or any birds in a uniform**, stand SIDE BY SIDE, never one behind another, or the queue reads as one animal.
+
+## Faces as big as the core, and the pair in front (2026-12-27, batches 396 to 407)
+
+- **An octopus**: a cyan ball with glasses (two rings joined by three plates), a smile, pale spots on top, and eight arms of rings that go down, out and up, each narrower to the end, with a row of small rings for the suckers. Each hand holds a thing that tells the story.
+- **A walrus**: two gold cushions of five rings, a round violet nose, seven pale whiskers a side, two tusks down to the floor, and a cap with a peak.
+- **A sleeping cat**: a gold ball, two ears of plates that get narrower, three stripes, shut eyes with lashes, a nose of three plates, a mouth of two hooks and three whiskers a side in four long plates.
+- **A chick**: a beak of seven rows, wide in the middle, with one pale row for the line between the halves. A flat pair of bars reads as a mouth and not as a beak.
+- **A crescent moon** is rows of plates between two circles; the eye goes in the thick part, not on the inside edge.
+- **A pigeon as tall as a man** needs a round head, two bands of colour at the neck and a breast of twelve rings. The small bird made bigger came out as a box.
+- **People made of dust**: a soft middle and about a hundred thin plates standing out every way, with round gold eyes. One of the best new makes of person, and it costs little.
+- **A goldfish, a pilot fish or any fish that stands up** in front: thirteen rings, pale at the front, eyes turned a little to the sides, a round mouth, and clothes.
+
+## Big heads that worked (2026-12-27, batches 408 to 419)
+
+- **A frog**: the eyes stand on TOP of the ball, two of 92, each with a lid round it, and the mouth is one violet line right across. Nothing else is needed.
+- **A lion in curlers**: rollers of three rings, 120 wide, in a ring of 15 at 640 from the middle, each turned along the ring. At 590 and half that size they could not be seen.
+- **A giraffe** is a cushion of a nose as big as a third of the face, two knobbed horns, level ears, and patches kept off the front.
+- **A badger** is three stripes. Leave the eyes in the dark ones, in gold, with a pale ring.
+- **A yeti** is a bare gold face with long pale plates laid downwards all round it. **A mammoth** is the same, with a dome, a trunk that comes out to the camera and curls, and tusks at 700 from the middle.
+- **A dragon with a kind face** has round gold eyes with upright pupils, a heavy lid, and a paper hat.
+- **A mountain with a face** wants one warm colour for the rock, or the pale eyes are lost in it, and an open mouth of two lips, with the teeth in one colour and the dark behind in one colour.
+- **A bird with a wing up** holding a duster or a tin: five plates out from the shoulder, three deep.
+- **A walrus**: his eyes go high, well over the two round cushions of the whiskers, or the cushions eat them; a cap sits on top of that again.
+- **A bumblebee** is dark eyes with the light low in them, brows that slope down and out, and bands of colour in the shell at the top and the bottom only.
+- **Prickles, hair and rays** need plates about 40 wide or more. Thinner ones are gone at the way in.
+- **Small creatures that repeat** (hens on a winch, newts on chairs) are drawn at twice the size that seems right, with a plain wall behind them.
+- **An elephant in front of the core**: ears of three plates deep in seven rays, and a trunk that hangs close to the chest. One that reaches for the camera covers his face.

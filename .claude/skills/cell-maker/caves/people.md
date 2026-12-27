@@ -117,3 +117,25 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **Hair and curls** sit at 1.7 times the radius of the head. A cardigan, ruff or scarf goes outside the body, inner edge 20 beyond it, and before the body in the file.
 - **Eyes shut and both arms up** in front of everybody is a conductor.
 - **People up in the air**, each tilted another way with arms and legs out, explain a bouncy castle; a row of boots in pairs along the bottom does the rest.
+
+## Two who share something (2026-12-27, batches 384 to 395)
+
+- **Two people who mirror each other** left and right, in the two bright colours, with the one thing they share lying on a cushion or a stool between them, need no words at all to explain what they have in common.
+- **Two in front, and everybody else small and far back** is the picture that works most often: heads at y -150 to -220, x 350 to either side, z 640, about 1.3 times the usual size, with a hat or a hair that tells you who they are from its outline alone.
+- **Somebody who is puppet to something bigger** wants the sleeve drawn all the way: out from behind the core, round the side, and up under the back of the jacket, in a stripe that nothing else in the cell has.
+
+## Things that people hold in front (2026-12-27, batches 396 to 407)
+
+- **A sheet, a map or a slate** held in front of somebody's face hides who they are. Put it 130 to the outside of the head, or down at the belt and turned up to the camera.
+- **A stone statue** is one pale colour, with only the hair on its face, the hat and the braid in colours.
+- **An arm held out to the side** of the picture has room for a row of small birds, but at 0.8 of the usual size or less, and no closer than 60 apart, or half of them vanish where they touch.
+
+## A hand, a glove and a man in the mirror (2026-12-27, batches 408 to 419)
+
+- **A glove as a person**: a flat oval body of ten rows, four fingers of five rings each, 77 apart at the root, and a thumb. Closer than that and the fingers run together into a lump.
+- **Knitting as crossed stitches on the ball loses four in five** where they touch. A plain smooth skin with two coloured bands and a ribbed cuff reads as wool from any distance.
+- **A half shaved face**: soap as pale rings turned every way on one side, short bristles on the other, and a line down the middle. A frame of 655 by 740 round the head says mirror.
+
+- **`walker`** (a small person from the feet up, copy it from `cells/moondock.py`): legs, a coat of four rings, a head, a hat of two rings and two arms. Right from every side. Turn the way it faces to the core.
+- **Hand in hand**: join the shoulders of neighbours by a rod of three points that sags 30 in the middle, in the coat's team. Children are a coat of four rings, a big head and a bobble.
+- **People at every angle** (on stairs that have their own way up): build each from its own up and side, never from the world's.

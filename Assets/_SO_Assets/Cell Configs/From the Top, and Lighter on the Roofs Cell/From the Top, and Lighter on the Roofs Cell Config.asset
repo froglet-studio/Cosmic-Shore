@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: From the Top, and Lighter on the Roofs Cell Config
+  m_EditorClassIdentifier:
+  CellName: From the Top, and Lighter on the Roofs
+  Description: The core is the conductor, who is the biggest drop they have got, and who has been to the sea and back eleven times. The others are all on the long benches with their feet together, the little ones at the front where they can see. There is a tin roof down there to practise on, and an umbrella, and a bald man who has kindly come up on the bus. The fat ones have the first four notes and then everybody comes in. There is always one that comes in early. It is always the same one, and it is always the back of somebody's neck. The thunder has been told twice that it is only a rehearsal. The hail is in the corridor with its coat on, and it is not coming in until somebody says sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8f995feba755b2ccebfd49dae082807, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2e7f8405af5a50f6aaa3072d607c9e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd53111f139b3935f2098ea1897914e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 51940200
+    RestlessExitVolume: 51937000
+    FrenzyEnterVolume: 51998600
+    FrenzyExitVolume: 51989000

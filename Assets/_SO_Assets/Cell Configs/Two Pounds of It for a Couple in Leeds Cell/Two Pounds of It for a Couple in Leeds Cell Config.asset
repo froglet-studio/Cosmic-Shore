@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Pounds of It for a Couple in Leeds Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Pounds of It for a Couple in Leeds
+  Description: The core is a block of it, just out, and they have not squared it off yet. You would not know that it was running out, but all the good quiet on top went years ago. This is the old kind. It has been down here since before there was anybody. They saw it out with string, and they wear felt boots, and the donkeys do too. It goes to libraries, mostly. Churches take the big slabs. There is a hospital that has a standing order, and a man who writes books has some sent in a tin. If you put your ear to it you can hear your own ear. Yesterday the new boy dropped a hammer. They have marked off that end with a rope, and it is no good for anything now but restaurants.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4207bc415ad5c6aec97bb12812bee62, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60e68daf7db66f4b1e14c59aaee78eb9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 13822e7aac8556f9fde6e141ddd5b581, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 169019200
+    RestlessExitVolume: 169016000
+    FrenzyEnterVolume: 169071600
+    FrenzyExitVolume: 169062000
