@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Got as Far as His Nose**: Fly along the arm from the shoulder to the pointing finger, then back past the nose.
+2. **They Were Quite Smooth When They Went In**: Fly round the ring at the height of their faces, then up to the surface and the boat.
+3. **Who Has Eaten the Bananas**: Fly from the desert along the marsh and over the sea, then up inside the tall pyramid between the trees.
+4. **They Get Their Eyes on Friday**: Fly along the row from the plank to the horse and out of the end of the shed.
+5. **That Would Have Been the Real One**: Fly in with the waves from the paddles, under the bridge and past the lighthouse.
+6. **He Has Painted Everything but the Tyres**: Fly up the road over their roofs, or along the outside where there is no edge.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November". Never run in Unity. Toy Box, Cell Selector.

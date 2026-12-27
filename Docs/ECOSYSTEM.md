@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Got as Far as His Nose, They Were Quite Smooth When They Went In, Who Has Eaten the Bananas, They Get Their Eyes on Friday, That Would Have Been the Real One, He Has Painted Everything but the Tyres** (2026-12-25), six cells:
+
+- **They Have Got as Far as His Nose**: A mountain being carved into a rider pointing over the head of his horse, with only the face and half the arm out of the rock, the horse still a line of white paint, and people working on ropes down his cheek.
+- **They Were Quite Smooth When They Went In**: Twenty eight statues of ordinary people holding hands in a ring on the bottom of a warm sea, with corals growing on their heads, one at a desk, two on a sofa and one on a bicycle, and divers counting them.
+- **Who Has Eaten the Bananas**: A sealed glass house in a desert with a jungle, a small sea, a marsh and a dry desert under one roof, two round lungs for it to breathe with, eight people inside and a crowd outside looking in.
+- **They Get Their Eyes on Friday**: A long workshop where rocking horses are made, nine of them in a row from a plank to a finished horse, with heads on shelves, legs in bundles, tails on a rail, and one twice as big outside that somebody has just let go of.
+- **That Would Have Been the Real One**: A shed as big as an airship's with a small sea in it, a row of paddles making a storm, a harbour that nobody has built yet, a very small lighthouse, and engineers in waders standing over it.
+- **He Has Painted Everything but the Tyres**: Lorries carved and painted all over, with crowns on and bells along the bottom, going up a mountain road that goes right round the world, with a cliff on one side and a river a long way down on the other.
+
 **School Is on the Third Floor, He Built It to Upset Everybody, It Is Not Going Anywhere, It Is a Bar, The Rest of Them Is Still in the Water, It Has Only Come for a Look Round, It Has Been Fresh Since November** (2026-12-25), six cells:
 
 - **School Is on the Third Floor**: A town in the snow that is all in one long building nine floors high, between a mountain and a harbour, with a church and a mayor on the roof.
