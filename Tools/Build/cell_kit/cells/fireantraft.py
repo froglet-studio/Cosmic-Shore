@@ -17,7 +17,7 @@ SEED = 1544
 NAME = "Hold On to Somebody's Foot"
 DESCRIPTION = "The river came up in the night. There's ten thousand of them and they lived under the ground, and they've got about two minutes, and nobody shouts. One of them takes hold of another one's foot. And that one takes hold of somebody's. They do it with their jaws and their hands and a sticky bit on the end of each leg, and it goes out and out like a plate, and it's a raft, and they've put the queen in the middle, and the babies underneath because the babies float. And off they go. They'll do that for three weeks. The ones at the bottom don't drown, they've got a bubble. And they swap. You can push it under with a stick and it comes up dry. And they go past the church, and they go over the football pitch, and they're looking for anything that sticks up. That's you. Don't stand there."
 SUBJECT = "Fire ants making a raft of themselves in a flood."
-PARTS = {"nucleus": "Anthill", "membrane": "Antcity", "cytoplasm": ("Drop", "even"), "sky": "Dandelions"}
+PARTS = {"nucleus": "Clawmachine", "membrane": "Antcity", "cytoplasm": ("Drop", "even"), "sky": "Dandelions"}
 ORIGIN = {
     "maker": "living fire ants, and a flood",
     "today": "ten thousand of somebody",

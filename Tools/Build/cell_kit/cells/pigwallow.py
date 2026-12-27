@@ -17,7 +17,7 @@ SEED = 1472
 NAME = "Come In, It Is Lovely"
 DESCRIPTION = "It's thirty degrees. A pig can't sweat. It's got nowhere to put it, and it goes pink, it really does, it can get sunburn on its ears like anybody. So it's got in. It goes down on its elbows first, and then the front, and then the back all at once with a noise. It's lying there with its eyes shut. It's got it exactly even all over, it rolled, and the mud keeps the flies off and the sun off and it's cold for hours. Pigs are clean, everybody says that, they'll go to the far end of the field to be excused. It isn't dirt, this. It's more of a cream. Another one's coming over to see if there's any room. The farmer makes it for them with a hose. He's stood there with his boots on, thinking."
 SUBJECT = "A pig lying in a mud wallow."
-PARTS = {"nucleus": "Scarecrow", "membrane": "Windmill", "cytoplasm": ("Splashing", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Rhino", "membrane": "Windmill", "cytoplasm": ("Splashing", "even"), "sky": "Hamlet"}
 ORIGIN = {
     "maker": "living pigs, and a hot day",
     "today": "a puddle that somebody's in charge of",

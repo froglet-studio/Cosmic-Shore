@@ -177,7 +177,7 @@ SHOTS = {
     "loops": eye([240, -330, -880], [-60, -640, 0], 100),
     "over": eye([-640, 900, -380], [160, 100, 0], 104),
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Tendrils", "cytoplasm": ("Burr", "even"), "sky": "Sierra"}
+PARTS = {"nucleus": "Clawmachine", "membrane": "Tendrils", "cytoplasm": ("Burr", "even"), "sky": "Sierra"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

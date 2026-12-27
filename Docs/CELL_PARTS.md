@@ -339,6 +339,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Pram | a pram, somebody awake in it, and the toys | babies, nests, seeds, toys |
 | Rollerskate | one roller skate with wings, and skaters | wheels, speed, ice, feet |
 | Skullgarden | a skull with flowers growing out of it | bones, caves, old things, pirates |
+| Television | a television with the match on inside it | screens, rooms, crowds, noise |
+| Genie | a genie out of its lamp with its arms folded | treasure, deserts, smoke, magic |
+| Armour | a suit of armour with nobody in it | castles, shells, beetles, metal |
+| Sidecar | a motorbike and a dog in the sidecar | roads, dogs, journeys, wheels |
+| Popcorncart | a popcorn cart, popping | seeds, fairs, bursting things, crowds |
+| Nutcracker | a wooden soldier who cracks nuts | nuts, teeth, winter, wood |
+| Fireengine | a fire engine with its ladder up | fire, ladders, cats, streets |
+| Swanboat | a swan boat with two people in it | lakes, birds, hearts, pairs |
+| Sundae | an ice cream sundae with two spoons | fruit, sweet things, cold places |
+| Longneck | a giraffe with birds round her head | grassland, leaves, tall things |
+| Rhino | a rhinoceros and the people it has surprised | grassland, horns, mud, herds |
+| Clawmachine | a claw machine that has nearly got him | claws, toys, machines, catching |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |
