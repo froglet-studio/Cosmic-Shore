@@ -262,3 +262,11 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Look at every flight again beside its offline picture**, not only at the flight: a mark that has broken up is only seen in the pair.
 - **The last search reads the first answer as a story, not as a score.** A gymnasium in January with coats on the bicycles and a room at the top of the stairs where nobody remembers were both there already, at 0.27 and 0.34, in cells with quite other names. Two flown caves went. Search for the place and the time of year as well as for the joke.
 - **When a word in the story names an animal (he sounds like a mouse), put that animal on the core.** It says the joke before anybody reads it.
+
+## Twenty-five more small habits (2026-12-27, batches 511 to 523)
+
+- **Before you draw a mark, name its two teams out loud.** Gold on violet, violet on gold and gold on white-blue were read in every flight. White-blue dots on violet, a violet print on blue glass and a jade ribbon on a blue towel were all there in the offline picture and gone in the flight. Five cores were recoloured for this, and no shape was changed.
+- **Letters and digits are drawn from the pilot's side: positive x is on the LEFT of the screen.** HAM was right the first time only because it was checked; a question mark came out backwards.
+- **A word or a number on the core tells the joke fastest** when it is the wrong one (Pam's cup says HAM). Three letters is the most that reads.
+- **A small thing that touches a person is crushed**: a towel round a neck, a purse in a hand, a hat brim under an arm, an iron held out. Give the front pair one big object that stands clear beside them.
+- **When the three teams are out of balance, move a big quiet surface** (the floor, the curtains, the inside of a wall), never the core or its mark.

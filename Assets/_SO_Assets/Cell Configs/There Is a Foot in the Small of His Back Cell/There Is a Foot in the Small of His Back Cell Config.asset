@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Foot in the Small of His Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Foot in the Small of His Back
+  Description: The core is the shoe. It is a very small one, with a strap. It comes every eleven seconds. He has counted. It is not a hard kick, it is a sort of a pat, it is quite friendly, and it is always in the same place. He did turn round. He did it slowly, with one eyebrow. There was a girl of about four, and she waved. Her mother was asleep with her mouth open. So he waved. And now he has got to like it, or say something, and he has thought of nine things to say, and the ninth was really very good, and that was over Iceland. In the row in front they have let their seat back into his soup. The whole of the plane is doing it now, all down the rows, pat, pat, pat, and the pilot has said that it is a little bit of weather. At the other end she says goodbye to him. She says that he was the best one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fafee34b90e5c5de295f493be18b855a, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd2e20cebffacf0d5f7b86ce55ecb321, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c9c40522a259a86460ea57824716977, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 118984200
+    RestlessExitVolume: 118981000
+    FrenzyEnterVolume: 119043600
+    FrenzyExitVolume: 119034000

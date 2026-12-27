@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Large Tea for Ham Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Large Tea for Ham
+  Description: The core is the cup. Her name is Pam. She said it quite clearly. She said it twice, and she said P, for Peter, and the boy nodded, and he wrote down ham. She has been Ham for three years now. She did not like to say anything the first time, and then it was too late. There is a man by the window who is Stove. There is a Mrs Bucket and there is a small Gravel. They all know one another, and they sit together, and last summer they went to Wales. When they shout for Kevin nobody gets up. He is the only one that they have ever got right, and he can not believe it, and he has gone round to the back to see who they mean. She went to the bank on Monday to get some money out, and the lady said what name is it please, and she thought about it, and she said Ham.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2ba59dae04e79d8bd551629a49652f5a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a87664433ca2efa78eb6cd68651495f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e71f222bbafdb8bf39aee86f6cab4ba5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 102531200
+    RestlessExitVolume: 102528000
+    FrenzyEnterVolume: 102593600
+    FrenzyExitVolume: 102584000
