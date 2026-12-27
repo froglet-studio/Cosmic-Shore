@@ -217,7 +217,7 @@ SHOTS = {
 PARTS = {"nucleus": "Suds", "membrane": "Kelp", "cytoplasm": ("Needles", "layers"), "sky": "Trench"}
 FLORA = [
     {"species": "Bladderwrack", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.55},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Otter", "Time"), ("Dragonfly", "Space"), ("Swallow", "Mass"), ("Firefly", "Charge"), ("Owl", "Space"), ("Fox", "Time"))]

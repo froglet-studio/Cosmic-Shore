@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Where It Is, and That Is All Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Where It Is, and That Is All
+  Description: When it is foggy the light is no good. So they had this. It is a trumpet, and it is as big as our house, and it does not do a tune. It does one. It goes MMMMMMMMMM. And then there is a wait. And then it does it again. The cows have got used to it. You can hear it from seven miles out, and if you are on a boat, and you can not even see the front of your boat, then you hear it, and you go the other way. It is the only thing that shouts at people so that they do not come. There was a man in Scotland, he thought of it when he was walking home in the fog, and he could not hear his daughter playing the piano, only the low notes. The low ones came all the way out to him. And so he knew which way it was. They have turned it off now. They have all got a thing on the dashboard. My grandad opens the window, though, when it is foggy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6207ac8e53f30f32b78a834540b038f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bedf5357d4cb512474b15c974ae9416, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 67748200
+    RestlessExitVolume: 67745000
+    FrenzyEnterVolume: 67795600
+    FrenzyExitVolume: 67786000

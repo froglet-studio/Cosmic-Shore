@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Unexpected Item in the Wood Cell Config
+  m_EditorClassIdentifier:
+  CellName: Unexpected Item in the Wood
+  Description: You go in on a winters day, and they are all black and white, and thin, and dead straight, and there is a fat one, and a gap, and two thin ones, and a gap, and you think, I have seen that before. It is on the back of the cornflakes. And nobody knows how it works. There is a man who thought of it on a beach. He put his fingers in the sand and he pulled them, and he looked at it, and he thought, that is every single thing in the shop. And he was right. And so somebody was bound to try it. They took it all the way round the outside with the little red light, and they had to hold it quite a long way off. And it thought about it. And it went beep. And it said leek, one pound ten. And they did it again and it said place the wood in the bagging area. Fly along the red line, through the fat ones, through the thin ones, over the numbers, once round the light, and out where the gap is. Somebody is coming to help you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7bb55832a13ad1b55c86ad883bc340b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26c84f950b3ee2e4f6a63caba00d0ed7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 13579200
+    RestlessExitVolume: 13576000
+    FrenzyEnterVolume: 13627600
+    FrenzyExitVolume: 13618000

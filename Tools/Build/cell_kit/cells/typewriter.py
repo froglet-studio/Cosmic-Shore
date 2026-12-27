@@ -294,7 +294,7 @@ SHOTS = {
     "paper": view(UP * 930 - Z * 120 - X * 330, AXLE + X * 60, 90),
     "ribbon": view(UP * 780 - X * 560 + Z * 260, UP * 800 + X * 40 + Z * 120),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Script", "cytoplasm": ("Pencil", "layers"), "sky": "Pencil"}
+PARTS = {"nucleus": "Gramophones", "membrane": "Script", "cytoplasm": ("Pencil", "layers"), "sky": "Office"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

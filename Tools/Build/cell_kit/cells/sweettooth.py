@@ -195,7 +195,7 @@ SHOTS = {
     "toffee": eye(TOFFEES[0] * 560, TOFFEES[0] * 900, line(TOFFEES[0], 1.0), 90),
     "doughnut": eye(RINGS[0] * 540, RINGS[0] * 880, line(RINGS[0], 1.0), 84),
 }
-PARTS = {"nucleus": "Windings", "cytoplasm": ("Laundry", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Bakes", "cytoplasm": ("Laundry", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "GreatCap", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.0},
