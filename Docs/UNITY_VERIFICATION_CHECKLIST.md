@@ -4250,6 +4250,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Says It Is Finished When It Is Finished, He Did Everything They Asked and Then He Had an Apple, Nobody Has Told Them It Is Not What Pandas Do, They Are Not Going Anywhere, It Is Just Nice Up There, We Apologise for the Delay, It Is Doing Its Best, It Is Mostly to Make You Feel Bad About It, It Had Not Booked but They Found It Something, There Is Plenty of Room, I Will Budge Up, She Did Not Say Where She Was Going, and Nobody Asked Her, He Was Only Meant to Be in Kansas for the Afternoon (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Says It Is Finished When It Is Finished**: does it read as a pig, and do you see the brush?
+2. **He Did Everything They Asked and Then He Had an Apple**: does it read as a chimpanzee, and do you see the levers?
+3. **Nobody Has Told Them It Is Not What Pandas Do**: do they read as pandas, and do you see that they are tumbling?
+4. **They Are Not Going Anywhere, It Is Just Nice Up There**: do you see both the monkey and the deer?
+5. **We Apologise for the Delay, It Is Doing Its Best**: does it read as a train from the front, and do you find the tortoise?
+6. **It Is Mostly to Make You Feel Bad About It**: does it read as a rook, and do you see that it is a bin?
+7. **It Had Not Booked but They Found It Something**: does it read as a sea lion, and do you see that it is at a table?
+8. **There Is Plenty of Room, I Will Budge Up**: do you see who is on the bench with whom?
+9. **She Did Not Say Where She Was Going, and Nobody Asked Her**: does it read as a hippopotamus, and do you see the footprints behind her?
+10. **He Was Only Meant to Be in Kansas for the Afternoon**: does it read as a flamingo, and do you see the band on the leg?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Only Got a Single, She Came Up for the View, She Has Been Given Offside Twice, It Has Not Made Any Difference to Him, It Is Left at the Buoy and Then You Will See It, They Only Showed Her Once, The One at the Front Is Following the One at the Back, It Has Signed for It, She Would Rather Know Before Than After, It Has Got the Window Seat (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

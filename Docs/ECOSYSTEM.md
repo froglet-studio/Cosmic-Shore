@@ -17606,6 +17606,21 @@ And ten more, from a sheep in a rowing boat to a cat that takes the bus:
 
 They ask for a rowing boat, a block of flats, a goal with a net, a farmer with a ladder, a sandbank, a hill with shells going off, a worn track in a field, a wall with wire on it, a pool with a hut over it, and the inside of a bus.
 
+And ten more, from a pig who paints to a flamingo who moved to Texas:
+
+- **She Says It Is Finished When It Is Finished**: a pig with a brush in her mouth at a canvas, the core for the first splash on it.
+- **He Did Everything They Asked and Then He Had an Apple**: a chimpanzee strapped into a rocket, the core for his middle, with a lever in each hand.
+- **Nobody Has Told Them It Is Not What Pandas Do**: five pandas going head over heels round the core, down a bank of snow.
+- **They Are Not Going Anywhere, It Is Just Nice Up There**: a monkey riding on a deer, and the deer standing right over the core.
+- **We Apologise for the Delay, It Is Doing Its Best**: an express with the core for its round front, stopped, and a tortoise crossing in front of it.
+- **It Is Mostly to Make You Feel Bad About It**: a rook leaning over a litter bin with a crisp packet, the core inside the bin.
+- **It Had Not Booked but They Found It Something**: a sea lion pup sat in the best booth of a restaurant, the core in the middle of the table.
+- **There Is Plenty of Room, I Will Budge Up**: a pelican and a man at the two ends of a park bench, the core sat between them.
+- **She Did Not Say Where She Was Going, and Nobody Asked Her**: a hippopotamus walking along the coast road, and the road goes all the way round the core.
+- **He Was Only Meant to Be in Kansas for the Afternoon**: a flamingo with its neck right over the core, stood in the sea next to an oil pump.
+
+They ask for a shed with a canvas in it, a capsule with a row of lamps, a bank with snow on it, a wood in the rain, a main line, a park with a tower, a restaurant by the sea, a park bench, a coast road with towns on it, and a bay with an oil pump.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
