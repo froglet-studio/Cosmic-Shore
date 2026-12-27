@@ -250,3 +250,4 @@ every seam (They Had to Use What There Was).
 - **A curtain of drops on threads**: thirty threads on a circle of 820, three to six drops on each, four rings to a drop. It makes a wall that you can see through.
 - **Rows of small numbered doors** with boots outside, in four storeys round the back, say hotel at once. Eleven to a storey is enough.
 - **A star half polished**: the ball in two colours with a line of pale plates down the join, five long points that keep the colour of their side, small stars on shelves and on ropes.
+- **Everything is on the ceiling** (He Has Come In for Half a Pound Off): leave the floor quite bare, tie the core down with four strings, and turn each chair and parcel its own way overhead.

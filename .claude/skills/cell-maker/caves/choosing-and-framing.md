@@ -191,3 +191,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **Words belong on the floor in front of the core**, tilted up to the camera. A board on the wall behind the pair in front is always hidden by one of them.
 - **Search the joke, not only the subject.** An elephant tuning a piano, a sphinx who has forgotten the answer and an ostrich playing hide and seek had all been made; a hill buying a hat, a fish with a season ticket to look at the people and a mountain at the dentist's had not.
 - **When the core is a thing and not a face**, give it one place where somebody is: a man fishing in the bubble of a raindrop, a stone shell in the side of an egg, a heart on the palm of a glove.
+
+## Twenty-five more, half of them places (2026-12-27, batches 421 to 433)
+
+- **After a run of faces, make places.** A tree of glass that branches round the core inside a dune, a boat seen from underneath with its ribs running away as a vault, and a mine whose timber frames get smaller behind the core were the strongest pictures. The core is then a THING at the heart of the place: a lamp, a bubble, a drop, a bundle.
+- **Those who hold it up** (Nobody Is to Let Go): short posts with eyes and raised arms, in a ring under the core at 452 from the middle, make it heavy. Two tall ones in front, each with a lump of rock over his head, frame it without covering it.
+- **What two people hold between them** goes in front of the core and below its middle, at z 690 and y -262. At z 806 the same sheet was out of the bottom of the picture.
+- **The world seen in a drop is upside down.** A small bright window at the top and a row of faces the other way up under it say water at once.
+- **Two of the same thing, one of them the wrong way up** (two rabbits with one plan each) is read without any words.
+- **Read the finished file of a near double, not its score.** A mine for the sky's blue scored 0.26 against one about lapis, with another joke, and still had the same lump of blue in the same dark mine. It was taken out.

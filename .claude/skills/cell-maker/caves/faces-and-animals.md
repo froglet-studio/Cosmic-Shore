@@ -227,3 +227,8 @@ open that file in `Tools/Build/cell_kit/cells/` when you want the code. Add your
 - **A dragon with a kind face** has round gold eyes with upright pupils, a heavy lid, and a paper hat.
 - **A mountain with a face** wants one warm colour for the rock, or the pale eyes are lost in it, and an open mouth of two lips, with the teeth in one colour and the dark behind in one colour.
 - **A bird with a wing up** holding a duster or a tin: five plates out from the shoulder, three deep.
+- **A walrus**: his eyes go high, well over the two round cushions of the whiskers, or the cushions eat them; a cap sits on top of that again.
+- **A bumblebee** is dark eyes with the light low in them, brows that slope down and out, and bands of colour in the shell at the top and the bottom only.
+- **Prickles, hair and rays** need plates about 40 wide or more. Thinner ones are gone at the way in.
+- **Small creatures that repeat** (hens on a winch, newts on chairs) are drawn at twice the size that seems right, with a plain wall behind them.
+- **An elephant in front of the core**: ears of three plates deep in seven rays, and a trunk that hangs close to the chest. One that reaches for the camera covers his face.
