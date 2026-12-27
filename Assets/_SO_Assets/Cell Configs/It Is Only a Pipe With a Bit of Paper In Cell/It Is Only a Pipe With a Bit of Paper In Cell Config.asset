@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Pipe With a Bit of Paper In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Pipe With a Bit of Paper In
+  Description: I got it in a cracker, and it did not work. I blew and I blew. And my grandad took it off me and he played the whole of the news. You do not blow it! You hum. You have to put the noise in yourself. And there is a little round window on the top, and there is a bit of paper in it as thin as the skin on milk, and when you hum then the paper gets very excited. And it buzzes. That is all that it does. It is not playing anything, it is only joining in. So it is still you, only with a hat on. If you put your finger over the window then it is just an ordinary person humming in a pipe. And if you have got a cold then so has it. He says that you can do it with a comb. There were nine of them at my birthday, and my mum went and stood in the garden. Anybody can play it. You can already play every song that you know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 5925b461c4f42c1c905cdbcf53b431a2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d679b0c0ece221f9d46f19a6ca573d90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf50336c150303bdf0afb8cdfe24a0d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 20683200
+    RestlessExitVolume: 20680000
+    FrenzyEnterVolume: 20730600
+    FrenzyExitVolume: 20721000

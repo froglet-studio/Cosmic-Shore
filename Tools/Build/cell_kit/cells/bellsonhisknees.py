@@ -151,7 +151,7 @@ def build(w):
             fill(w, P(x, H(x, z) - 16, z), P(-0.13 * math.cos(x / 260 + 0.6), 1, 0.11 * math.sin(z / 230)), X, (51, 9, 51), GRASS, "field", 600, 1172)
     LEAP = ("..h......h..", ".hh......hh.", "hhh.ffff.hhh", ".hm.ffff.mh.", "..m.wwww.m..", "..mmwbbwmm..", "...mmbbmm...", "....msmm....", "....mmsm....", "....wwww....", "...ww..ww...", "bbww....wwbb", "bbb......bbb")
     STAND = ("...ffff.....", "...ffff..hhh", "...wwww.hhh.", "...wbbw.mh..", "..mmbbmmm...", ".mmmmmmm....", ".m.msmm.....", ".m.mmsm.....", "hh.wwww.....", "hhhw..w.....", "h..w..w.....", "..bb..bb....", "..bb..bb....")
-    KIND = {"h": (W.BLUE, "hankies"), "f": (GRASS, "flowers"), "w": (W.BLUE, "whites"), "m": (MEN, "morris men"), "s": (SUN, "ribbons"), "b": (SUN, "bells")}
+    KIND = {"h": (W.BLUE, "hankies"), "f": (GRASS, "flowers"), "w": (MEN, "whites"), "m": (MEN, "morris men"), "s": (SUN, "ribbons"), "b": (SUN, "bells")}
     for k in range(8):                                                       # they all go up in the air at the same time
         g = -math.pi / 2 + math.tau * (k + 0.5) / 8
         o = P(math.cos(g), 0, math.sin(g))

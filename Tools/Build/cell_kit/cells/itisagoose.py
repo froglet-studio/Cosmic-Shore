@@ -121,10 +121,10 @@ def build(w):
     for i in range(6):                                                       # and its tail
         for j in range(-2, 3):
             fill(w, P(58 * j * (1 + 0.1 * i), -30 + 40 * i, 520 + 44 * i), P(0, 0.75, -0.65), P(0.05 * j, 0.6, 0.7), (52, 17, 54), WING if i < 5 else W.BLUE, "tail", 424, 1168)
-    neck = [P(60, 420, -300), P(230, 560, -400), P(210, 710, -480), P(30, 740, -560), P(-150, 650, -590)]
-    tube(w, neck, [150, 104, 84, 82, 90], WING, "neck", 13, 46, lambda u, g: W.BLUE if 1.5 < u < 1.9 else WING)
-    H = P(-250, 560, -610)
-    F = W.unit(P(-0.86, -0.40, -0.18))
+    neck = [P(400, 280, -100), P(350, 500, -130), P(110, 590, -180), P(-170, 540, -260), P(-380, 430, -310)]
+    tube(w, neck, [128, 100, 84, 82, 88], WING, "neck", 13, 46, lambda u, g: W.BLUE if 1.5 < u < 1.9 else WING)
+    H = P(-480, 340, -340)
+    F = W.unit(P(-0.66, -0.40, -0.55))
     S = W.unit(np.cross(UP, F))
     V = np.cross(F, S)
     for q in W.fibonacci(70):
