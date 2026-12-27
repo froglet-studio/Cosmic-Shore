@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: StickInsectFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 464bc05c1ac39de4b2109e74699d4911, type: 2}
+  - {fileID: 11400000, guid: 948222f27b54187d53a2034f71074f52, type: 2}
+  - {fileID: 11400000, guid: 98af23ed8f85210ec75023b1a9f3b07e, type: 2}
+  - {fileID: 11400000, guid: dcc07edb34aad84d17a12870e96c5ca5, type: 2}

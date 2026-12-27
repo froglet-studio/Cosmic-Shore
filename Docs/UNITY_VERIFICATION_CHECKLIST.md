@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AyeAyeTap, CondorWarm, ManateeCalf, BaboonRide, FireSalamander, StickInsect, RobinWorm, ShrikeLarder, EmuChicks (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AyeAyeTap**: is the thin finger seen as a finger, and does the brush of a tail hang clear of the bough?
+2. **CondorWarm**: hit a wing at the shoulder. Do its feathers go with it, and only those?
+3. **ManateeCalf**: is there open water between mother and calf, or do they join?
+4. **BaboonRide**: hit the mother's back under the baby. Does the baby go too?
+5. **FireSalamander**: seen from above. Are the blotches dark, or do they look like holes?
+6. **StickInsect**: it touches the stem with two legs. Does it hang there, or float?
+7. **RobinWorm**: do the beak and the worm read as two things?
+8. **ShrikeLarder**: hit a bough. Does its catch go with it?
+9. **EmuChicks**: can the three chicks be told apart?
+
 ## 🔴 OkapiLeaf, BadgerDoor, YakWind, PythonEggs, MarlinLeap, IguanaRock, TroutRise, CoconutCrab, LlamaPass (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
