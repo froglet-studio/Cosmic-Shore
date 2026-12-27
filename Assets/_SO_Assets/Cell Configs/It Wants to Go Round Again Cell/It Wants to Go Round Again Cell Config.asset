@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants to Go Round Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants to Go Round Again
+  Description: The town has to go out twice a day or it chews the station. It is on a lead. It has stopped at every lamp post, and it has got its own lamp posts, so it takes ages. It wants to go round again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 713b75620abd60f8041dbf1b39b2a270, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d89fa97fbe775accef477a5cbc5ce6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5b61322489854c7b2d7e9656d63de87f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 50740200
+    RestlessExitVolume: 50737000
+    FrenzyEnterVolume: 50787600
+    FrenzyExitVolume: 50778000

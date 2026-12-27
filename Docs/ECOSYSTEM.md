@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off** (2026-12-25), six cells:
+
+- **Everybody Move Down, Please**: The town is in the egg timer. When the sand has gone they all pick up their houses and go to the other end, and it is turned over. Everybody move down, please. It does very good eggs. Nobody has ever finished a jigsaw.
+- **It Can Not Get Up Now**: A cloud has sat down on the mountain, and gone to sleep, and so the mountain can not get up now. Everybody knows the rule. The tea is just out of reach. It has been four hundred years, and its foot has gone.
+- **It Wants to Go Round Again**: The town has to go out twice a day or it chews the station. It is on a lead. It has stopped at every lamp post, and it has got its own lamp posts, so it takes ages. It wants to go round again.
+- **They Have All Come Back for It**: The river is a thousand today and all of its bridges have come, the ones that fell down as well. The first one was only a tree and is very proud. The two halves of the wooden one still do not speak. There is a cake, and the river can not blow.
+- **Is It Straight at the Back**: The mountain has got a wedding and has put the lake on. Is it straight at the back, it says. There are two swans on it, and they are pinned. Do not look down, everybody tells it, and it looks down.
+- **It Has Just Gone Off**: Do not stop. It has just gone off. It is a very small storm and it has got its father's thunder. They push it round and round the lake, and the ducks have to walk on their toes. If a wheel squeaks it all starts again.
+
 **It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now** (2026-12-25), six cells:
 
 - **It Is Due Back on the Third**: All of the waves are kept here when they are not out. They are in order of height. You can take three. It is due back on the third, says the librarian, and she stamps it, and it goes down the steps by itself. Some people bring them back wet, which is a good sign.
