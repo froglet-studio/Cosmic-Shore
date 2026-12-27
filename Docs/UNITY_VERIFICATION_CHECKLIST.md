@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Not Rained Here Since April**: Fly along between the shops under the umbrellas, or skim over the top of them.
+2. **He Will Be as Good as Old**: Go down the room between the little beds, round the bear and the lamp, then follow the queue.
+3. **The Other End Has Not Left the House Yet**: Follow the veil from the bride to the house, over the children's heads or underneath it.
+4. **The Top Shelf Is for Books We Like**: Go down the shop over the boat, between the walls of books, and out over the stair to the canals.
+5. **She Has Only Missed Once**: Come alongside the boat, go under the girl, and then in and out of the jetties.
+6. **He Has Been Keeping the Place Since Five**: Go down the river under the red bridges, then back under the trees to the young man.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Not Rained Here Since April, He Will Be as Good as Old, The Other End Has Not Left the House Yet, The Top Shelf Is for Books We Like, She Has Only Missed Once, He Has Been Keeping the Place Since Five** (2026-12-25), six cells:
+
+- **It Has Not Rained Here Since April**: A narrow old street that goes all the way round the world, with nearly two hundred open umbrellas hung on wires above it for shade, in lengths of one colour.
+- **He Will Be as Good as Old**: A hospital for dolls and bears, with a very big bear on the table having his arm sewn back on, walls of drawers full of eyes and legs, and a queue that goes all the way round the world.
+- **The Other End Has Not Left the House Yet**: A bride at the door of a church, with a veil so long that it goes back through the whole village, round the world, held up by children, and out of the front door of her house.
+- **The Top Shelf Is for Books We Like**: A bookshop in a town that floods, with its books kept in bathtubs and in one long black boat down the middle, and a stair made of old books at the back.
+- **She Has Only Missed Once**: A white mail boat that never stops, going past the jetties of a lake, and a girl in the air between the boat and the wood with the letters.
+- **He Has Been Keeping the Place Since Five**: A river between two rows of cherry trees in flower, with a sheet under every tree, and one young man on the biggest sheet with a line of slippers put out for the whole office.
+
 **Do Not Mix Up the Feet, There Is Room for One More on the Handlebars, It Was Here Before the Road Was, The Sea Went Out and Did Not Say When, Nobody Is to Splash the King, They Did Not Bring Any Paint** (2026-12-25), six cells:
 
 - **Do Not Mix Up the Feet**: The biggest coloured window in the country being taken out one piece at a time and handed down ladders in baskets, with half of it already sky.
