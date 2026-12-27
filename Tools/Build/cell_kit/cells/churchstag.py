@@ -17,7 +17,7 @@ SEED = 1642
 NAME = "It Has Come In for the Quiet"
 DESCRIPTION = "It's a Thursday. There isn't anybody. There's one lady, she's doing the flowers, she's got the big vase and she's got some greenery. And there's a noise like somebody in heels. And she says, I won't be a minute. And she looks up and it's coming up the middle. It's got a head on it like a tree. It's going very carefully, it's never been on tiles, it puts one down and it has a think. It's had a look at the hymn books. And it's got to the front, and it's turned round, and it's stood there, with the window behind it. They do say about it. There's a saint, he was out hunting on a Friday, and he shouldn't have been, and there was one looked at him, and he never got over it. Well. She'd got a mouthful of pins. It stood there for about as long as a hymn. Then it had her lilies. It had all of them, one at a time, and it went back down the aisle and out, and it shut its eyes a bit at the light. She did it with ferns."
 SUBJECT = "A living red deer stag walking up the aisle of an empty church."
-PARTS = {"nucleus": "Husk", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Husk", "membrane": "Veins", "cytoplasm": ("Moosecall", "even"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living red deer, and an open door",
     "today": "a lady doing the flowers",

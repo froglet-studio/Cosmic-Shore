@@ -954,6 +954,26 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Airlift | snow and helicopters | Snowflake, one in 4 a Helicopter |
 | Brewup | leaves and kettles | Leaf, one in 4 a Kettle |
 | Barrowload | petals and wheelbarrows | Petal, one in 4 a Barrow |
+| Crackofdawn | petals and cockerels | Petal, one in 4 a Cockerel |
+| Highpasture | snow and llamas | Snowflake, one in 4 a Llama |
+| Leapyear | drops and leaping frogs | Drop, one in 4 a Leapfrog |
+| Moosecall | snow and moose | Snowflake, one in 4 a Moose |
+| Newarrival | feathers and storks | Feather, one in 4 a Stork |
+| Notgoneyet | leaves and dodos | Leaf, one in 4 a Dodo |
+| Onlyatlowtide | bubbles and mermaids | Bubbles, one in 4 a Mermaid |
+| Onceuponatime | sparks and unicorns | Spark, one in 4 a Unicorn |
+| Surfsup | drops and surfers | Drop, one in 4 a Surfer |
+| Lovestruck | petals and cherubs | Petal, one in 4 a Cherub |
+| Hallowseve | leaves and witches | Leaf, one in 4 a Broomrider |
+| Partytrick | confetti and balloon dogs | Confetti, one in 4 a Balloondog |
+| Zipalong | rings and scooters | Ring, one in 4 a Scooter |
+| Greenfingers | petals and watering cans | Petal, one in 4 a Wateringcan |
+| Latenightjazz | rain and saxophones | Rain, one in 4 a Saxophone |
+| Plucked | feathers and harps | Feather, one in 4 a Harp |
+| Twouponeacross | grains and chess knights | Grain, one in 4 a Knight |
+| Waxed | splinters and moustaches | Splinter, one in 4 a Moustache |
+| Sunnyspell | sparks and dark glasses | Spark, one in 4 a Shades |
+| Charmed | grains and cobras | Grain, one in 4 a Cobra |
 | Walkies | leaves and dachshunds | Leaf, one in 4 a Dachshund |
 | Trunkcall | dust and elephants | Grain, one in 4 a Elephant |
 | Longago | spores and dinosaurs | Spore, one in 4 a Dinosaur |

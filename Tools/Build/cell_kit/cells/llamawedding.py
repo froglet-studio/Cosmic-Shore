@@ -17,7 +17,7 @@ SEED = 1604
 NAME = "He Is With the Bride"
 DESCRIPTION = "She said when she was six that if they ever made her have a wedding then she'd have a llama at it. And everybody laughed. Well, he's been brushed. He's had his feet done. He's got a hat, it stays on with elastic, and he's got a tie that's bigger than he's used to, and he's standing in the second row next to an auntie. He's very good. He looks like he's been to a lot of them. He's got the face for it, he looks at everybody as if they've come in the wrong shoes. There's a man goes up to do the reading and he looks at him the whole way through. And you're meant to stand up and he's already up. And he only hummed the once, in the quiet bit, they do hum, it's when they're not sure about something. Nobody else had said anything. They had the photographs and he's in all of them, he's the only one with his eyes open. And he ate the flowers off the end of the pew, but he waited until they'd gone past."
 SUBJECT = "Llama in a top hat and bow tie as a guest at a wedding, confetti, carnation."
-PARTS = {"nucleus": "Kusudama", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Roots", "cytoplasm": ("Highpasture", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living llama, and a bride who meant it",
     "today": "an auntie in the second row",

@@ -17,7 +17,7 @@ SEED = 1602
 NAME = "Has He Got Anything to Say"
 DESCRIPTION = "They've bought a house in the country. They come at Easter and in August. And it's half past six in the morning and there's a noise. So they've written a letter. And then there's another letter, and there's a man comes with a little machine to see how loud it is, and it's in court. It's got its name on the list. It's between a fence and somebody's drains. And it's been in all the papers, there's a hundred and forty thousand people have signed a thing, there's other people brought theirs, there's a car park full of cockerels. She says he's a country cockerel, he's doing the country. They say could he not do it at nine. And the judge has a look at the paper and he has a look out of the window, and he says, well, what did you think was here? So he's let off. They had to give her a thousand euros. And he went home in his box, and he had his tea, and at half past six in the morning he told everybody."
 SUBJECT = "Maurice the cockerel taken to court on the Ile d'Oleron in 2019 for crowing, judge in a wig, dock."
-PARTS = {"nucleus": "Iris", "membrane": "Postroom", "cytoplasm": ("Feather", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Iris", "membrane": "Postroom", "cytoplasm": ("Crackofdawn", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living cockerel, and some people on holiday",
     "today": "a judge with a window",
