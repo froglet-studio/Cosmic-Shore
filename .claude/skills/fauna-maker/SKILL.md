@@ -954,6 +954,15 @@ from the `--in-game` picture, in two drafts at most):
   hourglass cut out of its mane, an aye-aye's one long finger down on the wood, a howler's round open mouth. When a judge
   wavers between two species, make that part larger, not the whole drawing finer. Check the pose for a rude gesture: a long
   middle finger points down. A tail hangs straight down or is wrapped along the feet, never to one side (law L6).
+  By the end of the day 36 of 40 were named by both judges. The four that failed were lost by the MIRROR (a snow leopard's own
+  tail in its mouth became two arms) or by a double (a bloodhound is the basset the game has; a bongo's stripes were a yak's coat).
+- **Leave a dark gap round the odd part, and hollow the body to make room for it** (2026-12-27). A bag, a balloon or a bib laid
+  over a solid body vanishes: both are one bright sheet. Draw the body's inner edge as a second line 2 to 3 units outside the
+  part, web body to that line, and the part stands alone in the dark (siamang's throat bag, hooded seal's balloon, husky's bib).
+- **Rings within rings, small eyes, no beak to speak of: that is how to tell one owl from another.** Two big ringed eyes are
+  "an owl". Three thin bands round each small close-set eye, cut off where the two sets meet, are the great grey owl at once.
+- **A thing in the animal's place needs a line to hang on.** Eggs, pebbles and berries rooted one by one on the body turn into
+  teeth and feathers. Run one thin line through them all (`Clutch`, `Wall`), root each closed ring on it, then fill.
 - **An eye is a HOLE with a light in it** (2026-12-27; photographed in Amoebius). A bright eye drawn on a bright, solid head
   cannot be seen in the game: the rounded head swallows the flat ring. The builder now cuts a round hole through the head at
   every limb named `Lamp...` and leaves a small light in it (`Tools/Build/fauna_kit/sockets.py`), so draw the eye as a closed
