@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Always Waited for Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Always Waited for Him
+  Description: It is a nasty bit of water, with rocks in, and a tide that goes the wrong way. He used to come out as soon as he heard an engine. He'd rub himself along the side first, and then he'd go in front, for about five miles, and then he'd go home. If two ships came he went with the faster one. If it was dark they waited for him. People came from England to look at him. Once somebody on a ship shot at him with a rifle, and the passengers very nearly put that person over the side, and there was a law made that week. He went on meeting all the other ships. But he never met that one again, and it hit a rock, and it sank.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38ae4f29d6ea41c6d33532cfee8577fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd49984f65be2c5ecf417faf7ee125f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 40625200
+    RestlessExitVolume: 40622000
+    FrenzyEnterVolume: 40673600
+    FrenzyExitVolume: 40664000
