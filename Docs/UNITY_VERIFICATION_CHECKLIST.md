@@ -7650,6 +7650,270 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "After Three, Not On Three, Has It Got Nuts in It, And She Is Away, Other Side, There Is a Glacier In There, Heels Down". Never run in Unity. Toy Box, Cell Selector.
+
+1. **After Three, Not On Three**: Go along the front of them while they are holding it. Not over the top.
+2. **Has It Got Nuts in It**: Go up the front of it from ledge to ledge. There is a bird on nearly all of them.
+3. **And She Is Away**: Go in underneath while she is up on the jack. You have got about three seconds.
+4. **Other Side**: Fly up to the end of its nose. That is the lighthouse, there.
+5. **There Is a Glacier In There**: Come up the stairs past everybody. There is nobody in the bath but the glacier, if you go round the back.
+6. **Heels Down**: Go in underneath between its feet, and look at its heels.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Does It Come in a Forty, You Said Thursday, One of Them Is a Soup, You Can Have It Back on Tuesday, It Must Have Shrunk, There Is Something in the Way". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Does It Come in a Forty**: Look in the mirror first, then go behind the curtain. The big one will not mind.
+2. **You Said Thursday**: Follow the barrows over the top from the quarry to the hill. Try not to catch its eye.
+3. **One of Them Is a Soup**: Go under the tray and then round over the top of it, but do not touch anything.
+4. **You Can Have It Back on Tuesday**: Come in along the boards, and stay on them. The boots are round the outside.
+5. **It Must Have Shrunk**: Follow the buttons up the front of it. They are all right until you get to the last one.
+6. **There Is Something in the Way**: Go along the strait while there still is one. It is narrowest on the far side.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Oh, a Duck, To You, to You, Nobody Has Told It, It Is the Right Sort of Shape, One of Each, Please, Your Snow Is on My Side". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Oh, a Duck**: Go round under the ones that are laughing, and then up the one that is not.
+2. **To You, to You**: Go under the glacier or in below the lid. There is no room round the side.
+3. **Nobody Has Told It**: Have a look at its face, but quietly. The wind is round the back with the pen.
+4. **It Is the Right Sort of Shape**: Go low across the lake towards the mountain that is really there. The one in the water has got a palm tree on it.
+5. **One of Each, Please**: Come up behind the river, go along over the jars, and then pick a way down.
+6. **Your Snow Is on My Side**: Follow the fence between the two of them. It goes all the way round.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind Your Head on the Evening, I Will Wait, Have You Got It in a Longer One, It Has Gone Through to the Trees, Is It All Right to Let Go Now, It Was in the Other Crescent". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind Your Head on the Evening**: Fly in under the evening and round the bump. The marks on the door are how tall it was.
+2. **I Will Wait**: Come up behind the queue, go over the gate, and see what the cow is standing in.
+3. **Have You Got It in a Longer One**: Fly down the valley with the river, follow the end of it across the floor, and look along the rails.
+4. **It Has Gone Through to the Trees**: Go in under the beach at the end where the feet are, and come out by its chin.
+5. **Is It All Right to Let Go Now**: Follow the rope all the way round and find out who has got the other end.
+6. **It Was in the Other Crescent**: Look through what is on the step, and then go round the back of the night.
+7. Frame rate in each with the plants grown.
+
+## 🔴 We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "We Were Next Door to the Church on Monday, Do Not Bring Me Into It, You Can Come Out Now, We Have Got a Different View Again, Do Not Give It to Me, It Does That When It Is Stroked". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Were Next Door to the Church on Monday**: Start at the top and go down between the houses. Follow the marks if you want to see where they were.
+2. **Do Not Bring Me Into It**: Go up the middle with the river, and keep your head down.
+3. **You Can Come Out Now**: Fly along the beach behind everybody, and do not look round. There is a washing line further back.
+4. **We Have Got a Different View Again**: Go up the street, it is only the one and it goes round. Then see where the hill has been.
+5. **Do Not Give It to Me**: Go between the volcano and the balloon, and do not startle it.
+6. **It Does That When It Is Stroked**: Fly under it with the river, then up over its back, and find the ones that are asleep.
+7. Frame rate in each with the plants grown.
+
+## 🔴 That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "That Is the Fourth Glass of Water, You Said That You Would Look, It Has Been Running Since the Mountains, It Will Have to Go Round the Camel, You Are Mostly Leg, You Will Be Sleeping on That". Never run in Unity. Toy Box, Cell Selector.
+
+1. **That Is the Fourth Glass of Water**: Go up the stairs with it, keep to the banister, and turn round on the landing.
+2. **You Said That You Would Look**: Go round the chair and look at both ends of the cloud. Mind the boots.
+3. **It Has Been Running Since the Mountains**: Follow it down from the hills, fly over it quietly, and see who is waiting further on.
+4. **It Will Have to Go Round the Camel**: Fly along under the roll that has not been let go yet, and then round the camel. Everybody else has to.
+5. **You Are Mostly Leg**: Dive through the sea, go down between the legs, and come up past the pins.
+6. **You Will Be Sleeping on That**: Fly low over the blanket between the crumbs, and go round the end of the bed.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Who Was the Trawler, Is Anybody Sitting There, Yours, Could You Do the Quiet One, I Have Just Done That Bit, It Said Something About Soup". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was the Trawler**: Come out through the doors behind it, duck under the tray, and go round the tables.
+2. **Is Anybody Sitting There**: Get on at the door and fly down the aisle under the straps, over the village and past the driver.
+3. **Yours**: Go across the valley with the sun, and round the back to see how many they have dropped.
+4. **Could You Do the Quiet One**: Get in where the hill is propped up, go round the drums, and mind its elbows.
+5. **I Have Just Done That Bit**: Follow the footprints over the clean part, and go straight through the heap.
+6. **It Said Something About Soup**: Go along the wall from ear to ear, and see what is at each end of it.
+7. Frame rate in each with the plants grown.
+
+## 🔴 It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Been Very Nice to Meet You, Would You Mind Taking It Off, It Does Not Like to Move, It Is a Hill, Isn't It, Try Not to Move Your Face, You Said Eight". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Been Very Nice to Meet You**: Go over the bridge and under the hands, or jump across with the fish.
+2. **Would You Mind Taking It Off**: Come down over the back row, go round the mountain, and fly straight at the sunset.
+3. **It Does Not Like to Move**: Go quietly up between the two heads, and down the arm between the pins.
+4. **It Is a Hill, Isn't It**: Go in where the paper is torn, and come out through one of the loops of the bow.
+5. **Try Not to Move Your Face**: Go round the curtain, past the stool, and follow the strip of pictures out round the world.
+6. **You Said Eight**: Fly over the taps and between the chimneys, and out past the night by the door.
+7. Frame rate in each with the plants grown.
+
+## 🔴 From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "From the Top, With the Shingle, You Will Have to Put Something On, Do Not Pull That, It Moved, Round the Tree and Down the Hole, This Might Sting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **From the Top, With the Shingle**: Come in under the beam, along the second row, and get out of the way of the big one.
+2. **You Will Have to Put Something On**: Fly over the scale, through what came out of the bag, and round the world on the belt.
+3. **Do Not Pull That**: Go along the bottom of one fold between the houses, and over the top into the next.
+4. **It Moved**: Go in under the skirts at the front, once round the egg, and out over the knitting.
+5. **Round the Tree and Down the Hole**: Fly up the bottom of the gorge with the river crossing over you, and go through the loop.
+6. **This Might Sting**: Come in under the arm of the sea, and go between the knee and the chin.
+7. Frame rate in each with the plants grown.
+
+## 🔴 In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "In, Out, Mind the Whale, It Can Go When It Has Said Sorry, You Would Not Believe the State of It, It Is Much Higher From Up Here, I Can Never Reach That Bit, The Little One Wants Another Verse". Never run in Unity. Toy Box, Cell Selector.
+
+1. **In, Out, Mind the Whale**: Come in over the oars when they are up, and out again before they are down.
+2. **It Can Go When It Has Said Sorry**: Follow the end of it in through the door, and go and look at what it has had to write.
+3. **You Would Not Believe the State of It**: Go up the ladder and out through the clean bit. There is nothing there. That is the whole idea.
+4. **It Is Much Higher From Up Here**: Come along the board behind it, and drop off the end before it does.
+5. **I Can Never Reach That Bit**: Fly up the legs with the camels, over the back, and round the front of its glasses.
+6. **The Little One Wants Another Verse**: Go quietly between the masts, under the moon on the hook, and out over the pillows.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Arms Out, and Do Not Look Down, He Does Leave One On for the Ships, It Is Only the Post Office to Go, It Was Like That When I Got There, Everybody Duck, There Is Always Some Behind the Station". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Arms Out, and Do Not Look Down**: Go up the ladder and come down with the good ones. They go round and round.
+2. **He Does Leave One On for the Ships**: Follow the pole up to the one that is just going, then go round the back to the one that is not.
+3. **It Is Only the Post Office to Go**: Go down the street, and do not touch anything with a sharp bit on it.
+4. **It Was Like That When I Got There**: Come up either of the rivers into the court. Then have a look at that pocket.
+5. **Everybody Duck**: Go up it, round behind the hanky, and then out over the ships before it goes again.
+6. **There Is Always Some Behind the Station**: Follow the hose from the machine to the end, and then go in where it is still dark.
+7. Frame rate in each with the plants grown.
+
+## 🔴 You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Have to Jump In on the Ice, You Can Have the Bits Round the Edge, They Are All Out There, It Has Only Been There Five Minutes, No, Like This, Somebody Has Left the Back Open". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Have to Jump In on the Ice**: Wait until it has gone over, then run in. You have to jump in on the ice.
+2. **You Can Have the Bits Round the Edge**: Go in under the rolling pin and out through a hole in the shape of a church.
+3. **They Are All Out There**: Come down over the seats and go in through the gap. It could do with somebody to talk to.
+4. **It Has Only Been There Five Minutes**: Squeeze by underneath, or go round by the rings like everybody else has had to.
+5. **No, Like This**: Fly through the rings that the kettle does, then along the tail of the wind.
+6. **Somebody Has Left the Back Open**: Go with it. The doors that are open are open, and the ones that are not will be in a minute.
+7. Frame rate in each with the plants grown.
+
+## 🔴 There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Always One Left Over, Mind the Laundry Day, Winter Has Used All the Milk, You Have Been Driving on This, Do Not Take the One at the Bottom, That Was Going to Be a Vase". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Always One Left Over**: Fly under it, past the spanner, and have a look at the screw that nobody has said anything about.
+2. **Mind the Laundry Day**: Land on the shoe, climb over the edge of the turn up, and fly right round the street.
+3. **Winter Has Used All the Milk**: The front is off, so go in anywhere. The stairs are up the middle.
+4. **You Have Been Driving on This**: Fly in under it and have a look for yourself, then go round to the waiting room.
+5. **Do Not Take the One at the Bottom**: Go up the tins to the top, very gently, and round inside the glass past all the noses.
+6. **That Was Going to Be a Vase**: Go in between the hands while it is still soft, then follow the shelf round the back.
+7. Frame rate in each with the plants grown.
+
+## 🔴 They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Do Not Often Get to Sit Down, Whose Go Is It, and Shut That Door, Well, Which Did We Say, It Has Been Going Down Since the Fourteenth, It Is Not to Talk Until Tuesday, It Is Only Drizzle, for Personal Use". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Do Not Often Get to Sit Down**: Fly right down the table between the two rows of them, and go round the big one at the end.
+2. **Whose Go Is It, and Shut That Door**: Go round the table behind their cards, then follow the ones that have blown away.
+3. **Well, Which Did We Say**: Come down the river past everybody who is waiting, and then pick one.
+4. **It Has Been Going Down Since the Fourteenth**: Go round the flat side, follow the pipe to the pump, and then take the road.
+5. **It Is Not to Talk Until Tuesday**: Come up the scarf to the top and look down its throat.
+6. **It Is Only Drizzle, for Personal Use**: Fly down the long table under the lamps, then out by the green way.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mind the Steam, It Had Its Funnel Down, It Is Thinner Than It Was, Do Not Clap Between the Showers, From the Top, and This Time Together, They Do Better in the Afternoon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Steam**: Go in under the lid while he has got it up, once round the sun, and out past the spoon.
+2. **It Had Its Funnel Down**: Follow the river underneath all six of them, and do not stop to listen.
+3. **It Is Thinner Than It Was**: Fly between the moon and the big mirror, up over the comb, and look at the back.
+4. **Do Not Clap Between the Showers**: Go in between the strings, all the way along from the long ones to the short ones.
+5. **From the Top, and This Time Together**: Fly down inside one of them while it is breathing in, and come out over the piano.
+6. **They Do Better in the Afternoon**: Start in the morning by the sun and fly down the rows until they are taller than you.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Put Your Finger There, It Wants a Bit More Tail, It Will Not Go over the Knuckle, Whoa, He Says, to a Road, It Goes Flat in the Afternoon, It Would Rather Stand". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Put Your Finger There**: Go in at the end that has not been folded yet, down the street between the trams, and come out over the bow.
+2. **It Wants a Bit More Tail**: Go up along the string, over the sheep, and all the way back down the tail.
+3. **It Will Not Go over the Knuckle**: Fly between its fingers, round the ring once, and out past the ladder.
+4. **Whoa, He Says, to a Road**: Get on the road at the gate and stay on it for as long as it will let you.
+5. **It Goes Flat in the Afternoon**: Fly round behind the icicles, all the way along, with the long ones in the middle.
+6. **It Would Rather Stand**: Get on at the front, squeeze past the hill, and get off at the back.
+7. Frame rate in each with the plants grown.
+
+## 🔴 The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Hill Is Not at Home to Visitors, It Would All Come Down Otherwise, It Keeps Looking for Ships, That One Can Go Backwards, It Is Not Late, It Is Winter, The Small One Has Got Thunder in It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Hill Is Not at Home to Visitors**: Fly round to the back, where the door is open, and in past its chair. Do not say that you have seen it.
+2. **It Would All Come Down Otherwise**: Follow one brace up the front, over all of the roofs, and down the back where the two of them cross.
+3. **It Keeps Looking for Ships**: Go down the inside of the beam to the cow, and come back under the chair.
+4. **That One Can Go Backwards**: Fly low over the board between the houses, and up past whoever is having a think.
+5. **It Is Not Late, It Is Winter**: Go out through the gate as the sun comes in, and keep to the left of the bicycle.
+6. **The Small One Has Got Thunder in It**: Fly between the two of them while they are staring, then down the chains and over the umbrellas.
+7. Frame rate in each with the plants grown.
+
+## 🔴 It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was a Grey One, Everybody Has Sat on the Same Side, Mind the Village, I Make It Ten To, No Lumps, Please, Do the Back Ones as Well". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Grey One**: Fly over the counter, along between the rails, and out past the hills that are waiting.
+2. **Everybody Has Sat on the Same Side**: Fly round with the oars, underneath the island, and over to see the cousin yourself.
+3. **Mind the Village**: Fly up the side with the village on it, over the top, and down among the roots.
+4. **I Make It Ten To**: Fly round inside the ring and ask each of them, and do not believe the one with the bird.
+5. **No Lumps, Please**: Fly in underneath with the rain, look up through the wire, and go round over the top.
+6. **Do the Back Ones as Well**: Fly round the lake past all of their faces, and down the stream with the foam.
+7. Frame rate in each with the plants grown.
+
+## 🔴 It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Hidden Its Trees, It Goes All the Way Up, He Has Gone Over the Lines, Can Somebody Do My Nose, They Have Had to Take the Legs Off It, It Only Knows the One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Hidden Its Trees**: Fly down the middle of the table, between the candles, and out past the smallest one.
+2. **It Goes All the Way Up**: Fly up beside the ladder, in under the skirt, and out between the icicles.
+3. **He Has Gone Over the Lines**: Fly along the line you are meant to stop at, and past his chin.
+4. **Can Somebody Do My Nose**: Fly in under the hem, between the arms, and see who has not got a hand free.
+5. **They Have Had to Take the Legs Off It**: Fly down the stairs beside it, round and round the post, and out to the van.
+6. **It Only Knows the One**: Fly down the recorder with the notes, along between the towns, and round to the sea.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Everybody Move Down, Please, It Can Not Get Up Now, It Wants to Go Round Again, They Have All Come Back for It, Is It Straight at the Back, It Has Just Gone Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Move Down, Please**: Fly round the glass, in between the ribs, and up through the narrow bit with the sand.
+2. **It Can Not Get Up Now**: Fly past the slippers, over the cloud without waking it, and round the back of the sofa.
+3. **It Wants to Go Round Again**: Fly along the high street from the tail to the nose, and then down the lead to the park.
+4. **They Have All Come Back for It**: Fly along the river under every one of them, and round the cake.
+5. **Is It Straight at the Back**: Fly round under the brim, over the lake between the swans, and past the looking glass.
+6. **It Has Just Gone Off**: Fly past the handle, very quietly, under the hood, and on round the lake.
+7. Frame rate in each with the plants grown.
+
+## 🔴 It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Due Back on the Third, Under the Sofa, Mostly, Just the Left Side Tonight, Mind the Moth, They Will Be Stiff in the Morning, It Takes the Chair Down Now". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Due Back on the Third**: Fly up the aisle between the shelves, round the desk, and down the steps with the waves.
+2. **Under the Sofa, Mostly**: Fly in under the fringe, round the button, and out before the noise gets here.
+3. **Just the Left Side Tonight**: Fly through the mirror, round behind the ears, and along the rest of the month.
+4. **Mind the Moth**: Fly in between the doors, along the rail past the church, and do not annoy the moth.
+5. **They Will Be Stiff in the Morning**: Fly along the pleats, over the top, and round the airers where the rest of the sky is.
+6. **It Takes the Chair Down Now**: Fly down the steps beside the chair, with the fish, and then along the flat.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hold Still, You, Pull It and Let Go, Can You See Now, Not Too Much for Me, It Seemed a Good Idea in the Rain, Knit One, Turn". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hold Still, You**: Fly down the queue between the hurdles, round the one that is being done, and up after the others.
+2. **Pull It and Let Go**: Fly in under the edge of the night, and see if it is still day on the other side.
+3. **Can You See Now**: Fly along with the parade, up past both of their faces, and look at it from the top.
+4. **Not Too Much for Me**: Fly down with the dark, round the hill that does not want any, and past the owls.
+5. **It Seemed a Good Idea in the Rain**: Fly in over the edge, round the streets in a ring, and up the handle to the hook.
+6. **Knit One, Turn**: Fly out along the scarf with the ships, and see whether it has got there yet.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Everybody to This End, Can We Keep It, Tell It That I Said So, All Aboard for the North, Blow on It First, This Is Not the One We Ordered". Never run in Unity. Toy Box, Cell Selector.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Pull It and Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: Pull It and Let Go
+  Description: The evening is on a roller. You pull it and let go. Tonight it has gone up again with a bang, and it is broad daylight at eleven o'clock, and all of the owls have had to go back in. A man is standing on a chair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c9b4b23d41103b6c722274ac8f4cf375, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa5620d97be1d744cfeea4ea58faf151, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a68f7acecd79eba7154b8f03623c6a9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 67976200
+    RestlessExitVolume: 67973000
+    FrenzyEnterVolume: 68023600
+    FrenzyExitVolume: 68014000
